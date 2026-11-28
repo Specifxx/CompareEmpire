@@ -13,7 +13,7 @@ import { guideFor } from "@/content/guides";
 import { newestReleased } from "@/content/guides/facts";
 import { guideHref, setHref, typeHref } from "@/content/guides/kit";
 import { TOOL_BY_SLUG, TOOLS, toolHref, toolIndexed, toolMetaTitle, toolRegions, toolTitleIn, type Tool } from "@/content/tools";
-import { FEES_CHECKED, schedulesFor, scheduleText } from "@/lib/fees";
+import { FEES_CHECKED, gradingSellFeeStart, schedulesFor, scheduleText } from "@/lib/fees";
 import { money } from "@/lib/format";
 import { regionOrNotFound, type RegionInfo } from "@/lib/regions";
 import { jsonLd, pageMeta, regionAlternates, toolJsonLd } from "@/lib/seo";
@@ -63,6 +63,25 @@ export default function ToolPage({ params }: { params: { region: string; tool: s
         <div className="eyebrow">{t.kicker}</div>
         <h1 className="mt-2 ph-h1">{t.title}</h1>
         <p className="ph-lede">{t.lede}</p>
+        {t.slug === "grading-value-calculator" && (
+          // Job D (2026-11-29): the card in question usually came out of packs, and the scorecard asked for real prices on the page. Plain
+          // links to the pages that price packs today; no price is claimed here.
+          <p className="mt-3 text-[15px] leading-6 text-muted">
+            Still opening packs for the card? See what a pack costs today:{" "}
+            <Link href={`/${r.region}/cheapest-packs`} prefetch={false} className="font-semibold text-brand hover:underline">
+              cheapest per pack
+            </Link>
+            ,{" "}
+            <Link href={typeHref(r, "booster-box")} prefetch={false} className="font-semibold text-brand hover:underline">
+              booster boxes
+            </Link>{" "}
+            or{" "}
+            <Link href={typeHref(r, "etb")} prefetch={false} className="font-semibold text-brand hover:underline">
+              Elite Trainer Boxes
+            </Link>
+            .
+          </p>
+        )}
         {(t.slug === "trade-calculator" || t.slug === "selling-fee-calculator") && (
           // Job D (2026-11-26): a sealed item in a trade or a sale needs a price buyers accept, and the scorecard asked for a way to
           // the store prices above the fold. Plain links to pages we already have; no price is claimed here.
@@ -92,7 +111,7 @@ export default function ToolPage({ params }: { params: { region: string; tool: s
       )}
       {t.slug === "trade-calculator" && <TradeCalculator region={r.region} market={r.market} />}
       {t.slug === "selling-fee-calculator" && <FeeCalculator region={r.region} market={r.market} schedules={schedules.map((s) => ({ key: s.key }))} />}
-      {t.slug === "grading-value-calculator" && <GradingCalculator region={r.region} market={r.market} />}
+      {t.slug === "grading-value-calculator" && <GradingCalculator region={r.region} market={r.market} sellFeeStart={gradingSellFeeStart(r.market)} />}
       {t.slug === "deck-builder" && <DeckBuilder region={r.region} />}
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,68ch)_minmax(0,1fr)] lg:gap-16">
@@ -121,6 +140,24 @@ export default function ToolPage({ params }: { params: { region: string; tool: s
               {t.about.map((p) => (
                 <p key={p}>{p}</p>
               ))}
+              {t.slug === "grading-value-calculator" && schedules.length > 0 && (
+                // Job D (2026-11-29): the one dated fee fact the page can print. Grading fees are never quoted (each company's list
+                // changes by tier and declared value; see the grading guide's header), only eBay's published selling rates.
+                <p>
+                  The selling fee comes out of both sales, and takes more from the graded one. eBay’s published rates in {r.inName}, as we read them on {FEES_CHECKED}:{" "}
+                  {schedules.map((s, i) => (
+                    <span key={s.key}>
+                      {i > 0 && "; "}
+                      <strong>{s.label}</strong>: {scheduleText(s, m)}
+                    </span>
+                  ))}
+                  . Your own rate is in Seller Hub, and the{" "}
+                  <Link href={toolHref(r.region, "selling-fee-calculator")} prefetch={false}>
+                    selling fee calculator
+                  </Link>{" "}
+                  works out a sale to the cent.
+                </p>
+              )}
               {t.slug === "selling-fee-calculator" &&
                 (schedules.length ? (
                   <p>

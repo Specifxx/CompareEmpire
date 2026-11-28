@@ -96,6 +96,15 @@ export function schedulesFor(market: string): FeeSchedule[] {
   return currency ? FEE_SCHEDULES.filter((s) => s.currency === currency) : [];
 }
 
+/**
+ * The selling fee rate the grading value calculator starts on (Job D, 2026-11-29): in the US, eBay US's published card-game rate for
+ * sellers without a Store (the most common seller); elsewhere a round 13%, as before, since we keep no rate that fits most sellers
+ * there (AU's preset depends on where the seller is registered). The reader types over it; it only fills the field for a first visit.
+ */
+export function gradingSellFeeStart(market: string): number {
+  return market === "US" ? (FEE_BY_KEY.get("ebay-us-ccg")?.ratePct ?? 13) : 13;
+}
+
 /** A custom rate: what the reader's Seller Hub (or another marketplace) says. */
 export interface CustomFee {
   ratePct: number;
