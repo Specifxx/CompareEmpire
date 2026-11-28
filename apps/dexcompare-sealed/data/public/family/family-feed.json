@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-11-28T03:47:29.156Z",
+ "generatedAt": "2026-11-28T17:41:16.876Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -240,15 +240,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Darkness Ablaze 3 Pack Blister - Eevee",
-   "url": "https://dexcompare.io/us/p/darkness-ablaze-3-pack-blister-eevee",
-   "cents": 3999,
+   "title": "Terastal Festival ex Japanese Booster Pack (SV8a)",
+   "url": "https://dexcompare.io/us/p/terastal-festival-ex-sv8a-japanese-booster-pack",
+   "cents": 995,
    "currency": "USD",
-   "store": "The Collection Realm",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/216857_in_1000x1000.jpg",
-   "refCents": 7075,
+   "store": "Black Wolf Collectibles",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/603429_in_1000x1000.jpg",
+   "refCents": 1797,
    "refLabel": "median store price",
-   "savingPct": 43
+   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -268,15 +268,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "White Flare Booster Pack",
-   "url": "https://dexcompare.io/us/p/white-flare-booster-pack",
-   "cents": 999,
+   "title": "Pokémon Card 151 Japanese Booster Box (SV2a)",
+   "url": "https://dexcompare.io/us/p/pokemon-card-151-sv2a-japanese-booster-box",
+   "cents": 29980,
    "currency": "USD",
-   "store": "Collector Store",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/630699_in_1000x1000.jpg",
-   "refCents": 1500,
+   "store": "Common Lands",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565243_in_1000x1000.jpg",
+   "refCents": 43150,
    "refLabel": "median store price",
-   "savingPct": 33
+   "savingPct": 31
   },
   {
    "kind": "deal",
@@ -296,20 +296,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
-   "title": "Stellar Miracle Japanese Booster Pack (SV7)",
-   "url": "https://dexcompare.io/uk/p/stellar-miracle-sv7-japanese-booster-pack",
-   "cents": 195,
-   "currency": "GBP",
-   "store": "Collectors Kingdom",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565216_in_1000x1000.jpg",
-   "refCents": 375,
-   "refLabel": "median store price",
-   "savingPct": 48
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
    "title": "30th Celebration Ultra-Premium Collection (Day)",
    "url": "https://dexcompare.io/uk/p/30th-celebration-ultra-premium-collection-day",
    "cents": 16999,
@@ -319,6 +305,20 @@
    "refCents": 31999,
    "refLabel": "median store price",
    "savingPct": 47
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
+   "title": "Stellar Miracle Japanese Booster Pack (SV7)",
+   "url": "https://dexcompare.io/uk/p/stellar-miracle-sv7-japanese-booster-pack",
+   "cents": 195,
+   "currency": "GBP",
+   "store": "Collectors Kingdom",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565216_in_1000x1000.jpg",
+   "refCents": 349,
+   "refLabel": "median store price",
+   "savingPct": 44
   },
   {
    "kind": "deal",
@@ -414,7 +414,7 @@
    "currency": "CAD",
    "store": "Comfy Hobbies",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/695400_in_1000x1000.jpg",
-   "refCents": 4123,
+   "refCents": 4148,
    "refLabel": "median store price",
    "savingPct": 42
   },
@@ -512,7 +512,7 @@
    "currency": "EUR",
    "store": "The Lab Game Store",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
-   "refCents": 1048,
+   "refCents": 1050,
    "refLabel": "median store price",
    "savingPct": 43
   },
@@ -592,27 +592,27 @@
    "region": "SG",
    "title": "First Partner Illustration Collection (Series 2)",
    "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
-   "cents": 3200,
+   "cents": 3250,
    "currency": "SGD",
    "store": "TEFUDA",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
    "refCents": 4500,
    "refLabel": "median store price",
-   "savingPct": 29
+   "savingPct": 28
   },
   {
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
-   "title": "Chaos Rising Elite Trainer Box",
-   "url": "https://dexcompare.io/sg/p/chaos-rising-elite-trainer-box",
-   "cents": 8500,
+   "title": "Pitch Black Booster Bundle",
+   "url": "https://dexcompare.io/sg/p/pitch-black-booster-bundle",
+   "cents": 4500,
    "currency": "SGD",
-   "store": "TEFUDA",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684450_in_1000x1000.jpg",
-   "refCents": 12000,
+   "store": "Team Card Game",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692942_in_1000x1000.jpg",
+   "refCents": 6108,
    "refLabel": "median store price",
-   "savingPct": 29
+   "savingPct": 26
   }
  ]
 }
