@@ -161,7 +161,11 @@ export const TOOLS: readonly Tool[] = [
   {
     slug: "grading-value-calculator",
     title: "Pokémon card grading value calculator",
-    description: "Is grading a Pokémon card worth it? Compare selling it raw with grading it first: fees, postage, the grade you expect and the price you need.",
+    // Job D (2026-11-29, AM loop), from the 23 Nov page scorecard's "enrich" verdict: /us/tools/grading-value-calculator at position
+    // 28 with 11 impressions and no click. Searchers ask the question, so the <title> leads with it; the page now also prints eBay's
+    // dated card-game rates and starts the US selling fee on eBay US's published rate (src/app/[region]/tools/[tool]/page.tsx).
+    metaTitle: "Is Grading Worth It? Pokémon Card Grading Calculator",
+    description: "Free Pokémon card grading calculator: is grading worth it? See what each grade leaves you after fees and postage, and the graded price you need to break even.",
     kicker: "Grading maths",
     lede: "Compare selling a card raw with grading it first: see what each grade would leave you after costs, and the graded price you need to break even.",
     about: [

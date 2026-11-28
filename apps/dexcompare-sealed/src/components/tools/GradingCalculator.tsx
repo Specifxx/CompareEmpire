@@ -30,8 +30,9 @@ const START: State = {
   ],
 };
 
-export function GradingCalculator({ region, market }: { region: string; market: string }) {
-  const [st, setSt] = useRemembered<State>(`dex-tool-grading-${region}`, START);
+export function GradingCalculator({ region, market, sellFeeStart = 13 }: { region: string; market: string; sellFeeStart?: number }) {
+  const start: State = { ...START, sellFee: String(sellFeeStart) };
+  const [st, setSt] = useRemembered<State>(`dex-tool-grading-${region}`, start);
   const m = (c: number) => money(c, market);
   const prefix = currencyPrefix(m(0));
   const set = (k: Exclude<keyof State, "grades">) => (v: string) => setSt((p) => ({ ...p, [k]: v }));
@@ -88,7 +89,7 @@ export function GradingCalculator({ region, market }: { region: string; market: 
               Remove the last
             </button>
           )}
-          <button type="button" onClick={() => setSt(START)} className="min-h-11 px-2 text-sm font-semibold text-muted hover:text-ink hover:underline">
+          <button type="button" onClick={() => setSt(start)} className="min-h-11 px-2 text-sm font-semibold text-muted hover:text-ink hover:underline">
             Start again
           </button>
         </div>

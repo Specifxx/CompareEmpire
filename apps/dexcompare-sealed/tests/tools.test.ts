@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { findBannedCopy } from "../src/lib/copy-rules";
-import { FEE_BY_KEY, FEE_SCHEDULES, schedulesFor, sellingFees } from "../src/lib/fees";
+import { FEE_BY_KEY, FEE_SCHEDULES, gradingSellFeeStart, schedulesFor, sellingFees } from "../src/lib/fees";
 import { productIntro } from "../src/lib/product-copy";
 import { renderedTitle, STORE_MIN_LISTED, storeIndexable, storeIntro, storeTitle, TITLE_MAX } from "../src/lib/hub-copy";
 import { STORES } from "../src/lib/stores";
@@ -295,4 +295,19 @@ test("store titles say what we add (the comparison) and fit in 65 characters", (
       assert.ok(t.includes(s.name) && t.includes("Pokémon"), t);
     }
   }
+});
+
+test("grading calculator: question-first title, eBay's dated rates in the copy, US starts on eBay US's card rate (Job D, 2026-11-29)", () => {
+  const g = TOOL_BY_SLUG.get("grading-value-calculator")!;
+  assert.equal(toolTitleIn(g, "us"), "Is Grading Worth It? Pokémon Card Grading Calculator");
+  assert.equal(gradingSellFeeStart("US"), FEE_BY_KEY.get("ebay-us-ccg")!.ratePct);
+  assert.equal(gradingSellFeeStart("UK"), 13);
+  assert.equal(gradingSellFeeStart("AU"), 13);
+  const text = (h: string) => h.replace(/<[^>]+>/g, "");
+  const us = text(renderToStaticMarkup(React.createElement(ToolPage, { params: { region: "us", tool: "grading-value-calculator" } })));
+  assert.match(us, /eBay’s published rates in the US/);
+  assert.match(us, /13\.25%/);
+  assert.match(us, /cheapest per pack/);
+  const uk = text(renderToStaticMarkup(React.createElement(ToolPage, { params: { region: "uk", tool: "grading-value-calculator" } })));
+  assert.doesNotMatch(uk, /eBay’s published rates/);
 });
