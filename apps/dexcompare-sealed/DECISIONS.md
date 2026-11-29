@@ -2304,3 +2304,17 @@ credit, 11PM New York time on 30 Nov, from its Impact affiliate email of 17 Nov 
 link, affiliate tags untouched, `prefers-reduced-motion` stops the movement. One deliberate exception to "closed for good": the earlier
 ✕ does not keep THIS card away, because the final push is a new message; its own ✕ keeps it away for six hours. The offer calendar
 takes over after the sale as before. The files can lose the last-chance code after 1 Dec. `tests/bf-mode.test.ts`.
+
+## 2026-11-30: Phone eBay link format test, 50/50 (Click Integrity)
+
+About a fifth of the 30-day eBay earnings (A$1,148 of A$5,069 across the network, 329 sales) arrive with no customid. They are
+phone sales under EPN ToolId 10049, the eBay app's hand-off: the app opens our link and drops the sub-id, so the sale cannot be put on
+a site or a surface. This test asks whether eBay's own redirect carries the tag through the app better than today's direct link.
+Phone user agents only, 50/50 in the browser (`lib/ebay-link-arm.ts`, localStorage `ebay-link-arm`): "ph" keeps today's direct EPN
+search link and marks its customid `-ph`; "rv" sends the same search through `rover.ebay.com/rover/1/<mkrid>/1?mpre=…`, same campaign,
+customid `-rv`. Only our own `/sch/` searches are touched; an eBay-vended listing URL stays exactly as eBay returned it. The href is
+swapped in the click handler, so nothing on the page changes and no extra request is made. One event, `ebay_arm` {k: "<arm>:click"}.
+An ebay.us short link would need eBay's link generator for every URL, so it is not an arm.
+
+Read from 4 Dec (three days of sales): EPN tagged sales per click for `-ph` and `-rv`, and the network's no-tag share. The arm that tags
+more becomes every phone's link; if neither moves the no-tag share, the test is removed. `tests/ebay-link-arm.test.ts`.
