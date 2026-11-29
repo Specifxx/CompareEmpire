@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-11-28T18:23:57.453Z",
+ "generatedAt": "2026-11-29T02:30:49.936Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -39,6 +39,20 @@
    "refCents": 7195,
    "refLabel": "median store price",
    "savingPct": 44
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
+   "title": "Storm Emeralda Japanese Booster Pack (M6)",
+   "url": "https://dexcompare.io/au/p/storm-emeralda-m6-japanese-booster-pack",
+   "cents": 500,
+   "currency": "AUD",
+   "store": "One Stop Poke Shop",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/709111_in_1000x1000.jpg",
+   "refCents": 849,
+   "refLabel": "median store price",
+   "savingPct": 41
   },
   {
    "kind": "deal",
@@ -93,20 +107,6 @@
    "store": "One Stop Poke Shop",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/695111_in_1000x1000.jpg",
    "refCents": 600,
-   "refLabel": "median store price",
-   "savingPct": 33
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
-   "title": "Mega Brave Japanese Booster Pack (M1L)",
-   "url": "https://dexcompare.io/au/p/mega-brave-m1l-japanese-booster-pack",
-   "cents": 400,
-   "currency": "AUD",
-   "store": "One Stop Poke Shop",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/647498_in_1000x1000.jpg",
-   "refCents": 599,
    "refLabel": "median store price",
    "savingPct": 33
   },
@@ -198,6 +198,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "Primal Clash Booster Pack",
+   "url": "https://dexcompare.io/us/p/primal-clash-booster-pack",
+   "cents": 6500,
+   "currency": "USD",
+   "store": "Gamer's Gauntlet",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/97751_in_1000x1000.jpg",
+   "refCents": 13000,
+   "refLabel": "median store price",
+   "savingPct": 50
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Chaos Rising - 3 Pack Blister",
    "url": "https://dexcompare.io/us/p/chaos-rising-3-pack-blister",
    "cents": 1299,
@@ -263,20 +277,6 @@
    "refCents": 22495,
    "refLabel": "median store price",
    "savingPct": 38
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Pokémon Card 151 Japanese Booster Box (SV2a)",
-   "url": "https://dexcompare.io/us/p/pokemon-card-151-sv2a-japanese-booster-box",
-   "cents": 29980,
-   "currency": "USD",
-   "store": "Common Lands",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565243_in_1000x1000.jpg",
-   "refCents": 43150,
-   "refLabel": "median store price",
-   "savingPct": 31
   },
   {
    "kind": "deal",
@@ -400,23 +400,9 @@
    "currency": "CAD",
    "store": "Pop Collectibles Canada",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/623310_in_1000x1000.jpg",
-   "refCents": 22995,
+   "refCents": 22994,
    "refLabel": "median store price",
    "savingPct": 43
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "First Partner Illustration Collection (Series 3)",
-   "url": "https://dexcompare.io/ca/p/first-partner-illustration-collection-series-3",
-   "cents": 2395,
-   "currency": "CAD",
-   "store": "Comfy Hobbies",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/695400_in_1000x1000.jpg",
-   "refCents": 4148,
-   "refLabel": "median store price",
-   "savingPct": 42
   },
   {
    "kind": "deal",
@@ -443,6 +429,20 @@
    "store": "Shopverse",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/544170_in_1000x1000.jpg",
    "refCents": 1650,
+   "refLabel": "median store price",
+   "savingPct": 41
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "Prismatic Evolutions Booster Pack",
+   "url": "https://dexcompare.io/ca/p/prismatic-evolutions-booster-pack",
+   "cents": 1299,
+   "currency": "CAD",
+   "store": "MyPops.ca",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/593294_in_1000x1000.jpg",
+   "refCents": 2199,
    "refLabel": "median store price",
    "savingPct": 41
   },
@@ -492,20 +492,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
-   "title": "Obsidian Flames Booster Pack",
-   "url": "https://dexcompare.io/eu/p/obsidian-flames-booster-pack",
-   "cents": 599,
-   "currency": "EUR",
-   "store": "Spielewelt Amberg",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/501256_in_1000x1000.jpg",
-   "refCents": 1095,
-   "refLabel": "median store price",
-   "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
    "title": "30th Celebration Japanese Booster Pack (M6a)",
    "url": "https://dexcompare.io/eu/p/30th-celebration-m6a-japanese-booster-pack",
    "cents": 599,
@@ -513,6 +499,20 @@
    "store": "The Lab Game Store",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
    "refCents": 1050,
+   "refLabel": "median store price",
+   "savingPct": 43
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "Obsidian Flames Booster Pack",
+   "url": "https://dexcompare.io/eu/p/obsidian-flames-booster-pack",
+   "cents": 599,
+   "currency": "EUR",
+   "store": "Spielewelt Amberg",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/501256_in_1000x1000.jpg",
+   "refCents": 1047,
    "refLabel": "median store price",
    "savingPct": 43
   },
