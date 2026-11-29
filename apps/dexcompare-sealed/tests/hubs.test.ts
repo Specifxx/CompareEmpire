@@ -149,6 +149,11 @@ test("the other hub titles: sets in order, release dates (the render's year) and
   assert.equal(renderedTitle(releasesTitle(REGIONS.ca, 2026)), "Pokémon TCG release dates 2026 — upcoming sets & pre-orders (Canada)");
   assert.equal(renderedTitle(storesTitle(REGIONS.au, 60)), "Where to buy Pokémon cards online in Australia — 60 stores compared");
   for (const r of REGION_LIST) for (const t of [setsIndexTitle(r), releasesTitle(r, 2026), storesTitle(r, 82)]) assertTitleRule(t, r.region);
+  // Job D 2026-11-29: while a set is still to come, the releases title states its date (and tags the region when it fits).
+  const ff = { name: "Flowing Fists", releaseDate: "2027-02-06" };
+  assert.equal(renderedTitle(releasesTitle(REGIONS.nz, 2026, ff)), "Pokémon TCG release dates 2026: Flowing Fists out 6 Feb 2027 (NZ)");
+  for (const r of REGION_LIST) assertTitleRule(releasesTitle(r, 2026, ff), r.region);
+  assert.equal(titleText(releasesTitle(REGIONS.us, 2026, { name: "Pokémon Ascended Heroes Extra Long", releaseDate: "2027-02-06" })).includes("(US)"), false);
 });
 
 // ─── Set page copy ─────────────────────────────────────────────────────────────
