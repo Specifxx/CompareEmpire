@@ -2324,3 +2324,19 @@ Lunar New Year (published dates in `LUNAR_NEW_YEAR`), Valentine's Day (9 to 14 F
 chip and the TCGplayer card's headline follow it; the words still claim only TCGplayer's standing offer. A sale whose dates its
 organiser announces each year (Prime Day, Click Frenzy, EOFY, a partner's own promotion) is never guessed: a standing weekly
 watch adds it as a site's OfferEvent or a new BF_MODE once it is published.
+
+
+## 2026-11-30: Phone eBay link format test, 50/50 (Click Integrity)
+
+About a fifth of the 30-day eBay earnings (A$1,148 of A$5,069 across the network, 329 sales) arrive with no customid. They are
+phone sales under EPN ToolId 10049, the eBay app's hand-off: the app opens our link and drops the sub-id, so the sale cannot be put on
+a site or a surface. This test asks whether eBay's own redirect carries the tag through the app better than today's direct link.
+Phone user agents only, 50/50 in the browser (`lib/ebay-link-arm.ts`, localStorage `ebay-link-arm`): "ph" keeps today's direct EPN
+search link and marks its customid `-ph`; "rv" sends the same search through `rover.ebay.com/rover/1/<mkrid>/1?mpre=…`, same campaign,
+customid `-rv`. Only our own `/sch/` searches are touched; an eBay-vended listing URL stays exactly as eBay returned it. The href is
+swapped in the click handler (the original kept on the anchor, so a repeat tap counts the same), no extra request is made, and the
+quick view is left out (its own A/B runs to 3 Dec). iPads and tablets are not phones. One event, `ebay_arm` {k: "<arm>:click"}.
+An ebay.us short link would need eBay's link generator for every URL, so it is not an arm.
+
+Read from 4 Dec (three days of sales): EPN tagged sales per click for `-ph` and `-rv`, and the network's no-tag share. The arm that tags
+more becomes every phone's link; if neither moves the no-tag share, the test is removed. `tests/ebay-link-arm.test.ts`.

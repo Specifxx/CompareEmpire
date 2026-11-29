@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import type { Placement } from "@/lib/affiliate";
 import { abClick, useAb } from "@/lib/ab-client";
 import { ebayPopClick } from "@/lib/ebay-pop";
+import { applyLinkArm } from "@/lib/ebay-link-arm";
 import { mktOrderClick } from "@/lib/mkt-order";
 import { rtClick, useRowsTest } from "@/lib/rows-test-client";
 import { buyEvents, goHref, type BuyItem } from "@/lib/click-events";
@@ -14,7 +15,8 @@ import type { Region } from "@/lib/regions";
 // Every outbound buy link — to a store, TCGplayer or eBay — is one of these. A
 // plain <a target="_blank">: no redirect hop and no JS navigation, so a click
 // lands exactly where the href says and the affiliate networks see it untouched
-// (the same design as Rift Compare's OutboundLink).
+// (the same design as Rift Compare's OutboundLink). One exception: the phone eBay link test (lib/ebay-link-arm.ts) may swap
+// an eBay search link's href in the click handler, for half of phones through eBay's own rover redirect.
 //
 // It records Vercel Web Analytics events per click (lib/click-events.ts buyEvents, docs/analytics.md):
 //   buy_click { retailer: "Pokebox (AU)" | "TCGplayer" | "eBay (ebay.com.au)", placement } and, when the link names its product,
@@ -68,7 +70,16 @@ export function OutboundLink({
       /* never in the link's way */
     }
     abClick(ab, retailer, placement, rel);
-    if (/^ebay/i.test(retailer)) ebayPopClick(el);
+    if (/^ebay/i.test(retailer)) {
+      ebayPopClick(el);
+      // The phone eBay link test (lib/ebay-link-arm.ts): may swap this anchor's href before the browser follows it.
+      const linkArm = applyLinkArm(el);
+      try {
+        if (linkArm) track("ebay_arm", { k: `${linkArm}:click` });
+      } catch {
+        /* never in the link's way */
+      }
+    }
     mktOrderClick(el, retailer);
     rtClick(rt, retailer, placement, rel);
     try {
