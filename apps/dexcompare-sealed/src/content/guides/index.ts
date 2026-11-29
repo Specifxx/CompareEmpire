@@ -48,6 +48,8 @@ export type GuideSlug =
   | "phantasmal-flames-booster-box-price"
   | "destined-rivals-booster-box-price"
   | "black-bolt-booster-box-price"
+  | "astral-radiance-booster-box-price"
+  | "brilliant-stars-booster-box-price"
   | "delta-reign-chase-cards"
   | "delta-reign-card-list"
   | "delta-reign-booster-box-vs-etb"
@@ -418,6 +420,31 @@ export const GUIDES: readonly Guide[] = [
     updated: "2026-11-05",
     regions: "all",
     topic: { types: ["booster-box", "etb", "booster-bundle"], sets: ["black-bolt", "white-flare"] },
+    ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
+    tools: ["value-checker", "trade-calculator"],
+  },
+  // Search Recovery (2026-11-29): Sword & Shield sets people still search for by box and ETB, with no page of their own.
+  {
+    slug: "astral-radiance-booster-box-price",
+    title: "Pokémon Astral Radiance booster box and ETB price",
+    description: "What the Pokémon TCG Astral Radiance booster box, Elite Trainer Box and booster bundle cost today, store by store, with the price per pack.",
+    kicker: "Astral Radiance",
+    published: "2026-11-29",
+    updated: "2026-11-29",
+    regions: "all",
+    topic: { types: ["booster-box", "etb", "booster-bundle"], sets: ["astral-radiance", "brilliant-stars"] },
+    ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
+    tools: ["value-checker", "trade-calculator"],
+  },
+  {
+    slug: "brilliant-stars-booster-box-price",
+    title: "Pokémon Brilliant Stars booster box price today",
+    description: "What the Pokémon TCG Brilliant Stars booster box, Elite Trainer Box and booster bundle cost today, store by store, with the price per pack.",
+    kicker: "Brilliant Stars",
+    published: "2026-11-29",
+    updated: "2026-11-29",
+    regions: "all",
+    topic: { types: ["booster-box", "etb", "booster-bundle"], sets: ["brilliant-stars", "fusion-strike"] },
     ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
     tools: ["value-checker", "trade-calculator"],
   },
