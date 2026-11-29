@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-11-29T17:43:05.520Z",
+ "generatedAt": "2026-11-29T18:27:23.956Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -240,6 +240,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "Delta Reign Checklane Blister",
+   "url": "https://dexcompare.io/us/p/delta-reign-checklane-blister",
+   "cents": 549,
+   "currency": "USD",
+   "store": "Keystone Games LLC",
+   "image": "https://cdn.shopify.com/s/files/1/0936/4737/2569/files/220_d6961cd6-9b24-4cc2-9f55-ac87d8825e6e.png?v=1787724140",
+   "refCents": 999,
+   "refLabel": "median store price",
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Terastal Festival ex Japanese Booster Pack (SV8a)",
    "url": "https://dexcompare.io/us/p/terastal-festival-ex-sv8a-japanese-booster-pack",
    "cents": 995,
@@ -263,20 +277,6 @@
    "refCents": 5499,
    "refLabel": "median store price",
    "savingPct": 31
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Ascended Heroes Mini Tin [Togepi & Totodile]",
-   "url": "https://dexcompare.io/us/p/ascended-heroes-mini-tin-togepi-and-totodile",
-   "cents": 2675,
-   "currency": "USD",
-   "store": "Common Lands",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/668534_in_1000x1000.jpg",
-   "refCents": 3499,
-   "refLabel": "median store price",
-   "savingPct": 24
   },
   {
    "kind": "deal",
