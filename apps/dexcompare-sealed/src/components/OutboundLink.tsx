@@ -15,7 +15,8 @@ import type { Region } from "@/lib/regions";
 // Every outbound buy link — to a store, TCGplayer or eBay — is one of these. A
 // plain <a target="_blank">: no redirect hop and no JS navigation, so a click
 // lands exactly where the href says and the affiliate networks see it untouched
-// (the same design as Rift Compare's OutboundLink).
+// (the same design as Rift Compare's OutboundLink). One exception: the phone eBay link test (lib/ebay-link-arm.ts) may swap
+// an eBay search link's href in the click handler, for half of phones through eBay's own rover redirect.
 //
 // It records Vercel Web Analytics events per click (lib/click-events.ts buyEvents, docs/analytics.md):
 //   buy_click { retailer: "Pokebox (AU)" | "TCGplayer" | "eBay (ebay.com.au)", placement } and, when the link names its product,
@@ -69,11 +70,15 @@ export function OutboundLink({
       /* never in the link's way */
     }
     abClick(ab, retailer, placement, rel);
-    let linkArm: string | null = null;
     if (/^ebay/i.test(retailer)) {
       ebayPopClick(el);
       // The phone eBay link test (lib/ebay-link-arm.ts): may swap this anchor's href before the browser follows it.
-      linkArm = applyLinkArm(el);
+      const linkArm = applyLinkArm(el);
+      try {
+        if (linkArm) track("ebay_arm", { k: `${linkArm}:click` });
+      } catch {
+        /* never in the link's way */
+      }
     }
     mktOrderClick(el, retailer);
     rtClick(rt, retailer, placement, rel);
@@ -81,7 +86,6 @@ export function OutboundLink({
       for (const [name, props] of buyEvents({ retailer, placement, rel, pathname: window.location.pathname, item })) track(name, props);
       const extra = campaignEvent(readCampaign(), retailer);
       if (extra) track(extra[0], extra[1]);
-      if (linkArm) track("ebay_arm", { k: `${linkArm}:click` });
     } catch {
       /* analytics must never get in the way of the link */
     }

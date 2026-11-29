@@ -14,11 +14,11 @@ export const EBAY_LINK_ARM_KEY = "ebay-link-arm";
 export type LinkArm = "ph" | "rv";
 const CUSTOMID_MAX = 60;
 
-export const isPhoneAgent = (ua: string): boolean => /\b(?:iPhone|iPod|Android.*Mobile|Mobile.*Android)\b|\bMobi/i.test(ua);
+export const isPhoneAgent = (ua: string): boolean => !/iPad|Tablet/i.test(ua) && /\b(?:iPhone|iPod|Android.*Mobile|Mobile.*Android)\b|\bMobi/i.test(ua);
 
 /** The customid with an arm's suffix, kept within EPN's 60 characters and its [a-z0-9_-] alphabet. */
 export function armCustomId(customid: string, arm: LinkArm): string {
-  const base = customid.toLowerCase().replace(/[^a-z0-9_-]/g, "").replace(/-(?:ph|rv)$/, "");
+  const base = customid.replace(/-(?:ph|rv)$/, ""); // already sanitised by affiliateSubId: only the suffix changes
   return `${base.slice(0, CUSTOMID_MAX - 3)}-${arm}`;
 }
 
@@ -72,14 +72,20 @@ export function linkArm(): LinkArm | null {
   }
 }
 
-/** On an eBay click: swap the anchor's href for its arm's before the browser follows it. Returns the arm used, or null. */
+/**
+ * On an eBay click: swap the anchor's href for its arm's before the browser follows it. Returns the arm used, or null.
+ * The original href is kept on the anchor (data-ebay-orig) and every click works from it, so a second tap on a swapped link
+ * is counted like the first. Never inside the quick view (its own A/B runs to 3 Dec, and nothing there may change).
+ */
 export function applyLinkArm(el: Element | null): LinkArm | null {
   try {
-    if (!(el instanceof HTMLAnchorElement)) return null;
+    if (!(el instanceof HTMLAnchorElement) || el.closest('[role="dialog"]')) return null;
     const arm = linkArm();
     if (!arm) return null;
-    const next = armHref(el.href, arm);
+    const orig = el.dataset.ebayOrig ?? el.href;
+    const next = armHref(orig, arm);
     if (!next) return null;
+    el.dataset.ebayOrig = orig;
     el.href = next;
     return arm;
   } catch {

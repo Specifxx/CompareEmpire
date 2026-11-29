@@ -47,11 +47,15 @@ test("phones only", () => {
   assert.ok(isPhoneAgent("Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148"));
   assert.ok(isPhoneAgent("Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"));
   assert.ok(!isPhoneAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"));
+  assert.ok(!isPhoneAgent("Mozilla/5.0 (iPad; CPU OS 12_5 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148"));
   assert.ok(!isPhoneAgent("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"));
 });
 
 test("OutboundLink applies the arm on eBay clicks and counts it", () => {
   const src = read("src/components/OutboundLink.tsx");
-  assert.match(src, /linkArm = applyLinkArm\(el\)/);
+  assert.match(src, /const linkArm = applyLinkArm\(el\)/);
   assert.match(src, /track\("ebay_arm"/);
+  const lib = read("src/lib/ebay-link-arm.ts");
+  assert.match(lib, /closest\('\[role="dialog"\]'\)\) return null/, "never inside the quick view");
+  assert.match(lib, /el\.dataset\.ebayOrig \?\? el\.href/, "a repeat tap works from the original href");
 });

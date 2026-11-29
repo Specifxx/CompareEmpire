@@ -2313,7 +2313,8 @@ a site or a surface. This test asks whether eBay's own redirect carries the tag 
 Phone user agents only, 50/50 in the browser (`lib/ebay-link-arm.ts`, localStorage `ebay-link-arm`): "ph" keeps today's direct EPN
 search link and marks its customid `-ph`; "rv" sends the same search through `rover.ebay.com/rover/1/<mkrid>/1?mpre=…`, same campaign,
 customid `-rv`. Only our own `/sch/` searches are touched; an eBay-vended listing URL stays exactly as eBay returned it. The href is
-swapped in the click handler, so nothing on the page changes and no extra request is made. One event, `ebay_arm` {k: "<arm>:click"}.
+swapped in the click handler (the original kept on the anchor, so a repeat tap counts the same), no extra request is made, and the
+quick view is left out (its own A/B runs to 3 Dec). iPads and tablets are not phones. One event, `ebay_arm` {k: "<arm>:click"}.
 An ebay.us short link would need eBay's link generator for every URL, so it is not an arm.
 
 Read from 4 Dec (three days of sales): EPN tagged sales per click for `-ph` and `-rv`, and the network's no-tag share. The arm that tags
