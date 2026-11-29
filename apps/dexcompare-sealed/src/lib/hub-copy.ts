@@ -231,8 +231,27 @@ export function typeName(t: Pick<ProductTypeInfo, "plural">): string {
   return withPokemon(t.plural);
 }
 
+/**
+ * A type people search by its short name: the title leads with it (the 23 Nov page scorecard: /us/type/pokemon-center-elite-trainer-boxes
+ * sat at position 46 under a 72-character title that spelled the name out and lost its count to the cut; searches say "Pokémon
+ * Center ETB"). The description keeps the full name. Keyed by slug; other types keep their plural.
+ */
+const TYPE_SHORT_NAME: Record<string, string> = {
+  "pokemon-center-elite-trainer-boxes": "Pokémon Center ETB",
+};
+
 /** `${typeName} in ${inName} — from ${money}, ${n} in stock`; with nothing open, the plain "prices & stock". */
-export function typeTitle(t: Pick<ProductTypeInfo, "plural">, r: Pick<RegionInfo, "inName" | "market">, open: number, from: number | null): HubTitle {
+export function typeTitle(
+  t: Pick<ProductTypeInfo, "plural"> & { slug?: string },
+  r: Pick<RegionInfo, "inName" | "market">,
+  open: number,
+  from: number | null,
+): HubTitle {
+  const short = t.slug ? TYPE_SHORT_NAME[t.slug] : undefined;
+  if (short) {
+    if (open > 0 && from != null) return hubTitle(`${short} Prices in ${r.inName} — from ${money(from, r.market)}, ${open} in stock`);
+    return hubTitle(`${short}s in ${r.inName} — prices & stock`);
+  }
   const name = typeName(t);
   if (open > 0 && from != null) return hubTitle(`${name} in ${r.inName} — from ${money(from, r.market)}, ${open} in stock`);
   return hubTitle(`${name} in ${r.inName} — prices & stock`);
@@ -240,14 +259,16 @@ export function typeTitle(t: Pick<ProductTypeInfo, "plural">, r: Pick<RegionInfo
 
 /** The type page's description: live counts, the type's own capitals kept ("Pokémon Center Elite Trainer Boxes"). */
 export function typeDescription(
-  t: Pick<ProductTypeInfo, "plural">,
+  t: Pick<ProductTypeInfo, "plural"> & { slug?: string },
   r: Pick<RegionInfo, "inName" | "market" | "adjective" | "currency">,
   c: { open: number; total: number },
   from: number | null,
 ): string {
   const where = `${r.adjective} stores${r.market === "US" ? " and TCGplayer" : ""}`;
   const now = c.open > 0 && from != null ? `${c.open} in stock today from ${money(from, r.market)}, cheapest first` : "none in stock today";
-  return `${typeName(t)} compared across ${where}: ${now}, with ${plural(c.total, "product")} listed in ${r.inName}. Prices in ${r.currency}.`;
+  const short = t.slug ? TYPE_SHORT_NAME[t.slug] : undefined;
+  const name = short ? `${typeName(t)} (${short.replace(/^Pok[ée]mon Center /, "")}s)` : typeName(t);
+  return `${name} compared across ${where}: ${now}, with ${plural(c.total, "product")} listed in ${r.inName}. Prices in ${r.currency}.`;
 }
 
 /** The deals page section a type's "See deals" link lands on (the deals page has these anchors, and #more for the rest). */

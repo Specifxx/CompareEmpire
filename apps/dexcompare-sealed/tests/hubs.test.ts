@@ -124,7 +124,10 @@ test("setTitle: no double 'Pokémon', and the 65-character rule, for every set i
 test("typeTitle: typeName in the title (no 'Pokémon Pokémon Center…'), live from-price and count; the rule holds for every type", () => {
   const pc = TYPE_BY_SLUG.get("pokemon-center-elite-trainer-boxes")!;
   const t = typeTitle(pc, REGIONS.au, 7, 12995);
-  assert.equal(renderedTitle(t), "Pokémon Center Elite Trainer Boxes in Australia — from A$129.95, 7 in stock");
+  assert.equal(renderedTitle(t), "Pokémon Center ETB Prices in Australia — from A$129.95, 7 in stock");
+  // The searched short name, and the count inside the first 65 characters (the 23 Nov scorecard: position 46 under the long name).
+  assert.equal(renderedTitle(typeTitle(pc, REGIONS.us, 34, 10095)), "Pokémon Center ETB Prices in the US — from $100.95, 34 in stock");
+  assert.equal(renderedTitle(typeTitle(pc, REGIONS.nz, 0, null)), "Pokémon Center ETBs in New Zealand — prices & stock | DexCompare");
   assert.doesNotMatch(renderedTitle(t), /Pokémon Pokémon/);
   assert.equal(renderedTitle(typeTitle(TYPE_BY_SLUG.get("booster-boxes")!, REGIONS.us, 120, 8999)), "Pokémon Booster Boxes in the US — from $89.99, 120 in stock");
   assert.equal(renderedTitle(typeTitle(TYPE_BY_SLUG.get("tins")!, REGIONS.nz, 0, null)), "Pokémon Tins in New Zealand — prices & stock | DexCompare");
@@ -133,7 +136,7 @@ test("typeTitle: typeName in the title (no 'Pokémon Pokémon Center…'), live 
 
 test("typeDescription: live counts, and the type's capitals kept ('Pokémon Center Elite Trainer Boxes', never lowercased)", () => {
   const d = typeDescription(TYPE_BY_SLUG.get("pokemon-center-elite-trainer-boxes")!, REGIONS.au, { open: 7, total: 19 }, 12995);
-  assert.match(d, /Pokémon Center Elite Trainer Boxes/);
+  assert.match(d, /^Pokémon Center Elite Trainer Boxes \(ETBs\) compared across/);
   assert.match(d, /7 in stock today from A\$129\.95/);
   assert.match(d, /19 products listed in Australia/);
   assert.doesNotMatch(d, /pokémon center elite trainer box/);
