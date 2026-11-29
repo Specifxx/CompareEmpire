@@ -337,7 +337,22 @@ export function firstSetYear(): number {
   return Math.min(...SETS.map((s) => Number(s.releaseDate.slice(0, 4))));
 }
 
-export function releasesTitle(r: Pick<RegionInfo, "inName">, year: number): HubTitle {
+/**
+ * Job D, 2026-11-29 (the 23 Nov page scorecard: /nz/releases at position 8.7, 13 impressions, no click): searchers want the
+ * date, so while a set is still to come the title states it, as the pre-order titles do: "Pokémon TCG release dates 2026:
+ * Flowing Fists out 6 Feb 2027 (NZ)". It drops the region tag when that would pass 65 characters, and keeps the old wording
+ * when every announced set is out.
+ */
+export function releasesTitle(
+  r: Pick<RegionInfo, "inName"> & Partial<Pick<RegionInfo, "short">>,
+  year: number,
+  next?: Pick<PokemonSet, "name" | "releaseDate"> | null,
+): HubTitle {
+  if (next) {
+    const base = `Pokémon TCG release dates ${year}: ${next.name.replace(/^Pok[ée]mon\s+/i, "")} out ${shortDate(next.releaseDate)}`;
+    const tagged = r.short ? `${base} (${r.short})` : base;
+    return hubTitle(tagged.length <= TITLE_MAX ? tagged : base);
+  }
   return hubTitle(`Pokémon TCG release dates ${year} — upcoming sets & pre-orders (${r.inName})`);
 }
 
