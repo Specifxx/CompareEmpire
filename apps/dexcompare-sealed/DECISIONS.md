@@ -2305,6 +2305,16 @@ link, affiliate tags untouched, `prefers-reduced-motion` stops the movement. One
 ✕ does not keep THIS card away, because the final push is a new message; its own ✕ keeps it away for six hours. The offer calendar
 takes over after the sale as before. The files can lose the last-chance code after 1 Dec. `tests/bf-mode.test.ts`.
 
+## 2026-11-29: Member invites (owner: "lets add some loyalty and referral system on dexcompare")
+
+Invites now belong to member rewards, which RiftCompare keeps (its DECISIONS.md, "Member invites, in member rewards"). A member's
+link is `dexcompare.io/?ref=<account>`, and any page takes it. `InviteCapture` (`lib/invite.ts`) keeps the code in this browser
+for 30 days. Once the visitor is signed in, it sends the code once to `/api/loyalty` (`invite`). The friend's NEW account gets a
+week of Premium. The inviter gets 100 points once the friend has confirmed their email and checked in on 3 days, for up to 10
+friends a month. The code is kept again after a 403 (email not confirmed yet) or an outage, and dropped after any definite answer.
+It renders nothing and opens nothing, so it adds no prompt. It also fills the giveaway's `gw_ref_v1`, so the same link counts for
+an open round. The account page shows one invite link, in the rewards card: the giveaway's own link while the member is in an open
+round, and the rewards link otherwise. `tests/invite.test.ts`.
 ## 2026-11-30 — The offer calendar knows the year's named shopping days (owner)
 
 Bill (2026-11-30): "make sure we are prepared for these". `offerPhase` (lib/offer-calendar.ts, the same file in every site) now

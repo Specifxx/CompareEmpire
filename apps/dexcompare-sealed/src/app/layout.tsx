@@ -27,6 +27,7 @@ import "@/components/store-vote.css";
 import "@/components/vault/vault.css";
 import "@/components/site-reviews/site-reviews.css";
 import { ReturnBeacon } from "@/components/ReturnBeacon";
+import { InviteCapture } from "@/components/InviteCapture";
 import { EbayPopArm } from "@/components/EbayPopArm";
 
 // Empire design v2 "Ledger" (2026-11-27): Geist for words and headings, Geist Mono for figures (OFL, fonts/Geist-OFL.txt).
@@ -112,6 +113,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Vercel Speed Insights: real visitors' Core Web Vitals, per page (Speed Insights must be enabled on the project). */}
         <SpeedInsights />
         <ReturnBeacon />
+        {/* Member invites (lib/invite.ts): keeps a ?ref= code and sends it once after sign-in. Renders nothing. */}
+        <InviteCapture />
         {/* The eBay stand-out A/B (lib/ebay-pop.ts, 2026-11-19): sets <html data-ebaypop> in the browser. */}
         <EbayPopArm />
       </body>

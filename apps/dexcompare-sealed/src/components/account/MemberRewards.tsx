@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { PREMIUM_SERVICE } from "@/lib/premium-member";
+import { inviteLink } from "@/lib/invite";
 
 // Member rewards (owner, 2026-11-26: "we really, really need a loyalty system ... on all of our Empire websites"). One points
 // balance on the shared account, kept by the account service (RiftCompare lib/loyalty.ts, /api/loyalty), shown here in this
@@ -24,6 +25,7 @@ type Me = {
   streakCap: number;
   rewards: Reward[];
   note?: string | null;
+  invite?: { code: string; joined: number; counted: number; points: number; invited: boolean; perFriend: number; qualifyDays: number; monthlyCap: number; friendPremiumDays: number };
 };
 
 async function call(body: Record<string, unknown>): Promise<{ ok: boolean; j: Record<string, unknown> }> {
@@ -31,8 +33,10 @@ async function call(body: Record<string, unknown>): Promise<{ ok: boolean; j: Re
   return { ok: r.ok, j: (await r.json().catch(() => ({}))) as Record<string, unknown> };
 }
 
-export function MemberRewards({ token, helps = false }: { token: string; helps?: boolean }) {
+/** `giveawayLink`: while the member is in an open giveaway, its invite link (it counts for the giveaway and for rewards alike). */
+export function MemberRewards({ token, helps = false, giveawayLink }: { token: string; helps?: boolean; giveawayLink?: string }) {
   const [me, setMe] = useState<Me | null>(null);
+  const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
@@ -61,6 +65,18 @@ export function MemberRewards({ token, helps = false }: { token: string; helps?:
   }
 
   if (!me) return null;
+  const inv = me.invite;
+  const link = inv ? giveawayLink || inviteLink(typeof location === "undefined" ? "" : location.origin, inv.code) : null;
+  async function copy() {
+    if (!link) return;
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* the link is on screen to copy by hand */
+    }
+  }
   const pct = me.next ? Math.min(100, Math.round(((me.lifetime - me.level.min) / Math.max(1, me.next.min - me.level.min)) * 100)) : 100;
   return (
     <section className="card mt-4 p-5 sm:p-6" aria-labelledby="mr-h" id="rewards">
@@ -108,6 +124,26 @@ export function MemberRewards({ token, helps = false }: { token: string; helps?:
           </li>
         ))}
       </ul>
+      {inv && link && (
+        <div className="mt-4 rounded-xl bg-raised p-3">
+          <p className="text-sm font-semibold">Invite a friend · +{inv.perFriend} points each</p>
+          <p className="mt-1 text-xs text-muted">
+            Your friend gets {inv.friendPremiumDays} days of Premium free when they make an account with your link. You get {inv.perFriend} points once
+            they&apos;ve confirmed their email and checked in on {inv.qualifyDays} days (up to {inv.monthlyCap} friends a month).
+            {giveawayLink ? " It counts for the giveaway too." : ""}
+          </p>
+          <div className="mt-2 flex gap-2">
+            <input readOnly value={link} aria-label="Your invite link" className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm" onFocus={(e) => e.currentTarget.select()} />
+            <button type="button" onClick={copy} className="btn-ghost min-h-10 shrink-0">{copied ? "Copied ✓" : "Copy link"}</button>
+          </div>
+          {inv.joined > 0 && (
+            <p className="mt-2 text-xs text-muted">
+              {inv.joined} {inv.joined === 1 ? "friend has" : "friends have"} joined · {inv.counted} counted · +{inv.points} points
+            </p>
+          )}
+        </div>
+      )}
+      {inv?.invited && <p className="mt-2 text-xs text-muted">You joined with a friend&apos;s invite, so your account got {inv.friendPremiumDays} days of Premium.</p>}
       <p role="status" aria-live="polite" className={`mt-2 text-sm ${msg?.ok ? "text-open" : "text-red-600"}`}>{msg?.text ?? ""}</p>
       <p className="mt-2 text-[11px] text-muted">Points have no cash value and can&apos;t be bought. Spending them never changes giveaway entries.</p>
     </section>
