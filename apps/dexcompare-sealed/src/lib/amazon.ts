@@ -111,6 +111,26 @@ export function amazonUrl(region: Region, o: { name: string; asin?: string | nul
   return u.toString();
 }
 
+/**
+ * Amazon's own vended link to an item whose price the Creators API gave this build (its detailPageURL), EXACTLY as
+ * returned (owner, 2026-11-29). Amazon counts only clicks on vended links ("retain all the URL parameters", "do not
+ * edit"; linkCode=ogi marks them) toward the shipped revenue that sets our daily API limit after the first 30 days, so
+ * nothing is added, not even ascsubtag. Kept only when it is https, on the region's own Amazon, for this ASIN and carries
+ * our own tag; otherwise null and the caller keeps our tagged /dp/ link.
+ */
+export function amazonVendedUrl(region: Region, asin: string, url: string | undefined): string | null {
+  const a = amazonFor(region);
+  if (!a || !url || !isAsin(asin)) return null;
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== "https:" || u.host !== a.host || !new RegExp(`/dp/${asin}(?:[/?]|$)`).test(u.pathname) || u.searchParams.get("tag") !== a.tag) return null;
+  return url;
+}
+
 /** amazon.com.au, the AU tag, no sub-tag: the form the Australian links had before 2026-10-29 (kept for tests and callers). */
 export const amazonAuUrl = (o: { name: string; asin?: string | null }): string => amazonUrl("au", o)!;
 
