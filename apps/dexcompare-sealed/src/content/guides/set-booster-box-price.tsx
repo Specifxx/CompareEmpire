@@ -55,6 +55,8 @@ export interface SetBoxSpec {
 }
 
 const LINK = "font-semibold text-brand hover:underline";
+/** "an Astral Radiance box", "a Brilliant Stars box". */
+const an = (word: string) => (/^[aeiou]/i.test(word) ? "an" : "a");
 
 export function setBoxOutline(spec: SetBoxSpec, r: RegionInfo, data: GuideData): GuideOutline {
   const set = setOf(spec.code)!;
@@ -157,7 +159,7 @@ export function setBoxOutline(spec: SetBoxSpec, r: RegionInfo, data: GuideData):
           <Prose>
             {box && otherBox ? (
               <p>
-                Today a {name} box costs {m(box.lowestPriceCents)} and a {other.name} box {m(otherBox.lowestPriceCents)}
+                Today {an(name)} {name} box costs {m(box.lowestPriceCents)} and {an(other.name)} {other.name} box {m(otherBox.lowestPriceCents)}
                 {boxPP?.perPack != null && otherPP?.perPack != null && <> ({m(boxPP.perPack)} against {m(otherPP.perPack)} a pack)</>}. That is a comparison of two prices today, not a
                 forecast: what either costs next month depends on how much of it stores receive and how fast it sells.
               </p>

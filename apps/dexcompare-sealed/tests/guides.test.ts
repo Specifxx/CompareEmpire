@@ -245,8 +245,16 @@ function fixture(slug: GuideSlug): GuideData {
       return fixture("delta-reign-booster-box-price");
     case "phantasmal-flames-booster-box-price":
     case "destined-rivals-booster-box-price":
-    case "black-bolt-booster-box-price": {
-      const [code, other] = { "phantasmal-flames-booster-box-price": ["me2", "me1"], "destined-rivals-booster-box-price": ["sv10", "sv9"], "black-bolt-booster-box-price": ["zsv10pt5", "rsv10pt5"] }[slug];
+    case "black-bolt-booster-box-price":
+    case "astral-radiance-booster-box-price":
+    case "brilliant-stars-booster-box-price": {
+      const [code, other] = {
+        "phantasmal-flames-booster-box-price": ["me2", "me1"],
+        "destined-rivals-booster-box-price": ["sv10", "sv9"],
+        "black-bolt-booster-box-price": ["zsv10pt5", "rsv10pt5"],
+        "astral-radiance-booster-box-price": ["swsh10", "swsh9"],
+        "brilliant-stars-booster-box-price": ["swsh9", "swsh8"],
+      }[slug];
       return {
         ...d,
         sets: [code, other],
@@ -400,7 +408,7 @@ const PAIRS = GUIDES.filter((g) => !ONLY || ONLY.has(g.slug)).flatMap((g) => gui
 
 test("registry: unique slugs, ISO editorial dates (updated ≥ published), descriptions ≤ 160, titles that fit a <title>", () => {
   assert.equal(new Set(GUIDES.map((g) => g.slug)).size, GUIDES.length);
-  assert.equal(GUIDES.length, 48);
+  assert.equal(GUIDES.length, 50);
   for (const g of GUIDES) {
     assert.match(g.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     for (const d of [g.published, g.updated]) {
@@ -443,9 +451,9 @@ test("the MSRP guide is US-only, the five Australian guides AU-only; every other
   for (const r of REGION_LIST.filter((x) => x.region !== "us")) {
     assert.equal(guideFor("pokemon-tcg-msrp", r.region), null, r.region);
     assert.ok(!guidesFor(r.region).some((g) => g.slug === "pokemon-tcg-msrp"), r.region);
-    assert.equal(guidesFor(r.region).length, r.region === "au" ? 46 : r.region === "uk" || r.region === "ca" ? 42 : 41, r.region);
+    assert.equal(guidesFor(r.region).length, r.region === "au" ? 48 : r.region === "uk" || r.region === "ca" ? 44 : 43, r.region);
   }
-  assert.equal(guidesFor("us").length, 43);
+  assert.equal(guidesFor("us").length, 45);
   assert.deepEqual(guideRegions(GUIDE_BY_SLUG.get("pokemon-tcg-christmas-gift-guide")!), ["us", "uk", "ca"]);
   for (const g of GUIDES.filter((x) => x.slug !== "pokemon-tcg-msrp" && !AU_ONLY.includes(x.slug) && x.slug !== "pokemon-tcg-christmas-gift-guide")) assert.equal(guideRegions(g).length, 7, g.slug);
   assert.equal(guideFor("no-such-guide", "au"), null);

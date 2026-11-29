@@ -437,6 +437,10 @@ export async function loadGuideData(slug: GuideSlug, r: RegionInfo, now: Date = 
       return setBox("sv10", "sv9");
     case "black-bolt-booster-box-price":
       return setBox("zsv10pt5", "rsv10pt5");
+    case "astral-radiance-booster-box-price":
+      return setBox("swsh10", "swsh9");
+    case "brilliant-stars-booster-box-price":
+      return setBox("swsh9", "swsh8");
     case "delta-reign-chase-cards":
     case "delta-reign-card-list":
     case "delta-reign-booster-box-vs-etb":

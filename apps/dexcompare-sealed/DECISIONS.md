@@ -2279,3 +2279,15 @@ links it exactly as returned (`amazonVendedUrl` in `lib/amazon.ts`): https, the 
 Amazon, this ASIN, our own tag, or our usual tagged /dp/ link stands in. Nothing is appended, so those clicks lose
 `ascsubtag`; the earnings reader groups by tracking ID, never by sub-tag, so no report changes. Unpriced Amazon links
 (search links, the ad block's tiles, "Check Amazon") are not API-vended and keep their sub-tags.
+
+## 2026-11-29 — Astral Radiance and Brilliant Stars get box price guides (Search Recovery)
+
+Bill asked for more guides and SEO posts. Search Console (90 days) shows people still search for these two Sword & Shield sets' sealed
+products, with no page of our own answering them: "astral radiance etb", "astral radiance pc etb", "etb astral radiance" and
+"astral radiance booster box" (about 135 impressions, rising from nothing in the last week, at positions 23 to 65), and
+"brilliant stars booster box" (27, position ~32). Both are the shared set box guide (`set-booster-box-price.tsx`), with the set before
+each beside it. Every price is a store listing in the reader's region today, and the Pokémon Center ETB is in the "other products"
+table. The shared guide also now says "an Astral Radiance box", not "a Astral Radiance box".
+
+Read around 13 Dec: those queries' positions, and whether to add Evolving Skies, Lost Origin and the Scarlet & Violet base set the same way.
+
