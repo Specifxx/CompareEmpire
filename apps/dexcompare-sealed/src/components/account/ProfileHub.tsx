@@ -8,7 +8,7 @@ import { loadWatches, readStored, untilLine, writeStored, PREMIUM_PRICE_LINE, tr
 import { formatMoney, readVault, totalsByMarket, valueItems, type PriceFile, type VaultItem } from "@/lib/vault";
 import { giveawayCall } from "@/components/giveaway/GiveawayEnter";
 import type { Me } from "@/components/giveaway/GiveawayPanel";
-import { BellArt, BoxesArt, ChevronArt, GiftArt, StarArt, UsersArt } from "./art";
+import { BellArt, BoxesArt, ChevronArt, GiftArt, StarArt } from "./art";
 
 // THE PROFILE PAGE (owner, 2026-11-22: "nice profile pages"). /account once signed in: who you are, then everything the account holds
 // on this site at a glance, each tile a door to its page: the collection's value today, the price alerts, the giveaway points (with
@@ -59,7 +59,6 @@ export function ProfileHub({ info }: { info: StoredPremium }) {
   const [items, setItems] = useState<VaultItem[]>([]);
   const [prices, setPrices] = useState<PriceFile | null>(null);
   const [busy, setBusy] = useState(false);
-  const [copied, setCopied] = useState(false);
   const giveawayOpen = !!S.giveaway?.open();
 
   useEffect(() => {
@@ -98,16 +97,6 @@ export function ProfileHub({ info }: { info: StoredPremium }) {
     setBusy(false);
     setGw({ s: "ok", v: m });
     trackPremium("profile_checkin", {});
-  }
-  async function copyInvite() {
-    if (!me?.inviteUrl) return;
-    try {
-      await navigator.clipboard.writeText(me.inviteUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      /* the link is on screen to copy by hand */
-    }
   }
 
   const steps = [
@@ -199,22 +188,11 @@ export function ProfileHub({ info }: { info: StoredPremium }) {
               <span className="rounded-full bg-open-soft px-3 py-1.5 text-sm font-semibold text-open">Checked in today ✓</span>
             )}
           </div>
-          {me.entered && me.inviteUrl && (
-            <div className="mt-4 rounded-xl bg-raised p-3">
-              <p className="flex items-center gap-2 text-sm font-semibold">
-                <UsersArt className="h-4 w-4 text-brand-strong" /> Invite a friend: 25 points each when they enter
-              </p>
-              <div className="mt-2 flex gap-2">
-                <input readOnly value={me.inviteUrl} aria-label="Your invite link" className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm" onFocus={(e) => e.currentTarget.select()} />
-                <button type="button" onClick={copyInvite} className="btn-ghost min-h-10 shrink-0">{copied ? "Copied ✓" : "Copy link"}</button>
-              </div>
-            </div>
-          )}
         </section>
       )}
 
       <CommunityNameCard token={info.t} />
-      <MemberRewards token={info.t} helps />
+      <MemberRewards token={info.t} helps giveawayLink={giveawayOpen && me?.entered ? me.inviteUrl : undefined} />
 
       {left > 0 && (
         <section className="card mt-4 p-5 sm:p-6" aria-labelledby="steps-h">
