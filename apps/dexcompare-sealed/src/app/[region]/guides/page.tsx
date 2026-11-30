@@ -8,6 +8,7 @@ import { GuideCard, GuideThumb, guideHref, setHref, typeHref } from "@/content/g
 import { guideThumbs } from "@/content/guides/thumbs";
 import { regionOrNotFound } from "@/lib/regions";
 import { PRODUCT_TYPES } from "@/lib/sealed-title";
+import { guidesIndexTitle, titleText } from "@/lib/hub-copy";
 import { jsonLd, pageMeta, regionAlternates } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
@@ -19,12 +20,16 @@ export const dynamic = "force-dynamic";
 
 export function generateMetadata({ params }: { params: { region: string } }): Metadata {
   const r = regionOrNotFound(params.region);
-  return pageMeta({
-    title: `Pokémon sealed buying guides for ${r.inName}`,
-    description: `Plain-English guides to buying Pokémon TCG sealed product in ${r.inName}: pack counts, booster box vs ETB vs bundle, pre-orders and more, with today’s prices.`,
-    path: `/${r.region}/guides`,
-    alternates: regionAlternates(r.region, "/guides"),
-  });
+  const title = guidesIndexTitle(r);
+  return {
+    ...pageMeta({
+      title: titleText(title),
+      description: `Plain-English guides to buying Pokémon TCG sealed product in ${r.inName}: pack counts, booster box vs ETB vs bundle, pre-orders and more, with today’s prices.`,
+      path: `/${r.region}/guides`,
+      alternates: regionAlternates(r.region, "/guides"),
+    }),
+    title,
+  };
 }
 
 export default async function GuidesIndex({ params }: { params: { region: string } }) {

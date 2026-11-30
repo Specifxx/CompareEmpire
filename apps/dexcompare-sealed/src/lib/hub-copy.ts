@@ -356,6 +356,19 @@ export function releasesTitle(
   return hubTitle(`Pokémon TCG release dates ${year} — upcoming sets & pre-orders (${r.inName})`);
 }
 
+/**
+ * The guides index title (Job D 2026-11-30, /nz/guides at position 29): names the questions the guides answer, not just
+ * "buying guides", and tags the region short name: "Pokémon Sealed Guides (NZ): Box vs ETB, Pack Counts & Prices".
+ */
+export function guidesIndexTitle(r: Pick<RegionInfo, "inName"> & Partial<Pick<RegionInfo, "short">>): HubTitle {
+  const options = [
+    `Pokémon sealed guides (${r.short ?? r.inName}): box vs ETB, pack counts & prices`,
+    `Pokémon sealed guides (${r.short ?? r.inName}): box vs ETB & pack counts`,
+    `Pokémon sealed buying guides for ${r.inName}`,
+  ];
+  return hubTitle(options.find((t) => t.length <= TITLE_MAX) ?? options[options.length - 1]);
+}
+
 /** The next set to release (the earliest one not out yet), or null when every announced set is out. */
 export function nextSet(now: Date = new Date()): PokemonSet | null {
   let next: PokemonSet | null = null;

@@ -27,6 +27,7 @@ import {
   storeIndexable,
   storesTitle,
   TITLE_MAX,
+  guidesIndexTitle,
   TITLE_SUFFIX,
   titleText,
   topStores,
@@ -154,6 +155,11 @@ test("the other hub titles: sets in order, release dates (the render's year) and
   assert.equal(renderedTitle(releasesTitle(REGIONS.nz, 2026, ff)), "Pokémon TCG release dates 2026: Flowing Fists out 6 Feb 2027 (NZ)");
   for (const r of REGION_LIST) assertTitleRule(releasesTitle(r, 2026, ff), r.region);
   assert.equal(titleText(releasesTitle(REGIONS.us, 2026, { name: "Pokémon Ascended Heroes Extra Long", releaseDate: "2027-02-06" })).includes("(US)"), false);
+});
+
+test("guides index title names the questions and tags the region", () => {
+  assert.equal(titleText(guidesIndexTitle(REGIONS.nz)), "Pokémon sealed guides (NZ): box vs ETB, pack counts & prices");
+  for (const r of REGION_LIST) assertTitleRule(guidesIndexTitle(r), r.region);
 });
 
 // ─── Set page copy ─────────────────────────────────────────────────────────────
