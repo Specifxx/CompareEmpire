@@ -2404,3 +2404,12 @@ and Lost Origin (44). Each is the shared set box guide (set-booster-box-price.ts
 pack, the set before it beside it, and the checks before buying. Titles name the choice ("… booster box price and best value").
 Rendered against today's files in the US and Australia (5.6k to 7.3k characters of live prices each, BANNED_COPY clean). Sets with
 no booster box (151, Prismatic Evolutions, Paldean Fates) need their own ETB-first shape, not this one.
+
+## 2026-11-30: the eBay import was cancelled, not failed, and nothing noticed
+
+The eBay import's scheduled runs on 28 and 29 Nov ended `cancelled` after two minutes. Cause: it shares the concurrency group
+`dexcompare-data` with the sealed import, and a group holds ONE pending run. GitHub started both scheduled runs hours late and in
+the same minute (about 17:08 UTC), so the sealed run replaced the pending eBay run. No code, quota or redirect problem (the
+2026-11-30 run succeeded). The freshness check watched only the sealed snapshot, so it never saw it. Fix: `dexcompare-freshness.yml`
+now also reads the last successful eBay run; over 26 hours old it starts the eBay import when neither import is running or queued,
+and fails red either way. The shared group stays, because both jobs load and save the same database snapshot.
