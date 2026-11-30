@@ -6307,6 +6307,17 @@
     ]
   },
   {
+    "key": "gamecorner",
+    "name": "Game Corner",
+    "base": "https://gamecorner.co.nz",
+    "market": "NZ",
+    "platform": "shopify",
+    "country": "NZ",
+    "collections": [
+      "pokemon"
+    ]
+  },
+  {
     "key": "gameroost",
     "name": "Game Roost",
     "base": "https://gameroost.co.nz",
@@ -6327,6 +6338,17 @@
     "collections": [
       "pokemon-tcg-sealed-packs",
       "pokemon-sealed-1"
+    ]
+  },
+  {
+    "key": "hobbycity",
+    "name": "Hobby City",
+    "base": "https://hobbycity.nz",
+    "market": "NZ",
+    "platform": "shopify",
+    "country": "NZ",
+    "collections": [
+      "pokemon"
     ]
   },
   {
@@ -6578,6 +6600,17 @@
     "key": "gameacademia",
     "name": "Game Academia Singapore",
     "base": "https://game-academia.myshopify.com",
+    "market": "SG",
+    "platform": "shopify",
+    "country": "SG",
+    "collections": [
+      "pokemon-trading-card-game"
+    ]
+  },
+  {
+    "key": "gameacademiasg",
+    "name": "Game Academia (main domain)",
+    "base": "https://game-academia.com",
     "market": "SG",
     "platform": "shopify",
     "country": "SG",
