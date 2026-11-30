@@ -1,0 +1,26 @@
+name: tmp probe two
+on:
+  push:
+    paths: [".github/workflows/tmp-probe-two.yml"]
+    branches: ["claude/**"]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="DexCompareBot/1.0 (+https://dexcompare.io)"
+          for h in cardworld.be collectorclash.com; do
+            echo "== $h"; curl -s -m 20 -A "$UA" -o /dev/null -w "robots %{http_code}\n" https://$h/robots.txt
+            curl -s -m 20 -A "$UA" -o /dev/null -w "root %{http_code} %{redirect_url}\n" https://$h/
+            curl -s -m 20 -A "$UA" -w "\nmeta %{http_code}\n" https://$h/meta.json | head -c 300
+            curl -s -m 20 -A "$UA" -w "\ncollections %{http_code}\n" "https://$h/collections.json?limit=250" | python3 -c "
+          import sys,json
+          t=sys.stdin.read(); b,_,c=t.rpartition('\ncollections ')
+          print('collections',c.strip())
+          try:
+            for x in json.loads(b)['collections']: print(x['handle'],x['products_count'])
+          except Exception as e: print('err',e,b[:200])"
+          done
+          for p in cardworld.be/collections/pokemon-booster-boxen-engels collectorclash.com/collections/pokemon; do
+            curl -s -m 20 -A "$UA" -w "\n$p %{http_code}\n" "https://$p/products.json?limit=3" | head -c 500; echo
+          done
