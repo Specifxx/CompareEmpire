@@ -25,6 +25,10 @@ import type { StoreConfig } from "./stores";
 
 export const TITLE_SUFFIX = ` | ${SITE_NAME}`;
 export const TITLE_MAX = 65;
+/** Set pages: the rendered title (suffix included when there is one) stays under this (Bill, 2026-11-30). */
+export const SET_TITLE_MAX = 60;
+/** Set pages: the meta description stays under this. */
+export const SET_DESCRIPTION_MAX = 155;
 
 /** A page title as Next's Metadata takes it: the plain string (the template adds the suffix) or `{ absolute }`. */
 export type HubTitle = string | { absolute: string };
@@ -76,12 +80,34 @@ export function releaseChip(set: Pick<PokemonSet, "code" | "releaseDate">, now: 
  */
 export function setTitle(set: PokemonSet, r: Pick<RegionInfo, "inName">, now: Date = new Date()): HubTitle {
   const name = withPokemon(set.name);
-  if (isPreorderSet(set.code, now)) {
-    const what = set.noBoosterBox ? "ETB & sealed" : "booster box & ETB";
-    return hubTitle(`${name} pre-orders: ${what} prices in ${r.inName} (out ${shortDate(set.releaseDate)})`);
+  const what = set.noBoosterBox ? "ETB & bundle" : "booster box & ETB";
+  // Decision-first wording (Bill, 2026-11-30, after the November core update): the cheapest price and where to buy, the way people
+  // ask it. Under 60 characters as the browser shows it: the longest variant that fits wins, so a long set name loses the region
+  // first, then the product words, and never runs on.
+  const ladder = isPreorderSet(set.code, now)
+    ? [
+        `${name} pre-order: best price, out ${shortDate(set.releaseDate)}`,
+        `${name} pre-order: where to buy & price`,
+        `${name} pre-order: where to buy`,
+        `${name} pre-order`,
+      ]
+    : [`${name}: cheapest ${what} in ${r.inName}`, `${name}: cheapest ${what}`, `${name}: best price & where to buy`, `${name}: where to buy`, name];
+  return fitTitle60(ladder);
+}
+
+/** The longest variant whose title, as rendered, stays within SET_TITLE_MAX: with the site suffix when it fits, without it when not. */
+export function fitTitle60(ladder: string[]): HubTitle {
+  for (const text of ladder) {
+    if (text.length + TITLE_SUFFIX.length <= SET_TITLE_MAX) return text;
+    if (text.length <= SET_TITLE_MAX) return { absolute: text };
   }
-  if (set.noBoosterBox) return hubTitle(`${name} ETB, bundle & sealed prices in ${r.inName}`);
-  return hubTitle(`${name} booster box, ETB & sealed prices in ${r.inName}`);
+  return { absolute: ladder[ladder.length - 1].slice(0, SET_TITLE_MAX) };
+}
+
+/** A set page's h1: the decision, not just the name. */
+export function setH1(set: PokemonSet, now: Date = new Date()): string {
+  const name = withPokemon(set.name);
+  return isPreorderSet(set.code, now) ? `${name} pre-orders: best price and where to buy` : `${name}: cheapest price and where to buy now`;
 }
 
 /** The cheapest pack across the types (the set page's "Cheapest way in"), or null when nothing open has a fixed pack count. */
@@ -98,18 +124,40 @@ export function lowestOpen(products: ProductCardData[]): number | null {
   return low;
 }
 
-/** '{n} products, {m} in stock; cheapest per pack: {type} at {money}; released {date}' — from the products the page loaded. */
+/** The product the set is bought for: its booster box, else its ETB, else its bundle, else the cheapest open product (priced only). */
+export function headlineProduct(products: ProductCardData[]): ProductCardData | null {
+  const open = products.filter((p) => cardOpen(p) && p.lowestPriceCents != null);
+  for (const label of ["Booster Box", "Elite Trainer Box", "Booster Bundle"]) {
+    const of = open.filter((p) => p.productType === label);
+    if (of.length) return of.reduce((a, b) => ((b.lowestPriceCents as number) < (a.lowestPriceCents as number) ? b : a));
+  }
+  return open.length ? open.reduce((a, b) => ((b.lowestPriceCents as number) < (a.lowestPriceCents as number) ? b : a)) : null;
+}
+
+const typeWord = (label: string) => ({ "Booster Box": "booster box", "Elite Trainer Box": "ETB", "Booster Bundle": "booster bundle" })[label] ?? label.toLowerCase();
+
+/**
+ * The meta description, under SET_DESCRIPTION_MAX: the cheapest price of the set's headline product, how many are in stock, and the
+ * release date, from the products loaded only. Pieces drop from the end until it fits.
+ */
 export function setDescription(set: PokemonSet, r: Pick<RegionInfo, "inName" | "market">, products: ProductCardData[], now: Date = new Date()): string {
   const pre = isPreorderSet(set.code, now);
   const name = withPokemon(set.name);
   const when = `${pre ? "out" : "released"} ${shortDate(set.releaseDate)}`;
   if (!products.length) return `${name} sealed prices in ${r.inName}: no store we track lists it yet; ${when}.`;
   const open = products.filter(cardOpen).length;
-  const parts = [`${plural(products.length, "product")}, ${open} ${pre ? "open for pre-order" : "in stock"} today`];
-  const way = cheapestWayIn(products);
-  if (way) parts.push(`cheapest per pack: ${way.p.productType} at ${money(way.perPack, r.market)} a pack`);
-  parts.push(when);
-  return `${name} sealed prices in ${r.inName}: ${parts.join("; ")}.`;
+  const head = headlineProduct(products);
+  const lead = head ? `${name} in ${r.inName}: cheapest ${typeWord(head.productType)} ${money(head.lowestPriceCents, r.market)}` : `${name} sealed prices in ${r.inName}: none in stock today`;
+  const count = `${open} of ${plural(products.length, "product")} ${pre ? "open for pre-order" : "in stock"}`;
+  const tail = "Is it worth it? Compare stores.";
+  const candidates = [
+    `${lead}; ${count}; ${when}. ${tail}`,
+    `${lead}; ${count}; ${when}.`,
+    `${lead}; ${open} in stock; ${when}.`,
+    `${lead}; ${when}.`,
+    `${lead}.`,
+  ];
+  return candidates.find((c) => c.length <= SET_DESCRIPTION_MAX) ?? `${lead}.`.slice(0, SET_DESCRIPTION_MAX);
 }
 
 /** "Elite Trainer Boxes, Booster Bundles and Collections & Boxes": the product types listed, in the site's type order. */

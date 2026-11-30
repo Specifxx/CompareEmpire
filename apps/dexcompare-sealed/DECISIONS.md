@@ -2358,3 +2358,27 @@ On phones the sale card (TcgSalePopup) is a sheet along the bottom at a high z-i
 ## 2026-11-30: guides index title names the questions (Job D, /nz/guides)
 
 /nz/guides sat at position 29 with 26 impressions. Its title read "Pokémon sealed buying guides for New Zealand", which says nothing a searcher is asking. `guidesIndexTitle` (lib/hub-copy.ts) now reads "Pokémon sealed guides (NZ): box vs ETB, pack counts & prices", dropping to shorter wordings when past 65 characters. H1, URL, description and indexing are unchanged. Read ~12 Dec in GSC: position and CTR of /*/guides.
+
+## 2026-11-30: Set pages answer the buying decision (owner, after the November core update)
+
+Google cut Dex visitors after the 2026 November core update, and Dex's set pages were price lists with a label on top. Changes on
+`/<region>/sets/<set>`, from data only (sets.ts, packs.ts, rrp.ts and the products the page loaded; nothing invented):
+
+- **Titles** follow the choice, not the product list: "Pokémon Surging Sparks: cheapest booster box & ETB in the US", pre-orders
+  "…pre-order: best price, out 6 Nov 2026". The longest variant that fits **60 characters as rendered** wins (`fitTitle60`, `SET_TITLE_MAX`);
+  all 71 sets in all regions are tested. The description names the headline product's cheapest price, stock and the date, under 155
+  (`SET_DESCRIPTION_MAX`). The H1 says "cheapest price and where to buy now" (`setH1`). Other hubs keep the 65-character rule.
+- **"Is <set> worth buying?" above the price table** (`lib/set-guide.ts`): what is in it (pack counts), the release date, "Retiring
+  soon?", the US list price, and a good price to pay (against list price in the US, against the middle price of the stores that stock
+  it elsewhere). "Retiring soon?" never claims a print run: the site cannot see one. A set under 18 months old says "Current set";
+  an older one says so and links the existing Older sets in stock page (`/<region>/out-of-print`).
+- **FAQ**: three to five real questions (cheapest, release date, what is in it, RRP or good price, out of print?) replace the generic
+  stock-count questions, with the FAQPage markup unchanged in mechanism (visible answers only). The "today's prices" summary fold stays.
+- **Linking**: the set links its series section on `/<region>/sets` (that page already lists every set of a series: it is the theme page;
+  no new URL scheme), the Older sets page, and three more sets of the same series nearest by date. A set with no priced product is a
+  404, never a page.
+- **One Premium line** under the price table (`SetPremiumTip`): non-members only, one benefit (a watch list and restock email), never a
+  popup, the prices stay free; GA4 event `premium_set_tip_click`. Trial length, price and gating are not touched (owner's call).
+
+Read ~14 Dec in Search Console: clicks, impressions and CTR of `/*/sets/*`, with the core-update recheck. `tests/set-guide.test.ts`,
+`tests/hubs.test.ts`.
