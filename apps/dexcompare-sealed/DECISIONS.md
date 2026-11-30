@@ -2436,3 +2436,22 @@ Pokémon cards people would buy. Dex earns most of the network's money and sells
   freshness workflow goes red when the file is over 3 days old or missing.
 - **Not done:** Generic series sets ("Scarlet & Violet", "Sword & Shield": TCGplayer files them as "Base Set") have no block. MTG Compare
   already has the equivalent (the set page's "Most valuable cards" tiles, 2026-11-17), so nothing changed there.
+
+## 2026-11-30 — A script with no ALPN (the 26 Nov TCGplayer click flood)
+
+Impact counted 43,552 TCGplayer clicks on 26 Nov and 25,462 on 27 Nov, against a normal 1-2k a day, and sales did not move.
+Most of the clicks came from the Dex, Rift, MTG and OP links. To TCGplayer, our conversion rate looks broken.
+
+**What the data showed.** Vercel's firewall, last 24 hours on 30 Nov:
+- Dex's `/go` had 46,700 requests. 32,600 of them came from ONE TLS fingerprint, JA4 `t13d131100_f57a46bbacb6_f50d94e863eb`, from Alibaba, Tencent and BytePlus clouds, under rotating Chrome User-Agents. Dex logged only ~350 `go_click` events that day, so none of those requests looked like a click on our page.
+- On MTG's `/out/tcgplayer` (861 requests), 60 came from our own `CompareEmpireAffiliateAudit` crawler. It is deliberately NOT a bot: the weekly gap audit checks that it gets the tag, and would fail red if we untagged it.
+
+The `00` at the end of the JA4's first part means the client offered no ALPN. No browser does that: every browser offers h2 or http/1.1.
+
+**The rule** (`lib/bot-click.ts`, `tests/bot-click-ja4.test.ts`): `looksLikeBot` is now also true for a request whose `x-vercel-ja4-digest` shows no ALPN AND either (a) carries no `Sec-Fetch-Mode` at all (a script, not a browser), or (b) has exactly the flood fingerprint above and lacks the signs of a click on our page (`Accept-Language` missing, or `Sec-Fetch-Site` not same-origin or same-site).
+
+No ALPN alone untags nobody: an office proxy that re-terminates TLS can drop ALPN for a real person, and that person's browser still sends fetch metadata. The owner's rule of 22 Nov, zero false negatives on people, holds: a person's own browser always offers ALPN, and a person behind such a proxy keeps the tag unless their request matches the flood fingerprint exactly AND arrives from off our pages. Without the digest header (dev, tests, another host) the rule does nothing.
+
+A bot is still sent on to the page it asked for, untagged, so Impact never counts it as our click.
+
+**Not done here.** A Mac "Chrome/150" crawler on hosting networks (Datacamp, Web2Objects, EGIHosting) offers ALPN h2 and made 462 of MTG's 861 `/out/tcgplayer` requests. It still passes, because nothing it sends proves it is not a person. Read the firewall again on 4 Dec before adding a rule for it.
