@@ -83,10 +83,17 @@ export function applyLinkArm(el: Element | null): LinkArm | null {
     const arm = linkArm();
     if (!arm) return null;
     const orig = el.dataset.ebayOrig ?? el.href;
-    const next = armHref(orig, arm);
+    // The page links to our /go (no raw affiliate URL in the HTML): the arm rewrites the destination INSIDE it, so the server still
+    // follows the person on to eBay (and a bot to the plain page).
+    const go = new URL(orig, location.href);
+    const wrapped = go.pathname === "/go" && go.searchParams.get("s") === "ebay";
+    const next = armHref(wrapped ? (go.searchParams.get("u") ?? "") : orig, arm);
     if (!next) return null;
     el.dataset.ebayOrig = orig;
-    el.href = next;
+    if (wrapped) {
+      go.searchParams.set("u", next);
+      el.href = go.toString();
+    } else el.href = next;
     return arm;
   } catch {
     return null;

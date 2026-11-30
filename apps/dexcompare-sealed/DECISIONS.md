@@ -2421,5 +2421,9 @@ Accept-Language** (`untagReason`), and the crawler list gained `anthropic`, `scr
 Never a 403: a person this misjudges still reaches the shop and costs us only the commission, which is the safe side of the trade (it reverses the
 2026-11-22 line that a missing Accept-Language stays tagged; that line protected the sale, this one protects the network's click count, and the
 owner chose it). Still tagged, on purpose: a missing Sec-Fetch-* (iOS before 16.4, in-app browsers) and a Sec-Fetch-Site of `none` or `cross-site`
-(a pasted link, Discord, an email). Not done here: eBay, Amazon and Awin links that sit directly in a page's HTML on sites without a redirect for them
-(see the pull request).
+(a pasted link, Discord, an email). Second step, same day (owner: no raw affiliate URL left in the HTML): eBay, Amazon and Awin links, which used to sit in the page as the tagged
+URL, now go through `/go` too (`networkGoHref` in `lib/click-events.ts`, called by `OutboundLink`, `AmazonLink`, `ReturnNudge`, `FeaturedAds` and the
+basket view; `goAllowed` accepts the stores `ebay`, `amazon` and `awin` for their own hosts only, so `/go` is still not an open redirect). The tagged URL
+is the `u` parameter, so the page's own data is unchanged and the phone eBay link A/B (`ebay-link-arm.ts`) rewrites `u` inside the `/go` href and keeps
+working. Two new placements, `return-nudge` and `featured-ad`, name those links. Still raw on purpose: emails and the public JSON/alert feed are not
+touched, and a bot that sends full browser headers from our own pages still passes the header test (a Vercel Firewall rate limit is the next layer).

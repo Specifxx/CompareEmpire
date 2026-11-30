@@ -1,6 +1,6 @@
 // The /go redirect's checks (src/app/go/route.ts): server only (it reads the store registry). Pure; tests/click-events.test.ts.
 // lib/click-events.ts builds the URL (goHref) and says why /go exists.
-import { PLACEMENTS, TCGPLAYER_KEY, type Placement } from "./affiliate";
+import { isEbayHost, PLACEMENTS, TCGPLAYER_KEY, type Placement } from "./affiliate";
 import { ANALYTICS_PROPS, pageTypeOfPlacement, type AnalyticsEvent, type GoParams } from "./click-events";
 import { tagHref } from "./paid-visit";
 import { isRegion } from "./regions";
@@ -22,6 +22,11 @@ const TCGPLAYER_HOSTS = ["tcgplayer.com", "partner.tcgplayer.com"];
 export function goAllowed(store: string, dest: string): boolean {
   const h = host(dest);
   if (!h) return false;
+  // The affiliate networks' own links (owner, 2026-11-30: none sits in a page as a raw URL): the store key names the network and the
+  // host must be that network's. The URL is already tagged where the page built it; a bot gets it stripped (route.ts).
+  if (store === "ebay") return isEbayHost(h);
+  if (store === "amazon") return /(?:^|\.)amazon\.(?:com|com\.au|co\.uk|ca|de)$/.test(h);
+  if (store === "awin") return /(?:^|\.)awin1\.com$/.test(h);
   if (store === TCGPLAYER_KEY) return TCGPLAYER_HOSTS.some((t) => h === t || h.endsWith(`.${t}`));
   const s = STORE_BY_KEY.get(store);
   const b = s ? host(s.base) : null;

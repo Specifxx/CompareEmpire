@@ -1,4 +1,5 @@
 "use client";
+import { networkGoHref } from "@/lib/click-events";
 
 // The paid featured listings (lib/featured-ads.ts): a labelled box on the region home, drawn in the browser from RiftCompare's
 // feed once the page has loaded. Nothing shows (and no space is reserved) while there are none. Never a price row, never ranked,
@@ -43,7 +44,7 @@ export function FeaturedAds({ region, className = "" }: { region: string; classN
                 <span className="text-muted">{a.price ? " · " : ""}on {hostOf(a.url)}</span>
               </p>
             </div>
-            <a href={a.url} target="_blank" rel="sponsored nofollow noopener noreferrer" className="btn-ad shrink-0">
+            <a href={networkGoHref(a.url, "featured-ad")} target="_blank" rel="sponsored nofollow noopener noreferrer" className="btn-ad shrink-0">
               View listing
             </a>
           </div>

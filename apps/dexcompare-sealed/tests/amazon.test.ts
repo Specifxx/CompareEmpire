@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { plainGo } from "./helpers/plain-go";
 import {
   AMAZON_ASSOCIATE_STATEMENT,
   AMAZON_AU_DEFAULT_TAG,
@@ -35,7 +36,7 @@ function render(el: React.ReactElement): string {
   const err = console.error;
   console.error = () => {};
   try {
-    return renderToStaticMarkup(el);
+    return plainGo(renderToStaticMarkup(el));
   } finally {
     console.error = err;
   }

@@ -8,7 +8,7 @@ import { ebayPopClick } from "@/lib/ebay-pop";
 import { applyLinkArm } from "@/lib/ebay-link-arm";
 import { mktOrderClick } from "@/lib/mkt-order";
 import { rtClick, useRowsTest } from "@/lib/rows-test-client";
-import { buyEvents, goHref, type BuyItem } from "@/lib/click-events";
+import { buyEvents, goHref, networkGoHref, type BuyItem } from "@/lib/click-events";
 import { campaignEvent, readCampaign } from "@/lib/campaign";
 import type { Region } from "@/lib/regions";
 
@@ -90,7 +90,8 @@ export function OutboundLink({
       /* analytics must never get in the way of the link */
     }
   }
-  const to = go ? goHref({ dest: href, store: go.store, region: go.region, placement, product: item?.product, priceCents: item?.priceCents, position: item?.position }) : href;
+  // A store or TCGplayer offer (`go`) and every other eBay, Amazon, TCGplayer or Awin link go through /go: no raw affiliate URL in the page.
+  const to = go ? goHref({ dest: href, store: go.store, region: go.region, placement, product: item?.product, priceCents: item?.priceCents, position: item?.position }) : networkGoHref(href, placement);
   return (
     <a
       href={to}

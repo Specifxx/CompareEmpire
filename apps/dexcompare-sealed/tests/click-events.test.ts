@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buyEvents, goHref, pageTypeOf, regionOfPath, regionSwitchEvent, searchEvent } from "../src/lib/click-events";
+import { buyEvents, goHref, networkGoHref, pageTypeOf, regionOfPath, regionSwitchEvent, searchEvent } from "../src/lib/click-events";
 import { goAllowed, goEvent, parseGo } from "../src/lib/go";
 import { STORES } from "../src/lib/stores";
 
@@ -140,4 +140,18 @@ test("/go (owner, 2026-11-30): HEAD, no Accept-Language, no User-Agent and crawl
   const head = HEAD(new Request(url, { method: "HEAD", headers: human }));
   assert.equal(head.headers.get("location"), page);
   assert.equal(GET(new Request("https://dexcompare.io/go?u=https%3A%2F%2Fevil.example%2F&s=tcgplayer&r=us&pl=product-best", { headers: human })).status, 400);
+});
+
+test("networkGoHref: an eBay, Amazon or Awin link becomes /go with the tagged URL inside; /go accepts it for its own host only", () => {
+  const ebay = "https://www.ebay.com/sch/i.html?_nkw=booster&campid=5339155912&customid=dex-us-product-best";
+  const href = networkGoHref(ebay, "product-best");
+  assert.ok(href.startsWith("/go?"), href);
+  assert.ok(!href.includes("campid=5339155912&"), "the tag is encoded inside u, not a page parameter");
+  const q = new URL(href, "https://x.test").searchParams;
+  assert.equal(q.get("s"), "ebay");
+  assert.equal(q.get("u"), ebay);
+  assert.ok(goAllowed("ebay", ebay));
+  assert.ok(!goAllowed("ebay", "https://evil.example/?x=ebay.com"));
+  assert.ok(!goAllowed("amazon", ebay));
+  assert.equal(networkGoHref("https://shop.example/a", "product-best"), "https://shop.example/a", "a store link is not wrapped here");
 });
