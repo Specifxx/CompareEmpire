@@ -6307,6 +6307,17 @@
     ]
   },
   {
+    "key": "gamecorner",
+    "name": "Game Corner",
+    "base": "https://gamecorner.co.nz",
+    "market": "NZ",
+    "platform": "shopify",
+    "country": "NZ",
+    "collections": [
+      "pokemon"
+    ]
+  },
+  {
     "key": "gameroost",
     "name": "Game Roost",
     "base": "https://gameroost.co.nz",
@@ -6327,6 +6338,17 @@
     "collections": [
       "pokemon-tcg-sealed-packs",
       "pokemon-sealed-1"
+    ]
+  },
+  {
+    "key": "hobbycity",
+    "name": "Hobby City",
+    "base": "https://hobbycity.nz",
+    "market": "NZ",
+    "platform": "shopify",
+    "country": "NZ",
+    "collections": [
+      "pokemon"
     ]
   },
   {

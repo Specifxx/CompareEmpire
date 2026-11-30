@@ -1,0 +1,110 @@
+[
+ {
+  "name": "Cards Citadel",
+  "base": "https://cardscitadel.com",
+  "market": "SG",
+  "country": "SG"
+ },
+ {
+  "name": "Fyendal Hobby",
+  "base": "https://fyendalhobby.com",
+  "market": "SG",
+  "country": "SG"
+ },
+ {
+  "name": "Hideyoshi TCG",
+  "base": "https://hideyoshitcg.com",
+  "market": "SG",
+  "country": "SG"
+ },
+ {
+  "name": "Hideout",
+  "base": "https://hideoutcg.com",
+  "market": "SG",
+  "country": "SG"
+ },
+ {
+  "name": "OBO Collectibles",
+  "base": "https://obocollectibles.com",
+  "market": "SG",
+  "country": "SG"
+ },
+ {
+  "name": "Team Board Game",
+  "base": "https://teamboardgame.com",
+  "market": "SG",
+  "country": "SG"
+ },
+ {
+  "name": "4elements",
+  "base": "https://4elements.sg",
+  "market": "SG",
+  "country": "SG"
+ },
+ {
+  "name": "Mana Pro",
+  "base": "https://sg-manapro.com",
+  "market": "SG",
+  "country": "SG"
+ },
+ {
+  "name": "Card Arena",
+  "base": "https://cardarena.sg",
+  "market": "SG",
+  "country": "SG"
+ },
+ {
+  "name": "Challenger",
+  "base": "https://online.challenger.sg",
+  "market": "SG",
+  "country": "SG"
+ },
+ {
+  "name": "Pushas",
+  "base": "https://pushas.com",
+  "market": "SG",
+  "country": "SG"
+ },
+ {
+  "name": "Game Academia (main domain)",
+  "base": "https://game-academia.com",
+  "market": "SG",
+  "country": "SG"
+ },
+ {
+  "name": "Card Merchant Nelson",
+  "base": "https://cardmerchantnelson.co.nz",
+  "market": "NZ",
+  "country": "NZ"
+ },
+ {
+  "name": "Game Corner",
+  "base": "https://gamecorner.co.nz",
+  "market": "NZ",
+  "country": "NZ"
+ },
+ {
+  "name": "Hobby City",
+  "base": "https://hobbycity.nz",
+  "market": "NZ",
+  "country": "NZ"
+ },
+ {
+  "name": "Ironhorse Hobbies",
+  "base": "https://ironhorsehobbies.co.nz",
+  "market": "NZ",
+  "country": "NZ"
+ },
+ {
+  "name": "Kapiti Hobbies",
+  "base": "https://kapitihobbies.com",
+  "market": "NZ",
+  "country": "NZ"
+ },
+ {
+  "name": "JB Hi-Fi NZ",
+  "base": "https://www.jbhifi.co.nz",
+  "market": "NZ",
+  "country": "NZ"
+ }
+]

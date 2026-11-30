@@ -1,0 +1,1137 @@
+[
+ {
+  "key": "hideyoshitcg",
+  "name": "Hideyoshi TCG",
+  "base": "https://hideyoshitcg.com",
+  "market": "SG",
+  "platform": "shopify",
+  "currency": "SGD",
+  "currencyOk": true,
+  "country": "SG",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon-sealed",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {},
+  "samples": [],
+  "error": null,
+  "ms": 1939
+ },
+ {
+  "key": "4elements",
+  "name": "4elements",
+  "base": "https://4elements.sg",
+  "market": "SG",
+  "platform": "shopify",
+  "currency": "SGD",
+  "currencyOk": true,
+  "country": "SG",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "booster-pack",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {},
+  "samples": [],
+  "error": null,
+  "ms": 2356
+ },
+ {
+  "key": "obocollectibles",
+  "name": "OBO Collectibles",
+  "base": "https://obocollectibles.com",
+  "market": "SG",
+  "platform": "shopify",
+  "currency": "SGD",
+  "currencyOk": true,
+  "country": "SG",
+  "collections": [
+   "pokemon"
+  ],
+  "sealedProducts": 2,
+  "inStock": 2,
+  "allFound": 2,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 2,
+    "accepted": 2
+   },
+   {
+    "handle": "sealed-product",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pre-orders",
+    "ok": true,
+    "products": 1,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-jap",
+    "ok": true,
+    "products": 1,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-eng",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "not-pokemon": 1,
+   "unclassified": 1
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "ST04"
+   }
+  ],
+  "error": null,
+  "ms": 3007
+ },
+ {
+  "key": "cardscitadel",
+  "name": "Cards Citadel",
+  "base": "https://cardscitadel.com",
+  "market": "SG",
+  "platform": "shopify",
+  "currency": "SGD",
+  "currencyOk": true,
+  "country": "SG",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 3,
+    "accepted": 0
+   },
+   {
+    "handle": "new-arrivals",
+    "ok": true,
+    "products": 750,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "unclassified": 3,
+   "not-pokemon": 749,
+   "multiple": 1
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "Rapid Strike Urshifu Vmax"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Single Strike Urshifu Vmax"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Reshiram & Charizard - GX"
+   }
+  ],
+  "error": null,
+  "ms": 4452
+ },
+ {
+  "key": "sgmanapro",
+  "name": "Mana Pro",
+  "base": "https://sg-manapro.com",
+  "market": "SG",
+  "platform": "shopify",
+  "currency": "SGD",
+  "currencyOk": true,
+  "country": "SG",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon-booster-box",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "booster-boxes",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "sealed-products",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "preorders",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "new-arrivals",
+    "ok": true,
+    "products": 750,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "not-sealed": 481,
+   "not-pokemon": 178,
+   "foreign": 91
+  },
+  "samples": [],
+  "error": null,
+  "ms": 4489
+ },
+ {
+  "key": "hideoutcg",
+  "name": "Hideout",
+  "base": "https://hideoutcg.com",
+  "market": "SG",
+  "platform": "shopify",
+  "currency": "SGD",
+  "currencyOk": true,
+  "country": "SG",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon-sealed",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-sealed-products",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-tcg",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "sealed",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pre-orders",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "preorders",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "booster-boxes",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {},
+  "samples": [],
+  "error": null,
+  "ms": 4749
+ },
+ {
+  "key": "pushas",
+  "name": "Pushas",
+  "base": "https://pushas.com",
+  "market": "SG",
+  "platform": "shopify",
+  "currency": "AUD",
+  "currencyOk": false,
+  "country": "SG",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [],
+  "rejections": {},
+  "samples": [],
+  "error": "charges AUD, market SG is SGD",
+  "ms": 2131
+ },
+ {
+  "key": "fyendalhobby",
+  "name": "Fyendal Hobby",
+  "base": "https://fyendalhobby.com",
+  "market": "SG",
+  "platform": "shopify",
+  "currency": "SGD",
+  "currencyOk": true,
+  "country": "SG",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "booster-box",
+    "ok": true,
+    "products": 36,
+    "accepted": 0
+   },
+   {
+    "handle": "sealed-products",
+    "ok": true,
+    "products": 245,
+    "accepted": 0
+   },
+   {
+    "handle": "new-arrivals",
+    "ok": true,
+    "products": 70,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-1",
+    "ok": true,
+    "products": 96,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "not-pokemon": 337,
+   "foreign": 29,
+   "accessory": 11,
+   "not-sealed": 12,
+   "unclassified": 58
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "[Rotary] Pinsir CBB4C-0304/07"
+   },
+   {
+    "reason": "unclassified",
+    "title": "[Poke Ball Holo] Infernape CBB4C-0902/07"
+   },
+   {
+    "reason": "unclassified",
+    "title": "[Poke Ball Holo] Relicanth CBB4C-0702/07"
+   },
+   {
+    "reason": "unclassified",
+    "title": "[Stars] Grotle CBB4C-0803/07"
+   },
+   {
+    "reason": "unclassified",
+    "title": "[Poke Ball Holo] Grotle CBB4C-0802/07"
+   },
+   {
+    "reason": "unclassified",
+    "title": "[Poke Ball Holo] Mudsdale CBB4C-2302/07"
+   },
+   {
+    "reason": "unclassified",
+    "title": "[Rotary] Annihilape CBB3C-1804/07"
+   },
+   {
+    "reason": "unclassified",
+    "title": "[Stars] Annihilape CBB3C-1803/07"
+   },
+   {
+    "reason": "unclassified",
+    "title": "[Poke Ball Holo] Annihilape CBB3C-1802/07"
+   },
+   {
+    "reason": "unclassified",
+    "title": "[Rotary] Absol CBB3C-0804/07"
+   },
+   {
+    "reason": "unclassified",
+    "title": "[Stars] Absol CBB3C-0803/07"
+   },
+   {
+    "reason": "unclassified",
+    "title": "[Poke Ball Holo] Absol CBB3C-0802/07"
+   }
+  ],
+  "error": null,
+  "ms": 5189
+ },
+ {
+  "key": "cardarena",
+  "name": "Card Arena",
+  "base": "https://cardarena.sg",
+  "market": "SG",
+  "platform": "shopify",
+  "currency": "SGD",
+  "currencyOk": true,
+  "country": "SG",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon-sealed",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-sealed-products",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-tcg",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "sealed",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pre-orders",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "preorders",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "booster-boxes",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {},
+  "samples": [],
+  "error": null,
+  "ms": 4058
+ },
+ {
+  "key": "onlinesg",
+  "name": "Challenger",
+  "base": "https://online.challenger.sg",
+  "market": "SG",
+  "platform": "shopify",
+  "currency": "SGD",
+  "currencyOk": true,
+  "country": "SG",
+  "collections": [
+   "pokemon"
+  ],
+  "sealedProducts": 1,
+  "inStock": 0,
+  "allFound": 1,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 10,
+    "accepted": 1
+   },
+   {
+    "handle": "pre-order",
+    "ok": true,
+    "products": 43,
+    "accepted": 0
+   },
+   {
+    "handle": "new-release",
+    "ok": true,
+    "products": 102,
+    "accepted": 0
+   },
+   {
+    "handle": "new-arrivals",
+    "ok": true,
+    "products": 43,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "accessory": 17,
+   "not-sealed": 6,
+   "not-pokemon": 171,
+   "multiple": 3
+  },
+  "samples": [],
+  "error": null,
+  "ms": 3969
+ },
+ {
+  "key": "cardmerchantnelson",
+  "name": "Card Merchant Nelson",
+  "base": "https://cardmerchantnelson.co.nz",
+  "market": "NZ",
+  "platform": "shopify",
+  "currency": "NZD",
+  "currencyOk": true,
+  "country": "NZ",
+  "collections": [
+   "pokemon-collection"
+  ],
+  "sealedProducts": 2,
+  "inStock": 2,
+  "allFound": 2,
+  "read": [
+   {
+    "handle": "pokemon-sealed-product",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pre-orders",
+    "ok": true,
+    "products": 2,
+    "accepted": 0
+   },
+   {
+    "handle": "preorder-ygo",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pre-orders-fab",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-collection",
+    "ok": true,
+    "products": 2,
+    "accepted": 2
+   },
+   {
+    "handle": "pre-orders-pokemon",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "not-pokemon": 2
+  },
+  "samples": [],
+  "error": null,
+  "ms": 3479
+ },
+ {
+  "key": "gamecorner",
+  "name": "Game Corner",
+  "base": "https://gamecorner.co.nz",
+  "market": "NZ",
+  "platform": "shopify",
+  "currency": "NZD",
+  "currencyOk": true,
+  "country": "NZ",
+  "collections": [
+   "pokemon"
+  ],
+  "sealedProducts": 45,
+  "inStock": 2,
+  "allFound": 45,
+  "read": [
+   {
+    "handle": "1-member-pokemon-booster-box",
+    "ok": true,
+    "products": 7,
+    "accepted": 6
+   },
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 47,
+    "accepted": 45
+   },
+   {
+    "handle": "pre-orders",
+    "ok": true,
+    "products": 2,
+    "accepted": 0
+   },
+   {
+    "handle": "pkmn-s-v",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pkmn-s-v-6",
+    "ok": true,
+    "products": 1,
+    "accepted": 1
+   },
+   {
+    "handle": "pkmn-s-v-5",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pkmn-s-v-4",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pkmn-s-v-3",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "unclassified": 2,
+   "multiple": 1,
+   "not-pokemon": 2
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "Pokémon TCG Mega Evolution Enhanced Booster Box"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon TCG Mega Evolution Enhanced Booster Box"
+   }
+  ],
+  "error": null,
+  "ms": 4354
+ },
+ {
+  "key": "ironhorsehobbies",
+  "name": "Ironhorse Hobbies",
+  "base": "https://ironhorsehobbies.co.nz",
+  "market": "NZ",
+  "platform": "shopify",
+  "currency": "NZD",
+  "currencyOk": true,
+  "country": "NZ",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pre-orders",
+    "ok": true,
+    "products": 2,
+    "accepted": 0
+   },
+   {
+    "handle": "preorder-ija",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pre-order-aos",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pre-orders-sm",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pre-order-crux",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pre-order-gobbo",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pre-order-horus",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pre-order-units",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "not-pokemon": 2
+  },
+  "samples": [],
+  "error": null,
+  "ms": 4223
+ },
+ {
+  "key": "hobbycity",
+  "name": "Hobby City",
+  "base": "https://hobbycity.nz",
+  "market": "NZ",
+  "platform": "shopify",
+  "currency": "NZD",
+  "currencyOk": true,
+  "country": "NZ",
+  "collections": [
+   "pokemon"
+  ],
+  "sealedProducts": 3,
+  "inStock": 3,
+  "allFound": 3,
+  "read": [
+   {
+    "handle": "pokemon-sealed",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-sealed-products",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 120,
+    "accepted": 3
+   },
+   {
+    "handle": "pokemon-tcg",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "sealed",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pre-orders",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "preorders",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "booster-boxes",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "accessory": 110,
+   "unclassified": 6,
+   "no-set": 1
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "Pokemon Adults Pokemon 72150 72150"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokemon Trainer Expert - Z1125155"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokemon Adults Pokemon 72160 72160"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokemon Adults Pokemon 72154 72154"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokemon Adults Pokemon 72168 72168"
+   },
+   {
+    "reason": "no-set",
+    "title": "EVORETRO Pokemon Booster Box Protective Case w/ Sliding Lid - 7573"
+   },
+   {
+    "reason": "unclassified",
+    "title": "AAA Merchandise Pokemon Christmas Jumper (Size XXXXL) Apparel - 1128559"
+   }
+  ],
+  "error": null,
+  "ms": 4285
+ },
+ {
+  "key": "gameacademiasg",
+  "name": "Game Academia (main domain)",
+  "base": "https://game-academia.com",
+  "market": "SG",
+  "platform": "shopify",
+  "currency": "SGD",
+  "currencyOk": true,
+  "country": "SG",
+  "collections": [
+   "pokemon-trading-card-game"
+  ],
+  "sealedProducts": 502,
+  "inStock": 11,
+  "allFound": 502,
+  "read": [
+   {
+    "handle": "pokemon-tcg-tin-set",
+    "ok": true,
+    "products": 98,
+    "accepted": 96
+   },
+   {
+    "handle": "pokemon-tcg-booster-box",
+    "ok": true,
+    "products": 59,
+    "accepted": 57
+   },
+   {
+    "handle": "pokemon-ocg-booster-boxes",
+    "ok": true,
+    "products": 37,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-tcg-elite-trainer-box",
+    "ok": true,
+    "products": 62,
+    "accepted": 51
+   },
+   {
+    "handle": "pokemon-tcg-blister-collection",
+    "ok": true,
+    "products": 51,
+    "accepted": 50
+   },
+   {
+    "handle": "pokemon-trading-card-game",
+    "ok": true,
+    "products": 523,
+    "accepted": 502
+   },
+   {
+    "handle": "tcg-pre-order-catalog",
+    "ok": true,
+    "products": 21,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-tcg-theme-deck",
+    "ok": true,
+    "products": 26,
+    "accepted": 26
+   }
+  ],
+  "rejections": {
+   "unclassified": 10,
+   "no-set": 28,
+   "foreign": 27,
+   "vague": 7,
+   "accessory": 1,
+   "multiple": 2,
+   "not-pokemon": 20
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "Pokémon TCG: 30th Celebrations Mini Tin Display"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon TCG: Trick or Trade - BOOster Bundle (2023)"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon TCG: [ME01] Mega Evolution 18-Pack Booster Box"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon TCG: [ME01] Mega Evolution 36-Pack Booster Box"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon OCG: [S12] Sword & Shield - Paradigm Trigger Booster Box"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon OCG: [S11] Sword & Shield - Lost Abyss Booster Box"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon OCG: [S9] Sword & Shield - Star Birth Booster Box"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon OCG: [S8] Sword & Shield - Fusion Arts Booster Box"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon OCG: [S4] Sword & Shield - Shocking Volt Tackle Booster Box"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon OCG: [S3] Sword & Shield - Infinity Zone Booster Box"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon OCG: [S2] Sword & Shield - Rebellious Clash Booster Box"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon OCG: [SM12] Sun & Moon - Alter Genesis Booster Box"
+   }
+  ],
+  "error": null,
+  "ms": 5556
+ },
+ {
+  "key": "kapitihobbies",
+  "name": "Kapiti Hobbies",
+  "base": "https://kapitihobbies.com",
+  "market": "NZ",
+  "platform": "shopify",
+  "currency": "NZD",
+  "currencyOk": true,
+  "country": "NZ",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon-sealed",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-sealed-products",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-tcg",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "sealed",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pre-orders",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "preorders",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "booster-boxes",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {},
+  "samples": [],
+  "error": null,
+  "ms": 4354
+ },
+ {
+  "key": "teamboardgame",
+  "name": "Team Board Game",
+  "base": "https://teamboardgame.com",
+  "market": "SG",
+  "platform": "woocommerce",
+  "currency": "SGD",
+  "currencyOk": true,
+  "country": "SG",
+  "collections": [
+   "search:pokemon"
+  ],
+  "sealedProducts": 1,
+  "inStock": 0,
+  "allFound": 1,
+  "read": [
+   {
+    "handle": "search:pokemon",
+    "ok": true,
+    "products": 9,
+    "accepted": 1
+   }
+  ],
+  "rejections": {
+   "unclassified": 1,
+   "accessory": 7
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "Pokémon GOITA"
+   }
+  ],
+  "error": null,
+  "ms": 13523
+ },
+ {
+  "key": "jbhifi",
+  "name": "JB Hi-Fi NZ",
+  "base": "https://www.jbhifi.co.nz",
+  "market": "NZ",
+  "platform": "shopify",
+  "currency": "NZD",
+  "currencyOk": true,
+  "country": "NZ",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pre-orders",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "powera-pokemon-day",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-legends-z-a",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-stellar-crown",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-tcg-shrouded-fable",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "tonies-pokemon_4yw7k3xsl77fj5orwcrw3f",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-trading-cards_4fdnuhmwlhppfdu8dw9ja2",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-tcg-scarlet-and-violet-8-surging-sparks",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {},
+  "samples": [],
+  "error": null,
+  "ms": 7363
+ }
+]
