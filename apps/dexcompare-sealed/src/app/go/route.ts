@@ -1,5 +1,5 @@
 import { track } from "@vercel/analytics/server";
-import { looksLikeBot, suspectClick, untaggedDest } from "@/lib/bot-click";
+import { logClickVerdict, stripAffiliateParams, suspectClick, untagReason, untaggedDest } from "@/lib/bot-click";
 import { goEvent, parseGo, withVisitMark } from "@/lib/go";
 
 // The first-party click redirect (lib/click-events.ts goHref, lib/go.ts): a store or TCGplayer offer's button is /go?u=…&s=…, which
@@ -30,9 +30,12 @@ export function GET(req: Request): Response {
     });
   }
   const [name, props] = goEvent(p);
-  // Bots and link previewers follow links too: count only what a browser asked for (lib/bot-click.ts). A bot is still
-  // sent on, but unrecorded, and to TCGplayer's own page rather than through our affiliate link.
-  if (looksLikeBot(req.headers)) return new Response(null, { status: 302, headers: { ...HEADERS, Location: untaggedDest(p.dest) } });
+  // Bots and link previewers follow links too: count only what a browser asked for (lib/bot-click.ts). A HEAD probe, a request with
+  // no User-Agent or Accept-Language, or a declared crawler is still sent on, but unrecorded, and to the merchant's own page rather
+  // than through our affiliate link (owner, 2026-11-30). Never a 403: a person this misjudges still reaches the store.
+  const why = untagReason(req);
+  logClickVerdict("go", why, new URL(p.dest).hostname);
+  if (why) return new Response(null, { status: 302, headers: { ...HEADERS, Location: stripAffiliateParams(untaggedDest(p.dest)) } });
   // A suspect click (no fetch metadata, opened from outside our pages) is still a tagged link (owner, 2026-11-22: never untag a
   // real person); it only stays out of the server-side event. The browser's buy_click still counts it.
   if (!suspectClick(req.headers)) {
@@ -41,4 +44,9 @@ export function GET(req: Request): Response {
   }
   // A paid-ad or creator visit's marker (ad=) goes into the affiliate sub-id so the sale can be traced (lib/go.ts).
   return new Response(null, { status: 302, headers: { ...HEADERS, Location: withVisitMark(p.dest, url.searchParams.get("ad")) } });
+}
+
+// HEAD is answered like GET but always untagged (untagReason), so a link checker never reaches a network.
+export function HEAD(req: Request): Response {
+  return GET(req);
 }

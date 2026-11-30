@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { plainGo } from "./helpers/plain-go";
 import { PreorderMarketplaces } from "../src/components/Marketplaces";
 import { OfferTable } from "../src/components/OfferTable";
 import { PLACEMENTS } from "../src/lib/affiliate";
@@ -240,7 +241,7 @@ const quiet = (el: React.ReactElement) => {
   const err = console.error;
   console.error = () => {};
   try {
-    return renderToStaticMarkup(el);
+    return plainGo(renderToStaticMarkup(el));
   } finally {
     console.error = err;
   }

@@ -109,6 +109,32 @@ export function goHref(p: GoParams): string {
   return `/go?${q.toString()}`;
 }
 
+/** The network a tagged outbound URL belongs to ("ebay", "amazon", "tcgplayer", "awin"), or null for a store's own link. */
+export function networkOf(href: string): "ebay" | "amazon" | "tcgplayer" | "awin" | null {
+  let h: string;
+  try {
+    h = new URL(href).hostname.toLowerCase().replace(/^www\./, "");
+  } catch {
+    return null;
+  }
+  if (/(?:^|\.)ebay\.(?:com|com\.au|co\.uk|ca|de|fr|it|es|ie|nl|at|ch|com\.sg|us)$/.test(h)) return "ebay";
+  if (/(?:^|\.)amazon\.(?:com|com\.au|co\.uk|ca|de)$/.test(h)) return "amazon";
+  if (h === "partner.tcgplayer.com" || h === "tcgplayer.com" || h.endsWith(".tcgplayer.com")) return "tcgplayer";
+  if (/(?:^|\.)awin1\.com$/.test(h)) return "awin";
+  return null;
+}
+
+/**
+ * What a page renders for an eBay, Amazon, TCGplayer or Awin link (owner, 2026-11-30: no raw affiliate URL in the HTML): our /go with
+ * the tagged URL inside, which a person follows tagged and a bot untagged (src/app/go/route.ts). Any other href comes back as it is.
+ * The region is only the server event's label; the destination is the page's own, unchanged.
+ */
+export function networkGoHref(href: string, placement: Placement, region: Region = "us"): string {
+  const store = networkOf(href);
+  if (!store) return href;
+  return goHref({ dest: href, store, region, placement });
+}
+
 /** The page a placement sits on (the server has no pathname: a placement names its page). */
 export function pageTypeOfPlacement(placement: string): string {
   if (placement.startsWith("product")) return "product";

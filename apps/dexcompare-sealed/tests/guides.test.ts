@@ -8,6 +8,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { plainGo } from "./helpers/plain-go";
 import type { ProductCardData } from "../src/lib/data";
 import { findBannedCopy } from "../src/lib/copy-rules";
 import { money } from "../src/lib/format";
@@ -392,7 +393,7 @@ const SEO_GUIDES: GuideSlug[] = [
   "30th-celebration-price-per-pack",
 ];
 
-const render = (slug: GuideSlug, region: Region, data: GuideData = fixture(slug)) => renderToStaticMarkup(React.createElement(GUIDE_MODULES[slug].Body, { r: REGIONS[region], data }));
+const render = (slug: GuideSlug, region: Region, data: GuideData = fixture(slug)) => plainGo(renderToStaticMarkup(React.createElement(GUIDE_MODULES[slug].Body, { r: REGIONS[region], data })));
 const text = (html: string) =>
   html
     .replace(/<script[\s\S]*?<\/script>/g, " ")

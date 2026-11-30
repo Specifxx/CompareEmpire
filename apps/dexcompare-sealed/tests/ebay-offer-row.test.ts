@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { plainGo } from "./helpers/plain-go";
 import { EBAY_CAMPAIGN_ID, PLACEMENTS, REL_SPONSORED } from "../src/lib/affiliate";
 import type { OfferView } from "../src/lib/data";
 import { displayPacksFromCards, EBAY_CAN_BE_BEST, FULL_ROWS, ebayFloorFor, ebayMayBeBest, ebayRowNote, listingCents, pickListing, rowPacks, statedPacks, wrongPackCount } from "../src/lib/ebay-offer-row";
@@ -20,7 +21,7 @@ function render(el: React.ReactElement): string {
   const err = console.error;
   console.error = () => {};
   try {
-    return renderToStaticMarkup(el);
+    return plainGo(renderToStaticMarkup(el));
   } finally {
     console.error = err;
   }

@@ -86,6 +86,8 @@ export const PLACEMENTS = [
   "bf-dearest", // the same pages: "Most expensive sealed in stock", each row's eBay search
   "bf-older", // the same pages: "Older sets still in stock", each row's eBay search
   "bf-graded", // the same pages: "Graded chase cards on eBay", the graded searches
+  "return-nudge", // the "Still comparing?" card (components/ReturnNudge.tsx): its eBay and TCGplayer buttons, through /go like every other link
+  "featured-ad", // a paid Featured listing (components/FeaturedAds.tsx)
   "best-basket", // /[region]/best-basket (lib/basket-server.ts, 2026-11-25): a Premium member's store-by-store plan, each line's buy link
   "bf-drops", // /[region]/black-friday and /[region]/cyber-monday: the "furthest under their own 30-day price" list, each line's store buy button and its eBay search
   // The highlighted eBay button of a POPULAR product or set (lib/popular.ts HOT_SETS: 30th Celebration first): eBay's blue

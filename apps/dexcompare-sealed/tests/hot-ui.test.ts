@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { plainGo } from "./helpers/plain-go";
 import { EBAY_CAMPAIGN_ID, ebaySearchUrl, PLACEMENTS, REL_SPONSORED } from "../src/lib/affiliate";
 import { HOT_SETS, isHotSet } from "../src/lib/popular";
 import { REGION_LIST } from "../src/lib/regions";
@@ -23,7 +24,7 @@ function render(el: React.ReactElement): string {
   const err = console.error;
   console.error = () => {};
   try {
-    return renderToStaticMarkup(el);
+    return plainGo(renderToStaticMarkup(el));
   } finally {
     console.error = err;
   }

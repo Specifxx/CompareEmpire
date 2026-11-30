@@ -7,7 +7,8 @@ import { abClick, useAb } from "@/lib/ab-client";
 import { rtClick, useRowsTest } from "@/lib/rows-test-client";
 import { AMAZON_REL, amazonLabel, type AmazonPlacement } from "@/lib/amazon";
 import type { Region } from "@/lib/regions";
-import { amazonClickEvent, amazonGa4Params, buyEvents } from "@/lib/click-events";
+import { amazonClickEvent, amazonGa4Params, buyEvents, networkGoHref } from "@/lib/click-events";
+import type { Placement } from "@/lib/affiliate";
 import { campaignEvent, readCampaign } from "@/lib/campaign";
 
 declare global {
@@ -46,7 +47,7 @@ export function AmazonLink({ region, href, product, placement, className, childr
   }
   return (
     <a
-      href={href}
+      href={networkGoHref(href, placement as Placement, region)}
       target="_blank"
       rel={AMAZON_REL}
       className={className}

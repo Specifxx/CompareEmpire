@@ -1,4 +1,5 @@
 "use client";
+import { networkGoHref } from "@/lib/click-events";
 
 // /[region]/best-basket (lib/basket-server.ts, 2026-11-25): the shortlist's products, split across stores for the lowest delivered
 // total. Everyone sees the total and what it saves; a Premium member sees which store to buy each product from, each store's
@@ -202,7 +203,7 @@ export function BestBasketView({ region, market }: { region: Region; market: str
                       {l.name}
                     </span>
                     <span className="text-[15px] font-semibold tabular-nums">{fmt(l.unitCents * l.qty)}</span>
-                    <a className="btn btn-primary px-3 py-1 text-sm" href={l.url} target="_blank" rel="sponsored noopener">
+                    <a className="btn btn-primary px-3 py-1 text-sm" href={networkGoHref(l.url, "best-basket")} target="_blank" rel="sponsored noopener">
                       Buy
                     </a>
                   </li>
