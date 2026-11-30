@@ -2414,6 +2414,29 @@ the same minute (about 17:08 UTC), so the sealed run replaced the pending eBay r
 now also reads the last successful eBay run; over 26 hours old it starts the eBay import when neither import is running or queued,
 and fails red either way. The shared group stays, because both jobs load and save the same database snapshot.
 
+## 2026-11-30: A "chase cards" table on each recent set's page (owner), and no singles catalogue
+
+**Owner:** "Dex Compare should still have like a chase cards block", after asking whether Dex and MTG Compare should carry in-demand
+Pokémon cards people would buy. Dex earns most of the network's money and sells sealed only; TCG Prices / TCG Singles DB own singles
+(moving to tcgprices.app/singles after the 9 Dec Google read). So this is a block, not a catalogue.
+
+- **What it is:** on a set's page, below its sealed products, the set's eight dearest cards at TCGplayer's market price (recent sales,
+  US$, never a seller's ask, never converted) for the newest 40 sets (about 300 cards). One row a card: photo, name, number and rarity,
+  price, a TCGplayer link and an eBay search link, both worded "link" and sponsored (placements `set-chase-tcgplayer`,
+  `set-chase-ebay`). The eBay link is a tagged search: no eBay call, no eBay price claimed.
+- **Why no card pages:** a card page would compete in Google with the singles site and repeat the June 2026 mistake (tens of thousands of
+  thin card URLs, none indexed). No new URL, so nothing for the URL freeze or the sitemap; `tests/chase-cards.test.ts` pins that the
+  sitemap never names it. There is no link to the singles site either: the network rule allows one footer link to `/our-sites`, and the
+  singles URL is about to move. After the 9 Dec read the owner can point "see every card" at tcgprices.app/singles from the block.
+- **Data:** `data/cards/chase.json`, written daily by `scripts/chase-import.ts` (`dexcompare-chase-cards.yml`, 15:41 UTC, GitHub
+  Actions: TCGCSV is not reachable from the cloud container) from TCGplayer's Pokémon price files, a quarter of a second between
+  requests, no key. A set whose group is not found by exact name (code prefix "SV08:" dropped) is skipped, never matched loosely; a set
+  that fails keeps yesterday's cards. The commit carries no deploy marker: it rides the next release. The first file was seeded from
+  TCG Singles DB's committed copy of the same TCGCSV read (2026-11-30). Each set keeps the day it was last read (`asOf`): a set carried forward over a failed read is hidden after 7 days, and the
+  freshness workflow goes red when the file is over 3 days old or missing.
+- **Not done:** Generic series sets ("Scarlet & Violet", "Sword & Shield": TCGplayer files them as "Base Set") have no block. MTG Compare
+  already has the equivalent (the set page's "Most valuable cards" tiles, 2026-11-17), so nothing changed there.
+
 ## 2026-11-30 — A script with no ALPN (the 26 Nov TCGplayer click flood)
 
 Impact counted 43,552 TCGplayer clicks on 26 Nov and 25,462 on 27 Nov, against a normal 1-2k a day, and sales did not move.
