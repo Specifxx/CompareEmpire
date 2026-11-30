@@ -2350,3 +2350,7 @@ quick-buy bar (z-index 30) shows the best store, and it stays until ✕. (Deskto
 VN, 2,290 desktop visitors on 29 Nov against about 390, and say nothing here.) Now, while the bar shows (`[data-buybar="shown"]`), the
 card's bottom edge sits 76 px plus the safe area higher (globals.css): both stay on screen, nothing else changes, and the card's rules
 (once a visit, never while typing, ✕) stand. `tests/tcg-card-buybar.test.ts`. Read the phone store-click rate on 1–2 Dec.
+
+## 2026-11-30 — The TCGplayer sale card never covers a bar at the foot of the screen
+
+On phones the sale card (TcgSalePopup) is a sheet along the bottom at a high z-index. On Dex it hid the quick-buy bar from 28 Nov and phone store clicks per visit fell by about a third (Click Integrity). While the card is open it now checks the bottom edge every 600 ms. Any fixed or sticky bar there (a quick-buy bar or a dock) lifts the card above it. The same code is on every card site, because each has its own bottom bars. Rides the next release: the CSS lift (Click Integrity, same day) already shipped for the quick-buy bar, and its !important rule wins where both apply.
