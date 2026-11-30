@@ -8,10 +8,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
+          set +e
           UA="DexCompareBot/1.0 (+https://dexcompare.io)"
           for h in cardworld.be collectorclash.com; do
             echo "== $h"; curl -s -m 20 -A "$UA" -o /dev/null -w "robots %{http_code}\n" https://$h/robots.txt
-            curl -s -m 20 -A "$UA" -o /dev/null -w "root %{http_code} %{redirect_url}\n" https://$h/
+            echo; curl -sS -m 20 -A "$UA" -o /dev/null -w "root %{http_code} %{redirect_url}\n" https://$h/
             curl -s -m 20 -A "$UA" -w "\nmeta %{http_code}\n" https://$h/meta.json | head -c 300
             curl -s -m 20 -A "$UA" -w "\ncollections %{http_code}\n" "https://$h/collections.json?limit=250" | python3 -c "
           import sys,json
