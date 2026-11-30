@@ -5,6 +5,11 @@ name: DexCompare price freshness
 # the last commit that released it ([deploy] in the subject). Snapshot over 12 hours old: it starts the sealed import (GitHub
 # starts scheduled runs hours late) and fails red, so GitHub emails the owner. Released prices over 26 hours old: red too
 # (the import ran but no build took it). Reads only git; no database, no Vercel call, no secret.
+#
+# eBay too (2026-11-30): the eBay import shares the concurrency group `dexcompare-data` with the sealed import, and a group holds
+# ONE pending run. GitHub starts both scheduled runs hours late and together, so the sealed run cancelled the pending eBay run
+# on 28 and 29 Nov (two days of listings missed). If the last successful eBay import is over 26 hours old and neither import is
+# running or queued, this starts it; over 26 hours old is red either way.
 
 on:
   schedule:
@@ -54,6 +59,28 @@ jobs:
           fi
           if [ "$rel_h" -ge 26 ]; then
             echo "::error::DexCompare's prices were last released ${rel_h} hours ago (over 26): check the build gate and the release job."
+            bad=1
+          fi
+          # eBay listings: the last successful import, started again when stale and the shared group is free.
+          ebay_done=$(gh run list -w dexcompare-ebay-import.yml -s success -L 1 --json updatedAt -q '.[0].updatedAt // empty')
+          ebay_h=$([ -n "$ebay_done" ] && echo $(( (now - $(date -u -d "$ebay_done" +%s)) / 3600 )) || echo 999)
+          echo "Last successful eBay import ${ebay_h}h ago."
+          echo "eBay import: last success ${ebay_h}h ago" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$ebay_h" -ge 26 ]; then
+            busy=0
+            for w in dexcompare-sealed-import.yml dexcompare-ebay-import.yml; do
+              for st in in_progress queued; do
+                n=$(gh run list -w "$w" -s "$st" --json databaseId -q 'length')
+                [ "$n" != "0" ] && busy=1
+              done
+            done
+            if [ "$busy" = "0" ]; then
+              gh workflow run dexcompare-ebay-import.yml
+              echo "Started the eBay import."
+            else
+              echo "An import is already running or queued; the next check retries."
+            fi
+            echo "::error::DexCompare's eBay listings were last imported ${ebay_h} hours ago (over 26)."
             bad=1
           fi
           exit $bad
