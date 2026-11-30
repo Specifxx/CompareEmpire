@@ -3862,20 +3862,6 @@
     ]
   },
   {
-    "key": "cardworld",
-    "name": "Cardworld",
-    "base": "https://cardworld.be",
-    "market": "EU",
-    "platform": "shopify",
-    "country": "BE",
-    "collections": [
-      "pokemon-booster-packs-engels",
-      "pokemon-collection-boxen-engels",
-      "pokemon-booster-boxen-engels",
-      "pokemon-tins-engels"
-    ]
-  },
-  {
     "key": "cardyx",
     "name": "CardyX",
     "base": "https://cardyx.sk",
@@ -6952,17 +6938,6 @@
     "collections": [
       "all-pokemon",
       "pokemon-journey-together"
-    ]
-  },
-  {
-    "key": "collectorclash",
-    "name": "Collector Clash",
-    "base": "https://collectorclash.com",
-    "market": "UK",
-    "platform": "shopify",
-    "country": "GB",
-    "collections": [
-      "pokemon"
     ]
   },
   {
