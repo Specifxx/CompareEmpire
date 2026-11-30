@@ -14,12 +14,12 @@ export function HubSummaryText({ paragraphs, title }: { paragraphs: readonly str
 }
 
 /** The questions under a hub's grid, answered from the same numbers; the FAQPage markup goes with the visible answers. */
-export function HubFaqSection({ faq, id = "hub-faq" }: { faq: readonly HubFaq[]; id?: string }) {
+export function HubFaqSection({ faq, id = "hub-faq", title = "Questions about these prices" }: { faq: readonly HubFaq[]; id?: string; title?: string }) {
   if (faq.length < 2) return null;
   return (
     <section className="mt-16 max-w-3xl sm:mt-20" aria-labelledby={id}>
       <h2 id={id} className="sec-h2">
-        Questions about these prices
+        {title}
       </h2>
       {/* Lines, not boxes (the minimal look, 2026-11-13): each question a row that opens (globals.css .faq). */}
       <div className="mt-4 border-t border-line">
