@@ -2394,3 +2394,13 @@ name the choice and each page answers the next question. Two small changes to th
   the page's own last-30-day snapshots, only with MIN_DAYS of them, never on a TCGplayer price, and always "they do not predict
   the next price"), and "Is … the best value way to buy <set> packs?" (the value check the quick facts already show). No
   forecast, no "lowest ever", BANNED_COPY swept in tests/index-tiers.test.ts.
+
+## 2026-11-30: four more set box guides (Surging Sparks, Twilight Masquerade, Temporal Forces, Lost Origin)
+
+The owner: "useful guides to get our seo up". Dex already answers the general buying questions (cheapest box, box vs ETB vs bundle,
+where to buy, the release calendar), so the next useful pages are the sets people still search for by box with no page of their
+own and with stock to compare: Surging Sparks (57 in-stock listings across regions), Twilight Masquerade (60), Temporal Forces (61)
+and Lost Origin (44). Each is the shared set box guide (set-booster-box-price.tsx): today's box, ETB and bundle with the price per
+pack, the set before it beside it, and the checks before buying. Titles name the choice ("… booster box price and best value").
+Rendered against today's files in the US and Australia (5.6k to 7.3k characters of live prices each, BANNED_COPY clean). Sets with
+no booster box (151, Prismatic Evolutions, Paldean Fates) need their own ETB-first shape, not this one.

@@ -50,6 +50,10 @@ export type GuideSlug =
   | "black-bolt-booster-box-price"
   | "astral-radiance-booster-box-price"
   | "brilliant-stars-booster-box-price"
+  | "lost-origin-booster-box-price"
+  | "temporal-forces-booster-box-price"
+  | "twilight-masquerade-booster-box-price"
+  | "surging-sparks-booster-box-price"
   | "delta-reign-chase-cards"
   | "delta-reign-card-list"
   | "delta-reign-booster-box-vs-etb"
@@ -445,6 +449,54 @@ export const GUIDES: readonly Guide[] = [
     updated: "2026-11-29",
     regions: "all",
     topic: { types: ["booster-box", "etb", "booster-bundle"], sets: ["brilliant-stars", "fusion-strike"] },
+    ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
+    tools: ["value-checker", "trade-calculator"],
+  },
+  {
+    slug: "surging-sparks-booster-box-price",
+    title: "Pokémon Surging Sparks booster box price and best value",
+    description: "What the Pokémon Surging Sparks booster box, ETB and booster bundle cost today, the price per pack, and how it compares with Stellar Crown.",
+    kicker: "Surging Sparks",
+    published: "2026-11-30",
+    updated: "2026-11-30",
+    regions: "all",
+    topic: { types: ["booster-box", "etb", "booster-bundle"], sets: ["surging-sparks", "stellar-crown"] },
+    ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
+    tools: ["value-checker", "trade-calculator"],
+  },
+  {
+    slug: "twilight-masquerade-booster-box-price",
+    title: "Pokémon Twilight Masquerade booster box price and best value",
+    description: "What the Pokémon Twilight Masquerade booster box, ETB and booster bundle cost today, the price per pack, and how it compares with Temporal Forces.",
+    kicker: "Twilight Masquerade",
+    published: "2026-11-30",
+    updated: "2026-11-30",
+    regions: "all",
+    topic: { types: ["booster-box", "etb", "booster-bundle"], sets: ["twilight-masquerade", "temporal-forces"] },
+    ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
+    tools: ["value-checker", "trade-calculator"],
+  },
+  {
+    slug: "temporal-forces-booster-box-price",
+    title: "Pokémon Temporal Forces booster box price and best value",
+    description: "What the Pokémon Temporal Forces booster box, ETB and booster bundle cost today, the price per pack, and how it compares with Paradox Rift.",
+    kicker: "Temporal Forces",
+    published: "2026-11-30",
+    updated: "2026-11-30",
+    regions: "all",
+    topic: { types: ["booster-box", "etb", "booster-bundle"], sets: ["temporal-forces", "paradox-rift"] },
+    ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
+    tools: ["value-checker", "trade-calculator"],
+  },
+  {
+    slug: "lost-origin-booster-box-price",
+    title: "Pokémon Lost Origin booster box price and best value",
+    description: "What the Pokémon Lost Origin booster box, ETB and booster bundle cost today, the price per pack, and how it compares with Astral Radiance.",
+    kicker: "Lost Origin",
+    published: "2026-11-30",
+    updated: "2026-11-30",
+    regions: "all",
+    topic: { types: ["booster-box", "etb", "booster-bundle"], sets: ["lost-origin", "astral-radiance"] },
     ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
     tools: ["value-checker", "trade-calculator"],
   },
