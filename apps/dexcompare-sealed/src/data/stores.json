@@ -6608,17 +6608,6 @@
     ]
   },
   {
-    "key": "gameacademiasg",
-    "name": "Game Academia (main domain)",
-    "base": "https://game-academia.com",
-    "market": "SG",
-    "platform": "shopify",
-    "country": "SG",
-    "collections": [
-      "pokemon-trading-card-game"
-    ]
-  },
-  {
     "key": "gamingotaku",
     "name": "Gaming Otaku",
     "base": "https://gamingotaku.com",
