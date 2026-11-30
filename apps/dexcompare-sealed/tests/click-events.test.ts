@@ -103,7 +103,8 @@ test("/go: a declared bot is sent on unrecorded and to TCGplayer untagged; a sus
   assert.equal(suspectClick(new Headers(person)), false);
   assert.equal(looksLikeBot(new Headers({ ...person, "user-agent": "Mozilla/5.0 (compatible; AhrefsBot/7.0)" })), true);
   assert.equal(looksLikeBot(new Headers({ ...person, "user-agent": "" })), true);
-  // Never untag a real person: missing headers (old iPhones, in-app browsers) and links opened from outside are only suspect.
+  // Missing Sec-Fetch-* (old iPhones, in-app browsers) and links opened from outside are only suspect: they keep the tag.
+  // (A missing Accept-Language does go out untagged since 2026-11-30: lib/bot-click.ts untagReason.)
   assert.equal(looksLikeBot(new Headers({ "user-agent": person["user-agent"] })), false);
   assert.equal(suspectClick(new Headers({ "user-agent": person["user-agent"] })), true);
   assert.equal(looksLikeBot(new Headers({ ...person, "sec-fetch-site": "none" })), false);
@@ -115,7 +116,28 @@ test("/go: a declared bot is sent on unrecorded and to TCGplayer untagged; a sus
   assert.equal(untaggedDest("https://partner.tcgplayer.com/c/7385758/1780961/21018?u=https%3A%2F%2Fevil.example%2F"), "https://partner.tcgplayer.com/c/7385758/1780961/21018?u=https%3A%2F%2Fevil.example%2F", "never an open redirect");
   assert.equal(untaggedDest(storeUrl), storeUrl);
   const route = readFileSync("src/app/go/route.ts", "utf8");
-  assert.match(route, /if \(looksLikeBot\(req\.headers\)\) return new Response\(null, \{ status: 302, headers: \{ \.\.\.HEADERS, Location: untaggedDest\(p\.dest\) \} \}\);/);
-  assert.ok(route.indexOf("looksLikeBot(req.headers)") < route.indexOf("track(name"), "the bot check comes before the event");
+  assert.match(route, /if \(why\) return new Response\(null, \{ status: 302, headers: \{ \.\.\.HEADERS, Location: stripAffiliateParams\(untaggedDest\(p\.dest\)\) \} \}\);/);
+  assert.ok(route.indexOf("untagReason(req)") < route.indexOf("track(name"), "the bot check comes before the event");
   assert.ok(route.indexOf("suspectClick(req.headers)") < route.indexOf("track(name"), "a suspect click is left out of the event");
+});
+
+test("/go (owner, 2026-11-30): HEAD, no Accept-Language, no User-Agent and crawlers reach TCGplayer untagged, never a 403; a person gets Impact", async () => {
+  const { GET, HEAD } = await import("../src/app/go/route");
+  const page = "https://www.tcgplayer.com/product/453470/crown-zenith-elite-trainer-box";
+  const impact = `https://partner.tcgplayer.com/c/7385758/1780961/21018?u=${encodeURIComponent(page)}&sharedid=dex-us-product-best`;
+  const url = `https://dexcompare.io/go?u=${encodeURIComponent(impact)}&s=tcgplayer&r=us&pl=product-best`;
+  const chrome = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36";
+  const human = { "user-agent": chrome, "accept-language": "en-US,en;q=0.9", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin" };
+  const ok = GET(new Request(url, { headers: human }));
+  assert.equal(ok.status, 302);
+  assert.equal(ok.headers.get("location"), impact);
+  assert.match(ok.headers.get("x-robots-tag") ?? "", /noindex, nofollow/);
+  for (const h of [{ ...human, "user-agent": "curl/8.7.1" }, { ...human, "user-agent": "" }, { "user-agent": chrome, "sec-fetch-mode": "navigate" }]) {
+    const r = GET(new Request(url, { headers: h }));
+    assert.equal(r.status, 302);
+    assert.equal(r.headers.get("location"), page);
+  }
+  const head = HEAD(new Request(url, { method: "HEAD", headers: human }));
+  assert.equal(head.headers.get("location"), page);
+  assert.equal(GET(new Request("https://dexcompare.io/go?u=https%3A%2F%2Fevil.example%2F&s=tcgplayer&r=us&pl=product-best", { headers: human })).status, 400);
 });
