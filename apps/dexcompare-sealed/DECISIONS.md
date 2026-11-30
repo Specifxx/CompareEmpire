@@ -2358,3 +2358,15 @@ On phones the sale card (TcgSalePopup) is a sheet along the bottom at a high z-i
 ## 2026-11-30: guides index title names the questions (Job D, /nz/guides)
 
 /nz/guides sat at position 29 with 26 impressions. Its title read "Pokémon sealed buying guides for New Zealand", which says nothing a searcher is asking. `guidesIndexTitle` (lib/hub-copy.ts) now reads "Pokémon sealed guides (NZ): box vs ETB, pack counts & prices", dropping to shorter wordings when past 65 characters. H1, URL, description and indexing are unchanged. Read ~12 Dec in GSC: position and CTR of /*/guides.
+
+## 2026-11-30: product pages answer the buyer's next question
+
+The owner, after the November core update: Google rewards pages that help someone decide, not pages that list prices, so headings
+name the choice and each page answers the next question. Two small changes to the product page, both from data it already reads:
+
+- The price table's heading reads "Where to buy it now: N stores in <region>" ("Where to pre-order it now" for a pre-order) while
+  anything is open; sold out, it stays "Prices at N stores". The h1 is still the product's name.
+- Two questions join the product FAQ: "Is now a good time to buy …?" (today's cheapest STORE price against the median and low of
+  the page's own last-30-day snapshots, only with MIN_DAYS of them, never on a TCGplayer price, and always "they do not predict
+  the next price"), and "Is … the best value way to buy <set> packs?" (the value check the quick facts already show). No
+  forecast, no "lowest ever", BANNED_COPY swept in tests/index-tiers.test.ts.
