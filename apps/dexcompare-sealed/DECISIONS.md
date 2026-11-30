@@ -2340,3 +2340,13 @@ An ebay.us short link would need eBay's link generator for every URL, so it is n
 
 Read from 4 Dec (three days of sales): EPN tagged sales per click for `-ph` and `-rv`, and the network's no-tag share. The arm that tags
 more becomes every phone's link; if neither moves the no-tag share, the test is removed. `tests/ebay-link-arm.test.ts`.
+
+## 2026-11-30: The sale card sits above the buy bar on phones (Click Integrity)
+
+Dex's phone buy clicks fell from 28 Nov while TCGplayer clicks held: per phone visit, store clicks went from about 0.50 (26–27 Nov) to
+0.35–0.41 (28 Nov), 0.30 (29 Nov) and 0.18 (30 Nov, LAST CHANCE), eBay from 0.13 to 0.05, starting with the 28 Nov 00:39 UTC release
+of TCGplayer's sale card. On a phone that card is a sheet fixed to the foot of the screen at z-index 60, exactly where the product page's
+quick-buy bar (z-index 30) shows the best store, and it stays until ✕. (Desktop numbers that week are mostly a bot flood from BR, CO and
+VN, 2,290 desktop visitors on 29 Nov against about 390, and say nothing here.) Now, while the bar shows (`[data-buybar="shown"]`), the
+card's bottom edge sits 76 px plus the safe area higher (globals.css): both stay on screen, nothing else changes, and the card's rules
+(once a visit, never while typing, ✕) stand. `tests/tcg-card-buybar.test.ts`. Read the phone store-click rate on 1–2 Dec.
