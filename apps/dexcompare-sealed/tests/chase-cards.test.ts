@@ -66,6 +66,9 @@ test("chaseFor hides a stale or missing file", () => {
   assert.equal(chaseFor("other", file, now).length, 0);
   assert.equal(chaseFor("surging-sparks", file, now + (CHASE_MAX_AGE_DAYS + 1) * day).length, 0);
   assert.equal(chaseFor("surging-sparks", null, now).length, 0);
+  // A set carried forward over a failed read keeps its own old day, whatever the file's generatedAt says.
+  const carried: ChaseFile = { ...file, generatedAt: "2026-11-30T00:00:00Z", asOf: { "surging-sparks": "2026-11-10T00:00:00Z" } };
+  assert.equal(chaseFor("surging-sparks", carried, now).length, 0);
 });
 
 test("the committed file only names sets we have, with real cards", () => {

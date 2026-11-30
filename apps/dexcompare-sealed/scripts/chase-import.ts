@@ -34,23 +34,33 @@ async function main(): Promise<void> {
   // The newest sets that are out or about to be (TCGplayer lists cards weeks ahead); older sets keep no block.
   const horizon = new Date(Date.now() + 45 * 86_400_000).toISOString().slice(0, 10);
   const wanted = SETS.filter((s) => s.releaseDate <= horizon).slice(0, CHASE_MAX_SETS);
-  const out: ChaseFile = { generatedAt: new Date().toISOString(), source: "TCGplayer market prices via tcgcsv.com", sets: {} };
+  const out: ChaseFile = { generatedAt: new Date().toISOString(), source: "TCGplayer market prices via tcgcsv.com", sets: {}, asOf: {} };
   const lines: string[] = [];
+  const nowIso = out.generatedAt;
+  // A set not read today keeps yesterday's cards AND yesterday's read day, so chaseFor ages it out.
+  const carry = (slug: string) => {
+    if (!prev?.sets[slug]) return;
+    out.sets[slug] = prev.sets[slug];
+    out.asOf![slug] = prev.asOf?.[slug] ?? prev.generatedAt;
+  };
   for (const s of wanted) {
     const g = groupOfSet(groups, s.name);
     if (!g) {
       lines.push(`- ${s.name}: no TCGplayer group of that name`);
-      if (prev?.sets[s.slug]) out.sets[s.slug] = prev.sets[s.slug];
+      carry(s.slug);
       continue;
     }
     try {
       const [p, pr] = await Promise.all([getJson<{ results: TcgcsvProduct[] }>(`${BASE}/${g.groupId}/products`), getJson<{ results: TcgcsvPrice[] }>(`${BASE}/${g.groupId}/prices`)]);
       const cards = chaseOfGroup(p.results ?? [], pr.results ?? []);
-      if (cards.length) out.sets[s.slug] = cards;
+      if (cards.length) {
+        out.sets[s.slug] = cards;
+        out.asOf![s.slug] = nowIso;
+      } else carry(s.slug); // read fine but nothing over the floor (or an empty price list): keep what was valid
       lines.push(`- ${s.name}: ${cards.length} cards${cards[0] ? `, dearest ${cards[0].n} US$${(cards[0].v / 100).toFixed(2)}` : ""}`);
     } catch (e) {
       lines.push(`- ${s.name}: FAILED (${(e as Error).message}); kept yesterday's`);
-      if (prev?.sets[s.slug]) out.sets[s.slug] = prev.sets[s.slug];
+      carry(s.slug);
     }
     await sleep(250);
   }

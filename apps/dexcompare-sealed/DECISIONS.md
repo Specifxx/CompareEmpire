@@ -2432,7 +2432,7 @@ Pokémon cards people would buy. Dex earns most of the network's money and sells
   Actions: TCGCSV is not reachable from the cloud container) from TCGplayer's Pokémon price files, a quarter of a second between
   requests, no key. A set whose group is not found by exact name (code prefix "SV08:" dropped) is skipped, never matched loosely; a set
   that fails keeps yesterday's cards. The commit carries no deploy marker: it rides the next release. The first file was seeded from
-  TCG Singles DB's committed copy of the same TCGCSV read (2026-11-30). A file over 4 days old is not shown; the freshness workflow
-  goes red past 3 days.
+  TCG Singles DB's committed copy of the same TCGCSV read (2026-11-30). Each set keeps the day it was last read (`asOf`): a set carried forward over a failed read is hidden after 7 days, and the
+  freshness workflow goes red when the file is over 3 days old or missing.
 - **Not done:** Generic series sets ("Scarlet & Violet", "Sword & Shield": TCGplayer files them as "Base Set") have no block. MTG Compare
   already has the equivalent (the set page's "Most valuable cards" tiles, 2026-11-17), so nothing changed there.

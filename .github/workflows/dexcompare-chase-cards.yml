@@ -3,7 +3,7 @@ name: DexCompare chase cards
 # The chase cards table on each recent set's page (apps/dexcompare-sealed/src/lib/chase-cards.ts, DECISIONS.md 2026-11-30):
 # scripts/chase-import.ts reads TCGplayer's public Pokémon price files (TCGCSV, no key) and commits data/cards/chase.json. The
 # commit carries NO deploy marker: it rides the next release. No eBay call, no database. The freshness workflow reds when the
-# file is over 3 days old (the pages hide a file over 4 days old, so a dead job shows as a missing block, never a stale price).
+# file is over 3 days old (a set's cards are hidden after 7 days without a read, so a dead job shows as a missing block, never a stale price).
 on:
   schedule:
     - cron: "41 15 * * *"
@@ -40,7 +40,7 @@ jobs:
           git config user.name "dexcompare-data[bot]"
           git config user.email "dexcompare-data@users.noreply.github.com"
           f=apps/dexcompare-sealed/data/cards/chase.json
-          [ -f "$f" ] || { echo "No chase file."; exit 0; }
+          [ -f "$f" ] || { echo "::error::The import wrote no chase file."; exit 1; }
           cp "$f" "$RUNNER_TEMP/chase.json"
           for attempt in 1 2 3 4 5; do
             git fetch -q origin "$BRANCH"

@@ -14,8 +14,9 @@ export const CHASE_PER_SET = 8;
 export const CHASE_MAX_SETS = 40;
 /** A card under this market price (US cents) is not a chase card. */
 export const CHASE_MIN_CENTS = 500;
-/** A chase file older than this is not shown: a stale price is worse than no block. */
-export const CHASE_MAX_AGE_DAYS = 4;
+/** A set's cards older than this are not shown: a stale price is worse than no block. Seven days covers a held release; the
+ *  freshness workflow goes red at 3. */
+export const CHASE_MAX_AGE_DAYS = 7;
 
 export interface ChaseCard {
   /** TCGplayer product id. */
@@ -32,6 +33,8 @@ export interface ChaseFile {
   source: string;
   /** Our set slug (lib/sets.ts) → its chase cards, dearest first. */
   sets: Record<string, ChaseCard[]>;
+  /** The day each set's cards were last READ (ISO); a set carried forward over a failed read keeps its old day. Absent: generatedAt. */
+  asOf?: Record<string, string>;
 }
 
 export interface TcgcsvGroup {
@@ -94,10 +97,10 @@ export function readChase(file = path.join(process.cwd(), CHASE_FILE)): ChaseFil
   }
 }
 
-/** The chase cards of a set, or [] when the file is missing, stale or has none. `now` is injectable for tests. */
+/** The chase cards of a set, or [] when the file is missing or the set's own cards are stale. `now` is injectable for tests. */
 export function chaseFor(slug: string, file: ChaseFile | null = readChase(), now = Date.now()): ChaseCard[] {
   if (!file) return [];
-  const age = (now - Date.parse(file.generatedAt)) / 86_400_000;
+  const age = (now - Date.parse(file.asOf?.[slug] ?? file.generatedAt)) / 86_400_000;
   if (!Number.isFinite(age) || age > CHASE_MAX_AGE_DAYS) return [];
   return file.sets[slug] ?? [];
 }
