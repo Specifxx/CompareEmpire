@@ -33,6 +33,10 @@ import * as destinedRivalsBox from "./destined-rivals-booster-box-price";
 import * as blackBoltBox from "./black-bolt-booster-box-price";
 import * as astralBox from "./astral-radiance-booster-box-price";
 import * as brilliantBox from "./brilliant-stars-booster-box-price";
+import * as lostOriginBox from "./lost-origin-booster-box-price";
+import * as temporalBox from "./temporal-forces-booster-box-price";
+import * as twilightBox from "./twilight-masquerade-booster-box-price";
+import * as surgingBox from "./surging-sparks-booster-box-price";
 import * as deltaReignChase from "./delta-reign-chase-cards";
 import * as deltaReignList from "./delta-reign-card-list";
 import * as deltaReignBoxVsEtb from "./delta-reign-booster-box-vs-etb";
@@ -84,6 +88,10 @@ export const GUIDE_MODULES: Record<GuideSlug, GuideModule> = {
   "black-bolt-booster-box-price": blackBoltBox,
   "astral-radiance-booster-box-price": astralBox,
   "brilliant-stars-booster-box-price": brilliantBox,
+  "lost-origin-booster-box-price": lostOriginBox,
+  "temporal-forces-booster-box-price": temporalBox,
+  "twilight-masquerade-booster-box-price": twilightBox,
+  "surging-sparks-booster-box-price": surgingBox,
   "delta-reign-chase-cards": deltaReignChase,
   "delta-reign-card-list": deltaReignList,
   "delta-reign-booster-box-vs-etb": deltaReignBoxVsEtb,
