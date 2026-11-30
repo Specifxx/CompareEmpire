@@ -2002,3 +2002,12 @@ table .btn-primary, table .btn-tcg {
 .chip, .tag, .ad-pill { border-radius: var(--v2-r-xs) !important; }
 .btn-primary { box-shadow: none !important; background-image: none !important; }
 /* empire-v2:end */
+
+/* Phones: TCGplayer's sale card (TcgSalePopup) sits ABOVE the product page's quick-buy bar, never over it (Click Integrity,
+   2026-11-30). Both are fixed to the foot of the screen; the card's z-index is higher, so from 28 Nov it hid the bar's store button and
+   phone store clicks per visit fell by about a third. The bar is 64 px plus the safe area, phones only (lg:hidden). */
+@media (max-width: 1023.98px) {
+  body:has([data-buybar="shown"]) [data-tcg-sale-popup] {
+    bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+  }
+}

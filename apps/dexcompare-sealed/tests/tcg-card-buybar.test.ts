@@ -1,0 +1,13 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+// TCGplayer's sale card never covers the phone quick-buy bar (2026-11-30, DECISIONS.md "The sale card sits above the buy bar").
+const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
+
+test("while the quick-buy bar shows, the sale card is lifted above it on phones", () => {
+  const css = read("src/app/globals.css");
+  assert.match(css, /@media \(max-width: 1023\.98px\) \{\s*body:has\(\[data-buybar="shown"\]\) \[data-tcg-sale-popup\] \{\s*bottom: calc\(76px \+ env\(safe-area-inset-bottom\)\) !important;/);
+  assert.match(read("src/components/StickyBuyBar.tsx"), /data-buybar=\{visible \? "shown" : "hidden"\}/);
+  assert.equal((read("src/components/TcgSalePopup.tsx").match(/data-tcg-sale-popup=""/g) || []).length, 2, "both cards carry the hook");
+});
