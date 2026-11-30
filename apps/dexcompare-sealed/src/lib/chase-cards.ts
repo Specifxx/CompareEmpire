@@ -1,0 +1,108 @@
+// Chase cards on set pages (owner, 2026-11-30: "Dex Compare should still have a chase cards block"): the few cards of each
+// recent set that people actually buy, with TCGplayer's market price and a buy link. Singles are NOT a catalogue here: no card
+// page, no sitemap URL, nothing to compete with TCG Prices / TCG Singles DB in Google. DECISIONS.md, 2026-11-30.
+//
+// Data: data/cards/chase.json, written by scripts/chase-import.ts (dexcompare-chase-cards.yml, GitHub Actions: the cloud
+// container cannot reach tcgcsv.com) from TCGplayer's public price files as TCGCSV mirrors them. Pages read only the file.
+// The price is TCGplayer's market price (recent sales, US$), never a seller's ask, and never converted.
+import fs from "node:fs";
+import path from "node:path";
+
+export const CHASE_FILE = path.join("data", "cards", "chase.json");
+/** Cards kept per set, and the sets kept (newest first): about 300 cards in all. */
+export const CHASE_PER_SET = 8;
+export const CHASE_MAX_SETS = 40;
+/** A card under this market price (US cents) is not a chase card. */
+export const CHASE_MIN_CENTS = 500;
+/** A chase file older than this is not shown: a stale price is worse than no block. */
+export const CHASE_MAX_AGE_DAYS = 4;
+
+export interface ChaseCard {
+  /** TCGplayer product id. */
+  id: number;
+  n: string;
+  /** Collector number as TCGplayer prints it, or "". */
+  no: string;
+  r: string | null;
+  /** TCGplayer market price, US cents (the dearest finish). */
+  v: number;
+}
+export interface ChaseFile {
+  generatedAt: string;
+  source: string;
+  /** Our set slug (lib/sets.ts) → its chase cards, dearest first. */
+  sets: Record<string, ChaseCard[]>;
+}
+
+export interface TcgcsvGroup {
+  groupId: number;
+  name: string;
+  abbreviation?: string | null;
+  publishedOn?: string | null;
+}
+export interface TcgcsvProduct {
+  productId: number;
+  name: string;
+  extendedData?: { name: string; value: string }[];
+}
+export interface TcgcsvPrice {
+  productId: number;
+  marketPrice: number | null;
+  subTypeName?: string;
+}
+
+const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/\p{M}+/gu, "").replace(/[^a-z0-9]+/g, " ").trim();
+const ext = (p: TcgcsvProduct, key: string) => p.extendedData?.find((e) => e.name === key)?.value?.trim() || null;
+
+/** TCGplayer names a group "SV08: Surging Sparks", "ME: Ascended Heroes" or "SWSH: Crown Zenith"; the code before the colon is not our set's name. */
+export function groupTitle(name: string): string {
+  return norm(name.replace(/^[A-Za-z]{1,4}\d{0,2}[a-z]?\s*:\s*/, ""));
+}
+
+/** The TCGplayer group of one of our sets: the same name once TCGplayer's code prefix is dropped; never a partial match. */
+export function groupOfSet(groups: readonly TcgcsvGroup[], setName: string): TcgcsvGroup | null {
+  const want = norm(setName);
+  const hits = groups.filter((g) => groupTitle(g.name) === want || norm(g.name) === want);
+  return hits.length === 1 ? hits[0] : null;
+}
+
+/** The dearest cards of one group. A card has a collector number or a rarity: TCGplayer's sealed products carry neither. */
+export function chaseOfGroup(products: readonly TcgcsvProduct[], prices: readonly TcgcsvPrice[], n = CHASE_PER_SET, min = CHASE_MIN_CENTS): ChaseCard[] {
+  const best = new Map<number, number>();
+  for (const pr of prices) {
+    const v = typeof pr.marketPrice === "number" && pr.marketPrice > 0 ? Math.round(pr.marketPrice * 100) : 0;
+    if (v > (best.get(pr.productId) ?? 0)) best.set(pr.productId, v);
+  }
+  const out: ChaseCard[] = [];
+  for (const p of products) {
+    const no = ext(p, "Number");
+    const r = ext(p, "Rarity");
+    if (!no && !r) continue;
+    if (/\b(?:code card|checklist|jumbo|oversize)\b/i.test(p.name)) continue;
+    const v = best.get(p.productId) ?? 0;
+    if (v >= min) out.push({ id: p.productId, n: p.name, no: no ?? "", r, v });
+  }
+  return out.sort((a, b) => b.v - a.v || a.id - b.id).slice(0, n);
+}
+
+export function readChase(file = path.join(process.cwd(), CHASE_FILE)): ChaseFile | null {
+  try {
+    const j = JSON.parse(fs.readFileSync(file, "utf8")) as ChaseFile;
+    return j && typeof j === "object" && j.sets && typeof j.sets === "object" ? j : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The chase cards of a set, or [] when the file is missing, stale or has none. `now` is injectable for tests. */
+export function chaseFor(slug: string, file: ChaseFile | null = readChase(), now = Date.now()): ChaseCard[] {
+  if (!file) return [];
+  const age = (now - Date.parse(file.generatedAt)) / 86_400_000;
+  if (!Number.isFinite(age) || age > CHASE_MAX_AGE_DAYS) return [];
+  return file.sets[slug] ?? [];
+}
+
+/** TCGplayer's own page for the card, by product id (the affiliate wrapper is added by tcgplayerAffiliateUrl). */
+export const tcgplayerCardUrl = (id: number) => `https://www.tcgplayer.com/product/${Number(id)}`;
+export const chaseImage = (id: number) => `https://tcgplayer-cdn.tcgplayer.com/product/${Number(id)}_200w.jpg`;
+export const chaseUsd = (cents: number) => `US$${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;

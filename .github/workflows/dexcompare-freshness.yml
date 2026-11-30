@@ -83,4 +83,14 @@ jobs:
             echo "::error::DexCompare's eBay listings were last imported ${ebay_h} hours ago (over 26)."
             bad=1
           fi
+          # Chase cards (2026-11-30): data/cards/chase.json, over 3 days old is red (the pages hide it past 4 days).
+          cg=$(node -e 'try{console.log(JSON.parse(require("fs").readFileSync("apps/dexcompare-sealed/data/cards/chase.json","utf8")).generatedAt)}catch(e){console.log("")}')
+          if [ -n "$cg" ]; then
+            chase_h=$(( (now - $(date -u -d "$cg" +%s)) / 3600 ))
+            echo "Chase cards ${chase_h}h old." >> "$GITHUB_STEP_SUMMARY"
+            if [ "$chase_h" -ge 72 ]; then
+              echo "::error::DexCompare's chase cards file is ${chase_h} hours old (over 72): check dexcompare-chase-cards.yml."
+              bad=1
+            fi
+          fi
           exit $bad

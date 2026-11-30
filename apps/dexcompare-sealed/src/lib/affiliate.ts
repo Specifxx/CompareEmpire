@@ -32,6 +32,8 @@ export const PLACEMENTS = [
   "store-page", // a store's "Visit" link
   "product-sticky", // product page, phones only: the buy bar that repeats the top of the page's action once it has scrolled away
   "soldout-ebay", // product page, sold out: the eBay search button in the sold-out callout's own eBay box (the server HTML)
+  "set-chase-tcgplayer", // set page: the chase cards table's TCGplayer link (components/ChaseCards.tsx, owner 2026-11-30)
+  "set-chase-ebay", // set page: the chase cards table's eBay search link (components/ChaseCards.tsx, owner 2026-11-30)
   "set-tcgplayer", // set page, US only: the labelled "Shop <set> on TCGplayer" search link in the hero card
   "guide-tcgplayer", // a guide, US only: the labelled TCGplayer search link in its closing "Where to buy" section
   // TCGplayer PRODUCT STRIPS (components/TcgplayerStrip.tsx, 2026-10-28): real sealed products with their photo and

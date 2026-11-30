@@ -13,6 +13,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { NoPreFooter, setSealedHighlight } from "@/components/Ebay";
 import { EbayStrip } from "@/components/EbayStrip";
 import { InlineAds } from "@/components/InlineAds";
+import { ChaseCards } from "@/components/ChaseCards";
+import { chaseFor } from "@/lib/chase-cards";
 import { Icon } from "@/components/Icon";
 import { OutboundLink } from "@/components/OutboundLink";
 import { StockFilter } from "@/components/StockFilter";
@@ -292,6 +294,8 @@ export default async function SetPage({ params }: { params: { region: string; se
           </>
         )}
       </Section>
+      {/* Chase cards (lib/chase-cards.ts, 2026-11-30): below the sealed products, never above a price; no card pages of our own. */}
+      <ChaseCards setName={s.name} region={r.region} cards={chaseFor(s.slug)} />
       {perPack.length > 0 && (
         <Section id="per-pack" title={perPackHeading(perPack)} kicker={`Per booster pack, ${pre ? "cheapest pre-order" : "in stock now"}`}>
           <PerPackStrip r={r} items={perPack} />
