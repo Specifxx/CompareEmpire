@@ -21,6 +21,12 @@
 // - collectivecubed (US): the shop took down every sealed product (its pokemon-sealed collection 404s, each product URL
 //   we had listed 404s, and its only Pokémon collections left are singles: 0 of 144 products sealed). It listed 176
 //   (165 in stock) until 21 Nov. Add it back if it lists sealed again.
+//
+// Retired 2026-11-30 (Dex site loop), probe from a GitHub runner of that day (backlog recheck of 22 Nov):
+// - cardworld (EU): TLS handshake failure on every host and path (cardworld.be and www), with and without our
+//   User-Agent; last good read 18 Nov.
+// - collectorclash (UK): shop answers, but its `pokemon` collection and its whole products.json are empty and it lists
+//   no collections; last good read 16 Nov. Add either back if it reads live again.
 export const RETIRED_STORES: Readonly<Record<string, "US" | "UK" | "CA" | "AU" | "EU">> = {
   industria61: "EU",
   tradingcardgamestore: "EU",
@@ -30,6 +36,8 @@ export const RETIRED_STORES: Readonly<Record<string, "US" | "UK" | "CA" | "AU" |
   obsessiongaming: "AU",
   millenniumcomics: "AU",
   collectivecubed: "US",
+  cardworld: "EU",
+  collectorclash: "UK",
 };
 
 /** Where a retired store's old page goes: its own region's store directory, or null for a key that was never retired. */
