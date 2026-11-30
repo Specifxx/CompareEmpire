@@ -2382,3 +2382,15 @@ Google cut Dex visitors after the 2026 November core update, and Dex's set pages
 
 Read ~14 Dec in Search Console: clicks, impressions and CTR of `/*/sets/*`, with the core-update recheck. `tests/set-guide.test.ts`,
 `tests/hubs.test.ts`.
+
+## 2026-11-30: product pages answer the buyer's next question
+
+The owner, after the November core update: Google rewards pages that help someone decide, not pages that list prices, so headings
+name the choice and each page answers the next question. Two small changes to the product page, both from data it already reads:
+
+- The price table's heading reads "Where to buy it now: N stores in <region>" ("Where to pre-order it now" for a pre-order) while
+  anything is open; sold out, it stays "Prices at N stores". The h1 is still the product's name.
+- Two questions join the product FAQ: "Is now a good time to buy …?" (today's cheapest STORE price against the median and low of
+  the page's own last-30-day snapshots, only with MIN_DAYS of them, never on a TCGplayer price, and always "they do not predict
+  the next price"), and "Is … the best value way to buy <set> packs?" (the value check the quick facts already show). No
+  forecast, no "lowest ever", BANNED_COPY swept in tests/index-tiers.test.ts.
