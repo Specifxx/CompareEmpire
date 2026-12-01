@@ -10,5 +10,5 @@ test("while the quick-buy bar shows, the sale card is lifted above it on phones"
   assert.match(css, /@media \(max-width: 1023\.98px\) \{\s*body:has\(\[data-buybar="shown"\]\) \[data-tcg-sale-popup\] \{\s*bottom: calc\(76px \+ env\(safe-area-inset-bottom\)\) !important;/);
   assert.match(read("src/components/StickyBuyBar.tsx"), /data-buybar=\{visible \? "shown" : "hidden"\}/);
   const popup = read("src/components/TcgSalePopup.tsx");
-  assert.equal((popup.match(/data-tcg-sale-popup=""/g) || []).length, (popup.match(/<aside/g) || []).length, "every card carries the hook");
+  assert.equal((popup.match(/data-tcg-sale-popup=""/g) || []).length, (popup.match(/<aside[\s>]/g) || []).length, "every card carries the hook");
 });
