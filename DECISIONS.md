@@ -811,3 +811,9 @@ longer draws the TCGplayer + eBay pair: from 1440px (where `GutterAds` shows its
 hidden; below that, phones and narrow windows keep ONE compact TCGplayer banner (the 20 Nov read had TCGplayer's inline strip earning,
 290 clickers in 28 days; the slide-in and top pair were already gone). It also stops the banner's eBay listings request. The pop-up
 (once a visit, never while typing, TCGplayer only), the sale bar and the Christmas card are unchanged, and ad-free gating is untouched.
+
+## 2026-12-01: The sale bar's paid link is its button
+
+Owner (1 Dec): "make the see the deals underlined and the ad the actual button for all sites". The partner link (eBay Daily Deals or
+TCGplayer's standing offer) is the yellow pill with its "Ad" label inside; our own deals page is an underlined link. Released urgently on the
+owner's go (decision card, 1 Dec 07:36 UTC).
