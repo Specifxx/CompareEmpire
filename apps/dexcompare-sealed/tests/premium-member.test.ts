@@ -59,7 +59,7 @@ test("the premium page keeps free alerts free and says what Premium does not do"
   const s = read("src/app/(site)/premium/page.tsx");
   assert.match(s, /price alerts and the weekly biggest-drops email/);
   assert.match(s, /does not change which stores are shown or in what order/);
-  assert.match(s, /No banner ads/);
+  assert.doesNotMatch(s, /No banner ads/, "Premium keeps the ads (owner, 2026-12-01)");
 });
 
 test("ad-free members: boot script and CSS hide banners only, never the price tables", () => {
