@@ -14,8 +14,8 @@ import { REGION_LIST, REGIONS, regionOfMarket, type Region, type RegionInfo } fr
 import { JAPANESE_TYPES, PRODUCT_TYPES } from "./sealed-title";
 import { SETS } from "./sets";
 import { SITE_URL } from "./site";
-import { STORES } from "./stores";
-import { detailIndexed } from "./index-tiers";
+import { STORES, storesInMarket } from "./stores";
+import { detailIndexed, storesHubIndexed } from "./index-tiers";
 import { readPriceHistory } from "./price-history";
 import { publishedWeeks } from "./weekly-chart";
 import { withoutOffSeasonSales } from "@/lib/sale-seasons";
@@ -86,7 +86,8 @@ export function staticSitemap(
     out.push(url(`/${r.region}/sealed`, m, "daily", 0.8));
     out.push(url(`/${r.region}/releases`, m, "weekly", 0.6));
     out.push(url(`/${r.region}/sets`, m, "weekly", 0.6));
-    out.push(url(`/${r.region}/stores`, m, "weekly", 0.5));
+    // The store directory is indexed only where it lists enough stores (index-tiers.ts storesHubIndexed, 2026-11-30).
+    if (storesHubIndexed(storesInMarket(r.market).length)) out.push(url(`/${r.region}/stores`, m, "weekly", 0.5));
     // The pages built from each import's current state (deals, price per pack, the week's digest) change with it. The guides index
     // changes only when a guide is added or edited, so the import time would be a false lastmod there: it has none.
     // `thin` (lib/section-thin.ts): the section pages that are noindex today, left out so the sitemap never lists a noindex URL.

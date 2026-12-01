@@ -8,7 +8,8 @@ import { Icon, type IconName } from "@/components/Icon";
 import { storeStats } from "@/lib/data";
 import { plural, timeAgo } from "@/lib/format";
 import { storesDescription, storesTitle, titleText, topStores } from "@/lib/hub-copy";
-import { regionOrNotFound, type RegionInfo } from "@/lib/regions";
+import { storesHubIndexed } from "@/lib/index-tiers";
+import { REGION_LIST, regionOrNotFound, type RegionInfo } from "@/lib/regions";
 import { OFFER_STALE_H } from "@/lib/sealed-offers";
 import { pageMeta, regionAlternates } from "@/lib/seo";
 import { storeHost, storesInMarket, type StoreConfig } from "@/lib/stores";
@@ -21,12 +22,17 @@ export function generateMetadata({ params }: { params: { region: string } }): Me
   const r = regionOrNotFound(params.region);
   const n = storesInMarket(r.market).length;
   const title = storesTitle(r, n);
+  // Indexed only where the region lists 50+ stores (index-tiers.ts, 2026-11-30): a shorter directory is noindex, its own canonical,
+  // no hreflang, and the indexed copies advertise only each other.
+  const indexed = storesHubIndexed(n);
+  const regions = REGION_LIST.filter((x) => storesHubIndexed(storesInMarket(x.market).length));
   return {
     ...pageMeta({
       title: titleText(title),
       description: storesDescription(r, n),
       path: `/${r.region}/stores`,
-      alternates: regionAlternates(r.region, "/stores"),
+      alternates: indexed ? regionAlternates(r.region, "/stores", regions) : undefined,
+      noindex: !indexed,
     }),
     title,
   };
