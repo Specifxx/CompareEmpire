@@ -2,14 +2,11 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { AFFILIATE_NOTE_SHORT, ebayLabel, ebayRetailerForHref, ebaySearchUrl, ebayRetailer, REL_SPONSORED, TCGPLAYER_RETAILER, tcgplayerAffiliateUrl, tcgplayerSearchUrl, type Placement } from "@/lib/affiliate";
+import { AFFILIATE_NOTE_SHORT, ebayRetailerForHref, REL_SPONSORED, TCGPLAYER_RETAILER, tcgplayerAffiliateUrl, tcgplayerSearchUrl, type Placement } from "@/lib/affiliate";
 import type { TcgplayerTile } from "@/lib/data";
-import { formatPrice } from "@/lib/ebay-context";
 import { money } from "@/lib/format";
-import { shrinkImage, thumb } from "@/lib/images";
+import { thumb } from "@/lib/images";
 import type { Region } from "@/lib/regions";
-import { useListings } from "./EbayStrip";
-import { EbayMark } from "./EbayMark";
 import { OutboundLink } from "./OutboundLink";
 import { interleave } from "./AdDock";
 import { useSoftRegion } from "./RegionSuggest";
@@ -32,6 +29,9 @@ export const INLINE_MAX = 6;
 export const INLINE_H = 300;
 
 const EBAY: Placement = "listings-inline";
+
+/** The side columns (GutterAds) carry the ads from this width; below it the page keeps ONE compact TCGplayer banner (owner, 2026-12-01: "get rid of the horizontal ones since the vertical ones are all we need"). Same width as GUTTER_MIN. */
+const HIDE_WITH_GUTTERS = "min-[1440px]:hidden";
 const TCG: Placement = "tcgplayer-strip-inline";
 
 // Pages with their own spot for the banners (the region home, a product page, a set page): the layout's copy skips them.
@@ -144,30 +144,23 @@ export function InlineAds({ region, tiles, className = "", ebayPlacement = EBAY,
   const TCG_P = tcgPlacement;
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  const { ref, state } = useListings({ region, context: "sealed", placement: EBAY_P, min: 1 });
   const us = region === "us";
   const usd = (cents: number) => (us ? money(cents, "US") : `US${money(cents, "US")}`);
-  const ebay: Tile[] =
-    state.status === "ready" ? state.a.items.slice(0, INLINE_MAX).map((i) => ({ key: `e${i.id}`, href: i.href, img: shrinkImage(i.imageUrl), title: i.title, price: formatPrice(i.price) })) : [];
   const tcg: Tile[] = tiles.slice(0, INLINE_MAX).map((t) => ({ key: `t${t.slug}`, href: tcgplayerAffiliateUrl(t.url, region, TCG_P), img: thumb(t.imageUrl, 400) ?? t.imageUrl, title: t.name, price: usd(t.priceCents) }));
-  const ebaySearch = ebaySearchUrl("Pokemon sealed", region, EBAY_P);
   const tcgSearch = tcgplayerSearchUrl("", region, TCG_P);
   // Browser only (as the one block always was): the server HTML holds two empty boxes of the banners' exact height, so no crawler
   // sees an ad unit and nothing moves when they draw.
   if (!mounted) {
     return (
-      <div ref={ref} data-inline-ad aria-hidden="true" className={className}>
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2 md:gap-4">
-          <div className="h-[286px] sm:h-[300px]" />
-          <div className="h-[286px] sm:h-[300px]" />
-        </div>
+      <div data-inline-ad aria-hidden="true" className={`${className} ${HIDE_WITH_GUTTERS}`}>
+        <div className="h-[286px] sm:h-[300px]" />
         <div className="h-[15px]" />
       </div>
     );
   }
   return (
-    <div ref={ref} data-inline-ad data-ad={EBAY_P} className={className}>
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2 md:gap-4">
+    <div data-inline-ad data-ad={TCG_P} className={`${className} ${HIDE_WITH_GUTTERS}`}>
+      <div>
         <Banner
           label="Sponsored: sealed on TCGplayer"
           brand={
@@ -191,27 +184,6 @@ export function InlineAds({ region, tiles, className = "", ebayPlacement = EBAY,
             </ul>
           ) : (
             <Empty loading={false} href={tcgSearch} retailer={TCGPLAYER_RETAILER} placement={TCG_P} label="Search sealed Pokémon on TCGplayer" btn="btn-tcg" />
-          )}
-        </Banner>
-        <Banner
-          label="Sponsored: sealed on eBay"
-          brand={<EbayMark className="text-xl sm:text-2xl" />}
-          headline="Sealed Pokémon on eBay"
-          sub={`Live listings on eBay ${ebayLabel(region)}`}
-          cta={
-            <OutboundLink href={ebaySearch} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={EBAY_P} className="btn-ad shrink-0 px-3 py-1.5 text-xs sm:px-4 sm:text-sm">
-              Shop eBay →
-            </OutboundLink>
-          }
-        >
-          {ebay.length >= 1 ? (
-            <ul role="list" className={ROW}>
-              {ebay.map((t, i) => (
-                <TileLink key={t.key} t={t} kind="ebay" region={region} eager={i < 3} placement={EBAY_P} />
-              ))}
-            </ul>
-          ) : (
-            <Empty loading={state.status === "idle"} href={ebaySearch} retailer={ebayRetailer(region)} placement={EBAY_P} label="Search sealed Pokémon on eBay" btn="btn-ad" />
           )}
         </Banner>
       </div>
