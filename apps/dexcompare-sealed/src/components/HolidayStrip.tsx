@@ -69,7 +69,12 @@ export function HolidayStrip({ region, today = new Date().toISOString().slice(0,
       {strip}
     </BfModeBar>
     {/* TCGplayer's sale card (owner, 2026-11-27): once a visit, never while typing, closes for good (TcgSalePopup.tsx). */}
-    <TcgSalePopup slotKey="ce_prompt_slot" dealsHref={sectionHref(region, "blackFriday")} offerHref={sectionHref(region, "deals")}>
+    <TcgSalePopup slotKey="ce_prompt_slot" dealsHref={sectionHref(region, "blackFriday")} offerHref={sectionHref(region, "deals")} gifts={<>
+        <OutboundLink href={tcgplayerSearchUrl("booster bundle", region, "tcgplayer-gift-popup")} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement="tcgplayer-gift-popup"><b>Stocking stuffers</b><span>Booster bundles</span></OutboundLink>
+        <OutboundLink href={tcgplayerSearchUrl("booster box", region, "tcgplayer-gift-popup")} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement="tcgplayer-gift-popup"><b>The big gift</b><span>A booster box</span></OutboundLink>
+        <OutboundLink href={tcgplayerSearchUrl("elite trainer box", region, "tcgplayer-gift-popup")} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement="tcgplayer-gift-popup"><b>Under the tree</b><span>Elite Trainer Boxes</span></OutboundLink>
+        <OutboundLink href={tcgplayerSearchUrl("collection box", region, "tcgplayer-gift-popup")} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement="tcgplayer-gift-popup"><b>For a new player</b><span>Collection boxes</span></OutboundLink>
+      </>}>
       <OutboundLink href={tcgplayerSearchUrl("booster box", region, "tcgplayer-sale-popup")} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement="tcgplayer-sale-popup">Booster boxes</OutboundLink>
       <OutboundLink href={tcgplayerSearchUrl("elite trainer box", region, "tcgplayer-sale-popup")} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement="tcgplayer-sale-popup">Elite Trainer Boxes</OutboundLink>
       <OutboundLink href={tcgplayerSearchUrl("", region, "tcgplayer-sale-popup")} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement="tcgplayer-sale-popup">All sealed</OutboundLink>
