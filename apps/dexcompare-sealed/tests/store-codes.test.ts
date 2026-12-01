@@ -23,6 +23,7 @@ test("a code nobody re-checked, or past its end, disappears", () => {
 
 test("Cardboard Hero's COMPEMP5 is live from 24 Nov 2026", () => {
   assert.equal(activeStoreCode("cardboardhero.com", at("2026-11-24"))?.code, "COMPEMP5");
+  assert.equal(activeStoreCode("www.cardboardherofredericton.com", at("2026-12-02"))?.code, "CompEmp5");
   for (const c of STORE_CODES) assert.match(c.host, /^[a-z0-9.-]+$/);
 });
 
