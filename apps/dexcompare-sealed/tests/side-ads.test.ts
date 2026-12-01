@@ -20,7 +20,9 @@ test("the in-page block: eBay and TCGplayer tiles taking turns, eBay first, six 
   const s = src("components/InlineAds.tsx");
   assert.match(s, /^"use client";/);
   assert.match(s, /const \[mounted, setMounted\] = useState\(false\);/, "drawn after hydration: no ad unit in the server HTML");
-  assert.match(s, /Shop TCGplayer[\s\S]*Shop eBay/, "two separate banners, TCGplayer's and eBay's");
+  assert.match(s, /Shop TCGplayer/, "one TCGplayer banner (2026-12-01: the horizontal eBay banner is gone, the side columns carry eBay)");
+  assert.doesNotMatch(s, /Shop eBay/, "no horizontal eBay banner");
+  assert.match(s, /min-\[1440px\]:hidden/, "hidden where the side columns (GutterAds, GUTTER_MIN 1440) show");
   assert.match(s, /h-\[286px\] sm:h-\[300px\]/, "the boxes keep their banners' height in every state (CLS 0)");
   assert.ok(INLINE_H >= 300);
   assert.match(s, /<span className="ad-pill">Ad<\/span>/, "labelled Ad");
@@ -29,7 +31,6 @@ test("the in-page block: eBay and TCGplayer tiles taking turns, eBay first, six 
   // A sideways scroller is the containing block of its tiles' hidden labels (globals.css). Without it each tile's sr-only label
   // counted toward the page's width: 962px on a 390px phone once this block loaded (measured 2026-11-13), so the page slid sideways.
   assert.match(src("app/globals.css"), /:where\(\.scroller, \.overflow-x-auto, \.overflow-x-scroll\) \{\s*position: relative;/, "a scroller holds its own hidden labels");
-  assert.match(s, /EbayMark/, "each eBay tile carries its logo word");
   assert.match(s, /aria-label="TCGplayer"/, "each TCGplayer tile carries its logo word");
   assert.doesNotMatch(s, /amazon/i, "never Amazon on a TCG site");
   assert.doesNotMatch(s, /\bfixed\b|\bsticky\b/, "nothing fixed or floating");

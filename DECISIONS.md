@@ -802,3 +802,12 @@ searches stay out (2026-11-02: every Amazon link goes to one specific product).
   along and the browser hides both when it passes. The build drops the deal resource only when Amazon's error names it.
 - Shown only inside `AmazonPrice` on the product page's pinned Amazon row, so it goes with the price after 24 hours. Never a
   deal list, a sort, the best price, an alert, history or the quick view.
+
+## 2026-12-01: DexCompare drops the horizontal banner pair; the side columns carry the ads (owner)
+
+Owner: the A/B tests show extra ads are not winning (ad look A vs B and the eBay pop-up vs none both tied), so cut the stacking
+on the heavy-ad sites, and "get rid of the horizontal ones since the vertical ones are all we need". `components/InlineAds.tsx` no
+longer draws the TCGplayer + eBay pair: from 1440px (where `GutterAds` shows its eBay column left and TCGplayer column right) it is
+hidden; below that, phones and narrow windows keep ONE compact TCGplayer banner (the 20 Nov read had TCGplayer's inline strip earning,
+290 clickers in 28 days; the slide-in and top pair were already gone). It also stops the banner's eBay listings request. The pop-up
+(once a visit, never while typing, TCGplayer only), the sale bar and the Christmas card are unchanged, and ad-free gating is untouched.
