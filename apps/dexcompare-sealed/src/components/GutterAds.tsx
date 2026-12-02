@@ -10,7 +10,7 @@
 //     the header, so it ends where the content ends. Below GUTTER_MIN nothing mounts (phones keep the dock).
 //   • Browser only: nothing in the server HTML (no SEO change), absolutely placed, so nothing on the page moves when it mounts (CLS 0).
 //   • Labelled "Ad", rel sponsored, under the placements `gutter-ebay` / `gutter-tcg`. eBay and TCGplayer only, never Amazon.
-//   • Never for ad-free members or in the app ([data-adfree], .capacitor-native). Static: nothing animates, opens or covers anything.
+//   • Never in the app (.capacitor-native). Static: nothing animates, opens or covers anything.
 //   • `sides`: "both" on a heavy-ad site (lib/ad-heavy.ts), "right" (TCGplayer only) on a light one.
 import { useEffect, useState } from "react";
 import { ebayRetailer, ebayRetailerForHref, ebaySearchUrl, REL_SPONSORED, TCGPLAYER_RETAILER, tcgplayerAffiliateUrl, tcgplayerSearchUrl, type Placement } from "@/lib/affiliate";
@@ -43,7 +43,7 @@ export function pastBanner<T>(tiles: T[]): T[] {
 function useWide(): boolean {
   const [wide, setWide] = useState(false);
   useEffect(() => {
-    if (document.documentElement.matches("[data-adfree], .capacitor-native")) return;
+    if (document.documentElement.matches(".capacitor-native")) return;
     const mq = window.matchMedia(`(min-width: ${GUTTER_MIN}px)`);
     const update = () => setWide(mq.matches);
     update();

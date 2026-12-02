@@ -57,14 +57,14 @@ export async function generateMetadata({ params }: { params: { region: string } 
   const n = storesInMarket(r.market).length;
   const overview = await getOverview(r.market);
   const meta = pageMeta({
-    title: homeCopy.title(r, n),
+    title: homeCopy.title(r),
     description: homeCopy.description(r, n, overview.inStock),
     path: `/${r.region}`,
     alternates: regionAlternates(r.region, ""),
   });
   return {
     ...meta,
-    title: fitTitle(homeCopy.title(r, n)),
+    title: fitTitle(homeCopy.title(r)),
     // The region's own share card (app/og/[region]): what a link to /au or /us shows on Reddit, Discord or X.
     openGraph: { ...meta.openGraph, images: [ogCardImage(`/og/${r.region}`, `DexCompare: Pokémon sealed prices across ${n} ${r.adjective} stores`)] },
   };
@@ -283,9 +283,29 @@ export default async function RegionHome({ params }: { params: { region: string 
             <b>{overview.inStock.toLocaleString("en")}</b> in stock
           </span>
           <span aria-hidden="true">·</span>
-          <span>checked {overview.lastChecked ? <Ago iso={overview.lastChecked.toISOString()} initial={timeAgo(overview.lastChecked)} /> : "twice a day"}</span>
+          <span>
+            checked {overview.lastChecked ? <Ago iso={overview.lastChecked.toISOString()} initial={timeAgo(overview.lastChecked)} /> : "twice a day"}
+          </span>
+          <span aria-hidden="true">·</span>
+          <Link href={`/${r.region}/compare-pokemon-card-prices`} prefetch={false} className="font-semibold text-brand hover:underline">
+            Compare Pokémon card prices →
+          </Link>
         </p>
       </Hero>
+      {/* Popular now, just below the hero: the most-viewed-and-clicked products (lib/home-demand.ts: page views and buy
+          clicks, last 28 and 7 days). There is no search log on this site by design, so these are popular products, never
+          claimed to be most-searched. Plain links to the products, so they work with no script and a crawler can follow
+          them. It sits outside the hero on purpose: the hero carries no product links (tests/minimal-look.test.ts). */}
+      {popular.length > 0 && (
+        <div className="mx-auto mt-4 flex max-w-3xl flex-wrap items-center justify-center gap-2 px-4" aria-label="Popular products right now">
+          <span className="text-xs font-semibold text-muted">Popular now:</span>
+          {popular.slice(0, 5).map((p) => (
+            <Link key={p.slug} href={`/${r.region}/p/${p.slug}`} prefetch={false} className="chip min-h-9">
+              {p.name}
+            </Link>
+          ))}
+        </div>
+      )}
       {/* The page places its own ad block (below): none above the footer. */}
       <NoPreFooter />
       {/* One column (home-flow), so a phone can show the products before the giveaway (globals.css, "The phone's home page,
