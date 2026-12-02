@@ -12,6 +12,7 @@ import {
   importCadence,
   isContextString,
   isFresh,
+  isShowable,
   listingsUrl,
   shipLabel,
   type Accepted,
@@ -21,6 +22,8 @@ import {
 import { FEED_FIRST_INDEX } from "@/lib/ebay-ads";
 import { mktOrderSeen } from "@/lib/mkt-order";
 import { listingCents, pickListing, type PriceFloor, ebayMayBeBest } from "@/lib/ebay-offer-row";
+import { ebayDeliveredCents, ebayShipCents, pickBestPrice } from "@/lib/best-price";
+import { deliveredTotal } from "@/lib/shipping-rank";
 import { money } from "@/lib/format";
 import { isRegion, REGIONS, type Region } from "@/lib/regions";
 import type { EbayHighlight } from "./Ebay";
@@ -159,8 +162,10 @@ export function useListings(opts: { region: Region; context: string; placement: 
   }, [region, context, placement, min, eager, round]);
 
   // The age bound, enforced here too. The route says how old a row may be (and never returns older); a tab left open
-  // for hours must not keep showing rows that have since crossed it: check on a timer and when the tab comes back,
-  // drop them for the CTA, and look again (at most every 10 minutes: the daily import may have replaced them).
+  // for hours must not keep showing rows that have since crossed the 72 h stale horizon: check on a timer and when the tab comes back,
+  // drop them for the CTA, and look again (at most every 10 minutes: the daily import may have replaced them). Crossing the
+  // FRESH bound does not drop them (owner, 2026-12-02: stale rows keep showing, labelled): it only looks again, so a fresh
+  // import replaces them when there is one.
   const a = state.status === "ready" ? state.a : null;
   useEffect(() => {
     if (!a) return;
@@ -168,12 +173,15 @@ export function useListings(opts: { region: Region; context: string; placement: 
     const check = () => {
       if (document.visibilityState !== "visible") return;
       setNow(Date.now());
-      if (!isFresh(a)) {
+      if (!isShowable(a)) {
         setState({ status: "none" });
         if (Date.now() - lastTry > REFETCH_MIN_MS) {
           lastTry = Date.now();
           setRound((n) => n + 1);
         }
+      } else if (!isFresh(a) && Date.now() - lastTry > REFETCH_MIN_MS) {
+        lastTry = Date.now();
+        setRound((n) => n + 1);
       }
     };
     const id = setInterval(check, CHECK_MS);
@@ -347,7 +355,7 @@ export function EbayCta({ region, placement, search, highlight, site, reserveNot
       <div className={`flex items-center gap-x-3 ${highlight ? "flex-wrap gap-y-2" : ""}`}>
         <span className="flex shrink-0 items-center gap-2">
           <EbayMark className="text-lg" />
-          <span className="text-[11px] font-semibold uppercase tracking-wide text-muted">Ad{site ? ` · ${site}` : ""}</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-muted">Ad{site ? ` · ${site}` : ""}</span>
         </span>
         {highlight ? (
           <HotLink region={region} highlight={highlight} placement={placement} className="w-full sm:ml-auto sm:w-auto" />
@@ -357,7 +365,7 @@ export function EbayCta({ region, placement, search, highlight, site, reserveNot
           </OutboundLink>
         )}
       </div>
-      <p className={`mt-1.5 text-[11px] leading-4 text-muted ${reserveNote ? "min-h-8 sm:min-h-4" : ""}`}>{AFFILIATE_NOTE_SHORT} Goes to {ebayLabel(region)}.</p>
+      <p className={`mt-1.5 text-xs leading-4 text-muted ${reserveNote ? "min-h-8 sm:min-h-4" : ""}`}>{AFFILIATE_NOTE_SHORT} Goes to {ebayLabel(region)}.</p>
     </div>
   );
 }
@@ -381,7 +389,7 @@ const DISCLOSURE = "Affiliate link: as an eBay Partner Network affiliate, DexCom
 /** The disclosure under every strip: the affiliate note, and how old the data is (eBay's API licence asks for exactly that). */
 function Disclosure({ age, maxAgeMs, region, regionNote }: { age: string; maxAgeMs: number; region: Region; regionNote: boolean }) {
   return (
-    <p className="mt-3 text-[11px] leading-4 text-muted sm:text-xs sm:leading-5">
+    <p className="mt-3 text-xs leading-4 text-muted sm:leading-5">
       {DISCLOSURE} Listings are imported from eBay {importCadence(maxAgeMs)} (updated {age}), so price and availability may have changed; check eBay.
       {regionNote && SHARED_FEED_NOTE[region] ? ` ${SHARED_FEED_NOTE[region]}` : ""}
     </p>
@@ -431,7 +439,7 @@ function Tile({ item, region, placement, variant, portrait, onBroken }: { item: 
           className="absolute inset-0 h-full w-full object-contain"
         />
         {/* Graded / Ungraded is the fact a card's price turns on, and the shipping line is too narrow on a phone to carry it. */}
-        {cond && <span className="absolute bottom-1 left-1 max-w-[calc(100%-0.5rem)] truncate rounded bg-surface/90 px-1.5 py-0.5 text-[10px] font-semibold leading-3 text-ink shadow-card">{cond}</span>}
+        {cond && <span className="absolute bottom-1 left-1 max-w-[calc(100%-0.5rem)] truncate rounded bg-surface/90 px-1.5 py-0.5 text-[11px] font-semibold leading-3 text-ink shadow-card">{cond}</span>}
       </span>
       <span className="mt-2 line-clamp-2 h-9 text-xs font-semibold leading-[18px] group-hover:text-brand">{item.title}</span>
       <span className="mt-1 flex h-5 items-baseline gap-1 leading-5">
@@ -440,7 +448,7 @@ function Tile({ item, region, placement, variant, portrait, onBroken }: { item: 
           <Arrow />
         </span>
       </span>
-      <span className={`block h-4 truncate text-[11px] leading-4 ${ship.free ? "font-medium text-open" : "text-muted"}`}>
+      <span className={`block h-4 truncate text-xs leading-4 ${ship.free ? "font-medium text-open" : "text-muted"}`}>
         {ship.text}
       </span>
       <span className="sr-only">{cond ? ` ${cond}.` : ""} View on eBay (opens in a new tab)</span>
@@ -487,13 +495,13 @@ function TopLine({ site, heading, age, twoLine, narrow, hot }: { site: string; h
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
       <div className="order-1 flex min-w-0 items-center gap-2">
         <EbayMark className="text-lg" />
-        <span className="truncate text-[11px] font-semibold uppercase tracking-wide text-muted">Ad · Live listings on eBay{site}</span>
+        <span className="truncate text-xs font-semibold uppercase tracking-wide text-muted">Ad · Live listings on eBay{site}</span>
       </div>
       {/* A long product name wraps to two lines (the whole name, not "Ascended Heroes - Focused Fighters Premi…"); the height is reserved either way. */}
       <p title={heading} className={`order-3 w-full min-w-0 font-display text-base font-bold leading-6 tracking-tight ${narrow ? "" : "sm:order-2 sm:w-auto sm:flex-1 sm:text-lg"} ${twoLine ? "line-clamp-2 h-12" : "h-6 truncate"}`}>
         {heading}
       </p>
-      <span className={`order-2 ml-auto shrink-0 text-[11px] text-muted ${narrow ? "" : "sm:order-3 sm:text-xs"}`}>Updated {age}</span>
+      <span className={`order-2 ml-auto shrink-0 text-xs text-muted ${narrow ? "" : "sm:order-3"}`}>Updated {age}</span>
       {hot && <div className={`order-4 flex w-full pt-1 ${narrow ? "" : "lg:w-auto lg:pt-0"}`}>{hot}</div>}
     </div>
   );
@@ -648,7 +656,7 @@ export function EbayFeedTile({ region, nth, placement, className = "" }: { regio
         <div className="flex h-5 shrink-0 items-center gap-1.5">
           <EbayMark className="text-[15px]" />
           <span className="ad-pill">Ad</span>
-          <span className="ml-auto flex min-w-0 items-center gap-1 text-[11px] leading-4 text-muted">
+          <span className="ml-auto flex min-w-0 items-center gap-1 text-xs leading-4 text-muted">
             <Icon name="clock" size={12} className="shrink-0" />
             <span className="truncate">
               <span className="sr-only sm:not-sr-only">Updated </span>
@@ -660,7 +668,7 @@ export function EbayFeedTile({ region, nth, placement, className = "" }: { regio
           {/* eBay's own picture, as eBay serves it (never proxied or resized by us); a failed one removes the tile. its alt is
               the listing title (SEO audit, 2026-11-03). */}
           <img src={item.imageUrl} alt={item.title} width={500} height={500} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setBroken(true)} className="absolute inset-0 h-full w-full object-contain p-2" />
-          {cond && <span className="absolute bottom-1.5 left-1.5 max-w-[calc(100%-0.75rem)] truncate rounded bg-surface/90 px-1.5 py-0.5 text-[10px] font-semibold leading-3 text-ink shadow-card">{cond}</span>}
+          {cond && <span className="absolute bottom-1.5 left-1.5 max-w-[calc(100%-0.75rem)] truncate rounded bg-surface/90 px-1.5 py-0.5 text-[11px] font-semibold leading-3 text-ink shadow-card">{cond}</span>}
         </span>
         <OutboundLink
           href={item.href}
@@ -671,13 +679,13 @@ export function EbayFeedTile({ region, nth, placement, className = "" }: { regio
         >
           <span className="line-clamp-2 h-9 text-[13px] font-semibold leading-[18px] group-hover:text-brand sm:text-sm sm:leading-[18px]">{item.title}</span>
           <span className="tabular mt-1 block truncate font-display text-lg font-bold leading-6">{formatPrice(item.price)}</span>
-          <span className={`block h-4 truncate text-[11px] leading-4 ${ship.free ? "font-medium text-open" : "text-muted"}`}>{ship.text}</span>
+          <span className={`block h-4 truncate text-xs leading-4 ${ship.free ? "font-medium text-open" : "text-muted"}`}>{ship.text}</span>
           <span className="sr-only"> View on eBay (opens in a new tab)</span>
         </OutboundLink>
         <span aria-hidden="true" className="btn-ad mt-2 h-8 w-full shrink-0 whitespace-nowrap px-2 py-0 text-xs group-hover:bg-ink/85">
           View on eBay <Arrow />
         </span>
-        <p className="mt-1.5 shrink-0 text-[10.5px] leading-[14px] text-muted">
+        <p className="mt-1.5 shrink-0 text-xs leading-[14px] text-muted">
           {AFFILIATE_NOTE_SHORT}
           <span className="hidden sm:inline"> Imported from eBay {importCadence(a.maxAgeMs)}: the price may have changed, so check eBay.</span>
           {SHARED_FEED_SHORT[region] ? ` ${SHARED_FEED_SHORT[region]}` : ""}
@@ -704,7 +712,10 @@ export function useEbayPick({ region, slug, floor, packs, placement }: { region:
   // Only a NEW listing, priced in the stores' currency, can be the best price (a used or graded box is not the product the stores sell).
   // Nor one far under the stores' median (lib/ebay-offer-row.ts ebayMayBeBest): it is still shown, never "Best price".
   const bestable = item != null && cents != null && !conditionLabel(item.condition) && ebayMayBeBest(cents, floor);
-  return { ref, item, cents, bestable, age: a ? formatAge(now - a.fetchedAtMs) : "" };
+  // Stale past the fresh bound (owner, 2026-12-02): the listing still shows, labelled stale. Recomputed
+  // against `now`, so a tab left open labels it stale the hour it crosses the bound.
+  const stale = a ? a.stale || now - a.fetchedAtMs > a.maxAgeMs : false;
+  return { ref, item, cents, bestable, stale, age: a ? formatAge(now - a.fetchedAtMs) : "" };
 }
 
 // The price table's split into visible rows and collapsed groups, and its store rows (imported here, beside the two functions that use
@@ -717,17 +728,20 @@ import { StoreVote } from "./StoreVote";
 import { CartAddButton } from "./cart/CartAddButton";
 
 /**
- * A product's price table with eBay and TCGplayer PINNED at the top (the owner, 2026-10-26: "put eBay at the very top … then TCGplayer
- * second to eBay, and then all the price rows start being cheapest"): the eBay row first, the TCGplayer row (`tcg`) second, then the
- * store rows, ranked. Every row has the store rows' layout; only the button tells them apart: eBay blue, TCGplayer ink, the cheapest
+ * A product's price table with eBay and TCGplayer as rows among the stores (the owner, 2026-10-26). On the product page
+ * (`marketplacesBelow`) the stores come first, cheapest first, and eBay, TCGplayer and Amazon sit in a labelled "Marketplaces"
+ * block below them (mobile test report, 2026-12-02, BUG-02); in the quick view they stay pinned at the top, eBay first, then
+ * TCGplayer, then Amazon. Every row has the store rows' layout; only the button tells them apart: eBay blue, TCGplayer ink, the cheapest
  * store red, the others soft.
  *
  * The cheapest row of the whole table carries the tint and "Best price", whichever it is: the eBay listing when it is a new listing in
  * the stores' currency cheaper than every store you can buy from (never on a pre-order product, `allowBest`), TCGplayer when its offer
  * is in the region's currency (the US) and cheaper, else the cheapest store. The cheapest store keeps its red button either way and
- * reads "Best store price" when eBay or TCGplayer is cheaper. Neither eBay nor TCGplayer is counted as a store ("Prices at N stores",
- * the median). Under "Price + shipping" only the stores re-rank, and only a store can be the best price (eBay's and TCGplayer's
- * shipping are not measured).
+ * reads "Best store price" only when eBay or TCGplayer holds the best price (owner, 2026-12-03: the label is used only then; the badge must name the cheapest row, not the
+ * cheapest store). Neither eBay nor TCGplayer is counted as a store ("Prices at N stores", the median). In EITHER ranking: under
+ * "Price + shipping" the comparison is by delivered total where shipping is known — a store's cheapest measured shipping, eBay's
+ * stated postage (free shipping counts as a known $0) — and by price where it is not (TCGplayer's shipping is at checkout), so a
+ * free-shipping eBay listing cheaper delivered than every store wins the badge in the default ranking too (lib/best-price.ts).
  *
  * The server HTML (and a visitor without script) has the eBay row as an eBay SEARCH for the product; the listing is fetched as soon as
  * the page runs (useEbayPick, shared with the best-price card) and replaces it in place: the row never moves.
@@ -746,11 +760,14 @@ export function OfferRowsWithEbay({
   rowsTest = false,
   maxRows,
   marketplacesBelow = false,
+  marketplacesFirst = false,
 }: {
   rows: StoreRowData[];
   /** The product page (owner, 2026-11-23 UX review, P1 10: "Lead with the best-price store and move marketplaces to a labelled block
    *  below"): the stores first, cheapest first, then eBay, TCGplayer and Amazon under a "Marketplaces" label. Never the quick view. */
   marketplacesBelow?: boolean;
+  /** The labelled Marketplaces block above the stores instead of below (2026-11-26, Dex product page). */
+  marketplacesFirst?: boolean;
   /** The product page's rows test (lib/rows-test.ts); never the quick view. */
   rowsTest?: boolean;
   /** The TCGplayer row, pinned third, under eBay and Amazon (owner, 2026-11-06; OfferTable builds it); null = none. */
@@ -768,27 +785,28 @@ export function OfferRowsWithEbay({
   maxRows?: number;
 }) {
   const placement: Placement = "listings-offer-row";
-  const { ref, item, cents, bestable, age } = useEbayPick({ region, slug, floor, packs, placement });
+  const { ref, item, cents, bestable, stale: ebayStale, age } = useEbayPick({ region, slug, floor, packs, placement });
   const { mode, rows } = useRankedRows(given);
   // The marketplace order test (lib/mkt-order.ts): only a non-US product page's Marketplaces block; CSS does the reordering.
   const nonUs = REGIONS[region].market !== "US";
   useEffect(() => {
     if (marketplacesBelow && nonUs) mktOrderSeen();
   }, [marketplacesBelow, nonUs]);
-  const byPrice = mode === "price";
-  // The best price of the whole table: the cheapest store you can buy from, unless TCGplayer (comparable, open) or then the eBay listing
-  // is strictly cheaper (a tie stays with the store).
+  // The best price of the whole table (lib/best-price.ts pickBestPrice: the one rule the badge, the quick view's box, the card
+  // and the buy bar share): the cheapest you can buy from, in either ranking. The store by its delivered total where its shipping
+  // is measured (deliveredTotal: null where it is not, so it is compared by its price); TCGplayer, comparable and open, by its
+  // price (its shipping is at checkout); the eBay listing, bestable, by its delivered total where its postage is stated — free
+  // shipping is a known $0 — else by its price. A tie stays with the store, then TCGplayer.
   const store = rows.find((r) => r.open) ?? null;
-  let top: "store" | "tcg" | "ebay" | null = store ? "store" : null;
-  let low = store?.cents ?? Infinity;
-  if (byPrice && tcg && tcg.open && !tcg.search && tcg.comparable !== false && tcg.cents < low) {
-    top = "tcg";
-    low = tcg.cents;
-  }
-  if (EBAY_CAN_BE_BEST && byPrice && allowGiven && bestable && cents != null && cents < low) top = "ebay";
+  const top = pickBestPrice({
+    mode,
+    store: store ? { cents: store.cents, totalCents: deliveredTotal(store) } : null,
+    tcg: tcg && (tcg.open || tcg.stale) && !tcg.search && tcg.comparable !== false ? { cents: tcg.cents, totalCents: null } : null,
+    ebay: EBAY_CAN_BE_BEST && allowGiven && bestable && cents != null && item ? { cents, totalCents: ebayDeliveredCents(cents, ebayShipCents(item.ship, item.price.currency)) } : null,
+  });
   // The hint beside a plain store's "Best price" chip names the paid rows this list has: eBay's is always here, TCGplayer's when pinned.
   const hint = bestHint({ ebay: true, tcgplayer: tcg != null });
-  const ebayRow = <EbayOfferRow key={EBAY_ROW_KEY} region={region} placement={placement} query={query} item={item} cents={cents} age={age} best={top === "ebay"} />;
+  const ebayRow = <EbayOfferRow key={EBAY_ROW_KEY} region={region} placement={placement} query={query} item={item} cents={cents} age={age} stale={ebayStale} best={top === "ebay"} />;
   type Slot = { key: string; open: boolean; node: ReactNode };
   // Owner, 2026-11-17 (final): eBay first, then TCGplayer, then Amazon (priced, or the unpriced "Check on Amazon" row), all above the
   // stores, in the quick view too (they are slots, so a row cap never pushes them below "more listings on the full page").
@@ -799,7 +817,7 @@ export function OfferRowsWithEbay({
   ];
   const slots: Slot[] = [
     ...pinSlots,
-    ...rows.map((d) => ({ key: d.key, open: d.open, node: <StoreRow key={d.key} d={d} preorder={preorder} top={top === "store" && d === store} hint={hint} /> })),
+    ...rows.map((d) => ({ key: d.key, open: d.open, node: <StoreRow key={d.key} d={d} preorder={preorder} top={top === "store" && d === store} bestStore={(top === "tcg" || top === "ebay") && d === store} hint={hint} /> })),
   ];
   // The rows test (lib/rows-test.ts): arm b draws the pinned rows and the cheapest few stores, the rest behind "Show N more stores".
   const rt = useRowsTestVisit(rowsTest && !preorder && rtEligible(rows.length), region);
@@ -824,20 +842,30 @@ export function OfferRowsWithEbay({
     </details>
   );
   if (marketplacesBelow) {
-    // Every store row in the server HTML, as before (no folded group), then the marketplaces.
+    // Every store row in the server HTML, as before (no folded group), and the labelled Marketplaces block BELOW them (mobile
+    // test report, 2026-12-02, BUG-02: the block sat above the stores, so the list opened with ads and the cheapest store was
+    // fourth, below the fold). The block sat above the stores from 2026-11-26 (Head of Conversion's read: with it below, phone
+    // visitors' paid clicks fell from 22.9 to 15.7 per 100 while store clicks rose from 23.0 to 29.0); the test report
+    // reverses that on trust grounds, and the trade-off is recorded here rather than re-litigated in code.
     const storeSlots = slots.slice(pinSlots.length);
+    const stores = (
+      <div className="group/offers divide-y divide-line" data-best={top ?? undefined}>
+        <ul className="divide-y divide-line">{list(storeSlots)}</ul>
+      </div>
+    );
+    const block = (
+      <div className={`${marketplacesFirst ? "border-b" : "border-t"} border-line bg-raised`} data-marketplaces="" data-us={nonUs ? "0" : "1"}>
+        <p className="flex items-center gap-2 px-4 pb-1 pt-3 text-xs font-bold uppercase tracking-wide text-muted sm:px-5">
+          Marketplaces <span className="ad-pill">Ad</span>
+          <span className="font-normal normal-case tracking-normal">many sellers, paid links</span>
+        </p>
+        <ul className="divide-y divide-line">{list(pinSlots)}</ul>
+      </div>
+    );
     return (
       <div ref={ref}>
-        <div className="group/offers divide-y divide-line" data-best={top ?? undefined}>
-          <ul className="divide-y divide-line">{list(storeSlots)}</ul>
-        </div>
-        <div className="border-t border-line bg-raised" data-marketplaces="" data-us={nonUs ? "0" : "1"}>
-          <p className="flex items-center gap-2 px-4 pb-1 pt-3 text-xs font-bold uppercase tracking-wide text-muted sm:px-5">
-            Marketplaces <span className="ad-pill">Ad</span>
-            <span className="font-normal normal-case tracking-normal">many sellers, paid links</span>
-          </p>
-          <ul className="divide-y divide-line">{list(pinSlots)}</ul>
-        </div>
+        {marketplacesFirst ? block : stores}
+        {marketplacesFirst ? stores : block}
       </div>
     );
   }
@@ -871,20 +899,21 @@ const EBAY_BUTTON = "btn-ad";
  * it is not new); the stock-pill cell, the listing's shipping (or "Marketplace" before there is a listing); the price cell, the listing's
  * price; the host line, how old the listing is and its title.
  */
-function EbayOfferRow({ region, placement, query, item, cents, age, best }: { region: Region; placement: Placement; query: string; item: AcceptedItem | null; cents: number | null; age: string; best: boolean }) {
+function EbayOfferRow({ region, placement, query, item, cents, age, best, stale = false }: { region: Region; placement: Placement; query: string; item: AcceptedItem | null; cents: number | null; age: string; best: boolean; stale?: boolean }) {
   const r = REGIONS[region];
   const ship = item ? shipFor(region, item.ship) : null;
   const cond = item ? conditionLabel(item.condition) : "";
   const q = query.trim();
   return (
-    <li data-offer-row="" data-ad={placement} data-state={item ? "listing" : "search"} className={`${ROW_GRID} ${best ? PIN_OUTLINE.cheapest : PIN_OUTLINE.ebay}`}>
+    <li data-offer-row="" data-ad={placement} data-state={item ? (stale ? "stale" : "listing") : "search"} className={`${ROW_GRID} ${best ? PIN_OUTLINE.cheapest : PIN_OUTLINE.ebay}`}>
       <div className="or-top min-w-0">
         <span className="or-name">eBay</span>
         <span className="ad-pill">Ad</span>
-        {best && <span className="shrink-0 rounded-full bg-open px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-surface">Best price</span>}
-        {cond && <span className="min-w-0 max-w-[9rem] truncate rounded-full border border-line bg-surface px-2 py-0.5 text-[10px] font-bold uppercase leading-3 tracking-wide text-muted">{cond}</span>}
+        {best && <span className="shrink-0 rounded-full bg-open px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-surface">Best price</span>}
+        {stale && <span className="shrink-0 rounded-full border border-line bg-raised px-2 py-0.5 text-[11px] font-bold uppercase leading-3 tracking-wide text-muted">Stale price</span>}
+        {cond && <span className="min-w-0 max-w-[9rem] truncate rounded-full border border-line bg-surface px-2 py-0.5 text-[11px] font-bold uppercase leading-3 tracking-wide text-muted">{cond}</span>}
       </div>
-      <div className="truncate text-[11px] leading-4 text-faint sm:text-xs" title={item?.title}>
+      <div className="truncate text-xs leading-4 text-faint sm:text-xs" title={item?.title}>
         <StoreVote url={item ? item.href : ebaySearchUrl(q, region, placement)} name="eBay" className="-ml-1 mr-1 text-muted" />
         {item ? (
           <>
@@ -895,11 +924,12 @@ function EbayOfferRow({ region, placement, query, item, cents, age, best }: { re
         )}
         <span className="text-muted"> · affiliate link</span>
       </div>
-      {/* the stock pill, as on a store row: a Buy It Now listing is in stock; before there is one, what the row is */}
+      {/* the stock pill, as on a store row: a Buy It Now listing is in stock; before there is one, what the row is.
+          BUG-08: the pill carries the listing's age, like the store rows ("In stock as of …"), never a bare "In stock". */}
       <div className="flex h-5 items-center justify-self-end [grid-area:1/2] sm:[grid-area:1/2/3]">
         {item ? (
           <StockPill state="open" preorder={false}>
-            In stock
+            {stale ? `Stale price as of ${age}` : age ? `In stock as of ${age}` : "In stock"}
           </StockPill>
         ) : (
           <span className="block h-5 whitespace-nowrap rounded-full border border-line bg-surface px-2.5 text-xs font-semibold leading-[18px] text-muted sm:h-6 sm:leading-[22px]">Marketplace</span>
@@ -909,7 +939,7 @@ function EbayOfferRow({ region, placement, query, item, cents, age, best }: { re
         {item ? (
           <>
             <span className="tabular font-display text-lg font-bold leading-6">{cents != null ? money(cents, r.market) : formatPrice(item.price)}</span>
-            {ship && <span className={`tabular truncate text-[11px] leading-4 sm:block sm:text-xs ${ship.free ? "font-semibold text-ink" : "text-muted"}`}>{ship.text}</span>}
+            {ship && <span className={`tabular truncate text-xs leading-4 sm:block ${ship.free ? "font-semibold text-ink" : "text-muted"}`}>{ship.text}</span>}
           </>
         ) : (
           <span className="block truncate text-sm leading-6 text-muted sm:text-xs">eBay sellers&rsquo; prices</span>
@@ -949,14 +979,14 @@ export interface MiniTcgTile {
   href: string;
 }
 
-const MINI_TILE = "flex w-[56px] shrink-0 snap-start flex-col overflow-hidden rounded-md border border-line bg-surface transition-colors hover:border-ink/40";
+const miniTile = (large: boolean) => `flex ${large ? "w-[72px]" : "w-[56px]"} shrink-0 snap-start flex-col overflow-hidden rounded-md border border-line bg-surface transition-colors hover:border-ink/40`;
 
-function MiniRow({ brand, all, children }: { brand: ReactNode; all: ReactNode; children: ReactNode }) {
+function MiniRow({ brand, all, large = false, children }: { brand: ReactNode; all: ReactNode; large?: boolean; children: ReactNode }) {
   return (
     // min-w-0: the row is a grid item, whose min-width is auto, so without it the row grew to the rail's content width (688px on
     // a 390px phone), the rail never scrolled and the whole product page laid out 713px wide: tiny text, sideways scroll and half
     // the paid tiles unreachable (2026-11-03 phone audit).
-    <div className="flex h-[78px] min-w-0 items-stretch gap-2">
+    <div className={`flex ${large ? "h-[96px]" : "h-[78px]"} min-w-0 items-stretch gap-2`}>
       <div className="flex w-12 shrink-0 flex-col items-center justify-center gap-1 text-center">
         {brand}
         {all}
@@ -984,6 +1014,8 @@ export function MiniSealedAds({
   tcgSearchHref,
   floor = null,
   className = "",
+  /** The quick view's pair (owner, 2026-12-02: quick view ads bigger): 72px tiles instead of 56px. */
+  large = false,
 }: {
   region: Region;
   context: string;
@@ -995,6 +1027,7 @@ export function MiniSealedAds({
   ebayQuery: string;
   tcgSearchHref: string;
   className?: string;
+  large?: boolean;
 }) {
   const { ref, state } = useListings({ region, context, placement: ebayPlacement, min: 1 });
   // Price sanity (Fiverr review F6, 2026-11-17: a US$130 listing beside a US$360 box "looks suspicious"): under the same bar that keeps a
@@ -1006,12 +1039,14 @@ export function MiniSealedAds({
   const items = state.status === "ready" ? state.a.items.filter(sane).slice(0, 10) : null;
   const usd = (cents: number) => (region === "us" ? money(cents, "US") : `US${money(cents, "US")}`);
   const searchAll = ebaySearchUrl(ebayQuery, region, ebayPlacement);
+  const tilePx = large ? 72 : 56;
   return (
     <div ref={ref} data-ad={ebayPlacement} role="group" aria-label="Sponsored: eBay and TCGplayer" className={`ad-box grid gap-2 p-2 lg:grid-cols-2 ${className}`}>
       <MiniRow
         brand={<EbayMark className="text-base" />}
+        large={large}
         all={
-          <OutboundLink href={searchAll} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={ebayPlacement} className="text-[10px] font-bold text-muted hover:text-ink">
+          <OutboundLink href={searchAll} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={ebayPlacement} className="text-xs font-bold text-muted hover:text-ink">
             All →
           </OutboundLink>
         }
@@ -1019,17 +1054,17 @@ export function MiniSealedAds({
         {items && items.length
           ? items.map((i) => (
               <li key={i.id}>
-                <OutboundLink href={i.href} rel={REL_SPONSORED} retailer={ebayRetailerForHref(i.href, region)} placement={ebayPlacement} className={MINI_TILE} title={`${i.title} · ${formatPrice(i.price)}`}>
-                  <span className="relative block h-[56px] w-full overflow-hidden bg-raised">
-                    <img src={i.imageUrl} alt={i.title} width={56} height={56} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-contain" />
+                <OutboundLink href={i.href} rel={REL_SPONSORED} retailer={ebayRetailerForHref(i.href, region)} placement={ebayPlacement} className={miniTile(large)} title={`${i.title} · ${formatPrice(i.price)}`}>
+                  <span className={`relative block ${large ? "h-[72px]" : "h-[56px]"} w-full overflow-hidden bg-raised`}>
+                    <img src={i.imageUrl} alt={i.title} width={tilePx} height={tilePx} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-contain" />
                   </span>
-                  <span className="tabular block truncate bg-raised px-0.5 text-center text-[10px] font-bold leading-4 text-ink">{formatPrice(i.price)}</span>
+                  <span className="tabular block truncate bg-raised px-0.5 text-center text-xs font-bold leading-4 text-ink">{formatPrice(i.price)}</span>
                   <span className="sr-only">{i.title}, on eBay</span>
                 </OutboundLink>
               </li>
             ))
           : state.status === "idle"
-            ? Array.from({ length: 6 }, (_, n) => <li key={n} aria-hidden="true" className="h-[74px] w-[56px] shrink-0 rounded-md bg-raised" />)
+            ? Array.from({ length: 6 }, (_, n) => <li key={n} aria-hidden="true" className={`${large ? "h-[90px] w-[72px]" : "h-[74px] w-[56px]"} shrink-0 rounded-md bg-raised`} />)
             : (
                 <li className="flex items-center">
                   <OutboundLink href={searchAll} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={ebayPlacement} className="btn-ad px-3 py-1.5 text-xs">
@@ -1045,26 +1080,27 @@ export function MiniSealedAds({
               TCG<span className="text-[#1f6fe5]">player</span>
             </span>
           }
+          large={large}
           all={
-            <OutboundLink href={tcgSearchHref} rel={REL_SPONSORED} retailer="TCGplayer" placement={tcgPlacement} className="text-[10px] font-bold text-muted hover:text-ink">
+            <OutboundLink href={tcgSearchHref} rel={REL_SPONSORED} retailer="TCGplayer" placement={tcgPlacement} className="text-xs font-bold text-muted hover:text-ink">
               All →
             </OutboundLink>
           }
         >
           {tcg.slice(0, 10).map((t) => (
             <li key={t.slug}>
-              <OutboundLink href={t.href} rel={REL_SPONSORED} retailer="TCGplayer" placement={tcgPlacement} className={MINI_TILE} title={`${t.name} · ${usd(t.priceCents)}`}>
-                <span className="plate relative block h-[56px] w-full overflow-hidden">
-                  <img src={t.imageUrl} alt={t.name} width={56} height={56} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain p-0.5 mix-blend-multiply" />
+              <OutboundLink href={t.href} rel={REL_SPONSORED} retailer="TCGplayer" placement={tcgPlacement} className={miniTile(large)} title={`${t.name} · ${usd(t.priceCents)}`}>
+                <span className={`plate relative block ${large ? "h-[72px]" : "h-[56px]"} w-full overflow-hidden`}>
+                  <img src={t.imageUrl} alt={t.name} width={tilePx} height={tilePx} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain p-0.5 mix-blend-multiply" />
                 </span>
-                <span className="tabular block truncate bg-raised px-0.5 text-center text-[10px] font-bold leading-4 text-ink">{usd(t.priceCents)}</span>
+                <span className="tabular block truncate bg-raised px-0.5 text-center text-xs font-bold leading-4 text-ink">{usd(t.priceCents)}</span>
                 <span className="sr-only">{t.name}, on TCGplayer</span>
               </OutboundLink>
             </li>
           ))}
         </MiniRow>
       )}
-      <p className="flex items-center gap-2 text-[10px] leading-tight text-muted lg:col-span-2">
+      <p className="flex items-center gap-2 text-xs leading-tight text-muted lg:col-span-2">
         <span className="rounded bg-raised px-1.5 py-0.5 font-semibold uppercase tracking-wide">Ad</span>
         <span>{AFFILIATE_NOTE_SHORT}{region !== "us" && tcg.length >= 3 ? " TCGplayer prices are in US$." : ""}</span>
       </p>

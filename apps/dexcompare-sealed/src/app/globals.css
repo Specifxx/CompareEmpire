@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --bg: 246 246 243;
+  --bg: 247 246 242;
   --surface: 255 255 255;
-  --raised: 250 250 248;
-  --line: 228 227 222;
-  --ink: 21 23 28;
-  --muted: 92 96 108;
-  --faint: 100 104 115; /* 5.2:1 on --bg, 5.6:1 on --surface (WCAG AA for small text) */
+  --raised: 242 241 236;
+  --line: 226 224 217;
+  --ink: 17 18 22;
+  --muted: 88 91 101;
+  --faint: 104 107 117; /* 5.2:1 on --bg, 5.6:1 on --surface (WCAG AA for small text) */
   --brand: 210 48 10; /* Dex red; white on it is 5.0:1, and it reads at 4.7:1 on --bg */
   --brand-ink: 255 255 255;
   --brand-soft: 253 236 231;
@@ -39,13 +39,13 @@
 
 /* Dark is the default (owner, 2026-10-24); a saved "light" choice sets data-theme="light" before first paint (lib/theme.ts). */
 :root:not([data-theme="light"]) {
-  --bg: 15 16 19;
-  --surface: 23 24 29;
-  --raised: 29 31 37;
-  --line: 45 47 55;
-  --ink: 238 238 241;
-  --muted: 166 170 181;
-  --faint: 140 144 156; /* 6.0:1 on --bg, 5.6:1 on --surface */
+  --bg: 9 10 12;
+  --surface: 17 18 21;
+  --raised: 24 26 30;
+  --line: 38 40 46;
+  --ink: 237 237 239;
+  --muted: 156 159 168;
+  --faint: 128 131 141; /* 6.0:1 on --bg, 5.6:1 on --surface */
   --brand: 255 94 58;
   --brand-ink: 20 10 6;
   --brand-soft: 58 26 18;
@@ -129,7 +129,7 @@ body {
     content: "";
   }
   .sp-sm {
-    @apply gap-1 text-[11px] leading-4;
+    @apply gap-1 text-xs leading-4;
   }
   /* Calm palette (2026-11-12): the words are grey, only the 6px dot carries the state's colour, and nothing pulses. A grid of
      sixteen cards or an 80-row table was sixteen or eighty green pills. */
@@ -213,14 +213,14 @@ body {
     @apply min-w-[4.5rem] max-w-full truncate text-[15px] font-semibold sm:text-base;
   }
   .or-badge {
-    @apply shrink-0 rounded-full bg-open px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-surface;
+    @apply shrink-0 rounded-full bg-open px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-surface;
   }
   /* A plain store's "Best price" (owner, 2026-11-18): a small neutral chip, no fill, so a store that pays us nothing is not the loudest row. */
   .or-tag {
-    @apply shrink-0 rounded-full border border-line bg-surface px-2 py-0.5 text-[10px] font-semibold uppercase leading-3 tracking-wide text-muted;
+    @apply shrink-0 rounded-full border border-line bg-surface px-2 py-0.5 text-[11px] font-semibold uppercase leading-3 tracking-wide text-muted;
   }
   .or-host {
-    @apply truncate text-[11px] leading-4 text-faint sm:text-xs;
+    @apply truncate text-xs leading-4 text-faint sm:text-xs;
   }
   .or-stock {
     @apply flex h-5 items-center justify-self-end [grid-area:1/2] sm:[grid-area:1/2/3];
@@ -232,7 +232,7 @@ body {
     @apply tabular-nums font-display text-lg font-bold leading-6;
   }
   .or-sub {
-    @apply truncate text-[11px] leading-4 tabular-nums sm:block sm:text-xs;
+    @apply truncate text-xs leading-4 tabular-nums sm:block;
   }
   .or-act {
     @apply flex items-center gap-2 justify-self-end [grid-area:2/2/4] sm:[grid-area:1/4/3];
@@ -270,10 +270,10 @@ body {
   .chip {
     @apply inline-flex items-center gap-1.5 rounded-[1.25rem] border border-line bg-surface px-3 py-1.5 text-sm font-medium text-ink transition-[color,background-color,border-color,transform] duration-150 hover:border-ink/30 active:scale-[0.97];
   }
-  /* On a touch screen a chip is a 40px target (it was 32px: the set and type chips, "Keep exploring"). A mouse keeps the compact row. */
+  /* On a touch screen a chip is a 44px target (it was 40px, then 32px: the set and type chips, "Keep exploring"). A mouse keeps the compact row. */
   @media (pointer: coarse) {
     .chip {
-      min-height: 2.5rem;
+      min-height: 2.75rem;
     }
   }
   /* A select drawn as a pill (the list's Set and Sort): its own chevron, set in from the curve. The browser's arrow sat 4px from
@@ -316,12 +316,8 @@ body {
   .ad-chip {
     @apply inline-flex items-center gap-1.5 rounded-full border border-dashed border-ad-line bg-surface px-3 py-1 text-xs font-medium text-ink transition-colors hover:border-ink;
   }
-  /* Premium members (lib/premium-member.ts): no banner ads. Only the banners and the phone dock go; price tables are untouched. */
-  html[data-adfree] [data-inline-ad] {
-    display: none;
-  }
   .ad-pill {
-    @apply inline-flex shrink-0 items-center rounded border border-ad-line px-1.5 text-[11px] font-bold leading-[18px] text-muted;
+    @apply inline-flex shrink-0 items-center rounded border border-ad-line px-2 text-xs font-bold leading-[18px] text-muted;
   }
   .eyebrow {
     @apply text-xs font-semibold uppercase tracking-[0.12em] text-muted;
@@ -422,6 +418,29 @@ body {
   .hdr-search form[role="search"] {
     min-height: 2.5rem;
   }
+}
+
+/* The header's search on a phone (mobile test report, 2026-12-02, BUG-03): the row's buttons squeezed the box so the typed
+   words were cut off. While the box has focus the header's other controls step aside, so the box takes the whole row and the
+   whole query is visible. Below lg only; the desktop row has room. */
+@media (max-width: 1023.98px) {
+  .hdr:has(.hdr-search:focus-within) .page > :not(.hdr-search) {
+    display: none;
+  }
+  .hdr:has(.hdr-search:focus-within) .hdr-search {
+    max-width: none;
+  }
+}
+
+/* A search on the browse page (mobile test report, 2026-12-02, BUG-04): with a query active the intro (lede + checked line)
+   hides and the title shrinks, so the first products reach the first screen. BrowseGrid sets data-browse-search on <html>
+   while a query is active; the server HTML keeps the full header, so crawlers see it unchanged. */
+html[data-browse-search] .browse-intro {
+  display: none;
+}
+html[data-browse-search] .browse-h1 {
+  font-size: 1.5rem;
+  line-height: 2rem;
 }
 
 /* The phone menu: a native modal <dialog> drawn as a sheet from the top. It slides in with a transform (no layout), the page behind
@@ -1430,6 +1449,119 @@ html[data-bottomnav] [data-dock-stack] { translate: 0 calc(-1 * var(--bn-space) 
 
 @media (prefers-reduced-motion: reduce) { .bn, .bn[data-bottomnav-bar="hidden"], .bn-ico { transition: none; } }
 
+/* ── The phone's home page, tidied (owner, 2026-11-26: "there's just too much going on, especially for mobile phone"). On a phone
+   both home pages are one path: the headline, the search, one row of ways in, then the products. What the header already offers
+   (the region, in its own chooser, on a region home) and what only describes (the sub-line, the line of counts, the shelf's note)
+   is hidden below 640px; the giveaway sits under the products and the landing page's popular links are one row. The same HTML at every width: nothing leaves
+   the page for a crawler or a desktop, no URL, heading or JSON-LD changes, no product, price or buy link is hidden and no ad moves.
+   Reverts by deleting this block. DECISIONS.md, 2026-11-26. ── */
+@media (max-width: 639.98px) {
+  .hero-sub,
+  .hero-markets,
+  .hero-meta {
+    display: none;
+  }
+  /* The landing page is where a region is chosen, so its region row stays: one sideways row, not two. */
+  .hero-regions {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-self: stretch;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    contain: inline-size;
+  }
+  .hero-regions::-webkit-scrollbar {
+    display: none;
+  }
+  .hero-regions > * {
+    flex: 0 0 auto;
+  }
+  /* The ways in: one sideways row of chips instead of three rows of tiles. */
+  .ways {
+    display: flex;
+    grid-template-columns: none;
+    align-self: stretch;
+    width: auto;
+    max-width: none;
+    margin-top: 1rem;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    gap: 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    contain: inline-size;
+  }
+  .ways::-webkit-scrollbar {
+    display: none;
+  }
+  .ways > * {
+    flex: 0 0 auto;
+  }
+  .way {
+    min-height: 2.75rem;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.375rem 0.875rem 0.375rem 0.5rem;
+    white-space: nowrap;
+  }
+  .way-icon {
+    height: 1.75rem;
+    width: 1.75rem;
+    border-radius: 9999px;
+  }
+  /* The shelf's one-line note goes; its products, prices and the button to the rest stay as they are. */
+  .home-shelf [role="tabpanel"] > p.text-muted {
+    display: none;
+  }
+  /* The products come before the giveaway: the same blocks, the phone's order only. Everything after the products (the ad block
+     included) keeps its place after them. */
+  .home-flow {
+    display: flex;
+    flex-direction: column;
+  }
+  .home-flow > * {
+    min-width: 0;
+  }
+  .home-flow > .home-give {
+    order: 1;
+  }
+  .home-flow > .home-give:not(:empty) {
+    margin-top: 2rem;
+  }
+  .home-flow > .home-shelf ~ * {
+    order: 2;
+  }
+  /* The landing page: its products end with their own 4rem and the ad block under them has no top margin, so the giveaway sits
+     midway between the two. */
+  .home-flow > .home-shelf.mb-16 {
+    margin-bottom: 2rem;
+  }
+  .home-flow > .home-give.page:not(:empty) {
+    margin-top: 0;
+    margin-bottom: 2rem;
+  }
+  /* The landing page's "Popular right now" links: one sideways row, not ten. */
+  .home-popular {
+    flex-wrap: nowrap;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    contain: inline-size;
+  }
+  .home-popular::-webkit-scrollbar {
+    display: none;
+  }
+  .home-popular > * {
+    flex: 0 0 auto;
+  }
+}
+
 /* The eBay stand-out A/B (lib/ebay-pop.ts, 2026-11-19): in arm "pop" eBay's button is bolder and larger with a soft blue halo, and the
    list row holding one is tinted eBay blue with a blue edge. Shape and colour only: no words, no claim, no position. Never inside the
    quick view ([role="dialog"]), whose own A/B runs to 3 Dec. */
@@ -1509,4 +1641,392 @@ html[data-mktorder="local"] [data-marketplaces][data-us="0"] > ul > li[data-row=
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+}
+
+/* empire-ds:start ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+   The Empire design system, v1 (design agent, 2026-11-27; the canonical copy is /mnt/project-files/design-system/empire-ds.css,
+   the same block in every engine site, only the tokens at the top of globals.css differ). Why: visitors wrote in that the sites
+   read as "Claude slop", and they did: every site wore the same generated template (glow behind a centred hero, a pill above the
+   headline, gradient words, a glowing search, a row of glass icon tiles, a pulsing dot, a breathing gradient button). This block
+   takes those tells off and puts a price guide's type and rules in their place. It changes no markup, no words, no order and no
+   size that holds the layout, so it is safe on any page; every site keeps its own brand colour (Rift stays green) and its
+   seasonal hat. One accent per site, used for actions; prices in ink; green only for a real saving.
+   ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
+:root {
+  --ds-radius: 10px; /* cards, plates, inputs, buttons */
+  --ds-radius-sm: 6px; /* badges, tags */
+  --ds-rule: rgb(var(--ink) / 0.14);
+  --ds-kicker: 0.6875rem; /* 11px small-caps labels */
+}
+
+/* 1. One flat ground. No sky wash, no light bar, no glass header with a rainbow edge. */
+body::after { content: none !important; }
+.neo-progress { display: none !important; }
+.hdr { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: rgb(var(--bg)); }
+.hdr::after { background: rgb(var(--line)); opacity: 1; }
+
+/* 2. The hero: a masthead, not a landing-page template. Left-aligned words on a quiet ground, a hairline under it. */
+.hero-bg::before,
+.hero-bg::after,
+.hero-orb,
+.hero-floor { display: none !important; }
+.hero-bg { background-image: none; }
+.hero { border-bottom: 1px solid rgb(var(--line)); }
+@media (min-width: 640px) {
+  .hero-in { align-items: flex-start; text-align: left; }
+  .hero-meta, .hero .xmas-pill-row { justify-content: flex-start; }
+  .hero-search { max-width: 40rem; }
+  .ways { max-width: none; }
+}
+.hero-h1 {
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  text-shadow: none !important;
+}
+/* The coloured word is the brand colour, solid. Never a gradient, never a moving sheen. */
+.hero-h1 .text-brand,
+:root[data-theme="light"] .hero-h1 .text-brand {
+  background: none !important;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: rgb(var(--brand)) !important;
+  animation: none !important;
+}
+.hero-sub { color: rgb(var(--muted)); }
+/* The line above the headline is a kicker in small capitals, not a pill. */
+.hero-pill {
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding: 0;
+  font-size: var(--ds-kicker);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--muted));
+}
+a.hero-pill:hover { color: rgb(var(--ink)); text-decoration: underline; text-underline-offset: 3px; }
+.hero-pill-dot { border-radius: 1px; }
+/* The search: a solid field with a firm edge, the brand colour only when it has focus. No ring of light. */
+.hero-search::before { content: none !important; }
+.hero-search input {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: rgb(var(--surface));
+  border-width: 1.5px;
+  border-color: rgb(var(--ink) / 0.28);
+  border-radius: var(--ds-radius);
+  box-shadow: 0 1px 0 rgb(var(--ink) / 0.04);
+}
+.hero-search input:focus {
+  border-color: rgb(var(--brand));
+  box-shadow: 0 0 0 3px rgb(var(--brand) / 0.18);
+}
+.hero-search button { border-radius: calc(var(--ds-radius) - 3px); }
+/* Where the field is a bordered form holding the input and a button (Dex, MTG), the form is the field. */
+.hero-search form.border {
+  border-width: 1.5px;
+  border-color: rgb(var(--ink) / 0.28);
+  border-radius: var(--ds-radius);
+  background-color: rgb(var(--surface));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.hero-search form.border:focus-within { border-color: rgb(var(--brand)); box-shadow: 0 0 0 3px rgb(var(--brand) / 0.18); }
+.hero-search form.border input,
+.hero-search form.border input:focus { border: 0; box-shadow: none; background: transparent; }
+/* The ways in: flat tiles with a firm edge. No glass, no pointer spotlight, no glow. */
+.way {
+  border-radius: var(--ds-radius);
+  background-color: rgb(var(--surface));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.way::before { content: none !important; }
+.way:hover {
+  transform: none;
+  border-color: rgb(var(--ink) / 0.45);
+  box-shadow: none;
+  background-color: rgb(var(--raised));
+}
+.way-icon { border-radius: var(--ds-radius-sm); }
+.hero-meta { font-size: 0.8125rem; }
+.hero-meta .live { animation: none !important; box-shadow: none !important; border-radius: 1px; }
+
+/* 3. Section headings: a full-width hairline over the section, the heading set tight. No short line of coloured light. */
+.page h2.font-display,
+.page section > h2 {
+  background-image: none !important;
+  padding-bottom: 0;
+  letter-spacing: -0.025em;
+}
+.page section:has(> h2.font-display),
+.page section:has(> h2) { border-top: 1px solid rgb(var(--line)); padding-top: 1.25rem; }
+.hero + section, .hero + * section:first-child { border-top: 0; }
+
+/* 4. Surfaces: one radius, a hairline, no glow on hover. */
+.card,
+.card-surface { border-radius: var(--ds-radius); }
+:root:not([data-theme="light"]) .card,
+:root:not([data-theme="light"]) .card-surface { box-shadow: none; }
+.set-tile:hover,
+a.card:hover { border-color: rgb(var(--ink) / 0.4); box-shadow: none; transform: none; }
+.pc-plate { border-radius: var(--ds-radius); }
+.pc-plate::after { content: none !important; }
+.group:hover .pc-plate { box-shadow: 0 0 0 1px rgb(var(--ink) / 0.35); }
+.faq[open] { border-color: rgb(var(--ink) / 0.3); }
+
+/* 5. Buttons: solid brand, square-ish, still. No gradient, no sheen, no glow. */
+.btn { border-radius: var(--ds-radius); }
+.btn-primary {
+  background-image: none !important;
+  background-color: rgb(var(--brand));
+  color: rgb(var(--brand-ink));
+  box-shadow: none;
+}
+.btn-primary::after { content: none !important; }
+.btn-primary:hover { filter: brightness(1.08); }
+
+/* 6. Small marks: badges and tags are squared labels, not candy. */
+.pc-badge,
+.tag { border-radius: var(--ds-radius-sm); }
+.chip { border-radius: var(--ds-radius-sm); }
+.neo-chip { border-radius: var(--ds-radius-sm); background: rgb(var(--surface)); }
+.neo-chip i { box-shadow: none; border-radius: 2px; }
+.neo-chip:hover { box-shadow: none; transform: none; border-color: rgb(var(--ink) / 0.45); }
+
+/* 7. Numbers: every price lines up. */
+.pc-price, .price, [class*="price"] .tabular, td.tabular { font-variant-numeric: tabular-nums; }
+/* 8. The wordmark is the brand colour, solid: a gradient name is the loudest tell of all. */
+.wordmark {
+  background: none !important;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: rgb(var(--brand)) !important;
+}
+/* empire-ds:end */
+
+/* empire-v2:start — "Ledger", the Empire design language v2 (2026-11-27; the project's design-system/README.md).
+   Bill (2026-11-27): rework the sites so they look state of the art and expert-designed, not vibe-coded. v1 took the
+   template tells off; v2 gives the site a point of view: a price ledger. One typeface family with a true monospace for
+   every number, a near-black page with hairlines instead of boxes, one brand colour used only where you act, product
+   photos on a consistent paper plate, prices as the loudest thing on every card and row. CSS and fonts only: no word,
+   order, URL, heading or ranking changes, and no row is marked as the cheapest (owner, 2026-11-14). */
+
+/* 1. Tokens: the colours are set in place at the top of this file (near-black with neutral greys; warm paper in light). */
+:root {
+  --v2-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --v2-mono: var(--font-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --v2-paper: #f3f2ee;
+  --v2-r: 12px;
+  --v2-r-sm: 8px;
+  --v2-r-xs: 6px;
+}
+
+/* 2. Type. Geist for words, Geist Mono for every figure. Tight display tracking, generous body. */
+body, .font-sans {
+  font-family: var(--v2-sans) !important;
+  font-feature-settings: "ss01", "cv11";
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .font-display, .hero-h1 {
+  font-family: var(--v2-sans) !important;
+}
+h1 { letter-spacing: -0.035em; }
+h2 { letter-spacing: -0.025em; font-weight: 600 !important; }
+.hero-h1 {
+  font-weight: 600 !important;
+  font-size: clamp(2.5rem, 6vw, 4.25rem) !important;
+  line-height: 0.98 !important;
+  letter-spacing: -0.05em !important;
+}
+.hero-h1 .text-brand { color: rgb(var(--brand)) !important; }
+.tabular-nums.font-display, .tabular.font-display, .num, .pc-price, .pc-per, [data-price], .price {
+  font-family: var(--v2-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.k, .kicker, .eyebrow, .hero-pill, .pc-game, th {
+  font-family: var(--v2-mono);
+}
+
+/* 3. The header: one quiet row. No gradient Premium pill, no filled sign-in: ghost controls, one hairline. */
+header {
+  background: rgb(var(--bg) / 0.96) !important;
+  border-bottom: 1px solid rgb(var(--line)) !important;
+  box-shadow: none !important;
+}
+header a[href="/premium"] {
+  background: transparent !important;
+  color: rgb(var(--ink)) !important;
+  border: 1px solid rgb(var(--line)) !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-sm) !important;
+  font-weight: 600 !important;
+}
+header a[href="/premium"]::first-letter { color: #e7b341; }
+header a[href="/account"] {
+  background: rgb(var(--ink)) !important;
+  color: rgb(var(--bg)) !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-sm) !important;
+}
+header .chip, header button, header a.rounded-full {
+  border-radius: var(--v2-r-sm) !important;
+}
+
+/* 4. The hero: a masthead set in type. No photo or wash behind it; the kicker is a mono ledger line. */
+.hero-bg, .hero-bg::before, .hero-bg::after, .hero-orb, .hero-floor { background: none !important; display: none !important; }
+.hero { background: rgb(var(--bg)) !important; }
+.hero-pill {
+  font-size: 11px !important;
+  letter-spacing: 0.08em !important;
+  color: rgb(var(--muted)) !important;
+}
+.hero-sub, .hero p { color: rgb(var(--muted)); }
+.hero-search input, .hero-search form.border {
+  height: 56px;
+  background: rgb(var(--surface)) !important;
+  border: 1px solid rgb(var(--line)) !important;
+  border-radius: var(--v2-r) !important;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -18px rgb(0 0 0 / 0.6) !important;
+  font-size: 16px;
+}
+.hero-search form.border input { border: 0 !important; box-shadow: none !important; background: transparent !important; height: auto; }
+.hero-search input:focus, .hero-search form.border:focus-within {
+  border-color: rgb(var(--brand)) !important;
+  box-shadow: 0 0 0 4px rgb(var(--brand) / 0.16) !important;
+}
+/* The market picker reads as one segmented control. */
+.hero .chip, [data-region-control] .chip {
+  border-radius: var(--v2-r-xs) !important;
+  background: transparent !important;
+  border-color: rgb(var(--line)) !important;
+  font-weight: 500 !important;
+}
+.hero .chip[aria-pressed="true"], .hero .chip[aria-current], .hero .chip.is-on {
+  background: rgb(var(--ink)) !important;
+  color: rgb(var(--bg)) !important;
+  border-color: rgb(var(--ink)) !important;
+}
+/* The ways in: flat tiles with the game's mark on the paper plate. */
+.way {
+  background: rgb(var(--surface)) !important;
+  border: 1px solid rgb(var(--line)) !important;
+  border-radius: var(--v2-r) !important;
+  box-shadow: none !important;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.way:hover { border-color: rgb(var(--muted) / 0.6) !important; background: rgb(var(--raised)) !important; }
+
+/* 5. The figures under the search are a ledger line; the game strip is a ticker, not a row of coloured candy. */
+.hero-meta {
+  font-family: var(--v2-mono);
+  font-size: 12.5px;
+  color: rgb(var(--faint));
+  letter-spacing: -0.01em;
+  gap: 0.75rem 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(var(--line));
+  max-width: 760px;
+}
+.hero-meta b { color: rgb(var(--ink)); font-weight: 600; font-size: 14px; }
+.way { flex-direction: row !important; justify-content: flex-start !important; gap: 12px !important; padding: 12px 14px !important; min-height: 0 !important; text-align: left !important; font-weight: 550; }
+.way-logo { background-color: var(--v2-paper) !important; border: 0 !important; border-radius: var(--v2-r-xs) !important; box-shadow: none !important; flex: none; }
+.way:hover { box-shadow: inset 0 -2px 0 var(--game, rgb(var(--brand))) !important; }
+.hero .chip { height: 34px; }
+.neo-chip {
+  background: none !important;
+  border: 0 !important;
+  border-right: 1px solid rgb(var(--line)) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  font-family: var(--v2-mono) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgb(var(--muted)) !important;
+  padding: 6px 16px !important;
+}
+.neo-chip i { background: var(--game) !important; width: 6px !important; height: 6px !important; border-radius: 1px !important; box-shadow: none !important; }
+.neo-chip:hover { color: rgb(var(--ink)) !important; }
+/* Content is simply there: no card blurring or rising into view as it scrolls, no heading rule drawing itself. */
+.pc-link, .set-tile, .faq, .hero-in, .page h2.font-display, .page section > h2 { animation: none !important; }
+
+/* 6. Product cards: the photo on one paper plate, the price as the loudest thing. */
+.hg-link,
+.pc-link {
+  background: rgb(var(--surface));
+  border: 1px solid rgb(var(--line));
+  border-radius: var(--v2-r);
+  padding: 8px;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.hg-link:hover, .pc-link:hover { border-color: rgb(var(--muted) / 0.55); background: rgb(var(--raised)); }
+.pc-plate, .plate {
+  background: var(--v2-paper) !important;
+  border: 0 !important;
+  border-radius: var(--v2-r-sm) !important;
+  box-shadow: none !important;
+}
+.pc-img { padding: 10%; mix-blend-mode: multiply; }
+.group:hover .pc-img, .group:hover .pc-plate { transform: none !important; }
+.pc-badge {
+  font-family: var(--v2-mono);
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  background: rgb(10 30 18) !important;
+  color: rgb(120 230 160) !important;
+  border-radius: var(--v2-r-xs) !important;
+  padding: 3px 7px !important;
+  box-shadow: none !important;
+}
+.pc-body, .hg-text { padding: 12px 6px 4px !important; }
+.pc-name { font-weight: 550 !important; letter-spacing: -0.012em; line-height: 1.3 !important; }
+.pc-price { font-size: 1.2rem !important; font-weight: 600 !important; color: rgb(var(--ink)) !important; }
+.pc-stock { font-size: 12px !important; color: rgb(var(--muted)) !important; }
+
+/* 7. Price tables: a ledger. Mono figures right-aligned, hairline rows, a hover tint. */
+table thead th {
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(var(--faint)) !important;
+}
+table tbody tr { transition: background-color 120ms ease; }
+table tbody tr:hover { background: rgb(var(--raised) / 0.7); }
+table td.tabular-nums { font-size: 15px; font-weight: 600; }
+table td .btn, table td a, table td button { font-family: var(--v2-sans); }
+table .btn-primary, table .btn-tcg {
+  box-shadow: none !important;
+  background-image: none !important;
+  border-radius: var(--v2-r-sm) !important;
+  font-weight: 600 !important;
+}
+/* The buy buttons stay solid (Cyber Weekend and the frozen A/B reads, 2026-11-27): v2 changes their shape, never their weight. */
+
+/* 8. Shape and surface everywhere else: 12 / 8 / 6, no shadows on cards, no glows. */
+.card, .card-surface { border-radius: var(--v2-r) !important; box-shadow: none !important; border-color: rgb(var(--line)) !important; }
+.btn { border-radius: var(--v2-r-sm) !important; }
+.chip, .tag, .ad-pill { border-radius: var(--v2-r-xs) !important; }
+.btn-primary { box-shadow: none !important; background-image: none !important; }
+/* empire-v2:end */
+
+/* Phones: TCGplayer's sale card (TcgSalePopup) sits ABOVE the product page's quick-buy bar, never over it (Click Integrity,
+   2026-11-30). Both are fixed to the foot of the screen; the card's z-index is higher, so from 28 Nov it hid the bar's store button and
+   phone store clicks per visit fell by about a third. The bar is 64 px plus the safe area, phones only (lg:hidden). */
+@media (max-width: 1023.98px) {
+  body:has([data-buybar="shown"]) [data-tcg-sale-popup] {
+    bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+  }
 }

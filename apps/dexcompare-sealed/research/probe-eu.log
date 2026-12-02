@@ -1,0 +1,23 @@
+probing 18 stores, 8 at a time…
+[1/18] SG Hideyoshi TCG (https://hideyoshitcg.com): – only 0 ·  · 2s
+[2/18] SG 4elements (https://4elements.sg): – only 0 ·  · 2s
+[3/18] SG OBO Collectibles (https://obocollectibles.com): – only 2 · pokemon · 3s
+[4/18] SG Cards Citadel (https://cardscitadel.com): – only 0 ·  · 4s
+[5/18] SG Mana Pro (https://sg-manapro.com): – only 0 ·  · 4s
+[6/18] SG Hideout (https://hideoutcg.com): – only 0 ·  · 5s
+[7/18] SG Pushas (https://pushas.com): ✗ charges AUD, market SG is SGD ·  · 2s
+[8/18] SG Fyendal Hobby (https://fyendalhobby.com): – only 0 ·  · 5s
+[9/18] SG Card Arena (https://cardarena.sg): – only 0 ·  · 4s
+[10/18] SG Challenger (https://online.challenger.sg): – only 1 · pokemon · 4s
+[11/18] NZ Card Merchant Nelson (https://cardmerchantnelson.co.nz): – only 2 · pokemon-collection · 3s
+[12/18] NZ Game Corner (https://gamecorner.co.nz): ✓ 45 sealed (2 in stock) · pokemon · 4s
+[13/18] NZ Ironhorse Hobbies (https://ironhorsehobbies.co.nz): – only 0 ·  · 4s
+[14/18] NZ Hobby City (https://hobbycity.nz): ✓ 3 sealed (3 in stock) · pokemon · 4s
+[15/18] SG Game Academia (main domain) (https://game-academia.com): ✓ 502 sealed (11 in stock) · pokemon-trading-card-game · 6s
+[16/18] NZ Kapiti Hobbies (https://kapitihobbies.com): – only 0 ·  · 4s
+[17/18] SG Team Board Game (https://teamboardgame.com): – only 1 · search:pokemon · 14s
+[18/18] NZ JB Hi-Fi NZ (https://www.jbhifi.co.nz): – only 0 ·  · 7s
+
+3/18 stores clear the bar (≥3 sealed products): { NZ: 2, SG: 1 }
+full results: research/probe-eu.json
+wrote 956 stores to src/data/stores.json

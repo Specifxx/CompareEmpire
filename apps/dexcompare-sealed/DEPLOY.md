@@ -406,10 +406,12 @@ compact "search" CTA and the in-feed tile report under the strip's own placement
 | `bf-dearest` | the same pages' "Most expensive sealed in stock" (`#dearest-sealed`): each row's eBay search (`dex-<region>-bf-dearest`) |
 | `bf-older` | the same pages' "Older sets still in stock" (`#older-sets`): each row's eBay search (`dex-<region>-bf-older`) |
 | `bf-graded` | the same pages' "Graded chase cards on eBay" (`#graded-cards`): the graded searches (`dex-<region>-bf-graded`) |
+| `best-basket` | `/<region>/best-basket`, a Premium member's store-by-store plan: each line's store buy link (`dex-<region>-best-basket`) |
 | `bf-drops` | the Black Friday and Cyber Monday pages' first list, "furthest under their own 30-day price" (`#real-drops`): each line's store buy button and its eBay search button (`dex-<region>-bf-drops`) |
 | `hot-home`, `hot-set`, `hot-product` | the highlighted eBay search button of a popular set or product (`src/lib/popular.ts` HOT_SETS, 30th Celebration first): inside the top line of the region home's sealed strip (`hot-home`), a hot set's strip (`hot-set`) and a hot product's strip (`hot-product`), and the compact CTA those strips become (a search link, `dex-<region>-hot-<surface>`); a highlighted strip's CTA clicks report under its hot placement |
 | `set-sealed` | every RELEASED set's page that is not a hot set: the "Shop <set> sealed on eBay" button inside the top line of the set's strip, and the compact CTA it becomes (a search link, `dex-<region>-set-sealed`); hot sets keep `hot-set`, pre-order sets have none. Part of the strip, never a unit of its own |
 | `set-tcgplayer`, `guide-tcgplayer` | US only: the labelled TCGplayer search ("Shop <set> on TCGplayer ↗ · affiliate link") in a set page's hero card, and "Search <topic> on TCGplayer ↗ · affiliate link" in a guide's closing "Where to buy" section (Impact `sharedid` `dex-us-set-tcgplayer`, `dex-us-guide-tcgplayer`) |
+| `set-chase-tcgplayer`, `set-chase-ebay` | A set page's "chase cards" table (2026-11-30): each card's TCGplayer link and its tagged eBay search, both worded "link" (Impact `sharedid` `dex-<region>-set-chase-tcgplayer`, EPN `customid` `dex-<region>-set-chase-ebay`) |
 | `tcgplayer-strip-home`, `tcgplayer-strip-set`, `tcgplayer-strip-product` | the TCGplayer product strip (components/TcgplayerStrip.tsx): real sealed products with photo and TCGplayer price, labelled Ad, after the ETB rail on the region home, after a set page's product grid, and after "More from <set>" on a product page; every region (outside the US the price stays US$, labelled) |
 | `tcgplayer-strip-mini`, `listings-product-mini` | the small eBay + TCGplayer pair under a product page's best price (components/EbayStrip.tsx `MiniSealedAds`, owner 2026-10-29): 56px tiles, the product's own eBay listings (the strip's request) and the set's TCGplayer products |
 | `tcgplayer-strip-footer` | the TCGplayer product strip above the footer on every region page without one of its own (components/PreFooterTcgplayer.tsx, owner 2026-10-29) |
@@ -417,6 +419,9 @@ compact "search" CTA and the in-feed tile report under the strip's own placement
 | `tcgplayer-bf-strip` | product page, through 1 Dec 2026: the Black Friday strip's labelled "Ad" line, a tagged TCGplayer search for the product (2026-11-21) |
 | `tcgplayer-bf-page` | /black-friday and /cyber-monday, through 1 Dec 2026: the "Ad" card of tagged TCGplayer sealed searches under the price watch (2026-11-21) |
 | `tcgplayer-cyber-banner` | product page under the price table, and /black-friday and /cyber-monday, 22 Nov to 1 Dec 2026: TCGplayer's Cyber Weekend banner, labelled "Ad" (2026-11-21) |
+| `tcgplayer-bf-mode` | the Black Friday to Cyber Monday bar under the header (`components/HolidayStrip.tsx`, `lib/bf-mode.ts`, owner 2026-11-27): its labelled "TCGplayer sale" link, a tagged TCGplayer sealed search. Off by itself at 04:00 UTC on 1 Dec 2026, when TCGplayer's sale ends |
+| `tcgplayer-sale-popup` | `src/components/HolidayStrip.tsx`, `src/components/TcgSalePopup.tsx`: TCGplayer's sale card (owner, 2026-11-27), once a visit, never while typing, three tagged TCGplayer sealed searches. From 04:00 UTC on 1 Dec 2026, when TCGplayer's sale ends, the same card carries the offer calendar (`lib/offer-calendar.ts`, owner 2026-11-28): the season and TCGplayer's standing free US Direct shipping over $50 |
+| `tcgplayer-offer-bar` | `src/components/HolidayStrip.tsx`, `src/components/BfModeBar.tsx`: the bar's TCGplayer link once the sale is over (`lib/offer-calendar.ts`, owner 2026-11-28), TCGplayer's standing free US Direct shipping over $50, labelled Ad |
 | `listings-dock`, `tcgplayer-strip-dock` | the phone dock (components/AdDock.tsx, owner 2026-11-06: the rails "on mobile … in the best way that doesn't interrupt user experience"): below 1280px, where the rails do not fit, one 64px bar along the foot of the screen with the rails' tiles (one at a time on a phone, eBay and TCGplayer taking turns; both side by side from 640px). Browser only, never on the first screen, never beside another unit, the footer, the buy bar or a dialog, ✕ hides it for the visit |
 | `listings-quickview-mini`, `tcgplayer-strip-quickview` | the small eBay + TCGplayer pair inside a product card's quick view (components/QuickView.tsx, the same `MiniSealedAds` as the product page; owner 2026-11-03): the product's own eBay listings and the set's TCGplayer products, above the price rows. No Amazon link in the pop-up |
 | `japanese-tcgplayer` | US only: "Shop Japanese Pokémon on TCGplayer ↗ · affiliate link" at the top of `/us/japanese`, a search of TCGplayer's Pokémon Japan product line (Impact `sharedid` `dex-us-japanese-tcgplayer`). A Japanese product's own TCGplayer buttons search the same line (`tcgplayerSearchUrl`: a "Japanese" name) |
@@ -590,7 +595,7 @@ also cover every product.
 3. **Optional repository variables** (Variables tab): `EBAY_DAILY_CAP` (default 2500, also the maximum: this site's share of the keyset,
    see the box above), `EBAY_RUN_CAP` (2500), `EBAY_LISTING_MAX_AGE_HOURS` (26). The EPN campaign (`5339155912`, one campaign for every
    Compare site; owner, 2026-10-30) is hard-coded: the importer enforces it on every URL it stores, and no variable overrides it.
-   `EBAY_SWEEP_CALLS` (default 2100, clamped to 0..2500) is how many of a run's calls the catalogue sweep may spend (the per-product searches
+   `EBAY_SWEEP_CALLS` (default 1700 since 2026-11-26, clamped to 0..2500) is how many of a run's calls the catalogue sweep may spend (the per-product searches
    get what it leaves); the workflow passes the repository variable of that name to the importer. With the run cap equal to the daily cap, the scheduled run may spend the whole day: to keep room for a manual re-run on the
    same Pacific day, set `EBAY_RUN_CAP` lower (2,200 leaves 300).
 4. **Merge to `main`** (GitHub runs scheduled workflows from the default branch only). The schedule is 08:37 UTC daily: **after** eBay's
@@ -731,7 +736,7 @@ skip-fresh window (at least 50, or a quarter of its products if that is more: a 
 **A run, in order:**
 
 1. the fixed feeds: chase, sealed, types, sets (265 calls);
-2. the sweep, marketplace by marketplace (US, UK, EU, AU, CA), up to `EBAY_SWEEP_CALLS` (default **2,100**) of what the fixed feeds leave,
+2. the sweep, marketplace by marketplace (US, UK, EU, AU, CA), up to `EBAY_SWEEP_CALLS` (default **1,700** since 2026-11-26) of what the fixed feeds leave,
    each marketplace starting with the hot sets' own searches (at most half its share);
 3. per-product searches ("Pokemon <cleaned name>") **only for products the sweep did not cover**, with whatever is left of the run cap
    (about 135 at the defaults when the sweep spends its whole share, more when its queries stop early): first the **hot-set products of
@@ -834,7 +839,7 @@ Priority order (spent until the run cap; a cap hit drops the **least valuable**,
 | 2 | sealed | generic sealed Pokémon, 6 queries per marketplace, kept only if `identify()` accepts the title | 30 |
 | 3 | types | one query per high-value type (booster boxes, ETBs, Pokémon Center ETBs, UPCs, booster-box / ETB / bundle cases, Build & Battle Stadiums, collections) | 45 |
 | 4 | sets | chase cards of the 30 most recently released sets (never a series-named or common-word set), one query each | 150 |
-| 5 | sweep | the catalogue sweep (above): per marketplace (US, UK, EU, AU, CA) the hot pass, then 30 broad queries, 200 listings a call, an item feed for every product found | up to 2,100 (`EBAY_SWEEP_CALLS`) |
+| 5 | sweep | the catalogue sweep (above): per marketplace (US, UK, EU, AU, CA) the hot pass, then 30 broad queries, 200 listings a call, an item feed for every product found | up to 1,700 (`EBAY_SWEEP_CALLS`) |
 | 6 | items | one query per (marketplace, product) the sweep did **not** cover: first every **hot-set** product of the US, UK and EU, then every **eligible** product: "Pokemon <cleaned name>" (no "sealed": eBay requires every keyword) | what is left (~135) |
 
 The plan reserves the sweep's share after the fixed feeds; the item feeds it lists are a pre-plan, and the run buys them only for keys

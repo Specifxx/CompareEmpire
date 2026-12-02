@@ -11,7 +11,7 @@ import type { ProductCardData } from "../src/lib/data";
 import { IMPACT_SITE_VERIFICATIONS } from "../src/lib/affiliate";
 import { REGION_LIST } from "../src/lib/regions";
 import { SETS } from "../src/lib/sets";
-import { DISCORD_INVITE, OPERATOR, SITE_NAME, SITE_URL } from "../src/lib/site";
+import { DISCORD_INVITE, INSTAGRAM, OPERATOR, SITE_NAME, SITE_URL } from "../src/lib/site";
 import { TELEGRAM_URL } from "../src/components/DiscordCta";
 import { DEFAULT_OG_IMAGE } from "../src/lib/seo";
 import { findBannedCopy } from "../src/lib/copy-rules";
@@ -78,9 +78,9 @@ test("Footer on a region page: Shop, Latest sets, Explore and DexCompare, then t
   for (const r of REGION_LIST) assert.ok(links.includes(`/${r.region}`), r.region);
   assert.match(html, /aria-current="true" class="chip min-h-10 chip-on" href="\/au">/);
   // every link is internal now: the sister sites are listed once on /our-sites (2026-11-08)
-  // ...except the one Discord hub invite (DiscordCta, owner 2026-11-20) and its Telegram channel beside it (2026-11-21),
+  // ...except the one Discord hub invite (DiscordCta, owner 2026-11-20) and its Telegram channel beside it (2026-11-21), and our Instagram (2026-11-29); none is a sister site.
   // which are not sister sites.
-  for (const h of links) if (h !== "mailto:compareempire@gmail.com" && h !== DISCORD_INVITE && h !== TELEGRAM_URL) assert.match(h, /^\//, `${h} is internal`);
+  for (const h of links) if (h !== "mailto:compareempire@gmail.com" && h !== DISCORD_INVITE && h !== TELEGRAM_URL && h !== INSTAGRAM) assert.match(h, /^\//, `${h} is internal`);
   assert.ok(links.includes("/our-sites"));
   assert.equal(footerColumns("au").length, 4);
 });
@@ -258,9 +258,9 @@ test("the phone menu: every group of lib/nav.ts under the region, then the regio
 
 test("root layout: both faces use display 'optional' (no font-swap layout shift), and the Impact meta block is unchanged", () => {
   const layout = src("app/layout.tsx");
-  assert.equal(layout.match(/display: "optional"/g)?.length, 2);
-  assert.match(layout, /inter-latin-wght\.woff2[^}]*display: "optional"/);
-  assert.match(layout, /bricolage-grotesque-latin-wght\.woff2[^}]*display: "optional"/);
+  assert.equal(layout.match(/display: "optional"/g)?.length, 3);
+  assert.match(layout, /Geist-Variable\.woff2[^}]*display: "optional"/);
+  assert.match(layout, /GeistMono-Variable\.woff2[^}]*display: "optional"/);
   // Self-hosted: next/font/google fetches Google's CSS at build time and crashed the 2026-11-11 production build.
   assert.doesNotMatch(layout, /next\/font\/google/);
   assert.doesNotMatch(layout, /display: "swap"/);

@@ -492,7 +492,7 @@ export const digestCopy = {
 };
 
 export const homeCopy = {
-  title: (r: R, stores: number) => `Pokémon booster boxes & ETBs in ${r.inName} — compare ${stores} stores`,
+  title: (r: R) => `Compare Pokémon card prices in ${r.inName}`,
   description: (r: R, stores: number, inStock: number) =>
     `Compare Pokémon booster boxes, ETBs, bundles and collections across ${plural(stores, `${r.adjective} store`)}${tcg(r) ? " and TCGplayer" : ""}: ${inStock.toLocaleString("en")} in stock today, prices in ${r.currency}.`,
 };

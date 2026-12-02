@@ -27,6 +27,10 @@ import {
   storeIndexable,
   storesTitle,
   TITLE_MAX,
+  SET_TITLE_MAX,
+  SET_DESCRIPTION_MAX,
+  setH1,
+  guidesIndexTitle,
   TITLE_SUFFIX,
   titleText,
   topStores,
@@ -80,51 +84,60 @@ test("hubTitle: absolute exactly when the title and ' | DexCompare' pass 65 char
   assert.equal(renderedTitle({ absolute: "A long one" }), "A long one");
 });
 
+/** A set title as rendered: at most 60 characters (Bill, 2026-11-30), no double Pokémon, nothing the copy rules ban. */
+function assertSetTitle(t: HubTitle, label: string) {
+  const text = renderedTitle(t);
+  assert.ok(text.length <= SET_TITLE_MAX, `${label}: "${text}" is ${text.length} characters`);
+  if (typeof t === "string") assert.ok(t.length + TITLE_SUFFIX.length <= SET_TITLE_MAX, label);
+  assert.doesNotMatch(titleText(t), /Pok[ée]mon\s+Pok[ée]mon/i, `${label}: double Pokémon`);
+  assert.equal(findBannedCopy(titleText(t)), null, label);
+}
+
 test("setTitle: Delta Reign before its release is the pre-order title, with its English date", () => {
   const t = setTitle(set("delta-reign"), REGIONS.au, TODAY);
-  const text = renderedTitle(t);
-  assert.match(text, /pre-orders/);
-  assert.match(text, /6 Nov 2026/);
-  assert.equal(text, "Pokémon Delta Reign pre-orders: booster box & ETB prices in Australia (out 6 Nov 2026)");
-  assert.equal(typeof t, "object", "over 65 with the suffix: absolute");
+  assert.equal(renderedTitle(t), "Pokémon Delta Reign pre-order: best price, out 6 Nov 2026");
 });
 
 test("setTitle: on and after its release day the same set gets the released wording (release.ts's date rule)", () => {
   const onTheDay = renderedTitle(setTitle(set("delta-reign"), REGIONS.au, new Date("2026-11-06T00:00:00Z")));
   assert.doesNotMatch(onTheDay, /pre-order/i);
-  assert.match(onTheDay, /^Pokémon Delta Reign booster box, ETB & sealed prices in Australia/);
+  assert.match(onTheDay, /^Pokémon Delta Reign: cheapest booster box & ETB/);
   const eve = renderedTitle(setTitle(set("delta-reign"), REGIONS.au, new Date("2026-11-05T23:59:00Z")));
-  assert.match(eve, /pre-orders/);
+  assert.match(eve, /pre-order/);
 });
 
 test("setTitle: a set sold without a booster box never says 'booster box' (30th Celebration, Prismatic Evolutions, 151)", () => {
   for (const slug of ["30th-celebration", "prismatic-evolutions", "scarlet-violet-151", "crown-zenith"]) {
     const text = renderedTitle(setTitle(set(slug), REGIONS.us, TODAY));
     assert.doesNotMatch(text, /booster box/i, slug);
-    assert.match(text, /ETB, bundle & sealed prices in the US/, slug);
+    assert.match(text, /cheapest ETB & bundle/, slug);
   }
-  assert.equal(renderedTitle(setTitle(set("30th-celebration"), REGIONS.us, TODAY)), "Pokémon 30th Celebration ETB, bundle & sealed prices in the US");
-  // Before its release, a set sold without a box gets the pre-order wording, still with no box.
+  assert.equal(renderedTitle(setTitle(set("30th-celebration"), REGIONS.us, TODAY)), "Pokémon 30th Celebration: cheapest ETB & bundle in the US");
   const before = renderedTitle(setTitle(set("30th-celebration"), REGIONS.us, new Date("2026-09-01T00:00:00Z")));
-  assert.equal(before, "Pokémon 30th Celebration pre-orders: ETB & sealed prices in the US (out 16 Sep 2026)");
+  assert.equal(before, "Pokémon 30th Celebration pre-order: where to buy & price");
 });
 
-test("setTitle: no double 'Pokémon', and the 65-character rule, for every set in every region, before and after release", () => {
-  assert.match(renderedTitle(setTitle(set("pokemon-go"), REGIONS.uk, TODAY)), /^Pokémon GO ETB, bundle/);
-  assert.match(renderedTitle(setTitle(set("scarlet-violet"), REGIONS.uk, TODAY)), /^Pokémon Scarlet & Violet booster box/);
+test("setTitle and setH1: decision wording, under 60 characters, no double 'Pokémon', for every set in every region, before and after release", () => {
+  assert.match(renderedTitle(setTitle(set("pokemon-go"), REGIONS.uk, TODAY)), /^Pokémon GO: cheapest ETB & bundle/);
+  assert.match(renderedTitle(setTitle(set("scarlet-violet"), REGIONS.uk, TODAY)), /^Pokémon Scarlet & Violet: cheapest booster box/);
   for (const s of SETS)
     for (const r of REGION_LIST)
       for (const now of [TODAY, new Date("2027-06-01T00:00:00Z")]) {
-        const t = setTitle(s, r, now);
-        assertTitleRule(t, `${s.slug}/${r.region}`);
-        assert.match(titleText(t), new RegExp(r.inName), "the region as people search it");
+        assertSetTitle(setTitle(s, r, now), `${s.slug}/${r.region}`);
+        assert.equal(findBannedCopy(setH1(s, now)), null, s.slug);
+        assert.doesNotMatch(setH1(s, now), /Pok[ée]mon\s+Pok[ée]mon/i);
       }
+  assert.match(setH1(set("surging-sparks"), TODAY), /^Pokémon Surging Sparks: cheapest price and where to buy now$/);
+  assert.match(setH1(set("delta-reign"), TODAY), /pre-orders: best price and where to buy$/);
 });
 
 test("typeTitle: typeName in the title (no 'Pokémon Pokémon Center…'), live from-price and count; the rule holds for every type", () => {
   const pc = TYPE_BY_SLUG.get("pokemon-center-elite-trainer-boxes")!;
   const t = typeTitle(pc, REGIONS.au, 7, 12995);
-  assert.equal(renderedTitle(t), "Pokémon Center Elite Trainer Boxes in Australia — from A$129.95, 7 in stock");
+  assert.equal(renderedTitle(t), "Pokémon Center ETB Prices in Australia — from A$129.95, 7 in stock");
+  // The searched short name, and the count inside the first 65 characters (the 23 Nov scorecard: position 46 under the long name).
+  assert.equal(renderedTitle(typeTitle(pc, REGIONS.us, 34, 10095)), "Pokémon Center ETB Prices in the US — from $100.95, 34 in stock");
+  assert.equal(renderedTitle(typeTitle(pc, REGIONS.nz, 0, null)), "Pokémon Center ETBs in New Zealand — prices & stock | DexCompare");
   assert.doesNotMatch(renderedTitle(t), /Pokémon Pokémon/);
   assert.equal(renderedTitle(typeTitle(TYPE_BY_SLUG.get("booster-boxes")!, REGIONS.us, 120, 8999)), "Pokémon Booster Boxes in the US — from $89.99, 120 in stock");
   assert.equal(renderedTitle(typeTitle(TYPE_BY_SLUG.get("tins")!, REGIONS.nz, 0, null)), "Pokémon Tins in New Zealand — prices & stock | DexCompare");
@@ -133,7 +146,7 @@ test("typeTitle: typeName in the title (no 'Pokémon Pokémon Center…'), live 
 
 test("typeDescription: live counts, and the type's capitals kept ('Pokémon Center Elite Trainer Boxes', never lowercased)", () => {
   const d = typeDescription(TYPE_BY_SLUG.get("pokemon-center-elite-trainer-boxes")!, REGIONS.au, { open: 7, total: 19 }, 12995);
-  assert.match(d, /Pokémon Center Elite Trainer Boxes/);
+  assert.match(d, /^Pokémon Center Elite Trainer Boxes \(ETBs\) compared across/);
   assert.match(d, /7 in stock today from A\$129\.95/);
   assert.match(d, /19 products listed in Australia/);
   assert.doesNotMatch(d, /pokémon center elite trainer box/);
@@ -146,6 +159,16 @@ test("the other hub titles: sets in order, release dates (the render's year) and
   assert.equal(renderedTitle(releasesTitle(REGIONS.ca, 2026)), "Pokémon TCG release dates 2026 — upcoming sets & pre-orders (Canada)");
   assert.equal(renderedTitle(storesTitle(REGIONS.au, 60)), "Where to buy Pokémon cards online in Australia — 60 stores compared");
   for (const r of REGION_LIST) for (const t of [setsIndexTitle(r), releasesTitle(r, 2026), storesTitle(r, 82)]) assertTitleRule(t, r.region);
+  // Job D 2026-11-29: while a set is still to come, the releases title states its date (and tags the region when it fits).
+  const ff = { name: "Flowing Fists", releaseDate: "2027-02-06" };
+  assert.equal(renderedTitle(releasesTitle(REGIONS.nz, 2026, ff)), "Pokémon TCG release dates 2026: Flowing Fists out 6 Feb 2027 (NZ)");
+  for (const r of REGION_LIST) assertTitleRule(releasesTitle(r, 2026, ff), r.region);
+  assert.equal(titleText(releasesTitle(REGIONS.us, 2026, { name: "Pokémon Ascended Heroes Extra Long", releaseDate: "2027-02-06" })).includes("(US)"), false);
+});
+
+test("guides index title names the questions and tags the region", () => {
+  assert.equal(titleText(guidesIndexTitle(REGIONS.nz)), "Pokémon sealed guides (NZ): box vs ETB, pack counts & prices");
+  for (const r of REGION_LIST) assertTitleRule(guidesIndexTitle(r), r.region);
 });
 
 // ─── Set page copy ─────────────────────────────────────────────────────────────
@@ -158,15 +181,18 @@ test("shortDate and releaseChip: '6 Nov 2026'; 'Pre-order · out in 23 days' or 
   assert.equal(releaseChip(set("30th-celebration"), TODAY), "Released 16 Sep 2026");
 });
 
-test("setDescription: counts, the cheapest pack and the date, from the loaded products only", () => {
+test("setDescription: the cheapest headline price, stock and the date, from the loaded products only, under 155 characters", () => {
   const products = [card("box", "Booster Box", 18300), card("bundle", "Booster Bundle", 3000), card("etb", "Elite Trainer Box", 7095), card("gone", "Tin", 2000, "me5", false)];
   const d = setDescription(set("pitch-black"), REGIONS.us, products, TODAY);
-  assert.equal(d, "Pokémon Pitch Black sealed prices in the US: 4 products, 3 in stock today; cheapest per pack: Booster Bundle at $5.00 a pack; released 17 Jul 2026.");
+  assert.equal(d, "Pokémon Pitch Black in the US: cheapest booster box $183; 3 of 4 products in stock; released 17 Jul 2026. Is it worth it? Compare stores.");
   const pre = setDescription(set("delta-reign"), REGIONS.au, [card("etb", "Elite Trainer Box", 8995, "me6")], TODAY);
-  assert.match(pre, /1 product, 1 open for pre-order today/);
-  assert.match(pre, /out 6 Nov 2026\.$/);
+  assert.match(pre, /cheapest ETB/);
+  assert.match(pre, /1 of 1 product open for pre-order/);
+  assert.match(pre, /out 6 Nov 2026/);
   assert.match(setDescription(set("delta-reign"), REGIONS.sg, [], TODAY), /no store we track lists it yet; out 6 Nov 2026/);
   for (const x of [d, pre]) assert.equal(findBannedCopy(x), null);
+  for (const s of SETS)
+    for (const r of REGION_LIST) assert.ok(setDescription(s, r, products.map((p) => ({ ...p, setCode: s.code })), TODAY).length <= SET_DESCRIPTION_MAX, `${s.slug}/${r.region}`);
 });
 
 test("setIntro: plain facts — series, English date, counts today, no booster box where there is none, the cheapest way in", () => {

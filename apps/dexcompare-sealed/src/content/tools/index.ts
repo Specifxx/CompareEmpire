@@ -19,6 +19,17 @@ export interface Tool {
   slug: ToolSlug;
   /** The H1 and the <title> (with " | DexCompare" where it fits in 65 characters). */
   title: string;
+  /**
+   * The <title> when it should differ from the H1: the searched words first, then the question the page answers (Job D,
+   * 2026-11-26, from the 23 Nov page scorecard's "fix" verdicts: /us/tools/trade-calculator at position 11 and
+   * /us/tools/value-checker at 5.1, both with impressions and no click). The H1, breadcrumbs and chips keep `title`.
+   */
+  metaTitle?: string;
+  /**
+   * A region's own <title>, where its searchers add the country (Job D, 2026-11-26: /au/tools/selling-fee-calculator at position
+   * 9.6 with 17 impressions and no click, the AU copy of a tool indexed in the US and AU). Wins over `metaTitle` in that region.
+   */
+  metaTitleIn?: Partial<Record<Region, string>>;
   /** Meta description and the index card's text: at most 160 characters. */
   description: string;
   /** The index card's eyebrow. */
@@ -67,7 +78,8 @@ export const TOOLS: readonly Tool[] = [
   {
     slug: "value-checker",
     title: "Pokémon sealed value checker",
-    description: "Check what a Pokémon booster box, ETB or bundle sells for at stores today: the cheapest in-stock price, the median, and the price per pack.",
+    metaTitle: "Pokémon Sealed Value Checker: Today's Store Prices",
+    description: "Free Pokémon value checker for sealed product: see the cheapest in-stock store price, the median and price per pack for any booster box, ETB or bundle today.",
     kicker: "Value checker",
     lede: "Search any Pokémon TCG sealed product to see what independent stores charge for it today, and how a price you were quoted compares.",
     about: [
@@ -94,7 +106,8 @@ export const TOOLS: readonly Tool[] = [
   {
     slug: "trade-calculator",
     title: "Pokémon card trade calculator",
-    description: "Add up both sides of a Pokémon card or sealed product trade, see the difference in value and percentage, and work out store credit trade-ins.",
+    metaTitle: "Pokémon Card Trade Calculator: Is Your Trade Fair?",
+    description: "Free Pokémon card trade calculator: total both sides of a trade, see who is ahead in money and percent, and check a shop's store credit trade-in offer.",
     kicker: "Trade calculator",
     lede: "List what you give and what you get, with a value for each, and see straight away whether the trade is even and by how much.",
     about: [
@@ -120,7 +133,9 @@ export const TOOLS: readonly Tool[] = [
   {
     slug: "selling-fee-calculator",
     title: "Pokémon card selling fee calculator",
-    description: "Work out eBay's fees on a Pokémon card or sealed product sale, and what you keep after postage, with eBay's published rates or your own.",
+    metaTitle: "eBay Fee Calculator for Pokémon Cards: What You Keep",
+    metaTitleIn: { au: "eBay Fee Calculator Australia: Pokémon Card Sales" },
+    description: "Free eBay fee calculator for Pokémon cards and sealed product: eBay's fees on a sale and what you keep after postage, at eBay's published rates or your own.",
     kicker: "Selling fees",
     lede: "Enter the sale price and postage to see eBay's final value fee, the per-order fee, and what the sale leaves you after your own costs.",
     about: [
@@ -146,7 +161,11 @@ export const TOOLS: readonly Tool[] = [
   {
     slug: "grading-value-calculator",
     title: "Pokémon card grading value calculator",
-    description: "Is grading a Pokémon card worth it? Compare selling it raw with grading it first: fees, postage, the grade you expect and the price you need.",
+    // Job D (2026-11-29, AM loop), from the 23 Nov page scorecard's "enrich" verdict: /us/tools/grading-value-calculator at position
+    // 28 with 11 impressions and no click. Searchers ask the question, so the <title> leads with it; the page now also prints eBay's
+    // dated card-game rates and starts the US selling fee on eBay US's published rate (src/app/[region]/tools/[tool]/page.tsx).
+    metaTitle: "Is Grading Worth It? Pokémon Card Grading Calculator",
+    description: "Free Pokémon card grading calculator: is grading worth it? See what each grade leaves you after fees and postage, and the graded price you need to break even.",
     kicker: "Grading maths",
     lede: "Compare selling a card raw with grading it first: see what each grade would leave you after costs, and the graded price you need to break even.",
     about: [
@@ -230,6 +249,11 @@ export const toolsIndexIndexed = (region: string): boolean => TOOLS.some((t) => 
 export const toolHref = (region: Region, slug: ToolSlug) => `/${region}/tools/${slug}`;
 
 /** The <title>: " | DexCompare" when it still fits in 65 characters. */
+/** The words a tool's <title> is built from in a region: its own title there, else `metaTitle`, else the H1. */
+export function toolTitleIn(t: Tool, region: Region): string {
+  return t.metaTitleIn?.[region] ?? t.metaTitle ?? t.title;
+}
+
 export function toolMetaTitle(title: string): string | { absolute: string } {
   return title.length + " | DexCompare".length <= 65 ? title : { absolute: title };
 }

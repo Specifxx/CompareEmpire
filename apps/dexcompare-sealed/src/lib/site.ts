@@ -30,6 +30,8 @@ export const SOCIAL_LINKS: string[] = [];
 // This site's own never-expiring invite to the family's Discord hub "TCG Deals & Restocks" (lands in #pokemon-deals, the
 // DexCompare deal feed), so the server's Invites list counts the members DexCompare brings (owner, 2026-11-20).
 export const DISCORD_INVITE = "https://discord.gg/n6nc7EQH2D";
+/** Our Instagram (owner, 2026-11-29): one account for every card game. */
+export const INSTAGRAM = "https://www.instagram.com/tcgprices.app/";
 
 // The site's sections under /<region>, as the header's nav, the phone menu and the footer link to them: one list of paths,
 // so the three never disagree. Labels differ by place ("Stores" in the nav, "Where to buy" in the menu) and live there.
@@ -45,6 +47,7 @@ export const SECTION_PATHS = {
   priceMoves: "/price-moves",
   outOfPrint: "/out-of-print",
   sealed: "/sealed",
+  comparePrices: "/compare-pokemon-card-prices",
   boosterBoxes: "/type/booster-boxes",
   etbs: "/type/elite-trainer-boxes",
   bundles: "/type/booster-bundles",

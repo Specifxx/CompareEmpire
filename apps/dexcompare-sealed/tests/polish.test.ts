@@ -21,8 +21,8 @@ test("the focus ring keeps the element's own corners: no radius in a rule that o
   assert.match(css, /:where\(:focus-visible\) \{\s*border-radius: 6px;/, "a bare link's ring is softened by a rule that weighs nothing");
 });
 
-test("a chip is a 40px target on a touch screen and its wrapped words sit in a soft rectangle", () => {
-  assert.match(css, /@media \(pointer: coarse\) \{\s*\.chip \{\s*min-height: 2\.5rem;/);
+test("a chip is a 44px target on a touch screen and its wrapped words sit in a soft rectangle", () => {
+  assert.match(css, /@media \(pointer: coarse\) \{\s*\.chip \{\s*min-height: 2\.75rem;/);
   const chip = /\n  \.chip \{\s*@apply ([^;]*);/.exec(css);
   assert.ok(chip);
   assert.match(chip[1], /rounded-\[1\.25rem\]/);

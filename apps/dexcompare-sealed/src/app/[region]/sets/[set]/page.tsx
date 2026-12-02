@@ -13,6 +13,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { NoPreFooter, setSealedHighlight } from "@/components/Ebay";
 import { EbayStrip } from "@/components/EbayStrip";
 import { InlineAds } from "@/components/InlineAds";
+import { ChaseCards } from "@/components/ChaseCards";
+import { chaseFor } from "@/lib/chase-cards";
 import { Icon } from "@/components/Icon";
 import { OutboundLink } from "@/components/OutboundLink";
 import { StockFilter } from "@/components/StockFilter";
@@ -27,7 +29,9 @@ import { HubFaqSection, HubSummaryText } from "@/components/HubSummary";
 import { Fold, Folds } from "@/components/Fold";
 import { hubSummary } from "@/lib/hub-summary";
 import { storesInMarket } from "@/lib/stores";
-import { cheapestWayIn, prevNextSet, releaseChip, setDescription, setFacts, setIntro, setTitle, shortDate, titleText } from "@/lib/hub-copy";
+import { cheapestWayIn, prevNextSet, releaseChip, setDescription, setFacts, setH1, setIntro, setTitle, shortDate, titleText } from "@/lib/hub-copy";
+import { SetPremiumTip } from "@/components/premium/SetPremiumTip";
+import { relatedSets, seriesHref, setFaq, setGuide } from "@/lib/set-guide";
 import { thumb } from "@/lib/images";
 import { cheapestPerPackByType, type PerPackPick } from "@/lib/per-pack";
 import { isPreorderSet } from "@/lib/release";
@@ -64,6 +68,7 @@ export async function generateMetadata({ params }: { params: { region: string; s
   // Nothing listed here: a real 404 (it was an empty 200 with noindex, which Search Console reports as a soft 404). Otherwise
   // advertise only the regions that list the set (their copies are the indexable ones).
   if (!products.length) notFound();
+  if (!products.some((p) => p.lowestPriceCents != null)) notFound();
   const regions = (await marketsWithSet(s.code)).map(regionOfMarket).filter((x): x is RegionInfo => !!x);
   // The title follows the release state (pre-order wording and the date until the set is out; never "booster box" for a set sold
   // without one), and the description is built from the products loaded above. No image: the site's share card (pageMeta's default).
@@ -93,6 +98,8 @@ export default async function SetPage({ params }: { params: { region: string; se
         .sort((a, b) => (a.productType === "Japanese Booster Box" ? 0 : 1) - (b.productType === "Japanese Booster Box" ? 0 : 1) || a.lowestPriceCents! - b.lowestPriceCents!)[0] ?? null
     : null;
   if (!products.length) notFound();
+  // A set with nothing priced is not a page (Bill, 2026-11-30: no set page without prices).
+  if (!products.some((p) => p.lowestPriceCents != null)) notFound();
   const pre = isPreorderSet(s.code);
   const open = products.filter(cardOpen);
   const perPack = cheapestPerPackByType(products);
@@ -108,7 +115,9 @@ export default async function SetPage({ params }: { params: { region: string; se
   const { prev, next } = prevNextSet(s.code, (c) => (listedSets.get(c)?.products ?? 0) > 0);
   // Where a reader goes next from a set: the other sets, the calendar, and the product types this set is listed in here.
   const explore = [
+    { href: seriesHref(r.region, s.series), label: `All ${s.series} sets` },
     { href: `/${r.region}/sets`, label: "Every set in order" },
+    { href: `/${r.region}/out-of-print`, label: "Older sets still in stock" },
     { href: `/${r.region}/releases`, label: `Release dates ${new Date().getUTCFullYear()}` },
     ...PRODUCT_TYPES.filter((t) => listedTypes.has(t.label))
       .slice(0, 4)
@@ -138,6 +147,10 @@ export default async function SetPage({ params }: { params: { region: string; se
     />
   );
   // The server-rendered summary and FAQ (SEO-1, 2026-11-10): only today's numbers from the products this page loaded.
+  const guide = setGuide(s, r, products);
+  const faq = setFaq(s, r, products);
+  // Three more sets of the same series the region lists, beside the previous and next set (internal linking, 2026-11-30).
+  const related = relatedSets(s, (c) => (listedSets.get(c)?.products ?? 0) > 0, 3, [prev?.code ?? "", next?.code ?? ""]);
   const summary = hubSummary({ r, subject: `${name} sealed products`, products, complete: true, storeCount: storesInMarket(r.market).length, tcgplayer: us });
   const ld = itemListJsonLd({
     name: `${name} sealed products in ${r.inName}`,
@@ -161,7 +174,7 @@ export default async function SetPage({ params }: { params: { region: string; se
             <div className="eyebrow">{s.series} series</div>
             <div className="mt-1 flex items-start justify-between gap-3">
               <h1 id="set-title" className="min-w-0 break-words ph-h1">
-                {name}
+                {setH1(s)}
               </h1>
               <ShareButton title={name} path={`/${r.region}/sets/${s.slug}`} kind="set" deal={`/${r.region}/deals`} />
             </div>
@@ -244,6 +257,29 @@ export default async function SetPage({ params }: { params: { region: string; se
           <span className="shrink-0 text-sm font-semibold text-brand">Compare pre-orders →</span>
         </Link>
       )}
+      <section aria-labelledby="set-guide" className="note mt-8 p-5 sm:p-6">
+        <h2 id="set-guide" className="sec-h2">
+          Is {name} worth buying? What to know first
+        </h2>
+        <dl className="mt-3 divide-y divide-line text-sm">
+          {guide.map((g) => (
+            <div key={g.term} className="grid gap-1 py-2.5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4">
+              <dt className="font-semibold text-ink">{g.term}</dt>
+              <dd className="text-muted">
+                {g.detail}
+                {g.link && (
+                  <>
+                    {" "}
+                    <Link href={g.link.href} prefetch={false} className="font-semibold text-brand hover:underline">
+                      {g.link.label} →
+                    </Link>
+                  </>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
       <Section id="products" title={`${s.name} sealed products`} kicker={products.length ? `${products.length} listed in ${r.inName}` : undefined} className="mt-10 sm:mt-12">
         {products.length ? (
           // "In stock only", on by default (components/StockFilter): in stock first; the sold-out ones are in the HTML, hidden until
@@ -280,6 +316,8 @@ export default async function SetPage({ params }: { params: { region: string; se
           region={r.region}
         />
       )}
+      {/* Chase cards (lib/chase-cards.ts, 2026-11-30): below the sealed products, never above a price; no card pages of our own. */}
+      <ChaseCards setName={s.name} region={r.region} cards={chaseFor(s.slug)} />
       {perPack.length > 0 && (
         <Section id="per-pack" title={perPackHeading(perPack)} kicker={`Per booster pack, ${pre ? "cheapest pre-order" : "in stock now"}`}>
           <PerPackStrip r={r} items={perPack} />
@@ -289,6 +327,8 @@ export default async function SetPage({ params }: { params: { region: string; se
           </p>
         </Section>
       )}
+
+      <SetPremiumTip setName={name} setSlug={s.slug} region={r.region} products={products.length} />
 
       {/* The weekly price-drops email, one field (components/WeeklyDropsBox.tsx, 2026-11-12). */}
       {weeklyBoxLive() && <WeeklyDropsBox site={ALERT_SITE_KEY} region={r.market} siteName="DexCompare" placement="set" className="mt-10 max-w-2xl" buttonClassName="btn-primary" />}
@@ -342,6 +382,18 @@ export default async function SetPage({ params }: { params: { region: string; se
           {next && <SetLink r={r} s={next} dir="next" />}
         </nav>
       )}
+      {related.length > 0 && (
+        <nav aria-label={`More ${s.series} sets`} className="mt-8">
+          <h2 className="sub-h2">More {s.series} sets</h2>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+            {related.map((x) => (
+              <li key={x.code}>
+                <SetLink r={r} s={x} dir="related" />
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
       {summary.paragraphs.length > 0 && (
         <Folds label={`${name} prices today`}>
           <Fold id="today-h" title={`${name} prices in ${r.inName} today`}>
@@ -349,7 +401,7 @@ export default async function SetPage({ params }: { params: { region: string; se
           </Fold>
         </Folds>
       )}
-      <HubFaqSection faq={summary.faq} />
+      <HubFaqSection faq={faq} id="set-faq" title={`Questions about ${name}`} />
       {/* Ads sit below the page's own content, never above it (2026-11-19, core-update quality pass). */}
       <InlineAds region={r.region} tiles={tcgTiles} className="mt-8" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
@@ -465,7 +517,7 @@ function PerPackStrip({ r, items }: { r: RegionInfo; items: PerPackPick[] }) {
   );
 }
 
-function SetLink({ r, s, dir }: { r: RegionInfo; s: PokemonSet; dir: "prev" | "next" }) {
+function SetLink({ r, s, dir }: { r: RegionInfo; s: PokemonSet; dir: "prev" | "next" | "related" }) {
   const pre = isPreorderSet(s.code);
   return (
     <Link
@@ -475,7 +527,7 @@ function SetLink({ r, s, dir }: { r: RegionInfo; s: PokemonSet; dir: "prev" | "n
     >
       <Icon name="arrow-right" size={20} className={`text-muted transition-transform group-hover:text-brand ${dir === "prev" ? "rotate-180 group-hover:-translate-x-0.5" : "group-hover:translate-x-0.5"}`} />
       <span className="min-w-0">
-        <span className="block text-xs font-semibold uppercase tracking-wide text-muted">{dir === "prev" ? "Previous set" : "Next set"}</span>
+        <span className="block text-xs font-semibold uppercase tracking-wide text-muted">{dir === "prev" ? "Previous set" : dir === "next" ? "Next set" : s.series}</span>
         <span className="block truncate font-semibold group-hover:text-brand">{withPokemon(s.name)}</span>
         <span className="block text-xs text-muted">{pre ? `Out ${shortDate(s.releaseDate)}` : `Released ${shortDate(s.releaseDate)}`}</span>
       </span>

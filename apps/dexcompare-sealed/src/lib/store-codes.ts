@@ -32,6 +32,9 @@ export const STORE_CODES: StoreCode[] = [
   // Cardboard Hero (CA): our GoAffPro affiliate store (ref apthvqnu, lib/awin.ts). Anthony issued COMPEMP5 by email on
   // 2026-11-24, linked to our affiliate account: 5% off the order, items already on sale excluded. Re-check by 2026-12-24.
   { host: "cardboardhero.com", name: "Cardboard Hero", code: "COMPEMP5", offer: "5% off", checked: "2026-11-24" },
+  // Cardboard Hero Fredericton (CA): the same owner's second shop (GoAffPro ref COMPAREEMPIRE). Anthony confirmed the code
+  // live there on 2026-11-27; our portal shows it as CompEmp5 on 2026-12-01. Re-check by 2026-12-31.
+  { host: "cardboardherofredericton.com", name: "Cardboard Hero Fredericton", code: "CompEmp5", offer: "5% off", checked: "2026-12-01" },
 ];
 
 export const CODE_RECHECK_DAYS = 30;

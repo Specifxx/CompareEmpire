@@ -52,6 +52,8 @@ const nextConfig = {
         // The product page's Amazon row: ASINs from the daily import, and the prices this build fetched (lib/amazon-live.ts).
         "./data/amazon/*.json",
         "./data/amazon-live/*.json",
+        // The set page's chase cards table (lib/chase-cards.ts, 28 KB).
+        "./data/cards/chase.json",
       ],
     },
   },

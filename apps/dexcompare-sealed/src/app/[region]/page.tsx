@@ -42,6 +42,7 @@ import { SetIndex } from "@/components/SetIndex";
 import { setCountsGrouped, typeLabelsInMarket } from "@/lib/hub-data";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FeaturedAds } from "@/components/FeaturedAds";
+import { MascotGuide } from "@/components/MascotGuide";
 import { rankCards } from "@/lib/home-demand";
 
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js, CDN_PAGES), never ISR: an ISR write
@@ -56,14 +57,14 @@ export async function generateMetadata({ params }: { params: { region: string } 
   const n = storesInMarket(r.market).length;
   const overview = await getOverview(r.market);
   const meta = pageMeta({
-    title: homeCopy.title(r, n),
+    title: homeCopy.title(r),
     description: homeCopy.description(r, n, overview.inStock),
     path: `/${r.region}`,
     alternates: regionAlternates(r.region, ""),
   });
   return {
     ...meta,
-    title: fitTitle(homeCopy.title(r, n)),
+    title: fitTitle(homeCopy.title(r)),
     // The region's own share card (app/og/[region]): what a link to /au or /us shows on Reddit, Discord or X.
     openGraph: { ...meta.openGraph, images: [ogCardImage(`/og/${r.region}`, `DexCompare: Pokémon sealed prices across ${n} ${r.adjective} stores`)] },
   };
@@ -91,7 +92,7 @@ export default async function RegionHome({ params }: { params: { region: string 
   // The seven regions side by side, moved here from the landing page (2026-10-25).
   const reports = await Promise.all(REGION_LIST.map((x) => (x.region === r.region ? report : loadMarketReport(x.market)))).catch(() => [report]);
   // The soonest upcoming set with a pre-order page: the hero's pill and the pre-order tab's "see all" go there.
-  const preorderGuide = openPreorderGuides()[0] ?? null;
+  const preorderGuide = openPreorderGuides(undefined, r.region)[0] ?? null;
   // The hero pill's one link (2026-11-23): Delta Reign's ETB guide until DELTA_REIGN_PILL_UNTIL, then the pre-order hub as before.
   const heroPill = new Date().toISOString().slice(0, 10) <= DELTA_REIGN_PILL_UNTIL ? "delta-reign-etb" : "preorder";
   const storeCount = storesInMarket(r.market).length;
@@ -153,6 +154,9 @@ export default async function RegionHome({ params }: { params: { region: string 
                 products={popular}
                 href={`/${r.region}/sealed`}
                 all="All sealed products"
+                // The weekly Hot 100 as words at the shelf's foot (merch, 2026-11-26: /us/hot-100 took 1,025 views in 7 days against
+                // the home's 561, and no home link reached it). After the products, so the phone tidy's products-first order holds.
+                more={{ href: `/${r.region}/hot-100`, label: "This week's Hot 100" }}
               />
             ),
           },
@@ -265,7 +269,9 @@ export default async function RegionHome({ params }: { params: { region: string 
         <div className="hero-search rise" style={riseAt(2)}>
           <SearchBox region={r.region} size="lg" />
         </div>
-        <RegionChips region={r.region} className="rise mt-6 justify-center" style={riseAt(3)} />
+        {/* Penny suggests a first search (owner, 2026-11-27: "a little mascot saying, hey, search this term here"). */}
+        <MascotGuide examples={["Prismatic Evolutions", "Destined Rivals", "Elite Trainer Box"]} />
+        <RegionChips region={r.region} className="hero-markets rise mt-6 justify-center" style={riseAt(3)} />
         <WaysIn links={ways} label={`Popular pages in ${r.inName}`} />
         {/* One quiet line of facts (it was three chips). A live <time>: the page is cached for a day, so a fixed "3 hours ago" would freeze. */}
         <p className="hero-meta rise" style={riseAt(5)}>
@@ -277,24 +283,45 @@ export default async function RegionHome({ params }: { params: { region: string 
             <b>{overview.inStock.toLocaleString("en")}</b> in stock
           </span>
           <span aria-hidden="true">·</span>
-          <span>checked {overview.lastChecked ? <Ago iso={overview.lastChecked.toISOString()} initial={timeAgo(overview.lastChecked)} /> : "twice a day"}</span>
+          <span>
+            checked {overview.lastChecked ? <Ago iso={overview.lastChecked.toISOString()} initial={timeAgo(overview.lastChecked)} /> : "twice a day"}
+          </span>
+          <span aria-hidden="true">·</span>
+          <Link href={`/${r.region}/compare-pokemon-card-prices`} prefetch={false} className="font-semibold text-brand hover:underline">
+            Compare Pokémon card prices →
+          </Link>
         </p>
       </Hero>
-      {/* The giveaway, while it is open (owner, 2026-11-22: "feature it on our homepage"). */}
-      <div className="page">
-        <SignInSlides surface="home" variant="banner" fallback={<GiveawayHomeBanner />} />
-      </div>
-
+      {/* Popular now, just below the hero: the most-viewed-and-clicked products (lib/home-demand.ts: page views and buy
+          clicks, last 28 and 7 days). There is no search log on this site by design, so these are popular products, never
+          claimed to be most-searched. Plain links to the products, so they work with no script and a crawler can follow
+          them. It sits outside the hero on purpose: the hero carries no product links (tests/minimal-look.test.ts). */}
+      {popular.length > 0 && (
+        <div className="mx-auto mt-4 flex max-w-3xl flex-wrap items-center justify-center gap-2 px-4" aria-label="Popular products right now">
+          <span className="text-xs font-semibold text-muted">Popular now:</span>
+          {popular.slice(0, 5).map((p) => (
+            <Link key={p.slug} href={`/${r.region}/p/${p.slug}`} prefetch={false} className="chip min-h-9">
+              {p.name}
+            </Link>
+          ))}
+        </div>
+      )}
       {/* The page places its own ad block (below): none above the footer. */}
       <NoPreFooter />
-      <div className="page">
+      {/* One column (home-flow), so a phone can show the products before the giveaway (globals.css, "The phone's home page,
+          tidied", 2026-11-26): the same blocks in the same order in the HTML, the phone's order only. */}
+      <div className="home-flow page">
+        {/* The giveaway, while it is open (owner, 2026-11-22: "feature it on our homepage"). */}
+        <div className="home-give">
+          <SignInSlides surface="home" variant="banner" fallback={<GiveawayHomeBanner />} />
+        </div>
 
         {overview.products === 0 ? (
-          <div className="mt-10">
+          <div className="home-shelf mt-10">
             <Empty actions={[{ href: `/${other.region}`, label: `DexCompare ${other.name}` }]}>We&rsquo;re still reading {r.adjective} stores for the first time. Check back shortly.</Empty>
           </div>
         ) : (
-          <Section title="In stock today" className="reveal mt-8 sm:mt-12">
+          <Section title="In stock today" className="home-shelf reveal mt-8 sm:mt-12">
             <Tabs tabs={shelf} label={`In stock in ${r.inName} today`} />
           </Section>
         )}
@@ -357,6 +384,7 @@ function Shelf({
   all,
   empty,
   emptyActions,
+  more,
 }: {
   r: RegionInfo;
   heading: string;
@@ -366,16 +394,22 @@ function Shelf({
   all: string;
   empty?: string;
   emptyActions?: EmptyAction[];
+  more?: { href: string; label: string };
 }) {
   return (
     <>
       <h3 className="sr-only">{heading}</h3>
       {note && <p className="-mt-1 mb-5 text-sm text-muted">{note}</p>}
       {products.length ? <ProductGrid products={products} region={r.region} /> : <Empty actions={emptyActions}>{empty}</Empty>}
-      <p className="mt-8 flex justify-center sm:mt-10">
+      <p className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:mt-10">
         <Link href={href} prefetch={false} className="btn-ghost min-h-11 px-5">
           {all} <span aria-hidden="true">→</span>
         </Link>
+        {more && (
+          <Link href={more.href} prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-brand hover:underline">
+            {more.label} <span aria-hidden="true">&nbsp;→</span>
+          </Link>
+        )}
       </p>
     </>
   );

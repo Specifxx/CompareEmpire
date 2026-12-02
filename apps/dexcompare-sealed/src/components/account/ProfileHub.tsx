@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { ACCOUNT_SITE as S } from "@/lib/account-site";
+import { ProfileCard, type ProfileData } from "@/components/account/ProfileCard";
+import { writeAvatarCache } from "@/components/account/avatars";
+import { MemberRewards } from "@/components/account/MemberRewards";
 import { loadWatches, readStored, untilLine, writeStored, PREMIUM_PRICE_LINE, trackPremium, type StoredPremium, type Watch } from "@/lib/premium-member";
 import { formatMoney, readVault, totalsByMarket, valueItems, type PriceFile, type VaultItem } from "@/lib/vault";
 import { giveawayCall } from "@/components/giveaway/GiveawayEnter";
 import type { Me } from "@/components/giveaway/GiveawayPanel";
-import { BellArt, BoxesArt, ChevronArt, GiftArt, StarArt, UsersArt } from "./art";
+import { BellArt, BoxesArt, ChevronArt, GiftArt, StarArt } from "./art";
 
 // THE PROFILE PAGE (owner, 2026-11-22: "nice profile pages"). /account once signed in: who you are, then everything the account holds
 // on this site at a glance, each tile a door to its page: the collection's value today, the price alerts, the giveaway points (with
@@ -15,11 +18,6 @@ import { BellArt, BoxesArt, ChevronArt, GiftArt, StarArt, UsersArt } from "./art
 // and the points from RiftCompare's shared account API with this site's token. A part that can't be read says so; it never guesses.
 
 type Load<T> = { s: "loading" } | { s: "error" } | { s: "ok"; v: T };
-
-function initialOf(who: string): string {
-  const c = (who || "").trim().charAt(0);
-  return /[a-z0-9]/i.test(c) ? c.toUpperCase() : "★";
-}
 
 function Tile({ href, icon, label, value, sub, tone = "plain" }: { href: string; icon: ReactNode; label: string; value: ReactNode; sub: ReactNode; tone?: "plain" | "gold" }) {
   return (
@@ -35,19 +33,53 @@ function Tile({ href, icon, label, value, sub, tone = "plain" }: { href: string;
   );
 }
 
-function Step({ done, href, title, body, onClick }: { done: boolean; href: string; title: string; body: string; onClick?: () => void }) {
+// A first step: the circle is a status, not a button (owner, 2026-11-30: it looked tickable and sent you to the home page). It
+// ticks itself when the account has done the thing (read again whenever the member comes back to this tab), and the button on
+// the right says where it goes.
+type StepT = { key: string; done: boolean; title: string; body: string; action: string; href?: string; external?: boolean; onClick?: () => void };
+
+function Step({ done, title, body, action, href, external, onClick }: Omit<StepT, "key">) {
   return (
-    <li>
-      <a href={href} onClick={onClick} className={`flex items-center gap-3 rounded-xl border border-line p-3 transition hover:bg-raised ${done ? "opacity-70" : ""}`}>
-        <span aria-hidden className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-bold ${done ? "bg-open text-white" : "border-2 border-line text-transparent"}`}>✓</span>
-        <span className="min-w-0 flex-1">
-          <span className={`block text-sm font-semibold ${done ? "line-through decoration-1" : ""}`}>{title}</span>
-          <span className="block text-xs text-muted">{body}</span>
-        </span>
-        <ChevronArt className="h-4 w-4 shrink-0 text-faint" />
-      </a>
+    <li className={`flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border p-3 sm:flex-nowrap ${done ? "border-transparent bg-raised" : "border-line"}`}>
+      <span
+        role="img"
+        aria-label={done ? "Done" : "Not done yet"}
+        className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-bold ${done ? "bg-open text-white" : "border border-dashed border-line text-faint"}`}
+      >
+        {done ? "✓" : ""}
+      </span>
+      <span className="min-w-0 flex-1 basis-[calc(100%-2.5rem)] sm:basis-auto">
+        <span className={`block text-sm font-semibold ${done ? "text-muted" : ""}`}>{title}</span>
+        <span className="block text-xs text-muted">{done ? "Done" : body}</span>
+      </span>
+      {!done &&
+        (href ? (
+          <a href={href} onClick={onClick} {...(external ? { target: "_blank", rel: "noopener" } : {})} className="btn-ghost ml-10 min-h-9 shrink-0 whitespace-nowrap px-3 text-xs sm:ml-0">
+            {action}
+          </a>
+        ) : (
+          <button type="button" onClick={onClick} className="btn-ghost ml-10 min-h-9 shrink-0 whitespace-nowrap px-3 text-xs sm:ml-0">
+            {action}
+          </button>
+        ))}
     </li>
   );
+}
+
+const STEPS_KEY = "acct_steps_v1";
+function readSteps(): Record<string, boolean> {
+  try {
+    return JSON.parse(localStorage.getItem(STEPS_KEY) || "{}") as Record<string, boolean>;
+  } catch {
+    return {};
+  }
+}
+function markStep(key: string) {
+  try {
+    localStorage.setItem(STEPS_KEY, JSON.stringify({ ...readSteps(), [key]: true }));
+  } catch {
+    /* private mode: it shows as not done until the next visit */
+  }
 }
 
 export function ProfileHub({ info }: { info: StoredPremium }) {
@@ -57,11 +89,14 @@ export function ProfileHub({ info }: { info: StoredPremium }) {
   const [items, setItems] = useState<VaultItem[]>([]);
   const [prices, setPrices] = useState<PriceFile | null>(null);
   const [busy, setBusy] = useState(false);
-  const [copied, setCopied] = useState(false);
   const giveawayOpen = !!S.giveaway?.open();
+  const [profile, setProfile] = useState<ProfileData | null>(null);
+  const [editSignal, setEditSignal] = useState(0);
+  const [marked, setMarked] = useState<Record<string, boolean>>({});
 
-  useEffect(() => {
-    trackPremium("profile_view", { premium: member });
+  // Everything the tiles and the first steps read, again whenever the member comes back to this tab (they set an alert or added
+  // something in another tab), so a step ticks itself without a reload.
+  const refresh = useCallback(() => {
     const cur = readStored();
     if (!cur) return;
     loadWatches(cur.t).then((r) => {
@@ -80,7 +115,16 @@ export function ProfileHub({ info }: { info: StoredPremium }) {
         .then((r) => (r.ok ? r.json() : null))
         .then((j: PriceFile | null) => setPrices(j))
         .catch(() => setPrices(null));
-  }, [member]);
+    setMarked(readSteps());
+  }, []);
+
+  useEffect(() => {
+    trackPremium("profile_view", { premium: member });
+    refresh();
+    const back = () => document.visibilityState === "visible" && refresh();
+    document.addEventListener("visibilitychange", back);
+    return () => document.removeEventListener("visibilitychange", back);
+  }, [member, refresh]);
 
   const top = useMemo(() => {
     const t = totalsByMarket(valueItems(items, prices));
@@ -97,46 +141,28 @@ export function ProfileHub({ info }: { info: StoredPremium }) {
     setGw({ s: "ok", v: m });
     trackPremium("profile_checkin", {});
   }
-  async function copyInvite() {
-    if (!me?.inviteUrl) return;
-    try {
-      await navigator.clipboard.writeText(me.inviteUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      /* the link is on screen to copy by hand */
-    }
-  }
 
-  const steps = [
-    { done: alerts.length > 0, href: "/", title: "Set your first price alert", body: `Open any of the ${S.things} we compare and set the price you want to pay.` },
-    { done: items.length > 0, href: "/", title: "Add something you own", body: "Tap “I own this” on a product page to start your collection." },
-    ...(giveawayOpen ? [{ done: !!me?.entered, href: "/giveaway", title: "Enter the giveaway", body: `${S.giveaway!.title}: 50 points free.` }] : []),
-    ...(S.discord ? [{ done: false, href: S.discord, title: "Join the deals Discord", body: "Restocks and new lows from every store, the moment we see them." }] : []),
+  const steps: StepT[] = [
+    {
+      key: "profile",
+      done: !!profile?.handle && (!!profile.avatarPick || !!profile.photo),
+      title: "Pick a name and a picture",
+      body: "Your profile, the same on every one of our card sites.",
+      action: "Edit profile",
+      onClick: () => setEditSignal((n) => n + 1),
+    },
+    { key: "alert", done: alerts.length > 0, title: "Set your first price alert", body: `Open any of the ${S.things} we compare and press “Alert me”.`, action: "Find a product", href: S.browse ?? "/" },
+    { key: "own", done: items.length > 0, title: "Add something you own", body: "Press “I own this” on a product page to start your collection.", action: "Open collection", href: "/collection" },
+    ...(giveawayOpen ? [{ key: "giveaway", done: !!me?.entered, href: "/giveaway", title: "Enter the giveaway", body: `${S.giveaway!.title}: 50 points free.`, action: "Enter free" }] : []),
+    ...(S.discord
+      ? [{ key: "discord", done: !!marked.discord, href: S.discord, external: true, title: "Join the deals Discord", body: "Restocks and new lows from every store, the moment we see them.", action: "Join", onClick: () => { markStep("discord"); setMarked(readSteps()); } }]
+      : []),
   ];
   const left = steps.filter((x) => !x.done).length;
 
   return (
     <div className="mx-auto max-w-3xl">
-      <section className="card overflow-hidden">
-        <div className="signin-panel h-16 sm:h-20" />
-        <div className="-mt-9 flex flex-col items-start gap-3 px-5 pb-5 sm:-mt-10 sm:flex-row sm:items-end sm:gap-4 sm:px-6">
-          <span aria-hidden className="grid h-[72px] w-[72px] shrink-0 place-items-center rounded-2xl border-4 border-surface bg-ink font-display text-3xl font-bold text-surface shadow-lift sm:h-20 sm:w-20">
-            {initialOf(info.who)}
-          </span>
-          <div className="w-full min-w-0 flex-1 pb-1">
-            <h1 className="font-display text-2xl font-bold leading-tight sm:text-3xl">My account</h1>
-            <p className="truncate text-sm text-muted">{info.who ? `Signed in as ${info.who}` : "Signed in"}</p>
-          </div>
-          <div className="flex flex-wrap gap-2 pb-1">
-            {member ? (
-              <span className="profile-premium-pill inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold">★ Premium{untilLine(info.until) ? ` · until ${untilLine(info.until)}` : ""}</span>
-            ) : (
-              <span className="inline-flex items-center rounded-full border border-line px-3 py-1 text-xs font-semibold text-muted">Free account</span>
-            )}
-          </div>
-        </div>
-      </section>
+      <ProfileCard info={info} onProfile={setProfile} editSignal={editSignal} />
 
       <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <Tile
@@ -197,19 +223,10 @@ export function ProfileHub({ info }: { info: StoredPremium }) {
               <span className="rounded-full bg-open-soft px-3 py-1.5 text-sm font-semibold text-open">Checked in today ✓</span>
             )}
           </div>
-          {me.entered && me.inviteUrl && (
-            <div className="mt-4 rounded-xl bg-raised p-3">
-              <p className="flex items-center gap-2 text-sm font-semibold">
-                <UsersArt className="h-4 w-4 text-brand-strong" /> Invite a friend: 25 points each when they enter
-              </p>
-              <div className="mt-2 flex gap-2">
-                <input readOnly value={me.inviteUrl} aria-label="Your invite link" className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm" onFocus={(e) => e.currentTarget.select()} />
-                <button type="button" onClick={copyInvite} className="btn-ghost min-h-10 shrink-0">{copied ? "Copied ✓" : "Copy link"}</button>
-              </div>
-            </div>
-          )}
         </section>
       )}
+
+      <MemberRewards token={info.t} helps giveawayLink={giveawayOpen && me?.entered ? me.inviteUrl : undefined} />
 
       {left > 0 && (
         <section className="card mt-4 p-5 sm:p-6" aria-labelledby="steps-h">
@@ -222,7 +239,7 @@ export function ProfileHub({ info }: { info: StoredPremium }) {
           </div>
           <ul className="mt-4 grid gap-2">
             {steps.map((x) => (
-              <Step key={x.title} {...x} />
+              <Step key={x.key} done={x.done} title={x.title} body={x.body} action={x.action} href={x.href} external={x.external} onClick={x.onClick} />
             ))}
           </ul>
         </section>
@@ -231,7 +248,7 @@ export function ProfileHub({ info }: { info: StoredPremium }) {
       {!member && (
         <a href="/premium" onClick={() => trackPremium("profile_premium_click", {})} className="signin-panel mt-4 block rounded-2xl p-5 text-white sm:p-6">
           <span className="block text-xs font-bold uppercase tracking-widest text-amber-200">★ Premium · 14 days free</span>
-          <span className="mt-1 block font-display text-lg font-bold">More alerts, a year of collection history, no banner ads</span>
+          <span className="mt-1 block font-display text-lg font-bold">More alerts, a year of collection history</span>
           <span className="mt-1 block text-sm text-white/85">{PREMIUM_PRICE_LINE}. Comparing prices stays free for everyone.</span>
           <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold underline underline-offset-4">Start the free trial <ChevronArt className="h-4 w-4" /></span>
         </a>
@@ -241,7 +258,7 @@ export function ProfileHub({ info }: { info: StoredPremium }) {
         <span>One free account for all our card sites.</span>
         <span className="flex gap-4">
           {member && <a href="/premium" className="underline">Premium and billing</a>}
-          <button type="button" className="underline" onClick={() => { writeStored(null); location.reload(); }}>
+          <button type="button" className="underline" onClick={() => { writeStored(null); writeAvatarCache(null); location.reload(); }}>
             Sign out
           </button>
         </span>

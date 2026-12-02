@@ -34,8 +34,8 @@ export function generateMetadata({ params }: { params: { region: string } }): Me
   const r = regionOrNotFound(params.region);
   // The year is the render's: the page re-renders at least daily (its CDN copy lasts a day), so it rolls over on its own on 1 January.
   const year = new Date().getUTCFullYear();
-  const title = releasesTitle(r, year);
   const next = nextSet();
+  const title = releasesTitle(r, year, next);
   return {
     ...pageMeta({
       title: titleText(title),

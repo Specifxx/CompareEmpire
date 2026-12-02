@@ -7,7 +7,6 @@ import { GUIDE_AD_TEST_START, adsenseScriptSrc } from "@/lib/adsense";
 
 // The guides-only display-ad test (DECISIONS.md "Display ads: a guides-only test", 2026-11-24). Half of visitors (a coin kept in
 // their own localStorage) see ONE AdSense unit in a guide; the other half see nothing. Never on the server render (the guide is a
-// CDN page, the same for everyone), never for an ad-free member (html[data-adfree]), never before GUIDE_AD_TEST_START, never without
 // storage (no coin, no ad). Google's script is added by this component the first time an ad arm mounts, so no other page loads it.
 //
 // Measured with two Vercel events, once a visit each: gad_seen {arm} when a guide shows (either arm) and gad_buy {arm} on the first
@@ -21,11 +20,10 @@ export function gadArmOf(v: string | null): GadArm | null {
   return v === "ad" || v === "none" ? v : null;
 }
 
-/** This visitor's arm, tossing the coin on first sight. Null: not in the test (before the start, no storage, a member). */
+/** This visitor's arm, tossing the coin on first sight. Null: not in the test (before the start, no storage). */
 export function guideAdArm(now: number = Date.now()): GadArm | null {
   try {
     if (typeof window === "undefined" || now < GUIDE_AD_TEST_START) return null;
-    if (document.documentElement.hasAttribute("data-adfree")) return null;
     let arm = gadArmOf(window.localStorage.getItem(GAD_STORE));
     if (!arm) {
       arm = window.crypto.getRandomValues(new Uint8Array(1))[0] < 128 ? "ad" : "none";

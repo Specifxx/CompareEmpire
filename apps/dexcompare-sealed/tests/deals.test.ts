@@ -229,7 +229,7 @@ test("deals, cheapest-packs, this-week and home copy: never a history, urgency o
       ["digest intro", digestCopy.intro(r), true],
       ["digest description", digestCopy.description(r), true],
       ["digest new label", digestCopy.newLabel, false],
-      ["home title", homeCopy.title(r, 68), false],
+      ["home title", homeCopy.title(r), false],
       ["home description", homeCopy.description(r, 68, 1591), true],
     ];
     for (const [what, text, now] of all) {
@@ -252,7 +252,7 @@ test("deals, cheapest-packs, this-week and home copy: never a history, urgency o
 
 test("fitTitle: the ' | DexCompare' template when the whole fits in 65 characters, else the title alone", () => {
   for (const r of REGION_LIST) {
-    for (const t of [dealsCopy.title(r), packsCopy.title(r), digestCopy.title(r), homeCopy.title(r, 68)]) {
+    for (const t of [dealsCopy.title(r), packsCopy.title(r), digestCopy.title(r), homeCopy.title(r)]) {
       const fit = fitTitle(t);
       const shown = typeof fit === "string" ? `${fit} | DexCompare` : fit.absolute;
       assert.ok(typeof fit === "string" ? shown.length <= 65 : t.length + 13 > 65, `${r.region}: ${shown}`);

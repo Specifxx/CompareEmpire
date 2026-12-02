@@ -25,6 +25,10 @@ import type { StoreConfig } from "./stores";
 
 export const TITLE_SUFFIX = ` | ${SITE_NAME}`;
 export const TITLE_MAX = 65;
+/** Set pages: the rendered title (suffix included when there is one) stays under this (Bill, 2026-11-30). */
+export const SET_TITLE_MAX = 60;
+/** Set pages: the meta description stays under this. */
+export const SET_DESCRIPTION_MAX = 155;
 
 /** A page title as Next's Metadata takes it: the plain string (the template adds the suffix) or `{ absolute }`. */
 export type HubTitle = string | { absolute: string };
@@ -76,12 +80,34 @@ export function releaseChip(set: Pick<PokemonSet, "code" | "releaseDate">, now: 
  */
 export function setTitle(set: PokemonSet, r: Pick<RegionInfo, "inName">, now: Date = new Date()): HubTitle {
   const name = withPokemon(set.name);
-  if (isPreorderSet(set.code, now)) {
-    const what = set.noBoosterBox ? "ETB & sealed" : "booster box & ETB";
-    return hubTitle(`${name} pre-orders: ${what} prices in ${r.inName} (out ${shortDate(set.releaseDate)})`);
+  const what = set.noBoosterBox ? "ETB & bundle" : "booster box & ETB";
+  // Decision-first wording (Bill, 2026-11-30, after the November core update): the cheapest price and where to buy, the way people
+  // ask it. Under 60 characters as the browser shows it: the longest variant that fits wins, so a long set name loses the region
+  // first, then the product words, and never runs on.
+  const ladder = isPreorderSet(set.code, now)
+    ? [
+        `${name} pre-order: best price, out ${shortDate(set.releaseDate)}`,
+        `${name} pre-order: where to buy & price`,
+        `${name} pre-order: where to buy`,
+        `${name} pre-order`,
+      ]
+    : [`${name}: cheapest ${what} in ${r.inName}`, `${name}: cheapest ${what}`, `${name}: best price & where to buy`, `${name}: where to buy`, name];
+  return fitTitle60(ladder);
+}
+
+/** The longest variant whose title, as rendered, stays within SET_TITLE_MAX: with the site suffix when it fits, without it when not. */
+export function fitTitle60(ladder: string[]): HubTitle {
+  for (const text of ladder) {
+    if (text.length + TITLE_SUFFIX.length <= SET_TITLE_MAX) return text;
+    if (text.length <= SET_TITLE_MAX) return { absolute: text };
   }
-  if (set.noBoosterBox) return hubTitle(`${name} ETB, bundle & sealed prices in ${r.inName}`);
-  return hubTitle(`${name} booster box, ETB & sealed prices in ${r.inName}`);
+  return { absolute: ladder[ladder.length - 1].slice(0, SET_TITLE_MAX) };
+}
+
+/** A set page's h1: the decision, not just the name. */
+export function setH1(set: PokemonSet, now: Date = new Date()): string {
+  const name = withPokemon(set.name);
+  return isPreorderSet(set.code, now) ? `${name} pre-orders: best price and where to buy` : `${name}: cheapest price and where to buy now`;
 }
 
 /** The cheapest pack across the types (the set page's "Cheapest way in"), or null when nothing open has a fixed pack count. */
@@ -98,18 +124,40 @@ export function lowestOpen(products: ProductCardData[]): number | null {
   return low;
 }
 
-/** '{n} products, {m} in stock; cheapest per pack: {type} at {money}; released {date}' — from the products the page loaded. */
+/** The product the set is bought for: its booster box, else its ETB, else its bundle, else the cheapest open product (priced only). */
+export function headlineProduct(products: ProductCardData[]): ProductCardData | null {
+  const open = products.filter((p) => cardOpen(p) && p.lowestPriceCents != null);
+  for (const label of ["Booster Box", "Elite Trainer Box", "Booster Bundle"]) {
+    const of = open.filter((p) => p.productType === label);
+    if (of.length) return of.reduce((a, b) => ((b.lowestPriceCents as number) < (a.lowestPriceCents as number) ? b : a));
+  }
+  return open.length ? open.reduce((a, b) => ((b.lowestPriceCents as number) < (a.lowestPriceCents as number) ? b : a)) : null;
+}
+
+const typeWord = (label: string) => ({ "Booster Box": "booster box", "Elite Trainer Box": "ETB", "Booster Bundle": "booster bundle" })[label] ?? label.toLowerCase();
+
+/**
+ * The meta description, under SET_DESCRIPTION_MAX: the cheapest price of the set's headline product, how many are in stock, and the
+ * release date, from the products loaded only. Pieces drop from the end until it fits.
+ */
 export function setDescription(set: PokemonSet, r: Pick<RegionInfo, "inName" | "market">, products: ProductCardData[], now: Date = new Date()): string {
   const pre = isPreorderSet(set.code, now);
   const name = withPokemon(set.name);
   const when = `${pre ? "out" : "released"} ${shortDate(set.releaseDate)}`;
   if (!products.length) return `${name} sealed prices in ${r.inName}: no store we track lists it yet; ${when}.`;
   const open = products.filter(cardOpen).length;
-  const parts = [`${plural(products.length, "product")}, ${open} ${pre ? "open for pre-order" : "in stock"} today`];
-  const way = cheapestWayIn(products);
-  if (way) parts.push(`cheapest per pack: ${way.p.productType} at ${money(way.perPack, r.market)} a pack`);
-  parts.push(when);
-  return `${name} sealed prices in ${r.inName}: ${parts.join("; ")}.`;
+  const head = headlineProduct(products);
+  const lead = head ? `${name} in ${r.inName}: cheapest ${typeWord(head.productType)} ${money(head.lowestPriceCents, r.market)}` : `${name} sealed prices in ${r.inName}: none in stock today`;
+  const count = `${open} of ${plural(products.length, "product")} ${pre ? "open for pre-order" : "in stock"}`;
+  const tail = "Is it worth it? Compare stores.";
+  const candidates = [
+    `${lead}; ${count}; ${when}. ${tail}`,
+    `${lead}; ${count}; ${when}.`,
+    `${lead}; ${open} in stock; ${when}.`,
+    `${lead}; ${when}.`,
+    `${lead}.`,
+  ];
+  return candidates.find((c) => c.length <= SET_DESCRIPTION_MAX) ?? `${lead}.`.slice(0, SET_DESCRIPTION_MAX);
 }
 
 /** "Elite Trainer Boxes, Booster Bundles and Collections & Boxes": the product types listed, in the site's type order. */
@@ -231,8 +279,27 @@ export function typeName(t: Pick<ProductTypeInfo, "plural">): string {
   return withPokemon(t.plural);
 }
 
+/**
+ * A type people search by its short name: the title leads with it (the 23 Nov page scorecard: /us/type/pokemon-center-elite-trainer-boxes
+ * sat at position 46 under a 72-character title that spelled the name out and lost its count to the cut; searches say "Pokémon
+ * Center ETB"). The description keeps the full name. Keyed by slug; other types keep their plural.
+ */
+const TYPE_SHORT_NAME: Record<string, string> = {
+  "pokemon-center-elite-trainer-boxes": "Pokémon Center ETB",
+};
+
 /** `${typeName} in ${inName} — from ${money}, ${n} in stock`; with nothing open, the plain "prices & stock". */
-export function typeTitle(t: Pick<ProductTypeInfo, "plural">, r: Pick<RegionInfo, "inName" | "market">, open: number, from: number | null): HubTitle {
+export function typeTitle(
+  t: Pick<ProductTypeInfo, "plural"> & { slug?: string },
+  r: Pick<RegionInfo, "inName" | "market">,
+  open: number,
+  from: number | null,
+): HubTitle {
+  const short = t.slug ? TYPE_SHORT_NAME[t.slug] : undefined;
+  if (short) {
+    if (open > 0 && from != null) return hubTitle(`${short} Prices in ${r.inName} — from ${money(from, r.market)}, ${open} in stock`);
+    return hubTitle(`${short}s in ${r.inName} — prices & stock`);
+  }
   const name = typeName(t);
   if (open > 0 && from != null) return hubTitle(`${name} in ${r.inName} — from ${money(from, r.market)}, ${open} in stock`);
   return hubTitle(`${name} in ${r.inName} — prices & stock`);
@@ -240,14 +307,16 @@ export function typeTitle(t: Pick<ProductTypeInfo, "plural">, r: Pick<RegionInfo
 
 /** The type page's description: live counts, the type's own capitals kept ("Pokémon Center Elite Trainer Boxes"). */
 export function typeDescription(
-  t: Pick<ProductTypeInfo, "plural">,
+  t: Pick<ProductTypeInfo, "plural"> & { slug?: string },
   r: Pick<RegionInfo, "inName" | "market" | "adjective" | "currency">,
   c: { open: number; total: number },
   from: number | null,
 ): string {
   const where = `${r.adjective} stores${r.market === "US" ? " and TCGplayer" : ""}`;
   const now = c.open > 0 && from != null ? `${c.open} in stock today from ${money(from, r.market)}, cheapest first` : "none in stock today";
-  return `${typeName(t)} compared across ${where}: ${now}, with ${plural(c.total, "product")} listed in ${r.inName}. Prices in ${r.currency}.`;
+  const short = t.slug ? TYPE_SHORT_NAME[t.slug] : undefined;
+  const name = short ? `${typeName(t)} (${short.replace(/^Pok[ée]mon Center /, "")}s)` : typeName(t);
+  return `${name} compared across ${where}: ${now}, with ${plural(c.total, "product")} listed in ${r.inName}. Prices in ${r.currency}.`;
 }
 
 /** The deals page section a type's "See deals" link lands on (the deals page has these anchors, and #more for the rest). */
@@ -316,8 +385,36 @@ export function firstSetYear(): number {
   return Math.min(...SETS.map((s) => Number(s.releaseDate.slice(0, 4))));
 }
 
-export function releasesTitle(r: Pick<RegionInfo, "inName">, year: number): HubTitle {
+/**
+ * Job D, 2026-11-29 (the 23 Nov page scorecard: /nz/releases at position 8.7, 13 impressions, no click): searchers want the
+ * date, so while a set is still to come the title states it, as the pre-order titles do: "Pokémon TCG release dates 2026:
+ * Flowing Fists out 6 Feb 2027 (NZ)". It drops the region tag when that would pass 65 characters, and keeps the old wording
+ * when every announced set is out.
+ */
+export function releasesTitle(
+  r: Pick<RegionInfo, "inName"> & Partial<Pick<RegionInfo, "short">>,
+  year: number,
+  next?: Pick<PokemonSet, "name" | "releaseDate"> | null,
+): HubTitle {
+  if (next) {
+    const base = `Pokémon TCG release dates ${year}: ${next.name.replace(/^Pok[ée]mon\s+/i, "")} out ${shortDate(next.releaseDate)}`;
+    const tagged = r.short ? `${base} (${r.short})` : base;
+    return hubTitle(tagged.length <= TITLE_MAX ? tagged : base);
+  }
   return hubTitle(`Pokémon TCG release dates ${year} — upcoming sets & pre-orders (${r.inName})`);
+}
+
+/**
+ * The guides index title (Job D 2026-11-30, /nz/guides at position 29): names the questions the guides answer, not just
+ * "buying guides", and tags the region short name: "Pokémon Sealed Guides (NZ): Box vs ETB, Pack Counts & Prices".
+ */
+export function guidesIndexTitle(r: Pick<RegionInfo, "inName"> & Partial<Pick<RegionInfo, "short">>): HubTitle {
+  const options = [
+    `Pokémon sealed guides (${r.short ?? r.inName}): box vs ETB, pack counts & prices`,
+    `Pokémon sealed guides (${r.short ?? r.inName}): box vs ETB & pack counts`,
+    `Pokémon sealed buying guides for ${r.inName}`,
+  ];
+  return hubTitle(options.find((t) => t.length <= TITLE_MAX) ?? options[options.length - 1]);
 }
 
 /** The next set to release (the earliest one not out yet), or null when every announced set is out. */
@@ -333,6 +430,20 @@ export function setsOfYear(year: number): PokemonSet[] {
 }
 
 // ─── Stores ────────────────────────────────────────────────────────────────────
+
+/**
+ * A store page's title (scorecard fix, 2026-11-27: /us/stores/houseruleslounge ranked 11.7 with no click on "<store> — Pokémon
+ * sealed stock & prices"). Someone who searches a store's name already has the store's own site above us; what we add is the
+ * comparison, so the title says it: "<Store> Pokémon Prices vs Other US Stores". A long name drops the comparison, then
+ * "Prices", so the store's name and "Pokémon" always fit in 65 characters. Page 2+ keeps its page number.
+ */
+export function storeTitle(name: string, r: Pick<RegionInfo, "adjective">, page = 1): HubTitle {
+  const tail = page > 1 ? ` — page ${page}` : "";
+  const options = [`${name} Pokémon Prices vs Other ${r.adjective} Stores`, `${name} Pokémon Sealed Prices`, `${name} Pokémon Prices`, `${name} Pokémon`];
+  const text = options.find((t) => (t + tail).length <= TITLE_MAX) ?? options[options.length - 1];
+  return hubTitle(text + tail);
+}
+
 
 /** A store page is worth indexing only when the store lists something and is not dormant; otherwise noindex, and no sitemap URL. */
 export function storeIndexable(st: { listed: number; dormant: boolean } | null | undefined): boolean {

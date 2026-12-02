@@ -4,7 +4,7 @@ import { COUNTRY_GUIDE } from "@/content/guides/country-prices";
 import { REGION_LIST, REGIONS, type Region } from "@/lib/regions";
 import { menuSets } from "@/lib/release";
 import { SET_BY_CODE } from "@/lib/sets";
-import { CONTACT_EMAIL, DISCORD_INVITE, OPERATOR, SITE_NAME, sectionHref, type SectionKey } from "@/lib/site";
+import { CONTACT_EMAIL, DISCORD_INVITE, INSTAGRAM, OPERATOR, SITE_NAME, sectionHref, type SectionKey } from "@/lib/site";
 import { LogoMark } from "./Logo";
 import { Flag } from "@/components/Flag";
 import { RateUsLink } from "./site-reviews/SiteReviews";
@@ -44,7 +44,7 @@ export function footerColumns(region: Region | null, listed?: ReadonlySet<string
     { title: "Latest sets", links: menuSets(6, undefined, listed).map((c) => SET_BY_CODE.get(c)!).map((set) => ({ href: `/${region}/sets/${set.slug}`, label: set.name })) },
     {
       title: "Explore",
-      links: [s("deals", "Deals"), s("backInStock", "Back in stock"), s("priceMoves", "Price moves"), s("releases", "Releases"), s("sealed", "All sealed"), s("stores", "Where to buy"), s("guides", "Guides"), s("tools", "Tools")],
+      links: [s("comparePrices", "Compare card prices"), s("deals", "Deals"), s("backInStock", "Back in stock"), s("priceMoves", "Price moves"), s("releases", "Releases"), s("sealed", "All sealed"), s("stores", "Where to buy"), s("guides", "Guides"), s("tools", "Tools")],
     },
     { title: "DexCompare", links: site },
   ];
@@ -96,6 +96,14 @@ export function Footer({ region, listed }: { region: Region | null; listed?: Rea
               Contact us
             </Link>
             : <a href={`mailto:${CONTACT_EMAIL}`} className="underline decoration-line underline-offset-2 hover:decoration-ink">{CONTACT_EMAIL}</a>
+          </p>
+          {/* Our Instagram (owner, 2026-11-29: @tcgprices.app, one account for every card game, a daily price-check reel). A plain
+              link, never a prompt. Not one of our sites, so the one-footer-link rule is untouched. */}
+          <p className="mt-3 text-xs text-muted">
+            <a href={INSTAGRAM} rel="noopener" className="font-semibold text-ink underline decoration-line underline-offset-2 hover:decoration-ink">
+              Follow @tcgprices.app on Instagram
+            </a>
+            : a daily price check for every card game.
           </p>
         </div>
 

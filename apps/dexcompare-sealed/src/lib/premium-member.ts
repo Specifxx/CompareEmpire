@@ -92,6 +92,8 @@ export interface Watch {
   kind: "restock" | "price";
   region: string;
   targetCents: number | null;
+  /** a follow: the price alert also emails once when it is back after selling out (lib/follow.ts) */
+  alsoRestock?: boolean;
   name: string | null;
   path: string | null;
   priceCents: number | null;
@@ -119,12 +121,12 @@ export async function loadWatches(token: string, remove?: string): Promise<Watch
 
 /** One-tap price alert for anyone signed in (free accounts too, 2026-11-19): the token names the address, so no email field and no
  *  confirmation email when the account's address is verified. "active" or "confirm", as the service answers. */
-export async function setPriceWatch(token: string, productId: string, region: string, targetCents: number): Promise<{ ok: true; active: boolean } | { ok: false; message: string; signIn?: boolean }> {
+export async function setPriceWatch(token: string, productId: string, region: string, targetCents: number, restock = false): Promise<{ ok: true; active: boolean } | { ok: false; message: string; signIn?: boolean }> {
   try {
     const r = await fetch("https://riftcompare.com/api/sister-alerts", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ site: "dex", productId, region, targetCents, token }),
+      body: JSON.stringify({ site: "dex", productId, region, targetCents, token, ...(restock ? { restock: true } : {}) }),
       credentials: "omit",
     });
     const j = (await r.json().catch(() => ({}))) as { ok?: boolean; status?: string; error?: string };
@@ -259,12 +261,9 @@ export async function openBilling(token: string): Promise<{ url: string } | { me
   return j.url ? { url: j.url } : { message: j.error || "Couldn't open billing. Try again." };
 }
 
-// AD-FREE FOR MEMBERS (owner, 2026-11-16: Premium needed real value). A member's browser sets data-adfree on <html> before first paint, from the
-// membership it cached (the hourly re-check in AdFreeSync corrects it), and globals.css hides the banner ads and the phone dock under it.
-// Price tables, stores, their order and the paid rows inside them are untouched: this removes banners, nothing else, and the one CDN copy
-// of every page stays the same for everyone.
-export const ADFREE_BOOT_SCRIPT = `try{var v=JSON.parse(localStorage.getItem(${JSON.stringify(PREMIUM_STORE_KEY)})||"null");if(v&&v.premium===true)document.documentElement.setAttribute("data-adfree","")}catch(e){}`;
-/** Longest history a member's collection keeps, in days; everyone else keeps 60 (lib/vault.ts). */
+// PREMIUM AND ADS (owner, 2026-12-02): Premium members see all ads, as everyone does. The old ad-free boot script and the
+// AdFreeSync component that stamped data-adfree on <html> are gone; globals.css, the gutter ads and the ad dock no longer check
+// for it, and ad-free is not a Premium benefit anywhere./** Longest history a member's collection keeps, in days; everyone else keeps 60 (lib/vault.ts). */
 export const MEMBER_HISTORY_DAYS = 365;
 
 /** Funnel events (GA4, best-effort, consent-respecting): premium_corner_click, premium_view, premium_trial_click, premium_signin_redirect, premium_checkout_open. Added 2026-11-16 because Dex Premium had no numbers at all. */

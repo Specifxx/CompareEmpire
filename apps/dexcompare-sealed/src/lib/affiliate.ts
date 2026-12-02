@@ -12,7 +12,6 @@
 // Pure (no database, no store registry): BrowseGrid imports this in the browser.
 import { REGIONS, type Region } from "./regions";
 import { awinUrl, clickref } from "./awin";
-import { shopifyCartUrl } from "./checkout-link";
 
 // ─── Placements ────────────────────────────────────────────────────────────────
 // Where on the site an outbound link sits. One list for both jobs: the affiliate
@@ -32,6 +31,8 @@ export const PLACEMENTS = [
   "store-page", // a store's "Visit" link
   "product-sticky", // product page, phones only: the buy bar that repeats the top of the page's action once it has scrolled away
   "soldout-ebay", // product page, sold out: the eBay search button in the sold-out callout's own eBay box (the server HTML)
+  "set-chase-tcgplayer", // set page: the chase cards table's TCGplayer link (components/ChaseCards.tsx, owner 2026-11-30)
+  "set-chase-ebay", // set page: the chase cards table's eBay search link (components/ChaseCards.tsx, owner 2026-11-30)
   "set-tcgplayer", // set page, US only: the labelled "Shop <set> on TCGplayer" search link in the hero card
   "guide-tcgplayer", // a guide, US only: the labelled TCGplayer search link in its closing "Where to buy" section
   // TCGplayer PRODUCT STRIPS (components/TcgplayerStrip.tsx, 2026-10-28): real sealed products with their photo and
@@ -86,6 +87,7 @@ export const PLACEMENTS = [
   "bf-dearest", // the same pages: "Most expensive sealed in stock", each row's eBay search
   "bf-older", // the same pages: "Older sets still in stock", each row's eBay search
   "bf-graded", // the same pages: "Graded chase cards on eBay", the graded searches
+  "best-basket", // /[region]/best-basket (lib/basket-server.ts, 2026-11-25): a Premium member's store-by-store plan, each line's buy link
   "bf-drops", // /[region]/black-friday and /[region]/cyber-monday: the "furthest under their own 30-day price" list, each line's store buy button and its eBay search
   // The highlighted eBay button of a POPULAR product or set (lib/popular.ts HOT_SETS: 30th Celebration first): eBay's blue
   // search button inside a strip's own top line (EbayStrip `highlight`), and the compact CTA that strip becomes. One placement
@@ -110,6 +112,10 @@ export const PLACEMENTS = [
   // wide window (from 1440px).
   "gutter-ebay",
   "gutter-tcg",
+  "tcgplayer-bf-mode", // the one-day Black Friday bar under the header (lib/bf-mode.ts, owner 2026-11-27)
+  "tcgplayer-sale-popup", // TCGplayer's sale card, once a visit while its sale runs (components/TcgSalePopup.tsx, owner 2026-11-27)
+  "tcgplayer-offer-bar", // the offer calendar bar's TCGplayer link, after the sale (components/BfModeBar.tsx, lib/offer-calendar.ts, owner 2026-11-28)
+  "tcgplayer-gift-popup", // the Christmas gift ideas in the TCGplayer card (components/TcgSalePopup.tsx, owner 2026-12-01)
 ] as const;
 export type Placement = (typeof PLACEMENTS)[number];
 
@@ -495,16 +501,12 @@ export function offerLink(store: string, url: string, region: Region, placement:
   // A store that accepted the family on Awin (src/lib/awin.ts): the same page through its tracked deep link.
   const awin = awinUrl(url, clickref("dex", region, placement));
   if (awin) return { href: awin, rel: REL_SPONSORED, sponsored: true };
-  // Straight to checkout (lib/checkout-link.ts, owner 2026-11-06): an in-stock Shopify row
-  // whose priced variant the import recorded opens the store's cart with it, tagged.
-  const cart = shopifyCartUrl(url);
-  if (cart) {
-    const c = new URL(cart);
-    c.searchParams.set("utm_source", "dexcompare");
-    c.searchParams.set("utm_medium", "referral");
-    c.searchParams.set("utm_content", "checkout");
-    return { href: c.toString(), rel: REL_STORE, sponsored: false };
-  }
+  // The store's own product page, untouched (mobile test report, 2026-12-02, BUG-01): "View deal" opened the store's
+  // checkout with the item already in the cart, which reads as unsafe on a store the visitor has never heard of. The
+  // straight-to-checkout rewrite (lib/checkout-link.ts shopifyCartUrl, owner 2026-11-06) is no longer applied here; the
+  // variant the import recorded stays on the URL, so the link still lands on the product page with the priced variant
+  // picked. A URL that is genuinely a checkout/cart URL is labelled "Go to checkout" where it is drawn instead
+  // (components/OfferRows.tsx, BestPriceCard.tsx, StickyBuyBar.tsx).
   return { href: url, rel: REL_STORE, sponsored: false };
 }
 

@@ -786,3 +786,34 @@ listed after its first search, like a new set, never got one, and both scripts r
   many ASINs were dropped and why (not returned, no new in-stock listing, under 60%, over 160%) so the next change can be measured.
 - If Amazon's revenue-based limit bites after 8 Dec, cut MTG, Wargame and Compare Empire first, then KaeYoung and ScentCompare's
   search, and DexCompare last (ops/amazon-rate-limits.md).
+
+## 2026-11-27 — DexCompare: Amazon's own Black Friday saving on the Amazon row
+
+Owner (Black Friday): Amazon runs Black Friday Week through Cyber Monday and an Associates click pays on the whole basket
+bought within 24 hours, so a reason to click the Amazon row is worth more this week. Amazon's deals page and category
+searches stay out (2026-11-02: every Amazon link goes to one specific product).
+
+- The build's getItems also asks for `offersV2.listings.dealDetails`; if Amazon refuses it on the first batch, the run
+  retries without it, so prices never depend on it. `price.savings` already came with the price resource.
+- `amazonSaving` (`lib/amazon-creators.ts`, the same as ScentCompare's and KaeYoung's) keeps Amazon's stated percentage
+  when it is 5 to 80, in the store's currency and measured against a price Amazon recently charged (was-price or typical
+  price, never a list price) or part of a live deal; and a deal badge only for a deal open to everyone (a Prime-only deal
+  drops the percentage too), started and not ended, plain words of 40 characters or fewer. The deal's end time rides
+  along and the browser hides both when it passes. The build drops the deal resource only when Amazon's error names it.
+- Shown only inside `AmazonPrice` on the product page's pinned Amazon row, so it goes with the price after 24 hours. Never a
+  deal list, a sort, the best price, an alert, history or the quick view.
+
+## 2026-12-01: DexCompare drops the horizontal banner pair; the side columns carry the ads (owner)
+
+Owner: the A/B tests show extra ads are not winning (ad look A vs B and the eBay pop-up vs none both tied), so cut the stacking
+on the heavy-ad sites, and "get rid of the horizontal ones since the vertical ones are all we need". `components/InlineAds.tsx` no
+longer draws the TCGplayer + eBay pair: from 1440px (where `GutterAds` shows its eBay column left and TCGplayer column right) it is
+hidden; below that, phones and narrow windows keep ONE compact TCGplayer banner (the 20 Nov read had TCGplayer's inline strip earning,
+290 clickers in 28 days; the slide-in and top pair were already gone). It also stops the banner's eBay listings request. The pop-up
+(once a visit, never while typing, TCGplayer only), the sale bar and the Christmas card are unchanged, and ad-free gating is untouched.
+
+## 2026-12-01: The sale bar's paid link is its button
+
+Owner (1 Dec): "make the see the deals underlined and the ad the actual button for all sites". The partner link (eBay Daily Deals or
+TCGplayer's standing offer) is the yellow pill with its "Ad" label inside; our own deals page is an underlined link. Released urgently on the
+owner's go (decision card, 1 Dec 07:36 UTC).

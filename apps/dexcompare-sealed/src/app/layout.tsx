@@ -9,8 +9,6 @@ import { ReturnNudge } from "@/components/ReturnNudge";
 import { BottomNav } from "@/components/BottomNav";
 import { RateCard } from "@/components/site-reviews/RateCard";
 import { SignInCorner } from "@/components/account/SignInCorner";
-import { AdFreeSync } from "@/components/premium/AdFreeSync";
-import { ADFREE_BOOT_SCRIPT } from "@/lib/premium-member";
 import { IMPACT_SITE_VERIFICATIONS } from "@/lib/affiliate";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
 import { GA4_ID, ga4BootScript, ga4ScriptSrc } from "@/lib/ga4";
@@ -27,14 +25,17 @@ import "@/components/store-vote.css";
 import "@/components/vault/vault.css";
 import "@/components/site-reviews/site-reviews.css";
 import { ReturnBeacon } from "@/components/ReturnBeacon";
+import { InviteCapture } from "@/components/InviteCapture";
 import { EbayPopArm } from "@/components/EbayPopArm";
 
+// Empire design v2 "Ledger" (2026-11-27): Geist for words and headings, Geist Mono for figures (OFL, fonts/Geist-OFL.txt).
 // Font display is optional, not swap: both faces are preloaded, so a warm visit renders in them from the first paint, and a slow
 // first visit keeps the size-adjusted fallback for that page instead of re-wrapping every line when the font lands (that swap
 // measured CLS 0.209 on /us/type/booster-boxes; 0 with "optional").
 // Self-hosted: the Google font loader fetched Google's CSS at build time and crashed the production build (RiftCompare 2026-11-05).
-const sans = localFont({ src: "./fonts/inter-latin-wght.woff2", weight: "100 900", variable: "--font-sans", display: "optional" });
-const display = localFont({ src: "./fonts/bricolage-grotesque-latin-wght.woff2", weight: "600 800", variable: "--font-display", display: "optional" });
+const sans = localFont({ src: "./fonts/Geist-Variable.woff2", weight: "100 900", variable: "--font-sans", display: "optional" });
+const display = localFont({ src: "./fonts/Geist-Variable.woff2", weight: "100 900", variable: "--font-display", display: "optional" });
+const mono = localFont({ src: "./fonts/GeistMono-Variable.woff2", weight: "100 900", variable: "--font-mono", display: "optional" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -54,7 +55,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${display.variable}`} data-festive={CHRISTMAS_FESTIVE_LAYER ? "" : undefined} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`} data-festive={CHRISTMAS_FESTIVE_LAYER ? "" : undefined} suppressHydrationWarning>
       <head>
         <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} guides`} href="/feed.xml" />
         {/* Seasonal theme (Halloween, 16–31 October): data-season on <html> from the visitor's own date, before first paint, so the
@@ -64,8 +65,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         {/* The visitor's own region (owner, 2026-11-01): a person, never a crawler, on another region's page goes to theirs. lib/region-boot.ts. */}
         <script dangerouslySetInnerHTML={{ __html: REGION_BOOT_SCRIPT }} />
-        {/* Premium members: data-adfree on <html> before first paint hides the banner ads (lib/premium-member.ts). */}
-        <script dangerouslySetInnerHTML={{ __html: ADFREE_BOOT_SCRIPT }} />
         {/* Product photos: 96% are on Shopify's CDN, most of the rest on TCGplayer's.
             Warming those two connections is the cheapest LCP win there is. TCGplayer's is a full preconnect since 2026-11-22: a
             TCGplayer photo was the measured LCP element on every page Lighthouse read (/us, a product page, /us/sealed, /us/hot-100,
@@ -98,7 +97,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(siteJsonLd()) }} />
         <QuickView />
         <SignInCorner />
-        <AdFreeSync />
         {/* Rate us (owner, 2026-11-03): the corner card, asking only after real use; RiftCompare keeps the ratings. */}
         <RateCard />
         <ReturnNudge />
@@ -110,6 +108,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Vercel Speed Insights: real visitors' Core Web Vitals, per page (Speed Insights must be enabled on the project). */}
         <SpeedInsights />
         <ReturnBeacon />
+        {/* Member invites (lib/invite.ts): keeps a ?ref= code and sends it once after sign-in. Renders nothing. */}
+        <InviteCapture />
         {/* The eBay stand-out A/B (lib/ebay-pop.ts, 2026-11-19): sets <html data-ebaypop> in the browser. */}
         <EbayPopArm />
       </body>

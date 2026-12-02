@@ -37,6 +37,7 @@ import { TYPE_BY_KEY } from "../src/lib/sealed-title";
 import { SETS, SET_BY_CODE } from "../src/lib/sets";
 import { SITE_URL } from "../src/lib/site";
 import { staticSitemap } from "../src/lib/sitemap";
+import { PRICED_SETS } from "../src/lib/priced-sets";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -99,7 +100,7 @@ test("the pre-order page says PreOrder, never InStock, and uses its own placemen
 test("set page, release calendar and region home link the pre-order page", () => {
   assert.match(src("src/app/[region]/sets/[set]/page.tsx"), /preorderPath\(r\.region, s\.code\)/);
   assert.match(src("src/app/[region]/releases/page.tsx"), /preorderPath\(r\.region, s\.code\)/);
-  assert.match(src("src/app/[region]/page.tsx"), /openPreorderGuides\(\)/);
+  assert.match(src("src/app/[region]/page.tsx"), /openPreorderGuides\(undefined, r\.region\)/);
 });
 
 // ─── The release-date content merged into the page (the growth pack's "Delta Reign release date" piece, 2026-10-16) ─────
@@ -129,9 +130,9 @@ test("Delta Reign: the set's make-up, the new card type, the prerelease and the 
 test("Delta Reign page title and description: the pre-order prices AND the release date, in every region", () => {
   for (const r of REGION_LIST) {
     const t = titleText(preorderTitle(DR_SET, r, true));
-    assert.match(t, /^Delta Reign pre-orders in /);
-    assert.ok(t.includes(r.inName), `${r.region}: ${t}`);
-    assert.match(t, /prices & release date$/);
+    assert.match(t, /^Pokémon Delta Reign pre-orders: out /);
+    assert.ok(t.endsWith(`, ${r.short} prices`), `${r.region}: ${t}`);
+    assert.ok(t.includes(r.region === "us" || r.region === "ca" ? "Nov 6, 2026" : "6 Nov 2026"), `${r.region}: the date itself, in the region's order: ${t}`);
     assert.ok(t.length <= 65, `${r.region}: ${t.length}`);
     const d = preorderDescription(DR_SET, DR, r, true);
     assert.ok(d.length <= 160, `${r.region}: description is ${d.length} characters`);
@@ -141,6 +142,15 @@ test("Delta Reign page title and description: the pre-order prices AND the relea
     assert.equal(findBannedCopy(`${t} ${d}`), null);
   }
   assert.doesNotMatch(titleText(preorderTitle(DR_SET, REGIONS.au, false)), /pre-order/, "released: no pre-order title");
+  // Every set with a pre-order page keeps its title inside Google's width, in every region.
+  for (const g of PREORDER_GUIDES) {
+    const set = SET_BY_CODE.get(g.setCode);
+    if (!set) continue;
+    for (const r of REGION_LIST) {
+      const t = titleText(preorderTitle(set, r, true));
+      assert.ok(t.length <= 65, `${set.name} ${r.region}: ${t} (${t.length})`);
+    }
+  }
   assert.match(preorderDescription(DR_SET, DR, REGIONS.au, false), /released on 6 November 2026/);
 });
 
@@ -359,7 +369,7 @@ test("a pre-order price list: marketplaces pinned on top, then the stores number
   const product = quiet(React.createElement(OfferTable, { offers: stores, region: "au", preorder: false }));
   assert.doesNotMatch(product, /aria-label="Number|Cheapest store/);
   assert.match(text(product), /Best (?:store )?price/);
-  assert.match(text(product), /In stock first, then cheapest\./);
+  assert.match(text(product), /Cheapest first\./, "the table leads with the cheapest row (mobile fixes, 2026-12-02, BUG-02)");
 });
 
 test("the page: marketplaces on top of every product, the stores numbered under placement 'preorders', the summary strip, PreOrder kept", () => {
@@ -432,6 +442,11 @@ test("automatic pages (2026-11-02): every set in sets.ts gets one, from a blank 
   const bySlug = new Map(SETS.map((s) => [s.slug, s]));
   try {
     assert.ok(!bySlug.has("nope"));
+    // No store prices it yet: no page and no link anywhere (lib/priced-sets.ts, owner 2026-11-26).
+    assert.equal(openPreorderGuides("2031-01-01").some((g) => g.set.code === "zzz"), false, "an unpriced set has no page");
+    assert.equal(preorderPath("au", "zzz", "2031-01-01"), null);
+    PRICED_SETS.zzz = ["AU"];
+    assert.equal(preorderPath("us", "zzz", "2031-01-01"), null, "nor in a market no store there prices it");
     const open = openPreorderGuides("2031-01-01");
     assert.ok(open.some((g) => g.set.code === "zzz"), "an upcoming set with no guide is open");
     assert.deepEqual(open.find((g) => g.set.code === "zzz")?.guide, blankGuide(fake));
@@ -444,6 +459,7 @@ test("automatic pages (2026-11-02): every set in sets.ts gets one, from a blank 
   } finally {
     SETS.pop();
     SET_BY_CODE.delete("zzz");
+    delete PRICED_SETS.zzz;
   }
   const page = readFileSync("src/app/[region]/preorders/[set]/page.tsx", "utf8");
   assert.match(page, /guide\.products\.length > 0 &&/, "no contents section without announced contents");

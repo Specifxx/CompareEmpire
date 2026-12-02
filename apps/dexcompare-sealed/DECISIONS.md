@@ -1,63 +1,27 @@
 
-## 2026-11-06: Black Friday and Cyber Monday price watch pages
 
-The owner's October numbers (2026-11-06): the US made 73% of affiliate earnings at a US$108 average order, one US$6.4k order
-earned as much as twelve ordinary days, and eBay credits only a purchase made within 24 hours of the click. His asks: Black
-Friday and Cyber Monday "price watch" pages this week, so Google indexes them before 27 and 30 November, and the high end of
-the market (sealed, graded, vintage) in its own prominent sections, each ending in a live eBay listing.
+## 2026-12-02 — Mobile test: buy links go to the product page; stores first (owner)
 
-- `/[region]/cyber-monday` joins `/[region]/black-friday`: ONE component (`components/HolidaySalePage.tsx`) under two URLs,
-  thin routes, `lib/black-friday.ts` `eventCopy(event)` for the words. The Black Friday page's URL, title, h1 and metadata are
-  unchanged; both pages are in the sitemap for every region and link each other.
-- Under the deals table, a **price watch** (`lib/price-watch.ts`, `#price-watch`): the dearest sealed in stock today (the
-  region's ProductStat rows, dearest first, in stock only), the week's moves down (`priceMovesData(market).down`, the
-  price-moves page's rows), older sets still in stock (one product per set from `olderInStockData`) and graded chase-card
-  searches (`GRADED_SEARCHES`: PSA 10 Charizard, Umbreon VMAX, Pikachu, Mew ex 151, Rayquaza, BGS 10). Every row ends in a
-  tagged eBay search button (`placement: "price-watch"`, in `PLACEMENTS`), and the graded block carries the chase `EbayStrip`.
-- Why searches and strips, not listings in the HTML: this site holds no eBay listing in its server data for singles (the strips
-  fetch at request time by design, DECISIONS "eBay listing strips"), and a graded slab is never a store row. A search link
-  still carries the EPN tag and starts the 24-hour credit window on the click.
-- The words keep `BANNED_COPY`: "down this week" and "dearest in stock", never "price drops", "was", "sale" or urgency;
-  `tests/price-watch.test.ts` renders the Cyber Monday page in `files` mode and sweeps it, and pins the sitemap entry.
-- US-first by the owner's numbers, but every region gets its own page in its own currency: the US page is `/us/cyber-monday`.
+A phone test of the Chaos Rising Booster Box page (iPhone 14 Pro Max, Safari) found two trust problems, and the owner reversed two earlier calls on the spot:
 
-## 2026-11-05: Amazon's own price on the product page's Amazon row, from the Creators API
+- **Straight to checkout is gone.** Since 2026-11-06, an in-stock Shopify row linked to the store's `/cart/<variant>:1` checkout permalink. Testers read "View deal" as the product page and landed on a checkout instead, so `offerLink` now returns the store's product URL untouched. A URL that genuinely is a checkout/cart URL is labelled "Go to checkout" instead. Stores still open in a new tab.
+- **Marketplaces sit below the stores.** Since 2026-11-26 the labelled Marketplaces block (eBay, TCGplayer, Amazon) sat above the store list, because putting it below had cut paid clicks from 22.9 to 15.7 per 100. Testers read the list as ads above the cheapest store, with the cheapest fourth and below the fold, so the cheapest store leads again and the Marketplaces block moves below the stores, with the Amazon row using the same button style as the others. The paid-click cost is accepted: the list has to read as cheapest first, as promised.
+- **Same release:** the store rows show the delivered total (item + shipping) as the main price in the default Price + shipping mode, with the item price secondary, because the list ranks by total while the big number was the item price; stock reads "In stock as of X hours ago" instead of plain "In stock"; the best-price card's empty space under the total-top button is filled with the per-pack, badges and checked lines; the header search expands to the full row while focused; a search on the browse page hides the intro and shrinks the title so results reach the first screen; small labels and tap targets grow (44px where feasible); the quick view's eBay/TCGplayer tiles grow from 56px to 72px; and the last `data-adfree` checks are removed (Premium keeps the ads, 2026-12-01).
 
-The owner's US Associates account was approved today and he asked for Amazon's API prices as price rows on every site.
-Ported from MTG Compare the same day. Here, in two script-side steps and one reader:
+## 2026-12-01 — Premium keeps the ads (owner)
 
-- `scripts/amazon-asins.ts` runs in the daily import after the export (`dexcompare-sealed-import.yml`), in every region with its
-  OWN Amazon (AU, US, UK, CA, DE for the eurozone; NZ and SG link to Amazon Australia as a search and stay a search, since an
-  AUD price is not a New Zealand price). It searches the region's Amazon for each in-stock product (most stores first,
-  `AMAZON_SEARCH_BUDGET` a region a day) and keeps a result ONLY when `identifyAny()` in `lib/sealed-title.ts` reads the
-  Amazon title as the same product (the same groupKey): the rule that matches the stores matches Amazon, a wrong merge
-  being worse than a missing price. ASINs and misses go in `data/amazon/asins-<region>.json` (ASINs may be stored; a miss
-  is retried after 30 days) and ride the publish commit; `status-<region>.json` says what the last run did.
-- `scripts/fetch-amazon-prices.ts` runs first in every Vercel build, fetches today's prices for those ASINs (`getItems`,
-  ten a call, one a second, `AMAZON_BUILD_CALLS` a region, 30 by default) into the git-ignored `data/amazon-live/`, and
-  drops a price under 60% or over 160% of the product's in-stock store median. Prices are never committed: Amazon's
-  licence lets a price be kept 24 hours and shown with its time.
-- `lib/amazon-live.ts` gives the product page the item's own tagged `/dp/` link and, while under 24 hours old, the price;
-  the page passes it to the table's pinned Amazon row (`OfferTable` `pinned.amazon`), which shows it with "as of <time>
-  <region clock>" and the licence's disclaimer, and the browser hides the price after 24 hours (`AmazonPrice.tsx`) because
-  the page sits in the CDN for a day. The row stays an ad outside the store order: never ranked, never the best price,
-  never in deals, alerts, history, the feed, metadata, JSON-LD or the quick view (`tests/amazon-api.test.ts` pins the
-  reader to the product page and the client to the scripts). Both files are traced into the functions
-  (`next.config.js`).
+The owner found that "no ads" was a Premium perk while most new accounts were on a free pass or the free week, so those visitors saw no eBay or TCGplayer links at all. Those ads are useful to a buyer and are the sites' income, so **members see every ad**. The `data-adfree` flag is never set now (the boot script is empty, the sync only clears a leftover one) and every "no banner ads" line is gone from the Premium copy. The pop-up rules still hold: one a visit, never while typing, no eBay or Amazon in pop-ups.
 
-One credential serves every store: `AMAZON_CREATORS_AU_CLIENT_ID` / `_CLIENT_SECRET` / `_VERSION` as GitHub secrets and
-Vercel Production variables (the same values as Compare Empire's and MTG Compare's; `AMAZON_CREATORS_<REGION>_*` would override for one
-store). Access is per marketplace and opens by itself once that store's account has qualifying sales (about 10 in 30
-days); a refused store is skipped, so the feature costs nothing until then and switches on without a code change.
+## 2026-12-01 — Christmas gift ideas in the TCGplayer card (owner)
 
-## 2026-11-06 — Awin: a store that accepts the family pays from the next build, with no step by hand
+Bill (2026-12-01): after Cyber Monday the site should be poised around Christmas, with pop-ups that carry suggestions. From the end
+of TCGplayer's sale through the offer calendar's Christmas phases, the TCGplayer card is a big, calm gift guide: the calendar's words
+(TCGplayer's standing offer only) and four gift ideas, each a tagged TCGplayer search. Once a visit, never while typing, nothing flashes.
 
-**Decision (owner: "check if we are making the most of Awin, and if it's not there, just do it"):** the family's Awin
-account (Compare Empire, publisher 3144410) is read each morning by Compare Empire's `scripts/awin-sync.ts`, which
-publishes the programmes that accepted us, with their tracked domains, in its public `data/awin/programmes.json`.
-DexCompare copies it first in its build (`scripts/fetch-awin.ts` → `src/lib/awin-programmes.json`; the committed copy is
-an empty list). `offerLink` turns a link to a joined advertiser's own domain (Magic Madhouse, Chaos Cards, Zatu…,
-whichever accept) into its Awin deep link, `sponsored`, with the affiliate note. Order and prices never change.
+## 2026-12-01: The sale bar's paid link is its button
+
+Owner (1 Dec): "make the see the deals underlined and the ad the actual button for all sites". The TCGplayer link is the yellow pill with
+its "Ad" label inside; our own deals page is an underlined link. Released urgently on the owner's go (1 Dec 07:36 UTC).
 
 ## 2026-11-06 — Store thumbs up and down, one tally shared by every site
 
@@ -2000,7 +1964,7 @@ right side of the website." (Ported from YGO Compare, #267.)
   banner's six, so a page never shows the same product twice side by side. This reverses "never a rail" (2026-11-13) on the owner's word.
 - **Read:** gutter clicks per 100 desktop visitors from the release; if desktop store buy clicks per visitor fall 10%, the columns go.
 
-## 2026-11-26: "Japanese edition" rows on 14 English set pages (test, 2 to 16 Dec)
+## 2026-12-02: "Japanese edition" rows on 14 English set pages (test, 2 to 16 Dec)
 
 The Japanese section (/<region>/japanese) was linked only from its own hub. Fourteen English set pages now carry one row,
 "Japanese edition", under the product grid (`components/JapaneseEditionRow.tsx`): the Japanese set the English one was

@@ -99,6 +99,72 @@ export function dailySeries(h: PriceHistory, market: string, slug: string, days 
   return expandPoints(h.series[market]?.[slug], h.through, days);
 }
 
+export interface PriceHistoryStats {
+  /** The latest priced day's cheapest in-stock price, cents. */
+  current: number;
+  /** Priced days in the series. */
+  days: number;
+  /** % change vs the price 7 / 30 days ago (null when that day had no price). Negative = cheaper now. */
+  change7Pct: number | null;
+  change30Pct: number | null;
+  high7: number | null;
+  low7: number | null;
+  avg7: number | null;
+  high30: number | null;
+  low30: number | null;
+  avg30: number | null;
+  highAll: number | null;
+  lowAll: number | null;
+  avgAll: number | null;
+}
+
+const windowStats = (vals: readonly number[]): { high: number | null; low: number | null; avg: number | null } => {
+  if (!vals.length) return { high: null, low: null, avg: null };
+  const s = [...vals].sort((a, b) => a - b);
+  return { high: s[s.length - 1], low: s[0], avg: Math.round(s.reduce((a, b) => a + b, 0) / s.length) };
+};
+
+/**
+ * The above-fold market stats for a product page, from its daily series only (lib/price-history.ts change-points, cheapest
+ * in-stock price by day). A window's high/low/avg needs at least MIN_DAYS priced days in it, and a % change needs a priced
+ * day 7 / 30 days back; otherwise that figure is null and the page leaves it out, never guessed. Null when the series has
+ * fewer than MIN_DAYS priced days at all (the same bar as the chart).
+ */
+export function priceHistoryStats(values: readonly DayValue[]): PriceHistoryStats | null {
+  const priced = values.filter((v): v is DayValue & { cents: number } => v.cents != null);
+  if (priced.length < MIN_DAYS) return null;
+  const through = values[values.length - 1].day;
+  const current = priced[priced.length - 1].cents;
+  const inWindow = (n: number) => priced.filter((v) => v.day > through - n).map((v) => v.cents);
+  const pctVs = (n: number): number | null => {
+    // The price exactly n days back; null when that day had nothing in stock, never a nearby day passed off as it.
+    const ref = priced.find((v) => v.day === through - n)?.cents;
+    if (ref == null || ref <= 0) return null;
+    return Math.round(((current - ref) / ref) * 100);
+  };
+  const w7 = inWindow(7);
+  const w30 = inWindow(30);
+  const all = priced.map((v) => v.cents);
+  const s7 = w7.length >= MIN_DAYS ? windowStats(w7) : { high: null, low: null, avg: null };
+  const s30 = w30.length >= MIN_DAYS ? windowStats(w30) : { high: null, low: null, avg: null };
+  const sAll = windowStats(all);
+  return {
+    current,
+    days: priced.length,
+    change7Pct: pctVs(7),
+    change30Pct: pctVs(30),
+    high7: s7.high,
+    low7: s7.low,
+    avg7: s7.avg,
+    high30: s30.high,
+    low30: s30.low,
+    avg30: s30.avg,
+    highAll: sAll.high,
+    lowAll: sAll.low,
+    avgAll: sAll.avg,
+  };
+}
+
 /** Days of snapshots the product has (its first point to the last day folded in). */
 export function daysOfHistory(h: PriceHistory, market: string, slug: string): number {
   const pts = h.series[market]?.[slug];
