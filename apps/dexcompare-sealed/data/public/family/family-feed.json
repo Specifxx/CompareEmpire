@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-02T07:12:28.529Z",
+ "generatedAt": "2026-12-02T17:10:40.446Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -26,20 +26,6 @@
   }
  },
  "items": [
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
-   "title": "Destined Rivals Booster Bundle",
-   "url": "https://dexcompare.io/au/p/destined-rivals-booster-bundle",
-   "cents": 8400,
-   "currency": "AUD",
-   "store": "One Place Trading Card Store",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/625670_in_1000x1000.jpg",
-   "refCents": 14900,
-   "refLabel": "median store price",
-   "savingPct": 44
-  },
   {
    "kind": "deal",
    "cluster": "cards",
@@ -109,6 +95,20 @@
    "refCents": 12000,
    "refLabel": "median store price",
    "savingPct": 36
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
+   "title": "Snow Hazard Japanese Booster Pack (SV2P)",
+   "url": "https://dexcompare.io/au/p/snow-hazard-sv2p-japanese-booster-pack",
+   "cents": 399,
+   "currency": "AUD",
+   "store": "One Stop Poke Shop",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565238_in_1000x1000.jpg",
+   "refCents": 600,
+   "refLabel": "median store price",
+   "savingPct": 34
   },
   {
    "kind": "deal",
@@ -380,20 +380,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Temporal Forces 3-Pack Blister (Random Promo)",
-   "url": "https://dexcompare.io/ca/p/temporal-forces-3-pack-blister-random-promo",
-   "cents": 1499,
-   "currency": "CAD",
-   "store": "Cardboard Memories Inc.",
-   "image": "https://cdn.shopify.com/s/files/1/0622/1280/0754/files/Temporal_Forces_3_pack_blister_case_pt_2.png?v=1733059811",
-   "refCents": 2798,
-   "refLabel": "median store price",
-   "savingPct": 46
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
    "title": "League Battle Deck - Team Rocket’s Mewtwo ex",
    "url": "https://dexcompare.io/ca/p/league-battle-deck-team-rocket-s-mewtwo-ex",
    "cents": 1799,
@@ -445,6 +431,20 @@
    "refCents": 2099,
    "refLabel": "median store price",
    "savingPct": 43
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "Storm Emeralda Japanese Booster Pack (M6)",
+   "url": "https://dexcompare.io/ca/p/storm-emeralda-m6-japanese-booster-pack",
+   "cents": 350,
+   "currency": "CAD",
+   "store": "TonkaTom's TCG Station",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/709111_in_1000x1000.jpg",
+   "refCents": 599,
+   "refLabel": "median store price",
+   "savingPct": 42
   },
   {
    "kind": "deal",
@@ -506,6 +506,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
+   "title": "Celebrations Elite Trainer Box",
+   "url": "https://dexcompare.io/eu/p/celebrations-elite-trainer-box",
+   "cents": 19690,
+   "currency": "EUR",
+   "store": "PokeMillon",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/242811_in_1000x1000.jpg",
+   "refCents": 35950,
+   "refLabel": "median store price",
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
    "title": "Obsidian Flames Booster Pack",
    "url": "https://dexcompare.io/eu/p/obsidian-flames-booster-pack",
    "cents": 599,
@@ -513,20 +527,6 @@
    "store": "Spielewelt Amberg",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/501256_in_1000x1000.jpg",
    "refCents": 1047,
-   "refLabel": "median store price",
-   "savingPct": 43
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
-   "title": "League Battle Deck - Mega Lucario ex",
-   "url": "https://dexcompare.io/eu/p/league-battle-deck-mega-lucario-ex",
-   "cents": 1995,
-   "currency": "EUR",
-   "store": "CollGamers",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
-   "refCents": 3500,
    "refLabel": "median store price",
    "savingPct": 43
   },
@@ -562,20 +562,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
-   "title": "Pitch Black Elite Trainer Box",
-   "url": "https://dexcompare.io/sg/p/pitch-black-elite-trainer-box",
-   "cents": 9200,
-   "currency": "SGD",
-   "store": "TEFUDA",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692947_in_1000x1000.jpg",
-   "refCents": 13500,
-   "refLabel": "median store price",
-   "savingPct": 32
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "SG",
    "title": "Mega Dream ex Japanese Booster Pack (M2a)",
    "url": "https://dexcompare.io/sg/p/mega-dream-ex-m2a-japanese-booster-pack",
    "cents": 968,
@@ -590,6 +576,34 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
+   "title": "Pitch Black Elite Trainer Box",
+   "url": "https://dexcompare.io/sg/p/pitch-black-elite-trainer-box",
+   "cents": 9650,
+   "currency": "SGD",
+   "store": "TEFUDA",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692947_in_1000x1000.jpg",
+   "refCents": 13500,
+   "refLabel": "median store price",
+   "savingPct": 29
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "SG",
+   "title": "Silver Tempest Sleeved Booster",
+   "url": "https://dexcompare.io/sg/p/silver-tempest-sleeved-booster",
+   "cents": 1800,
+   "currency": "SGD",
+   "store": "Daimonji TCG",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/283397_in_1000x1000.jpg",
+   "refCents": 2500,
+   "refLabel": "median store price",
+   "savingPct": 28
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "SG",
    "title": "Inferno X Japanese Booster Box (M2)",
    "url": "https://dexcompare.io/sg/p/inferno-x-m2-japanese-booster-box",
    "cents": 16000,
@@ -599,20 +613,6 @@
    "refCents": 22200,
    "refLabel": "median store price",
    "savingPct": 28
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "SG",
-   "title": "First Partner Illustration Collection (Series 2)",
-   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
-   "cents": 3300,
-   "currency": "SGD",
-   "store": "TEFUDA",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 4500,
-   "refLabel": "median store price",
-   "savingPct": 27
   }
  ]
 }
