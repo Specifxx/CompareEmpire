@@ -139,9 +139,9 @@ export function AdDock({ label, sides, placement, minWidth, yieldTo = "[data-ad]
           screen: window.innerHeight,
           blockers: blockers.size,
           buybar: !!document.querySelector(buybar),
-          // An ad-free visitor (Plus/Premium where a site has them) and a native app with its own banner: never. While the phone bottom
+          // A native app with its own banner: never. While the phone bottom
           // nav shows (html[data-bottomnav]) the dock sits just above it (owner, 2026-11-19: an ad on every phone, right above the nav).
-          modal: modal() || document.documentElement.matches("[data-adfree], .capacitor-native"),
+          modal: modal() || document.documentElement.matches(".capacitor-native"),
           typing,
           dismissed: false,
         }),

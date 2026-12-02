@@ -44,11 +44,11 @@ test("the AdSense script never loads from the layout, and the guide unit has no 
   assert.match(kit, /<GuideAd client=/);
 });
 
-test("the guides ad test: half of visitors, guides only, never before 2 Dec, never for a member, script loaded by the unit", () => {
+test("the guides ad test: half of visitors, guides only, never before 2 Dec, script loaded by the unit", () => {
   assert.equal(GUIDE_AD_TEST_START, Date.UTC(2026, 11, 2));
   const c = readFileSync(new URL("../src/components/GuideAd.tsx", import.meta.url), "utf8");
   assert.match(c, /now < GUIDE_AD_TEST_START\) return null/);
-  assert.match(c, /hasAttribute\("data-adfree"\)\) return null/);
+  assert.doesNotMatch(c, /data-adfree/, "Premium members see the guide ad too (owner, 2026-12-02)");
   assert.match(c, /< 128 \? "ad" : "none"/);
   assert.match(c, /track\(name, \{ arm \}\)/);
   assert.match(c, /arm === "ad" \? <AdSenseUnit/);
