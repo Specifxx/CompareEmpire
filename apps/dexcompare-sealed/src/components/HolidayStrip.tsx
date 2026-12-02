@@ -36,6 +36,7 @@ export function HolidayStrip({ region, today = new Date().toISOString().slice(0,
       on={on} phase={bfPhase(now)} now={now}
       href={sectionHref(region, "blackFriday")}
       evergreen={{
+        tcgplayer: true,
         title: `Pokémon sealed deals in ${r.inName}`,
         line: "booster boxes and ETBs under the median store price today",
         href: sectionHref(region, "deals"),
