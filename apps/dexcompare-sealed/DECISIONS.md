@@ -1986,3 +1986,15 @@ English stores, never called the cheapest, and nothing is merged (sets-ja.ts sta
 Japanese product in the market there is no row. One bounded read of that one set's rows, on those 14 pages only.
 - **Test:** starts with the 2 Dec merge, so the Black Friday read stays clean; pass is 150 taps (`ja_edition`) across
   these rows and OP Compare's six in 14 days, read 16 Dec. The list stays at 14 until then (`tests/japanese-twins.test.ts`).
+
+## 2026-12-03: Every page under (site) carries the ads (owner: "every single user must be able to see the ads")
+
+The owner, signed in as Premium, saw only the sale bar and TCGplayer pill on his profile. The Premium ad-free flag was already gone
+(2026-12-02); the real gap was that the `(site)` layout (account, profile, Premium, watches, collection, giveaway, guides, About and
+the other pages with no region) drew NO ads at all: only the region pages and the landing page had them. `components/SiteAds.tsx` now
+mounts the same set there, in the visitor's suggested region: the banners below the content, the gutter columns from 1440px, the phone
+dock after a scroll, and the once-a-visit pop-up (the landing page keeps its own banners, dock and gutters and only gains the pop-up).
+That layout is prerendered at build and must not read the database (`tests/vercel-ignore-build.test.ts`), so the tiles come from
+`/api/ad-tiles` (request-time, CDN six hours). Every existing rule still applies: one prompt slot a visit, never while typing, no eBay
+in the pop-up, no Amazon in pop-ups or the strip, never in the app. No ad depends on who the visitor is
+(`tests/premium-sees-all-ads.test.ts`).

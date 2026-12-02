@@ -1,6 +1,7 @@
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { HolidayStrip } from "@/components/HolidayStrip";
+import { SiteAdsBelow, SiteAdsFixed } from "@/components/SiteAds";
 
 // The pages with no region of their own (the landing page, About, the blog, the legal pages) get the whole header too (owner,
 // 2026-10-28), for the visitor's region (built for the default one on the server). ONE navigation since 2026-11-13 (owner: "we're
@@ -15,8 +16,10 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <HolidayStrip region="us" />
       <main id="main" className="relative min-w-0 flex-1">
         {children}
+        <SiteAdsBelow />
       </main>
       <Footer region={null} />
+      <SiteAdsFixed />
     </>
   );
 }

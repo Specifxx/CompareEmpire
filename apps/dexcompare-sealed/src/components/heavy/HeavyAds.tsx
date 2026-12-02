@@ -14,6 +14,7 @@ import { money } from "@/lib/format";
 import { thumb } from "@/lib/images";
 import type { Region } from "@/lib/regions";
 import { InlineAds } from "../InlineAds";
+import { useSoftRegion } from "../RegionSuggest";
 import { OutboundLink } from "../OutboundLink";
 
 const POPUP: Placement = "heavy-popup";
@@ -135,4 +136,10 @@ export function HeavyPopups({ region, tiles }: { region: Region; tiles: Tcgplaye
       )}
     </>
   );
+}
+
+/** The pop-up on the pages with no region of their own (the landing page, the account pages…), in the visitor's suggested region. */
+export function SoftHeavyPopups({ tiles }: { tiles: TcgplayerTile[] }) {
+  const region = useSoftRegion();
+  return <HeavyPopups key={region} region={region} tiles={tiles} />;
 }
