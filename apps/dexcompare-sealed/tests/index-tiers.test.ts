@@ -6,11 +6,12 @@ import test from "node:test";
 import { regionSwitchFollow } from "../src/components/RegionSwitcher";
 import { findBannedCopy } from "../src/lib/copy-rules";
 import { prevNextSet } from "../src/lib/hub-copy";
-import { detailIndexed, HEADLINE_TYPES, INDEXED_DETAIL_REGIONS, listings, MIN_TYPE_INDEX_OPEN, productInSitemap, productNoindex, productTier, SITEMAP_PRODUCTS, typeHubIndexed } from "../src/lib/index-tiers";
+import { detailIndexed, HEADLINE_TYPES, INDEXED_DETAIL_REGIONS, listings, MIN_TYPE_INDEX_OPEN, productInSitemap, productNoindex, productTier, SITEMAP_PRODUCTS, storesHubIndexed, typeHubIndexed } from "../src/lib/index-tiers";
 import { productFaq, type FaqInput } from "../src/lib/product-faq";
 import { dealsThin, movesThin, packsThin } from "../src/lib/section-thin";
 import { SETS } from "../src/lib/sets";
 import { normaliseOrigin } from "../src/lib/site";
+import { storesInMarket } from "../src/lib/stores";
 import { regionSitemap, staticSitemap } from "../src/lib/sitemap";
 import { REGIONS } from "../src/lib/regions";
 
@@ -223,4 +224,17 @@ test("type hubs: indexed only with ten open products in the market; the page, it
   assert.match(sitemap, /typeHubIndexed\(open\.get\(k\) \?\? 0\)/);
   assert.match(sitemap, />= \$\{MIN_TYPE_INDEX_OPEN\}/);
   assert.match(src("lib/hub-data.ts"), /filter\(\(r\) => typeHubIndexed\(Number\(r\.open\)\)\)/);
+});
+
+test("store directories: indexed only where 50+ stores are listed (2026-11-30: /nz/stores pos 73.6, 202 impressions, no click)", () => {
+  assert.equal(storesHubIndexed(49), false);
+  assert.equal(storesHubIndexed(50), true);
+  const indexed = Object.values(REGIONS).filter((r) => storesHubIndexed(storesInMarket(r.market).length)).map((r) => r.region);
+  assert.ok(!indexed.includes("nz") && !indexed.includes("sg"), "the short NZ and SG directories are noindex");
+  assert.ok(["us", "au", "uk", "ca", "eu"].every((r) => indexed.includes(r as never)), "every larger directory stays indexed");
+  const map = staticSitemap({}).map((e) => e.url);
+  assert.ok(!map.some((u) => u.endsWith("/nz/stores") || u.endsWith("/sg/stores")), "noindex directories leave the sitemap");
+  assert.ok(map.some((u) => u.endsWith("/us/stores")), "the US directory stays listed");
+  const page = src("app/[region]/stores/page.tsx");
+  assert.match(page, /noindex: !indexed/);
 });

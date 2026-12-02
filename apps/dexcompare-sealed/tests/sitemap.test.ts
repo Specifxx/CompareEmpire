@@ -2,9 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { REGION_LIST, REGIONS } from "../src/lib/regions";
 import { regionOfSitemapId, regionSitemap, SITEMAP_IDS, SITEMAP_STORE_PAGES, sitemapChanges, sitemapIdOf, STATIC_SITEMAP_ID, staticSitemap } from "../src/lib/sitemap";
-import { SITEMAP_PRODUCTS, sitemapProductSlugs } from "../src/lib/index-tiers";
+import { SITEMAP_PRODUCTS, sitemapProductSlugs, storesHubIndexed } from "../src/lib/index-tiers";
 import { SITE_URL } from "../src/lib/site";
-import { STORES } from "../src/lib/stores";
+import { STORES, storesInMarket } from "../src/lib/stores";
 import { GUIDES, guideRegions } from "../src/content/guides";
 import { COUNTRY_GUIDE } from "../src/content/guides/country-prices";
 
@@ -41,7 +41,7 @@ test("static sitemap: root, trust pages, every region's landing pages, every sto
   onSite(entries);
   const urls = new Set(entries.map((e) => e.url));
   for (const p of ["", "/about", "/terms", "/privacy", "/contact"]) assert.ok(urls.has(`${SITE_URL}${p}`), p);
-  for (const r of REGION_LIST) for (const p of ["", "/sealed", "/compare-pokemon-card-prices", "/sets", "/stores", "/releases", "/deals", "/cheapest-packs", "/this-week", "/guides"]) assert.ok(urls.has(`${SITE_URL}/${r.region}${p}`), `${r.region}${p}`);
+  for (const r of REGION_LIST) for (const p of ["", "/sealed", "/compare-pokemon-card-prices", "/sets", "/releases", "/deals", "/cheapest-packs", "/this-week", "/guides"]) assert.ok(urls.has(`${SITE_URL}/${r.region}${p}`), `${r.region}${p}`);
   const entryAt = (p: string) => entries.find((e) => e.url === `${SITE_URL}${p}`)!;
   assert.deepEqual([entryAt("/au/compare-pokemon-card-prices").changeFrequency, entryAt("/au/compare-pokemon-card-prices").priority], ["daily", 0.8]);
   const at = (p: string) => entries.find((e) => e.url === `${SITE_URL}${p}`)!;
@@ -60,7 +60,8 @@ test("store pages are out of the sitemap (2026-11-07), the directories stay", ()
   for (const entries of [staticSitemap({}), staticSitemap({}, [STORES[0].key]), staticSitemap({}, [])]) {
     onSite(entries);
     assert.equal(entries.filter((e) => /\/stores\/[^/]+$/.test(e.url)).length, 0);
-    for (const r of REGION_LIST) assert.ok(entries.some((e) => e.url === `${SITE_URL}/${r.region}/stores`), "the directory pages stay");
+    // The directories stay where they list 50+ stores (index-tiers.ts storesHubIndexed, 2026-11-30); NZ and SG are noindex.
+    for (const r of REGION_LIST) assert.equal(entries.some((e) => e.url === `${SITE_URL}/${r.region}/stores`), storesHubIndexed(storesInMarket(r.market).length), `${r.region} directory`);
   }
 });
 

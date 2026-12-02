@@ -99,3 +99,12 @@ export const MIN_HUB_PRODUCTS = 3;
  */
 export const MIN_TYPE_INDEX_OPEN = 10;
 export const typeHubIndexed = (open: number): boolean => open >= MIN_TYPE_INDEX_OPEN;
+
+/**
+ * Store directories (/<region>/stores): indexed only where this many stores are listed (page scorecard, 2026-11-30): /nz/stores
+ * (26 stores) drew 202 impressions at position 73.6 with no click, and SG (24) is the same shelf. A directory of fewer than
+ * fifty stores is a short list that every product page already shows, so below it the page stays live and linked, but noindex,
+ * its own canonical, out of the sitemap and out of hreflang. Every other region has 80 or more.
+ */
+export const MIN_STORES_HUB_INDEX = 50;
+export const storesHubIndexed = (stores: number): boolean => stores >= MIN_STORES_HUB_INDEX;
