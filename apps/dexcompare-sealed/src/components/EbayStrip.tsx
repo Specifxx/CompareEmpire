@@ -21,6 +21,8 @@ import {
 import { FEED_FIRST_INDEX } from "@/lib/ebay-ads";
 import { mktOrderSeen } from "@/lib/mkt-order";
 import { listingCents, pickListing, type PriceFloor, ebayMayBeBest } from "@/lib/ebay-offer-row";
+import { ebayDeliveredCents, ebayShipCents, pickBestPrice } from "@/lib/best-price";
+import { deliveredTotal } from "@/lib/shipping-rank";
 import { money } from "@/lib/format";
 import { isRegion, REGIONS, type Region } from "@/lib/regions";
 import type { EbayHighlight } from "./Ebay";
@@ -725,9 +727,11 @@ import { CartAddButton } from "./cart/CartAddButton";
  * The cheapest row of the whole table carries the tint and "Best price", whichever it is: the eBay listing when it is a new listing in
  * the stores' currency cheaper than every store you can buy from (never on a pre-order product, `allowBest`), TCGplayer when its offer
  * is in the region's currency (the US) and cheaper, else the cheapest store. The cheapest store keeps its red button either way and
- * reads "Best store price" when eBay or TCGplayer is cheaper. Neither eBay nor TCGplayer is counted as a store ("Prices at N stores",
- * the median). Under "Price + shipping" only the stores re-rank, and only a store can be the best price (eBay's and TCGplayer's
- * shipping are not measured).
+ * reads "Best store price" when eBay or TCGplayer is cheaper (owner, 2026-12-02: the badge must name the cheapest row, not the
+ * cheapest store). Neither eBay nor TCGplayer is counted as a store ("Prices at N stores", the median). In EITHER ranking: under
+ * "Price + shipping" the comparison is by delivered total where shipping is known — a store's cheapest measured shipping, eBay's
+ * stated postage (free shipping counts as a known $0) — and by price where it is not (TCGplayer's shipping is at checkout), so a
+ * free-shipping eBay listing cheaper delivered than every store wins the badge in the default ranking too (lib/best-price.ts).
  *
  * The server HTML (and a visitor without script) has the eBay row as an eBay SEARCH for the product; the listing is fetched as soon as
  * the page runs (useEbayPick, shared with the best-price card) and replaces it in place: the row never moves.
@@ -778,17 +782,18 @@ export function OfferRowsWithEbay({
   useEffect(() => {
     if (marketplacesBelow && nonUs) mktOrderSeen();
   }, [marketplacesBelow, nonUs]);
-  const byPrice = mode === "price";
-  // The best price of the whole table: the cheapest store you can buy from, unless TCGplayer (comparable, open) or then the eBay listing
-  // is strictly cheaper (a tie stays with the store).
+  // The best price of the whole table (lib/best-price.ts pickBestPrice: the one rule the badge, the quick view's box, the card
+  // and the buy bar share): the cheapest you can buy from, in either ranking. The store by its delivered total where its shipping
+  // is measured (deliveredTotal: null where it is not, so it is compared by its price); TCGplayer, comparable and open, by its
+  // price (its shipping is at checkout); the eBay listing, bestable, by its delivered total where its postage is stated — free
+  // shipping is a known $0 — else by its price. A tie stays with the store, then TCGplayer.
   const store = rows.find((r) => r.open) ?? null;
-  let top: "store" | "tcg" | "ebay" | null = store ? "store" : null;
-  let low = store?.cents ?? Infinity;
-  if (byPrice && tcg && tcg.open && !tcg.search && tcg.comparable !== false && tcg.cents < low) {
-    top = "tcg";
-    low = tcg.cents;
-  }
-  if (EBAY_CAN_BE_BEST && byPrice && allowGiven && bestable && cents != null && cents < low) top = "ebay";
+  const top = pickBestPrice({
+    mode,
+    store: store ? { cents: store.cents, totalCents: deliveredTotal(store) } : null,
+    tcg: tcg && tcg.open && !tcg.search && tcg.comparable !== false ? { cents: tcg.cents, totalCents: null } : null,
+    ebay: EBAY_CAN_BE_BEST && allowGiven && bestable && cents != null && item ? { cents, totalCents: ebayDeliveredCents(cents, ebayShipCents(item.ship, item.price.currency)) } : null,
+  });
   // The hint beside a plain store's "Best price" chip names the paid rows this list has: eBay's is always here, TCGplayer's when pinned.
   const hint = bestHint({ ebay: true, tcgplayer: tcg != null });
   const ebayRow = <EbayOfferRow key={EBAY_ROW_KEY} region={region} placement={placement} query={query} item={item} cents={cents} age={age} best={top === "ebay"} />;
@@ -802,7 +807,7 @@ export function OfferRowsWithEbay({
   ];
   const slots: Slot[] = [
     ...pinSlots,
-    ...rows.map((d) => ({ key: d.key, open: d.open, node: <StoreRow key={d.key} d={d} preorder={preorder} top={top === "store" && d === store} hint={hint} /> })),
+    ...rows.map((d) => ({ key: d.key, open: d.open, node: <StoreRow key={d.key} d={d} preorder={preorder} top={top === "store" && d === store} bestStore={top !== "store" && d === store} hint={hint} /> })),
   ];
   // The rows test (lib/rows-test.ts): arm b draws the pinned rows and the cheapest few stores, the rest behind "Show N more stores".
   const rt = useRowsTestVisit(rowsTest && !preorder && rtEligible(rows.length), region);
