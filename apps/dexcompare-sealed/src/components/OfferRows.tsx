@@ -159,6 +159,10 @@ export interface StoreRowData {
   ago: string;
   /** The store's measured shipping for one item at this price (lib/shipping.ts); null: "Shipping at checkout". */
   ship: ShipCell | null;
+  /** % below the median of the in-stock stores (negative, at most -10): the "% below market" badge. Null = no badge. */
+  belowMarketPct?: number | null;
+  /** The cheapest delivered total (price + cheapest measured shipping) among the open rows: the "Best deal" badge. */
+  bestDeal?: boolean;
   /**
    * The TCGplayer row pinned under eBay's (OfferTable `pinned`): the stores' own button (owner, 2026-11-01: "blend in"), never the red one. The Amazon row pinned
    * under TCGplayer's (lib/amazon.ts): always a search row with no price, through AmazonLink (its own events), never the best price.
@@ -232,6 +236,8 @@ export function StoreRow({ d, preorder, top, hint }: { d: StoreRowData; preorder
             </span>
           ))
         )}
+        {/* The cheapest delivered total, when it is not already the best price: "Best deal" is about the total, not the price. */}
+        {d.bestDeal && !highlight && <span className={badge}>Best deal</span>}
         {plain && hint && <BestHint text={hint} open={tip.open} onToggle={tip.toggle} />}
       </div>
       <div className="or-host" title={d.title || undefined}>
@@ -270,6 +276,7 @@ export function StoreRow({ d, preorder, top, hint }: { d: StoreRowData; preorder
           <>
             <span className={d.open ? "or-price" : "or-price text-faint line-through decoration-1"}>{d.price}</span>
             {d.perPack && <span className="or-sub text-muted">≈ {d.perPack} / pack</span>}
+            {d.belowMarketPct != null && <span className="or-sub font-semibold text-open">{-d.belowMarketPct}% below market</span>}
             <ShipLine ship={d.ship} />
           </>
         )}

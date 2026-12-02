@@ -322,8 +322,23 @@ function Card({ top, ...p }: BestPriceCardProps & { top: ReactNode }) {
           </span>
         )}
       </div>
-      {(median != null || msrp != null) && (
-        <dl className="mt-3 grid gap-x-6 gap-y-1 text-sm text-muted sm:grid-cols-2">
+      <dl className="mt-3 grid gap-x-6 gap-y-1 text-sm text-muted sm:grid-cols-2">
+        {/* Best buy and best sell, in plain words: the cheapest in-stock price and where, and the dearest in-stock price a
+            seller could ask. Both are today's open offers, nothing historical. */}
+          <div>
+            <dt className="inline">Best buy </dt>
+            <dd className="tabular inline font-semibold text-ink">
+              {money(store.cents, market)} {store.where}
+            </dd>
+          </div>
+          {p.openCount > 1 && (
+            <div>
+              <dt className="inline">Best sell </dt>
+              <dd className="tabular inline font-semibold text-ink">
+                {money(p.highestOpenCents, market)} <span className="font-normal text-muted">· the dearest in-stock price</span>
+              </dd>
+            </div>
+          )}
           {median != null && (
             <div>
               <dt className="inline">Median in-stock price </dt>
@@ -347,7 +362,6 @@ function Card({ top, ...p }: BestPriceCardProps & { top: ReactNode }) {
             </div>
           )}
         </dl>
-      )}
     </div>
   );
 }

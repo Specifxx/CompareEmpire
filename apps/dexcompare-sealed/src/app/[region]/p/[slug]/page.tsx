@@ -6,7 +6,8 @@ import { barcodeOf, tcgplayerIdOf } from "@/lib/barcodes";
 import { gtinLabel } from "@/lib/gtin";
 import Link from "next/link";
 import { PriceHistoryTwoLine } from "@/components/PriceHistoryTwoLine";
-import { dailySeries, daysOfHistory, KEEP_DAYS, MIN_DAYS, readPriceHistory } from "@/lib/price-history";
+import { PriceHistoryStats } from "@/components/PriceHistoryStats";
+import { dailySeries, daysOfHistory, KEEP_DAYS, MIN_DAYS, priceHistoryStats, readPriceHistory } from "@/lib/price-history";
 import { convertUsd, readTcgHistory, readTcgMarket, TCG_SERIES } from "@/lib/tcg-market";
 import { preorderPath } from "@/lib/preorder-guides";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -389,6 +390,9 @@ export default async function ProductPage({ params }: { params: { region: string
   const tcgFx = readTcgMarket()?.fx;
   const tcgDays = tcgHistory ? dailySeries(tcgHistory, TCG_SERIES, p.slug, KEEP_DAYS).map((v) => ({ ...v, cents: convertUsd(v.cents, r.currency, tcgFx) })) : [];
   const showHistory = historyDays.length >= MIN_DAYS || tcgDays.filter((v) => v.cents != null).length >= MIN_DAYS;
+  // The above-fold market stats (PokePrice item 2, sealed adaptation): high/low/avg and % change from the same daily series as
+  // the chart, only once the product has MIN_DAYS of snapshots. Null before then, and the stats card stays out.
+  const historyStats = chartDays.length ? priceHistoryStats(chartDays) : null;
   // Questions answered from the page's own data (lib/product-faq.ts): stock here, per pack, the last 30 days of snapshots, the other regions.
   const faq = productFaq({
     heading,
@@ -686,6 +690,7 @@ export default async function ProductPage({ params }: { params: { region: string
               </p>
             </div>
           )}
+          {best && historyStats && <PriceHistoryStats stats={historyStats} market={r.market} />}
           {best && !best.marketplace && (
             <DropShare
               path={`/${r.region}/p/${p.slug}`}
@@ -751,6 +756,8 @@ export default async function ProductPage({ params }: { params: { region: string
             product={p.slug}
             preorder={pre}
             packs={packs}
+            medianCents={median}
+            medianStores={medianStores}
             ebay={{ slug: p.slug, query: ebayQ, floor: ebayFloor, packs: rowPacks(type?.key, packs) }}
             pinned={{ productName: p.name, tcgplayer, amazon: amazonLiveFor(p.slug, r.region), noAmazon: !amazonCarries(type?.key, !!amazonLiveFor(p.slug, r.region)) }}
             notes={notes}

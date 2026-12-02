@@ -12,6 +12,8 @@ import { addressCount, shippingCell } from "@/lib/shipping";
 import { SHIP_UNKNOWN } from "@/lib/shipping-quote";
 import { offerStock } from "@/lib/sealed-offers";
 import { OfferRowsWithEbay } from "./EbayStrip";
+import { cheapestDelivered } from "@/lib/shipping-rank";
+import { pctOf } from "@/lib/format";
 import { usd, type TcgplayerMatch } from "./Marketplaces";
 import { Chevron, ShippingToggle, StoreRows, type StoreRowData } from "./OfferRows";
 
@@ -43,6 +45,8 @@ export function OfferTable({
   ranked,
   product,
   pinned = null,
+  medianCents = null,
+  medianStores = 0,
 }: {
   offers: OfferView[];
   region: Region;
@@ -73,10 +77,19 @@ export function OfferTable({
    * and never the best price; with neither, a TCGplayer search. Null: TCGplayer, if among `offers`, ranks with the stores.
    */
   pinned?: { productName: string; tcgplayer: TcgplayerMatch | null; amazon?: AmazonLive | null; /** A type Amazon does not carry (lib/amazon.ts amazonCarries): no Amazon row. */ noAmazon?: boolean } | null;
+  /** The median of the in-stock stores' prices (ProductStat), for the "% below market" badge: null = no badge. */
+  medianCents?: number | null;
+  /** Stores in stock behind that median: the badge needs at least 3 (format.ts medianSaving's bar). */
+  medianStores?: number;
 }) {
   const r = REGIONS[region];
-  const { rows, tcg, amazon, storeOffers } = offerRowsData({ offers, region, packs, placement, numbered, bestLabel, product, pinned: ebay ? pinned : null });
+  const { rows, tcg, amazon, storeOffers } = offerRowsData({ offers, region, packs, placement, numbered, bestLabel, product, pinned: ebay ? pinned : null, medianCents, medianStores });
   const footer = tableFooter(!!ebay);
+  // The cheapest delivered total (price + cheapest measured shipping): the headline above the table, only when it is not the
+  // price-cheapest row (then the "Best price" badge already says it) and only where shipping was actually measured.
+  const delivered = cheapestDelivered(rows);
+  const priceCheapest = rows.find((row) => row.open);
+  const deliveredHeadline = delivered && priceCheapest && delivered.row !== priceCheapest ? delivered : null;
   return (
     <>
       {/* The tax line and the ranking switch: server-rendered at "Price"; the switch re-ranks the rows in the browser (OfferRows.tsx). */}
@@ -84,6 +97,12 @@ export function OfferTable({
         <p className="text-xs text-muted">{r.taxNote}</p>
         <ShippingToggle />
       </div>
+      {deliveredHeadline && (
+        <p className="mb-2 text-sm text-muted" data-delivered-headline="">
+          Cheapest delivered: <b className="tabular font-semibold text-ink">{money(deliveredHeadline.total, r.market)}</b> total at {deliveredHeadline.row.name} (
+          {deliveredHeadline.row.price} + {deliveredHeadline.row.ship ? money(deliveredHeadline.row.ship.min, r.market) : ""} shipping, cheapest measured)
+        </p>
+      )}
       <div className="card overflow-hidden">
         {top}
         {ebay ? (
@@ -136,6 +155,8 @@ export function offerRowsData({
   bestLabel,
   product,
   pinned = null,
+  medianCents = null,
+  medianStores = 0,
 }: {
   offers: OfferView[];
   region: Region;
@@ -146,6 +167,8 @@ export function offerRowsData({
   product?: string;
   /** OfferTable passes it only with an eBay row (the product page). */
   pinned?: { productName: string; tcgplayer: TcgplayerMatch | null; amazon?: AmazonLive | null; /** A type Amazon does not carry (lib/amazon.ts amazonCarries): no Amazon row. */ noAmazon?: boolean } | null;
+  medianCents?: number | null;
+  medianStores?: number;
 }) {
   const r = REGIONS[region];
   const now = Date.now();
@@ -228,6 +251,17 @@ export function offerRowsData({
   });
   const tcg = pin ? tcgRow(tcgOffer, pin, region, placement, now, product) : null;
   const amazon = pin && !pin.noAmazon ? amazonRow(pin.productName, region, now, product, pin.amazon ?? null) : null;
+  // "% below market" per row (the median of the in-stock stores, at least 3 of them: format.ts medianSaving's bar) and the
+  // cheapest-delivered row (price + cheapest measured shipping): both are facts about today's rows, never a guess, and a row
+  // without measured shipping is never the best deal.
+  for (const row of rows) {
+    if (row.open && medianCents && medianStores >= 3) {
+      const pct = pctOf(row.cents, medianCents);
+      if (pct != null && pct <= -10) row.belowMarketPct = pct;
+    }
+  }
+  const deliveredBest = cheapestDelivered(rows);
+  if (deliveredBest) deliveredBest.row.bestDeal = true;
   return { rows, tcg, amazon, storeOffers };
 }
 

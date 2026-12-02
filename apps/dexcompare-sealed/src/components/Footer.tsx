@@ -44,7 +44,7 @@ export function footerColumns(region: Region | null, listed?: ReadonlySet<string
     { title: "Latest sets", links: menuSets(6, undefined, listed).map((c) => SET_BY_CODE.get(c)!).map((set) => ({ href: `/${region}/sets/${set.slug}`, label: set.name })) },
     {
       title: "Explore",
-      links: [s("deals", "Deals"), s("backInStock", "Back in stock"), s("priceMoves", "Price moves"), s("releases", "Releases"), s("sealed", "All sealed"), s("stores", "Where to buy"), s("guides", "Guides"), s("tools", "Tools")],
+      links: [s("comparePrices", "Compare card prices"), s("deals", "Deals"), s("backInStock", "Back in stock"), s("priceMoves", "Price moves"), s("releases", "Releases"), s("sealed", "All sealed"), s("stores", "Where to buy"), s("guides", "Guides"), s("tools", "Tools")],
     },
     { title: "DexCompare", links: site },
   ];

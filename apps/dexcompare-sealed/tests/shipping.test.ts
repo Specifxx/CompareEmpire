@@ -17,7 +17,7 @@ import {
   type StoreShipping,
 } from "../src/lib/shipping-probe";
 import { quoteAt, shipCell } from "../src/lib/shipping-quote";
-import { rankRows } from "../src/lib/shipping-rank";
+import { cheapestDelivered, deliveredTotal, rankRows } from "../src/lib/shipping-rank";
 
 test("parseShippingRates reads Shopify's rates, its empty answer and its validation errors", () => {
   const ok = parseShippingRates(
@@ -110,6 +110,16 @@ test("shipCell total: price + the cheapest measured postage on every row that ch
   assert.equal(shipCell(quoteAt(flat, ca, 5000), fmt, "Canada", 5000)!.total, "≈ $59.95 total");
   assert.equal(shipCell(quoteAt(games401, ca, 20000), fmt, "Canada", 20000)!.total, "", "free postage: the price is the total");
   assert.equal(shipCell(quoteAt(games401, ca, 5000), fmt, "Canada")!.total, "", "no price passed: no total");
+});
+
+test("cheapestDelivered: the cheapest price + cheapest measured shipping, never a row with no measurement", () => {
+  const row = (key: string, cents: number, ship: number | null, open = true) => ({ key, cents, open, ship: ship == null ? null : { min: ship } });
+  const rows = [row("a", 5000, 2000), row("b", 5500, 0), row("c", 4000, null), row("d", 6000, 500), row("e", 3000, 0, false)];
+  assert.equal(deliveredTotal(rows[0]), 7000);
+  assert.equal(deliveredTotal(rows[2]), null, "no measurement: no total");
+  assert.equal(deliveredTotal(rows[4]), null, "sold out: no total");
+  assert.deepEqual(cheapestDelivered(rows), { row: rows[1], total: 5500 }, "b: $55 + free shipping beats a's $50 + $20");
+  assert.equal(cheapestDelivered([row("c", 4000, null)]), null, "nothing measured: no cheapest delivered");
 });
 
 test("rankRows: price keeps the server's order; total ranks known shipping by price + cheapest shipping, unknown after, closed last", () => {

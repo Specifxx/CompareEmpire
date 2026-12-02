@@ -34,8 +34,8 @@ const SUFFIX = " | DexCompare"; // the root layout's title template
 
 export function browseTitle(r: RegionInfo, page: number): string {
   const suffix = page > 1 ? ` — page ${page}` : "";
-  const long = `All Pokémon sealed products in ${r.inName}${suffix}`;
-  return `${long}${SUFFIX}`.length <= 65 ? long : `Pokémon sealed products in ${r.inName}${suffix}`;
+  const long = `Compare Pokémon sealed prices in ${r.inName}${suffix}`;
+  return `${long}${SUFFIX}`.length <= 65 ? long : `Pokémon sealed prices in ${r.inName}${suffix}`;
 }
 
 export function browseMeta(r: RegionInfo, page: number): Metadata {
@@ -59,7 +59,7 @@ export async function BrowsePage({ r, page }: { r: RegionInfo; page: number }) {
   return (
     <div className="page py-8">
       <Breadcrumbs items={[{ href: `/${r.region}`, label: r.name }, page > 1 ? { href: base, label: "All sealed" } : { label: "All sealed" }, ...(page > 1 ? [{ label: `Page ${page}` }] : [])]} />
-      <h1 className="ph-h1">All Pokémon sealed in {r.inName}</h1>
+      <h1 className="ph-h1">Compare Pokémon sealed prices in {r.inName}</h1>
       <p className="ph-lede">
         {total.toLocaleString("en")} products across {storesInMarket(r.market).length} {r.adjective} stores
         {r.market === "US" && " and TCGplayer"}. Prices are in {r.currency} and exclude shipping.
