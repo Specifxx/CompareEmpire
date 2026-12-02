@@ -54,6 +54,9 @@ export type GuideSlug =
   | "temporal-forces-booster-box-price"
   | "twilight-masquerade-booster-box-price"
   | "surging-sparks-booster-box-price"
+  | "pitch-black-booster-box-price"
+  | "journey-together-booster-box-price"
+  | "paradox-rift-booster-box-price"
   | "delta-reign-chase-cards"
   | "delta-reign-card-list"
   | "delta-reign-booster-box-vs-etb"
@@ -461,6 +464,42 @@ export const GUIDES: readonly Guide[] = [
     updated: "2026-11-30",
     regions: "all",
     topic: { types: ["booster-box", "etb", "booster-bundle"], sets: ["surging-sparks", "stellar-crown"] },
+    ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
+    tools: ["value-checker", "trade-calculator"],
+  },
+  {
+    slug: "pitch-black-booster-box-price",
+    title: "Pokémon Pitch Black booster box price and best value",
+    description: "What the Pokémon Pitch Black booster box, ETB and booster bundle cost today, the price per pack, and how it compares with Chaos Rising.",
+    kicker: "Pitch Black",
+    published: "2026-12-02",
+    updated: "2026-12-02",
+    regions: "all",
+    topic: { types: ["booster-box", "etb", "booster-bundle"], sets: ["pitch-black", "chaos-rising"] },
+    ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
+    tools: ["value-checker", "trade-calculator"],
+  },
+  {
+    slug: "journey-together-booster-box-price",
+    title: "Pokémon Journey Together booster box price and best value",
+    description: "What the Pokémon Journey Together booster box, ETB and booster bundle cost today, the price per pack, and how it compares with Surging Sparks.",
+    kicker: "Journey Together",
+    published: "2026-12-02",
+    updated: "2026-12-02",
+    regions: "all",
+    topic: { types: ["booster-box", "etb", "booster-bundle"], sets: ["journey-together", "surging-sparks"] },
+    ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
+    tools: ["value-checker", "trade-calculator"],
+  },
+  {
+    slug: "paradox-rift-booster-box-price",
+    title: "Pokémon Paradox Rift booster box price and best value",
+    description: "What the Pokémon Paradox Rift booster box, ETB and booster bundle cost today, the price per pack, and how it compares with Obsidian Flames.",
+    kicker: "Paradox Rift",
+    published: "2026-12-02",
+    updated: "2026-12-02",
+    regions: "all",
+    topic: { types: ["booster-box", "etb", "booster-bundle"], sets: ["paradox-rift", "obsidian-flames"] },
     ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
     tools: ["value-checker", "trade-calculator"],
   },
