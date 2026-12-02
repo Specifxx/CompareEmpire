@@ -108,11 +108,13 @@ export default function PremiumPage() {
           <a href="/premium/restock-alerts">How a back-in-stock alert works</a>
         </p>
         <h2>Questions</h2>
+        {/* Folded (owner, 2026-11-24: "I hate text heavy pages"): each answer is
+            in the server HTML, closed until tapped. */}
         {FAQ.map(([q, a]) => (
-          <div key={q}>
-            <h3>{q}</h3>
-            <p>{a}</p>
-          </div>
+          <details key={q} className="border-b border-line py-1">
+            <summary className="cursor-pointer py-2 font-semibold">{q}</summary>
+            <p className="mt-0">{a}</p>
+          </details>
         ))}
         <p className="text-sm text-muted">
           Prices are the lowest in-stock store price before postage. Alerts use the same store feeds as the
