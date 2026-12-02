@@ -295,7 +295,7 @@ function CheapestBox({ got, region }: { got: Data; region: Region }) {
   const top = pickBestPrice({
     mode,
     store: store ? { cents: store.cents, totalCents: deliveredTotal(store) } : null,
-    tcg: tcg && tcg.open && !tcg.search && tcg.comparable !== false ? { cents: tcg.cents, totalCents: null } : null,
+    tcg: tcg && (tcg.open || tcg.stale) && !tcg.search && tcg.comparable !== false ? { cents: tcg.cents, totalCents: null } : null,
     ebay: EBAY_CAN_BE_BEST && bestable && cents != null && item ? { cents, totalCents: ebayDeliveredCents(cents, ebayShipCents(item.ship, item.price.currency)) } : null,
   });
   if (!top) return null;
