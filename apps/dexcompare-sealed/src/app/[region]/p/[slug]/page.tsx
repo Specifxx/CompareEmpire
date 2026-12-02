@@ -41,7 +41,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { VaultAddButton } from "@/components/vault/VaultAddButton";
 import { StickyBuyBar } from "@/components/StickyBuyBar";
 import { RecentTracker } from "@/components/Recent";
-import { ebaySearchUrl, offerLink, offerRetailer, tcgplayerAffiliateUrl, tcgplayerSearchUrl } from "@/lib/affiliate";
+import { TCGPLAYER_KEY, ebaySearchUrl, offerLink, offerRetailer, tcgplayerAffiliateUrl, tcgplayerSearchUrl } from "@/lib/affiliate";
 import { productAdPlan, soldOutAdPlan } from "@/lib/ebay-ads";
 import { ebayFloorFor, rowPacks, tableShape } from "@/lib/ebay-offer-row";
 import { productPage, setTcgplayerTiles, type ProductCardData } from "@/lib/data";
@@ -243,6 +243,20 @@ export default async function ProductPage({ params }: { params: { region: string
   const stores = p.offers.filter((o) => !o.marketplace);
   const openStores = open.filter((o) => !o.marketplace).length;
   const tcgOpen = open.some((o) => o.marketplace);
+  // TCGplayer's comparable open offer (the US only: elsewhere its US$ offer never enters the region's comparison): the
+  // best-price card's "Price + shipping" top compares it by its price, its shipping being at checkout (lib/best-price.ts).
+  const tcgOffer = r.market === "US" ? open.find((o) => o.marketplace) ?? null : null;
+  const tcgLink = tcgOffer ? offerLink(TCGPLAYER_KEY, tcgOffer.url, r.region, "product-best") : null;
+  // The buy bar's "Price + shipping" top: the cheapest delivered store, unless TCGplayer's price beats it (compared by its
+  // price, shipping at checkout) — the same winner the card shows in that ranking. Null when no store has measured shipping:
+  // the bar then repeats the price top, as the card does.
+  const totalDelivered = totalBest ? totalBest.o.priceCents + totalBest.ship!.min : null;
+  const totalStore =
+    tcgOffer && tcgLink && (totalDelivered == null || tcgOffer.priceCents < totalDelivered)
+      ? { cents: tcgOffer.priceCents, storeName: tcgOffer.storeName, href: tcgLink.href, rel: tcgLink.rel, retailer: offerRetailer(tcgOffer.store, tcgOffer.storeName, r.market), marketplace: true, storeKey: tcgOffer.store, product: p.slug }
+      : totalBest && totalLink
+        ? { cents: totalBest.o.priceCents, totalCents: totalDelivered!, storeName: totalBest.o.storeName, href: totalLink.href, rel: totalLink.rel, retailer: offerRetailer(totalBest.o.store, totalBest.o.storeName, r.market), marketplace: false, storeKey: totalBest.o.store, product: p.slug }
+        : null;
   // Headings name the buyer's choice (owner, 2026-11-30): "Where to buy it now" while something is open, the plain count when all is sold out.
   const lead = open.length ? (pre ? "Where to pre-order it now: " : "Where to buy it now: ") : "Prices at ";
   const tableTitle = !p.offers.length
@@ -655,6 +669,23 @@ export default async function ProductPage({ params }: { params: { region: string
                   openCount={open.length}
                   highestOpenCents={open[open.length - 1].priceCents}
                   ebay={ebayBest ? { slug: p.slug, floor: ebayFloor, packs: rowPacks(type?.key, packs), query: ebayQ } : null}
+                  tcg={
+                    tcgOffer && tcgLink
+                      ? {
+                          cents: tcgOffer.priceCents,
+                          where: `on ${tcgOffer.storeName}`,
+                          marketplace: true,
+                          href: tcgLink.href,
+                          rel: tcgLink.rel,
+                          sponsored: tcgLink.sponsored,
+                          retailer: offerRetailer(tcgOffer.store, tcgOffer.storeName, r.market),
+                          button: `Buy on ${tcgOffer.storeName}`,
+                          storeKey: tcgOffer.store,
+                          product: p.slug,
+                          checked: tcgOffer.lastSeen,
+                        }
+                      : null
+                  }
                   total={
                     totalBest && totalLink
                       ? {
@@ -934,6 +965,7 @@ export default async function ProductPage({ params }: { params: { region: string
           anchor="best"
           preorder={pre}
           store={{ cents: best.priceCents, storeName: best.storeName, href: bestLink.href, rel: bestLink.rel, retailer: offerRetailer(best.store, best.storeName, r.market), marketplace: best.marketplace, storeKey: best.store, product: p.slug }}
+          totalStore={totalStore}
           pick={ebayPick}
         />
       ) : (

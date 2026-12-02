@@ -7,11 +7,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { PriceFloor } from "@/lib/ebay-offer-row";
+import { EBAY_CAN_BE_BEST } from "@/lib/ebay-offer-row";
+import { ebayDeliveredCents, ebayShipCents, pickBestPrice } from "@/lib/best-price";
+import { shipLabel } from "@/lib/ebay-context";
+import { money } from "@/lib/format";
+import { deliveredTotal } from "@/lib/shipping-rank";
 import dynamic from "next/dynamic";
 import { REGIONS, type Region } from "@/lib/regions";
 import { expandPoints } from "@/lib/price-history-days";
-import { MiniSealedAds, OfferRowsWithEbay, type MiniTcgTile } from "./EbayStrip";
-import type { StoreRowData } from "./OfferRows";
+import { MiniSealedAds, OfferRowsWithEbay, useEbayPick, type MiniTcgTile } from "./EbayStrip";
+import { useRankedRows, type StoreRowData } from "./OfferRows";
 import { PriceAlert } from "./premium/PriceAlert";
 import { ShareButton } from "./ShareButton";
 import { closeQuickViewUrl, onQuickViewHistory, openQuickViewUrl } from "@/lib/quick-view-url";
@@ -179,8 +184,6 @@ export function QuickView() {
   const name = got?.name || head.name;
   const sub = got?.sub || head.sub;
   const img = head.img || got?.img || null;
-  // The cheapest open row (stores and TCGplayer, the rows the table crowns from); none on a pre-order, where the table crowns no best price.
-  const cheapest = got && !got.preorder ? [...got.rows, got.tcg].filter((r): r is StoreRowData => !!r && r.open).sort((x, y) => x.cents - y.cents)[0] ?? null : null;
   return (
     <AbContext.Provider value={ab}>
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={name}>
@@ -215,20 +218,7 @@ export function QuickView() {
         <div className="flex flex-1 flex-col overflow-y-auto p-4 sm:p-5">
           {/* The cheapest-price box leads; the price history now sits below the rows (owner, 2026-11-17). The paid
               pair and the rows are in every arm untouched. */}
-          {cheapest && (
-            <div className="mb-4 shrink-0 rounded-xl border border-line p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">Cheapest price</p>
-              <p className="tabular text-2xl font-extrabold">{cheapest.price}</p>
-              <p className="truncate text-xs text-muted">{cheapest.name}</p>
-              {/* Postage and the total it makes, when the store's checkout was measured (Fiverr review F2, 2026-11-17). */}
-              {cheapest.ship && cheapest.ship.max > 0 && (
-                <p className="mt-0.5 text-xs text-muted">
-                  {cheapest.ship.text}
-                  {cheapest.ship.total && <> · <b className="font-semibold text-ink">{cheapest.ship.total}</b></>}
-                </p>
-              )}
-            </div>
-          )}
+          {got && !got.preorder && <CheapestBox got={got} region={head.region} />}
           {/* The product page's small eBay + TCGplayer pair (owner, 2026-11-03: "a tiny visual … one TCGplayer side scrollable ad, and then
               one eBay side scrollable ad" with every quick view): the product's own eBay listings and the set's TCGplayer products.
               The same component as the page (EbayStrip.tsx MiniSealedAds); no Amazon link in a pop-up. */}
@@ -287,6 +277,53 @@ export function QuickView() {
       </div>
     </div>
     </AbContext.Provider>
+  );
+}
+
+/**
+ * The cheapest-price box at the top of the quick view: the SAME winner the table below crowns (lib/best-price.ts
+ * pickBestPrice, the table's own rule), so the box and the badge never disagree. eBay's listing when its delivered total
+ * beats every store (free shipping counts), TCGplayer when its price does, else the cheapest store — in either ranking.
+ * Before the listing arrives the box names the cheapest store or TCGplayer, as the table does; it swaps when the listing
+ * does. None on a pre-order, where the table crowns no best price (the caller renders this only then).
+ */
+function CheapestBox({ got, region }: { got: Data; region: Region }) {
+  const { mode, rows } = useRankedRows(got.rows);
+  const { ref, item, cents, bestable } = useEbayPick({ region, slug: got.ebay.slug, floor: got.ebay.floor, packs: got.ebay.packs, placement: "listings-best-price" });
+  const store = rows.find((r) => r.open) ?? null;
+  const tcg = got.tcg;
+  const top = pickBestPrice({
+    mode,
+    store: store ? { cents: store.cents, totalCents: deliveredTotal(store) } : null,
+    tcg: tcg && tcg.open && !tcg.search && tcg.comparable !== false ? { cents: tcg.cents, totalCents: null } : null,
+    ebay: EBAY_CAN_BE_BEST && bestable && cents != null && item ? { cents, totalCents: ebayDeliveredCents(cents, ebayShipCents(item.ship, item.price.currency)) } : null,
+  });
+  if (!top) return null;
+  const market = REGIONS[region].market;
+  const price = top === "ebay" ? money(cents!, market) : top === "tcg" ? tcg!.price : store!.price;
+  const name = top === "ebay" ? "eBay" : top === "tcg" ? "TCGplayer" : store!.name;
+  const ship = item && top === "ebay" ? shipLabel(item.ship) : null;
+  const delivered = top === "ebay" && cents != null ? ebayDeliveredCents(cents, ebayShipCents(item!.ship, item!.price.currency)) : null;
+  return (
+    <div ref={ref} className="mb-4 shrink-0 rounded-xl border border-line p-3">
+      <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">Cheapest price</p>
+      <p className="tabular text-2xl font-extrabold">{price}</p>
+      <p className="truncate text-xs text-muted">{name}</p>
+      {/* Postage and the total it makes, when the checkout was measured (Fiverr review F2, 2026-11-17): the store's, or eBay's stated postage. */}
+      {top === "store" && store!.ship && store!.ship.max > 0 && (
+        <p className="mt-0.5 text-xs text-muted">
+          {store!.ship.text}
+          {store!.ship.total && <> · <b className="font-semibold text-ink">{store!.ship.total}</b></>}
+        </p>
+      )}
+      {top === "ebay" && ship && (
+        <p className="mt-0.5 text-xs text-muted">
+          {ship.text}
+          {delivered != null && delivered !== cents && <> · <b className="font-semibold text-ink">{money(delivered, market)} total</b></>}
+        </p>
+      )}
+      {top === "tcg" && <p className="mt-0.5 text-xs text-muted">Shipping at checkout</p>}
+    </div>
   );
 }
 

@@ -151,7 +151,7 @@ test("pinned TCGplayer: third, under eBay and Amazon (owner, 2026-11-06), its ow
   assert.match(us, /Check Amazon/);
   assert.match(rows[1], /or-hl/, "cheapest of the whole table: highlighted");
   assert.match(us, /data-best="tcg"/);
-  assert.doesNotMatch(us, /Best store price/, "no store badge when eBay or TCGplayer is cheaper (owner, 2026-11-13)");
+  assert.match(us, /Best store price/, "the cheapest store reads Best store price when TCGplayer holds the best price (owner, 2026-12-02)");
   assert.equal([...us.matchAll(/class="btn-primary/g)].length, 1, "the filled orange button is a store's alone; eBay wears the ink ad button (Fiverr review F7, 2026-11-17)");
   assert.equal([...us.matchAll(/class="btn-ad/g)].length, 1, "eBay's row: the ink ad button");
   assert.equal([...us.matchAll(/class="btn-tcg/g)].length, 1, "TCGplayer wears the blue button (owner, 2026-11-12)");
@@ -257,12 +257,12 @@ test("the product page gives the best-price card the same eBay pick as the table
   assert.match(product, /pinned=\{\{ productName: p\.name, tcgplayer, amazon: amazonLiveFor\(p\.slug, r\.region\), noAmazon: [^}]*\}\}/, "TCGplayer pinned under eBay in the table, Amazon with this build's price");
   const strip = readFileSync(new URL("../src/components/EbayStrip.tsx", import.meta.url), "utf8");
   assert.match(strip, /const bestable = item != null && cents != null && !conditionLabel\(item\.condition\) && ebayMayBeBest\(cents, floor\);/, "only a new listing, not far under the median, can be the best price");
-  assert.match(strip, /if \(EBAY_CAN_BE_BEST && byPrice && allowGiven && bestable && cents != null && cents < low\) top = "ebay";/, "the table's badge: the same rule, switched off while an eBay ad may not be 'Best price' (Fiverr review F1, 2026-11-17)");
+  assert.match(strip, /ebay: EBAY_CAN_BE_BEST && allowGiven && bestable && cents != null && item \? \{ cents, totalCents: ebayDeliveredCents\(cents, ebayShipCents\(item\.ship, item\.price\.currency\)\) \} : null,/, "the table's badge: eBay wins by delivered total where its postage is stated, in either ranking (owner, 2026-12-02)");
   assert.equal(EBAY_CAN_BE_BEST, true, "an eBay listing carries Best price when it is a new listing cheaper than every store (owner, 2026-11-18)");
   assert.ok((PLACEMENTS as readonly string[]).includes("listings-best-price"));
   const card = readFileSync(new URL("../src/components/BestPriceCard.tsx", import.meta.url), "utf8");
   assert.match(card, /useEbayPick\(/, "the table's pick, not a second rule");
-  assert.match(card, /const cheaper = EBAY_CAN_BE_BEST && bestable && item != null && cents != null && cents < store\.cents;/, "only a new listing strictly cheaper than the cheapest in-stock store");
+  assert.match(card, /const cheaper = EBAY_CAN_BE_BEST && bestable && item != null && cents != null && cents < priceStore\.cents;/, "only a new listing strictly cheaper than the cheapest in-stock store (or TCGplayer, where it is cheaper)");
   // the note under the table: the best-price clause only where listings are compared
   assert.match(ebayRowNote("us"), /when it is a new listing cheaper than every store, it is the best price/);
   assert.doesNotMatch(ebayRowNote("nz"), /best price/);
