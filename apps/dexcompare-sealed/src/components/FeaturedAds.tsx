@@ -26,7 +26,7 @@ export function FeaturedAds({ region, className = "" }: { region: string; classN
   return (
     <section aria-label="Featured listings" className={className} data-featured-ads>
       {ads.map((a) => (
-        <div key={a.id} className="ad-box mb-3 overflow-hidden">
+        <div key={a.id} className="promo-box mb-3 overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 border-b border-dashed border-ad-line px-4 py-2">
             <span className="rounded bg-ink px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-surface">Featured listing</span>
             <span className="ad-pill">Paid link</span>
