@@ -165,7 +165,7 @@ body {
   }
   /* The one badge a photo may carry: the saving against the median, in the money green (calm palette). */
   .pc-badge {
-    @apply absolute left-2.5 top-2.5 rounded-full bg-open px-2 py-0.5 text-[11px] font-bold leading-4 text-surface;
+    @apply absolute left-2.5 top-2.5 rounded-full bg-open px-2 py-0.5 text-xs font-bold leading-4 text-surface;
   }
   .pc-body {
     @apply flex flex-1 flex-col px-1 pb-1 pt-3;
@@ -217,11 +217,11 @@ body {
     @apply min-w-0 max-w-full truncate text-[15px] font-semibold sm:text-base;
   }
   .or-badge {
-    @apply shrink-0 rounded-full bg-open px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-surface;
+    @apply shrink-0 rounded-full bg-open px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-surface;
   }
   /* A plain store's "Best price" (owner, 2026-11-18): a small neutral chip, no fill, so a store that pays us nothing is not the loudest row. */
   .or-tag {
-    @apply shrink-0 rounded-full border border-line bg-surface px-2 py-0.5 text-[11px] font-semibold uppercase leading-3 tracking-wide text-muted;
+    @apply shrink-0 rounded-full border border-line bg-surface px-2 py-0.5 text-xs font-semibold uppercase leading-4 tracking-wide text-muted;
   }
   .or-host {
     @apply truncate text-xs leading-4 text-faint sm:text-xs;
@@ -295,7 +295,7 @@ body {
     @apply border-ink bg-ink text-surface hover:border-ink;
   }
   /* A sponsored eBay unit: dashed, on the raised neutral, always with an .ad-pill. Never a card, never a row. */
-  .ad-box {
+  .promo-box {
     @apply rounded-xl border border-dashed border-ad-line bg-ad;
   }
   /* An ad's own button: filled with the site's ink (near-black; near-white in dark mode), the strongest neutral there is, so a paid
@@ -2016,7 +2016,7 @@ header .chip, header button, header a.rounded-full {
 .group:hover .pc-img, .group:hover .pc-plate { transform: none !important; }
 .pc-badge {
   font-family: var(--v2-mono);
-  font-size: 11px !important;
+  font-size: 12px !important;
   font-weight: 600 !important;
   letter-spacing: -0.01em;
   background: rgb(10 30 18) !important;

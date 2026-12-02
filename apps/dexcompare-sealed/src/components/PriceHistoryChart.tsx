@@ -119,7 +119,7 @@ export function PriceHistoryChart({ values, market, compact = false }: { values:
                   setRange(r.key);
                   setHover(null);
                 }}
-                className={`inline-flex min-h-8 items-center rounded-md px-2.5 text-xs font-semibold ${range === r.key ? "bg-brand/15 text-brand" : "text-muted hover:text-ink"}`}
+                className={`inline-flex min-h-11 items-center rounded-md px-2.5 text-xs font-semibold ${range === r.key ? "bg-brand/15 text-brand" : "text-muted hover:text-ink"}`}
               >
                 {r.key}
               </button>

@@ -240,7 +240,10 @@ test("the best-price card's server HTML is the store's: eBay's top only an invis
   assert.match(ebayCell, /aria-label="eBay"/);
   assert.match(ebayCell, /class="ad-pill">Ad</);
   assert.doesNotMatch(ebayCell, /href=/, "no link at all before the listing arrives");
-  assert.match(ebayCell, /flex-nowrap/, "eBay's badge line is one line, whatever the listing");
+  // Dex phone test (2026-12-02, BUG-06/07): the badge line wraps instead of being cut ("13% below the median of 68 st…"), and the
+  // cheapest store's price is its own full line, so the invisible placeholder is as tall as the listing's top and leaves no blank band.
+  assert.doesNotMatch(ebayCell, /flex-nowrap/, "eBay's badge line is not cut");
+  assert.match(ebayCell, /data-ebay-vs-store/);
   // below the rule: the stores' facts, server-rendered, the same whichever top is shown
   const below = html.slice(html.indexOf("border-t border-line"));
   assert.match(below, /you save \$80\.09 by buying at the cheapest/);
