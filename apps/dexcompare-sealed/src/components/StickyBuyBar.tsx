@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ebayRetailer, ebayRetailerForHref, REL_SPONSORED, type Placement } from "@/lib/affiliate";
+import { isCheckoutLink } from "@/lib/checkout-link";
 import { shipLabel } from "@/lib/ebay-context";
 import { EBAY_CAN_BE_BEST, type PriceFloor } from "@/lib/ebay-offer-row";
 import { ebayDeliveredCents, ebayShipCents } from "@/lib/best-price";
@@ -114,7 +115,7 @@ function staticContent({ region, store, search, preorder }: StickyBuyBarProps): 
         href: store.href,
         rel: store.rel,
         retailer: store.retailer,
-        label: store.marketplace ? "View offer" : "Go to store",
+        label: store.marketplace ? "View offer" : isCheckoutLink(store.href) ? "Go to checkout" : "Go to store",
         className: "btn-primary",
         storeKey: store.storeKey,
         product: store.product,

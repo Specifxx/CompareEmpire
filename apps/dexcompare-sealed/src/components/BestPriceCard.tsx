@@ -11,6 +11,7 @@ import { Ago } from "./Ago";
 import type { Region } from "@/lib/regions";
 import { EbayMark } from "./EbayMark";
 import { useEbayPick } from "./EbayStrip";
+import { isCheckoutLink } from "@/lib/checkout-link";
 import { OutboundLink } from "./OutboundLink";
 import { StockPill } from "./StockPill";
 import { useShipMode } from "@/lib/ship-mode";
@@ -82,6 +83,10 @@ export interface BestPriceCardProps {
   /** The best price + cheapest measured shipping (the price table's "Price + shipping" ranking, lib/shipping-rank.ts): shown when the
    *  visitor picks that ranking. Null when no in-stock store has measured shipping. */
   total?: { store: BestStore; shipCents: number; shipText: string; shipTitle: string } | null;
+  /** The cheapest store's measured shipping for one item (lib/shipping.ts): the card's own shipping line, so the stacked tops
+   *  (StoreTop, EbayTop, WithTotal) all carry the same lines and the cell keeps no blank space (BUG-06). Null when unmeasured.
+   *  Named storeShip, not ship: EbayTop takes its own ship: string (eBay's shipping label). */
+  storeShip?: { text: string; title: string } | null;
 }
 
 const placement: Placement = "listings-best-price";
@@ -160,31 +165,51 @@ function TotalWinnerWithEbay(props: BestPriceCardProps & { total: NonNullable<Be
 
 /** The "Price + shipping" top when a store holds it: its price, its cheapest measured shipping, and the delivered total. */
 function TotalStoreTop({ total, ...props }: BestPriceCardProps & { total: NonNullable<BestPriceCardProps["total"]> }) {
-  const { market, preorder } = props;
+  const { market, preorder, packs } = props;
   const { store } = total;
+  // BUG-06: this top and the price top share one grid cell, so the cell is as tall as the TALLER. The price top has a per-pack
+  // line, a "checked …" line and a badges line; without the same lines here the cell kept their height as blank space under
+  // this top's button. Every line below mirrors StoreTop's, so the two tops are the same height.
+  const perPack = packs ? Math.round((store.cents + total.shipCents) / packs) : null;
+  const { saving, msrpVs } = badgesFor(store.cents, props);
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-      <div className="min-w-0">
-        <div className="truncate text-sm font-medium text-muted">{preorder ? "Cheapest pre-order" : "Best price in stock"} + shipping</div>
-        <div className="tabular font-display text-4xl font-extrabold tracking-tight">{money(store.cents + total.shipCents, market)}</div>
-        <div className="tabular mt-0.5 truncate text-sm text-muted" title={total.shipTitle}>
-          {money(store.cents, market)} {total.shipText.startsWith("+") ? total.shipText : `+ ${total.shipText.toLowerCase()}`}, cheapest measured
+    <div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <div className="truncate text-sm font-medium text-muted">{preorder ? "Cheapest pre-order" : "Best price in stock"} + shipping</div>
+          <div className="tabular font-display text-4xl font-extrabold tracking-tight">{money(store.cents + total.shipCents, market)}</div>
+          {perPack != null && <div className="tabular mt-0.5 text-sm text-muted">≈ {money(perPack, market)} per pack incl. shipping</div>}
+          <div className="tabular mt-0.5 truncate text-sm text-muted" title={total.shipTitle}>
+            {money(store.cents, market)} {total.shipText.startsWith("+") ? total.shipText : `+ ${total.shipText.toLowerCase()}`}, cheapest measured
+          </div>
+          <div className="mt-1 truncate text-sm text-muted">
+            {store.where}
+            {store.sponsored && <span> · affiliate link</span>}
+            {store.checked && (
+              <span>
+                {" "}
+                · checked <Ago iso={store.checked} initial={timeAgo(store.checked)} />
+              </span>
+            )}
+          </div>
         </div>
-        <div className="mt-1 truncate text-sm text-muted">
-          {store.where}
-          {store.sponsored && <span> · affiliate link</span>}
-        </div>
+        <OutboundLink
+          href={store.href}
+          rel={store.rel}
+          retailer={store.retailer}
+          placement="product-best"
+          item={{ product: store.product, store: store.storeKey, priceCents: store.cents, position: 1 }}
+          go={store.storeKey ? { region: props.region, store: store.storeKey } : undefined}
+          className="btn-primary self-start px-6 py-3 text-base sm:self-auto">
+          {isCheckoutLink(store.href) ? "Go to checkout" : store.button} <span aria-hidden="true">↗</span>
+        </OutboundLink>
       </div>
-      <OutboundLink
-        href={store.href}
-        rel={store.rel}
-        retailer={store.retailer}
-        placement="product-best"
-        item={{ product: store.product, store: store.storeKey, priceCents: store.cents, position: 1 }}
-        go={store.storeKey ? { region: props.region, store: store.storeKey } : undefined}
-        className="btn-primary self-start px-6 py-3 text-base sm:self-auto">
-        {store.button} <span aria-hidden="true">↗</span>
-      </OutboundLink>
+      {(saving || msrpVs) && (
+        <p className="mt-3 flex flex-wrap gap-2 text-sm font-semibold text-open">
+          {saving && <span>{saving}</span>}
+          {msrpVs && <MsrpPill b={msrpVs} />}
+        </p>
+      )}
     </div>
   );
 }
@@ -286,6 +311,11 @@ function StoreTop(props: BestPriceCardProps) {
           </div>
           <div className="tabular font-display text-4xl font-extrabold tracking-tight">{money(store.cents, market)}</div>
           {perPack != null && <div className="tabular mt-0.5 text-sm text-muted">≈ {money(perPack, market)} per pack</div>}
+          {props.storeShip && (
+            <div className="tabular mt-0.5 truncate text-sm text-muted" title={props.storeShip.title}>
+              {props.storeShip.text}, cheapest measured
+            </div>
+          )}
           <div className="mt-1 text-sm text-muted">
             {store.where}
             {store.sponsored && <span> · marketplace · affiliate link</span>}
@@ -305,7 +335,7 @@ function StoreTop(props: BestPriceCardProps) {
           item={{ product: store.product, store: store.storeKey, priceCents: store.cents, position: 1 }}
           go={store.storeKey ? { region: props.region, store: store.storeKey } : undefined}
           className="btn-primary self-start px-6 py-3 text-base sm:self-auto">
-          {store.button} <span aria-hidden="true">↗</span>
+          {isCheckoutLink(store.href) ? "Go to checkout" : store.button} <span aria-hidden="true">↗</span>
         </OutboundLink>
       </div>
       {(saving || msrpVs) && (

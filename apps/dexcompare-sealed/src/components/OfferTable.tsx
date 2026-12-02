@@ -72,9 +72,12 @@ export function OfferTable({
   /** The product's slug: the rows' buttons go through /go and their click events name it (lib/click-events.ts). */
   product?: string;
   /**
-   * The product page (with `ebay`): eBay, Amazon and TCGplayer pinned at the top in that order (owner, 2026-11-06), then the stores (owner,
-   * 2026-10-26). TCGplayer's row is its offer among `offers` in the US; elsewhere `tcgplayer`, the US$ offer (usMarketplace), shown in US$
-   * and never the best price; with neither, a TCGplayer search. Null: TCGplayer, if among `offers`, ranks with the stores.
+   * The product page (with `ebay`): the stores first, cheapest first, then eBay, TCGplayer and Amazon in a labelled
+   * "Marketplaces" block below them (mobile test report, 2026-12-02, BUG-02: the marketplaces sat above the cheapest store,
+   * so the list opened with ads and the cheapest store was fourth, below the fold; the block sat above the stores since
+   * 2026-11-26). TCGplayer's row is its offer among `offers` in the US; elsewhere `tcgplayer`, the US$ offer
+   * (usMarketplace), shown in US$ and never the best price; with neither, a TCGplayer search. Null: TCGplayer, if among
+   * `offers`, ranks with the stores.
    */
   pinned?: { productName: string; tcgplayer: TcgplayerMatch | null; amazon?: AmazonLive | null; /** A type Amazon does not carry (lib/amazon.ts amazonCarries): no Amazon row. */ noAmazon?: boolean } | null;
   /** The median of the in-stock stores' prices (ProductStat), for the "% below market" badge: null = no badge. */
@@ -106,7 +109,7 @@ export function OfferTable({
       <div className="card overflow-hidden">
         {top}
         {ebay ? (
-          <OfferRowsWithEbay rows={rows} tcg={tcg} amazon={amazon} region={region} slug={ebay.slug} query={ebay.query} floor={ebay.floor} packs={ebay.packs} allowBest={!preorder} preorder={preorder} marketplacesBelow marketplacesFirst />
+          <OfferRowsWithEbay rows={rows} tcg={tcg} amazon={amazon} region={region} slug={ebay.slug} query={ebay.query} floor={ebay.floor} packs={ebay.packs} allowBest={!preorder} preorder={preorder} marketplacesBelow />
         ) : (
           <StoreRows rows={rows} preorder={preorder} />
         )}
@@ -131,9 +134,9 @@ export function OfferTable({
           Prices are each store&rsquo;s own, in {r.currency}, read from their public product listings about twice a day; each row says when.
           &ldquo;Not checked recently&rdquo; means we couldn&rsquo;t read that store for over three days, so its stock is unknown. No store pays
           to be listed or to rank higher: <Link href="/about" prefetch={false} className="underline underline-offset-2 hover:text-ink">how DexCompare works</Link>.
-          {tcg && " TCGplayer is a US marketplace of many sellers, pinned under eBay and Amazon; its link is an affiliate link, and outside the US its price is in US$ and never compared with the stores'."}
-          {amazon && !amazon.live && ` ${amazon.name} is the last row: with no price from Amazon it is a search, never ranked or the best price, and its link is an affiliate link. As an Amazon Associate I earn from qualifying purchases.`}
-          {amazon?.live && ` ${amazon.name} is pinned under eBay with Amazon's own price for this listing, shown with its time and never ranked or the best price; its link is an affiliate link. As an Amazon Associate I earn from qualifying purchases. * ${AMAZON_PRICE_DISCLAIMER}`}
+          {tcg && " TCGplayer is a US marketplace of many sellers, listed with the other marketplaces below the stores; its link is an affiliate link, and outside the US its price is in US$ and never compared with the stores'."}
+          {amazon && !amazon.live && ` ${amazon.name} is in the Marketplaces block below the stores: with no price from Amazon it is a search, never ranked or the best price, and its link is an affiliate link. As an Amazon Associate I earn from qualifying purchases.`}
+          {amazon?.live && ` ${amazon.name} is in the Marketplaces block below the stores with Amazon's own price for this listing, shown with its time and never ranked or the best price; its link is an affiliate link. As an Amazon Associate I earn from qualifying purchases. * ${AMAZON_PRICE_DISCLAIMER}`}
           {storeOffers.some((o) => o.marketplace) && " TCGplayer is a marketplace of many sellers; it ranks by price and stock like any store, and its link is an affiliate link."}
         </p>
         {ebay && <p>{ebayRowNote(region).trim()}</p>}
@@ -209,9 +212,11 @@ export function offerRowsData({
         product,
         position: i + 1,
         price: money(o.priceCents, r.market),
+        totalPrice: ship && ship.max > 0 ? money(o.priceCents + ship.min, r.market) : null,
+        totalFrom: ship ? ship.max > ship.min : false,
         perPack: null,
-        lastSeen: "",
-        ago: "",
+        lastSeen: o.lastSeen,
+        ago: timeAgo(o.lastSeen, now),
         ship: ship && { min: ship.min, max: ship.max, text: "", hint: "", title: "", total: "" },
         lean: true,
       };
@@ -238,6 +243,8 @@ export function offerRowsData({
       product,
       position: i + 1,
       price: money(o.priceCents, r.market),
+      totalPrice: ship && ship.max > 0 ? money(o.priceCents + ship.min, r.market) : null,
+      totalFrom: ship ? ship.max > ship.min : false,
       // packs.ts perPackCents, inlined: this module is also in the browser's bundle (StoreRow), and packs.ts brings sets.ts and the
       // title classifier with it
       perPack: packs && open && o.priceCents > 0 ? money(Math.round(o.priceCents / packs), r.market) : null,

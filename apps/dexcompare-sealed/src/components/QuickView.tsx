@@ -232,6 +232,7 @@ export function QuickView() {
               ebayQuery={got.ebay.query}
               floor={got.ebay.floor}
               tcgSearchHref={got.ads?.tcgSearch ?? ""}
+              large
               // the `mini` test (lib/ab.ts; phones): arm b puts the pair above the rows, as from sm
               className={ab?.mini === "b" ? "mb-4 shrink-0" : "order-last mt-4 shrink-0 sm:order-none sm:mb-4 sm:mt-0"}
             />

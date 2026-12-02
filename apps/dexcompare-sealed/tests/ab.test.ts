@@ -48,7 +48,7 @@ test("a click's event comes from what the link already says", () => {
 test("the wording arm is no wider than the control: \"Buy now\" on TCGplayer's priced, open row only", () => {
   const s = src("components/OfferRows.tsx");
   assert.match(s, /const buyNow = useAb\(\)\?\.cta === "b" && tcg && d\.open && !d\.search;/);
-  assert.match(s, /\{buyNow \? "Buy now" : d\.search \? "Search" : d\.open \? "View deal" : "View"\}/);
+  assert.match(s, /\{buyNow \? "Buy now" : isCheckoutLink\(d\.href\) \? "Go to checkout" : d\.search \? "Search" : d\.open \? "View deal" : "View"\}/);
 });
 
 test("the read-out sums keys into arms and leaves out visits a test did not apply to", () => {

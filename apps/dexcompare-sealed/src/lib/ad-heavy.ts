@@ -57,8 +57,7 @@ export function heavyPhone(): boolean {
   return !window.matchMedia(`(min-width: ${HEAVY_MIN_WIDTH}px)`).matches;
 }
 
-/** The app never sees the heavy set. */
-export function heavyBlocked(): boolean {
+/** The app never sees the heavy set. (Premium members see every ad since 2026-12-01: ad-free is no longer a Premium feature.) */export function heavyBlocked(): boolean {
   if (typeof document === "undefined") return true;
   return document.documentElement.matches(".capacitor-native");
 }

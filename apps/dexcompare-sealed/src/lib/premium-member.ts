@@ -263,8 +263,7 @@ export async function openBilling(token: string): Promise<{ url: string } | { me
 
 // PREMIUM AND ADS (owner, 2026-12-02): Premium members see all ads, as everyone does. The old ad-free boot script and the
 // AdFreeSync component that stamped data-adfree on <html> are gone; globals.css, the gutter ads and the ad dock no longer check
-// for it, and ad-free is not a Premium benefit anywhere.
-/** Longest history a member's collection keeps, in days; everyone else keeps 60 (lib/vault.ts). */
+// for it, and ad-free is not a Premium benefit anywhere./** Longest history a member's collection keeps, in days; everyone else keeps 60 (lib/vault.ts). */
 export const MEMBER_HISTORY_DAYS = 365;
 
 /** Funnel events (GA4, best-effort, consent-respecting): premium_corner_click, premium_view, premium_trial_click, premium_signin_redirect, premium_checkout_open. Added 2026-11-16 because Dex Premium had no numbers at all. */
