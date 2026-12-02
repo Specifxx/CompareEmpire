@@ -6,7 +6,7 @@
 //     page a visitor lands on (Google judges the landing page), on the 2nd, 5th and 8th page of a visit, at most three a visit;
 //   • (until 2026-11-23) a "Recommended" card that slid in at the bottom corner (`heavy-slidein`): removed, it covered content.
 // Pop-ups and slide-ins are TCGplayer ONLY (owner, 2026-11-19: no eBay in pop-ups until eBay Partner Network approves the format).
-// Everything is labelled "Ad", closes with ✕, Esc or the backdrop, and never shows to ad-free members or in the app.
+// Everything is labelled "Ad", closes with ✕, Esc or the backdrop, and never shows in the app.
 // Roll back by setting AD_HEAVY to false. Read 10 Dec against Rift and MTG Compare (DECISIONS.md, 2026-11-19).
 export const AD_HEAVY = true;
 
@@ -57,8 +57,7 @@ export function heavyPhone(): boolean {
   return !window.matchMedia(`(min-width: ${HEAVY_MIN_WIDTH}px)`).matches;
 }
 
-/** Ad-free members and the app never see the heavy set. */
-export function heavyBlocked(): boolean {
+/** The app never sees the heavy set. (Premium members see every ad since 2026-12-01: ad-free is no longer a Premium feature.) */export function heavyBlocked(): boolean {
   if (typeof document === "undefined") return true;
-  return document.documentElement.matches("[data-adfree], .capacitor-native");
+  return document.documentElement.matches(".capacitor-native");
 }

@@ -84,6 +84,7 @@ export function staticSitemap(
     const m = lastmod[r.market];
     out.push(url(`/${r.region}`, m, "daily", 0.9));
     out.push(url(`/${r.region}/sealed`, m, "daily", 0.8));
+    out.push(url(`/${r.region}/compare-pokemon-card-prices`, m, "daily", 0.8));
     out.push(url(`/${r.region}/releases`, m, "weekly", 0.6));
     out.push(url(`/${r.region}/sets`, m, "weekly", 0.6));
     // The store directory is indexed only where it lists enough stores (index-tiers.ts storesHubIndexed, 2026-11-30).

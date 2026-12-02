@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { findBannedCopy } from "../src/lib/copy-rules";
-import { dailySeries, dayOf, daysOfHistory, isPriceHistory, KEEP_DAYS, MIN_DAYS, readPriceHistory, typicalPrice, underOwnTypical, updatePriceHistory, type PriceHistory } from "../src/lib/price-history";
+import { dailySeries, dayOf, daysOfHistory, isPriceHistory, KEEP_DAYS, MIN_DAYS, priceHistoryStats, readPriceHistory, typicalPrice, underOwnTypical, updatePriceHistory, type PriceHistory } from "../src/lib/price-history";
 import { PriceHistoryChart } from "../src/components/PriceHistoryChart";
 
 (globalThis as unknown as { React: typeof React }).React = React;
@@ -58,6 +58,24 @@ test("daily series, days of history and the typical (median) price; nothing unde
   assert.equal(daysOfHistory(h, "AU", "x-etb"), 7);
   assert.equal(typicalPrice(h, "AU", "x-etb"), 5500);
   assert.equal(typicalPrice(fold([[0, 6000, 3], [5, 5000, 3]]), "AU", "x-etb"), null, "six days: no typical price");
+});
+
+test("price history stats: current, 7/30-day change, high/low/avg per window; nothing under MIN_DAYS", () => {
+  assert.equal(priceHistoryStats(dailySeries(fold([[0, 6000, 3], [5, 5000, 3]]), "AU", "x-etb")), null, "six days: no stats");
+  // 40 days: $100 for the first 10, $90 after.
+  const h = fold(Array.from({ length: 40 }, (_, i) => [i, i < 10 ? 10000 : 9000, 3] as [number, number, number]));
+  const s = priceHistoryStats(dailySeries(h, "AU", "x-etb", KEEP_DAYS))!;
+  assert.equal(s.current, 9000);
+  assert.equal(s.days, 40);
+  assert.equal(s.change7Pct, 0, "7 days ago it was already $90");
+  assert.equal(s.change30Pct, -10, "30 days ago it was $100");
+  assert.deepEqual([s.high7, s.low7, s.avg7], [9000, 9000, 9000]);
+  assert.deepEqual([s.high30, s.low30, s.avg30], [9000, 9000, 9000]);
+  assert.deepEqual([s.highAll, s.lowAll, s.avgAll], [10000, 9000, 9250]);
+  // A day with nothing in stock is a gap, not a price: the 7-day window needs MIN_DAYS priced days in it.
+  const gappy = fold(Array.from({ length: 10 }, (_, i) => [i, i < 3 ? 10000 : null, i < 3 ? 3 : 0] as [number, number | null, number]));
+  const gs = priceHistoryStats(dailySeries(gappy, "AU", "x-etb", KEEP_DAYS));
+  assert.equal(gs, null, "only three priced days: no stats");
 });
 
 test("under its own typical price: at least 10% under, latest in stock, never under half (a misfiled listing)", () => {

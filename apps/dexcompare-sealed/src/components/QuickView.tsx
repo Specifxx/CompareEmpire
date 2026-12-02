@@ -7,11 +7,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { PriceFloor } from "@/lib/ebay-offer-row";
+import { EBAY_CAN_BE_BEST } from "@/lib/ebay-offer-row";
+import { ebayDeliveredCents, ebayShipCents, pickBestPrice } from "@/lib/best-price";
+import { shipLabel } from "@/lib/ebay-context";
+import { money } from "@/lib/format";
+import { deliveredTotal } from "@/lib/shipping-rank";
 import dynamic from "next/dynamic";
 import { REGIONS, type Region } from "@/lib/regions";
 import { expandPoints } from "@/lib/price-history-days";
-import { MiniSealedAds, OfferRowsWithEbay, type MiniTcgTile } from "./EbayStrip";
-import type { StoreRowData } from "./OfferRows";
+import { MiniSealedAds, OfferRowsWithEbay, useEbayPick, type MiniTcgTile } from "./EbayStrip";
+import { useRankedRows, type StoreRowData } from "./OfferRows";
 import { PriceAlert } from "./premium/PriceAlert";
 import { ShareButton } from "./ShareButton";
 import { closeQuickViewUrl, onQuickViewHistory, openQuickViewUrl } from "@/lib/quick-view-url";
@@ -179,15 +184,13 @@ export function QuickView() {
   const name = got?.name || head.name;
   const sub = got?.sub || head.sub;
   const img = head.img || got?.img || null;
-  // The cheapest open row (stores and TCGplayer, the rows the table crowns from); none on a pre-order, where the table crowns no best price.
-  const cheapest = got && !got.preorder ? [...got.rows, got.tcg].filter((r): r is StoreRowData => !!r && r.open).sort((x, y) => x.cents - y.cents)[0] ?? null : null;
   return (
     <AbContext.Provider value={ab}>
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={name}>
       <button type="button" aria-label="Close" tabIndex={-1} className="qv-backdrop absolute inset-0 bg-black/50 backdrop-blur-[2px]" onClick={close} />
       <div className="qv-panel relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-line bg-surface shadow-2xl sm:rounded-2xl">
         <div className="flex items-start gap-4 border-b border-line p-4 sm:p-5">
-          <div className="plate relative h-24 w-24 shrink-0">
+          <div className="plate relative h-28 w-28 shrink-0 sm:h-32 sm:w-32">
             {img ? (
               <img src={img} alt="" className="absolute inset-0 h-full w-full object-contain p-1.5 mix-blend-multiply" />
             ) : (
@@ -196,7 +199,7 @@ export function QuickView() {
           </div>
           <div className="min-w-0 flex-1">
             {sub && <p className="text-xs font-semibold text-muted">{sub}</p>}
-            <h2 className="mt-0.5 font-display text-lg font-bold leading-snug">{name || <span className="qv-shimmer inline-block h-5 w-48 rounded" />}</h2>
+            <h2 className="mt-0.5 font-display text-xl font-bold leading-snug">{name || <span className="qv-shimmer inline-block h-5 w-48 rounded" />}</h2>
             {data && data !== "loading" && data.stores > 0 && (
               <p className="mt-1 text-xs text-faint">
                 In stock at {data.inStock} of {data.stores} {data.stores === 1 ? "store" : "stores"}
@@ -215,20 +218,7 @@ export function QuickView() {
         <div className="flex flex-1 flex-col overflow-y-auto p-4 sm:p-5">
           {/* The cheapest-price box leads; the price history now sits below the rows (owner, 2026-11-17). The paid
               pair and the rows are in every arm untouched. */}
-          {cheapest && (
-            <div className="mb-4 shrink-0 rounded-xl border border-line p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">Cheapest price</p>
-              <p className="tabular text-2xl font-extrabold">{cheapest.price}</p>
-              <p className="truncate text-xs text-muted">{cheapest.name}</p>
-              {/* Postage and the total it makes, when the store's checkout was measured (Fiverr review F2, 2026-11-17). */}
-              {cheapest.ship && cheapest.ship.max > 0 && (
-                <p className="mt-0.5 text-xs text-muted">
-                  {cheapest.ship.text}
-                  {cheapest.ship.total && <> · <b className="font-semibold text-ink">{cheapest.ship.total}</b></>}
-                </p>
-              )}
-            </div>
-          )}
+          {got && !got.preorder && <CheapestBox got={got} region={head.region} />}
           {/* The product page's small eBay + TCGplayer pair (owner, 2026-11-03: "a tiny visual … one TCGplayer side scrollable ad, and then
               one eBay side scrollable ad" with every quick view): the product's own eBay listings and the set's TCGplayer products.
               The same component as the page (EbayStrip.tsx MiniSealedAds); no Amazon link in a pop-up. */}
@@ -242,11 +232,12 @@ export function QuickView() {
               ebayQuery={got.ebay.query}
               floor={got.ebay.floor}
               tcgSearchHref={got.ads?.tcgSearch ?? ""}
+              large
               // the `mini` test (lib/ab.ts; phones): arm b puts the pair above the rows, as from sm
               className={ab?.mini === "b" ? "mb-4 shrink-0" : "order-last mt-4 shrink-0 sm:order-none sm:mb-4 sm:mt-0"}
             />
           )}
-          <h3 className="mb-3 text-sm font-semibold">Every store&rsquo;s price</h3>
+          <h3 className="mb-3 text-base font-semibold">Every store&rsquo;s price</h3>
           {data === "loading" ? (
             <Skeleton />
           ) : data ? (
@@ -275,12 +266,12 @@ export function QuickView() {
               region={got.alert.market}
               priceCents={got.alert.cents}
               className="mb-3"
-              buttonClassName="btn-ghost flex w-full items-center justify-center px-5 py-2.5 text-[15px]"
+              buttonClassName="btn-ghost flex w-full items-center justify-center px-5 py-3 text-base"
               prominent
               summary={got.alert.cents == null ? "Email me when a store has it at my price" : "Email me when the price drops"}
             />
           )}
-          <Link href={head.href} prefetch={false} onClick={hide} data-see-full-page="" className="btn-ghost flex min-h-11 w-full justify-center border-ink/40 px-5 py-2.5 text-[15px] font-bold">
+          <Link href={head.href} prefetch={false} onClick={hide} data-see-full-page="" className="btn-ghost flex min-h-12 w-full justify-center border-ink/40 px-5 py-3 text-base font-bold">
             See full page: price history and details <span aria-hidden>→</span>
           </Link>
         </div>
@@ -290,16 +281,63 @@ export function QuickView() {
   );
 }
 
+/**
+ * The cheapest-price box at the top of the quick view: the SAME winner the table below crowns (lib/best-price.ts
+ * pickBestPrice, the table's own rule), so the box and the badge never disagree. eBay's listing when its delivered total
+ * beats every store (free shipping counts), TCGplayer when its price does, else the cheapest store — in either ranking.
+ * Before the listing arrives the box names the cheapest store or TCGplayer, as the table does; it swaps when the listing
+ * does. None on a pre-order, where the table crowns no best price (the caller renders this only then).
+ */
+function CheapestBox({ got, region }: { got: Data; region: Region }) {
+  const { mode, rows } = useRankedRows(got.rows);
+  const { ref, item, cents, bestable } = useEbayPick({ region, slug: got.ebay.slug, floor: got.ebay.floor, packs: got.ebay.packs, placement: "listings-best-price" });
+  const store = rows.find((r) => r.open) ?? null;
+  const tcg = got.tcg;
+  const top = pickBestPrice({
+    mode,
+    store: store ? { cents: store.cents, totalCents: deliveredTotal(store) } : null,
+    tcg: tcg && (tcg.open || tcg.stale) && !tcg.search && tcg.comparable !== false ? { cents: tcg.cents, totalCents: null } : null,
+    ebay: EBAY_CAN_BE_BEST && bestable && cents != null && item ? { cents, totalCents: ebayDeliveredCents(cents, ebayShipCents(item.ship, item.price.currency)) } : null,
+  });
+  if (!top) return null;
+  const market = REGIONS[region].market;
+  const price = top === "ebay" ? money(cents!, market) : top === "tcg" ? tcg!.price : store!.price;
+  const name = top === "ebay" ? "eBay" : top === "tcg" ? "TCGplayer" : store!.name;
+  const ship = item && top === "ebay" ? shipLabel(item.ship) : null;
+  const delivered = top === "ebay" && cents != null ? ebayDeliveredCents(cents, ebayShipCents(item!.ship, item!.price.currency)) : null;
+  return (
+    <div ref={ref} className="mb-4 shrink-0 rounded-xl border border-line p-4">
+      <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">Cheapest price</p>
+      <p className="tabular text-3xl font-extrabold">{price}</p>
+      <p className="truncate text-sm text-muted">{name}</p>
+      {/* Postage and the total it makes, when the checkout was measured (Fiverr review F2, 2026-11-17): the store's, or eBay's stated postage. */}
+      {top === "store" && store!.ship && store!.ship.max > 0 && (
+        <p className="mt-0.5 text-xs text-muted">
+          {store!.ship.text}
+          {store!.ship.total && <> · <b className="font-semibold text-ink">{store!.ship.total}</b></>}
+        </p>
+      )}
+      {top === "ebay" && ship && (
+        <p className="mt-0.5 text-xs text-muted">
+          {ship.text}
+          {delivered != null && delivered !== cents && <> · <b className="font-semibold text-ink">{money(delivered, market)} total</b></>}
+        </p>
+      )}
+      {top === "tcg" && <p className="mt-0.5 text-xs text-muted">Shipping at checkout</p>}
+    </div>
+  );
+}
+
 function Skeleton() {
   return (
     <div className="divide-y divide-line overflow-hidden rounded-xl border border-line" aria-label="Loading prices" aria-busy="true">
       {[0, 1, 2, 3, 4].map((i) => (
-        <div key={i} className="flex items-center gap-3 px-4 py-3.5">
+        <div key={i} className="flex items-center gap-3 px-4 py-4">
           <div className="flex-1 space-y-1.5">
             <div className="qv-shimmer h-3.5 w-1/3 rounded" />
             <div className="qv-shimmer h-2.5 w-1/2 rounded" />
           </div>
-          <div className="qv-shimmer h-9 w-20 rounded-full" />
+          <div className="qv-shimmer h-11 w-24 rounded-full" />
         </div>
       ))}
     </div>

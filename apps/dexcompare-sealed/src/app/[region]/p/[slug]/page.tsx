@@ -6,7 +6,8 @@ import { barcodeOf, tcgplayerIdOf } from "@/lib/barcodes";
 import { gtinLabel } from "@/lib/gtin";
 import Link from "next/link";
 import { PriceHistoryTwoLine } from "@/components/PriceHistoryTwoLine";
-import { dailySeries, daysOfHistory, KEEP_DAYS, MIN_DAYS, readPriceHistory } from "@/lib/price-history";
+import { PriceHistoryStats } from "@/components/PriceHistoryStats";
+import { dailySeries, daysOfHistory, KEEP_DAYS, MIN_DAYS, priceHistoryStats, readPriceHistory } from "@/lib/price-history";
 import { convertUsd, readTcgHistory, readTcgMarket, TCG_SERIES } from "@/lib/tcg-market";
 import { preorderPath } from "@/lib/preorder-guides";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -40,7 +41,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { VaultAddButton } from "@/components/vault/VaultAddButton";
 import { StickyBuyBar } from "@/components/StickyBuyBar";
 import { RecentTracker } from "@/components/Recent";
-import { ebaySearchUrl, offerLink, offerRetailer, tcgplayerAffiliateUrl, tcgplayerSearchUrl } from "@/lib/affiliate";
+import { TCGPLAYER_KEY, ebaySearchUrl, offerLink, offerRetailer, tcgplayerAffiliateUrl, tcgplayerSearchUrl } from "@/lib/affiliate";
 import { productAdPlan, soldOutAdPlan } from "@/lib/ebay-ads";
 import { ebayFloorFor, rowPacks, tableShape } from "@/lib/ebay-offer-row";
 import { productPage, setTcgplayerTiles, type ProductCardData } from "@/lib/data";
@@ -239,9 +240,26 @@ export default async function ProductPage({ params }: { params: { region: string
   )[0];
   const totalBest = byTotal?.ship ? byTotal : null;
   const totalLink = totalBest ? offerLink(totalBest.o.store, totalBest.o.url, r.region, "product-best") : null;
+  // The cheapest store's measured shipping, for the best-price card's own shipping line (BUG-06: the stacked tops must
+  // carry the same lines, or the cell keeps the taller one's height as blank space under the shorter one's button).
+  const bestShip = best && !best.marketplace ? shippingCell(best.store, r.market, best.priceCents, (c) => money(c, r.market)) : null;
   const stores = p.offers.filter((o) => !o.marketplace);
   const openStores = open.filter((o) => !o.marketplace).length;
   const tcgOpen = open.some((o) => o.marketplace);
+  // TCGplayer's comparable open offer (the US only: elsewhere its US$ offer never enters the region's comparison): the
+  // best-price card's "Price + shipping" top compares it by its price, its shipping being at checkout (lib/best-price.ts).
+  const tcgOffer = r.market === "US" ? open.find((o) => o.marketplace) ?? null : null;
+  const tcgLink = tcgOffer ? offerLink(TCGPLAYER_KEY, tcgOffer.url, r.region, "product-best") : null;
+  // The buy bar's "Price + shipping" top: the cheapest delivered store, unless TCGplayer's price beats it (compared by its
+  // price, shipping at checkout) — the same winner the card shows in that ranking. Null when no store has measured shipping:
+  // the bar then repeats the price top, as the card does.
+  const totalDelivered = totalBest ? totalBest.o.priceCents + totalBest.ship!.min : null;
+  const totalStore =
+    tcgOffer && tcgLink && (totalDelivered == null || tcgOffer.priceCents < totalDelivered)
+      ? { cents: tcgOffer.priceCents, storeName: tcgOffer.storeName, href: tcgLink.href, rel: tcgLink.rel, retailer: offerRetailer(tcgOffer.store, tcgOffer.storeName, r.market), marketplace: true, storeKey: tcgOffer.store, product: p.slug }
+      : totalBest && totalLink
+        ? { cents: totalBest.o.priceCents, totalCents: totalDelivered!, storeName: totalBest.o.storeName, href: totalLink.href, rel: totalLink.rel, retailer: offerRetailer(totalBest.o.store, totalBest.o.storeName, r.market), marketplace: false, storeKey: totalBest.o.store, product: p.slug }
+        : null;
   // Headings name the buyer's choice (owner, 2026-11-30): "Where to buy it now" while something is open, the plain count when all is sold out.
   const lead = open.length ? (pre ? "Where to pre-order it now: " : "Where to buy it now: ") : "Prices at ";
   const tableTitle = !p.offers.length
@@ -389,6 +407,9 @@ export default async function ProductPage({ params }: { params: { region: string
   const tcgFx = readTcgMarket()?.fx;
   const tcgDays = tcgHistory ? dailySeries(tcgHistory, TCG_SERIES, p.slug, KEEP_DAYS).map((v) => ({ ...v, cents: convertUsd(v.cents, r.currency, tcgFx) })) : [];
   const showHistory = historyDays.length >= MIN_DAYS || tcgDays.filter((v) => v.cents != null).length >= MIN_DAYS;
+  // The above-fold market stats (PokePrice item 2, sealed adaptation): high/low/avg and % change from the same daily series as
+  // the chart, only once the product has MIN_DAYS of snapshots. Null before then, and the stats card stays out.
+  const historyStats = chartDays.length ? priceHistoryStats(chartDays) : null;
   // Questions answered from the page's own data (lib/product-faq.ts): stock here, per pack, the last 30 days of snapshots, the other regions.
   const faq = productFaq({
     heading,
@@ -651,6 +672,26 @@ export default async function ProductPage({ params }: { params: { region: string
                   openCount={open.length}
                   highestOpenCents={open[open.length - 1].priceCents}
                   ebay={ebayBest ? { slug: p.slug, floor: ebayFloor, packs: rowPacks(type?.key, packs), query: ebayQ } : null}
+                  tcg={
+                    tcgOffer && tcgLink
+                      ? {
+                          cents: tcgOffer.priceCents,
+                          where: `on ${tcgOffer.storeName}`,
+                          marketplace: true,
+                          href: tcgLink.href,
+                          rel: tcgLink.rel,
+                          sponsored: tcgLink.sponsored,
+                          retailer: offerRetailer(tcgOffer.store, tcgOffer.storeName, r.market),
+                          button: `Buy on ${tcgOffer.storeName}`,
+                          storeKey: tcgOffer.store,
+                          product: p.slug,
+                          checked: tcgOffer.lastSeen,
+                        }
+                      : null
+                  }
+                  // The cheapest store's measured shipping, for the best-price card's own shipping line (BUG-06: the stacked tops must
+                  // carry the same lines, or the cell keeps the taller one's height as blank space under the shorter one's button).
+                  storeShip={bestShip ? { text: bestShip.text, title: bestShip.title } : null}
                   total={
                     totalBest && totalLink
                       ? {
@@ -665,6 +706,7 @@ export default async function ProductPage({ params }: { params: { region: string
                             button: `Go to ${totalBest.o.storeName}`,
                             storeKey: totalBest.o.store,
                             product: p.slug,
+                            checked: totalBest.o.lastSeen,
                           },
                           shipCents: totalBest.ship!.min,
                           shipText: totalBest.ship!.text,
@@ -686,6 +728,7 @@ export default async function ProductPage({ params }: { params: { region: string
               </p>
             </div>
           )}
+          {best && historyStats && <PriceHistoryStats stats={historyStats} market={r.market} />}
           {best && !best.marketplace && (
             <DropShare
               path={`/${r.region}/p/${p.slug}`}
@@ -743,14 +786,17 @@ export default async function ProductPage({ params }: { params: { region: string
 
       <Section id="prices" title={tableTitle} className="mt-8 sm:mt-10">
         {p.offers.length ? (
-          // eBay and TCGplayer are pinned at the top of the table, eBay first, TCGplayer second, then the stores cheapest first; each is an
-          // ordinary row with its own button colour, and the cheapest row of the whole table is highlighted (owner, 2026-10-26).
+          // The stores first, cheapest first, then eBay, TCGplayer and Amazon in a labelled "Marketplaces" block below
+          // them (mobile test report, 2026-12-02, BUG-02); each is an ordinary row with its own button colour, and the
+          // cheapest row of the whole table is highlighted (owner, 2026-10-26).
           <OfferTable
             offers={p.offers}
             region={r.region}
             product={p.slug}
             preorder={pre}
             packs={packs}
+            medianCents={median}
+            medianStores={medianStores}
             ebay={{ slug: p.slug, query: ebayQ, floor: ebayFloor, packs: rowPacks(type?.key, packs) }}
             pinned={{ productName: p.name, tcgplayer, amazon: amazonLiveFor(p.slug, r.region), noAmazon: !amazonCarries(type?.key, !!amazonLiveFor(p.slug, r.region)) }}
             notes={notes}
@@ -788,8 +834,8 @@ export default async function ProductPage({ params }: { params: { region: string
         <AfterBuyAlert site={ALERT_SITE_KEY} productId={p.id} region={r.market} priceCents={here?.lowestPriceCents ?? null} productName={heading} />
       </Section>
 
-      {/* eBay, TCGplayer and Amazon are rows of the table now (pinned at its top: eBay and TCGplayer by the owner 2026-10-26, Amazon
-          2026-10-29), so an in-stock page needs nothing here. Sold out everywhere, the callout says so plainly and leads to the marketplaces. */}
+      {/* eBay, TCGplayer and Amazon are rows of the table now (in the Marketplaces block below the stores; eBay and
+          TCGplayer by the owner 2026-10-26, Amazon 2026-10-29), so an in-stock page needs nothing here. Sold out everywhere, the callout says so plainly and leads to the marketplaces. */}
       {best ? null : (
         <div id="soldout" className="mt-10">
             <SoldOutCallout
@@ -927,6 +973,7 @@ export default async function ProductPage({ params }: { params: { region: string
           anchor="best"
           preorder={pre}
           store={{ cents: best.priceCents, storeName: best.storeName, href: bestLink.href, rel: bestLink.rel, retailer: offerRetailer(best.store, best.storeName, r.market), marketplace: best.marketplace, storeKey: best.store, product: p.slug }}
+          totalStore={totalStore}
           pick={ebayPick}
         />
       ) : (

@@ -9,8 +9,6 @@ import { ReturnNudge } from "@/components/ReturnNudge";
 import { BottomNav } from "@/components/BottomNav";
 import { RateCard } from "@/components/site-reviews/RateCard";
 import { SignInCorner } from "@/components/account/SignInCorner";
-import { AdFreeSync } from "@/components/premium/AdFreeSync";
-import { ADFREE_BOOT_SCRIPT } from "@/lib/premium-member";
 import { IMPACT_SITE_VERIFICATIONS } from "@/lib/affiliate";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
 import { GA4_ID, ga4BootScript, ga4ScriptSrc } from "@/lib/ga4";
@@ -67,8 +65,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         {/* The visitor's own region (owner, 2026-11-01): a person, never a crawler, on another region's page goes to theirs. lib/region-boot.ts. */}
         <script dangerouslySetInnerHTML={{ __html: REGION_BOOT_SCRIPT }} />
-        {/* Premium members: data-adfree on <html> before first paint hides the banner ads (lib/premium-member.ts). */}
-        <script dangerouslySetInnerHTML={{ __html: ADFREE_BOOT_SCRIPT }} />
         {/* Product photos: 96% are on Shopify's CDN, most of the rest on TCGplayer's.
             Warming those two connections is the cheapest LCP win there is. TCGplayer's is a full preconnect since 2026-11-22: a
             TCGplayer photo was the measured LCP element on every page Lighthouse read (/us, a product page, /us/sealed, /us/hot-100,
@@ -101,7 +97,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(siteJsonLd()) }} />
         <QuickView />
         <SignInCorner />
-        <AdFreeSync />
         {/* Rate us (owner, 2026-11-03): the corner card, asking only after real use; RiftCompare keeps the ratings. */}
         <RateCard />
         <ReturnNudge />
