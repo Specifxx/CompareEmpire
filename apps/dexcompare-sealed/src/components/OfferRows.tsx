@@ -103,7 +103,7 @@ export function ShippingToggle() {
       type="button"
       aria-pressed={mode === m}
       onClick={() => setShipMode(m)}
-      className={`min-h-9 rounded-full px-3 text-xs font-semibold transition-colors ${mode === m ? "bg-ink text-surface" : "text-muted hover:text-ink"}`}
+      className={`min-h-11 rounded-full px-3 text-xs font-semibold transition-colors ${mode === m ? "bg-ink text-surface" : "text-muted hover:text-ink"}`}
     >
       {label}
     </button>
@@ -235,9 +235,9 @@ export function StoreRow({ d, preorder, top, bestStore, hint }: { d: StoreRowDat
         <span className="or-name">{d.name}</span>
         {tcg && <TcgSaleChip />}
         {d.marketplace && (
-          <span className="hidden shrink-0 rounded-full border border-line bg-raised px-2 py-0.5 sm:inline text-[10px] font-bold uppercase leading-3 tracking-wide text-muted">Marketplace</span>
+          <span className="hidden shrink-0 rounded-full border border-line bg-raised px-2 py-0.5 sm:inline text-xs font-bold uppercase leading-4 tracking-wide text-muted">Marketplace</span>
         )}
-        {d.stale && <span className="shrink-0 rounded-full border border-line bg-raised px-2 py-0.5 text-[10px] font-bold uppercase leading-3 tracking-wide text-muted">Stale price</span>}
+        {d.stale && <span className="shrink-0 rounded-full border border-line bg-raised px-2 py-0.5 text-xs font-bold uppercase leading-4 tracking-wide text-muted">Stale price</span>}
         {pinned ? (
           top ? (
             <span className={badge}>Best price</span>

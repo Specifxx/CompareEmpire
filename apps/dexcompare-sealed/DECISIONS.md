@@ -1998,3 +1998,18 @@ That layout is prerendered at build and must not read the database (`tests/verce
 `/api/ad-tiles` (request-time, CDN six hours). Every existing rule still applies: one prompt slot a visit, never while typing, no eBay
 in the pop-up, no Amazon in pop-ups or the strip, never in the app. No ad depends on who the visitor is
 (`tests/premium-sees-all-ads.test.ts`).
+
+## 2026-12-03: Dex phone test follow-up (Ata, Fiverr FO823501F6D02): blank band, small type, tap targets, affiliate links pinned
+
+Owner (Bill): fix every finding, take Ata's recommendation on findings 1 and 2, and make sure affiliate links are not affected. Verified the
+5fb0f5a5 fixes in real renders at 375 and 430 px (no horizontal scroll; header search fills the row on focus; results reach the first
+screen; total is the main price; "In stock as of 7 hours ago"). What was still wrong, fixed here:
+- Finding 6: in "Price + shipping" the best-price card still had a ~110 px blank band when eBay was the best price (the hidden store top and its
+  "Also on eBay" line set the cell's height). The eBay top now carries the cheapest store's full line, shipping and checked time (no
+  "vs $154.99 a…" cut), its badge line wraps, and the hidden price top reserves no row for its eBay line while "Price + shipping" shows.
+- Finding 7: badge and tag type 11/10 px to 12 px; thumbs get a 44 px tap area (negative margin, no taller row); the Price/Price + shipping
+  switch, chart ranges and the section tabs 44 px.
+- Affiliate links: eBay (EPN campid 5339155912 + customid), TCGplayer (partner link + sharedid) and Amazon (tag + ascsubtag, rel sponsored)
+  were compared before and after 5fb0f5a5 in all seven regions: byte-identical. `tests/affiliate-links-pinned.test.ts` pins them.
+- Two stale tests updated (Amazon row is the stores' button style since BUG-02; DEPLOY.md lists `tcgplayer-gift-popup`).
+Where eBay and TCGplayer sit in the price table (rows vs a Marketplaces block) is the "Put eBay and TCGplayer in price rows" thread's call, not this entry's.

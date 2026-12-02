@@ -101,7 +101,9 @@ function WithTotal({ total, priceTop, ...props }: BestPriceCardProps & { total: 
   const on = useShipMode() === "total";
   return (
     <div className="grid grid-cols-[minmax(0,1fr)]">
-      <div className={`col-start-1 row-start-1 ${on ? "invisible" : ""}`} aria-hidden={on || undefined}>
+      {/* BUG-06: while "Price + shipping" shows, the hidden price top reserves no row for its "Also on eBay" line (the visible top has
+          none), so the card has no blank band under the button; switching to "Price" is the visitor's own tap. */}
+      <div className={`col-start-1 row-start-1 ${on ? "invisible [&_[data-ebay-alt]]:hidden" : ""}`} aria-hidden={on || undefined}>
         {priceTop}
       </div>
       <div className={`col-start-1 row-start-1 ${on ? "" : "invisible"}`} aria-hidden={!on || undefined}>
@@ -371,10 +373,23 @@ function EbayTop(props: BestPriceCardProps & { cents: number | null; href: strin
             <span className="ad-pill">Ad</span>
             {/* the listing's age always shows; the cheapest store's price after it is cut first on a narrow phone */}
             <span className="shrink-0">· updated {age || "26 h ago"}</span>
-            <span className="min-w-0 truncate">
-              · vs {money(store.cents, market)} {store.where}
-            </span>
           </div>
+          {/* BUG-06 / BUG-07 (2026-12-02, Dex phone test): the cheapest store's price is its own line, never cut to "vs $154.99 a…", and
+              carries the same shipping and checked lines the store's top has, so this top fills the cell the store's top sets (no blank gap). */}
+          <div className="tabular mt-0.5 text-sm text-muted" data-ebay-vs-store="">
+            Cheapest store {money(store.cents, market)} {store.where}
+            {store.checked && (
+              <span>
+                {" "}
+                · checked <Ago iso={store.checked} initial={timeAgo(store.checked)} />
+              </span>
+            )}
+          </div>
+          {props.storeShip && (
+            <div className="tabular mt-0.5 truncate text-sm text-muted" title={props.storeShip.title}>
+              {props.storeShip.text}, cheapest measured
+            </div>
+          )}
         </div>
         {href ? (
           <OutboundLink
@@ -394,8 +409,8 @@ function EbayTop(props: BestPriceCardProps & { cents: number | null; href: strin
         )}
       </div>
       {badgeLine && (
-        <p className="mt-3 flex flex-nowrap gap-2 overflow-hidden whitespace-nowrap text-sm font-semibold text-open">
-          {saving && <span className="min-w-0 truncate">{saving}</span>}
+        <p className="mt-3 flex flex-wrap gap-2 text-sm font-semibold text-open">
+          {saving && <span>{saving}</span>}
           {msrpVs && <MsrpPill b={msrpVs} />}
         </p>
       )}

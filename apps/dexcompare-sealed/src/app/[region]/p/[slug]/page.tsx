@@ -767,7 +767,7 @@ export default async function ProductPage({ params }: { params: { region: string
             ...(faq.length ? [["#faq-h", "FAQ"]] : []),
           ].map(([href, label]) => (
             <li key={href}>
-              <a href={href} className="chip min-h-9 whitespace-nowrap">
+              <a href={href} className="chip min-h-11 whitespace-nowrap">
                 {label}
               </a>
             </li>
