@@ -22,3 +22,12 @@ of TCGplayer's sale through the offer calendar's Christmas phases, the TCGplayer
 
 Owner (1 Dec): "make the see the deals underlined and the ad the actual button for all sites". The TCGplayer link is the yellow pill with
 its "Ad" label inside; our own deals page is an underlined link. Released urgently on the owner's go (1 Dec 07:36 UTC).
+
+## 2026-12-02: A budget shopper with a Deal Score whose formula is on the page
+
+From the pokeprice.gg copy brief (Bill, 2 Dec): pick a budget, a risk level and a type, get a short hand of products with a score and a
+reason. DexCompare is sealed-only, so "risk" is defined as the evidence behind a price (Safe: in stock at 3+ stores, Balanced: 2+,
+Moonshot: anywhere), never a forecast. The Deal Score (lib/budget.ts) is out of 100: 70 points for how far the cheapest price is under
+the median of the stores in stock (30% under or more = all 70; no median = none), 30 points for stores in stock (5+ = all 30). The formula
+is printed on the page. Discovery only: no outbound link, no ad, nothing stored; at most 300 compact rows go to the browser. Indexed
+only where the tools index is (US, AU). Not done from that brief, on purpose: card-page items (no singles here), graded prices (none).
