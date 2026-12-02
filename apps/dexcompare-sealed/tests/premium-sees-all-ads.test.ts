@@ -20,3 +20,12 @@ test("ad-free is not sold as a Premium benefit: no ad-free copy on the premium p
   assert.doesNotMatch(src("src/app/(site)/premium/page.tsx"), /ad-free|adfree|no ads|without ads|without banners/i, "the pricing page does not sell ad removal");
   assert.doesNotMatch(src("src/components/premium/PremiumPanel.tsx"), /ad-free|adfree|no ads|without ads|without banners/i, "the panel does not sell ad removal");
 });
+
+test("every page under (site) carries the ads: account, profile, Premium and watches are not ad-free pages (owner, 2026-12-02)", () => {
+  const layout = src("src/app/(site)/layout.tsx");
+  assert.match(layout, /SiteAdsBelow/, "the (site) layout draws the banners and gutter columns below the content");
+  assert.match(layout, /SiteAdsFixed/, "the (site) layout draws the phone dock and the pop-up");
+  const ads = src("src/components/SiteAds.tsx");
+  for (const part of ["SoftInlineAds", "SoftGutterAds", "SoftSideAds", "SoftHeavyPopups"]) assert.match(ads, new RegExp(part), `${part} is mounted`);
+  assert.doesNotMatch(ads.replace(/^\/\/.*$/gm, ""), /premium|isMember|usePremium/i, "no ad here depends on who the visitor is");
+});
