@@ -20,7 +20,6 @@ import {
   type FeedKind,
 } from "@/lib/ebay-context";
 import { FEED_FIRST_INDEX } from "@/lib/ebay-ads";
-import { mktOrderSeen } from "@/lib/mkt-order";
 import { listingCents, pickListing, type PriceFloor, ebayMayBeBest } from "@/lib/ebay-offer-row";
 import { ebayDeliveredCents, ebayShipCents, pickBestPrice } from "@/lib/best-price";
 import { deliveredTotal } from "@/lib/shipping-rank";
@@ -728,10 +727,9 @@ import { StoreVote } from "./StoreVote";
 import { CartAddButton } from "./cart/CartAddButton";
 
 /**
- * A product's price table with eBay and TCGplayer as rows among the stores (the owner, 2026-10-26). On the product page
- * (`marketplacesBelow`) the stores come first, cheapest first, and eBay, TCGplayer and Amazon sit in a labelled "Marketplaces"
- * block below them (mobile test report, 2026-12-02, BUG-02); in the quick view they stay pinned at the top, eBay first, then
- * TCGplayer, then Amazon. Every row has the store rows' layout; only the button tells them apart: eBay blue, TCGplayer ink, the cheapest
+ * A product's price table with eBay, TCGplayer and Amazon as rows at the TOP of the one table, eBay first, then TCGplayer, then Amazon, then the
+ * stores, cheapest first (owner, 2026-12-02: "eBay and TCGplayer should behave exactly like the other store prices … except they have an
+ * extra best price tag, are always shown on top, and have coloured buttons"; this reverses the 2026-12-02 Marketplaces block, BUG-02). Every row has the store rows' layout; only the button tells them apart: eBay blue, TCGplayer ink, the cheapest
  * store red, the others soft.
  *
  * The cheapest row of the whole table carries the tint and "Best price", whichever it is: the eBay listing when it is a new listing in
@@ -759,15 +757,8 @@ export function OfferRowsWithEbay({
   preorder = false,
   rowsTest = false,
   maxRows,
-  marketplacesBelow = false,
-  marketplacesFirst = false,
 }: {
   rows: StoreRowData[];
-  /** The product page (owner, 2026-11-23 UX review, P1 10: "Lead with the best-price store and move marketplaces to a labelled block
-   *  below"): the stores first, cheapest first, then eBay, TCGplayer and Amazon under a "Marketplaces" label. Never the quick view. */
-  marketplacesBelow?: boolean;
-  /** The labelled Marketplaces block above the stores instead of below (2026-11-26, Dex product page). */
-  marketplacesFirst?: boolean;
   /** The product page's rows test (lib/rows-test.ts); never the quick view. */
   rowsTest?: boolean;
   /** The TCGplayer row, pinned third, under eBay and Amazon (owner, 2026-11-06; OfferTable builds it); null = none. */
@@ -787,11 +778,6 @@ export function OfferRowsWithEbay({
   const placement: Placement = "listings-offer-row";
   const { ref, item, cents, bestable, stale: ebayStale, age } = useEbayPick({ region, slug, floor, packs, placement });
   const { mode, rows } = useRankedRows(given);
-  // The marketplace order test (lib/mkt-order.ts): only a non-US product page's Marketplaces block; CSS does the reordering.
-  const nonUs = REGIONS[region].market !== "US";
-  useEffect(() => {
-    if (marketplacesBelow && nonUs) mktOrderSeen();
-  }, [marketplacesBelow, nonUs]);
   // The best price of the whole table (lib/best-price.ts pickBestPrice: the one rule the badge, the quick view's box, the card
   // and the buy bar share): the cheapest you can buy from, in either ranking. The store by its delivered total where its shipping
   // is measured (deliveredTotal: null where it is not, so it is compared by its price); TCGplayer, comparable and open, by its
@@ -806,6 +792,8 @@ export function OfferRowsWithEbay({
   });
   // The hint beside a plain store's "Best price" chip names the paid rows this list has: eBay's is always here, TCGplayer's when pinned.
   const hint = bestHint({ ebay: true, tcgplayer: tcg != null });
+  // A marketplace holds the best price: no store says "Best deal" or "Best store price" (owner, 2026-12-02: the label belongs to the cheapest row).
+  const marketBest = top === "tcg" || top === "ebay";
   const ebayRow = <EbayOfferRow key={EBAY_ROW_KEY} region={region} placement={placement} query={query} item={item} cents={cents} age={age} stale={ebayStale} best={top === "ebay"} />;
   type Slot = { key: string; open: boolean; node: ReactNode };
   // Owner, 2026-11-17 (final): eBay first, then TCGplayer, then Amazon (priced, or the unpriced "Check on Amazon" row), all above the
@@ -817,16 +805,19 @@ export function OfferRowsWithEbay({
   ];
   const slots: Slot[] = [
     ...pinSlots,
-    ...rows.map((d) => ({ key: d.key, open: d.open, node: <StoreRow key={d.key} d={d} preorder={preorder} top={top === "store" && d === store} bestStore={(top === "tcg" || top === "ebay") && d === store} hint={hint} /> })),
+    ...rows.map((d) => ({ key: d.key, open: d.open, node: <StoreRow key={d.key} d={marketBest ? { ...d, bestDeal: false } : d} preorder={preorder} top={top === "store" && d === store} hint={hint} /> })),
   ];
   // The rows test (lib/rows-test.ts): arm b draws the pinned rows and the cheapest few stores, the rest behind "Show N more stores".
   const rt = useRowsTestVisit(rowsTest && !preorder && rtEligible(rows.length), region);
   const split = splitRows(slots, rtVisible(rt?.arm ?? null, slots.length - rows.length, slots.length));
   // maxRows: the first N slots, no folded groups; the rest is on the full page.
   const capped = maxRows != null && slots.length > maxRows;
-  const shown = capped ? slots.slice(0, maxRows) : split.shown;
-  const moreOpen = capped ? [] : split.moreOpen;
-  const moreClosed = capped ? [] : split.moreClosed;
+  // The product page lists every row in the server HTML (no folded group), as it did while the marketplaces sat below: only the quick
+  // view (maxRows) is cut, and the folded groups remain for the rows test arm.
+  const flat = maxRows == null && !rowsTest;
+  const shown = capped ? slots.slice(0, maxRows) : flat ? slots : split.shown;
+  const moreOpen = capped || flat ? [] : split.moreOpen;
+  const moreClosed = capped || flat ? [] : split.moreClosed;
   const hiddenRows = capped ? slots.length - maxRows : 0;
   const list = (part: Slot[]) => part.map((r) => r.node);
   const more = (label: string, part: Slot[]) => (
@@ -841,34 +832,6 @@ export function OfferRowsWithEbay({
       <ul className="-mx-4 -mb-1 mt-1 divide-y divide-line border-t border-line sm:-mx-5">{list(part)}</ul>
     </details>
   );
-  if (marketplacesBelow) {
-    // Every store row in the server HTML, as before (no folded group), and the labelled Marketplaces block BELOW them (mobile
-    // test report, 2026-12-02, BUG-02: the block sat above the stores, so the list opened with ads and the cheapest store was
-    // fourth, below the fold). The block sat above the stores from 2026-11-26 (Head of Conversion's read: with it below, phone
-    // visitors' paid clicks fell from 22.9 to 15.7 per 100 while store clicks rose from 23.0 to 29.0); the test report
-    // reverses that on trust grounds, and the trade-off is recorded here rather than re-litigated in code.
-    const storeSlots = slots.slice(pinSlots.length);
-    const stores = (
-      <div className="group/offers divide-y divide-line" data-best={top ?? undefined}>
-        <ul className="divide-y divide-line">{list(storeSlots)}</ul>
-      </div>
-    );
-    const block = (
-      <div className={`${marketplacesFirst ? "border-b" : "border-t"} border-line bg-raised`} data-marketplaces="" data-us={nonUs ? "0" : "1"}>
-        <p className="flex items-center gap-2 px-4 pb-1 pt-3 text-xs font-bold uppercase tracking-wide text-muted sm:px-5">
-          Marketplaces <span className="ad-pill">Ad</span>
-          <span className="font-normal normal-case tracking-normal">many sellers, paid links</span>
-        </p>
-        <ul className="divide-y divide-line">{list(pinSlots)}</ul>
-      </div>
-    );
-    return (
-      <div ref={ref}>
-        {marketplacesFirst ? block : stores}
-        {marketplacesFirst ? stores : block}
-      </div>
-    );
-  }
   return (
     <RowsTestContext.Provider value={rt}>
     <div ref={ref}>
