@@ -35,8 +35,7 @@ import { Section } from "@/components/Section";
 import { BestPriceCard } from "@/components/BestPriceCard";
 import { StockPill } from "@/components/StockPill";
 import { stockHeadline } from "@/lib/stock";
-import { dropText, priceGap, shareText } from "@/lib/share-link";
-import { DropShare } from "@/components/DropShare";
+import { priceGap, shareText } from "@/lib/share-link";
 import { ShareButton } from "@/components/ShareButton";
 import { VaultAddButton } from "@/components/vault/VaultAddButton";
 import { StickyBuyBar } from "@/components/StickyBuyBar";
@@ -729,14 +728,6 @@ export default async function ProductPage({ params }: { params: { region: string
             </div>
           )}
           {best && historyStats && <PriceHistoryStats stats={historyStats} market={r.market} />}
-          {best && !best.marketplace && (
-            <DropShare
-              path={`/${r.region}/p/${p.slug}`}
-              title={heading}
-              text={dropText(heading, { cents: best.priceCents, store: best.storeName, inName: r.inName, preorder: pre }, (c) => money(c, r.market))}
-              className="mt-2"
-            />
-          )}
           {bf && <BlackFridayStrip {...bf} />}
           {/* The price alert, under the best price where people look (2026-11-12: it was a text link under the whole table and the
               service held no alerts). RiftCompare's shared alert service emails when it drops (lib/alert-feed.ts, DECISIONS.md 2026-11-02).
