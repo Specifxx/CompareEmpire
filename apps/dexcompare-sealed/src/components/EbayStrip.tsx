@@ -736,7 +736,7 @@ import { CartAddButton } from "./cart/CartAddButton";
  * The cheapest row of the whole table carries the tint and "Best price", whichever it is: the eBay listing when it is a new listing in
  * the stores' currency cheaper than every store you can buy from (never on a pre-order product, `allowBest`), TCGplayer when its offer
  * is in the region's currency (the US) and cheaper, else the cheapest store. The cheapest store keeps its red button either way and
- * reads "Best store price" when eBay or TCGplayer is cheaper (owner, 2026-12-02: the badge must name the cheapest row, not the
+ * reads "Best store price" only when eBay or TCGplayer holds the best price (owner, 2026-12-03: the label is used only then; the badge must name the cheapest row, not the
  * cheapest store). Neither eBay nor TCGplayer is counted as a store ("Prices at N stores", the median). In EITHER ranking: under
  * "Price + shipping" the comparison is by delivered total where shipping is known — a store's cheapest measured shipping, eBay's
  * stated postage (free shipping counts as a known $0) — and by price where it is not (TCGplayer's shipping is at checkout), so a
@@ -816,7 +816,7 @@ export function OfferRowsWithEbay({
   ];
   const slots: Slot[] = [
     ...pinSlots,
-    ...rows.map((d) => ({ key: d.key, open: d.open, node: <StoreRow key={d.key} d={d} preorder={preorder} top={top === "store" && d === store} bestStore={top !== "store" && d === store} hint={hint} /> })),
+    ...rows.map((d) => ({ key: d.key, open: d.open, node: <StoreRow key={d.key} d={d} preorder={preorder} top={top === "store" && d === store} bestStore={(top === "tcg" || top === "ebay") && d === store} hint={hint} /> })),
   ];
   // The rows test (lib/rows-test.ts): arm b draws the pinned rows and the cheapest few stores, the rest behind "Show N more stores".
   const rt = useRowsTestVisit(rowsTest && !preorder && rtEligible(rows.length), region);
