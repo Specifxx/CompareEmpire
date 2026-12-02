@@ -23,9 +23,8 @@ test("arm local only moves TCGplayer below Amazon, only in a non-US Marketplaces
   const rules = css.slice(css.indexOf("The marketplace order test"), css.indexOf("Reduced motion, everywhere"));
   assert.match(rules, /html\[data-mktorder="local"\] \[data-marketplaces\]\[data-us="0"\] > ul > li\[data-row="tcgplayer"\] \{ order: 1; \}/);
   assert.doesNotMatch(rules, /content:|display: none/, "same rows, same words");
-  const strip = read("src/components/EbayStrip.tsx");
-  assert.match(strip, /data-marketplaces="" data-us=\{nonUs \? "0" : "1"\}/);
-  assert.match(strip, /if \(marketplacesBelow && nonUs\) mktOrderSeen\(\)/);
+  // Retired 2026-12-02 (owner): the Marketplaces block is gone, so the test has no block to reorder and never counts a visit.
+  assert.doesNotMatch(read("src/components/EbayStrip.tsx"), /mktOrderSeen/);
 });
 
 test("clicks count once per network per visit, only after a seen, never in the quick view", () => {

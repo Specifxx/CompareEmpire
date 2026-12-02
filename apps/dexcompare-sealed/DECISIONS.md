@@ -1998,3 +1998,16 @@ That layout is prerendered at build and must not read the database (`tests/verce
 `/api/ad-tiles` (request-time, CDN six hours). Every existing rule still applies: one prompt slot a visit, never while typing, no eBay
 in the pop-up, no Amazon in pop-ups or the strip, never in the app. No ad depends on who the visitor is
 (`tests/premium-sees-all-ads.test.ts`).
+
+## 2026-12-03: eBay, TCGplayer and Amazon are the first rows of the one price table again (owner)
+
+Owner, 2 Dec, from DexCompare and MTG Compare product pages: "why are eBay and TCGplayer not in the actual page price rows? … They should
+behave exactly like the other store prices on our website except they have an extra best price tag (if they are), are always shown on top,
+and have coloured buttons"; and on a page where eBay at US$95.00 was the cheapest: "why does it say best deal when eBay is the best deal and
+should be on the price rows?" This reverses the 2026-11-23 and 2026-12-02 "Marketplaces block below the stores" (`marketplacesBelow`, BUG-02).
+The product page's table draws eBay, TCGplayer and Amazon (Amazon stays the API-only row: a live price from its own API, else a search,
+never a non-API number) as its first rows, then every store cheapest first, in the same row layout, cart button, shipping line and freshness;
+only the button colour and the "Ad" label differ. "Best price" goes on whichever row is truly cheapest, marketplaces included, and while a
+marketplace holds it NO store row says "Best deal" or "Best store price" (the 2026-12-03 "Best store price" chip is dropped). The page still
+lists every row in the server HTML; the quick view is unchanged. The marketplace order test (`mkt-order`, outside the US) is retired: it
+reordered a Marketplaces block that no longer exists, so it never counts a visit. Links, tags and `rel="sponsored"` are untouched.
