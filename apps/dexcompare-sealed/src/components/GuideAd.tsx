@@ -20,7 +20,7 @@ export function gadArmOf(v: string | null): GadArm | null {
   return v === "ad" || v === "none" ? v : null;
 }
 
-/** This visitor's arm, tossing the coin on first sight. Null: not in the test (before the start, no storage, a member). */
+/** This visitor's arm, tossing the coin on first sight. Null: not in the test (before the start, no storage). */
 export function guideAdArm(now: number = Date.now()): GadArm | null {
   try {
     if (typeof window === "undefined" || now < GUIDE_AD_TEST_START) return null;

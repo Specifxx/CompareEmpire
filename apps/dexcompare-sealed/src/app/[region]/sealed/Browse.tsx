@@ -59,15 +59,15 @@ export async function BrowsePage({ r, page }: { r: RegionInfo; page: number }) {
   return (
     <div className="page py-8">
       <Breadcrumbs items={[{ href: `/${r.region}`, label: r.name }, page > 1 ? { href: base, label: "All sealed" } : { label: "All sealed" }, ...(page > 1 ? [{ label: `Page ${page}` }] : [])]} />
-      <h1 className="ph-h1">Compare Pokémon sealed prices in {r.inName}</h1>
-      <p className="ph-lede">
+      <h1 className="ph-h1 browse-h1">Compare Pokémon sealed prices in {r.inName}</h1>
+      <p className="ph-lede browse-intro">
         {total.toLocaleString("en")} products across {storesInMarket(r.market).length} {r.adjective} stores
         {r.market === "US" && " and TCGplayer"}. Prices are in {r.currency} and exclude shipping.
       </p>
       {/* A line of its own that never wraps: <Ago> corrects the cached "3 hours ago" in the browser, and a longer or shorter phrase
           inside the paragraph above could change its line count and move the whole page. */}
       {checked && (
-        <p className="mt-1.5 flex items-center gap-2 whitespace-nowrap text-sm text-muted">
+        <p className="browse-intro mt-1.5 flex items-center gap-2 whitespace-nowrap text-sm text-muted">
           <span className="h-2 w-2 shrink-0 rounded-full bg-open" aria-hidden="true" />
           <span>
             Prices checked <Ago iso={checked.toISOString()} initial={timeAgo(checked)} />

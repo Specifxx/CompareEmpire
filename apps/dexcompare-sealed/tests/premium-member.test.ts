@@ -65,5 +65,4 @@ test("the premium page keeps free alerts free and says what Premium does not do"
 test("premium members see all ads: no ad-free boot script and no CSS rule hides an ad for a member", () => {
   assert.doesNotMatch(read("src/lib/premium-member.ts"), /ADFREE_BOOT_SCRIPT/);
   assert.doesNotMatch(read("src/app/layout.tsx"), /AdFreeSync|ADFREE_BOOT_SCRIPT/);
-  assert.doesNotMatch(read("src/app/globals.css"), /data-adfree/);
-});
+  assert.doesNotMatch(read("src/app/globals.css"), /data-adfree/);});

@@ -240,6 +240,9 @@ export default async function ProductPage({ params }: { params: { region: string
   )[0];
   const totalBest = byTotal?.ship ? byTotal : null;
   const totalLink = totalBest ? offerLink(totalBest.o.store, totalBest.o.url, r.region, "product-best") : null;
+  // The cheapest store's measured shipping, for the best-price card's own shipping line (BUG-06: the stacked tops must
+  // carry the same lines, or the cell keeps the taller one's height as blank space under the shorter one's button).
+  const bestShip = best && !best.marketplace ? shippingCell(best.store, r.market, best.priceCents, (c) => money(c, r.market)) : null;
   const stores = p.offers.filter((o) => !o.marketplace);
   const openStores = open.filter((o) => !o.marketplace).length;
   const tcgOpen = open.some((o) => o.marketplace);
@@ -686,6 +689,9 @@ export default async function ProductPage({ params }: { params: { region: string
                         }
                       : null
                   }
+                  // The cheapest store's measured shipping, for the best-price card's own shipping line (BUG-06: the stacked tops must
+                  // carry the same lines, or the cell keeps the taller one's height as blank space under the shorter one's button).
+                  storeShip={bestShip ? { text: bestShip.text, title: bestShip.title } : null}
                   total={
                     totalBest && totalLink
                       ? {
@@ -700,6 +706,7 @@ export default async function ProductPage({ params }: { params: { region: string
                             button: `Go to ${totalBest.o.storeName}`,
                             storeKey: totalBest.o.store,
                             product: p.slug,
+                            checked: totalBest.o.lastSeen,
                           },
                           shipCents: totalBest.ship!.min,
                           shipText: totalBest.ship!.text,
@@ -779,8 +786,9 @@ export default async function ProductPage({ params }: { params: { region: string
 
       <Section id="prices" title={tableTitle} className="mt-8 sm:mt-10">
         {p.offers.length ? (
-          // eBay and TCGplayer are pinned at the top of the table, eBay first, TCGplayer second, then the stores cheapest first; each is an
-          // ordinary row with its own button colour, and the cheapest row of the whole table is highlighted (owner, 2026-10-26).
+          // The stores first, cheapest first, then eBay, TCGplayer and Amazon in a labelled "Marketplaces" block below
+          // them (mobile test report, 2026-12-02, BUG-02); each is an ordinary row with its own button colour, and the
+          // cheapest row of the whole table is highlighted (owner, 2026-10-26).
           <OfferTable
             offers={p.offers}
             region={r.region}
@@ -826,8 +834,8 @@ export default async function ProductPage({ params }: { params: { region: string
         <AfterBuyAlert site={ALERT_SITE_KEY} productId={p.id} region={r.market} priceCents={here?.lowestPriceCents ?? null} productName={heading} />
       </Section>
 
-      {/* eBay, TCGplayer and Amazon are rows of the table now (pinned at its top: eBay and TCGplayer by the owner 2026-10-26, Amazon
-          2026-10-29), so an in-stock page needs nothing here. Sold out everywhere, the callout says so plainly and leads to the marketplaces. */}
+      {/* eBay, TCGplayer and Amazon are rows of the table now (in the Marketplaces block below the stores; eBay and
+          TCGplayer by the owner 2026-10-26, Amazon 2026-10-29), so an in-stock page needs nothing here. Sold out everywhere, the callout says so plainly and leads to the marketplaces. */}
       {best ? null : (
         <div id="soldout" className="mt-10">
             <SoldOutCallout

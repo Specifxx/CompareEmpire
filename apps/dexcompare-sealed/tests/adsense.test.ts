@@ -48,8 +48,7 @@ test("the guides ad test: half of visitors, guides only, never before 2 Dec, scr
   assert.equal(GUIDE_AD_TEST_START, Date.UTC(2026, 11, 2));
   const c = readFileSync(new URL("../src/components/GuideAd.tsx", import.meta.url), "utf8");
   assert.match(c, /now < GUIDE_AD_TEST_START\) return null/);
-  assert.doesNotMatch(c, /data-adfree/, "Premium members see the guide ad too (owner, 2026-12-02)");
-  assert.match(c, /< 128 \? "ad" : "none"/);
+  assert.doesNotMatch(c, /data-adfree/, "Premium members see the guide ad too (owner, 2026-12-02)");  assert.match(c, /< 128 \? "ad" : "none"/);
   assert.match(c, /track\(name, \{ arm \}\)/);
   assert.match(c, /arm === "ad" \? <AdSenseUnit/);
   assert.equal(gadArmOf("ad"), "ad");

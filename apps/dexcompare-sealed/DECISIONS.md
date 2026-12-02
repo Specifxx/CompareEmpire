@@ -1,5 +1,13 @@
 
 
+## 2026-12-02 — Mobile test: buy links go to the product page; stores first (owner)
+
+A phone test of the Chaos Rising Booster Box page (iPhone 14 Pro Max, Safari) found two trust problems, and the owner reversed two earlier calls on the spot:
+
+- **Straight to checkout is gone.** Since 2026-11-06, an in-stock Shopify row linked to the store's `/cart/<variant>:1` checkout permalink. Testers read "View deal" as the product page and landed on a checkout instead, so `offerLink` now returns the store's product URL untouched. A URL that genuinely is a checkout/cart URL is labelled "Go to checkout" instead. Stores still open in a new tab.
+- **Marketplaces sit below the stores.** Since 2026-11-26 the labelled Marketplaces block (eBay, TCGplayer, Amazon) sat above the store list, because putting it below had cut paid clicks from 22.9 to 15.7 per 100. Testers read the list as ads above the cheapest store, with the cheapest fourth and below the fold, so the cheapest store leads again and the Marketplaces block moves below the stores, with the Amazon row using the same button style as the others. The paid-click cost is accepted: the list has to read as cheapest first, as promised.
+- **Same release:** the store rows show the delivered total (item + shipping) as the main price in the default Price + shipping mode, with the item price secondary, because the list ranks by total while the big number was the item price; stock reads "In stock as of X hours ago" instead of plain "In stock"; the best-price card's empty space under the total-top button is filled with the per-pack, badges and checked lines; the header search expands to the full row while focused; a search on the browse page hides the intro and shrinks the title so results reach the first screen; small labels and tap targets grow (44px where feasible); the quick view's eBay/TCGplayer tiles grow from 56px to 72px; and the last `data-adfree` checks are removed (Premium keeps the ads, 2026-12-01).
+
 ## 2026-12-01 — Premium keeps the ads (owner)
 
 The owner found that "no ads" was a Premium perk while most new accounts were on a free pass or the free week, so those visitors saw no eBay or TCGplayer links at all. Those ads are useful to a buyer and are the sites' income, so **members see every ad**. The `data-adfree` flag is never set now (the boot script is empty, the sync only clears a leftover one) and every "no banner ads" line is gone from the Premium copy. The pop-up rules still hold: one a visit, never while typing, no eBay or Amazon in pop-ups.
