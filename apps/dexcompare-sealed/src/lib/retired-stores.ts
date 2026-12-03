@@ -27,6 +27,14 @@
 //   User-Agent; last good read 18 Nov.
 // - collectorclash (UK): shop answers, but its `pokemon` collection and its whole products.json are empty and it lists
 //   no collections; last good read 16 Nov. Add either back if it reads live again.
+//
+// Retired 2026-12-03 (Dex site loop, backlog recheck of 30 Nov): the daily import (a GitHub runner) read no product
+// from each for over a week ("no products read" in data/public/store-stats.json on every run since):
+// - fancytreasure (EU, WooCommerce): last good read 7 Nov.
+// - fuhrioustc (EU, Shopify): last good read 10 Nov.
+// - legendsandcollectables (AU, Shopify): last good read 23 Nov.
+// - geekfactorydeauville (EU, WooCommerce): last good read 26 Nov.
+// Add any back once the probe reads it live again.
 export const RETIRED_STORES: Readonly<Record<string, "US" | "UK" | "CA" | "AU" | "EU">> = {
   industria61: "EU",
   tradingcardgamestore: "EU",
@@ -38,6 +46,10 @@ export const RETIRED_STORES: Readonly<Record<string, "US" | "UK" | "CA" | "AU" |
   collectivecubed: "US",
   cardworld: "EU",
   collectorclash: "UK",
+  fancytreasure: "EU",
+  fuhrioustc: "EU",
+  legendsandcollectables: "AU",
+  geekfactorydeauville: "EU",
 };
 
 /** Where a retired store's old page goes: its own region's store directory, or null for a key that was never retired. */
