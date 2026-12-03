@@ -72,7 +72,7 @@ test("BUG-05: the delivered total is shown, and in the default Price + shipping 
   assert.match(rows, /\{d\.ship \? `\$\{d\.price\} · \$\{d\.ship\.text\}` : d\.price\}/);
 });
 
-test("quick view ads bigger: MiniSealedAds large renders 72px tiles, the default 56px; QuickView passes large", () => {
+test("quick view ads bigger: MiniSealedAds large renders 136px cards (owner, 2026-12-03: bigger), the default 56px; QuickView passes large", () => {
   const props = {
     region: "us" as const,
     context: "item:x",
@@ -85,8 +85,9 @@ test("quick view ads bigger: MiniSealedAds large renders 72px tiles, the default
   const small = render(React.createElement(MiniSealedAds, props));
   const big = render(React.createElement(MiniSealedAds, { ...props, large: true }));
   assert.match(small, /w-\[56px\]/);
-  assert.doesNotMatch(small, /w-\[72px\]/);
-  assert.match(big, /w-\[72px\]/);
+  assert.doesNotMatch(small, /w-\[136px\]/);
+  assert.match(big, /w-\[136px\]/);
+  assert.match(big, /h-\[204px\]/, "a fixed card height: nothing moves when the listings arrive");
   assert.doesNotMatch(big, /w-\[56px\]/);
   const qv = readFileSync(new URL("../src/components/QuickView.tsx", import.meta.url), "utf8");
   assert.match(qv, /<MiniSealedAds[\s\S]{0,800}?large/);
