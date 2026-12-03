@@ -22,6 +22,10 @@ import { EbayStrip, MiniSealedAds } from "@/components/EbayStrip";
 import { marketplaceOf } from "@/lib/ebay-context";
 import { ebayQuery, SoldOutCallout } from "@/components/Marketplaces";
 import { OfferTable } from "@/components/OfferTable";
+import { XpSeen, XpShow } from "@/components/Xp";
+import { TcgAlso } from "@/components/TcgAlso";
+import { WeeklyDropsBox } from "@/components/WeeklyDropsBox";
+import { weeklyBoxLive } from "@/lib/weekly-box";
 import { amazonLiveFor } from "@/lib/amazon-live";
 import { amazonCarries } from "@/lib/amazon";
 import { ReportPrice } from "@/components/ReportForms";
@@ -259,6 +263,10 @@ export default async function ProductPage({ params }: { params: { region: string
       : totalBest && totalLink
         ? { cents: totalBest.o.priceCents, totalCents: totalDelivered!, storeName: totalBest.o.storeName, href: totalLink.href, rel: totalLink.rel, retailer: offerRetailer(totalBest.o.store, totalBest.o.storeName, r.market), marketplace: false, storeKey: totalBest.o.store, product: p.slug }
         : null;
+  // The test kit's r1 (lib/xp.ts): TCGplayer's own in-stock offer, tagged for its line, only where the best price is a store that pays
+  // nothing in BOTH of the card's rankings (in "Price + shipping" TCGplayer is already the card's top when it beats the delivered store).
+  const tcgAlsoLink = tcgOffer && best && !best.marketplace && !bestLink?.sponsored && !totalStore?.marketplace ? offerLink(TCGPLAYER_KEY, tcgOffer.url, r.region, "product-tcg-also") : null;
+  const tcgAlso = tcgOffer && tcgAlsoLink?.sponsored ? { cents: tcgOffer.priceCents, href: tcgAlsoLink.href, retailer: offerRetailer(tcgOffer.store, tcgOffer.storeName, r.market) } : null;
   // Headings name the buyer's choice (owner, 2026-11-30): "Where to buy it now" while something is open, the plain count when all is sold out.
   const lead = open.length ? (pre ? "Where to pre-order it now: " : "Where to buy it now: ") : "Prices at ";
   const tableTitle = !p.offers.length
@@ -656,7 +664,7 @@ export default async function ProductPage({ params }: { params: { region: string
                     rel: bestLink.rel,
                     sponsored: bestLink.sponsored,
                     retailer: offerRetailer(best.store, best.storeName, r.market),
-                    button: best.marketplace ? `Buy on ${best.storeName}` : `Go to ${best.storeName}`,
+                    button: best.marketplace ? `Buy on ${best.storeName}` : g1Label("Go to", best.storeName),
                     storeKey: best.store,
                     product: p.slug,
                     checked: best.lastSeen,
@@ -702,7 +710,7 @@ export default async function ProductPage({ params }: { params: { region: string
                             rel: totalLink.rel,
                             sponsored: totalLink.sponsored,
                             retailer: offerRetailer(totalBest.o.store, totalBest.o.storeName, r.market),
-                            button: `Go to ${totalBest.o.storeName}`,
+                            button: g1Label("Go to", totalBest.o.storeName),
                             storeKey: totalBest.o.store,
                             product: p.slug,
                             checked: totalBest.o.lastSeen,
@@ -715,6 +723,17 @@ export default async function ProductPage({ params }: { params: { region: string
                   }
                 />
               </div>
+              {/* The test kit's g1 (lib/xp.ts): the card's store button words. Counted wherever the top is a store's. */}
+              {!best.marketplace && <XpSeen id="g1" />}
+              {/* The test kit's r1: "Also on TCGplayer" (Ad) when the best price is a store that pays nothing (components/TcgAlso.tsx). */}
+              {tcgAlso && (
+                <>
+                  <XpShow id="r1" arm="on">
+                    <TcgAlso cents={tcgAlso.cents} href={tcgAlso.href} retailer={tcgAlso.retailer} market={r.market} />
+                  </XpShow>
+                  <XpSeen id="r1" />
+                </>
+              )}
             </>
           ) : (
             // Sold out everywhere: said plainly where the price would be (stock first), the stores that list it counted.
@@ -802,6 +821,15 @@ export default async function ProductPage({ params }: { params: { region: string
           <p className="mt-2 text-xs text-muted">
             Every store we track is listed, whether it pays us or not, in price order. <Link href="/methodology" className="underline decoration-line underline-offset-2 hover:text-ink">How we compare</Link>
           </p>
+        )}
+        {/* The test kit's t1 (lib/xp.ts, retention): the weekly price drops email under the table, for half of the visitors. */}
+        {weeklyBoxLive() && (
+          <>
+            <XpShow id="t1" arm="on">
+              <WeeklyDropsBox site={ALERT_SITE_KEY} region={r.market} siteName="DexCompare" placement="product" className="mt-6 max-w-2xl" buttonClassName="btn-primary" />
+            </XpShow>
+            <XpSeen id="t1" />
+          </>
         )}
         <ReportPrice
           product={p.name}
@@ -980,3 +1008,13 @@ export default async function ProductPage({ params }: { params: { region: string
   );
 }
 
+
+/** The test kit's g1 (lib/xp.ts): today's words for the control, "View deal at <store>" for arm b, both in the HTML. */
+function g1Label(now: string, store: string) {
+  return (
+    <>
+      <XpShow id="g1" arm="a" inline>{`${now} ${store}`}</XpShow>
+      <XpShow id="g1" arm="b" inline>{`View deal at ${store}`}</XpShow>
+    </>
+  );
+}
