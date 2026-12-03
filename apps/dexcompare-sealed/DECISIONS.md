@@ -2040,3 +2040,12 @@ whether eBay earns more, so it is 50/50 by visitor, not a switch (RiftCompare DE
   `ebay_empty`. The last-day Cyber Monday card is never part of it.
 - Measured with `popup_shown {arm, site, market}` and `popup_click {arm, site, kind}` (3 properties each) and the networks' own
   custom id per placement; read on 6 Dec (first) and 10 Dec (earnings per exposed visitor). Keep eBay: `popupArm()` returns `ebay`.
+
+## 2026-12-03: Set pages indexed only where three comparable products are listed
+
+Page scorecard (30 Nov): /ca/sets/astral-radiance (156 impressions, position 41) and /ca/sets/scarlet-violet (112, position 67.5) with no
+click. The sitemap already listed a set only from `MIN_HUB_PRODUCTS` (3) comparable products in the market, but the page itself stayed
+indexable at any count, so a set with one or two shelf rows was crawlable and advertised in hreflang. `setHubIndexed` (lib/index-tiers.ts)
+now drives the page too: below three the page stays live and linked, but noindex, its own canonical, no hreflang, and the indexed copies
+advertise only each other (`setIndexedMarkets`, lib/hub-data.ts). No URL change. Same shape as type hubs (25 Nov) and store directories
+(30 Nov). Rollback: remove `noindex` and the `indexed` gate in the set page's generateMetadata. Read ~15 Dec in GSC.

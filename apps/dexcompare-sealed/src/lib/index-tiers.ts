@@ -91,6 +91,15 @@ export const productInSitemap = (s: TierStat, productType: string): boolean => p
 export const MIN_HUB_PRODUCTS = 3;
 
 /**
+ * Set pages (/<region>/sets/<slug>): indexed only where MIN_HUB_PRODUCTS or more comparable products are listed in the market
+ * (page scorecard, 2026-12-03: /ca/sets/astral-radiance and /ca/sets/scarlet-violet drew 156 and 112 impressions at position 41-68
+ * with no click). The sitemap already left a thinner set out; the page now follows it: fewer is one or two shelf rows that the
+ * products' own pages repeat, so it stays live and linked but noindex, its own canonical, with no hreflang, and the indexed copies
+ * advertise only each other.
+ */
+export const setHubIndexed = (comparableProducts: number): boolean => comparableProducts >= MIN_HUB_PRODUCTS;
+
+/**
  * Type hubs (/<region>/type/<slug>): indexed only where this many of the type's products are open (in stock at a store, or on
  * TCGplayer in the US) in the market (page scorecard, 2026-11-25). Fewer is a short shelf that repeats its products' own pages and
  * the region's sealed list: the 23 Nov scorecard put /nz, /eu and /us booster-box-cases and /au booster-bundle copies at

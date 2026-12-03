@@ -21,7 +21,7 @@ import { StockFilter } from "@/components/StockFilter";
 import { ProductGrid } from "@/components/ProductGrid";
 import { Empty, Section } from "@/components/Section";
 import { AFFILIATE_NOTE_SHORT, REL_SPONSORED, TCGPLAYER_RETAILER, tcgplayerSearchUrl } from "@/lib/affiliate";
-import { lastCheckedAt, marketsWithSet, productIdBySlug, productsBySet, setTcgplayerTiles, type ProductCardData } from "@/lib/data";
+import { lastCheckedAt, productIdBySlug, productsBySet, setTcgplayerTiles, type ProductCardData } from "@/lib/data";
 import { cardOpen } from "@/lib/compact";
 import { gridPageHasRoomForFooter } from "@/lib/ebay-ads";
 import { money, timeAgo } from "@/lib/format";
@@ -42,7 +42,7 @@ import { itemListJsonLd, jsonLd, pageMeta, regionAlternates, withPokemon } from 
 import { ShareButton } from "@/components/ShareButton";
 import { PRODUCT_TYPES } from "@/lib/sealed-title";
 import { SET_BY_SLUG, type PokemonSet } from "@/lib/sets";
-import { setCountsGrouped } from "@/lib/hub-data";
+import { setCountsGrouped, setIndexedMarkets } from "@/lib/hub-data";
 import { SITE_URL } from "@/lib/site";
 import { guidesFor } from "@/content/guides";
 import { toolHref } from "@/content/tools";
@@ -69,7 +69,11 @@ export async function generateMetadata({ params }: { params: { region: string; s
   // advertise only the regions that list the set (their copies are the indexable ones).
   if (!products.length) notFound();
   if (!products.some((p) => p.lowestPriceCents != null)) notFound();
-  const regions = (await marketsWithSet(s.code)).map(regionOfMarket).filter((x): x is RegionInfo => !!x);
+  // Indexed only where the set has MIN_HUB_PRODUCTS comparable products (index-tiers.ts setHubIndexed, 2026-12-03): a thinner copy is
+  // noindex, its own canonical and no hreflang, and the indexed copies advertise only each other.
+  const indexedMarkets = await setIndexedMarkets(s.code);
+  const indexed = indexedMarkets.includes(r.market);
+  const regions = indexed ? indexedMarkets.map(regionOfMarket).filter((x): x is RegionInfo => !!x) : [];
   // The title follows the release state (pre-order wording and the date until the set is out; never "booster box" for a set sold
   // without one), and the description is built from the products loaded above. No image: the site's share card (pageMeta's default).
   const title = setTitle(s, r);
@@ -78,7 +82,8 @@ export async function generateMetadata({ params }: { params: { region: string; s
       title: titleText(title),
       description: setDescription(s, r, products),
       path: `/${r.region}/sets/${s.slug}`,
-      alternates: regionAlternates(r.region, `/sets/${s.slug}`, regions),
+      alternates: indexed ? regionAlternates(r.region, `/sets/${s.slug}`, regions) : undefined,
+      noindex: !indexed,
     }),
     title,
   };
