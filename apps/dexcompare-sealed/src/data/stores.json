@@ -535,17 +535,6 @@
     ]
   },
   {
-    "key": "legendsandcollectables",
-    "name": "Legends and Collectables",
-    "base": "https://www.legendsandcollectables.com",
-    "market": "AU",
-    "platform": "shopify",
-    "country": "AU",
-    "collections": [
-      "pokemon-trading-card-game"
-    ]
-  },
-  {
     "key": "lightofcards",
     "name": "Light of Cards",
     "base": "https://lightofcards.com.au",
@@ -4307,17 +4296,6 @@
     ]
   },
   {
-    "key": "fancytreasure",
-    "name": "FancyTreasure",
-    "base": "https://fancytreasure.de",
-    "market": "EU",
-    "platform": "woocommerce",
-    "country": "DE",
-    "collections": [
-      "pokemon-tcg"
-    ]
-  },
-  {
     "key": "fantasiacards",
     "name": "FantasiaCards",
     "base": "https://fantasiacards.de",
@@ -4351,17 +4329,6 @@
     "country": "ES",
     "collections": [
       "pokemon-tcg"
-    ]
-  },
-  {
-    "key": "fuhrioustc",
-    "name": "Fuhrious Tradingcards",
-    "base": "https://fuhrious-tc.shop",
-    "market": "EU",
-    "platform": "shopify",
-    "country": "DE",
-    "collections": [
-      "pokemon"
     ]
   },
   {
@@ -4451,17 +4418,6 @@
     "country": "IT",
     "collections": [
       "pokemon"
-    ]
-  },
-  {
-    "key": "geekfactorydeauville",
-    "name": "Geek Factory Touques",
-    "base": "https://geekfactorydeauville.fr",
-    "market": "EU",
-    "platform": "woocommerce",
-    "country": "DE",
-    "collections": [
-      "tcg-pokemon-collection"
     ]
   },
   {
