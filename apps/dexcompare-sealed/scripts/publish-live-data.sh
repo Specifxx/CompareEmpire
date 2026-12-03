@@ -55,5 +55,5 @@ for i in $(seq 1 30); do
 done
 sleep 130
 if [ "${LIVE_DATA_PURGE:-1}" = "1" ]; then
-  echo "[live-data] site says: $(curl -fsS -m 60 "$SITE/api/live-data?purge=1" || echo 'no answer (the site may predate live data)')"
+  echo "[live-data] site says: $(curl -fsSL -m 60 "$SITE/api/live-data?purge=1" || echo 'no answer (the site may predate live data)')"
 fi
