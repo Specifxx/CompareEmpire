@@ -6,7 +6,7 @@ import test from "node:test";
 import { regionSwitchFollow } from "../src/components/RegionSwitcher";
 import { findBannedCopy } from "../src/lib/copy-rules";
 import { prevNextSet } from "../src/lib/hub-copy";
-import { detailIndexed, HEADLINE_TYPES, INDEXED_DETAIL_REGIONS, listings, MIN_TYPE_INDEX_OPEN, productInSitemap, productNoindex, productTier, SITEMAP_PRODUCTS, storesHubIndexed, typeHubIndexed } from "../src/lib/index-tiers";
+import { detailIndexed, HEADLINE_TYPES, MIN_HUB_PRODUCTS, setHubIndexed, INDEXED_DETAIL_REGIONS, listings, MIN_TYPE_INDEX_OPEN, productInSitemap, productNoindex, productTier, SITEMAP_PRODUCTS, storesHubIndexed, typeHubIndexed } from "../src/lib/index-tiers";
 import { productFaq, type FaqInput } from "../src/lib/product-faq";
 import { dealsThin, movesThin, packsThin } from "../src/lib/section-thin";
 import { SETS } from "../src/lib/sets";
@@ -237,6 +237,18 @@ test("store directories: indexed only where 50+ stores are listed (2026-11-30: /
   assert.ok(map.some((u) => u.endsWith("/us/stores")), "the US directory stays listed");
   const page = src("app/[region]/stores/page.tsx");
   assert.match(page, /noindex: !indexed/);
+});
+
+test("set pages: indexed only with three comparable products in the market; the page follows the sitemap's own rule (2026-12-03)", () => {
+  assert.equal(MIN_HUB_PRODUCTS, 3);
+  assert.equal(setHubIndexed(2), false);
+  assert.equal(setHubIndexed(0), false);
+  assert.equal(setHubIndexed(3), true);
+  const page = src("app/[region]/sets/[set]/page.tsx");
+  assert.match(page, /const indexed = indexedMarkets\.includes\(r\.market\)/);
+  assert.match(page, /noindex: !indexed/);
+  assert.match(page, /alternates: indexed \? regionAlternates\(r\.region, `\/sets\/\$\{s\.slug\}`, regions\) : undefined/);
+  assert.match(src("lib/hub-data.ts"), /filter\(\(r\) => setHubIndexed\(Number\(r\.products\)\)\)/);
 });
 
 test("a region is indexable from two stores (the UAE test, 2026-12-03)", async () => {

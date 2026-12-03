@@ -11,7 +11,7 @@ import { namesPokemon, pokemonOfName, pokemonSqlPattern, type PokemonHub } from 
 import { routeRaw } from "./public-data/route";
 import { publicRows } from "./public-data/store";
 import { STORE_MIN_LISTED } from "./hub-copy";
-import { productInSitemap, typeHubIndexed } from "./index-tiers";
+import { productInSitemap, setHubIndexed, typeHubIndexed } from "./index-tiers";
 
 export interface SetCount {
   products: number;
@@ -116,6 +116,26 @@ export async function typeIndexedMarkets(label: string): Promise<Market[]> {
     WHERE p."productType" = ${label}
     GROUP BY 1`);
   return rows.filter((r) => typeHubIndexed(Number(r.open))).map((r) => r.market as Market);
+}
+
+/**
+ * The markets whose copy of a set page is indexable (index-tiers.ts setHubIndexed: enough comparable products there), for the
+ * page's robots tag and hreflang set. One GROUP BY, one row per market.
+ */
+export async function setIndexedMarkets(setCode: string): Promise<Market[]> {
+  const fromFiles = () => {
+    const n = new Map<string, number>();
+    for (const { market: m } of REGION_LIST) {
+      for (const { s, p } of statsInMarket(m)) if (p.setCode === setCode && isComparable(s)) n.set(m, (n.get(m) ?? 0) + 1);
+    }
+    return [...n].map(([market, products]) => ({ market, products }));
+  };
+  const rows = await routeRaw(fromFiles, () => prisma.$queryRaw<{ market: string; products: number }[]>`
+    SELECT s."market" AS "market", count(*)::int AS "products"
+    FROM "ProductStat" s JOIN "Product" p ON p."id" = s."productId"
+    WHERE p."setCode" = ${setCode} AND (s."inStockStores" > 0 OR s."marketplaceOpen" OR s."listedStores" >= 2)
+    GROUP BY 1`);
+  return rows.filter((r) => setHubIndexed(Number(r.products))).map((r) => r.market as Market);
 }
 
 /** The type page's grids: the 48 cheapest open products, then the 24 sold-out ones most stores list. */
