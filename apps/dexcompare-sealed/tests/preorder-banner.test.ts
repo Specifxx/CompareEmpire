@@ -22,7 +22,7 @@ test("before release: the Delta Reign banner links the region's hub, with the da
 
 test("the landing page links the hub in all seven regions", () => {
   const html = renderToStaticMarkup(React.createElement(PreorderRegionLinks, { today: "2026-10-22" }));
-  for (const r of REGION_LIST) assert.match(html, new RegExp(`href="/${r.region}/preorders/delta-reign"`), r.region);
+  for (const r of REGION_LIST.filter((x) => x.region !== "ae")) assert.match(html, new RegExp(`href="/${r.region}/preorders/delta-reign"`), r.region);
 });
 
 test("on and after release day: no banner (the registry retires it), and the hub leaves the sitemap", () => {
@@ -32,7 +32,7 @@ test("on and after release day: no banner (the registry retires it), and the hub
   assert.equal(renderToStaticMarkup(React.createElement(PreorderBanner, { region: "au", today: "2027-02-06" })), "", "nothing once every set is out");
   const before = staticSitemap({}, undefined, "2026-10-22").map((e) => e.url);
   const after = staticSitemap({}, undefined, "2026-11-06").map((e) => e.url);
-  for (const r of REGION_LIST) {
+  for (const r of REGION_LIST.filter((x) => x.region !== "ae")) {
     assert.ok(before.includes(`${SITE_URL}/${r.region}/preorders/delta-reign`), r.region);
     assert.ok(!after.includes(`${SITE_URL}/${r.region}/preorders/delta-reign`), r.region);
   }

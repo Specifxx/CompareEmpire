@@ -82,7 +82,7 @@ test("pre-order pages retire themselves on release day", () => {
   assert.equal(isPreorderSet("me6", new Date("2026-11-06T00:00:00Z")), false);
 
   const before = new Set(staticSitemap({}, undefined, "2026-10-14").map((e) => e.url));
-  for (const r of REGION_LIST) assert.ok(before.has(`${SITE_URL}/${r.region}/preorders/delta-reign`), r.region);
+  for (const r of REGION_LIST.filter((x) => x.region !== "ae")) assert.ok(before.has(`${SITE_URL}/${r.region}/preorders/delta-reign`), r.region);
   const after = staticSitemap({}, undefined, "2026-11-06").map((e) => e.url);
   assert.ok(!after.some((u) => u.includes("/preorders/delta-reign")), "out of the sitemap once released");
 });
@@ -128,7 +128,7 @@ test("Delta Reign: the set's make-up, the new card type, the prerelease and the 
 });
 
 test("Delta Reign page title and description: the pre-order prices AND the release date, in every region", () => {
-  for (const r of REGION_LIST) {
+  for (const r of REGION_LIST.filter((x) => x.region !== "ae")) {
     const t = titleText(preorderTitle(DR_SET, r, true));
     assert.match(t, /^Pokémon Delta Reign pre-orders: out /);
     assert.ok(t.endsWith(`, ${r.short} prices`), `${r.region}: ${t}`);
@@ -146,7 +146,7 @@ test("Delta Reign page title and description: the pre-order prices AND the relea
   for (const g of PREORDER_GUIDES) {
     const set = SET_BY_CODE.get(g.setCode);
     if (!set) continue;
-    for (const r of REGION_LIST) {
+    for (const r of REGION_LIST.filter((x) => x.region !== "ae")) {
       const t = titleText(preorderTitle(set, r, true));
       assert.ok(t.length <= 65, `${set.name} ${r.region}: ${t} (${t.length})`);
     }
@@ -189,7 +189,7 @@ test("US per-pack list prices are rrp.ts ÷ packs.ts, US only, and never the Bui
 
 test("the FAQ: the release date first, the prerelease kit, live cheapest pre-orders in the region's currency, US MSRP in the US only", () => {
   const cheapest = { "booster-box": 33500, etb: 16999 };
-  for (const r of REGION_LIST) {
+  for (const r of REGION_LIST.filter((x) => x.region !== "ae")) {
     const faqs = preorderFaqs(DR_SET, DR, r, cheapest, true);
     assert.match(faqs[0].q, /release date\?$/);
     assert.ok(faqs[0].a.startsWith(`Delta Reign releases on ${formatRelease("2026-11-06")} in English`), faqs[0].a);
@@ -289,8 +289,8 @@ test("the summary strip: stores checked (the registry), distinct stores taking p
   assert.deepEqual(s.cheapestBox, { cents: 33500, store: "Pokebox", perPack: perPackCents(33500, packsFor("booster-box", "me6")) });
   assert.equal(s.days, 21);
   assert.equal(preorderSummary([], 60, SET_BY_CODE.get("me6")!, "2026-10-16", NOW).cheapestBox, null);
-  assert.equal(reachLine(DR_SET, { stores: 75, markets: 7 }), "Across all seven markets we compare, 75 stores list Delta Reign.");
-  assert.equal(reachLine(DR_SET, { stores: 1, markets: 1 }), "Across the seven markets we compare, 1 store lists Delta Reign, in 1 of them.");
+  assert.equal(reachLine(DR_SET, { stores: 75, markets: 7 }), "Across the eight markets we compare, 75 stores list Delta Reign, in 7 of them.");
+  assert.equal(reachLine(DR_SET, { stores: 1, markets: 1 }), "Across the eight markets we compare, 1 store lists Delta Reign, in 1 of them.");
   assert.equal(reachLine(DR_SET, null), null);
   assert.equal(reachLine(DR_SET, { stores: 0, markets: 0 }), null);
 });

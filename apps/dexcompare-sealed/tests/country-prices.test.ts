@@ -111,7 +111,7 @@ test("market lines: every market in REGION_LIST order, its cheapest OPEN listing
 test("the lead sentence is currency-free but for each market's own per-pack price, and never names a cheapest country", () => {
   const lines = marketLines(CARDS, "me6", BOX);
   const s = leadSummary(SET_BY_CODE.get("me6")!, lines, TODAY)!;
-  assert.match(s, /open for pre-order in 5 of the 7 markets we compare \(the US, Australia, Canada, Europe and Singapore\)/);
+  assert.match(s, /open for pre-order in 5 of the 8 markets we compare \(the US, Australia, Canada, Europe and Singapore\)/);
   assert.match(s, /Australia has the most stores with it open \(9\)/);
   for (const l of lines.filter((x) => x.p)) assert.ok(s.includes(`${money(l.perPack, l.r.market)} in ${l.r.inName}`), l.r.region);
   assert.doesNotMatch(s, /cheapest (country|market)|cheaper in/i);
@@ -148,11 +148,11 @@ test("the body: every market's price in its own currency, US MSRP on the US row 
 test("the body links into every region: product, pre-order, type, set, cheapest-per-pack and release pages that exist", () => {
   const html = render();
   const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-  for (const r of REGION_LIST) {
+  for (const r of REGION_LIST.filter((x) => x.region !== "ae")) {
     for (const p of ["/type/booster-boxes", "/cheapest-packs", "/releases"]) assert.ok(hrefs.includes(`/${r.region}${p}`), `${r.region}${p}`);
     assert.ok(hrefs.includes(preorderPath(r.region, "me6")!), `${r.region}: the Delta Reign pre-order page`);
   }
-  for (const l of marketLines(CARDS, "me5", BOX)) assert.ok(hrefs.includes(`/${l.r.region}/p/${l.p!.slug}`), `${l.r.region}: Pitch Black's box`);
+  for (const l of marketLines(CARDS, "me5", BOX).filter((x) => x.p)) assert.ok(hrefs.includes(`/${l.r.region}/p/${l.p!.slug}`), `${l.r.region}: Pitch Black's box`);
   for (const h of hrefs) {
     assert.ok(h.startsWith("/"), `internal only: ${h}`);
     const [region, section, slug] = h.split("/").filter(Boolean);

@@ -12,7 +12,7 @@ import { regionBootScript } from "./region-boot";
 
 import { notFound } from "next/navigation";
 
-export type Region = "au" | "nz" | "us" | "uk" | "ca" | "eu" | "sg";
+export type Region = "au" | "nz" | "us" | "uk" | "ca" | "eu" | "sg" | "ae";
 export type Market = Uppercase<Region>;
 
 export interface RegionInfo {
@@ -44,12 +44,13 @@ export const REGIONS: Record<Region, RegionInfo> = {
   ca: { region: "ca", market: "CA", name: "Canada", inName: "Canada", short: "CA", adjective: "Canadian", flag: "🇨🇦", currency: "CAD", locale: "en-CA", shopifyCountry: "CA", hreflang: "en-CA", taxNote: "Canadian prices exclude GST/HST and provincial sales tax, which depend on your province and are added at checkout." },
   eu: { region: "eu", market: "EU", name: "Europe (eurozone)", inName: "Europe", short: "EU", adjective: "European", flag: "🇪🇺", currency: "EUR", locale: "en-IE", shopifyCountry: null, hreflang: "en-IE", taxNote: "Eurozone stores list prices including VAT." },
   sg: { region: "sg", market: "SG", name: "Singapore", inName: "Singapore", short: "SG", adjective: "Singapore", flag: "🇸🇬", currency: "SGD", locale: "en-SG", shopifyCountry: "SG", hreflang: "en-SG", taxNote: "Singapore stores list prices including GST." },
+  ae: { region: "ae", market: "AE", name: "United Arab Emirates", inName: "the UAE", short: "AE", adjective: "UAE", flag: "🇦🇪", currency: "AED", locale: "en-AE", shopifyCountry: "AE", hreflang: "en-AE", taxNote: "UAE stores list prices including 5% VAT." },
 };
 
 // Cross-border buys (an EU store's prices are its own country's VAT; a store abroad may ship to you): one honest sentence, no numbers.
 export const DUTIES_NOTE = "Buying from a store in another country can add import duties or tax on delivery; the store's checkout or the carrier tells you.";
 
-export const REGION_LIST: RegionInfo[] = ["us", "au", "uk", "ca", "nz", "eu", "sg"].map((r) => REGIONS[r as Region]);
+export const REGION_LIST: RegionInfo[] = ["us", "au", "uk", "ca", "nz", "eu", "sg", "ae"].map((r) => REGIONS[r as Region]);
 
 // The region hreflang="x-default" points at: the one a searcher whose language
 // or country matches none of the seven should land on. US: the biggest English
@@ -101,6 +102,7 @@ export function regionFromTimeZone(tz: string | undefined | null): Region | null
   if (/^Pacific\/(Auckland|Chatham)$/.test(tz)) return "nz";
   if (/^Europe\/London$|^Europe\/Belfast$/.test(tz)) return "uk";
   if (/^Asia\/Singapore$/.test(tz)) return "sg";
+  if (/^Asia\/Dubai$/.test(tz)) return "ae";
   if (/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Whitehorse|Yellowknife)$/.test(tz)) return "ca";
   if (/^America\//.test(tz) || /^US\//.test(tz) || tz === "Pacific/Honolulu") return "us";
   if (/^Europe\//.test(tz)) return "eu";
@@ -123,6 +125,7 @@ export function regionFromCountry(code: string | null | undefined): Region | nul
   if (c === "GB" || c === "UK" || c === "IM" || c === "JE" || c === "GG") return "uk";
   if (c === "CA") return "ca";
   if (c === "SG") return "sg";
+  if (c === "AE") return "ae";
   return EUROZONE.has(c) ? "eu" : null;
 }
 
@@ -152,6 +155,7 @@ export const REGION_BOOT_SCRIPT = regionBootScript({
     ["nz", "^Pacific/(Auckland|Chatham)$"],
     ["uk", "^Europe/(London|Belfast)$"],
     ["sg", "^Asia/Singapore$"],
+    ["ae", "^Asia/Dubai$"],
     ["ca", "^America/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Whitehorse|Yellowknife)$"],
     ["us", "^(America/|US/|Pacific/Honolulu$)"],
     ["eu", "^Europe/"],
