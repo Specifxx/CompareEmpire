@@ -139,7 +139,19 @@ function Empty({ loading, href, retailer, placement, label, btn }: { loading: bo
   );
 }
 
-export function InlineAds({ region, tiles, className = "", ebayPlacement = EBAY, tcgPlacement = TCG }: { region: Region; tiles: TcgplayerTile[]; className?: string; ebayPlacement?: Placement; tcgPlacement?: Placement }) {
+/** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): the banner pair got 21 clicking visitors in 14 days
+ *  out of 20,352 (about 1 in 1,000) and earned A$25.50 in 30 days, under the bar (2 clicks per 100 viewers, or A$20 a week outside a sale).
+ *  The heavy-ad test's own top pair (heavy-* placements, Bill's test, read 10 Dec) still draws. DECISIONS.md, 2026-12-03. */
+export const INLINE_ADS_ON = false;
+
+type InlineProps = { region: Region; tiles: TcgplayerTile[]; className?: string; ebayPlacement?: Placement; tcgPlacement?: Placement };
+
+export function InlineAds(props: InlineProps) {
+  if (!INLINE_ADS_ON && !String(props.ebayPlacement ?? "").startsWith("heavy")) return null;
+  return <InlineAdsOn {...props} />;
+}
+
+function InlineAdsOn({ region, tiles, className = "", ebayPlacement = EBAY, tcgPlacement = TCG }: InlineProps) {
   const EBAY_P = ebayPlacement;
   const TCG_P = tcgPlacement;
   const [mounted, setMounted] = useState(false);

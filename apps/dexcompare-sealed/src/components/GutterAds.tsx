@@ -53,7 +53,15 @@ function useWide(): boolean {
   return wide;
 }
 
-export function GutterAds({ region, tiles, sides = "both" }: { region: Region; tiles: TcgplayerTile[]; sides?: "both" | "right" }) {
+/** OFF since 2026-12-03 (owner: remove the ads that get no clicks): 15 clicking visitors in 14 days on a site of 20,352, A$3.68 in 30 days. */
+export const GUTTER_ADS_ON = false;
+
+export function GutterAds(props: { region: Region; tiles: TcgplayerTile[]; sides?: "both" | "right" }) {
+  if (!GUTTER_ADS_ON) return null;
+  return <GutterAdsOn {...props} />;
+}
+
+function GutterAdsOn({ region, tiles, sides = "both" }: { region: Region; tiles: TcgplayerTile[]; sides?: "both" | "right" }) {
   const wide = useWide();
   if (!wide) return null;
   return (
