@@ -88,7 +88,7 @@ export const RECENT_CLICK_WEIGHT = 2;
 /** Feeds the sweep writes per database transaction. */
 export const SWEEP_WRITE_BATCH = 100;
 /** The hard ceiling for the daily cap setting: eBay's default limit is 5,000 a day for the whole application, shared with the owner's other site. */
-export const MAX_DAILY_CAP = 2500;
+export const MAX_DAILY_CAP = 3200; // 2,200 morning + 1,000 evening run (owner, 2026-12-03)
 export const CONCURRENCY = 3;
 /**
  * Circuit breaker: this many searches in a row that FAILED (a 400/5xx after its retry, malformed JSON, or HTTP 200 with no listings and

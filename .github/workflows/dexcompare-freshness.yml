@@ -10,6 +10,13 @@ name: DexCompare price freshness
 # ONE pending run. GitHub starts both scheduled runs hours late and together, so the sealed run cancelled the pending eBay run
 # on 28 and 29 Nov (two days of listings missed). If the last successful eBay import is over 26 hours old and neither import is
 # running or queued, this starts it; over 26 hours old is red either way.
+#
+# WHAT PRODUCTION SERVES (2026-12-03): every check above read main, so on 3 Dec it stayed green while the site served eBay
+# listings 39 h old and TCGplayer prices 28 h old: the data releases had been skipped by the build gate after a code release.
+# Now it also reads the commit of the last successful Production deployment (GitHub deployments, written by Vercel) and the
+# data snapshot inside it. Served data over 10 hours old while main holds newer data: it lands an empty data release (the gate
+# builds a data release whenever production's data is 4+ hours older) and goes red. Over 14 hours: red. Served eBay listings
+# (the newest eBay data commit inside that deployment) over 16 hours old: red, and the eBay import is started when idle.
 
 on:
   schedule:
@@ -17,8 +24,9 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write     # the re-release commit below (an empty "DexCompare data: re-release … [deploy]")
   actions: write
+  deployments: read   # which commit production really serves (Vercel's GitHub deployments)
 
 concurrency:
   group: dexcompare-freshness
@@ -66,7 +74,7 @@ jobs:
           ebay_h=$([ -n "$ebay_done" ] && echo $(( (now - $(date -u -d "$ebay_done" +%s)) / 3600 )) || echo 999)
           echo "Last successful eBay import ${ebay_h}h ago."
           echo "eBay import: last success ${ebay_h}h ago" >> "$GITHUB_STEP_SUMMARY"
-          if [ "$ebay_h" -ge 26 ]; then
+          if [ "$ebay_h" -ge 14 ]; then
             busy=0
             for w in dexcompare-sealed-import.yml dexcompare-ebay-import.yml; do
               for st in in_progress queued; do
@@ -80,8 +88,51 @@ jobs:
             else
               echo "An import is already running or queued; the next check retries."
             fi
-            echo "::error::DexCompare's eBay listings were last imported ${ebay_h} hours ago (over 26)."
+            echo "::error::DexCompare's eBay listings were last imported ${ebay_h} hours ago (over 14: two runs a day since 2026-12-03)."
             bad=1
+          fi
+          # What production serves (2026-12-03): the newest successful Production deployment's commit and its data.
+          live_sha=""
+          for d in $(gh api "repos/${GITHUB_REPOSITORY}/deployments?environment=Production&per_page=15" -q '.[].id'); do
+            st=$(gh api "repos/${GITHUB_REPOSITORY}/deployments/$d/statuses?per_page=1" -q '.[0].state // ""')
+            if [ "$st" = "success" ]; then live_sha=$(gh api "repos/${GITHUB_REPOSITORY}/deployments/$d" -q .sha); break; fi
+          done
+          if [ -z "$live_sha" ]; then
+            echo "::warning::Could not read production's deployment from GitHub; served-data check skipped."
+          else
+            git cat-file -e "${live_sha}^{commit}" 2>/dev/null || git fetch -q --depth=400 origin main
+            live_gen=$(git show "${live_sha}:apps/dexcompare-sealed/data/public/meta.json" 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).generatedAt)}catch(e){console.log("")}})')
+            live_h=$([ -n "$live_gen" ] && echo $(( (now - $(date -u -d "$live_gen" +%s)) / 3600 )) || echo 999)
+            live_ebay=$(git log -n 400 --format='%ct %s' "$live_sha" | grep -F 'dexcompare-ebay-import.yml' | head -1 | cut -d' ' -f1 || true)
+            live_ebay_h=$([ -n "$live_ebay" ] && echo $(( (now - live_ebay) / 3600 )) || echo 999)
+            echo "Production serves ${live_sha:0:7}: store/TCGplayer data ${live_h}h old, eBay listings ${live_ebay_h}h old."
+            echo "Production (${live_sha:0:7}) serves data ${live_h}h old, eBay ${live_ebay_h}h old" >> "$GITHUB_STEP_SUMMARY"
+            if [ "$live_h" -ge 10 ] && [ "$data_h" -lt "$live_h" ]; then
+              busy=0
+              for w in dexcompare-sealed-import.yml dexcompare-ebay-import.yml; do
+                for st in in_progress queued; do
+                  n=$(gh run list -w "$w" -s "$st" --json databaseId -q 'length')
+                  [ "$n" != "0" ] && busy=1
+                done
+              done
+              if [ "$busy" = "0" ]; then
+                git config user.name "github-actions[bot]"
+                git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                git fetch -q origin main && git checkout -q -B main origin/main
+                git commit -q --allow-empty -m "DexCompare data: re-release, production served ${live_h}h-old data (dexcompare-freshness.yml run ${GITHUB_RUN_ID}) [deploy]"
+                git push -q origin main && echo "Landed a data re-release."
+              else
+                echo "An import is running or queued; its own release will ship the data."
+              fi
+            fi
+            if [ "$live_h" -ge 14 ]; then
+              echo "::error::DexCompare's live site serves prices ${live_h} hours old (over 14): check the build gate and Vercel."
+              bad=1
+            fi
+            if [ "$live_ebay_h" -ge 16 ]; then
+              echo "::error::DexCompare's live site serves eBay listings ${live_ebay_h} hours old (over 16)."
+              bad=1
+            fi
           fi
           # Chase cards (2026-11-30): data/cards/chase.json, over 3 days old or missing is red (a set's cards are hidden past 7 days).
           cg=$(node -e 'try{console.log(JSON.parse(require("fs").readFileSync("apps/dexcompare-sealed/data/cards/chase.json","utf8")).generatedAt)}catch(e){console.log("")}')

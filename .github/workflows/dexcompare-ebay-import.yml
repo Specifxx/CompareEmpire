@@ -64,6 +64,10 @@ name: DexCompare eBay import
 on:
   schedule:
     - cron: "37 8 * * *"
+    # The evening refresh (owner, 2026-12-03: eBay rows 39 h old on a flagship): a smaller second run (EBAY_RUN_CAP 1000,
+    # sweep 700) that re-reads the first pages of every sweep query, hot sets first, so the listings buyers see are at most
+    # ~12 h old; the 08:37 run keeps the full catalogue sweep. It finishes before the 20:47 sealed import, whose release ships it.
+    - cron: "37 19 * * *"
   workflow_dispatch:
     inputs:
       only:
@@ -182,9 +186,11 @@ jobs:
           # The eBay keys exist ONLY in this step's environment.
           EBAY_CLIENT_ID: ${{ secrets.DEXCOMPARE_EBAY_CLIENT_ID || secrets.EBAY_CLIENT_ID }}
           EBAY_CLIENT_SECRET: ${{ secrets.DEXCOMPARE_EBAY_CLIENT_SECRET || secrets.EBAY_CLIENT_SECRET }}
-          EBAY_DAILY_CAP: ${{ vars.EBAY_DAILY_CAP }}
-          EBAY_RUN_CAP: ${{ vars.EBAY_RUN_CAP }}
-          EBAY_SWEEP_CALLS: ${{ vars.EBAY_SWEEP_CALLS }}
+          # 3,200 a day since 2026-12-03 (2,200 morning + 1,000 evening): the shared keyset's 5,000 less OP Compare's ~700
+          # (OP sizes its own run from eBay's live remaining count, so it never runs the keyset dry).
+          EBAY_DAILY_CAP: "3200"
+          EBAY_RUN_CAP: ${{ github.event.schedule == '37 19 * * *' && '1000' || vars.EBAY_RUN_CAP }}
+          EBAY_SWEEP_CALLS: ${{ github.event.schedule == '37 19 * * *' && '700' || vars.EBAY_SWEEP_CALLS }}
           EBAY_LISTING_MAX_AGE_HOURS: ${{ vars.EBAY_LISTING_MAX_AGE_HOURS }}
           ONLY: ${{ inputs.only }}
           DRY: ${{ inputs.dry_run }}
