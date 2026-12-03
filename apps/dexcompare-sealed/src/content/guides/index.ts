@@ -65,6 +65,7 @@ export type GuideSlug =
   | "best-pokemon-elite-trainer-boxes-australia"
   | "pokemon-tcg-gift-guide-australia"
   | "pokemon-tcg-christmas-gift-guide"
+  | "pokemon-tcg-stocking-stuffers"
   | "best-pokemon-tcg-product-for-beginners"
   | "flowing-fists-mega-lucario-z"
   | "30th-celebration-chase-cards"
@@ -633,6 +634,18 @@ export const GUIDES: readonly Guide[] = [
     updated: "2026-11-10",
     regions: ["us", "uk", "ca"],
     topic: { types: ["booster-bundle", "etb", "tin", "collection", "build-battle", "booster-box", "blister"] },
+    ebay: { context: "sealed", heading: "Pokémon sealed on eBay" },
+    tools: ["value-checker"],
+  },
+  {
+    slug: "pokemon-tcg-stocking-stuffers",
+    title: "Pokémon TCG stocking stuffers: cheap gifts in stock now",
+    description: "Small Pokémon TCG gifts in stock today: booster packs, blisters and tins, in two budgets, with what to check before you order for Christmas.",
+    kicker: "Gift guide",
+    published: "2026-12-03",
+    updated: "2026-12-03",
+    regions: ["us", "uk", "ca"],
+    topic: { types: ["booster-pack", "blister", "tin", "booster-bundle", "build-battle", "collection"] },
     ebay: { context: "sealed", heading: "Pokémon sealed on eBay" },
     tools: ["value-checker"],
   },

@@ -406,6 +406,9 @@ export async function loadGuideData(slug: GuideSlug, r: RegionInfo, now: Date = 
     case "pokemon-tcg-christmas-gift-guide":
       // The 40 cheapest open products of each gift type (≤ 360 small rows): enough to fill every budget band.
       return done({ cards: (await Promise.all(GIFT_TYPES.map((t) => openOfType(r.market, t, 40)))).flat() });
+    case "pokemon-tcg-stocking-stuffers":
+      // The 40 cheapest open products of each small-gift type (≤ 240 small rows): enough to fill both budget bands.
+      return done({ cards: (await Promise.all(["Booster Pack", "Blister", "Tin", "Booster Bundle", "Build & Battle Box", "Collection"].map((t) => openOfType(r.market, t, 40)))).flat() });
     case "best-pokemon-tcg-product-for-beginners":
       // The 12 cheapest open products of each beginner type (≤ 48 small rows).
       return done({ cards: (await Promise.all(BEGINNER_TYPES.map((t) => openOfType(r.market, t, 12)))).flat() });
