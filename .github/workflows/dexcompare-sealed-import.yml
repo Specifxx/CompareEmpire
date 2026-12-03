@@ -4,7 +4,7 @@ name: DexCompare sealed import
 # Pokémon sealed catalogue (its public search API, ~60 requests, one a second,
 # no credentials; src/lib/tcgplayer.ts), replaces the current listings in the
 # DexCompare database, then asks the live site to re-render its cached pages.
-# Twice a day. No eBay API calls: no eBay credentials are passed to this job at
+# Every six hours. No eBay API calls: no eBay credentials are passed to this job at
 # all.
 #
 # Secrets (Settings → Secrets and variables → Actions):
@@ -29,9 +29,14 @@ on:
     branches: [main]
     paths: ["apps/dexcompare-sealed/prisma/schema.prisma"]
   schedule:
-    # 20:47 UTC ≈ early morning in Australia/NZ; 08:47 UTC ≈ Europe's morning.
+    # Every six hours since 2026-12-03 (owner: TCGplayer "checked 28 hours ago" on a flagship is unacceptable): 20:47 UTC ≈
+    # early morning in Australia/NZ, 02:47 ≈ the US evening, 08:47 ≈ Europe's morning, 14:47 ≈ the US morning. Each run's data
+    # commit is a release; the build gate builds a data release whenever production's data is 4+ hours older, whatever code
+    # shipped in between (scripts/vercel-ignore-build.sh, "A DATA RELEASE IS NEVER HELD BACK").
     - cron: "47 20 * * *"
+    - cron: "47 2 * * *"
     - cron: "47 8 * * *"
+    - cron: "47 14 * * *"
   workflow_dispatch:
     inputs:
       # Store keys and markets; "tcgplayer" (or "US") includes TCGplayer.

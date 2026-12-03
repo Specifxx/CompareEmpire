@@ -221,3 +221,52 @@ test("a build prerenders nothing else that reads the database", () => {
   assert.ok(onFirstVisit(join(ROOT, "src/app/(site)/page.tsx")), "the landing page reads data per request (force-dynamic), never at build");
   for (const f of prerendered) assert.equal(reachesDatabase(f), false, `${rel(f)} is prerendered at build and reaches src/lib/db.ts or data.ts`);
 });
+
+// ─── A data release is judged by production's data, not the code gap (2026-12-03) ───────────────────────────────
+// On 3 Dec an [owner-now] code release at 10:23 UTC made the 11:45 data release "too recent" under the 12-hour gap, and the
+// site served eBay listings 39 h old and TCGplayer prices 28 h old although both imports had run.
+function dataRepo(hoursBetween: number, codeAfterData: boolean): { cwd: string; prev: string; subject: string } {
+  const dir = join(TMP, `repo${n++}`);
+  mkdirSync(join(dir, "apps/dex"), { recursive: true });
+  const at = (h: number) => ({ ...GIT_ENV, GIT_COMMITTER_DATE: `@${1_764_000_000 + h * 3600} +0000`, GIT_AUTHOR_DATE: `@${1_764_000_000 + h * 3600} +0000` });
+  const g = (h: number, ...args: string[]) => {
+    const r = spawnSync("git", args, { cwd: dir, env: asEnv(at(h)), encoding: "utf8" });
+    assert.equal(r.status, 0, r.stderr);
+    return r.stdout.trim();
+  };
+  writeFileSync(join(dir, "apps/dex/data.json"), "0");
+  g(0, "init", "-q", "-b", "main");
+  g(0, "add", ".");
+  g(0, "commit", "-q", "-m", "DexCompare data: old (dexcompare-sealed-import.yml run 1) [deploy]");
+  let prev = g(0, "rev-parse", "HEAD");
+  if (codeAfterData) {
+    writeFileSync(join(dir, "apps/dex/code.ts"), "1");
+    g(1, "add", ".");
+    g(1, "commit", "-q", "-m", "Premium: padlocked filters [deploy] [owner-now]");
+    prev = g(1, "rev-parse", "HEAD");
+  }
+  writeFileSync(join(dir, "apps/dex/data.json"), "1");
+  const subject = "DexCompare data: new (dexcompare-sealed-import.yml run 2) [deploy]";
+  g(hoursBetween, "commit", "-q", "-am", subject);
+  return { cwd: join(dir, "apps/dex"), prev, subject };
+}
+function dataGate(r: { cwd: string; prev: string; subject: string }): number | null {
+  const env = { ...GIT_ENV, VERCEL_ENV: "production", VERCEL_GIT_COMMIT_MESSAGE: r.subject, VERCEL_GIT_PREVIOUS_SHA: r.prev, NOW_EPOCH: "1764005400" };
+  return spawnSync("bash", [SCRIPT], { cwd: r.cwd, env: asEnv(env), encoding: "utf8" }).status;
+}
+
+test("a data release builds when production's data is 4+ hours older, even right after a code release", () => {
+  assert.equal(dataGate(dataRepo(1.5, true)), SKIP, "production's data only 1.5 h older");
+  assert.equal(dataGate(dataRepo(6, true)), BUILD, "a code release 5 h earlier no longer holds the data back");
+  assert.equal(dataGate(dataRepo(6, false)), BUILD);
+  assert.equal(dataGate(dataRepo(3, false)), SKIP, "two imports 3 h apart build once");
+});
+
+test("the sealed import runs every six hours and the eBay import twice a day", () => {
+  const wf = (f: string) => readFileSync(join(ROOT, "../../.github/workflows", f), "utf8");
+  const sealed = wf("dexcompare-sealed-import.yml");
+  for (const h of [2, 8, 14, 20]) assert.match(sealed, new RegExp(`cron: "47 ${h} \\* \\* \\*"`));
+  const ebay = wf("dexcompare-ebay-import.yml");
+  assert.match(ebay, /cron: "37 8 \* \* \*"/);
+  assert.match(ebay, /cron: "37 19 \* \* \*"/);
+});
