@@ -107,4 +107,11 @@ export const typeHubIndexed = (open: number): boolean => open >= MIN_TYPE_INDEX_
  * its own canonical, out of the sitemap and out of hreflang. Every other region has 80 or more.
  */
 export const MIN_STORES_HUB_INDEX = 50;
+
+/**
+ * A region is indexable once two or more stores are read in its market (owner, 2026-12-03, the UAE test): below that its pages are
+ * noindex,follow, out of the sitemap and out of hreflang, so a region with one shelf never counts as thin content against the site.
+ */
+export const MIN_STORES_REGION_INDEX = 2;
+export const regionIndexed = (stores: number): boolean => stores >= MIN_STORES_REGION_INDEX;
 export const storesHubIndexed = (stores: number): boolean => stores >= MIN_STORES_HUB_INDEX;

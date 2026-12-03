@@ -8,6 +8,15 @@ import { GutterAds } from "@/components/GutterAds";
 import { AD_HEAVY } from "@/lib/ad-heavy";
 import { HeavyPopups } from "@/components/heavy/HeavyAds";
 import { regionOrNotFound } from "@/lib/regions";
+import { regionIndexed } from "@/lib/index-tiers";
+import { storesInMarket } from "@/lib/stores";
+import type { Metadata } from "next";
+
+/** A region with fewer than two stores (the UAE test, 2026-12-03) is noindex,follow on every page; a page's own robots still wins. */
+export function generateMetadata({ params }: { params: { region: string } }): Metadata {
+  const r = regionOrNotFound(params.region);
+  return regionIndexed(storesInMarket(r.market).length) ? {} : { robots: { index: false, follow: true } };
+}
 
 // Nothing here is prerendered at build: every region page is force-dynamic and kept by Vercel's CDN
 // (next.config.js, CDN_PAGES; ISR until 2026-10-17). A build must not depend on the database being

@@ -450,7 +450,7 @@ test("registry: every topic type and set, and every eBay context, exists", () =>
   }
 });
 
-test("the MSRP guide is US-only, the five Australian guides AU-only; every other guide is in all seven regions", () => {
+test("the MSRP guide is US-only, the five Australian guides AU-only; every other guide is in all eight regions", () => {
   const msrp = GUIDE_BY_SLUG.get("pokemon-tcg-msrp")!;
   const AU_ONLY = [
     "where-to-buy-pokemon-cards-australia",
@@ -469,7 +469,7 @@ test("the MSRP guide is US-only, the five Australian guides AU-only; every other
   }
   assert.equal(guidesFor("us").length, 52);
   assert.deepEqual(guideRegions(GUIDE_BY_SLUG.get("pokemon-tcg-christmas-gift-guide")!), ["us", "uk", "ca"]);
-  for (const g of GUIDES.filter((x) => x.slug !== "pokemon-tcg-msrp" && !AU_ONLY.includes(x.slug) && x.slug !== "pokemon-tcg-christmas-gift-guide")) assert.equal(guideRegions(g).length, 7, g.slug);
+  for (const g of GUIDES.filter((x) => x.slug !== "pokemon-tcg-msrp" && !AU_ONLY.includes(x.slug) && x.slug !== "pokemon-tcg-christmas-gift-guide")) assert.equal(guideRegions(g).length, 8, g.slug);
   assert.equal(guideFor("no-such-guide", "au"), null);
 });
 

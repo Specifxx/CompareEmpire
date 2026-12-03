@@ -36,7 +36,7 @@ test("regionAlternates: all regions by default, x-default → US; both call shap
   assert.equal(alt.canonical, `${SITE_URL}/au/sets`);
   assert.equal(alt.languages["x-default"], `${SITE_URL}/us/sets`);
   assert.equal(alt.languages["en-AU"], `${SITE_URL}/au/sets`);
-  assert.equal(Object.keys(alt.languages).length, REGION_LIST.length + EU_HREFLANGS.length + 1, "seven regions, the euro countries' keys for /eu, x-default");
+  assert.equal(Object.keys(alt.languages).length, REGION_LIST.length - 1 + EU_HREFLANGS.length + 1, "seven regions, the euro countries' keys for /eu, x-default");
   assert.deepEqual(regionAlternates("/au/sets"), alt);
   assert.deepEqual(regionAlternates("/au/p/x", ["ca"]), regionAlternates("au", "/p/x", ["ca"]));
 });
@@ -89,7 +89,7 @@ test("regionAlternates: the /eu copy is listed under en-IE and under each euro c
 test("inName: the region as it reads after 'in' (titles, H1s): 'the US' and 'the UK', plain 'Europe'", () => {
   assert.deepEqual(
     Object.fromEntries(REGION_LIST.map((r) => [r.region, r.inName])),
-    { au: "Australia", us: "the US", uk: "the UK", ca: "Canada", nz: "New Zealand", eu: "Europe", sg: "Singapore" },
+    { au: "Australia", us: "the US", uk: "the UK", ca: "Canada", nz: "New Zealand", eu: "Europe", sg: "Singapore", ae: "the UAE" },
   );
   assert.equal(`in ${REGIONS.us.inName}`, "in the US");
 });

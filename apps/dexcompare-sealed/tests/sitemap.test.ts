@@ -21,17 +21,17 @@ test("SITE_URL has no trailing slash and defaults to dexcompare.io (since 2026-1
   if (!process.env.NEXT_PUBLIC_SITE_URL) assert.equal(SITE_URL, "https://dexcompare.io");
 });
 
-test("sitemap ids: 0 = static, 1..7 = REGION_LIST order", () => {
+test("sitemap ids: 0 = static, 1..8 = REGION_LIST order", () => {
   assert.deepEqual(
     SITEMAP_IDS.map((s) => s.id),
-    [0, 1, 2, 3, 4, 5, 6, 7],
+    [0, 1, 2, 3, 4, 5, 6, 7, 8],
   );
   assert.equal(STATIC_SITEMAP_ID, 0);
   assert.equal(sitemapIdOf("au"), 1);
   assert.equal(sitemapIdOf("us"), 2);
   assert.equal(regionOfSitemapId(3)?.region, "uk");
   assert.equal(regionOfSitemapId(0), null);
-  assert.equal(regionOfSitemapId(8), null);
+  assert.equal(regionOfSitemapId(9), null);
   for (const r of REGION_LIST) assert.equal(regionOfSitemapId(sitemapIdOf(r.region))?.region, r.region);
 });
 
@@ -41,7 +41,7 @@ test("static sitemap: root, trust pages, every region's landing pages, every sto
   onSite(entries);
   const urls = new Set(entries.map((e) => e.url));
   for (const p of ["", "/about", "/terms", "/privacy", "/contact"]) assert.ok(urls.has(`${SITE_URL}${p}`), p);
-  for (const r of REGION_LIST) for (const p of ["", "/sealed", "/compare-pokemon-card-prices", "/sets", "/releases", "/deals", "/cheapest-packs", "/this-week", "/guides"]) assert.ok(urls.has(`${SITE_URL}/${r.region}${p}`), `${r.region}${p}`);
+  for (const r of REGION_LIST.filter((x) => x.region !== "ae")) for (const p of ["", "/sealed", "/compare-pokemon-card-prices", "/sets", "/releases", "/deals", "/cheapest-packs", "/this-week", "/guides"]) assert.ok(urls.has(`${SITE_URL}/${r.region}${p}`), `${r.region}${p}`);
   const entryAt = (p: string) => entries.find((e) => e.url === `${SITE_URL}${p}`)!;
   assert.deepEqual([entryAt("/au/compare-pokemon-card-prices").changeFrequency, entryAt("/au/compare-pokemon-card-prices").priority], ["daily", 0.8]);
   const at = (p: string) => entries.find((e) => e.url === `${SITE_URL}${p}`)!;

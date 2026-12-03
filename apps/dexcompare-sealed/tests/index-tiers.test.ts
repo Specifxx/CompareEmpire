@@ -238,3 +238,10 @@ test("store directories: indexed only where 50+ stores are listed (2026-11-30: /
   const page = src("app/[region]/stores/page.tsx");
   assert.match(page, /noindex: !indexed/);
 });
+
+test("a region is indexable from two stores (the UAE test, 2026-12-03)", async () => {
+  const { regionIndexed } = await import("../src/lib/index-tiers");
+  assert.equal(regionIndexed(0), false);
+  assert.equal(regionIndexed(1), false);
+  assert.equal(regionIndexed(2), true);
+});

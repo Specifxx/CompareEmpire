@@ -45,10 +45,10 @@ const item = (id: string, over: Record<string, unknown> = {}) => ({
 const res = (items: unknown[], ageH: number, over: Record<string, unknown> = {}) => ({ feed: "set", items, fetchedAt: new Date(NOW - ageH * 3600_000).toISOString(), maxAgeMs: hoursToMs(26), ...over });
 
 test("marketplaces: au+nz share EBAY_AU, us+sg EBAY_US, uk EBAY_GB, ca EBAY_CA, eu EBAY_DE", () => {
-  assert.deepEqual(MARKETPLACE_OF_REGION, { au: "EBAY_AU", nz: "EBAY_AU", us: "EBAY_US", sg: "EBAY_US", uk: "EBAY_GB", ca: "EBAY_CA", eu: "EBAY_DE" });
+  assert.deepEqual(MARKETPLACE_OF_REGION, { au: "EBAY_AU", nz: "EBAY_AU", us: "EBAY_US", sg: "EBAY_US", ae: "EBAY_US", uk: "EBAY_GB", ca: "EBAY_CA", eu: "EBAY_DE" });
   assert.deepEqual(new Set(Object.values(MARKETPLACE_OF_REGION)).size, 5);
   assert.deepEqual(regionsOfMarketplace("EBAY_AU").sort(), ["au", "nz"]);
-  assert.deepEqual(regionsOfMarketplace("EBAY_US").sort(), ["sg", "us"]);
+  assert.deepEqual(regionsOfMarketplace("EBAY_US").sort(), ["ae", "sg", "us"]);
   assert.equal(marketplaceOf("nz").currency, "AUD");
   assert.equal(marketplaceOf("eu").country, "DE");
   for (const r of REGION_LIST) assert.ok(marketplaceOf(r.region));

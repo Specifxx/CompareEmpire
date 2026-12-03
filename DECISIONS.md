@@ -832,3 +832,17 @@ Revision, same day (owner, 2026-12-03): Dex Compare's next-round prize is the Ch
 ## 2026-12-03: The Premium trial copy is gone (owner)
 
 Owner, 3 Dec: the Premium card trial converted badly and the free week / 3-day pass already give a taste, so it is off network-wide. RiftCompare's checkout (which this site's Premium panel opens) now charges the plan at once (TCGEmpire, `PREMIUM_TRIAL_DAYS` = 0), so every "14 days free", "Start free trial" and "not charged until day 15" line here is replaced by plain Premium copy (US$4.99 a month or US$39.99 a year, cancel any time). Trials already running are unchanged. Merge with the TCGEmpire change so the copy and the checkout agree.
+
+## 2026-12-03: A UAE region on Dex, as a test (owner)
+
+Owner, 3 Dec, after the UAE/Gulf assessment (/mnt/project-files/gulf-expansion/uae-gulf-assessment-2026-12-03.html): add the `ae` region (AED, `en-AE`,
+sitemap id 8, `Asia/Dubai` and country AE suggest it) to DexCompare "just to test it out", and spend no eBay quota on it. It copies how Singapore is wired:
+the eBay row and strip reuse the US feed and EPN site (eBay has no UAE site), read from listings already fetched, so there are zero new Browse calls, and the
+copy says delivery to the UAE is not shown. First store: Colorland Toys (Shopify, AED). Madkicks (UAE, KSA, Kuwait, Qatar pages) and PokéMENA were looked at and not
+added: Madkicks' products.json was not readable and PokéMENA is mostly Japanese singles the matcher refuses. No UAE shipping has been measured (`AE` is not in
+`PROBE_MARKETS`), and no store here has a confirmed affiliate programme (Amazon.ae pays 4% on toys; Noon's rate is unverified). A region with no priced pre-order
+stores is left off pre-order links, which is why those tests skip `ae`. Measure by Search Console clicks from AE after four weeks; the 3 Dec baseline was 3 Rift clicks.
+
+Same day, thin-page rule: a region is indexable only once two or more stores are read in its market (`regionIndexed`, `lib/index-tiers.ts`). Below that, every
+page under it is `noindex,follow` (region layout), it leaves the sitemap and the hreflang sets, and the landing page stops advertising it. The UAE has one store
+today (Colorland), so it is a quiet test until a second store is added; the product, guide and tool pages were already noindex outside `INDEXED_DETAIL_REGIONS`.

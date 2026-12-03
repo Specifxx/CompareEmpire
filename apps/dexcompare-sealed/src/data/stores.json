@@ -11172,5 +11172,16 @@
       "booster-bundle",
       "pokemon-booster-boxes-1"
     ]
+  },
+  {
+    "key": "colorlandtoys",
+    "name": "Colorland Toys",
+    "base": "https://colorlandtoys.com",
+    "market": "AE",
+    "platform": "shopify",
+    "country": "AE",
+    "collections": [
+      "pokemon"
+    ]
   }
 ]
