@@ -43,8 +43,8 @@ export default function RestockAlertsPost() {
         </ol>
         <h2>What it costs and how to try it</h2>
         <p>
-          Premium is one membership across all our price comparison sites, so one account and one payment cover them all. It costs US$4.99 a month or US$39.99 a year, with 14 days free (a card is needed) and
-          cancel any time. You sign in here with Google or an emailed link and pay through Stripe&rsquo;s secure checkout, without leaving {SITE_NAME}. <Link href="/premium">See the Premium page</Link> to start the free trial.
+          Premium is one membership across all our price comparison sites, so one account and one payment cover them all. It costs US$4.99 a month or US$39.99 a year, and you can
+          cancel any time. You sign in here with Google or an emailed link and pay through Stripe&rsquo;s secure checkout, without leaving {SITE_NAME}. <Link href="/premium">See the Premium page</Link> to subscribe.
         </p>
         <h2>What an alert can’t promise</h2>
         <p>
