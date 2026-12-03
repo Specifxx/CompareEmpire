@@ -66,5 +66,5 @@ test("the Cyber Monday page renders from real data with the price watch, no bann
 
 test("the sitemap lists Cyber Monday in every region", () => {
   const urls = staticSitemap({}).map((e) => e.url);
-  for (const r of REGION_LIST) assert.ok(urls.includes(`${SITE_URL}/${r.region}/cyber-monday`), r.region);
+  for (const r of REGION_LIST.filter((x) => x.region !== "ae")) assert.ok(urls.includes(`${SITE_URL}/${r.region}/cyber-monday`), r.region);
 });

@@ -842,3 +842,7 @@ copy says delivery to the UAE is not shown. First store: Colorland Toys (Shopify
 added: Madkicks' products.json was not readable and PokéMENA is mostly Japanese singles the matcher refuses. No UAE shipping has been measured (`AE` is not in
 `PROBE_MARKETS`), and no store here has a confirmed affiliate programme (Amazon.ae pays 4% on toys; Noon's rate is unverified). A region with no priced pre-order
 stores is left off pre-order links, which is why those tests skip `ae`. Measure by Search Console clicks from AE after four weeks; the 3 Dec baseline was 3 Rift clicks.
+
+Same day, thin-page rule: a region is indexable only once two or more stores are read in its market (`regionIndexed`, `lib/index-tiers.ts`). Below that, every
+page under it is `noindex,follow` (region layout), it leaves the sitemap and the hreflang sets, and the landing page stops advertising it. The UAE has one store
+today (Colorland), so it is a quiet test until a second store is added; the product, guide and tool pages were already noindex outside `INDEXED_DETAIL_REGIONS`.

@@ -75,7 +75,7 @@ test("each region's sale pages render from real data with no banned copy, in the
   const urls = new Set(staticSitemap({}).map((u) => u.url));
   // Only the sale pages indexable today are listed (2026-11-19, saleIndexable); Lunar New Year never.
   const day = new Date().toISOString().slice(0, 10);
-  for (const r of REGION_LIST) for (const s of CORE_SALES) assert.equal(urls.has(`${SITE_URL}/${r.region}/${s}`), saleIndexable(s, day), `${r.region}/${s}`);
+  for (const r of REGION_LIST.filter((x) => x.region !== "ae")) for (const s of CORE_SALES) assert.equal(urls.has(`${SITE_URL}/${r.region}/${s}`), saleIndexable(s, day), `${r.region}/${s}`);
 });
 
 test("sale pages are indexed only in season; Lunar New Year and Valentine's Day never (2026-11-19)", async () => {

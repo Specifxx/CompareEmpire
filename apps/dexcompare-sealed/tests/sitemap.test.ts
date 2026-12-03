@@ -41,7 +41,7 @@ test("static sitemap: root, trust pages, every region's landing pages, every sto
   onSite(entries);
   const urls = new Set(entries.map((e) => e.url));
   for (const p of ["", "/about", "/terms", "/privacy", "/contact"]) assert.ok(urls.has(`${SITE_URL}${p}`), p);
-  for (const r of REGION_LIST) for (const p of ["", "/sealed", "/compare-pokemon-card-prices", "/sets", "/releases", "/deals", "/cheapest-packs", "/this-week", "/guides"]) assert.ok(urls.has(`${SITE_URL}/${r.region}${p}`), `${r.region}${p}`);
+  for (const r of REGION_LIST.filter((x) => x.region !== "ae")) for (const p of ["", "/sealed", "/compare-pokemon-card-prices", "/sets", "/releases", "/deals", "/cheapest-packs", "/this-week", "/guides"]) assert.ok(urls.has(`${SITE_URL}/${r.region}${p}`), `${r.region}${p}`);
   const entryAt = (p: string) => entries.find((e) => e.url === `${SITE_URL}${p}`)!;
   assert.deepEqual([entryAt("/au/compare-pokemon-card-prices").changeFrequency, entryAt("/au/compare-pokemon-card-prices").priority], ["daily", 0.8]);
   const at = (p: string) => entries.find((e) => e.url === `${SITE_URL}${p}`)!;

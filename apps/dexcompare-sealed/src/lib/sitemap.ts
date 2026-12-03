@@ -15,7 +15,7 @@ import { JAPANESE_TYPES, PRODUCT_TYPES } from "./sealed-title";
 import { SETS } from "./sets";
 import { SITE_URL } from "./site";
 import { STORES, storesInMarket } from "./stores";
-import { detailIndexed, storesHubIndexed } from "./index-tiers";
+import { detailIndexed, regionIndexed, storesHubIndexed } from "./index-tiers";
 import { readPriceHistory } from "./price-history";
 import { publishedWeeks } from "./weekly-chart";
 import { withoutOffSeasonSales } from "@/lib/sale-seasons";
@@ -81,6 +81,7 @@ export function staticSitemap(
     url("/affiliate-disclosure", null, "yearly", 0.1),
   ];
   for (const r of REGION_LIST) {
+    if (!regionIndexed(storesInMarket(r.market).length)) continue; // a region with under two stores is noindex and unlisted
     const m = lastmod[r.market];
     out.push(url(`/${r.region}`, m, "daily", 0.9));
     out.push(url(`/${r.region}/sealed`, m, "daily", 0.8));

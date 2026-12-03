@@ -274,8 +274,8 @@ test("root layout: both faces use display 'optional' (no font-swap layout shift)
 
 test("landing metadata: hreflang for the seven region homes plus x-default '/', a short description, the site's share card", () => {
   const langs = landingMetadata.alternates?.languages as Record<string, string>;
-  assert.equal(Object.keys(langs).length, 9);
-  for (const r of REGION_LIST) assert.equal(langs[r.hreflang], `${SITE_URL}/${r.region}`);
+  assert.equal(Object.keys(langs).length, 8);
+  for (const r of REGION_LIST.filter((x) => x.region !== "ae")) assert.equal(langs[r.hreflang], `${SITE_URL}/${r.region}`);
   assert.equal(langs["x-default"], `${SITE_URL}/`);
   const d = String(landingMetadata.description);
   assert.ok(d.length <= 155, `${d.length} characters`);

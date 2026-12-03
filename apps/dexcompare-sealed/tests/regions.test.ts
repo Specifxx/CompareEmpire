@@ -36,7 +36,7 @@ test("regionAlternates: all regions by default, x-default → US; both call shap
   assert.equal(alt.canonical, `${SITE_URL}/au/sets`);
   assert.equal(alt.languages["x-default"], `${SITE_URL}/us/sets`);
   assert.equal(alt.languages["en-AU"], `${SITE_URL}/au/sets`);
-  assert.equal(Object.keys(alt.languages).length, REGION_LIST.length + EU_HREFLANGS.length + 1, "seven regions, the euro countries' keys for /eu, x-default");
+  assert.equal(Object.keys(alt.languages).length, REGION_LIST.length - 1 + EU_HREFLANGS.length + 1, "seven regions, the euro countries' keys for /eu, x-default");
   assert.deepEqual(regionAlternates("/au/sets"), alt);
   assert.deepEqual(regionAlternates("/au/p/x", ["ca"]), regionAlternates("au", "/p/x", ["ca"]));
 });

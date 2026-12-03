@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { gtinLd } from "./gtin";
 import { REGION_LIST, REGIONS, X_DEFAULT_REGION, xDefaultRegion, isRegion, type Region, type RegionInfo } from "./regions";
+import { regionIndexed } from "./index-tiers";
+import { storesInMarket } from "./stores";
 import { CONTACT_EMAIL, SITE_NAME, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS } from "./site";
 
 /**
@@ -61,6 +63,8 @@ export function regionAlternates(a: string, b?: string | ReadonlyArray<Region | 
   const languages: Record<string, string> = {};
   for (const r of REGION_LIST) {
     if (!codes.includes(r.region)) continue;
+    // A region with fewer than two stores is noindex (lib/index-tiers.ts regionIndexed): never advertised, unless it is this very page.
+    if (r.region !== region && !regionIndexed(storesInMarket(r.market).length)) continue;
     languages[r.hreflang] = `${SITE_URL}/${r.region}${rest}`;
     if (r.region === "eu") for (const h of EU_HREFLANGS) languages[h] = `${SITE_URL}/eu${rest}`;
   }
