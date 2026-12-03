@@ -9,6 +9,7 @@
 import Link from "next/link";
 import { useMemo, useState, type FormEvent } from "react";
 import { track } from "@vercel/analytics";
+import { xpSignup } from "@/components/Xp";
 import { OutboundLink } from "@/components/OutboundLink";
 import { ALERT_SERVICE } from "@/components/PriceAlertForm";
 import { TELEGRAM_URL } from "@/components/DiscordCta";
@@ -268,6 +269,7 @@ function AlertsBar({ siteKey, market, discordHref, region }: { siteKey: string; 
       const j = (await r.json().catch(() => ({}))) as { ok?: boolean };
       if (r.ok && j.ok) {
         track("weekly_signup", { placement: "black-friday", region: market });
+        xpSignup();
         setState("done");
       } else setState("error");
     } catch {

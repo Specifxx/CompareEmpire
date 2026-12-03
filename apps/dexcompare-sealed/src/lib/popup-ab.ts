@@ -13,6 +13,7 @@
 // Events: `popup_ab {k: "<arm>:shown|click"}` once per card and per click (one property, like bar_test), and for an eBay tile a
 // buy_click {retailer, placement: "ebay-sale-popup"}. Window 3-10 Dec in code (POPUP_TEST).
 import { usePathname } from "next/navigation";
+import { xpBuy } from "./xp";
 import { ebayRetailerForHref } from "@/lib/affiliate";
 import { acceptResponse, listingsUrl, parseRegion } from "@/lib/ebay-context";
 import { track } from "@vercel/analytics";
@@ -70,5 +71,6 @@ export function popupClick(arm: string, a: HTMLAnchorElement | null, market: str
   const href = a?.href ?? "";
   if (arm === "ebay" && a?.hasAttribute("data-retailer") && /ebay\./i.test(href)) {
     for (const [name, props] of buyEvents({ retailer: ebayRetailerForHref(href, parseRegion(market) ?? "us"), placement: "ebay-sale-popup", rel: "sponsored", pathname: location.pathname })) send(name, props as Record<string, string>);
+    xpBuy("eBay", true);
   }
 }

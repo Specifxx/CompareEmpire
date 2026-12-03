@@ -8,6 +8,7 @@ import { rtClick, useRowsTest } from "@/lib/rows-test-client";
 import { AMAZON_REL, amazonLabel, type AmazonPlacement } from "@/lib/amazon";
 import type { Region } from "@/lib/regions";
 import { amazonClickEvent, amazonGa4Params, buyEvents } from "@/lib/click-events";
+import { xpBuy } from "@/lib/xp";
 import { campaignEvent, readCampaign } from "@/lib/campaign";
 
 declare global {
@@ -32,6 +33,7 @@ export function AmazonLink({ region, href, product, placement, className, childr
     abClick(ab, amazonLabel(region), placement, AMAZON_REL);
     mktOrderClick(el, amazonLabel(region));
     rtClick(rt, amazonLabel(region), placement, AMAZON_REL);
+    xpBuy(amazonLabel(region), true);
     try {
       const pathname = window.location.pathname;
       for (const [name, props] of buyEvents({ retailer: amazonLabel(region), placement, rel: AMAZON_REL, pathname, item: { product, store: region === "nz" ? "amazon-au" : `amazon-${region}` } })) track(name, props);

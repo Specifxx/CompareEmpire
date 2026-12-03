@@ -46,7 +46,7 @@ export interface BestStore {
   rel: string;
   sponsored: boolean;
   retailer: string;
-  button: string;
+  button: ReactNode;
   /** When the store's price was last read (ISO): "checked 3 hours ago" under the price. */
   checked?: string;
   /** The store's key and the product's slug: the button goes through /go and its click events name both (lib/click-events.ts). */

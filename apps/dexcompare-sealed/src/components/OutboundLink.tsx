@@ -9,6 +9,7 @@ import { applyLinkArm } from "@/lib/ebay-link-arm";
 import { mktOrderClick } from "@/lib/mkt-order";
 import { rtClick, useRowsTest } from "@/lib/rows-test-client";
 import { buyEvents, goHref, type BuyItem } from "@/lib/click-events";
+import { xpBuy } from "@/lib/xp";
 import { campaignEvent, readCampaign } from "@/lib/campaign";
 import type { Region } from "@/lib/regions";
 
@@ -70,6 +71,8 @@ export function OutboundLink({
       /* never in the link's way */
     }
     abClick(ab, retailer, placement, rel);
+    // The test kit (lib/xp.ts): the click's goals for every test this visit saw.
+    xpBuy(retailer, /\bsponsored\b/.test(rel ?? ""));
     if (/^ebay/i.test(retailer)) {
       ebayPopClick(el);
       // The phone eBay link test (lib/ebay-link-arm.ts): may swap this anchor's href before the browser follows it.
