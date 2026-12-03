@@ -250,3 +250,10 @@ test("set pages: indexed only with three comparable products in the market; the 
   assert.match(page, /alternates: indexed \? regionAlternates\(r\.region, `\/sets\/\$\{s\.slug\}`, regions\) : undefined/);
   assert.match(src("lib/hub-data.ts"), /filter\(\(r\) => setHubIndexed\(Number\(r\.products\)\)\)/);
 });
+
+test("a region is indexable from two stores (the UAE test, 2026-12-03)", async () => {
+  const { regionIndexed } = await import("../src/lib/index-tiers");
+  assert.equal(regionIndexed(0), false);
+  assert.equal(regionIndexed(1), false);
+  assert.equal(regionIndexed(2), true);
+});

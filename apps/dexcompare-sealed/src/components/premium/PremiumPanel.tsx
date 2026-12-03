@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { openBilling, trackPremium, readStored, refreshPremium, startCheckout, untilLine, writeStored } from "@/lib/premium-member";
 import { usePremium } from "./usePremium";
+import { lockedFrom } from "@/lib/feature-lock";
 import { PassOffers } from "./PassOffers";
 
 type Plan = "monthly" | "annual";
@@ -15,13 +16,15 @@ const PLANS: Record<Plan, { price: string; per: string; note: string }> = {
 const FEATURES = [
   "A year of collection value history, and your collection as a spreadsheet",
   "Up to 200 price alerts (free: 25) and one-tap back-in-stock alerts",
+  "Advanced filters on every product list: only products 10% or 20% or more under the median, and the % under median sort",
+  "Saved views: keep your favourite filters one tap away",
   "Your watch list with today's lowest price",
   "One account across all our price comparison sites",
 ];
 
 /**
- * The /premium plan card: pick monthly or yearly, start the 14-day trial (Stripe Checkout, opened from here for the signed-in account),
- * or, for a member, their status and "Manage billing" (Stripe's portal). Signed out, "Start free trial" signs in on /account first and
+ * The /premium plan card: pick monthly or yearly, subscribe (Stripe Checkout, opened from here for the signed-in account),
+ * or, for a member, their status and "Manage billing" (Stripe's portal). Signed out, "Get Premium" signs in on /account first and
  * comes back. Everything happens on dexcompare.io and Stripe; the visitor never visits RiftCompare (owner, 2026-11-10).
  */
 export function PremiumPanel() {
@@ -49,14 +52,14 @@ export function PremiumPanel() {
   }, []);
 
   useEffect(() => {
-    if (v.status !== "loading") trackPremium("premium_view", { state: v.status });
+    if (v.status !== "loading") trackPremium("premium_view", { state: v.status, feature: lockedFrom() });
     // once per page view, when the membership state is known
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [v.status === "loading"]);
 
   async function trial() {
     const cur = readStored();
-    trackPremium("premium_trial_click", { plan, signed_in: !!cur });
+    trackPremium("premium_trial_click", { plan, signed_in: !!cur, feature: lockedFrom() });
     if (!cur) {
       location.href = `/account?next=${encodeURIComponent(`/premium?plan=${plan}`)}`;
       return;
@@ -65,7 +68,7 @@ export function PremiumPanel() {
     setNote("");
     const r = await startCheckout(cur.t, plan);
     if ("url" in r) {
-      trackPremium("premium_checkout_open", { plan });
+      trackPremium("premium_checkout_open", { plan, feature: lockedFrom() });
       location.href = r.url;
       return;
     }
@@ -138,9 +141,9 @@ export function PremiumPanel() {
           ))}
         </ul>
         <button type="button" onClick={trial} disabled={busy || v.status === "loading"} className="btn-primary mt-6 w-full justify-center py-3 text-base">
-          {busy ? "Opening secure checkout…" : "Start 14-day free trial"}
+          {busy ? "Opening secure checkout…" : "Get Premium"}
         </button>
-        <p className="mt-2 text-center text-xs text-muted">Card needed for the trial · secure checkout by Stripe · no charge for 14 days</p>
+        <p className="mt-2 text-center text-xs text-muted">Secure checkout by Stripe · cancel any time</p>
         {note && <p className="mt-3 text-sm text-red-600" aria-live="polite">{note}</p>}
       </div>
       {v.status === "free" && <PassOffers />}

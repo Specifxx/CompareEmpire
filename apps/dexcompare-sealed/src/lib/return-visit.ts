@@ -8,7 +8,7 @@
 // (`rn`, `ln`, `share`, `cart`, `watch`, `since`) so every retention lever reads its return rate on against off.
 // Pure helpers; the component is components/ReturnBeacon.tsx. Identical file in every Compare repo.
 export const RV_KEY = "rv";
-const REGIONS = new Set(["au", "us", "uk", "gb", "ca", "nz", "eu", "sg", "jp", "de", "fr"]);
+const REGIONS = new Set(["au", "us", "uk", "gb", "ca", "nz", "eu", "sg", "ae", "jp", "de", "fr"]);
 
 export interface VisitRecord {
   f: string; // first visit day, YYYY-MM-DD in the visitor's own time zone

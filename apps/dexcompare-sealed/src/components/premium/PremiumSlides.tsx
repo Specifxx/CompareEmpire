@@ -11,7 +11,7 @@ import { useEffect, useState } from "react";
 const SLIDES = [
   { kicker: "New · DexCompare Premium", title: "Sold out? We'll tell you the day it's back.", body: "Tap “Email me when it's back” on any sold-out booster box, ETB or collection. We check every store daily." },
   { kicker: "Premium", title: "200 price alerts. One watch list.", body: "Set alerts on everything you're chasing and see today's lowest price for each, in one place." },
-  { kicker: "14 days free", title: "US$4.99 a month, or US$39.99 a year.", body: "Try it free for 14 days, cancel any time. Comparing prices stays free for everyone." },
+  { kicker: "Premium", title: "US$4.99 a month, or US$39.99 a year.", body: "Cancel any time. Comparing prices stays free for everyone." },
 ];
 
 export function PremiumSlides({ className = "" }: { className?: string }) {
@@ -70,7 +70,7 @@ export function PremiumSlides({ className = "" }: { className?: string }) {
           >
             Try Premium free
           </Link>
-          <span className="text-xs text-muted">14 days free · cancel any time</span>
+          <span className="text-xs text-muted">Cancel any time</span>
         </div>
       </div>
       <div className="relative flex gap-2 px-6 pb-4 sm:px-8">

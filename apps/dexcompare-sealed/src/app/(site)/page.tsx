@@ -13,6 +13,7 @@ import { RegionChips } from "@/components/RegionChips";
 import { regionPicks } from "@/lib/picks";
 import { REGION_LIST, X_DEFAULT_REGION } from "@/lib/regions";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { regionIndexed } from "@/lib/index-tiers";
 import { SITE_NAME, SITE_URL, sectionHref } from "@/lib/site";
 import { STORES } from "@/lib/stores";
 import { ChristmasGifts } from "@/components/season/ChristmasGifts";
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: {
     canonical: SITE_URL,
-    languages: { ...Object.fromEntries(REGION_LIST.map((r) => [r.hreflang, `${SITE_URL}/${r.region}`])), "x-default": `${SITE_URL}/` },
+    languages: { ...Object.fromEntries(REGION_LIST.filter((r) => regionIndexed(storesInMarket(r.market).length)).map((r) => [r.hreflang, `${SITE_URL}/${r.region}`])), "x-default": `${SITE_URL}/` },
   },
   openGraph: { url: SITE_URL, siteName: SITE_NAME, type: "website", title: TITLE, description: DESCRIPTION, images: [DEFAULT_OG_IMAGE] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },

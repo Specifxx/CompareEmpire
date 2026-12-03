@@ -817,3 +817,32 @@ hidden; below that, phones and narrow windows keep ONE compact TCGplayer banner 
 Owner (1 Dec): "make the see the deals underlined and the ad the actual button for all sites". The partner link (eBay Daily Deals or
 TCGplayer's standing offer) is the yellow pill with its "Ad" label inside; our own deals page is an underlined link. Released urgently on the
 owner's go (decision card, 1 Dec 07:36 UTC).
+
+## 2026-12-03: Giveaway rounds, winners spotlight and next giveaway (Dex)
+
+Owner (2026-12-03): winners get a spotlight, the next giveaway starts as soon as this one closes, and the rules say what happens
+if a winner does not reply. RiftCompare holds the entries, the draw, the claim form and the automatic redraws (TCGEmpire PR "Giveaway
+winners spotlight..."); this site keeps a copy of the rounds (`GIVEAWAY`, `GIVEAWAY_NEXT`, `currentGiveaway` in `lib/giveaway.ts`) that must match
+RiftCompare's `GIVEAWAYS` entries. The next round opens 15 Dec 2026 00:00 Sydney, closes 14 Feb 2027 23:59, drawn 15 Feb. `/giveaway` is now
+`force-dynamic` with a six-hour CDN header (`next.config.js`) so it rolls over and shows the winner (read from RiftCompare's
+`/api/giveaway/winners`, chosen name only) without a deploy. Never show an address, email or real name there.
+
+Revision, same day (owner, 2026-12-03): Dex Compare's next-round prize is the Charizard ex 215/197 (Obsidian Flames, TCGplayer 509963, about US$16).
+
+## 2026-12-03: The Premium trial copy is gone (owner)
+
+Owner, 3 Dec: the Premium card trial converted badly and the free week / 3-day pass already give a taste, so it is off network-wide. RiftCompare's checkout (which this site's Premium panel opens) now charges the plan at once (TCGEmpire, `PREMIUM_TRIAL_DAYS` = 0), so every "14 days free", "Start free trial" and "not charged until day 15" line here is replaced by plain Premium copy (US$4.99 a month or US$39.99 a year, cancel any time). Trials already running are unchanged. Merge with the TCGEmpire change so the copy and the checkout agree.
+
+## 2026-12-03: A UAE region on Dex, as a test (owner)
+
+Owner, 3 Dec, after the UAE/Gulf assessment (/mnt/project-files/gulf-expansion/uae-gulf-assessment-2026-12-03.html): add the `ae` region (AED, `en-AE`,
+sitemap id 8, `Asia/Dubai` and country AE suggest it) to DexCompare "just to test it out", and spend no eBay quota on it. It copies how Singapore is wired:
+the eBay row and strip reuse the US feed and EPN site (eBay has no UAE site), read from listings already fetched, so there are zero new Browse calls, and the
+copy says delivery to the UAE is not shown. First store: Colorland Toys (Shopify, AED). Madkicks (UAE, KSA, Kuwait, Qatar pages) and PokéMENA were looked at and not
+added: Madkicks' products.json was not readable and PokéMENA is mostly Japanese singles the matcher refuses. No UAE shipping has been measured (`AE` is not in
+`PROBE_MARKETS`), and no store here has a confirmed affiliate programme (Amazon.ae pays 4% on toys; Noon's rate is unverified). A region with no priced pre-order
+stores is left off pre-order links, which is why those tests skip `ae`. Measure by Search Console clicks from AE after four weeks; the 3 Dec baseline was 3 Rift clicks.
+
+Same day, thin-page rule: a region is indexable only once two or more stores are read in its market (`regionIndexed`, `lib/index-tiers.ts`). Below that, every
+page under it is `noindex,follow` (region layout), it leaves the sitemap and the hreflang sets, and the landing page stops advertising it. The UAE has one store
+today (Colorland), so it is a quiet test until a second store is added; the product, guide and tool pages were already noindex outside `INDEXED_DETAIL_REGIONS`.

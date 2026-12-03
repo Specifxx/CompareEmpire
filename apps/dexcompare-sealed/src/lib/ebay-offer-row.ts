@@ -125,6 +125,7 @@ export function pickListing<T extends { title?: string; price: { value: string; 
 export const SHARED_SITE_NOTE: Readonly<Record<string, string>> = {
   nz: " The eBay row uses eBay Australia (the eBay New Zealand buyers use): its prices are in A$, so never compared with the stores', and a listing's delivery to New Zealand is not shown, so check it on eBay.",
   sg: " The eBay row uses eBay US (the eBay Singapore buyers use): its prices are in US$, so never compared with the stores', and a listing's delivery to Singapore is not shown, so check it on eBay.",
+  ae: " The eBay row uses eBay US (eBay has no UAE site): its prices are in US$, so never compared with the stores', and a listing's delivery to the UAE is not shown, so check it on eBay.",
 };
 
 /** The sentence under the table about its eBay row: static (server-rendered), so it reads the same whichever state the row is in. */

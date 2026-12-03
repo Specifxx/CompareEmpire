@@ -57,6 +57,7 @@ export const MARKETPLACE_OF_REGION: Record<Region, MarketplaceId> = {
   nz: "EBAY_AU",
   us: "EBAY_US",
   sg: "EBAY_US",
+  ae: "EBAY_US",
   uk: "EBAY_GB",
   ca: "EBAY_CA",
   eu: "EBAY_DE",
