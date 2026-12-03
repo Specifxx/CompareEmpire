@@ -274,7 +274,7 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "pokemon-chaos-rising-vs-perfect-order",
-    title: "Chaos Rising vs Perfect Order: Which Pokémon Set Is Cheaper?",
+    title: "Chaos Rising or Perfect Order? Which Pokémon Set Is Cheaper",
     description: "Chaos Rising or Perfect Order? Each set's booster box, ETB and bundle price today, the price per pack, which set is cheaper and how many stores have them.",
     kicker: "Set comparison",
     published: "2026-10-21",
@@ -359,7 +359,7 @@ export const GUIDES: readonly Guide[] = [
   // The SEO sprint (2026-10-23): one guide per search query, each from the region's live booster-box rows.
   {
     slug: "cheapest-pokemon-booster-box",
-    title: "The cheapest Pokémon booster box right now",
+    title: "Cheapest Pokémon Booster Box Today: Price per Pack by Set",
     description: "Every Pokémon booster box in stock today ranked by price, with the price per pack, the cheapest box of each recent set, and what to check before you buy.",
     kicker: "Cheapest box",
     published: "2026-10-23",
