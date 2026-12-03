@@ -30,9 +30,8 @@ on:
     paths: ["apps/dexcompare-sealed/prisma/schema.prisma"]
   schedule:
     # Every six hours since 2026-12-03 (owner: TCGplayer "checked 28 hours ago" on a flagship is unacceptable): 20:47 UTC ≈
-    # early morning in Australia/NZ, 02:47 ≈ the US evening, 08:47 ≈ Europe's morning, 14:47 ≈ the US morning. Each run's data
-    # commit is a release; the build gate builds a data release whenever production's data is 4+ hours older, whatever code
-    # shipped in between (scripts/vercel-ignore-build.sh, "A DATA RELEASE IS NEVER HELD BACK").
+    # early morning in Australia/NZ, 02:47 ≈ the US evening, 08:47 ≈ Europe's morning, 14:47 ≈ the US morning. Every run's
+    # prices go live without a build ("Publish it live", 2026-12-03); only the 20:47 run's data commit is a release.
     - cron: "47 20 * * *"
     - cron: "47 2 * * *"
     - cron: "47 8 * * *"
@@ -227,7 +226,21 @@ jobs:
         # landed within 12 hours of another build, the gate skipped it and the live prices aged a day and more. Both runs now
         # carry the marker; scripts/vercel-ignore-build.sh still allows at most one production build per 12 hours (owner,
         # 2026-11-02), so this is at most two a day. dexcompare-freshness.yml raises the alarm when the data is over 12 hours old.
+        # Prices go live WITHOUT a release since 2026-12-03 (owner; the next step). ONE build a day stays: the 20:47 UTC run, a
+        # manual run and the schema sync, so the code, the bundled fallback snapshot and the build's Amazon prices (24 hours at
+        # most) stay current. The other three runs commit without the marker.
         env:
           PUBLISH_FEED_STATE: "1"
-          RELEASE: release
+          RELEASE: ${{ (github.event_name != 'schedule' || github.event.schedule == '47 20 * * *') && 'release' || '' }}
         run: bash apps/dexcompare-sealed/scripts/publish-public-data.sh "dexcompare-sealed-import.yml run ${{ github.run_id }}" $RELEASE
+
+      # Live without a release (owner, 2026-12-03; src/lib/public-data/live.ts): the same files go to the dexcompare-live-data
+      # branch and the running site loads them and purges its cached pages, within about ten minutes. Never fails the run.
+      - name: Publish it live
+        if: steps.db.outputs.found == 'true'
+        working-directory: .
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          SITE_URL: ${{ vars.DEXCOMPARE_SITE_URL || 'https://dexcompare.io' }}
+        run: bash apps/dexcompare-sealed/scripts/publish-live-data.sh

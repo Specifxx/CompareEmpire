@@ -221,3 +221,14 @@ jobs:
         if: steps.secrets.outputs.run == 'true' && inputs.dry_run != true && inputs.probe != true
         working-directory: .
         run: bash apps/dexcompare-sealed/scripts/publish-public-data.sh "dexcompare-ebay-import.yml run ${{ github.run_id }}"
+
+      # Live without a release (owner, 2026-12-03; src/lib/public-data/live.ts): the same files go to the dexcompare-live-data
+      # branch and the running site loads them and purges its cached pages. Never fails the run.
+      - name: Publish it live
+        if: steps.secrets.outputs.run == 'true' && inputs.dry_run != true && inputs.probe != true
+        working-directory: .
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          SITE_URL: ${{ vars.DEXCOMPARE_SITE_URL || 'https://dexcompare.io' }}
+        run: bash apps/dexcompare-sealed/scripts/publish-live-data.sh
