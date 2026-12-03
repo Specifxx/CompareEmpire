@@ -170,7 +170,7 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
           />
           <Prose>
             <p>
-              Choosing between two? <Link href={guideHref(r, "booster-box-vs-etb-vs-booster-bundle")}>Booster box vs ETB vs bundle</Link> explains the three most bought products. The{" "}
+              Just need a small gift? See the <Link href={guideHref(r, "pokemon-tcg-stocking-stuffers")}>Pokémon TCG stocking stuffers</Link>. Choosing between two? <Link href={guideHref(r, "booster-box-vs-etb-vs-booster-bundle")}>Booster box vs ETB vs bundle</Link> explains the three most bought products. The{" "}
               <strong>value checker</strong> shows the cheapest price {where} of anything you were offered.
             </p>
           </Prose>
