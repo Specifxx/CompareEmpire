@@ -826,3 +826,5 @@ winners spotlight..."); this site keeps a copy of the rounds (`GIVEAWAY`, `GIVEA
 RiftCompare's `GIVEAWAYS` entries. The next round opens 15 Dec 2026 00:00 Sydney, closes 14 Feb 2027 23:59, drawn 15 Feb. `/giveaway` is now
 `force-dynamic` with a six-hour CDN header (`next.config.js`) so it rolls over and shows the winner (read from RiftCompare's
 `/api/giveaway/winners`, chosen name only) without a deploy. Never show an address, email or real name there.
+
+Revision, same day (owner, 2026-12-03): Dex Compare's next-round prize is the Charizard ex 215/197 (Obsidian Flames, TCGplayer 509963, about US$16).
