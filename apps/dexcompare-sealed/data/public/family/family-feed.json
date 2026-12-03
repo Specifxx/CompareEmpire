@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-02T17:10:40.446Z",
+ "generatedAt": "2026-12-03T11:45:03.403Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -10,7 +10,7 @@
    "deals": "https://dexcompare.io/nz/deals"
   },
   "US": {
-   "deals": "https://dexcompare.io/us/deals"
+   "deals": "https://dexcompare.io/ae/deals"
   },
   "UK": {
    "deals": "https://dexcompare.io/uk/deals"
@@ -86,20 +86,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "AU",
-   "title": "30th Celebration ex Tin - Assorted (Sylveon ex or Greninja ex)",
-   "url": "https://dexcompare.io/au/p/30th-celebration-ex-tin-assorted-sylveon-ex-or-greninja-ex-pokemon-tcg",
-   "cents": 7699,
-   "currency": "AUD",
-   "store": "Drop Store",
-   "image": "https://cdn.shopify.com/s/files/1/0573/2951/6611/files/hero-assorted-both-tins.jpg?v=1787223642",
-   "refCents": 12000,
-   "refLabel": "median store price",
-   "savingPct": 36
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
    "title": "Snow Hazard Japanese Booster Pack (SV2P)",
    "url": "https://dexcompare.io/au/p/snow-hazard-sv2p-japanese-booster-pack",
    "cents": 399,
@@ -109,6 +95,20 @@
    "refCents": 600,
    "refLabel": "median store price",
    "savingPct": 34
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
+   "title": "Abyss Eye Japanese Booster Pack (M5)",
+   "url": "https://dexcompare.io/au/p/abyss-eye-m5-japanese-booster-pack",
+   "cents": 400,
+   "currency": "AUD",
+   "store": "One Stop Poke Shop",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/695111_in_1000x1000.jpg",
+   "refCents": 599,
+   "refLabel": "median store price",
+   "savingPct": 33
   },
   {
    "kind": "deal",
@@ -156,6 +156,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
+   "title": "Perfect Order Booster Box",
+   "url": "https://dexcompare.io/nz/p/perfect-order-booster-box",
+   "cents": 30000,
+   "currency": "NZD",
+   "store": "Game Corner",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/672394_in_1000x1000.jpg",
+   "refCents": 36000,
+   "refLabel": "median store price",
+   "savingPct": 17
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "NZ",
    "title": "30th Celebration Japanese Booster Box (M6a)",
    "url": "https://dexcompare.io/nz/p/30th-celebration-m6a-japanese-booster-box",
    "cents": 35000,
@@ -183,20 +197,6 @@
   {
    "kind": "deal",
    "cluster": "cards",
-   "region": "NZ",
-   "title": "Surging Sparks Booster Pack",
-   "url": "https://dexcompare.io/nz/p/surging-sparks-booster-pack",
-   "cents": 1500,
-   "currency": "NZD",
-   "store": "Card Masters",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565604_in_1000x1000.jpg",
-   "refCents": 1749,
-   "refLabel": "median store price",
-   "savingPct": 14
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
    "region": "US",
    "title": "Primal Clash Booster Pack",
    "url": "https://dexcompare.io/us/p/primal-clash-booster-pack",
@@ -212,20 +212,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Journey Together - 3 Pack Blister - Scrafty",
-   "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-scrafty",
-   "cents": 1500,
-   "currency": "USD",
-   "store": "Devastation Store Miami",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610948_in_1000x1000.jpg",
-   "refCents": 2847,
-   "refLabel": "median store price",
-   "savingPct": 47
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Chaos Rising - 3 Pack Blister",
    "url": "https://dexcompare.io/us/p/chaos-rising-3-pack-blister",
    "cents": 1299,
@@ -233,6 +219,20 @@
    "store": "Apollo's Vault",
    "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/Pokemon-MegaEvolution-ChaosRising-3PackBlister.png?v=1773419641",
    "refCents": 2400,
+   "refLabel": "median store price",
+   "savingPct": 46
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Journey Together - 3 Pack Blister - Scrafty",
+   "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-scrafty",
+   "cents": 1500,
+   "currency": "USD",
+   "store": "Devastation Store Miami",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610948_in_1000x1000.jpg",
+   "refCents": 2795,
    "refLabel": "median store price",
    "savingPct": 46
   },
@@ -352,15 +352,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
-   "title": "Mega Brave Japanese Booster Box (M1L)",
-   "url": "https://dexcompare.io/uk/p/mega-brave-m1l-japanese-booster-box",
-   "cents": 5299,
+   "title": "Storm Emeralda Japanese Booster Box (M6)",
+   "url": "https://dexcompare.io/uk/p/storm-emeralda-m6-japanese-booster-box",
+   "cents": 5295,
    "currency": "GBP",
-   "store": "PokeStadium Cards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/647500_in_1000x1000.jpg",
-   "refCents": 8499,
+   "store": "Collectors Kingdom",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/709110_in_1000x1000.jpg",
+   "refCents": 8747,
    "refLabel": "median store price",
-   "savingPct": 38
+   "savingPct": 39
   },
   {
    "kind": "deal",
@@ -386,7 +386,7 @@
    "currency": "CAD",
    "store": "Just-a-Hobby",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/654567_in_1000x1000.jpg",
-   "refCents": 3272,
+   "refCents": 3295,
    "refLabel": "median store price",
    "savingPct": 45
   },
@@ -578,7 +578,7 @@
    "region": "SG",
    "title": "Pitch Black Elite Trainer Box",
    "url": "https://dexcompare.io/sg/p/pitch-black-elite-trainer-box",
-   "cents": 9650,
+   "cents": 9600,
    "currency": "SGD",
    "store": "TEFUDA",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/692947_in_1000x1000.jpg",
@@ -604,13 +604,13 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
-   "title": "Inferno X Japanese Booster Box (M2)",
-   "url": "https://dexcompare.io/sg/p/inferno-x-m2-japanese-booster-box",
-   "cents": 16000,
+   "title": "First Partner Illustration Collection (Series 2)",
+   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
+   "cents": 3250,
    "currency": "SGD",
-   "store": "Cardboard Collectible",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/655968_in_1000x1000.jpg",
-   "refCents": 22200,
+   "store": "TEFUDA",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
+   "refCents": 4500,
    "refLabel": "median store price",
    "savingPct": 28
   }
