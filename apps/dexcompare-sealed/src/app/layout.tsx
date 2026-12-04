@@ -29,6 +29,7 @@ import { XpRoot } from "@/components/Xp";
 import { XP_BOOT_SCRIPT } from "@/lib/xp";
 import { InviteCapture } from "@/components/InviteCapture";
 import { EbayPopArm } from "@/components/EbayPopArm";
+import { NavBoost } from "@/components/NavBoost";
 
 // Empire design v2 "Ledger" (2026-11-27): Geist for words and headings, Geist Mono for figures (OFL, fonts/Geist-OFL.txt).
 // Font display is optional, not swap: both faces are preloaded, so a warm visit renders in them from the first paint, and a slow
@@ -95,6 +96,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-surface focus:px-4 focus:py-2">
           Skip to content
         </a>
+        {/* Faster page changes on the real URLs: the page starts loading on touch-down, a line on tap (NavBoost.tsx). */}
+        <NavBoost />
         {/* Each layout under this one (and the 404 and error pages) draws the Header, its <main> and the Footer itself: the
             footer's links depend on the page's region. */}
         {children}

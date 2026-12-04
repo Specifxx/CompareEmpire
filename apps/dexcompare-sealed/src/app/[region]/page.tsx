@@ -297,7 +297,7 @@ export default async function RegionHome({ params }: { params: { region: string 
           claimed to be most-searched. Plain links to the products, so they work with no script and a crawler can follow
           them. It sits outside the hero on purpose: the hero carries no product links (tests/minimal-look.test.ts). */}
       {popular.length > 0 && (
-        <div className="mx-auto mt-4 flex max-w-3xl flex-wrap items-center justify-center gap-2 px-4" aria-label="Popular products right now">
+        <div className="home-popnow mx-auto mt-4 flex max-w-3xl flex-wrap items-center justify-center gap-2 px-4" aria-label="Popular products right now">
           <span className="text-xs font-semibold text-muted">Popular now:</span>
           {popular.slice(0, 5).map((p) => (
             <Link key={p.slug} href={`/${r.region}/p/${p.slug}`} prefetch={false} className="chip min-h-9">
