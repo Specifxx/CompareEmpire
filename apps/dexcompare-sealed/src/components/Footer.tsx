@@ -24,6 +24,7 @@ export function footerColumns(region: Region | null, listed?: ReadonlySet<string
     { href: "/collection", label: "My collection" },
     { href: "/premium", label: "Premium" },
     { href: "/contact", label: "Contact" },
+    { href: "/contact#suggest", label: "Suggest a store" },
     { href: "/terms", label: "Terms" },
     { href: "/privacy", label: "Privacy" },
     { href: "/affiliate-disclosure", label: "Affiliate disclosure" },
