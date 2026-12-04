@@ -17,6 +17,7 @@
 // tests pick it up from here.
 import type { Region } from "../../lib/regions";
 import { REGION_LIST } from "../../lib/regions";
+import { detailIndexed } from "../../lib/index-tiers";
 import type { TypeKey } from "../../lib/sealed-title";
 
 export type GuideSlug =
@@ -92,6 +93,9 @@ export interface Guide {
   updated: string;
   /** Where the guide is offered: every region, or a list (the MSRP guide is US-only: rrp.ts has no other region's list price). */
   regions: "all" | readonly Region[];
+  /** Where Google is asked to index it, when narrower than the indexed regions (guideIndexed): the other copies stay live, noindex,
+   *  their own canonical, no hreflang, out of the sitemap (2026-12-04, page scorecard: the AU copy of the Pokémon Center ETB guide). */
+  indexRegions?: readonly Region[];
   /** What the guide is about: the types (TypeKey) and sets (sets.ts slugs) its Related block links to. */
   topic: { types?: readonly TypeKey[]; sets?: readonly string[] };
   /** The guide's one eBay strip: the feed it asks for (type:<type slug> cascades to sealed) and its heading. */
@@ -188,6 +192,8 @@ export const GUIDES: readonly Guide[] = [
     published: "2026-10-15",
     updated: "2026-10-15",
     regions: "all",
+    // Pokémon Center sells to the US, the UK and Canada; the AU copy ranked 74 on 155 impressions with no click (2026-11-30 scorecard).
+    indexRegions: ["us", "uk", "ca"],
     topic: { types: ["pc-etb", "etb"] },
     ebay: { context: "type:pokemon-center-elite-trainer-boxes", heading: "Pokémon Center ETBs on eBay" },
   },
@@ -803,6 +809,12 @@ export const GUIDE_BY_SLUG: ReadonlyMap<string, Guide> = new Map(GUIDES.map((g) 
 /** The regions a guide is offered in, in REGION_LIST order (hreflang, the sitemap, the index pages). */
 export function guideRegions(g: Guide): Region[] {
   return REGION_LIST.map((r) => r.region).filter((r) => g.regions === "all" || g.regions.includes(r));
+}
+
+/** Whether Google is asked to index the guide's copy in a region: an indexed region (detailIndexed), and the guide's own
+ *  indexRegions when it has them. */
+export function guideIndexed(region: string, g: Pick<Guide, "indexRegions">): boolean {
+  return detailIndexed(region) && (!g.indexRegions || (g.indexRegions as readonly string[]).includes(region));
 }
 
 /** The guides offered in a region, in registry order. */

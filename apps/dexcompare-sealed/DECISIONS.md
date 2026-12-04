@@ -2181,3 +2181,11 @@ So `offerBarDue` (lib/offer-calendar.ts) now decides whether the bar shows at al
 on a named sale day (Black Friday, Cyber Monday, Boxing Day), or, on a TCGplayer site, while TCGplayer's Christmas
 order-by date is still ahead. Any other day there is no bar. `offerBarPaid` allows the paid button only beside that
 order-by date. The TCGplayer sale card (pop-up) is unchanged. This replaces the 28 Nov rule that the bar runs all year.
+
+## 2026-12-04: a guide can be indexed in fewer regions than the site (Pokémon Center ETB guide: US, UK, CA)
+
+The 2026-11-30 page scorecard listed /au/guides/pokemon-center-etb-vs-elite-trainer-box (155 impressions, position 74, no
+click, no visit) for noindex. Pokémon Center sells to the US, the UK and Canada, so the AU copy competes with the US one for
+the same searches. A guide may now carry `indexRegions` (src/content/guides/index.ts); `guideIndexed` is the indexed regions
+(`detailIndexed`) narrowed by that list, and decides the guide page's robots tag, its hreflang and the sitemap. The AU copy
+stays live for visitors (noindex, follow, its own canonical, no hreflang); no URL changes. Every other guide is unchanged.

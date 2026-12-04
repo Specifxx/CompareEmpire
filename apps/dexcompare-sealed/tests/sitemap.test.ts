@@ -109,7 +109,7 @@ test("static sitemap: every guide in each indexed region it is offered in, and n
   for (const g of GUIDES) {
     for (const r of REGION_LIST) {
       const u = `${SITE_URL}/${r.region}/guides/${g.slug}`;
-      assert.equal(urls.has(u), guideRegions(g).includes(r.region) && ["us", "au", "uk", "ca"].includes(r.region), u);
+      assert.equal(urls.has(u), guideRegions(g).includes(r.region) && ["us", "au", "uk", "ca"].includes(r.region) && (!g.indexRegions || g.indexRegions.includes(r.region)), u);
     }
   }
   assert.ok(urls.has(`${SITE_URL}/us/guides/pokemon-tcg-msrp`));
@@ -118,6 +118,9 @@ test("static sitemap: every guide in each indexed region it is offered in, and n
   assert.equal(entries.filter((e) => e.url === `${SITE_URL}/guides/pokemon-booster-box-prices-by-country`).length, 1);
   assert.equal(`${SITE_URL}${COUNTRY_GUIDE.path}`, `${SITE_URL}/guides/pokemon-booster-box-prices-by-country`);
   assert.ok(!urls.has(`${SITE_URL}/au/guides/pokemon-tcg-msrp`));
+  // The Pokémon Center ETB guide: US, UK and CA only (2026-12-04; the AU copy ranked 74 with no click).
+  for (const r of ["us", "uk", "ca"]) assert.ok(urls.has(`${SITE_URL}/${r}/guides/pokemon-center-etb-vs-elite-trainer-box`), r);
+  assert.ok(!urls.has(`${SITE_URL}/au/guides/pokemon-center-etb-vs-elite-trainer-box`));
   const at = entries.find((e) => e.url === `${SITE_URL}/uk/guides/how-many-packs-in-pokemon-products`)!;
   assert.deepEqual([at.changeFrequency, at.priority, at.lastModified], ["weekly", 0.6, undefined], "editorial: no import-time lastmod");
   assert.equal(urls.size, entries.length, "no duplicate URLs");
