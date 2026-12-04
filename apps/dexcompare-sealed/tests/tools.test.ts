@@ -311,3 +311,21 @@ test("grading calculator: question-first title, eBay's dated rates in the copy, 
   const uk = text(renderToStaticMarkup(React.createElement(ToolPage, { params: { region: "uk", tool: "grading-value-calculator" } })));
   assert.doesNotMatch(uk, /eBay’s published rates/);
 });
+
+test("a guide's robots tag and hreflang follow guideIndexed: the Pokémon Center ETB guide is indexed in US, UK and CA only (2026-12-04)", async () => {
+  const { GUIDES, guideIndexed, guideRegions } = await import("../src/content/guides");
+  const { generateMetadata: guideMeta } = await import("../src/app/[region]/guides/[slug]/page");
+  const robots = (m: { robots?: unknown }) => JSON.stringify(m.robots ?? null);
+  for (const g of GUIDES) {
+    for (const region of guideRegions(g)) {
+      const m = guideMeta({ params: { region, slug: g.slug } });
+      assert.equal(robots(m).includes('"index":false'), !guideIndexed(region, g), `${region}/${g.slug}`);
+      assert.equal(m.alternates?.canonical, `${SITE_URL}/${region}/guides/${g.slug}`, "its own canonical everywhere");
+      const langs = Object.values((m.alternates?.languages ?? {}) as Record<string, string>);
+      for (const u of langs) assert.ok(guideRegions(g).some((x) => guideIndexed(x, g) && u === `${SITE_URL}/${x}/guides/${g.slug}`), `${region}/${g.slug}: ${u}`);
+    }
+  }
+  const pc = GUIDE_BY_SLUG.get("pokemon-center-etb-vs-elite-trainer-box")!;
+  assert.deepEqual(REGION_LIST.filter((r) => guideIndexed(r.region, pc)).map((r) => r.region), ["us", "uk", "ca"]);
+  assert.equal(guideIndexed("au", GUIDE_BY_SLUG.get("how-many-packs-in-pokemon-products")!), true, "other guides keep AU");
+});

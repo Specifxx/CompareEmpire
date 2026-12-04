@@ -6,7 +6,7 @@
 // is the static pages and every store page; /sitemap/1.xml … /sitemap/7.xml
 // is one region each — its types, sets and comparable products.
 import type { MetadataRoute } from "next";
-import { guidesFor } from "../content/guides";
+import { guideIndexed, guidesFor } from "../content/guides";
 import { COUNTRY_GUIDE } from "../content/guides/country-prices";
 import { TOOLS, toolIndexed, toolsIndexIndexed } from "../content/tools";
 import { openPreorderGuides } from "./preorder-guides";
@@ -127,7 +127,7 @@ export function staticSitemap(
   // The weekly charts (lib/weekly-chart.ts): every published week, in the indexed regions. A week's page never changes once it ends.
   const history = readPriceHistory();
   for (const r of REGION_LIST) for (const w of detailIndexed(r.region) ? publishedWeeks(history, r.market) : []) out.push(url(`/${r.region}/charts/${w}`, new Date(`${w}T00:00:00Z`), "weekly", 0.5));
-  for (const r of REGION_LIST) for (const g of detailIndexed(r.region) ? guidesFor(r.region) : []) out.push(url(`/${r.region}/guides/${g.slug}`, null, "weekly", 0.6));
+  for (const r of REGION_LIST) for (const g of guidesFor(r.region).filter((x) => guideIndexed(r.region, x))) out.push(url(`/${r.region}/guides/${g.slug}`, null, "weekly", 0.6));
   // The tools (src/content/tools): each tool in its TOOL_INDEX_REGIONS only, and the index where one is (2026-11-24). No lastmod:
   // their copy changes only when edited.
   for (const r of REGION_LIST) {

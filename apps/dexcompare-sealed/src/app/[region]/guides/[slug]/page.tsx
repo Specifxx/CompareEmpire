@@ -3,7 +3,6 @@ import { weeklyBoxLive } from "@/lib/weekly-box";
 import { ALERT_SITE_KEY } from "@/lib/alert-feed";
 import { ShareButton } from "@/components/ShareButton";
 import Link from "next/link";
-import { detailIndexed } from "@/lib/index-tiers";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Ago } from "@/components/Ago";
@@ -11,7 +10,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { NoPreFooter } from "@/components/Ebay";
 import { Icon } from "@/components/Icon";
 import { loadGuideData } from "@/content/guides/data";
-import { guideFor, guideMetaTitle, guideRegions, guidesFor } from "@/content/guides";
+import { guideFor, guideIndexed, guideMetaTitle, guideRegions, guidesFor } from "@/content/guides";
 import { GuideCard, Toc, TocDisclosure, typeHref } from "@/content/guides/kit";
 import { GUIDE_MODULES } from "@/content/guides/modules";
 import { TOOL_BY_SLUG, toolHref } from "@/content/tools";
@@ -37,8 +36,9 @@ export function generateMetadata({ params }: { params: { region: string; slug: s
     path: `/${r.region}/guides/${g.slug}`,
     // hreflang lists only the regions the guide is offered in (the MSRP guide: the US alone).
     // Indexed in INDEXED_DETAIL_REGIONS only (2026-11-08): elsewhere noindex, its own canonical and no hreflang.
-    alternates: detailIndexed(r.region) ? regionAlternates(r.region, `/guides/${g.slug}`, guideRegions(g).filter(detailIndexed)) : undefined,
-    noindex: !detailIndexed(r.region),
+    // A guide's own indexRegions narrow that further (guideIndexed, 2026-12-04).
+    alternates: guideIndexed(r.region, g) ? regionAlternates(r.region, `/guides/${g.slug}`, guideRegions(g).filter((x) => guideIndexed(x, g))) : undefined,
+    noindex: !guideIndexed(r.region, g),
   });
   return {
     ...meta,
