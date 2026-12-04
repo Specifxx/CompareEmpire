@@ -42,7 +42,8 @@ jobs:
       - name: Data and release age
         env:
           GH_TOKEN: ${{ github.token }}
-          SITE_URL: ${{ vars.DEXCOMPARE_SITE_URL || 'https://dexcompare.io' }}
+          # The canonical host (DEXCOMPARE_SITE_URL still names the old dexcompare.com, which answers a script 403).
+          SITE_URL: https://dexcompare.io
         run: |
           set -euo pipefail
           now=$(date -u +%s)
