@@ -2199,3 +2199,14 @@ the publish waits seven minutes after the push (raw's five-minute max-age plus t
 cached) path and purges only if it serves it. Retried three times; a warning if the site never confirms.
 Here the purge never ran at all on 4 Dec: the workflows pinged DEXCOMPARE_SITE_URL, still the old dexcompare.com, which
 answered curl 403. The live-data steps and dexcompare-freshness.yml now call https://dexcompare.io directly.
+
+## 2026-12-05: Phone eBay link format test: ended, no read
+
+The phone eBay link test (PR #413, 30 Nov) split phone visitors 50/50 between today's direct EPN search link (customid `-ph`) and
+the same search through eBay's rover redirect (customid `-rv`), to see whether rover carries our customid through the eBay app's
+hand-off (ToolId 10049, the untagged fifth of eBay earnings). It shipped in the 30 Nov release; by 5 Dec Vercel counted 14
+`ebay_arm` clicks in all (ph 9 from 8 visitors, rv 3 from 3 visitors, none since 2 Dec), because only our own `/sch/` searches
+outside the quick view entered it, and most phone eBay taps are quick-view or eBay-vended listing links. That is far too few to
+tell the arms apart by EPN sales, and the network no-tag share did not move (22.4% of 30-day earnings on 5 Dec vs the 22.6%
+baseline). Per the plan, a test that moves neither ends: `linkArm()` returns null and clears the stored arm, so every phone keeps
+the direct link exactly as before. The code stays so a later, wider test can reuse it; `tests/ebay-link-arm.test.ts` pins the end.
