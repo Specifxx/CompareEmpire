@@ -837,6 +837,13 @@ export default async function ProductPage({ params }: { params: { region: string
           buttonClassName="btn-ghost"
           stores={p.offers.filter((o) => !o.marketplace).map((o) => ({ name: o.storeName, price: money(o.priceCents, r.market) }))}
         />
+        {/* Suggest a store (owner, 2026-12-04): one quiet line under the report button, never beside a buy button. */}
+        <p className="mt-2 text-sm text-muted" data-suggest-store-link>
+          Know a store that sells this?{" "}
+          <Link href="/contact#suggest" prefetch={false} className="font-semibold text-ink underline">
+            Suggest a store
+          </Link>
+        </p>
         {here?.lowestPriceCents == null && <RestockAlert site={ALERT_SITE_KEY} productId={p.id} region={r.market} />}
         {riftHref && (
           // The owner's other Pokémon site keeps what this one does not: TCGplayer's market price over time (lib/riftcompare.ts).
