@@ -59,3 +59,10 @@ test("OutboundLink applies the arm on eBay clicks and counts it", () => {
   assert.match(lib, /closest\('\[role="dialog"\]'\)\) return null/, "never inside the quick view");
   assert.match(lib, /el\.dataset\.ebayOrig \?\? el\.href/, "a repeat tap works from the original href");
 });
+
+test("the test has ended: no visitor gets an arm, so no link is rewritten", () => {
+  const lib = read("src/lib/ebay-link-arm.ts");
+  const body = lib.slice(lib.indexOf("export function linkArm()"), lib.indexOf("export function applyLinkArm"));
+  assert.match(body, /return null;\n\}/);
+  assert.doesNotMatch(body, /Math\.random/);
+});

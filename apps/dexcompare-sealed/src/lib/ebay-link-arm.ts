@@ -58,18 +58,18 @@ export function armHref(href: string, arm: LinkArm): string | null {
   return r.toString();
 }
 
-/** This visitor's arm: null off a phone (or with no storage). Browser only. */
+/**
+ * This visitor's arm. ENDED 5 Dec 2026 (DECISIONS.md "Phone eBay link format test: ended, no read"): the test reached 14 clicks in
+ * five days and moved nothing, so every phone keeps today's direct link. Returning null leaves every href exactly as it was.
+ * The stored arm (localStorage `ebay-link-arm`) is cleared so no visitor keeps one.
+ */
 export function linkArm(): LinkArm | null {
   try {
-    if (!isPhoneAgent(navigator.userAgent)) return null;
-    const had = localStorage.getItem(EBAY_LINK_ARM_KEY);
-    if (had === "ph" || had === "rv") return had;
-    const arm: LinkArm = Math.random() < 0.5 ? "ph" : "rv";
-    localStorage.setItem(EBAY_LINK_ARM_KEY, arm);
-    return arm;
+    localStorage.removeItem(EBAY_LINK_ARM_KEY);
   } catch {
-    return null;
+    /* no storage */
   }
+  return null;
 }
 
 /**
