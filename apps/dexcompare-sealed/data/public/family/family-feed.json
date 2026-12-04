@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-04T14:34:01.671Z",
+ "generatedAt": "2026-12-04T18:20:17.695Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -212,6 +212,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "Delta Reign Single Pack Blister [Spritzee]",
+   "url": "https://dexcompare.io/us/p/delta-reign-single-pack-blister-spritzee",
+   "cents": 549,
+   "currency": "USD",
+   "store": "Unplugged Gaming",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/712108_in_1000x1000.jpg",
+   "refCents": 999,
+   "refLabel": "median store price",
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Journey Together - 3 Pack Blister - Scrafty",
    "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-scrafty",
    "cents": 1500,
@@ -267,20 +281,6 @@
   {
    "kind": "deal",
    "cluster": "cards",
-   "region": "US",
-   "title": "White Flare Japanese Booster Box (SV11W)",
-   "url": "https://dexcompare.io/us/p/white-flare-sv11w-japanese-booster-box",
-   "cents": 12499,
-   "currency": "USD",
-   "store": "Burbank Sportscards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/637386_in_1000x1000.jpg",
-   "refCents": 19499,
-   "refLabel": "median store price",
-   "savingPct": 36
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
    "region": "UK",
    "title": "Origin Forme Palkia VSTAR League Battle Deck",
    "url": "https://dexcompare.io/uk/p/origin-forme-palkia-vstar-league-battle-deck",
@@ -305,6 +305,20 @@
    "refCents": 374,
    "refLabel": "median store price",
    "savingPct": 48
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
+   "title": "Mega Charizard X ex Ultra-Premium Collection",
+   "url": "https://dexcompare.io/uk/p/mega-charizard-x-ex-ultra-premium-collection-2",
+   "cents": 12495,
+   "currency": "GBP",
+   "store": "TGC Collectables (The Game Collection)",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/654213_in_1000x1000.jpg",
+   "refCents": 22000,
+   "refLabel": "median store price",
+   "savingPct": 43
   },
   {
    "kind": "deal",
@@ -351,20 +365,6 @@
   {
    "kind": "deal",
    "cluster": "cards",
-   "region": "UK",
-   "title": "Mega Brave Japanese Booster Box (M1L)",
-   "url": "https://dexcompare.io/uk/p/mega-brave-m1l-japanese-booster-box",
-   "cents": 5299,
-   "currency": "GBP",
-   "store": "PokeStadium Cards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/647500_in_1000x1000.jpg",
-   "refCents": 8499,
-   "refLabel": "median store price",
-   "savingPct": 38
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
    "region": "CA",
    "title": "V Battle Deck - Deoxys",
    "url": "https://dexcompare.io/ca/p/v-battle-deck-deoxys",
@@ -386,7 +386,7 @@
    "currency": "CAD",
    "store": "Just-a-Hobby",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/654567_in_1000x1000.jpg",
-   "refCents": 3272,
+   "refCents": 3249,
    "refLabel": "median store price",
    "savingPct": 45
   },
