@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-04T11:19:04.190Z",
+ "generatedAt": "2026-12-04T14:34:01.671Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -36,9 +36,9 @@
    "currency": "AUD",
    "store": "Grand J Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 7500,
+   "refCents": 7250,
    "refLabel": "median store price",
-   "savingPct": 47
+   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -302,9 +302,9 @@
    "currency": "GBP",
    "store": "Collectors Kingdom",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/565216_in_1000x1000.jpg",
-   "refCents": 349,
+   "refCents": 374,
    "refLabel": "median store price",
-   "savingPct": 44
+   "savingPct": 48
   },
   {
    "kind": "deal",
@@ -492,6 +492,34 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
+   "title": "Black Bolt & White Flare Unova Victini Illustration Collection",
+   "url": "https://dexcompare.io/eu/p/black-bolt-and-white-flare-unova-victini-illustration-collection",
+   "cents": 5499,
+   "currency": "EUR",
+   "store": "CardyX",
+   "image": "https://cdn.shopify.com/s/files/1/0514/4854/5477/files/websiteimages_91_14b6b72f-82d1-4ba7-b4b7-52889c722c06.png?v=1753750219",
+   "refCents": 9999,
+   "refLabel": "median store price",
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "30th Celebration - Binder Collection",
+   "url": "https://dexcompare.io/eu/p/30th-celebration-binder-collection-wave-2",
+   "cents": 4495,
+   "currency": "EUR",
+   "store": "Nordic Legends",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704169_in_1000x1000.jpg",
+   "refCents": 7997,
+   "refLabel": "median store price",
+   "savingPct": 44
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
    "title": "League Battle Deck - Mega Lucario ex",
    "url": "https://dexcompare.io/eu/p/league-battle-deck-mega-lucario-ex",
    "cents": 1995,
@@ -501,34 +529,6 @@
    "refCents": 3500,
    "refLabel": "median store price",
    "savingPct": 43
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
-   "title": "Ninja Spinner Japanese Booster Box (M4)",
-   "url": "https://dexcompare.io/eu/p/ninja-spinner-m4-japanese-booster-box",
-   "cents": 5595,
-   "currency": "EUR",
-   "store": "GranCards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/683774_in_1000x1000.jpg",
-   "refCents": 9740,
-   "refLabel": "median store price",
-   "savingPct": 43
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
-   "title": "White Flare Japanese Booster Pack (SV11W)",
-   "url": "https://dexcompare.io/eu/p/white-flare-sv11w-japanese-booster-pack",
-   "cents": 490,
-   "currency": "EUR",
-   "store": "Toy Treasure",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/636737_in_1000x1000.jpg",
-   "refCents": 849,
-   "refLabel": "median store price",
-   "savingPct": 42
   },
   {
    "kind": "deal",
