@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-04T18:20:17.695Z",
+ "generatedAt": "2026-12-04T22:56:54.746Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -36,9 +36,9 @@
    "currency": "AUD",
    "store": "Grand J Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 7250,
+   "refCents": 7000,
    "refLabel": "median store price",
-   "savingPct": 45
+   "savingPct": 43
   },
   {
    "kind": "deal",
@@ -198,6 +198,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "Perfect Order 3 Pack Blister - Chikorita",
+   "url": "https://dexcompare.io/us/p/perfect-order-3-pack-blister-chikorita",
+   "cents": 1000,
+   "currency": "USD",
+   "store": "LA Sports Cards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/672393_in_1000x1000.jpg",
+   "refCents": 1995,
+   "refLabel": "median store price",
+   "savingPct": 50
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Chaos Rising - 3 Pack Blister",
    "url": "https://dexcompare.io/us/p/chaos-rising-3-pack-blister",
    "cents": 1299,
@@ -207,20 +221,6 @@
    "refCents": 2400,
    "refLabel": "median store price",
    "savingPct": 46
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Delta Reign Single Pack Blister [Spritzee]",
-   "url": "https://dexcompare.io/us/p/delta-reign-single-pack-blister-spritzee",
-   "cents": 549,
-   "currency": "USD",
-   "store": "Unplugged Gaming",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/712108_in_1000x1000.jpg",
-   "refCents": 999,
-   "refLabel": "median store price",
-   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -240,15 +240,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Guardians Rising Booster Pack",
-   "url": "https://dexcompare.io/us/p/guardians-rising-booster-pack",
-   "cents": 2500,
+   "title": "Mega Forces Tin - Mega Dragonite ex",
+   "url": "https://dexcompare.io/us/p/mega-forces-tin-mega-dragonite-ex",
+   "cents": 2199,
    "currency": "USD",
-   "store": "Trading Card World",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/129889_in_1000x1000.jpg",
-   "refCents": 4500,
+   "store": "Columbus Card Shop",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/702505_in_1000x1000.jpg",
+   "refCents": 3995,
    "refLabel": "median store price",
-   "savingPct": 44
+   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -562,6 +562,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
+   "title": "First Partner Illustration Collection (Series 2)",
+   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
+   "cents": 2950,
+   "currency": "SGD",
+   "store": "TEFUDA",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
+   "refCents": 4500,
+   "refLabel": "median store price",
+   "savingPct": 34
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "SG",
    "title": "Mega Dream ex Japanese Booster Pack (M2a)",
    "url": "https://dexcompare.io/sg/p/mega-dream-ex-m2a-japanese-booster-pack",
    "cents": 968,
@@ -576,29 +590,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
-   "title": "First Partner Illustration Collection (Series 2)",
-   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
-   "cents": 3100,
-   "currency": "SGD",
-   "store": "TEFUDA",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 4500,
-   "refLabel": "median store price",
-   "savingPct": 31
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "SG",
    "title": "Pitch Black Elite Trainer Box",
    "url": "https://dexcompare.io/sg/p/pitch-black-elite-trainer-box",
-   "cents": 9350,
+   "cents": 9450,
    "currency": "SGD",
    "store": "TEFUDA",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/692947_in_1000x1000.jpg",
    "refCents": 13500,
    "refLabel": "median store price",
-   "savingPct": 31
+   "savingPct": 30
   },
   {
    "kind": "deal",
