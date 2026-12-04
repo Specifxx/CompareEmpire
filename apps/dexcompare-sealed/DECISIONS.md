@@ -2189,3 +2189,13 @@ click, no visit) for noindex. Pokémon Center sells to the US, the UK and Canada
 the same searches. A guide may now carry `indexRegions` (src/content/guides/index.ts); `guideIndexed` is the indexed regions
 (`detailIndexed`) narrowed by that list, and decides the guide page's robots tag, its hreflang and the sitemap. The AU copy
 stays live for visitors (noindex, follow, its own canonical, no hreflang); no URL changes. Every other guide is unchanged.
+Play Booster display leaves the English box's page.
+
+Revision, 4 Dec (first scheduled runs): GitHub's raw CDN served the OLD manifest to the site for minutes even with a query string,
+so the purge two minutes after the push re-rendered pages from the previous snapshot (MTG, 4 Dec 17:39), and the next run's purge was
+refused because the instance still served an older snapshot (MTG 22:28). Now `snap/<stamp>/files.json` sits inside each snapshot;
+the publish waits seven minutes after the push (raw's five-minute max-age plus the two-minute check), then calls
+`/api/live-data?purge=1&gen=<generatedAt>&stamp=<stamp>`: the answering instance loads exactly that snapshot from its new (never
+cached) path and purges only if it serves it. Retried three times; a warning if the site never confirms.
+Here the purge never ran at all on 4 Dec: the workflows pinged DEXCOMPARE_SITE_URL, still the old dexcompare.com, which
+answered curl 403. The live-data steps and dexcompare-freshness.yml now call https://dexcompare.io directly.

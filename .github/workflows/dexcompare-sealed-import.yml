@@ -242,5 +242,6 @@ jobs:
         continue-on-error: true
         timeout-minutes: 20
         env:
-          SITE_URL: ${{ vars.DEXCOMPARE_SITE_URL || 'https://dexcompare.io' }}
+          # The canonical host (DEXCOMPARE_SITE_URL still names the old dexcompare.com, which answers a script 403).
+          SITE_URL: https://dexcompare.io
         run: bash apps/dexcompare-sealed/scripts/publish-live-data.sh
