@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-03T22:13:13.566Z",
+ "generatedAt": "2026-12-04T11:19:04.190Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -36,9 +36,9 @@
    "currency": "AUD",
    "store": "Grand J Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 7000,
+   "refCents": 7500,
    "refLabel": "median store price",
-   "savingPct": 43
+   "savingPct": 47
   },
   {
    "kind": "deal",
@@ -226,15 +226,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Mega Forces Tin - Mega Dragonite ex",
-   "url": "https://dexcompare.io/us/p/mega-forces-tin-mega-dragonite-ex",
-   "cents": 2600,
+   "title": "Guardians Rising Booster Pack",
+   "url": "https://dexcompare.io/us/p/guardians-rising-booster-pack",
+   "cents": 2500,
    "currency": "USD",
-   "store": "Skybox Collectibles",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/702505_in_1000x1000.jpg",
-   "refCents": 4750,
+   "store": "Trading Card World",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/129889_in_1000x1000.jpg",
+   "refCents": 4500,
    "refLabel": "median store price",
-   "savingPct": 45
+   "savingPct": 44
   },
   {
    "kind": "deal",
@@ -254,6 +254,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "Destined Rivals - 3 Pack Blister - Kangaskhan",
+   "url": "https://dexcompare.io/us/p/destined-rivals-3-pack-blister-kangaskhan",
+   "cents": 2799,
+   "currency": "USD",
+   "store": "Wulf Gaming",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/625683_in_1000x1000.jpg",
+   "refCents": 4500,
+   "refLabel": "median store price",
+   "savingPct": 38
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "White Flare Japanese Booster Box (SV11W)",
    "url": "https://dexcompare.io/us/p/white-flare-sv11w-japanese-booster-box",
    "cents": 12499,
@@ -263,20 +277,6 @@
    "refCents": 19499,
    "refLabel": "median store price",
    "savingPct": 36
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Slashing Legends Tin - Zacian ex",
-   "url": "https://dexcompare.io/us/p/slashing-legends-tin-zacian-ex",
-   "cents": 3795,
-   "currency": "USD",
-   "store": "Maine Phase Hobbies & Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/623648_in_1000x1000.jpg",
-   "refCents": 5499,
-   "refLabel": "median store price",
-   "savingPct": 31
   },
   {
    "kind": "deal",
@@ -386,7 +386,7 @@
    "currency": "CAD",
    "store": "Just-a-Hobby",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/654567_in_1000x1000.jpg",
-   "refCents": 3295,
+   "refCents": 3272,
    "refLabel": "median store price",
    "savingPct": 45
   },
@@ -492,20 +492,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
-   "title": "30th Celebration - Binder Collection",
-   "url": "https://dexcompare.io/eu/p/30th-celebration-binder-collection-wave-2",
-   "cents": 4495,
-   "currency": "EUR",
-   "store": "Nordic Legends",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704169_in_1000x1000.jpg",
-   "refCents": 7995,
-   "refLabel": "median store price",
-   "savingPct": 44
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
    "title": "League Battle Deck - Mega Lucario ex",
    "url": "https://dexcompare.io/eu/p/league-battle-deck-mega-lucario-ex",
    "cents": 1995,
@@ -513,6 +499,20 @@
    "store": "CollGamers",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
    "refCents": 3500,
+   "refLabel": "median store price",
+   "savingPct": 43
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "Ninja Spinner Japanese Booster Box (M4)",
+   "url": "https://dexcompare.io/eu/p/ninja-spinner-m4-japanese-booster-box",
+   "cents": 5595,
+   "currency": "EUR",
+   "store": "GranCards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/683774_in_1000x1000.jpg",
+   "refCents": 9740,
    "refLabel": "median store price",
    "savingPct": 43
   },
@@ -576,15 +576,29 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
+   "title": "First Partner Illustration Collection (Series 2)",
+   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
+   "cents": 3100,
+   "currency": "SGD",
+   "store": "TEFUDA",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
+   "refCents": 4500,
+   "refLabel": "median store price",
+   "savingPct": 31
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "SG",
    "title": "Pitch Black Elite Trainer Box",
    "url": "https://dexcompare.io/sg/p/pitch-black-elite-trainer-box",
-   "cents": 9600,
+   "cents": 9350,
    "currency": "SGD",
    "store": "TEFUDA",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/692947_in_1000x1000.jpg",
    "refCents": 13500,
    "refLabel": "median store price",
-   "savingPct": 29
+   "savingPct": 31
   },
   {
    "kind": "deal",
@@ -597,20 +611,6 @@
    "store": "Daimonji TCG",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/283397_in_1000x1000.jpg",
    "refCents": 2500,
-   "refLabel": "median store price",
-   "savingPct": 28
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "SG",
-   "title": "First Partner Illustration Collection (Series 2)",
-   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
-   "cents": 3250,
-   "currency": "SGD",
-   "store": "TEFUDA",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 4500,
    "refLabel": "median store price",
    "savingPct": 28
   }
