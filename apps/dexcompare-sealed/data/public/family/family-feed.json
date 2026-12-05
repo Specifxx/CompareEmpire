@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-04T22:56:54.746Z",
+ "generatedAt": "2026-12-05T03:30:10.857Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -212,15 +212,29 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Chaos Rising - 3 Pack Blister",
-   "url": "https://dexcompare.io/us/p/chaos-rising-3-pack-blister",
-   "cents": 1299,
+   "title": "Mega Forces Tin - Mega Dragonite ex",
+   "url": "https://dexcompare.io/us/p/mega-forces-tin-mega-dragonite-ex",
+   "cents": 1999,
    "currency": "USD",
-   "store": "Apollo's Vault",
-   "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/Pokemon-MegaEvolution-ChaosRising-3PackBlister.png?v=1773419641",
-   "refCents": 2400,
+   "store": "STG Cards and Collectables",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/702505_in_1000x1000.jpg",
+   "refCents": 3995,
    "refLabel": "median store price",
-   "savingPct": 46
+   "savingPct": 50
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Mega Forces Tin - Mega Zeraora ex",
+   "url": "https://dexcompare.io/us/p/mega-forces-tin-mega-zeraora-ex",
+   "cents": 1999,
+   "currency": "USD",
+   "store": "STG Cards and Collectables",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/702507_in_1000x1000.jpg",
+   "refCents": 3995,
+   "refLabel": "median store price",
+   "savingPct": 50
   },
   {
    "kind": "deal",
@@ -233,20 +247,6 @@
    "store": "Devastation Store Miami",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610948_in_1000x1000.jpg",
    "refCents": 2748,
-   "refLabel": "median store price",
-   "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Mega Forces Tin - Mega Dragonite ex",
-   "url": "https://dexcompare.io/us/p/mega-forces-tin-mega-dragonite-ex",
-   "cents": 2199,
-   "currency": "USD",
-   "store": "Columbus Card Shop",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/702505_in_1000x1000.jpg",
-   "refCents": 3995,
    "refLabel": "median store price",
    "savingPct": 45
   },
