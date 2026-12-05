@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-05T18:28:51.837Z",
+ "generatedAt": "2026-12-05T22:43:24.502Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -198,34 +198,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Perfect Order 3 Pack Blister - Chikorita",
-   "url": "https://dexcompare.io/us/p/perfect-order-3-pack-blister-chikorita",
-   "cents": 1000,
-   "currency": "USD",
-   "store": "LA Sports Cards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/672393_in_1000x1000.jpg",
-   "refCents": 1995,
-   "refLabel": "median store price",
-   "savingPct": 50
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Mega Forces Tin - Mega Dragonite ex",
-   "url": "https://dexcompare.io/us/p/mega-forces-tin-mega-dragonite-ex",
-   "cents": 1999,
-   "currency": "USD",
-   "store": "STG Cards and Collectables",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/702505_in_1000x1000.jpg",
-   "refCents": 3741,
-   "refLabel": "median store price",
-   "savingPct": 47
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Delta Reign Checklane Blister",
    "url": "https://dexcompare.io/us/p/delta-reign-checklane-blister",
    "cents": 549,
@@ -254,15 +226,29 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "First Partner Booster Collection Series 2",
-   "url": "https://dexcompare.io/us/p/first-partner-booster-collection-series-2",
-   "cents": 1449,
+   "title": "30th Celebration ex Tin [Sylveon ex] (International Version)",
+   "url": "https://dexcompare.io/us/p/30th-celebration-ex-tin-sylveon-ex-international-version",
+   "cents": 3500,
    "currency": "USD",
-   "store": "Common Lands",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/701484_in_1000x1000.jpg",
-   "refCents": 2499,
+   "store": "DK's Cards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704149_in_1000x1000.jpg",
+   "refCents": 6368,
    "refLabel": "median store price",
-   "savingPct": 42
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Guardians Rising Booster Pack",
+   "url": "https://dexcompare.io/us/p/guardians-rising-booster-pack",
+   "cents": 2500,
+   "currency": "USD",
+   "store": "Trading Card World",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/129889_in_1000x1000.jpg",
+   "refCents": 4500,
+   "refLabel": "median store price",
+   "savingPct": 44
   },
   {
    "kind": "deal",
@@ -277,6 +263,20 @@
    "refCents": 4500,
    "refLabel": "median store price",
    "savingPct": 40
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Slashing Legends Tin - Zacian ex",
+   "url": "https://dexcompare.io/us/p/slashing-legends-tin-zacian-ex",
+   "cents": 3795,
+   "currency": "USD",
+   "store": "Maine Phase Hobbies & Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/623648_in_1000x1000.jpg",
+   "refCents": 5499,
+   "refLabel": "median store price",
+   "savingPct": 31
   },
   {
    "kind": "deal",
@@ -436,15 +436,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Ascended Heroes Booster Pack",
-   "url": "https://dexcompare.io/ca/p/ascended-heroes-booster-pack",
-   "cents": 1299,
+   "title": "Pokémon GO Booster Pack",
+   "url": "https://dexcompare.io/ca/p/pokemon-go-booster-pack",
+   "cents": 1305,
    "currency": "CAD",
-   "store": "MyPops.ca",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/672434_in_1000x1000.jpg",
-   "refCents": 2199,
+   "store": "Jeux AZ Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/274421_in_1000x1000.jpg",
+   "refCents": 2249,
    "refLabel": "median store price",
-   "savingPct": 41
+   "savingPct": 42
   },
   {
    "kind": "deal",
@@ -590,20 +590,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
-   "title": "Pitch Black Elite Trainer Box",
-   "url": "https://dexcompare.io/sg/p/pitch-black-elite-trainer-box",
-   "cents": 9550,
-   "currency": "SGD",
-   "store": "TEFUDA",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692947_in_1000x1000.jpg",
-   "refCents": 13500,
-   "refLabel": "median store price",
-   "savingPct": 29
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "SG",
    "title": "Silver Tempest Sleeved Booster",
    "url": "https://dexcompare.io/sg/p/silver-tempest-sleeved-booster",
    "cents": 1800,
@@ -611,6 +597,20 @@
    "store": "Daimonji TCG",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/283397_in_1000x1000.jpg",
    "refCents": 2500,
+   "refLabel": "median store price",
+   "savingPct": 28
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "SG",
+   "title": "Inferno X Japanese Booster Box (M2)",
+   "url": "https://dexcompare.io/sg/p/inferno-x-m2-japanese-booster-box",
+   "cents": 16000,
+   "currency": "SGD",
+   "store": "Cardboard Collectible",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/655968_in_1000x1000.jpg",
+   "refCents": 22200,
    "refLabel": "median store price",
    "savingPct": 28
   }
