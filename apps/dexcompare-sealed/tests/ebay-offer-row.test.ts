@@ -112,7 +112,7 @@ test("the server table: the stores cheapest first, then the eBay row as a search
   assert.match(rows[e], /data-state="search"/);
   assert.doesNotMatch(rows[e], /bg-ad|shadow-/, "no sponsored tint: it blends in with the store rows");
   assert.equal(/class="([^"]*)"/.exec(rows[e])![1].replace(PIN_OUTLINE.ebay, "").trim(), /class="([^"]*)"/.exec(rows[1])![1].trim(), "the same grid as a store row");
-  assert.ok(rows[e].includes(PIN_OUTLINE.ebay), "its green outline (owner, 2026-11-06)");
+  assert.ok(!rows[e].includes(PIN_OUTLINE.ebay), "no outline: an ordinary row, like a store (owner, 2026-12-05)");
   const ebay = html.slice(html.indexOf('data-ad="listings-offer-row"'));
   const a = /<a ([^>]*)>([\s\S]*?)<\/a>/.exec(ebay)!;
   const href = /href="([^"]*)"/.exec(a[1])![1].replace(/&amp;/g, "&");
@@ -122,7 +122,7 @@ test("the server table: the stores cheapest first, then the eBay row as a search
   assert.equal(u.searchParams.get("customid"), "dex-us-listings-offer-row");
   assert.equal(u.searchParams.get("_nkw"), "Pokemon Surging Sparks Elite Trainer Box sealed");
   assert.equal(/rel="([^"]*)"/.exec(a[1])![1], REL_SPONSORED);
-  assert.match(a[1], /class="btn-ad /, "the ad's own ink button, not the stores' orange (Fiverr review F7, 2026-11-17)");
+  assert.match(a[1], /class="btn-soft /, "the paid row's button is a store's own neutral button (owner, 2026-12-05)");
   assert.match(ebay, /class="ad-pill">Ad</);
   assert.match(html, /Search Surging Sparks Elite Trainer Box on ebay\.com/);
   // no listing yet: the cheapest store is the best price (tint, badge, the one red button)
@@ -151,12 +151,13 @@ test("pinned TCGplayer: fifth, under the stores, eBay and Amazon (owner, 2026-11
   assert.match(rows[1], /data-row="tcgplayer"/, "TCGplayer right under eBay");
   assert.match(rows[2], /data-row="amazon"/, "Amazon right under TCGplayer");
   assert.match(us, /Check Amazon/);
-  assert.match(rows[1], /or-hl/, "cheapest of the whole table: highlighted");
+  assert.doesNotMatch(rows[1], /or-hl/, "a paid row is never tinted (owner, 2026-12-05): the Best price tag alone");
+  assert.match(us, /<span class="or-badge">Best price<\/span>/);
   assert.match(us, /data-best="tcg"/);
   assert.doesNotMatch(us, /Best store price|Best deal/, "no store says best store price or best deal when TCGplayer holds the best price (owner, 2026-12-02)");
-  assert.equal([...us.matchAll(/class="btn-primary/g)].length, 1, "the filled orange button is a store's alone; eBay wears the ink ad button (Fiverr review F7, 2026-11-17)");
-  assert.equal([...us.matchAll(/class="btn-ad/g)].length, 1, "eBay's row: the ink ad button");
-  assert.equal([...us.matchAll(/class="btn-tcg/g)].length, 1, "TCGplayer wears the blue button (owner, 2026-11-12)");
+  assert.equal([...us.matchAll(/class="btn-primary/g)].length, 1, "one filled button: the best price's, whichever row holds it");
+  assert.equal([...us.matchAll(/class="btn-tcg/g)].length, 0, "TCGplayer's row wears a store's button (owner, 2026-12-05)");
+  assert.equal([...us.matchAll(/class="btn-ad/g)].length, 0, "eBay's row wears a store's button, not the blue ad button (owner, 2026-12-05)");
   assert.match(us, /View deal <span aria-hidden="true">↗<\/span><span class="sr-only"> on TCGplayer<\/span>/, "a store row's label; only the colour differs");
   // the UK: the US$ offer, labelled, never the best price
   const uk = render(

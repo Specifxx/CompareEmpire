@@ -8,8 +8,7 @@
 // THREE TESTS, each an independent coin toss kept in the visitor's own browser (localStorage), 50/50:
 //   order  US only (where TCGplayer's row is a real US$ offer). a: eBay's row first, TCGplayer's under it (as now).
 //          b: TCGplayer's priced row first, eBay's under it. Both stay pinned above the stores; nothing else moves.
-//   mini   Phones only (below 640px). a: the small eBay + TCGplayer pair sits under the price rows (as now, since 2026-11-12).
-//          b: it sits above them, as on a desktop.
+//   mini   ENDED 2026-12-05 (owner): the pair sits above the price rows for everyone; no visit carries it any more.
 //   cta    Everyone. a: TCGplayer's priced row's button says "View deal" (as now). b: it says "Buy now". Same button, same place.
 // A visitor a test does not apply to carries "-" for it and is counted in neither arm.
 //
@@ -66,10 +65,11 @@ export interface AbVisit {
   k: string;
 }
 
-/** The visit's slots: `order` only in the US, `mini` only on a phone. */
-export function visitOf(arms: Arms, region: string, phone: boolean): AbVisit {
+/** The visit's slots: `order` only in the US; `mini` is ended (no slot). */
+export function visitOf(arms: Arms, region: string, _phone: boolean): AbVisit {
   const order: Slot = region === "us" ? arms.order : "-";
-  const mini: Slot = phone ? arms.mini : "-";
+  // The `mini` test ended (owner, 2026-12-05): the pair sits above the rows for every visitor, so no visit carries a mini arm.
+  const mini: Slot = "-";
   return { order, mini, cta: arms.cta, k: `${region}:${order}${mini}${arms.cta}` };
 }
 

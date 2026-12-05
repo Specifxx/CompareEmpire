@@ -44,10 +44,12 @@ test("a plain cheapest store with no eBay or TCGplayer row in the list: the tag 
   assert.doesNotMatch(html, /also check|aria-expanded/);
 });
 
-test("an affiliate, TCGplayer or Amazon cheapest row keeps the marked row and the green badge, and no hint", () => {
+test("a paid cheapest row (TCGplayer, Amazon) is an ordinary row with the Best price tag, and no hint (owner, 2026-12-05); an affiliate store keeps its marked row", () => {
   for (const over of [{ sponsored: true }, { kind: "tcgplayer" as const }, { kind: "amazon" as const }]) {
     const html = render(React.createElement(StoreRow, { d: row(over), preorder: false, top: true, hint: HINT }));
-    assert.match(html, /or-row or-hl/, JSON.stringify(over));
+    if (over.sponsored) assert.match(html, /or-row or-hl/, JSON.stringify(over));
+    else assert.doesNotMatch(html, /or-hl/, JSON.stringify(over));
+    assert.match(html, /<li data-offer-row="" [^>]*class="or-row/, JSON.stringify(over));
     assert.match(html, /<span class="or-badge">Best price<\/span>/);
     assert.doesNotMatch(html, /or-tag|also check/);
   }

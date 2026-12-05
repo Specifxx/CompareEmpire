@@ -26,9 +26,10 @@ test("three independent fair coins, kept as three letters", () => {
 
 test("a visit carries an arm only where the test applies: order in the US, mini on a phone", () => {
   const arms = { order: "b", mini: "b", cta: "a" } as const;
-  assert.deepEqual(visitOf(arms, "us", true), { order: "b", mini: "b", cta: "a", k: "us:bba" });
-  assert.deepEqual(visitOf(arms, "uk", true), { order: "-", mini: "b", cta: "a", k: "uk:-ba" });
+  assert.deepEqual(visitOf(arms, "us", true), { order: "b", mini: "-", cta: "a", k: "us:b-a" });
+  assert.deepEqual(visitOf(arms, "uk", true), { order: "-", mini: "-", cta: "a", k: "uk:--a" });
   assert.deepEqual(visitOf(arms, "us", false), { order: "b", mini: "-", cta: "a", k: "us:b-a" });
+  // the mini test ended 2026-12-05: a phone carries no mini arm, the pair sits above the rows for everyone
 });
 
 test("a click's event comes from what the link already says", () => {
