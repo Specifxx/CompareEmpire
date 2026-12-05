@@ -220,12 +220,14 @@ export function StoreRow({ d, preorder, top, bestStore, hint }: { d: StoreRowDat
   // A plain store that is the cheapest (no affiliate link, not eBay/TCGplayer/Amazon) gets a small neutral chip, no marked row (owner,
   // 2026-11-18, lib/best-tag.ts); a paid row keeps the full treatment. `hint` (OfferRowsWithEbay: only where an eBay or TCGplayer row exists).
   const plain = highlight && isPlainBest(d);
+  // A paid row (eBay, TCGplayer, Amazon) is an ordinary row: its cheapest state is the "Best price" tag alone, never a tinted row (owner, 2026-12-05).
+  const paid = Boolean(d.marketplace || d.kind);
   const badge = plain ? "or-tag" : "or-badge";
   const tip = useBestHint();
   const mode = useShipMode();
   if (d.lean && !highlight) return <LeanRow d={d} preorder={preorder} />;
   return (
-    <li data-offer-row="" data-row={d.kind} data-search={d.search ? "" : undefined} className={highlight && !plain ? "or-row or-hl" : d.kind === "amazon" ? "or-row or-amz" : "or-row"}>
+    <li data-offer-row="" data-row={d.kind} data-search={d.search ? "" : undefined} className={highlight && !plain && !paid ? "or-row or-hl" : d.kind === "amazon" ? "or-row or-amz" : "or-row"}>
       <div className="or-top">
         {d.rank != null && (
           <span className="tabular -mr-0.5 shrink-0 text-sm font-bold text-muted" aria-label={`Number ${d.rank} by price`}>
@@ -345,7 +347,7 @@ export function StoreRow({ d, preorder, top, bestStore, hint }: { d: StoreRowDat
           placement={d.placement ?? "product-table"}
           item={{ product: d.product, store: d.key, priceCents: d.cents, position: d.position }}
           go={d.region ? { region: d.region, store: d.key } : undefined}
-          className={`${d.kind === "tcgplayer" && d.open ? "btn-tcg" : d.best || (d.open && d.marketplace) ? "btn-primary" : d.open ? "btn-soft" : "btn-ghost"} ${ROW_BUTTON_LINK}`}
+          className={`${d.best ? "btn-primary" : d.open ? "btn-soft" : "btn-ghost"} ${ROW_BUTTON_LINK}`}
         >
           {/* BUG-01: a link that genuinely opens a checkout says so, instead of "View deal". offerLink no longer makes
               checkout links, so this only fires for a stored URL that already is one. */}
@@ -408,7 +410,7 @@ function LeanRow({ d, preorder }: { d: StoreRowData; preorder: boolean }) {
           placement={d.placement ?? "product-table"}
           item={{ product: d.product, store: d.key, priceCents: d.cents, position: d.position }}
           go={d.region ? { region: d.region, store: d.key } : undefined}
-          className={`${d.kind === "tcgplayer" && d.open ? "btn-tcg" : d.best || (d.open && d.marketplace) ? "btn-primary" : d.open ? "btn-soft" : "btn-ghost"} or-btn`}
+          className={`${d.best ? "btn-primary" : d.open ? "btn-soft" : "btn-ghost"} or-btn`}
         >
           {isCheckoutLink(d.href) ? "Go to checkout" : d.open ? "View deal" : "View"} <span aria-hidden="true">↗</span>
         </OutboundLink>

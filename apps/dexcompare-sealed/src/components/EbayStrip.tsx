@@ -350,7 +350,7 @@ function ctaLabel(s: StripSearch): string {
  */
 export function EbayCta({ region, placement, search, highlight, site, reserveNote = false, className = "" }: { region: Region; placement: Placement; search: StripSearch; highlight?: EbayHighlight; site?: string; reserveNote?: boolean; className?: string }) {
   return (
-    <div data-ad={placement} data-state="cta" role="group" aria-label="Sponsored: eBay search" className={`promo-box px-3 py-2.5 sm:px-4 ${className}`}>
+    <div data-ad={placement} data-state="cta" role="group" aria-label="Ad: eBay search" className={`promo-box px-3 py-2.5 sm:px-4 ${className}`}>
       <div className={`flex items-center gap-x-3 ${highlight ? "flex-wrap gap-y-2" : ""}`}>
         <span className="flex shrink-0 items-center gap-2">
           <EbayMark className="text-lg" />
@@ -612,7 +612,7 @@ export function EbayStrip({ region, context, placement, variant = "full", headin
       data-feed={a.feed}
       data-state="ready"
       role="group"
-      aria-label={`Sponsored: ${label}`}
+      aria-label={`Ad: ${label}`}
       style={partial}
       className={`promo-box p-3 sm:p-4 ${partial ? "lg:max-w-[max(34rem,calc(var(--n)*176px+34px))]" : ""} ${className}`}
     >
@@ -651,7 +651,7 @@ export function EbayFeedTile({ region, nth, placement, className = "" }: { regio
   const cond = conditionLabel(item.condition);
   const age = formatAge(now - a.fetchedAtMs);
   return (
-    <div ref={ref} data-ad={placement} data-feed={a.feed} data-state="ready" role="group" aria-label="Sponsored: eBay listing (ad)" className={`relative ${className}`.trim()}>
+    <div ref={ref} data-ad={placement} data-feed={a.feed} data-state="ready" role="group" aria-label="Ad: eBay listing (ad)" className={`relative ${className}`.trim()}>
       <div className="promo-box group absolute inset-0 flex flex-col p-2.5 transition-shadow hover:shadow-lift sm:p-3">
         <div className="flex h-5 shrink-0 items-center gap-1.5">
           <EbayMark className="text-[15px]" />
@@ -721,7 +721,7 @@ export function useEbayPick({ region, slug, floor, packs, placement }: { region:
 // The price table's split into visible rows and collapsed groups, and its store rows (imported here, beside the two functions that use
 // them; OfferTable.tsx imports this module too, which is fine: neither uses the other while the modules load).
 import { EBAY_CAN_BE_BEST, EBAY_ROW_KEY, moreClosedLabel, moreOpenLabel, splitRows } from "@/lib/ebay-offer-row";
-import { PIN_OUTLINE, ROW_ACTIONS, ROW_BUTTON_LINK, ROW_GRID, StoreRow, useRankedRows, type StoreRowData } from "./OfferRows";
+import { ROW_ACTIONS, ROW_BUTTON_LINK, ROW_GRID, StoreRow, useRankedRows, type StoreRowData } from "./OfferRows";
 import { bestHint } from "@/lib/best-tag";
 import { StockPill } from "./StockPill";
 import { StoreVote } from "./StoreVote";
@@ -850,7 +850,8 @@ export function OfferRowsWithEbay({
 
 // The ad's own button (Fiverr review F7, 2026-11-17: "View on eBay" in the store orange made the ad read as a store). The row keeps its place and
 // layout; only its button is the ink one, as the "Shop eBay" banners', so the filled orange belongs to real stores.
-const EBAY_BUTTON = "btn-ad";
+// The eBay row is an ordinary row (owner, 2026-12-05): a store's button, the filled one only where it holds the best price.
+const EBAY_BUTTON = (best: boolean) => (best ? "btn-primary" : "btn-soft");
 
 /**
  * Since 2026-11-06 (owner: "eBay prices and Amazon prices should function exactly like a normal store price row. So you can also add
@@ -869,7 +870,7 @@ function EbayOfferRow({ region, placement, query, item, cents, age, best, stale 
   const cond = item ? conditionLabel(item.condition) : "";
   const q = query.trim();
   return (
-    <li data-offer-row="" data-ad={placement} data-state={item ? (stale ? "stale" : "listing") : "search"} className={`${ROW_GRID} ${best ? PIN_OUTLINE.cheapest : PIN_OUTLINE.ebay}`}>
+    <li data-offer-row="" data-ad={placement} data-state={item ? (stale ? "stale" : "listing") : "search"} className={ROW_GRID}>
       <div className="or-top min-w-0">
         <span className="or-name">eBay</span>
         <span className="ad-pill">Ad</span>
@@ -921,7 +922,7 @@ function EbayOfferRow({ region, placement, query, item, cents, age, best, stale 
           rel={REL_SPONSORED}
           retailer={item ? ebayRetailerForHref(item.href, region) : ebayRetailer(region)}
           placement={placement}
-          className={`${EBAY_BUTTON} ${ROW_BUTTON_LINK}`}
+          className={`${EBAY_BUTTON(best)} ${ROW_BUTTON_LINK}`}
         >
           {item ? "View on eBay" : "Search eBay"} <Arrow />
           <span className="sr-only">{item ? ` (ad): ${item.title}, opens eBay` : " (ad), opens eBay"}</span>
@@ -1045,7 +1046,7 @@ export function MiniSealedAds({
   const TCG_BLUE = "#1f6fe5";
   const allClass = large ? "text-sm font-bold text-ink underline-offset-2 hover:underline" : "text-xs font-bold text-muted hover:text-ink";
   return (
-    <div ref={ref} data-ad={ebayPlacement} role="group" aria-label="Sponsored: eBay and TCGplayer" className={`promo-box grid ${large ? "gap-3 p-3" : "gap-2 p-2 lg:grid-cols-2"} ${className}`}>
+    <div ref={ref} data-ad={ebayPlacement} role="group" aria-label="Ad: eBay and TCGplayer" className={`promo-box grid ${large ? "gap-3 p-3" : "gap-2 p-2 lg:grid-cols-2"} ${className}`}>
       <MiniRow
         brand={<EbayMark className={large ? "text-lg" : "text-base"} />}
         large={large}

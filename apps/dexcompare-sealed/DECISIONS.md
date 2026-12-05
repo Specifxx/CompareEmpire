@@ -2210,3 +2210,9 @@ outside the quick view entered it, and most phone eBay taps are quick-view or eB
 tell the arms apart by EPN sales, and the network no-tag share did not move (22.4% of 30-day earnings on 5 Dec vs the 22.6%
 baseline). Per the plan, a test that moves neither ends: `linkArm()` returns null and clears the stored arm, so every phone keeps
 the direct link exactly as before. The code stays so a later, wider test can reuse it; `tests/ebay-link-arm.test.ts` pins the end.
+
+## 2026-12-05, owner (Bill): paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no coloured or larger pinned rows
+
+The owner's call: in the price table and the quick view, eBay, Amazon and TCGplayer rows sit at the top as ordinary rows, the same size, price size and button as a store row. The only extras are the "Best price" tag on the cheapest row and the small "Ad" tag. So: the eBay row and the TCGplayer row use the store button (`btn-primary` where best, else `btn-soft`), the cheapest paid row is never tinted (`or-hl` is for affiliate stores only), the eBay stand-out arm (`ebay-pop`) no longer restyles its button or row, and the quick view's eBay + TCGplayer pair is the small size and sits above the price rows for everyone. The "Sponsored" labels on those ad strips read "Ad". The Amazon row's price rule is unchanged: only an API price on the row.
+
+The quick view's `mini` test (lib/ab.ts, phones: pair under or above the rows) is ENDED early by the owner: `visitOf` no longer carries a mini arm and the pair is above the rows for every visitor, phones included. Its three read-out keys stay readable (`splitByArm`). The `order` and `cta` tests are unchanged.

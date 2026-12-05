@@ -235,9 +235,8 @@ export function QuickView() {
               ebayQuery={got.ebay.query}
               floor={got.ebay.floor}
               tcgSearchHref={got.ads?.tcgSearch ?? ""}
-              large
-              // the `mini` test (lib/ab.ts; phones): arm b puts the pair above the rows, as from sm
-              className={ab?.mini === "b" ? "mb-4 shrink-0" : "order-last mt-4 shrink-0 sm:order-none sm:mb-4 sm:mt-0"}
+              // Above the rows on every screen, at the small size (owner, 2026-12-05: the `mini` test ended; paid rows lead).
+              className="mb-4 shrink-0"
             />
           )}
           <h3 className="mb-3 text-base font-semibold">Every store&rsquo;s price</h3>
@@ -250,10 +249,9 @@ export function QuickView() {
           ) : (
             <p className="rounded-xl border border-line p-4 text-sm text-muted">Prices did not load. The full page has every store&rsquo;s price.</p>
           )}
-          {/* The price history sits below the rows (owner, 2026-11-17: moved from the top). order-last keeps it after the ad pair, which
-              sits last on a phone in the `mini` test's arm a, so that test's arms are untouched. */}
+          {/* The price history sits below the rows (owner, 2026-11-17: moved from the top). */}
           {(got?.history || got?.tcgHistory) && (
-            <div className="order-last mt-4 shrink-0 [min-height:13.5rem]">
+            <div className="mt-4 shrink-0 [min-height:13.5rem]">
               <PriceHistoryTwoLine
                 values={got.history ? expandPoints(got.history.pts, got.history.through, 400) : []}
                 tcg={got.tcgHistory ? expandPoints(got.tcgHistory.pts, got.tcgHistory.through, 400) : []}
