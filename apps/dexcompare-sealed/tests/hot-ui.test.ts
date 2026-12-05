@@ -167,7 +167,7 @@ test("the marketplace panel: eBay's row is always eBay's blue button (every prod
   const plain = render(React.createElement(MarketplacePanel, props));
   assert.doesNotMatch(plain, /Popular/);
   for (const html of [hot, plain, render(React.createElement(MarketplacePanel, { ...props, region: "nz" as const }))]) {
-    assert.match(html, /class="btn-ad[^"]*"[^>]*>Search eBay/, "eBay's blue button on every panel");
+    assert.match(html, /class="btn-soft[^"]*"[^>]*>Search eBay/, "eBay's row is an ordinary store button on every panel (owner, 2026-12-05)");
     assert.match(html, /customid=dex-[a-z]+-product-marketplace/);
   }
 });
