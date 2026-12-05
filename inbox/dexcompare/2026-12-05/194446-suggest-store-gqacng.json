@@ -1,0 +1,15 @@
+{
+ "v": 1,
+ "at": "2026-12-05T19:44:46Z",
+ "site": "dexcompare",
+ "kind": "suggest-store",
+ "page": "/list-your-store",
+ "product": null,
+ "store": "Hub Pokémon & Card Shop",
+ "storeUrl": "hubpokemon.com",
+ "region": "US",
+ "shown": null,
+ "actual": null,
+ "issue": "owner",
+ "note": "Store owner request. Platform: shopify."
+}
