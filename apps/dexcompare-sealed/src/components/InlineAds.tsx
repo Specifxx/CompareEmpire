@@ -174,7 +174,7 @@ function InlineAdsOn({ region, tiles, className = "", ebayPlacement = EBAY, tcgP
     <div data-inline-ad data-ad={TCG_P} className={`${className} ${HIDE_WITH_GUTTERS}`}>
       <div>
         <Banner
-          label="Sponsored: sealed on TCGplayer"
+          label="Ad: sealed on TCGplayer"
           brand={
             <span className="shrink-0 text-lg font-black leading-none tracking-tight sm:text-xl" aria-label="TCGplayer">
               TCG<span className="text-[#1f6fe5]">player</span>
@@ -183,7 +183,7 @@ function InlineAdsOn({ region, tiles, className = "", ebayPlacement = EBAY, tcgP
           headline="Sealed Pokémon on TCGplayer"
           sub={us ? "In stock on TCGplayer today" : "The US marketplace · prices in US$"}
           cta={
-            <OutboundLink href={tcgSearch} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={TCG_P} className="btn-tcg shrink-0 px-3 py-1.5 text-xs sm:px-4 sm:text-sm">
+            <OutboundLink href={tcgSearch} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={TCG_P} className="btn-soft shrink-0 px-3 py-1.5 text-xs sm:px-4 sm:text-sm">
               Shop TCGplayer →
             </OutboundLink>
           }
@@ -195,12 +195,12 @@ function InlineAdsOn({ region, tiles, className = "", ebayPlacement = EBAY, tcgP
               ))}
             </ul>
           ) : (
-            <Empty loading={false} href={tcgSearch} retailer={TCGPLAYER_RETAILER} placement={TCG_P} label="Search sealed Pokémon on TCGplayer" btn="btn-tcg" />
+            <Empty loading={false} href={tcgSearch} retailer={TCGPLAYER_RETAILER} placement={TCG_P} label="Search sealed Pokémon on TCGplayer" btn="btn-soft" />
           )}
         </Banner>
       </div>
       <p className="mt-2 h-[15px] text-[11px] leading-[15px] text-muted">
-        Sponsored. {AFFILIATE_NOTE_SHORT}
+        Ad. {AFFILIATE_NOTE_SHORT}
         {!us && " TCGplayer prices are in US$."}
       </p>
     </div>

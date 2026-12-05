@@ -2216,3 +2216,11 @@ the direct link exactly as before. The code stays so a later, wider test can reu
 The owner's call: in the price table and the quick view, eBay, Amazon and TCGplayer rows sit at the top as ordinary rows, the same size, price size and button as a store row. The only extras are the "Best price" tag on the cheapest row and the small "Ad" tag. So: the eBay row and the TCGplayer row use the store button (`btn-primary` where best, else `btn-soft`), the cheapest paid row is never tinted (`or-hl` is for affiliate stores only), the eBay stand-out arm (`ebay-pop`) no longer restyles its button or row, and the quick view's eBay + TCGplayer pair is the small size and sits above the price rows for everyone. The "Sponsored" labels on those ad strips read "Ad". The Amazon row's price rule is unchanged: only an API price on the row.
 
 The quick view's `mini` test (lib/ab.ts, phones: pair under or above the rows) is ENDED early by the owner: `visitOf` no longer carries a mini arm and the pair is above the rows for every visitor, phones included. Its three read-out keys stay readable (`splitByArm`). The `order` and `cta` tests are unchanged.
+
+## 2026-12-05: paid buttons blend in (round 3, owner Bill)
+
+Every paid eBay, TCGplayer and Amazon button left outside the price table (the sold-out callout's eBay box, the pre-order
+marketplace row, the marketplace panel's Amazon row, the eBay strip, the query box, the sale and drop rows, the inline and
+gutter ad CTAs, the nudges) now wears the store button (`btn-soft`), with only the small "Ad" tag. Ad units are labelled
+"Ad:" instead of "Sponsored:". The A/B arms (eBay stand-out, link arm, popup arm) keep their logic; only the paint of their
+paid buttons changed. Premium's CTA keeps `btn-tcg`. `.btn-ad`, `.btn-tcg` and `.btn-amazon` stay defined in CSS, unused by paid rows.

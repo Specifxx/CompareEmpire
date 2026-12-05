@@ -49,7 +49,7 @@ function Pick({ t, region, placement, big = false }: { t: TcgplayerTile; region:
       </span>
       <span className="mt-1.5 line-clamp-2 h-8 text-[11px] font-semibold leading-4">{t.name}</span>
       <span className="tabular mt-1 text-sm font-bold">{usd(region, t.priceCents)}</span>
-      <span className="btn-tcg mt-1.5 justify-center px-2 py-1 text-[11px]">View deal</span>
+      <span className="btn-soft mt-1.5 justify-center px-2 py-1 text-[11px]">View deal</span>
     </OutboundLink>
   );
 }
@@ -123,7 +123,7 @@ export function HeavyPopups({ region, tiles }: { region: Region; tiles: Tcgplaye
               ))}
             </div>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <OutboundLink href={tcgplayerSearchUrl("", region, POPUP)} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={POPUP} className="btn-tcg px-4 py-2 text-sm">
+              <OutboundLink href={tcgplayerSearchUrl("", region, POPUP)} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={POPUP} className="btn-soft px-4 py-2 text-sm">
                 Shop all on TCGplayer →
               </OutboundLink>
               <button type="button" onClick={close} className="text-sm font-semibold text-muted underline-offset-2 hover:text-ink hover:underline">

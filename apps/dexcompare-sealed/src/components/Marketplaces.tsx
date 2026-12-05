@@ -178,7 +178,7 @@ export function MarketplacePanel({
                 <b>{amazon.label}</b> <span className="text-muted">— {amazon.host.replace(/^www\./, "")}, in {amazon.currency}</span>
               </span>
               <span className="ml-auto flex shrink-0 items-center gap-3">
-                <span className="btn-amazon min-h-9 px-3 py-1.5">
+                <span className="btn-soft min-h-9 px-3 py-1.5">
                   Check price on {amazon.label} <span aria-hidden="true">↗</span>
                 </span>
               </span>
@@ -257,7 +257,7 @@ export function SoldOutCallout({
         )}
         Marketplaces may still have it.
       </p>
-      <div data-ad="soldout-ebay" role="group" aria-label={amazon ? `Sponsored: eBay, TCGplayer and ${amazon.label}` : "Sponsored: eBay and TCGplayer"} className="promo-box mt-4 p-3 sm:p-4">
+      <div data-ad="soldout-ebay" role="group" aria-label={amazon ? `Ad: eBay, TCGplayer and ${amazon.label}` : "Ad: eBay and TCGplayer"} className="promo-box mt-4 p-3 sm:p-4">
         <div className="flex items-center gap-2">
           <EbayMark className="text-lg" />
           <AdPill />
@@ -268,7 +268,7 @@ export function SoldOutCallout({
         </div>
         {tcgBtn}
         {amazon && (
-          <AmazonLink region={region} href={amazonHref(region, productSlug ?? "", productName, "amazon-soldout")!} product={productSlug ?? "unknown"} placement="amazon-soldout" className="btn-amazon mt-2 min-h-11 w-full px-4 py-2.5 text-center">
+          <AmazonLink region={region} href={amazonHref(region, productSlug ?? "", productName, "amazon-soldout")!} product={productSlug ?? "unknown"} placement="amazon-soldout" className="btn-soft mt-2 min-h-11 w-full px-4 py-2.5 text-center">
             Check price on {amazon.label} <span aria-hidden="true">↗</span>
           </AmazonLink>
         )}
@@ -323,7 +323,7 @@ export function PreorderMarketplaces({ region, productName, productSlug, tcgplay
             rel={REL_SPONSORED}
             retailer={ebayRetailer(region)}
             placement="preorders-ebay"
-            className="btn-ad ml-auto min-h-11 shrink-0 whitespace-nowrap px-4 sm:min-h-10"
+            className="btn-soft ml-auto min-h-11 shrink-0 whitespace-nowrap px-4 sm:min-h-10"
           >
             Search eBay <span aria-hidden="true">↗</span>
           </OutboundLink>
@@ -353,7 +353,7 @@ export function PreorderMarketplaces({ region, productName, productSlug, tcgplay
               <b className="font-semibold">{amazon.label}</b>
               <span className="text-muted">pre-order availability varies, not a price we checked</span>
             </span>
-            <AmazonLink region={region} href={amazonHref(region, productSlug ?? "", productName, "amazon-preorder")!} product={productSlug ?? "unknown"} placement="amazon-preorder" className="btn-amazon ml-auto min-h-11 shrink-0 whitespace-nowrap px-4 sm:min-h-10">
+            <AmazonLink region={region} href={amazonHref(region, productSlug ?? "", productName, "amazon-preorder")!} product={productSlug ?? "unknown"} placement="amazon-preorder" className="btn-soft ml-auto min-h-11 shrink-0 whitespace-nowrap px-4 sm:min-h-10">
               Check price on {amazon.label} <span aria-hidden="true">↗</span>
             </AmazonLink>
           </li>
@@ -376,13 +376,13 @@ export function PreorderMarketplaces({ region, productName, productSlug, tcgplay
 export function MarketplaceSearch({ region, query, placement }: { region: Region; query: string; placement: Placement }) {
   const us = REGIONS[region].market === "US";
   return (
-    <div data-ad={placement} role="group" aria-label="Sponsored: eBay and TCGplayer searches" className="promo-box mx-auto mt-6 max-w-xl p-5">
+    <div data-ad={placement} role="group" aria-label="Ad: eBay and TCGplayer searches" className="promo-box mx-auto mt-6 max-w-xl p-5">
       <div className="flex items-center justify-center gap-2 text-xs font-medium text-muted">
         <AdPill /> <span>eBay · sponsored link</span>
       </div>
       <p className="mt-2 font-display text-lg font-bold leading-snug text-ink">No store we track matches. Search for it on eBay?</p>
       <div className="mt-4 flex flex-wrap justify-center gap-2">
-        <OutboundLink href={ebaySearchUrl(query, region, placement)} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={placement} className="btn-ad max-w-full px-6 py-3 text-base">
+        <OutboundLink href={ebaySearchUrl(query, region, placement)} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={placement} className="btn-soft max-w-full px-6 py-3 text-base">
           <span className="truncate">Search eBay for &ldquo;{query}&rdquo;</span> <span aria-hidden="true">↗</span>
         </OutboundLink>
         <OutboundLink href={tcgplayerSearchUrl(query, region, placement)} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={placement} className="btn-ghost px-5 py-3 text-base">

@@ -43,7 +43,7 @@ export function FeaturedAds({ region, className = "" }: { region: string; classN
                 <span className="text-muted">{a.price ? " · " : ""}on {hostOf(a.url)}</span>
               </p>
             </div>
-            <a href={a.url} target="_blank" rel="sponsored nofollow noopener noreferrer" className="btn-ad shrink-0">
+            <a href={a.url} target="_blank" rel="sponsored nofollow noopener noreferrer" className="btn-soft shrink-0">
               View listing
             </a>
           </div>

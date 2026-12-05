@@ -359,7 +359,7 @@ export function EbayCta({ region, placement, search, highlight, site, reserveNot
         {highlight ? (
           <HotLink region={region} highlight={highlight} placement={placement} className="w-full sm:ml-auto sm:w-auto" />
         ) : (
-          <OutboundLink href={searchHref(region, placement, search)} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={placement} className="btn-ad ml-auto min-w-0 max-w-full px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm">
+          <OutboundLink href={searchHref(region, placement, search)} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={placement} className="btn-soft ml-auto min-w-0 max-w-full px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm">
             <span className="truncate">{ctaLabel(search)}</span> <Arrow />
           </OutboundLink>
         )}
@@ -682,7 +682,7 @@ export function EbayFeedTile({ region, nth, placement, className = "" }: { regio
           <span className={`block h-4 truncate text-xs leading-4 ${ship.free ? "font-medium text-open" : "text-muted"}`}>{ship.text}</span>
           <span className="sr-only"> View on eBay (opens in a new tab)</span>
         </OutboundLink>
-        <span aria-hidden="true" className="btn-ad mt-2 h-8 w-full shrink-0 whitespace-nowrap px-2 py-0 text-xs group-hover:bg-ink/85">
+        <span aria-hidden="true" className="btn-soft mt-2 h-8 w-full shrink-0 whitespace-nowrap px-2 py-0 text-xs group-hover:bg-ink/85">
           View on eBay <Arrow />
         </span>
         <p className="mt-1.5 shrink-0 text-xs leading-[14px] text-muted">
@@ -851,7 +851,7 @@ export function OfferRowsWithEbay({
 // The ad's own button (Fiverr review F7, 2026-11-17: "View on eBay" in the store orange made the ad read as a store). The row keeps its place and
 // layout; only its button is the ink one, as the "Shop eBay" banners', so the filled orange belongs to real stores.
 // The eBay row is an ordinary row (owner, 2026-12-05): a store's button, the filled one only where it holds the best price.
-const EBAY_BUTTON = (best: boolean) => (best ? "btn-primary" : "btn-soft");
+const EBAY_BUTTON = (_best: boolean) => "btn-soft"; // owner, 2026-12-05: a paid row is an ordinary store button.
 
 /**
  * Since 2026-11-06 (owner: "eBay prices and Amazon prices should function exactly like a normal store price row. So you can also add
@@ -1077,7 +1077,7 @@ export function MiniSealedAds({
             ? Array.from({ length: 6 }, (_, n) => <li key={n} aria-hidden="true" className={`${large ? miniTile(true) + " bg-raised" : "h-[74px] w-[56px] rounded-md bg-raised"} shrink-0`} />)
             : (
                 <li className={`flex items-center ${large ? "h-[204px]" : ""}`}>
-                  <OutboundLink href={searchAll} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={ebayPlacement} className={`btn-ad ${large ? "px-4 py-2.5 text-sm" : "px-3 py-1.5 text-xs"}`}>
+                  <OutboundLink href={searchAll} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={ebayPlacement} className={`btn-soft ${large ? "px-4 py-2.5 text-sm" : "px-3 py-1.5 text-xs"}`}>
                     Search this on {ebayLabel(region)} <Arrow />
                   </OutboundLink>
                 </li>
