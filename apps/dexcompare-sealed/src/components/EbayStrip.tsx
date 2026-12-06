@@ -29,6 +29,7 @@ import type { EbayHighlight } from "./Ebay";
 import { EbayMark } from "./EbayMark";
 import { Icon } from "./Icon";
 import { OutboundLink } from "./OutboundLink";
+import { SITE_NAME } from "@/lib/site";
 import { RowsTestContext, rtMore, useRowsTestVisit } from "@/lib/rows-test-client";
 import { rtEligible, rtVisible } from "@/lib/rows-test";
 
@@ -944,70 +945,26 @@ export interface MiniTcgTile {
   href: string;
 }
 
+// Rift Compare's exact ad look (owner, 2026-12-06: "copy RiftCompare's code for this exactly"): TCGEmpire's EbayAdCarouselLive.
+// The quick view takes its compact tiles (w-24, a 3:4 photo, the price under it, no title); the product page takes the full tiles
+// (w-32, with the title). A header line with the eBay wordmark and "Ad · live listings on eBay", and Rift's affiliate note under it.
 const miniTile = (large: boolean) =>
-  large
-    ? // The quick view's pair (owner, 2026-12-03: "bigger and better, right now each card is small"): a 136px card (148px from sm)
-      // with a 112px photo, the product's name on two lines and its price in large type; the whole card is the link. Every height is
-      // fixed, so nothing moves when the photos or the eBay listings arrive (CLS 0).
-      // Rift Compare's format (owner, 2026-12-06: individual boxes, just as big, no side-scrolling strip): each listing is its own
-      // card in a grid of four (two on a phone), so the cards fill the row. Heights stay fixed (CLS 0).
-      "group flex min-w-0 flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-sm transition hover:border-ink/40 hover:shadow-md"
-    : "flex w-[56px] shrink-0 snap-start flex-col overflow-hidden rounded-md border border-line bg-surface transition-colors hover:border-ink/40";
+  `flex shrink-0 flex-col rounded-lg border border-line bg-surface p-2 transition-colors hover:border-[#0064d2]/60 hover:bg-raised ${large ? "w-32" : "w-24"}`;
 
-/** The big card's body under its photo: the name on two lines, then the price beside an arrow in the retailer's colour. */
-function BigTileText({ name, price, accent }: { name: string; price: string; accent: string }) {
+function MiniRow({ brand, all, large, children }: { brand: ReactNode; all: ReactNode; large: boolean; children: ReactNode }) {
   return (
-    <>
-      <span className="mt-1.5 line-clamp-2 h-8 shrink-0 px-2 text-xs font-medium leading-4 text-muted group-hover:text-ink">{name}</span>
-      <span className="mt-auto flex items-center justify-between gap-1 px-2 pb-2">
-        <span className="tabular truncate text-[15px] font-black leading-6 text-ink">{price}</span>
-        <span aria-hidden="true" className="grid h-5 w-5 shrink-0 place-items-center rounded-full text-xs font-bold text-white" style={{ background: accent }}>
-          →
-        </span>
-      </span>
-    </>
-  );
-}
-
-function MiniRow({ brand, all, large = true, sub, children }: { brand: ReactNode; all: ReactNode; large?: boolean; sub?: string; children: ReactNode }) {
-  if (large)
-    return (
-      // The big pair: the brand and "See all" on a line above the cards, so the cards get the row's whole width.
-      <div className="min-w-0">
-        <div className="mb-1.5 flex items-center justify-between gap-2 px-0.5">
-          <span className="flex items-baseline gap-2">
-            {brand}
-            {sub && <span className="text-xs font-semibold text-muted">{sub}</span>}
-          </span>
-          {all}
-        </div>
-        <ul role="list" className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          {children}
-        </ul>
-      </div>
-    );
-  return (
-    // min-w-0: the row is a grid item, whose min-width is auto, so without it the row grew to the rail's content width (688px on
-    // a 390px phone), the rail never scrolled and the whole product page laid out 713px wide: tiny text, sideways scroll and half
-    // the paid tiles unreachable (2026-11-03 phone audit).
-    <div className="flex h-[78px] min-w-0 items-stretch gap-2">
-      <div className="flex w-12 shrink-0 flex-col items-center justify-center gap-1 text-center">
+    <div className="min-w-0">
+      <div className="mb-1.5 flex items-center gap-2">
         {brand}
-        {all}
+        <span className="ml-auto">{all}</span>
       </div>
-      <ul role="list" className="flex min-w-0 flex-1 snap-x gap-2 overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:thin]">
+      <ul role="list" className={`flex overflow-x-auto pb-1 ${large ? "gap-3" : "gap-2"}`}>
         {children}
       </ul>
     </div>
   );
 }
 
-/**
- * The small eBay + TCGplayer pair (owner, 2026-10-29: "much smaller … near the top … not intrusive"): one slim box under a product
- * page's best price, an eBay row (the product's own listings, cascading like its strip: the same request, so no extra fetch) and a
- * TCGplayer row (the set's products, the tiles TcgplayerStrip shows further down), 56px tiles with the price under each. Every height
- * is fixed (CLS 0): an eBay row with nothing to list keeps its height as a search link. Labelled "Ad", the affiliate note inside.
- */
 export function MiniSealedAds({
   region,
   context,
@@ -1017,9 +974,8 @@ export function MiniSealedAds({
   ebayQuery,
   tcgSearchHref,
   floor = null,
+  large = false,
   className = "",
-  /** The quick view's pair (owner, 2026-12-02: quick view ads bigger): 72px tiles instead of 56px. */
-  large = true,
 }: {
   region: Region;
   context: string;
@@ -1030,8 +986,9 @@ export function MiniSealedAds({
   tcgPlacement: Placement;
   ebayQuery: string;
   tcgSearchHref: string;
-  className?: string;
+  /** The product page's full tiles (w-32, with the title). The quick view is the compact size. */
   large?: boolean;
+  className?: string;
 }) {
   const { ref, state } = useListings({ region, context, placement: ebayPlacement, min: 1 });
   // Price sanity (Fiverr review F6, 2026-11-17: a US$130 listing beside a US$360 box "looks suspicious"): under the same bar that keeps a
@@ -1043,19 +1000,20 @@ export function MiniSealedAds({
   const items = state.status === "ready" ? state.a.items.filter(sane).slice(0, 4) : null;
   const usd = (cents: number) => (region === "us" ? money(cents, "US") : `US${money(cents, "US")}`);
   const searchAll = ebaySearchUrl(ebayQuery, region, ebayPlacement);
-  const tilePx = large ? 112 : 56;
-  const EBAY_BLUE = "#3665f3";
-  const TCG_BLUE = "#1f6fe5";
-  const allClass = large ? "text-sm font-bold text-ink underline-offset-2 hover:underline" : "text-xs font-bold text-muted hover:text-ink";
+  const linkClass = "text-xs font-semibold text-muted underline-offset-2 hover:text-ink hover:underline";
   return (
-    <div ref={ref} data-ad={ebayPlacement} role="group" aria-label="Ad: eBay and TCGplayer" className={`promo-box grid ${large ? "gap-3 p-3" : "gap-2 p-2 lg:grid-cols-2"} ${className}`}>
+    <div ref={ref} data-ad={ebayPlacement} role="group" aria-label="Ad: eBay and TCGplayer" className={`grid gap-4 ${className}`}>
       <MiniRow
-        brand={<EbayMark className={large ? "text-lg" : "text-base"} />}
         large={large}
-        sub="Buy It Now"
+        brand={
+          <span className="flex items-center gap-2">
+            <EbayMark className="text-sm" />
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-muted">Ad · live listings on eBay</span>
+          </span>
+        }
         all={
-          <OutboundLink href={searchAll} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={ebayPlacement} className={allClass}>
-            {large ? "See all →" : "All →"}
+          <OutboundLink href={searchAll} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={ebayPlacement} className={linkClass}>
+            Search eBay →
           </OutboundLink>
         }
       >
@@ -1063,23 +1021,20 @@ export function MiniSealedAds({
           ? items.map((i) => (
               <li key={i.id}>
                 <OutboundLink href={i.href} rel={REL_SPONSORED} retailer={ebayRetailerForHref(i.href, region)} placement={ebayPlacement} className={miniTile(large)} title={`${i.title} · ${formatPrice(i.price)}`}>
-                  <span className={`relative block ${large ? "h-[112px] bg-white" : "h-[56px] bg-raised"} w-full shrink-0 overflow-hidden`}>
-                    <img src={i.imageUrl} alt={i.title} width={tilePx} height={tilePx} loading="lazy" decoding="async" referrerPolicy="no-referrer" className={`absolute inset-0 h-full w-full object-contain ${large ? "p-1.5" : ""}`} />
+                  <span className="block aspect-[3/4] w-full overflow-hidden rounded bg-raised">
+                    <img src={i.imageUrl} alt={i.title} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
                   </span>
-                  {large ? (
-                    <BigTileText name={i.title} price={formatPrice(i.price)} accent={EBAY_BLUE} />
-                  ) : (
-                    <span className="tabular block truncate bg-raised px-0.5 text-center text-xs font-bold leading-4 text-ink">{formatPrice(i.price)}</span>
-                  )}
+                  {large && <span className="mt-1.5 line-clamp-2 text-[11px] leading-tight text-muted">{i.title}</span>}
+                  <span className="mt-1 text-sm font-extrabold tabular text-ink">{formatPrice(i.price)}</span>
                   <span className="sr-only">{i.title}, on eBay</span>
                 </OutboundLink>
               </li>
             ))
           : state.status === "idle"
-            ? Array.from({ length: 6 }, (_, n) => <li key={n} aria-hidden="true" className={`${large ? miniTile(true) + " aspect-[3/5] bg-raised" : "aspect-[3/5] rounded-md bg-raised"}`} />)
+            ? Array.from({ length: 4 }, (_, n) => <li key={n} aria-hidden="true" className={`${miniTile(large)} aspect-[3/5] bg-raised`} />)
             : (
                 <li className="flex items-center">
-                  <OutboundLink href={searchAll} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={ebayPlacement} className={`btn-soft ${large ? "px-4 py-2.5 text-sm" : "px-3 py-1.5 text-xs"}`}>
+                  <OutboundLink href={searchAll} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={ebayPlacement} className="btn-soft px-3 py-1.5 text-xs">
                     Search this on {ebayLabel(region)} <Arrow />
                   </OutboundLink>
                 </li>
@@ -1087,39 +1042,38 @@ export function MiniSealedAds({
       </MiniRow>
       {tcg.length >= 3 && (
         <MiniRow
+          large={large}
           brand={
-            <span className={`${large ? "text-base" : "text-[11px]"} font-black tracking-tight`} aria-label="TCGplayer">
-              TCG<span className="text-[#1f6fe5]">player</span>
+            <span className="flex items-baseline gap-2">
+              <span className="text-sm font-black tracking-tight" aria-label="TCGplayer">
+                TCG<span className="text-[#1f6fe5]">player</span>
+              </span>
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-muted">Market price</span>
             </span>
           }
-          large={large}
-          sub="Market price"
           all={
-            <OutboundLink href={tcgSearchHref} rel={REL_SPONSORED} retailer="TCGplayer" placement={tcgPlacement} className={allClass}>
-              {large ? "See all →" : "All →"}
+            <OutboundLink href={tcgSearchHref} rel={REL_SPONSORED} retailer="TCGplayer" placement={tcgPlacement} className={linkClass}>
+              See all →
             </OutboundLink>
           }
         >
           {tcg.slice(0, 4).map((t) => (
             <li key={t.slug}>
               <OutboundLink href={t.href} rel={REL_SPONSORED} retailer="TCGplayer" placement={tcgPlacement} className={miniTile(large)} title={`${t.name} · ${usd(t.priceCents)}`}>
-                <span className={`plate relative block ${large ? "h-[112px]" : "h-[56px]"} w-full shrink-0 overflow-hidden`}>
-                  <img src={t.imageUrl} alt={t.name} width={tilePx} height={tilePx} loading="lazy" decoding="async" className={`absolute inset-0 h-full w-full object-contain mix-blend-multiply ${large ? "p-1.5" : "p-0.5"}`} />
+                <span className="block aspect-[3/4] w-full overflow-hidden rounded bg-white">
+                  <img src={t.imageUrl} alt={t.name} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                 </span>
-                {large ? (
-                  <BigTileText name={t.name} price={usd(t.priceCents)} accent={TCG_BLUE} />
-                ) : (
-                  <span className="tabular block truncate bg-raised px-0.5 text-center text-xs font-bold leading-4 text-ink">{usd(t.priceCents)}</span>
-                )}
+                {large && <span className="mt-1.5 line-clamp-2 text-[11px] leading-tight text-muted">{t.name}</span>}
+                <span className="mt-1 text-sm font-extrabold tabular text-ink">{usd(t.priceCents)}</span>
                 <span className="sr-only">{t.name}, on TCGplayer</span>
               </OutboundLink>
             </li>
           ))}
         </MiniRow>
       )}
-      <p className={`flex items-center gap-2 text-xs leading-tight text-muted ${large ? "" : "lg:col-span-2"}`}>
-        <span className="rounded bg-raised px-1.5 py-0.5 font-semibold uppercase tracking-wide">Ad</span>
-        <span>{AFFILIATE_NOTE_SHORT}{region !== "us" && tcg.length >= 3 ? " TCGplayer prices are in US$." : ""}</span>
+      <p className="text-xs leading-tight text-muted">
+        Affiliate link: as an eBay Partner Network affiliate, {SITE_NAME} earns from qualifying purchases — at no extra cost to you.
+        {region !== "us" && tcg.length >= 3 ? " TCGplayer prices are in US$." : ""}
       </p>
     </div>
   );

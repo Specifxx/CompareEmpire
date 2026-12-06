@@ -72,7 +72,7 @@ test("BUG-05: the delivered total is shown, and in the default Price + shipping 
   assert.match(rows, /\{d\.ship \? `\$\{d\.price\} · \$\{d\.ship\.text\}` : d\.price\}/);
 });
 
-test("ad pairs are Rift Compare's boxed cards: a grid of four, no side-scrolling strip (owner, 2026-12-06)", () => {
+test("ad pairs copy Rift Compare's EbayAdCarouselLive look (owner, 2026-12-06)", () => {
   const props = {
     region: "us" as const,
     context: "item:x",
@@ -83,12 +83,13 @@ test("ad pairs are Rift Compare's boxed cards: a grid of four, no side-scrolling
     tcgSearchHref: "",
   };
   const html = render(React.createElement(MiniSealedAds, props));
-  assert.match(html, /w-\[136px\]|min-w-0/);
+  assert.match(html, /Ad · live listings on eBay/, "Rift's header line");
+  assert.match(html, /w-24/, "Rift's compact tile");
+  assert.match(readFileSync(new URL("../src/components/EbayStrip.tsx", import.meta.url), "utf8"), /aspect-\[3\/4\]/, "Rift's 3:4 photo");
   assert.doesNotMatch(html, /w-\[56px\]/, "no tiny 56px tiles");
-  assert.doesNotMatch(html, /overflow-x-auto/, "no horizontal scrollbar");
-  assert.doesNotMatch(html, /snap-x/, "no side-scrolling strip");
-  assert.match(html, /grid-cols-2/, "a grid of boxes");
+  const big = render(React.createElement(MiniSealedAds, { ...props, large: true }));
+  assert.match(big, /w-32/, "the item page's full tile (Rift's w-32)");
   const src = readFileSync(new URL("../src/components/EbayStrip.tsx", import.meta.url), "utf8");
-  assert.match(src, /filter\(sane\)\.slice\(0, 4\) : null/, "at most four eBay boxes");
-  assert.match(src, /tcg\.slice\(0, 4\)/, "at most four TCGplayer boxes");
+  assert.match(src, /filter\(sane\)\.slice\(0, 4\) : null/, "at most four eBay tiles");
+  assert.match(src, /tcg\.slice\(0, 4\)/, "at most four TCGplayer tiles");
 });
