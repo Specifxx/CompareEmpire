@@ -3,7 +3,6 @@
 import { track } from "@vercel/analytics";
 import type { ReactNode } from "react";
 import type { Placement } from "@/lib/affiliate";
-import { abClick, useAb } from "@/lib/ab-client";
 import { ebayPopClick } from "@/lib/ebay-pop";
 import { applyLinkArm } from "@/lib/ebay-link-arm";
 import { mktOrderClick } from "@/lib/mkt-order";
@@ -59,8 +58,6 @@ export function OutboundLink({
   /** Route through /go: the region and the store key the destination must belong to. */
   go?: { region: Region; store: string };
 }) {
-  // Inside the quick view during an A/B test (lib/ab.ts): the click also counts for the visitor's arms. Null everywhere else.
-  const ab = useAb();
   // The product page's rows test (lib/rows-test.ts): null outside it.
   const rt = useRowsTest();
   function record(el: Element | null) {
@@ -70,7 +67,6 @@ export function OutboundLink({
     } catch {
       /* never in the link's way */
     }
-    abClick(ab, retailer, placement, rel);
     // The test kit (lib/xp.ts): the click's goals for every test this visit saw.
     xpBuy(retailer, /\bsponsored\b/.test(rel ?? ""));
     if (/^ebay/i.test(retailer)) {

@@ -3,7 +3,6 @@
 import { track } from "@vercel/analytics";
 import { mktOrderClick } from "@/lib/mkt-order";
 import type { ReactNode } from "react";
-import { abClick, useAb } from "@/lib/ab-client";
 import { rtClick, useRowsTest } from "@/lib/rows-test-client";
 import { AMAZON_REL, amazonLabel, type AmazonPlacement } from "@/lib/amazon";
 import type { Region } from "@/lib/regions";
@@ -27,10 +26,8 @@ declare global {
  * `product` is the product's slug, or what the link searches for ("set:phantasmal-flames", "type:elite-trainer-boxes", "guide:…").
  */
 export function AmazonLink({ region, href, product, placement, className, children }: { region: Region; href: string; product: string; placement: AmazonPlacement; className?: string; children: ReactNode }) {
-  const ab = useAb();
   const rt = useRowsTest();
   function record(el: Element | null) {
-    abClick(ab, amazonLabel(region), placement, AMAZON_REL);
     mktOrderClick(el, amazonLabel(region));
     rtClick(rt, amazonLabel(region), placement, AMAZON_REL);
     xpBuy(amazonLabel(region), true);

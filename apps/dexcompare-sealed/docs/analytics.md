@@ -61,8 +61,8 @@ server's (counted by `/go` itself, so no blocker can hide it). Expect `go_click`
 
 `ab_seen`, `ab_paid`, `ab_tcg`, `ab_ebay`, `ab_amazon`, `ab_store`, `ab_mini_tcg`, `ab_mini_ebay`, each with one property `k`
 (`us:ab-`: region, then the visitor's arm in the `order`, `mini` and `cta` tests, `-` where a test does not apply). Each is sent
-once a visit, so a count is a number of visits. `src/lib/ab.ts` says what each arm shows; DECISIONS.md, 2026-11-14, has the rules.
-RiftCompare's Monday report reads them.
+once a visit, so a count is a number of visits. No longer sent: the tests ended 3 December, both controls stayed and the code is
+gone (DECISIONS.md, 2026-12-07). The names stay here so old counts can still be read.
 
 ## `/go`, the first-party redirect
 
