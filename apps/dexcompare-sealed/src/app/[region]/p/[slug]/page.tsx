@@ -650,7 +650,7 @@ export default async function ProductPage({ params }: { params: { region: string
           {best && bestLink ? (
             <>
               {/* The best price: the cheapest store's, or the product's eBay listing when that is cheaper (BestPriceCard, in the browser). */}
-              <div id="best" className="mt-4">
+              <div id="best" className="mt-4 hidden lg:block" data-phone-folds-into-rows="">
                 <BestPriceCard
                   region={r.region}
                   market={r.market}
@@ -746,7 +746,11 @@ export default async function ProductPage({ params }: { params: { region: string
               </p>
             </div>
           )}
-          {best && historyStats && <PriceHistoryStats stats={historyStats} market={r.market} />}
+          {best && historyStats && (
+            <div className="hidden lg:block">
+              <PriceHistoryStats stats={historyStats} market={r.market} />
+            </div>
+          )}
           {bf && <BlackFridayStrip {...bf} />}
           {/* The price alert, under the best price where people look (2026-11-12: it was a text link under the whole table and the
               service held no alerts). RiftCompare's shared alert service emails when it drops (lib/alert-feed.ts, DECISIONS.md 2026-11-02).
