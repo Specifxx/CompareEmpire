@@ -761,18 +761,6 @@ export default async function ProductPage({ params }: { params: { region: string
             prominent
             summary={here?.lowestPriceCents == null ? "Email me when a store has it at my price" : "Email me when the price drops"}
           />
-          {/* Price history next to the best price (owner, 2026-11-23 UX review, P1 13: "move price history above the fold, next to
-              the best price"). The ad pair that sat here is under the price table now: ads below content. */}
-          {showHistory && (
-            <section id="history" aria-labelledby="history-h" className="mt-5">
-              <h2 id="history-h" className="text-sm font-bold text-ink">
-                Price history <span className="font-normal text-muted">· cheapest in {r.inName} and TCGplayer&rsquo;s market price</span>
-              </h2>
-              <div className="mt-2">
-                <PriceHistoryTwoLine values={chartDays} market={r.market} tcg={tcgDays} />
-              </div>
-            </section>
-          )}
         </div>
       </div>
 
@@ -859,6 +847,17 @@ export default async function ProductPage({ params }: { params: { region: string
             Nothing in the server HTML; inline here on phones, in the corner from 1024px. */}
         <AfterBuyAlert site={ALERT_SITE_KEY} productId={p.id} region={r.market} priceCents={here?.lowestPriceCents ?? null} productName={heading} />
       </Section>
+      {/* Price history moved under the price table (2026-12-06, owner: the rows first; the chart is secondary). */}
+      {showHistory && (
+        <section id="history" aria-labelledby="history-h" className="mt-12 sm:mt-14">
+          <h2 id="history-h" className="sec-h2">
+            Price history <span className="font-normal text-muted">· cheapest in {r.inName} and TCGplayer&rsquo;s market price</span>
+          </h2>
+          <div className="mt-3">
+            <PriceHistoryTwoLine values={chartDays} market={r.market} tcg={tcgDays} />
+          </div>
+        </section>
+      )}
 
       {/* eBay, TCGplayer and Amazon are rows of the table now (in the Marketplaces block below the stores; eBay and
           TCGplayer by the owner 2026-10-26, Amazon 2026-10-29), so an in-stock page needs nothing here. Sold out everywhere, the callout says so plainly and leads to the marketplaces. */}
