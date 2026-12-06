@@ -19,6 +19,10 @@ import { OutboundLink } from "../OutboundLink";
 
 const POPUP: Placement = "heavy-popup";
 
+/** The TCGplayer "Recommended for you" pop-up (owner, 2026-12-06: "dexcompare still has the tcgplayer pop up ad"; pop-ups off on every
+ *  site since 3 Dec, measured at about 1 click per 100 viewers). Off: the pop-up never mounts. The banner pair at the top stays. */
+export const HEAVY_POPUP_ON = false;
+
 function usd(region: Region, cents: number): string {
   return region === "us" ? money(cents, "US") : `US${money(cents, "US")}`;
 }
@@ -62,7 +66,7 @@ export function HeavyPopups({ region, tiles }: { region: Region; tiles: Tcgplaye
 
   useEffect(() => {
     watchTyping();
-    if (!AD_HEAVY || picks.length < 3 || heavyBlocked() || heavyPhone()) return;
+    if (!HEAVY_POPUP_ON || !AD_HEAVY || picks.length < 3 || heavyBlocked() || heavyPhone()) return;
     const view = countView();
     if (!popupDue(view, popupsShown()) || promptSlotHolder()) return;
     // A beat after the page draws, so the visitor sees where they are first. Never over a visitor who is typing or has a field
@@ -93,7 +97,7 @@ export function HeavyPopups({ region, tiles }: { region: Region; tiles: Tcgplaye
     };
   }, [popup, close]);
 
-  if (!AD_HEAVY) return null;
+  if (!AD_HEAVY || !HEAVY_POPUP_ON) return null;
   return (
     <>
       {popup && (
