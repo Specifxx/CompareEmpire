@@ -949,7 +949,9 @@ const miniTile = (large: boolean) =>
     ? // The quick view's pair (owner, 2026-12-03: "bigger and better, right now each card is small"): a 136px card (148px from sm)
       // with a 112px photo, the product's name on two lines and its price in large type; the whole card is the link. Every height is
       // fixed, so nothing moves when the photos or the eBay listings arrive (CLS 0).
-      "group flex h-[204px] w-[136px] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-sm transition hover:border-ink/40 hover:shadow-md sm:w-[148px]"
+      // Rift Compare's format (owner, 2026-12-06: individual boxes, just as big, no side-scrolling strip): each listing is its own
+      // card in a grid of four (two on a phone), so the cards fill the row. Heights stay fixed (CLS 0).
+      "group flex min-w-0 flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-sm transition hover:border-ink/40 hover:shadow-md"
     : "flex w-[56px] shrink-0 snap-start flex-col overflow-hidden rounded-md border border-line bg-surface transition-colors hover:border-ink/40";
 
 /** The big card's body under its photo: the name on two lines, then the price beside an arrow in the retailer's colour. */
@@ -967,7 +969,7 @@ function BigTileText({ name, price, accent }: { name: string; price: string; acc
   );
 }
 
-function MiniRow({ brand, all, large = false, sub, children }: { brand: ReactNode; all: ReactNode; large?: boolean; sub?: string; children: ReactNode }) {
+function MiniRow({ brand, all, large = true, sub, children }: { brand: ReactNode; all: ReactNode; large?: boolean; sub?: string; children: ReactNode }) {
   if (large)
     return (
       // The big pair: the brand and "See all" on a line above the cards, so the cards get the row's whole width.
@@ -979,7 +981,7 @@ function MiniRow({ brand, all, large = false, sub, children }: { brand: ReactNod
           </span>
           {all}
         </div>
-        <ul role="list" className="flex min-w-0 snap-x gap-2.5 overflow-x-auto overscroll-x-contain pb-1.5 [scrollbar-width:thin]">
+        <ul role="list" className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {children}
         </ul>
       </div>
@@ -1017,7 +1019,7 @@ export function MiniSealedAds({
   floor = null,
   className = "",
   /** The quick view's pair (owner, 2026-12-02: quick view ads bigger): 72px tiles instead of 56px. */
-  large = false,
+  large = true,
 }: {
   region: Region;
   context: string;
@@ -1038,7 +1040,7 @@ export function MiniSealedAds({
     const c = i.price.currency === REGIONS[region]?.currency ? listingCents(i.price.value) : null;
     return c == null || ebayMayBeBest(c, floor);
   };
-  const items = state.status === "ready" ? state.a.items.filter(sane).slice(0, 10) : null;
+  const items = state.status === "ready" ? state.a.items.filter(sane).slice(0, 4) : null;
   const usd = (cents: number) => (region === "us" ? money(cents, "US") : `US${money(cents, "US")}`);
   const searchAll = ebaySearchUrl(ebayQuery, region, ebayPlacement);
   const tilePx = large ? 112 : 56;
@@ -1074,9 +1076,9 @@ export function MiniSealedAds({
               </li>
             ))
           : state.status === "idle"
-            ? Array.from({ length: 6 }, (_, n) => <li key={n} aria-hidden="true" className={`${large ? miniTile(true) + " bg-raised" : "h-[74px] w-[56px] rounded-md bg-raised"} shrink-0`} />)
+            ? Array.from({ length: 6 }, (_, n) => <li key={n} aria-hidden="true" className={`${large ? miniTile(true) + " aspect-[3/5] bg-raised" : "aspect-[3/5] rounded-md bg-raised"}`} />)
             : (
-                <li className={`flex items-center ${large ? "h-[204px]" : ""}`}>
+                <li className="flex items-center">
                   <OutboundLink href={searchAll} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={ebayPlacement} className={`btn-soft ${large ? "px-4 py-2.5 text-sm" : "px-3 py-1.5 text-xs"}`}>
                     Search this on {ebayLabel(region)} <Arrow />
                   </OutboundLink>
@@ -1098,7 +1100,7 @@ export function MiniSealedAds({
             </OutboundLink>
           }
         >
-          {tcg.slice(0, 10).map((t) => (
+          {tcg.slice(0, 4).map((t) => (
             <li key={t.slug}>
               <OutboundLink href={t.href} rel={REL_SPONSORED} retailer="TCGplayer" placement={tcgPlacement} className={miniTile(large)} title={`${t.name} · ${usd(t.priceCents)}`}>
                 <span className={`plate relative block ${large ? "h-[112px]" : "h-[56px]"} w-full shrink-0 overflow-hidden`}>

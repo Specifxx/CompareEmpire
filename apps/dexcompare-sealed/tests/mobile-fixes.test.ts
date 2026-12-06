@@ -72,7 +72,7 @@ test("BUG-05: the delivered total is shown, and in the default Price + shipping 
   assert.match(rows, /\{d\.ship \? `\$\{d\.price\} · \$\{d\.ship\.text\}` : d\.price\}/);
 });
 
-test("quick view ads are the same size as the rest (owner, 2026-12-05): MiniSealedAds large stays a component option, QuickView does not pass it", () => {
+test("ad pairs are Rift Compare's boxed cards: a grid of four, no side-scrolling strip (owner, 2026-12-06)", () => {
   const props = {
     region: "us" as const,
     context: "item:x",
@@ -82,13 +82,13 @@ test("quick view ads are the same size as the rest (owner, 2026-12-05): MiniSeal
     ebayQuery: "X Elite Trainer Box",
     tcgSearchHref: "",
   };
-  const small = render(React.createElement(MiniSealedAds, props));
-  const big = render(React.createElement(MiniSealedAds, { ...props, large: true }));
-  assert.match(small, /w-\[56px\]/);
-  assert.doesNotMatch(small, /w-\[136px\]/);
-  assert.match(big, /w-\[136px\]/);
-  assert.match(big, /h-\[204px\]/, "a fixed card height: nothing moves when the listings arrive");
-  assert.doesNotMatch(big, /w-\[56px\]/);
-  const qv = readFileSync(new URL("../src/components/QuickView.tsx", import.meta.url), "utf8");
-  assert.doesNotMatch(qv, /<MiniSealedAds[\s\S]{0,800}?\blarge\b/, "the quick view's pair is the small size");
+  const html = render(React.createElement(MiniSealedAds, props));
+  assert.match(html, /w-\[136px\]|min-w-0/);
+  assert.doesNotMatch(html, /w-\[56px\]/, "no tiny 56px tiles");
+  assert.doesNotMatch(html, /overflow-x-auto/, "no horizontal scrollbar");
+  assert.doesNotMatch(html, /snap-x/, "no side-scrolling strip");
+  assert.match(html, /grid-cols-2/, "a grid of boxes");
+  const src = readFileSync(new URL("../src/components/EbayStrip.tsx", import.meta.url), "utf8");
+  assert.match(src, /filter\(sane\)\.slice\(0, 4\) : null/, "at most four eBay boxes");
+  assert.match(src, /tcg\.slice\(0, 4\)/, "at most four TCGplayer boxes");
 });
