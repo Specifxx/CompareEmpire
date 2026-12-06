@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-05T22:43:24.502Z",
+ "generatedAt": "2026-12-06T02:36:53.047Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -114,15 +114,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
-   "title": "League Battle Deck - Mega Lucario ex",
-   "url": "https://dexcompare.io/nz/p/league-battle-deck-mega-lucario-ex",
-   "cents": 4988,
+   "title": "Delta Reign Elite Trainer Box",
+   "url": "https://dexcompare.io/nz/p/delta-reign-elite-trainer-box",
+   "cents": 14500,
    "currency": "NZD",
-   "store": "The Game Tree NZ",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
-   "refCents": 6750,
+   "store": "Animal Kingdoms",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/712102_in_1000x1000.jpg",
+   "refCents": 19999,
    "refLabel": "median store price",
-   "savingPct": 26
+   "savingPct": 27
   },
   {
    "kind": "deal",
@@ -226,20 +226,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "30th Celebration ex Tin [Sylveon ex] (International Version)",
-   "url": "https://dexcompare.io/us/p/30th-celebration-ex-tin-sylveon-ex-international-version",
-   "cents": 3500,
-   "currency": "USD",
-   "store": "DK's Cards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704149_in_1000x1000.jpg",
-   "refCents": 6368,
-   "refLabel": "median store price",
-   "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Guardians Rising Booster Pack",
    "url": "https://dexcompare.io/us/p/guardians-rising-booster-pack",
    "cents": 2500,
@@ -263,6 +249,20 @@
    "refCents": 4500,
    "refLabel": "median store price",
    "savingPct": 40
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Terastal Festival ex Japanese Booster Pack (SV8a)",
+   "url": "https://dexcompare.io/us/p/terastal-festival-ex-sv8a-japanese-booster-pack",
+   "cents": 995,
+   "currency": "USD",
+   "store": "Black Wolf Collectibles",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/603429_in_1000x1000.jpg",
+   "refCents": 1599,
+   "refLabel": "median store price",
+   "savingPct": 38
   },
   {
    "kind": "deal",
@@ -324,20 +324,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
-   "title": "Mega Charizard X ex Ultra-Premium Collection",
-   "url": "https://dexcompare.io/uk/p/mega-charizard-x-ex-ultra-premium-collection-2",
-   "cents": 12495,
-   "currency": "GBP",
-   "store": "TGC Collectables (The Game Collection)",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/654213_in_1000x1000.jpg",
-   "refCents": 22000,
-   "refLabel": "median store price",
-   "savingPct": 43
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
    "title": "Nihil Zero Japanese Booster Pack (M3)",
    "url": "https://dexcompare.io/uk/p/nihil-zero-m3-japanese-booster-pack",
    "cents": 215,
@@ -359,6 +345,20 @@
    "store": "Titan Cards",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/683776_in_1000x1000.jpg",
    "refCents": 400,
+   "refLabel": "median store price",
+   "savingPct": 39
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
+   "title": "Storm Emeralda Japanese Booster Box (M6)",
+   "url": "https://dexcompare.io/uk/p/storm-emeralda-m6-japanese-booster-box",
+   "cents": 5295,
+   "currency": "GBP",
+   "store": "Collectors Kingdom",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/709110_in_1000x1000.jpg",
+   "refCents": 8747,
    "refLabel": "median store price",
    "savingPct": 39
   },
@@ -436,15 +436,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Pokémon GO Booster Pack",
-   "url": "https://dexcompare.io/ca/p/pokemon-go-booster-pack",
-   "cents": 1305,
+   "title": "Ascended Heroes Booster Pack",
+   "url": "https://dexcompare.io/ca/p/ascended-heroes-booster-pack",
+   "cents": 1299,
    "currency": "CAD",
-   "store": "Jeux AZ Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/274421_in_1000x1000.jpg",
-   "refCents": 2249,
+   "store": "MyPops.ca",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/672434_in_1000x1000.jpg",
+   "refCents": 2199,
    "refLabel": "median store price",
-   "savingPct": 42
+   "savingPct": 41
   },
   {
    "kind": "deal",
