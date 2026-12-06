@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-06T02:36:53.047Z",
+ "generatedAt": "2026-12-06T11:41:36.063Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -100,29 +100,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "AU",
-   "title": "Abyss Eye Japanese Booster Pack (M5)",
-   "url": "https://dexcompare.io/au/p/abyss-eye-m5-japanese-booster-pack",
-   "cents": 400,
+   "title": "Black Bolt Japanese Booster Pack (SV11B)",
+   "url": "https://dexcompare.io/au/p/black-bolt-sv11b-japanese-booster-pack",
+   "cents": 1000,
    "currency": "AUD",
-   "store": "One Stop Poke Shop",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/695111_in_1000x1000.jpg",
-   "refCents": 599,
+   "store": "Hightide Tabletop Gaming",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/636736_in_1000x1000.jpg",
+   "refCents": 1500,
    "refLabel": "median store price",
    "savingPct": 33
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "NZ",
-   "title": "Delta Reign Elite Trainer Box",
-   "url": "https://dexcompare.io/nz/p/delta-reign-elite-trainer-box",
-   "cents": 14500,
-   "currency": "NZD",
-   "store": "Animal Kingdoms",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/712102_in_1000x1000.jpg",
-   "refCents": 19999,
-   "refLabel": "median store price",
-   "savingPct": 27
   },
   {
    "kind": "deal",
@@ -197,6 +183,20 @@
   {
    "kind": "deal",
    "cluster": "cards",
+   "region": "NZ",
+   "title": "League Battle Deck - Mega Lucario ex",
+   "url": "https://dexcompare.io/nz/p/league-battle-deck-mega-lucario-ex",
+   "cents": 5990,
+   "currency": "NZD",
+   "store": "Animal Kingdoms",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
+   "refCents": 6999,
+   "refLabel": "median store price",
+   "savingPct": 14
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
    "region": "US",
    "title": "Delta Reign Checklane Blister",
    "url": "https://dexcompare.io/us/p/delta-reign-checklane-blister",
@@ -240,6 +240,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "Darkness Ablaze 3 Pack Blister - Eevee",
+   "url": "https://dexcompare.io/us/p/darkness-ablaze-3-pack-blister-eevee",
+   "cents": 3999,
+   "currency": "USD",
+   "store": "The Collection Realm",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/216857_in_1000x1000.jpg",
+   "refCents": 7075,
+   "refLabel": "median store price",
+   "savingPct": 43
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Destined Rivals - 3 Pack Blister - Kangaskhan",
    "url": "https://dexcompare.io/us/p/destined-rivals-3-pack-blister-kangaskhan",
    "cents": 2699,
@@ -263,20 +277,6 @@
    "refCents": 1599,
    "refLabel": "median store price",
    "savingPct": 38
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Slashing Legends Tin - Zacian ex",
-   "url": "https://dexcompare.io/us/p/slashing-legends-tin-zacian-ex",
-   "cents": 3795,
-   "currency": "USD",
-   "store": "Maine Phase Hobbies & Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/623648_in_1000x1000.jpg",
-   "refCents": 5499,
-   "refLabel": "median store price",
-   "savingPct": 31
   },
   {
    "kind": "deal",
@@ -564,13 +564,13 @@
    "region": "SG",
    "title": "First Partner Illustration Collection (Series 2)",
    "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
-   "cents": 3000,
+   "cents": 3050,
    "currency": "SGD",
    "store": "TEFUDA",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
    "refCents": 4500,
    "refLabel": "median store price",
-   "savingPct": 33
+   "savingPct": 32
   },
   {
    "kind": "deal",
@@ -604,13 +604,13 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
-   "title": "Inferno X Japanese Booster Box (M2)",
-   "url": "https://dexcompare.io/sg/p/inferno-x-m2-japanese-booster-box",
-   "cents": 16000,
+   "title": "Pitch Black Elite Trainer Box",
+   "url": "https://dexcompare.io/sg/p/pitch-black-elite-trainer-box",
+   "cents": 9700,
    "currency": "SGD",
-   "store": "Cardboard Collectible",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/655968_in_1000x1000.jpg",
-   "refCents": 22200,
+   "store": "TEFUDA",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692947_in_1000x1000.jpg",
+   "refCents": 13500,
    "refLabel": "median store price",
    "savingPct": 28
   }
