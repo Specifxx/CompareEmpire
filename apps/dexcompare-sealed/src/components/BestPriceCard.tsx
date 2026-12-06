@@ -179,7 +179,7 @@ function TotalStoreTop({ total, ...props }: BestPriceCardProps & { total: NonNul
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <div className="min-w-0">
           <div className="truncate text-sm font-medium text-muted">{preorder ? "Cheapest pre-order" : "Best price in stock"} + shipping</div>
-          <div className="tabular font-display text-4xl font-extrabold tracking-tight">{money(store.cents + total.shipCents, market)}</div>
+          <div className="tabular font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{money(store.cents + total.shipCents, market)}</div>
           {perPack != null && <div className="tabular mt-0.5 text-sm text-muted">≈ {money(perPack, market)} per pack incl. shipping</div>}
           <div className="tabular mt-0.5 truncate text-sm text-muted" title={total.shipTitle}>
             {money(store.cents, market)} {total.shipText.startsWith("+") ? total.shipText : `+ ${total.shipText.toLowerCase()}`}, cheapest measured
@@ -311,7 +311,7 @@ function StoreTop(props: BestPriceCardProps) {
             {preorder ? "Cheapest pre-order" : "Best price in stock"}
             <span className="font-normal"> · prices exclude shipping</span>
           </div>
-          <div className="tabular font-display text-4xl font-extrabold tracking-tight">{money(store.cents, market)}</div>
+          <div className="tabular font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{money(store.cents, market)}</div>
           {perPack != null && <div className="tabular mt-0.5 text-sm text-muted">≈ {money(perPack, market)} per pack</div>}
           {props.storeShip && (
             <div className="tabular mt-0.5 truncate text-sm text-muted" title={props.storeShip.title}>
@@ -366,7 +366,7 @@ function EbayTop(props: BestPriceCardProps & { cents: number | null; href: strin
           <div className="truncate text-sm font-medium text-muted">
             Best price in stock<span className="font-normal"> · {ship || "Shipping on eBay"}</span>
           </div>
-          <div className="tabular whitespace-nowrap font-display text-4xl font-extrabold tracking-tight">{money(shown, market)}</div>
+          <div className="tabular whitespace-nowrap font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{money(shown, market)}</div>
           {perPack != null && <div className="tabular mt-0.5 whitespace-nowrap text-sm text-muted">≈ {money(perPack, market)} per pack</div>}
           <div className="mt-1 flex min-w-0 items-center gap-1.5 whitespace-nowrap text-sm text-muted" title={title || undefined}>
             <EbayMark className="text-base" />
@@ -423,7 +423,7 @@ function Card({ top, ...p }: BestPriceCardProps & { top: ReactNode }) {
   const { market, preorder, store, median, medianStores, msrp } = p;
   const vsMsrp = msrp != null ? pctOf(store.cents, msrp) : null;
   return (
-    <div className="card p-5">
+    <div className="card p-4 sm:p-5">
       {/* Stock first (owner, 2026-10-25): where it can be bought leads the card, before the price. Independent stores only in the count;
           TCGplayer is named beside it, never counted as a store. */}
       <div className="mb-4 flex flex-wrap items-center gap-2 border-b border-line pb-4 text-sm text-muted" data-stock-first="">
