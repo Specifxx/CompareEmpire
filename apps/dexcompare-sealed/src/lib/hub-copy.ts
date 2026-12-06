@@ -286,6 +286,7 @@ export function typeName(t: Pick<ProductTypeInfo, "plural">): string {
  */
 const TYPE_SHORT_NAME: Record<string, string> = {
   "pokemon-center-elite-trainer-boxes": "Pokémon Center ETB",
+  blisters: "Pokémon Blister",
 };
 
 /** `${typeName} in ${inName} — from ${money}, ${n} in stock`; with nothing open, the plain "prices & stock". */
@@ -315,7 +316,8 @@ export function typeDescription(
   const where = `${r.adjective} stores${r.market === "US" ? " and TCGplayer" : ""}`;
   const now = c.open > 0 && from != null ? `${c.open} in stock today from ${money(from, r.market)}, cheapest first` : "none in stock today";
   const short = t.slug ? TYPE_SHORT_NAME[t.slug] : undefined;
-  const name = short ? `${typeName(t)} (${short.replace(/^Pok[ée]mon Center /, "")}s)` : typeName(t);
+  const abbr = short?.replace(/^Pok[ée]mon Center /, "");
+  const name = abbr && abbr !== short ? `${typeName(t)} (${abbr}s)` : typeName(t);
   return `${name} compared across ${where}: ${now}, with ${plural(c.total, "product")} listed in ${r.inName}. Prices in ${r.currency}.`;
 }
 

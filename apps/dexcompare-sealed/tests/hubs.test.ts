@@ -138,6 +138,12 @@ test("typeTitle: typeName in the title (no 'Pokémon Pokémon Center…'), live 
   // The searched short name, and the count inside the first 65 characters (the 23 Nov scorecard: position 46 under the long name).
   assert.equal(renderedTitle(typeTitle(pc, REGIONS.us, 34, 10095)), "Pokémon Center ETB Prices in the US — from $100.95, 34 in stock");
   assert.equal(renderedTitle(typeTitle(pc, REGIONS.nz, 0, null)), "Pokémon Center ETBs in New Zealand — prices & stock | DexCompare");
+  // Blisters lead with the searched "Pokémon Blister" (the 30 Nov scorecard: /eu/type/blisters, pos 4, 46 impr, 0 clicks); the description
+  // keeps the type's own name, with no "(Blisters)" aside.
+  const bl = TYPE_BY_SLUG.get("blisters")!;
+  assert.match(renderedTitle(typeTitle(bl, REGIONS.eu, 12, 499)), /^Pokémon Blister Prices in Europe — from €4\.99, 12 in stock( \| DexCompare)?$/);
+  assert.match(renderedTitle(typeTitle(bl, REGIONS.eu, 0, null)), /^Pokémon Blisters in .* — prices & stock \| DexCompare$/);
+  assert.doesNotMatch(typeDescription(bl, REGIONS.eu, { open: 0, total: 3 }, null), /\(/);
   assert.doesNotMatch(renderedTitle(t), /Pokémon Pokémon/);
   assert.equal(renderedTitle(typeTitle(TYPE_BY_SLUG.get("booster-boxes")!, REGIONS.us, 120, 8999)), "Pokémon Booster Boxes in the US — from $89.99, 120 in stock");
   assert.equal(renderedTitle(typeTitle(TYPE_BY_SLUG.get("tins")!, REGIONS.nz, 0, null)), "Pokémon Tins in New Zealand — prices & stock | DexCompare");
