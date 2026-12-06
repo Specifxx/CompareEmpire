@@ -2224,3 +2224,22 @@ marketplace row, the marketplace panel's Amazon row, the eBay strip, the query b
 gutter ad CTAs, the nudges) now wears the store button (`btn-soft`), with only the small "Ad" tag. Ad units are labelled
 "Ad:" instead of "Sponsored:". The A/B arms (eBay stand-out, link arm, popup arm) keep their logic; only the paint of their
 paid buttons changed. Premium's CTA keeps `btn-tcg`. `.btn-ad`, `.btn-tcg` and `.btn-amazon` stay defined in CSS, unused by paid rows.
+
+## 2026-12-07: The quick view's A/B tests are over; both controls stay and the test code is gone
+
+The tests of 2026-11-14 ran 20 November to 3 December 2026 on DexCompare and MTG Compare (the `order` test was retired before it
+started, 2026-11-17). Final counts, visits that saw the quick view's prices against visits that clicked, from the daily A/B read
+(`/mnt/project-files/ops/ab-daily/log.md`, with the reader that counts each arm exactly since 26 November):
+
+- `cta`, TCGplayer's button "View deal" (A, control) against "Buy now" (B), Dex and MTG together: any paid click A 861 of 2,241
+  (38.4%), B 748 of 2,193 (34.1%), p 0.003; TCGplayer clicks, the deciding measure, A ahead at p 0.001 through 2 December; earnings
+  per 100 visits A$13.7 against A$11.6 (26 November read). B lost: "View deal" stays.
+- `mini`, the small eBay + TCGplayer pair under the price rows (A, control) against above them (B), Dex phones: any paid click
+  A 380 of 1,055 (36.0%), B 365 of 1,054 (34.6%), p 0.51. No difference: the control stays (DexCompare #489 had already taken the
+  pair test out on 5 December, after its end date).
+
+The rule set before the data (p under 0.05 two-sided on the first measure, else the control stays) gives the same answer for both:
+nothing changes for visitors, and there is nothing to port. The arm code is removed (`ab-client.tsx`, the quick view's provider, the
+"Buy now" branch, the `abClick` calls, `tests/ab.test.ts`); `lib/ab.ts` keeps only `AB_START` and `outcomeOf`, which the rows
+test (`lib/rows-test.ts`, to 18 December) still reads. Lesson for the next test: a shorter, more urgent button word cost clicks
+here; a change needs to move clicks by about a quarter to be seen in two weeks at this traffic.
