@@ -23,9 +23,9 @@ import { useSoftRegion } from "./RegionSuggest";
 /** The narrowest window with room for a rail beside the page's 1152px content (about 144px each, 14px clear of it): 1440px laptops up. */
 export const GUTTER_MIN = 1440;
 /** Up to this many tiles across both rails. */
-export const GUTTER_TILES = 8;
+export const GUTTER_TILES = 10;
 /** Tiles per side. */
-export const PER_SIDE = 3;
+export const PER_SIDE = 5;
 /** The banners show the first six of each side (InlineAds INLINE_MAX); the rails start after them when enough are left. */
 const SKIP = 6;
 const TCG: Placement = "gutter-tcg";
