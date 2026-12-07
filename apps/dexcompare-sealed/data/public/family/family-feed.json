@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-06T22:48:46.180Z",
+ "generatedAt": "2026-12-07T02:48:45.186Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -142,6 +142,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
+   "title": "League Battle Deck - Mega Lucario ex",
+   "url": "https://dexcompare.io/nz/p/league-battle-deck-mega-lucario-ex",
+   "cents": 5500,
+   "currency": "NZD",
+   "store": "Game Roost",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
+   "refCents": 6750,
+   "refLabel": "median store price",
+   "savingPct": 19
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "NZ",
    "title": "Perfect Order Booster Box",
    "url": "https://dexcompare.io/nz/p/perfect-order-booster-box",
    "cents": 30000,
@@ -170,20 +184,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
-   "title": "League Battle Deck - Mega Lucario ex",
-   "url": "https://dexcompare.io/nz/p/league-battle-deck-mega-lucario-ex",
-   "cents": 5990,
-   "currency": "NZD",
-   "store": "Animal Kingdoms",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
-   "refCents": 6999,
-   "refLabel": "median store price",
-   "savingPct": 14
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "NZ",
    "title": "Astral Radiance Booster Box",
    "url": "https://dexcompare.io/nz/p/astral-radiance-booster-box",
    "cents": 68999,
@@ -193,6 +193,20 @@
    "refCents": 77888,
    "refLabel": "median store price",
    "savingPct": 11
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "30th Celebration ex Tin [Sylveon ex] (International Version)",
+   "url": "https://dexcompare.io/us/p/30th-celebration-ex-tin-sylveon-ex-international-version",
+   "cents": 3500,
+   "currency": "USD",
+   "store": "DK's Cards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704149_in_1000x1000.jpg",
+   "refCents": 6737,
+   "refLabel": "median store price",
+   "savingPct": 48
   },
   {
    "kind": "deal",
@@ -219,20 +233,6 @@
    "store": "Devastation Store Miami",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610948_in_1000x1000.jpg",
    "refCents": 2748,
-   "refLabel": "median store price",
-   "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "30th Celebration ex Tin [Sylveon ex] (International Version)",
-   "url": "https://dexcompare.io/us/p/30th-celebration-ex-tin-sylveon-ex-international-version",
-   "cents": 3500,
-   "currency": "USD",
-   "store": "DK's Cards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704149_in_1000x1000.jpg",
-   "refCents": 6368,
    "refLabel": "median store price",
    "savingPct": 45
   },
@@ -520,13 +520,13 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
-   "title": "Inferno X Japanese Booster Pack (M2)",
-   "url": "https://dexcompare.io/eu/p/inferno-x-m2-japanese-booster-pack",
-   "cents": 350,
+   "title": "White Flare Japanese Booster Pack (SV11W)",
+   "url": "https://dexcompare.io/eu/p/white-flare-sv11w-japanese-booster-pack",
+   "cents": 490,
    "currency": "EUR",
-   "store": "Lotus Valley",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/655970_in_1000x1000.jpg",
-   "refCents": 599,
+   "store": "Toy Treasure",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/636737_in_1000x1000.jpg",
+   "refCents": 849,
    "refLabel": "median store price",
    "savingPct": 42
   },
