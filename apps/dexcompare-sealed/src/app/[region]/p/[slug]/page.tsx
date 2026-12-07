@@ -32,7 +32,6 @@ import { ReportPrice } from "@/components/ReportForms";
 import { PriceAlert } from "@/components/premium/PriceAlert";
 import { RestockAlert } from "@/components/premium/RestockAlert";
 import { ALERT_SITE_KEY } from "@/lib/alert-feed";
-import { AfterBuyAlert } from "@/components/AfterBuyAlert";
 import { ProductGrid } from "@/components/ProductGrid";
 import { ProductRail } from "@/components/ProductRail";
 import { Section } from "@/components/Section";
@@ -847,9 +846,6 @@ export default async function ProductPage({ params }: { params: { region: string
             </a>
           </p>
         )}
-        {/* After a buy click, once a visit: "Not buying today?" and the price alert (COO 2026-11-26; components/AfterBuyAlert.tsx).
-            Nothing in the server HTML; inline here on phones, in the corner from 1024px. */}
-        <AfterBuyAlert site={ALERT_SITE_KEY} productId={p.id} region={r.market} priceCents={here?.lowestPriceCents ?? null} productName={heading} />
       </Section>
       {/* Price history moved under the price table (2026-12-06, owner: the rows first; the chart is secondary). */}
       {showHistory && (

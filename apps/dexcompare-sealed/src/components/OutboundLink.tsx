@@ -64,7 +64,7 @@ export function OutboundLink({
   // The product page's rows test (lib/rows-test.ts): null outside it.
   const rt = useRowsTest();
   function record(el: Element | null) {
-    // The after-buy price alert offer listens for this (components/AfterBuyAlert.tsx); nothing else does.
+    // A "buyclick" window event for any listener; nothing listens since the after-buy card was retired (2026-12-07).
     try {
       window.dispatchEvent(new Event("buyclick"));
     } catch {
