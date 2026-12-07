@@ -1,20 +1,23 @@
 // The marketplace order test, outside the US (owner, 2026-11-24: "are we doing it optimally?" with Amazon, eBay and TCGplayer side by
-// side; strategy/marketplace-placement-2026-11-24.html). Per click the three earn about the same (A$0.35 eBay, ~0.42 TCGplayer, ~0.32
-// Amazon, 30 days to 23 Nov), but TCGplayer is a US shop: a buyer in Australia, the UK, Canada, the EU or New Zealand likely completes
-// fewer orders there than on their own eBay or Amazon. The question: does putting the local marketplace first earn more?
-//   "now"   today's order in the product page's Marketplaces block: eBay, TCGplayer, Amazon.
-//   "local" eBay, the region's own Amazon, then TCGplayer (its row already says "US$, ships from the US"). Same rows, same words, same
-//           links: only the order changes, by CSS (globals.css, "The marketplace order test"), so the server HTML is the same for both.
-// Only non-US product pages, never the quick view (its own A/B, lib/ab.ts), never the US. 50/50 in the browser (localStorage
-// `mkt-order`), from MKT_ORDER_START: the A/B freeze runs to 2 Dec and Dex's other tests are read on 3 Dec.
-// Counted through ONE event, `mkt_order` {k}: "<arm>:seen" once a visit when a non-US Marketplaces block is drawn, then
-// "<arm>:ebay" / "<arm>:tcg" / "<arm>:amz" on that visit's first click on each network (outside the quick view).
-// Read 17 Dec: clicks per 100 seen visits per network, weighted by each network's A$ per click. Keep "local": make mktOrder() return
-// "local"; drop it: delete this file, its CSS and its three calls.
+// side; strategy/marketplace-placement-2026-11-24.html). Per click the three earn about the same, but TCGplayer is a US shop: a buyer
+// in Australia, the UK, Canada, the EU or New Zealand likely completes fewer orders there than on their own eBay or Amazon, and Impact
+// cannot show it (2,449 TCGplayer clicks came from abroad in the 30 days to 23 Nov). The question: does the local marketplace first earn more?
+//   "now"   today's order of the rows pinned at the top of the product page's price table: eBay, TCGplayer, Amazon.
+//   "local" eBay, the region's own Amazon, then TCGplayer (its row already says US$). Same rows, same words, same links: only the
+//           order of two rows changes, in the browser after the arm is read (components/EbayStrip.tsx OfferRowsWithEbay).
+// Only non-US product pages whose table pins BOTH a TCGplayer and an Amazon row (otherwise the arms are the same page), never the
+// quick view (its own tests), never the US, never a pre-order table. 50/50 in the browser (localStorage `mkt-order`).
+// History: built for the "Marketplaces" block under the stores (3 Dec); that block was retired on 2 Dec and the test never counted a
+// visit. Since 5 Dec the paid rows are pinned at the top of the table again, so the question is live again: restarted 8 Dec 2026 on
+// the pinned rows (owner, 2026-12-07: "what are people actually going to click").
+// Counted through ONE event, `mkt_order` {k}: "<arm>:seen" once a visit when such a table is drawn, then "<arm>:ebay" / "<arm>:tcg" /
+// "<arm>:amz" on that visit's first click on each network (outside the quick view).
+// Read 22 Dec: clicks per 100 seen visits per network, weighted by each network's A$ per click. Keep "local": make mktOrder() return
+// "local"; drop it: delete this file and its calls.
 import { track } from "@vercel/analytics";
 
 export const MKT_ORDER_KEY = "mkt-order";
-export const MKT_ORDER_START = Date.parse("2026-12-03T00:00:00Z");
+export const MKT_ORDER_START = Date.parse("2026-12-08T00:00:00Z");
 const SEEN = "mkt-order-seen";
 
 export type MktArm = "now" | "local";
@@ -36,13 +39,13 @@ export function mktOrder(now: number = Date.now()): MktArm | null {
   }
 }
 
-/** A non-US Marketplaces block was drawn: set `<html data-mktorder>` and count the visit once. */
-export function mktOrderSeen(): void {
-  if (typeof document === "undefined") return;
+/** A non-US price table with both a TCGplayer and an Amazon row pinned was drawn: count the visit once and return its arm. */
+export function mktOrderSeen(): MktArm | null {
+  if (typeof document === "undefined") return null;
   const arm = mktOrder();
-  if (!arm) return;
-  document.documentElement.setAttribute("data-mktorder", arm);
+  if (!arm) return null;
   once(SEEN, () => track("mkt_order", { k: `${arm}:seen` }));
+  return arm;
 }
 
 /** Which network a paid click went to, from its retailer label; null for a store. */
