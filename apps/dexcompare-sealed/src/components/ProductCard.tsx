@@ -8,6 +8,7 @@ import { isPreorderSet } from "@/lib/release";
 import { REGIONS, type Region } from "@/lib/regions";
 import { usMsrpForCard } from "@/lib/rrp";
 import { StockPill } from "./StockPill";
+import { XpShow } from "./Xp";
 import { SET_BY_CODE } from "@/lib/sets";
 import { jaSetOf } from "@/lib/sets-ja";
 
@@ -135,6 +136,12 @@ export function ProductCard({ p, region, priority = false }: { p: ProductCardDat
               </p>
             ) : (
               <p className="pc-row text-xs font-medium text-faint">No price while sold out</p>
+            )}
+            {/* A/B h1 (lib/xp.ts): a visible button on the tile; it opens the same quick view the tile does. */}
+            {open && (
+              <XpShow id="h1" arm="b" inline>
+                <span className="btn-primary mt-2 flex w-full py-1.5">View deals</span>
+              </XpShow>
             )}
           </div>
         </div>
