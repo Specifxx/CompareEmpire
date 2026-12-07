@@ -2283,3 +2283,21 @@ connected with Stripe". He approved the prices the same day.
 - One advertisers' box above the footer (`SponsorAds`), drawn in the browser from that feed, nothing while there are no
   ads: Bronze on browse pages, Silver also on the home page, Gold also on product pages and first. Always labelled Ad,
   never in a price table, never a best price or a deal, never changing store order.
+
+
+## 2026-12-07: Pokémon singles stay off DexCompare; the chase cards also show on product pages
+
+The owner asked whether Dex should get single-card pages now that MTG Compare has them. No, on the numbers:
+
+- Pokémon single-card pages already exist in the network: 28,849 English and 30,596 Japanese cards on tcgprices.app/singles, 6,181
+  English ones released to Google since 18 Nov. In 90 days they drew about 200 Google impressions at position 40 and no click.
+- MTG Compare's 12,248 released card pages drew under 400 impressions in 90 days and are on hold until 15 Jan 2027.
+- A second copy of the same TCGplayer prices on Dex would be the network duplicate the November core update punished, on a young
+  host (dexcompare.io, 17 Nov) whose Google traffic is still its own name. The December core update is announced.
+- Dex's own search queries (1,876 in 90 days) hold no single-card demand worth a page.
+
+What singles can earn on Dex is the chase cards table (2026-11-30), which sends buyers to TCGplayer and eBay on paid links with
+no pages of ours. It sat only on set pages (2,992 views in 28 days); product pages had 14,175. So the product page now carries
+the set's five dearest cards, "The cards worth pulling from <set>", below the price table, under the placements
+`product-chase-tcgplayer` and `product-chase-ebay`, with a link to the set page's full table. No new URL, no sitemap change.
+Read the two placements' clicks on 21 Dec. Revisit card pages only after the core update settles and MTG's 15 Jan read.

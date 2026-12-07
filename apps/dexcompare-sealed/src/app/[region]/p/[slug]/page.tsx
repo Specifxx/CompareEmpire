@@ -65,6 +65,8 @@ import { isPreorderSet } from "@/lib/release";
 import { regionOrNotFound, REGION_LIST, type Market, type RegionInfo } from "@/lib/regions";
 import { RRP_NOTE, usMsrpCents } from "@/lib/rrp";
 import { RIFT_REL, riftHistoryHref } from "@/lib/riftcompare";
+import { ChaseCards } from "@/components/ChaseCards";
+import { chaseFor } from "@/lib/chase-cards";
 import { CompareOtherTcgs } from "@/components/CompareOtherTcgs";
 import { offerStock } from "@/lib/sealed-offers";
 import { TYPE_BY_LABEL } from "@/lib/sealed-title";
@@ -950,6 +952,10 @@ export default async function ProductPage({ params }: { params: { region: string
           </div>
         </section>
       )}
+
+      {/* The set's dearest cards (2026-12-07): what this box can hold, TCGplayer's market price and two paid links a card. Far below
+          the price table, never above a price; no card pages of our own (DECISIONS.md, 2026-11-30 and 2026-12-07). */}
+      {set && <ChaseCards on="product" setName={set.name} region={r.region} cards={chaseFor(set.slug)} setHref={`/${r.region}/sets/${set.slug}#chase-cards`} />}
 
       <CompareOtherTcgs />
 

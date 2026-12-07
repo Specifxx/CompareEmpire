@@ -108,3 +108,19 @@ test("the placements exist, the page renders the block, and no chase url is in t
 test("the chase file is traced into the server functions", () => {
   assert.match(fs.readFileSync(path.join(process.cwd(), "next.config.js"), "utf8"), /\.\/data\/cards\/chase\.json/);
 });
+
+test("the product page: the set's five dearest cards under its own placements, with a link to the whole table", () => {
+  for (const p of ["product-chase-tcgplayer", "product-chase-ebay"]) assert.ok((PLACEMENTS as readonly string[]).includes(p), p);
+  const cards = Array.from({ length: 8 }, (_, i) => ({ id: 593355 + i, n: `Card ${i}`, no: `${i}/191`, r: null, v: 9000 - i * 100 }));
+  const html = renderToStaticMarkup(React.createElement(ChaseCards, { on: "product", setName: "Surging Sparks", region: "us", cards, setHref: "/us/sets/surging-sparks#chase-cards" }));
+  assert.match(html, /The cards worth pulling from Surging Sparks/);
+  assert.equal((html.match(/>link</g) ?? []).length, 10);
+  assert.equal((html.match(/rel="sponsored/g) ?? []).length, 10);
+  assert.match(html, /product-chase-tcgplayer/);
+  assert.ok(!/set-chase/.test(html), "the set page's placements stay the set page's");
+  assert.match(html, /href="\/us\/sets\/surging-sparks#chase-cards"/);
+  assert.ok(!/href="\/(?:us\/)?card/.test(html), "no card page of our own");
+  const page = fs.readFileSync(path.join(process.cwd(), "src/app/[region]/p/[slug]/page.tsx"), "utf8");
+  assert.match(page, /<ChaseCards on="product"/);
+  assert.ok(page.indexOf('<ChaseCards on="product"') > page.indexOf('<Section id="prices"'), "below the price table");
+});

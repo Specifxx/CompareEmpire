@@ -7,10 +7,25 @@ import type { Region } from "@/lib/regions";
 // A set's chase cards (lib/chase-cards.ts, DECISIONS.md 2026-11-30): a plain price table, one row a card, TCGplayer's market price
 // (US$, recent sales, never an ask) and two links. No card pages of our own, so nothing here competes with the singles sites in
 // Google. Every link is sponsored and says "link"; the eBay one is a tagged search (no eBay call, no eBay price claimed).
-export function ChaseCards({ setName, region, cards }: { setName: string; region: Region; cards: readonly ChaseCard[] }) {
+//
+// `on="product"` (2026-12-07): the same table on a sealed product's page, the set's dearest five under "The cards worth pulling
+// from <set>", with its own placements and a link to the set page's full table. Product pages get about five times the set
+// pages' visits, and this is where a buyer asks what the box can hold.
+export const CHASE_ON_PRODUCT = 5;
+export function ChaseCards({ setName, region, cards, on = "set", setHref }: { setName: string; region: Region; cards: readonly ChaseCard[]; on?: "set" | "product"; setHref?: string }) {
   if (!cards.length) return null;
+  const product = on === "product";
+  const rows = product ? cards.slice(0, CHASE_ON_PRODUCT) : cards;
+  const tcgPlacement = product ? "product-chase-tcgplayer" : "set-chase-tcgplayer";
+  const ebayPlacement = product ? "product-chase-ebay" : "set-chase-ebay";
   return (
-    <Section id="chase-cards" title={`${setName} chase cards`} kicker="TCGplayer market price, US$">
+    <Section
+      id="chase-cards"
+      title={product ? `The cards worth pulling from ${setName}` : `${setName} chase cards`}
+      kicker="TCGplayer market price, US$"
+      href={product && cards.length > rows.length ? setHref : undefined}
+      linkLabel="All chase cards"
+    >
       <div className="card overflow-x-auto">
         <table className="w-full min-w-[22rem] text-sm">
           <thead>
@@ -22,7 +37,7 @@ export function ChaseCards({ setName, region, cards }: { setName: string; region
             </tr>
           </thead>
           <tbody>
-            {cards.map((c) => {
+            {rows.map((c) => {
               const detail = [c.no && `#${c.no}`, c.r].filter(Boolean).join(" · ");
               return (
                 <tr key={c.id} className="border-b border-line last:border-0">
@@ -37,12 +52,12 @@ export function ChaseCards({ setName, region, cards }: { setName: string; region
                   </td>
                   <td className="tabular px-3 py-2 text-right font-semibold">{chaseUsd(c.v)}</td>
                   <td className="px-3 py-2 text-center">
-                    <OutboundLink href={tcgplayerAffiliateUrl(tcgplayerCardUrl(c.id), region, "set-chase-tcgplayer")} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement="set-chase-tcgplayer" className="inline-flex min-h-11 items-center px-2 font-semibold text-brand hover:underline" aria-label={`${c.n} on TCGplayer`}>
+                    <OutboundLink href={tcgplayerAffiliateUrl(tcgplayerCardUrl(c.id), region, tcgPlacement)} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={tcgPlacement} className="inline-flex min-h-11 items-center px-2 font-semibold text-brand hover:underline" aria-label={`${c.n} on TCGplayer`}>
                       link
                     </OutboundLink>
                   </td>
                   <td className="px-3 py-2 text-center">
-                    <OutboundLink href={ebayCardSearchUrl(`${c.n} ${setName}${c.no ? ` ${c.no}` : ""}`, region, "set-chase-ebay")} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement="set-chase-ebay" className="inline-flex min-h-11 items-center px-2 font-semibold text-brand hover:underline" aria-label={`${c.n} on eBay`}>
+                    <OutboundLink href={ebayCardSearchUrl(`${c.n} ${setName}${c.no ? ` ${c.no}` : ""}`, region, ebayPlacement)} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={ebayPlacement} className="inline-flex min-h-11 items-center px-2 font-semibold text-brand hover:underline" aria-label={`${c.n} on eBay`}>
                       link
                     </OutboundLink>
                   </td>

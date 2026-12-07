@@ -33,6 +33,8 @@ export const PLACEMENTS = [
   "soldout-ebay", // product page, sold out: the eBay search button in the sold-out callout's own eBay box (the server HTML)
   "set-chase-tcgplayer", // set page: the chase cards table's TCGplayer link (components/ChaseCards.tsx, owner 2026-11-30)
   "set-chase-ebay", // set page: the chase cards table's eBay search link (components/ChaseCards.tsx, owner 2026-11-30)
+  "product-chase-tcgplayer", // product page: "The cards worth pulling from <set>" table's TCGplayer link (components/ChaseCards.tsx on="product", 2026-12-07)
+  "product-chase-ebay", // product page: the same table's eBay search link
   "set-tcgplayer", // set page, US only: the labelled "Shop <set> on TCGplayer" search link in the hero card
   "guide-tcgplayer", // a guide, US only: the labelled TCGplayer search link in its closing "Where to buy" section
   // TCGplayer PRODUCT STRIPS (components/TcgplayerStrip.tsx, 2026-10-28): real sealed products with their photo and
