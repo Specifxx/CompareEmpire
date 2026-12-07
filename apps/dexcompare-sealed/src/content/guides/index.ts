@@ -78,7 +78,10 @@ export type GuideSlug =
   | "pokemon-legendary-stadium-cards"
   | "every-mega-evolution-pokemon-ex"
   | "jensen-huang-nvidia-pokemon-card-prices"
-  | "30th-celebration-price-per-pack";
+  | "30th-celebration-price-per-pack"
+  | "30th-celebration-ultra-premium-collection-day-vs-night"
+  | "chaos-rising-booster-box-price"
+  | "perfect-order-booster-box-price";
 
 export interface Guide {
   slug: GuideSlug;
@@ -487,6 +490,30 @@ export const GUIDES: readonly Guide[] = [
     tools: ["value-checker", "trade-calculator"],
   },
   {
+    slug: "chaos-rising-booster-box-price",
+    title: "Pokémon Chaos Rising booster box price and best value",
+    description: "What the Pokémon Chaos Rising booster box, ETB and booster bundle cost today, the price per pack, and how it compares with Perfect Order.",
+    kicker: "Chaos Rising",
+    published: "2026-12-07",
+    updated: "2026-12-07",
+    regions: "all",
+    topic: { types: ["booster-box", "etb", "booster-bundle"], sets: ["chaos-rising", "perfect-order"] },
+    ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
+    tools: ["value-checker", "trade-calculator"],
+  },
+  {
+    slug: "perfect-order-booster-box-price",
+    title: "Pokémon Perfect Order booster box price and best value",
+    description: "What the Pokémon Perfect Order booster box, ETB and booster bundle cost today, the price per pack, and how it compares with Phantasmal Flames.",
+    kicker: "Perfect Order",
+    published: "2026-12-07",
+    updated: "2026-12-07",
+    regions: "all",
+    topic: { types: ["booster-box", "etb", "booster-bundle"], sets: ["perfect-order", "phantasmal-flames"] },
+    ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
+    tools: ["value-checker", "trade-calculator"],
+  },
+  {
     slug: "journey-together-booster-box-price",
     title: "Pokémon Journey Together booster box price and best value",
     description: "What the Pokémon Journey Together booster box, ETB and booster bundle cost today, the price per pack, and how it compares with Surging Sparks.",
@@ -700,6 +727,18 @@ export const GUIDES: readonly Guide[] = [
     kicker: "30th Celebration",
     published: "2026-11-20",
     updated: "2026-11-20",
+    regions: "all",
+    topic: { types: ["etb", "booster-bundle"], sets: ["30th-celebration"] },
+    ebay: { context: "sealed", heading: "Pokémon 30th Celebration on eBay" },
+    tools: ["value-checker", "trade-calculator"],
+  },
+  {
+    slug: "30th-celebration-ultra-premium-collection-day-vs-night",
+    title: "Pokémon 30th Celebration Ultra-Premium Collection: Day or Night?",
+    description: "The Day and Night Ultra-Premium Collections hold the same 30 packs. What differs, what each costs at stores today, and which one to buy.",
+    kicker: "30th Celebration",
+    published: "2026-12-07",
+    updated: "2026-12-07",
     regions: "all",
     topic: { types: ["etb", "booster-bundle"], sets: ["30th-celebration"] },
     ebay: { context: "sealed", heading: "Pokémon 30th Celebration on eBay" },

@@ -846,3 +846,14 @@ stores is left off pre-order links, which is why those tests skip `ae`. Measure 
 Same day, thin-page rule: a region is indexable only once two or more stores are read in its market (`regionIndexed`, `lib/index-tiers.ts`). Below that, every
 page under it is `noindex,follow` (region layout), it leaves the sitemap and the hreflang sets, and the landing page stops advertising it. The UAE has one store
 today (Colorland), so it is a quiet test until a second store is added; the product, guide and tool pages were already noindex outside `INDEXED_DETAIL_REGIONS`.
+
+## 2026-12-07: Three Dex guides from this week's demand (trend guide batch)
+
+Owner, 7 Dec: traffic is falling partly because we stopped publishing; write guides on what is hot now and get them indexed. Picked from
+`data/demand.json` (7-day buy clicks), not from opinion: the two 30th Celebration Ultra-Premium Collections lead the site and had no
+page answering "Day or Night, and where is it cheaper", so `30th-celebration-ultra-premium-collection-day-vs-night` compares the two
+live listings; what the boxes hold is ICv2's report of the publisher's announcement (29 packs + 1 Classic Collection pack, the promos
+and accessories), linked on the page. "Style may vary", pairs and cases are left out of the comparison. Chaos Rising and Perfect Order
+boxes are still among the most-clicked and only had a chase-card guide each, so each gets the shared box-price shape
+(`set-booster-box-price.tsx`); Perfect Order is set beside Phantasmal Flames because Ascended Heroes, the set before it, has no booster box.
+No pull rates, values or forecasts, as every Dex guide.

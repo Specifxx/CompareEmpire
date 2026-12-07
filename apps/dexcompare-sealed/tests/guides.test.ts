@@ -253,6 +253,8 @@ function fixture(slug: GuideSlug): GuideData {
     case "temporal-forces-booster-box-price":
     case "pitch-black-booster-box-price":
     case "journey-together-booster-box-price":
+    case "chaos-rising-booster-box-price":
+    case "perfect-order-booster-box-price":
     case "paradox-rift-booster-box-price":
     case "lost-origin-booster-box-price": {
       const [code, other] = {
@@ -267,6 +269,8 @@ function fixture(slug: GuideSlug): GuideData {
         "surging-sparks-booster-box-price": ["sv8", "sv7"],
         "pitch-black-booster-box-price": ["me5", "me4"],
         "journey-together-booster-box-price": ["sv9", "sv8"],
+        "chaos-rising-booster-box-price": ["me4", "me3"],
+        "perfect-order-booster-box-price": ["me3", "me2"],
         "paradox-rift-booster-box-price": ["sv4", "sv3"],
       }[slug];
       return {
@@ -343,6 +347,20 @@ function fixture(slug: GuideSlug): GuideData {
             named("Tin", "30th Celebration Mini Tin", 1799, 27),
             named("Tin", "30th Celebration ex Tin [Sylveon ex] (International Version)", 1000, 1),
             named("Collection", "30th Celebration Ditto Premium Collection", 6998, 40),
+          ]),
+        },
+      };
+    }
+    case "30th-celebration-ultra-premium-collection-day-vs-night": {
+      const named = (name: string, cents: number, stores = 6): ProductCardData => ({ ...card("cel30", "Ultra-Premium Collection", cents, stores), slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name, medianOpenCents: cents + 900 });
+      return {
+        ...d,
+        sets: ["cel30"],
+        bySet: {
+          cel30: sorted([
+            named("30th Celebration Ultra-Premium Collection (Day)", 21999, 14),
+            named("30th Celebration Ultra-Premium Collection (Night)", 25999, 9),
+            named("30th Celebration Ultra-Premium Collection Case", 99999, 1),
           ]),
         },
       };
@@ -433,7 +451,7 @@ const PAIRS = GUIDES.filter((g) => !ONLY || ONLY.has(g.slug)).flatMap((g) => gui
 
 test("registry: unique slugs, ISO editorial dates (updated ≥ published), descriptions ≤ 160, titles that fit a <title>", () => {
   assert.equal(new Set(GUIDES.map((g) => g.slug)).size, GUIDES.length);
-  assert.equal(GUIDES.length, 58);
+  assert.equal(GUIDES.length, 61);
   for (const g of GUIDES) {
     assert.match(g.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     for (const d of [g.published, g.updated]) {
@@ -476,9 +494,9 @@ test("the MSRP guide is US-only, the five Australian guides AU-only; every other
   for (const r of REGION_LIST.filter((x) => x.region !== "us")) {
     assert.equal(guideFor("pokemon-tcg-msrp", r.region), null, r.region);
     assert.ok(!guidesFor(r.region).some((g) => g.slug === "pokemon-tcg-msrp"), r.region);
-    assert.equal(guidesFor(r.region).length, r.region === "au" ? 55 : r.region === "uk" || r.region === "ca" ? 52 : r.region === "us" ? 51 : 50, r.region);
+    assert.equal(guidesFor(r.region).length, r.region === "au" ? 58 : r.region === "uk" || r.region === "ca" ? 55 : r.region === "us" ? 54 : 53, r.region);
   }
-  assert.equal(guidesFor("us").length, 53);
+  assert.equal(guidesFor("us").length, 56);
   assert.deepEqual(guideRegions(GUIDE_BY_SLUG.get("pokemon-tcg-christmas-gift-guide")!), ["us", "uk", "ca"]);
   for (const g of GUIDES.filter((x) => x.slug !== "pokemon-tcg-msrp" && !AU_ONLY.includes(x.slug) && x.slug !== "pokemon-tcg-christmas-gift-guide" && x.slug !== "pokemon-tcg-stocking-stuffers")) assert.equal(guideRegions(g).length, 8, g.slug);
   assert.equal(guideFor("no-such-guide", "au"), null);
