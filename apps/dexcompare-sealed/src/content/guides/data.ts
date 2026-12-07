@@ -254,6 +254,7 @@ export async function loadGuideData(slug: GuideSlug, r: RegionInfo, now: Date = 
   };
 
   switch (slug) {
+    case "30th-celebration-ultra-premium-collection-day-vs-night":
     case "30th-celebration-price-per-pack": {
       // The set has no booster box: every open product of it is a candidate (30th-celebration-price-per-pack.tsx picks each line's cheapest).
       const open = sortCards((await productsBySet(r.market, "cel30")).filter(cardOpen));
@@ -456,6 +457,10 @@ export async function loadGuideData(slug: GuideSlug, r: RegionInfo, now: Date = 
       return setBox("me5", "me4");
     case "journey-together-booster-box-price":
       return setBox("sv9", "sv8");
+    case "chaos-rising-booster-box-price":
+      return setBox("me4", "me3");
+    case "perfect-order-booster-box-price":
+      return setBox("me3", "me2");
     case "paradox-rift-booster-box-price":
       return setBox("sv4", "sv3");
     case "delta-reign-chase-cards":
