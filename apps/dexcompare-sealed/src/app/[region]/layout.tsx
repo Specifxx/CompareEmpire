@@ -1,3 +1,4 @@
+import { SponsorAds } from "@/components/advertise/SponsorAds";
 import { LayoutInlineAds } from "@/components/InlineAds";
 import { listedSetCodes, tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
 import { Footer } from "@/components/Footer";
@@ -49,6 +50,8 @@ export default async function RegionLayout({ children, params }: { children: Rea
         </div>
         {/* The gutter ads (owner, 2026-11-25): a labelled eBay and TCGplayer column in each empty side of a wide window, from 1440px. */}
         <GutterAds region={r.region} tiles={tcg} sides={AD_HEAVY ? "both" : "right"} />
+        {/* Advertisers' box (owner, 2026-12-07): approved company ads, drawn in the browser; nothing while there are none. */}
+        <SponsorAds site="dex" />
       </main>
       <Footer region={r.region} listed={listed} />
       {/* Narrow screens only, drawn in the browser after a scroll: the phone dock (components/SideAds.tsx, AdDock.tsx). The side rails are gone
