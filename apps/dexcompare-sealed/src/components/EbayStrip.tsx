@@ -20,6 +20,7 @@ import {
   type FeedKind,
 } from "@/lib/ebay-context";
 import { FEED_FIRST_INDEX } from "@/lib/ebay-ads";
+import { mktOrderSeen, type MktArm } from "@/lib/mkt-order";
 import { listingCents, pickListing, type PriceFloor, ebayMayBeBest } from "@/lib/ebay-offer-row";
 import { ebayDeliveredCents, ebayShipCents, pickBestPrice } from "@/lib/best-price";
 import { deliveredTotal } from "@/lib/shipping-rank";
@@ -796,10 +797,18 @@ export function OfferRowsWithEbay({
   type Slot = { key: string; open: boolean; node: ReactNode };
   // Owner, 2026-11-17 (final): eBay first, then TCGplayer, then Amazon (priced, or the unpriced "Check on Amazon" row), all above the
   // stores, in the quick view too (they are slots, so a row cap never pushes them below "more listings on the full page").
+  // The marketplace order test (lib/mkt-order.ts, from 8 Dec 2026): outside the US, on the product page (never the quick view or a
+  // pre-order table), where both TCGplayer and Amazon are pinned, arm "local" lists the region's own Amazon above TCGplayer.
+  const mktEligible = region !== "us" && maxRows == null && !preorder && tcg != null && amazon != null;
+  const [mktArm, setMktArm] = useState<MktArm | null>(null);
+  useEffect(() => {
+    if (mktEligible) setMktArm(mktOrderSeen());
+  }, [mktEligible]);
+  const tcgSlot: Slot[] = [...(tcg ? [{ key: tcg.key, open: tcg.open, node: <StoreRow key={tcg.key} d={tcg} preorder={preorder} top={top === "tcg"} hint={hint} /> }] : [])];
+  const amazonSlot: Slot[] = [...(amazon ? [{ key: amazon.key, open: true, node: <StoreRow key={amazon.key} d={amazon} preorder={preorder} top={false} /> }] : [])];
   const pinSlots: Slot[] = [
     { key: EBAY_ROW_KEY, open: true, node: ebayRow },
-    ...(tcg ? [{ key: tcg.key, open: tcg.open, node: <StoreRow key={tcg.key} d={tcg} preorder={preorder} top={top === "tcg"} hint={hint} /> }] : []),
-    ...(amazon ? [{ key: amazon.key, open: true, node: <StoreRow key={amazon.key} d={amazon} preorder={preorder} top={false} /> }] : []),
+    ...(mktEligible && mktArm === "local" ? [...amazonSlot, ...tcgSlot] : [...tcgSlot, ...amazonSlot]),
   ];
   const slots: Slot[] = [
     ...pinSlots,

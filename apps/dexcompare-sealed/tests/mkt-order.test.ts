@@ -6,8 +6,8 @@ import { MKT_ORDER_START, mktNetwork, mktOrder } from "../src/lib/mkt-order";
 // The marketplace order test outside the US (owner, 2026-11-24; DECISIONS.md "Marketplace order outside the US, 50/50").
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
-test("starts on 3 Dec (after the freeze and Dex's 3 Dec reads), and is off outside a browser", () => {
-  assert.equal(MKT_ORDER_START, Date.parse("2026-12-03T00:00:00Z"));
+test("restarted on 8 Dec on the pinned rows, and is off outside a browser", () => {
+  assert.equal(MKT_ORDER_START, Date.parse("2026-12-08T00:00:00Z"));
   assert.equal(mktOrder(Date.parse("2026-12-10T00:00:00Z")), null, "no window: no arm");
 });
 
@@ -18,13 +18,15 @@ test("networks are read from the retailer label; a store is no network", () => {
   assert.equal(mktNetwork("Kunai Games (CA)"), null);
 });
 
-test("arm local only moves TCGplayer below Amazon, only in a non-US Marketplaces block, and adds no words", () => {
-  const css = read("src/app/globals.css");
-  const rules = css.slice(css.indexOf("The marketplace order test"), css.indexOf("Reduced motion, everywhere"));
-  assert.match(rules, /html\[data-mktorder="local"\] \[data-marketplaces\]\[data-us="0"\] > ul > li\[data-row="tcgplayer"\] \{ order: 1; \}/);
-  assert.doesNotMatch(rules, /content:|display: none/, "same rows, same words");
-  // Retired 2026-12-02 (owner): the Marketplaces block is gone, so the test has no block to reorder and never counts a visit.
-  assert.doesNotMatch(read("src/components/EbayStrip.tsx"), /mktOrderSeen/);
+test("arm local only swaps the pinned Amazon and TCGplayer rows, only outside the US on the product page, and adds no words", () => {
+  const strip = read("src/components/EbayStrip.tsx");
+  // Only where the arms differ: not the US, not the quick view (maxRows), not a pre-order table, and both rows pinned.
+  assert.match(strip, /const mktEligible = region !== "us" && maxRows == null && !preorder && tcg != null && amazon != null;/);
+  assert.match(strip, /if \(mktEligible\) setMktArm\(mktOrderSeen\(\)\);/);
+  // eBay stays first in both arms; the two slots are the same nodes in either order.
+  assert.match(strip, /\{ key: EBAY_ROW_KEY, open: true, node: ebayRow \},\s+\.\.\.\(mktEligible && mktArm === "local" \? \[\.\.\.amazonSlot, \.\.\.tcgSlot\] : \[\.\.\.tcgSlot, \.\.\.amazonSlot\]\)/);
+  // The old Marketplaces block's CSS reorder is gone with the block.
+  assert.doesNotMatch(read("src/app/globals.css"), /data-mktorder/);
 });
 
 test("clicks count once per network per visit, only after a seen, never in the quick view", () => {

@@ -2228,3 +2228,24 @@ paid buttons changed. Premium's CTA keeps `btn-tcg`. `.btn-ad`, `.btn-tcg` and `
 ## 2026-12-07: the after-buy price alert card is retired
 
 The "Not buying today?" card that offered a price alert after a buy click (2026-11-26) was shown to 159 visitors on DexCompare and 189 on MTG Compare between 24 Nov and 6 Dec, and created **0** alerts on either site (alert_created over the same week came from the ordinary alert form: Dex 19, MTG 7). Buy clicks held while it ran, so it did no harm, but it took a slot in the page budget for nothing. Removed per the rule set on 29 Nov (Product & UX): retire it if uptake is still about zero on 7 Dec. The next step, a one-line prefilled "Email me if it drops below" link under the best price as the only alert control, is an A/B test, not part of this change.
+
+## 2026-12-07: "See recent eBay sales" under the price history (owner Bill: "what do people really want")
+
+Read from the week to 6 Dec: one scarce product, the 30th Celebration Ultra Premium Collection, took 337 of DexCompare's 1,123 counted
+buy clicks and 1,576 product-page views, most of them in the UK and Canada, and eBay sales nobody can attribute (the phone app
+hand-off) are the network's largest single line (A$260 a week). The visitors on those pages are collectors and resellers as much as
+buyers, and the question a price history raises for them is what the thing actually sold for. eBay's completed listings are the
+public record of that, so the product page now carries one text link under the chart, "What did it actually sell for? See recent eBay
+sales", labelled Ad: the same tagged search as the eBay row, on eBay's "Sold items" filter (`ebaySoldUrl`, placement `product-sold`).
+It claims no price, sits below the price table, and is one line, not a block. Read `product-sold` clicks and eBay earnings in the
+Monday reports of 14 and 21 Dec; under 1 click per 100 product-page visitors after two weeks, remove it.
+
+## 2026-12-07: the marketplace order test outside the US restarts on the pinned rows
+
+The test was built for the "Marketplaces" block under the stores and retired with that block on 2 Dec, before it counted one visit;
+the Monday report still listed it as "no exposure in both arms". Since 5 Dec the paid rows are pinned at the top of the table again
+(eBay, TCGplayer, Amazon), so its question is live again, and bigger: in the week to 6 Dec the regional pages outside the US took
+more of DexCompare's counted views (Canada 2,325, UK 1,322, EU 604, Australia 354) than the US (3,543), while the US earned A$178 of
+the site's A$208. Outside the US the second paid row is a US shop priced in US$. From 8 Dec, on non-US product pages whose table pins
+both rows, half of the visitors see eBay, the region's Amazon, then TCGplayer (`lib/mkt-order.ts`, `OfferRowsWithEbay`); the same
+`mkt_order` event counts it. Never the US, the quick view or a pre-order table. Read 22 Dec; RiftCompare's report reads 8 to 21 Dec.
