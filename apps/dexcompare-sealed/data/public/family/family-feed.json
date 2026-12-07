@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-07T02:48:45.186Z",
+ "generatedAt": "2026-12-07T12:54:53.089Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -36,9 +36,9 @@
    "currency": "AUD",
    "store": "Grand J Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 7000,
+   "refCents": 7250,
    "refLabel": "median store price",
-   "savingPct": 43
+   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -198,6 +198,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "Glory of Team Rocket Japanese Booster Box (SV10)",
+   "url": "https://dexcompare.io/us/p/glory-of-team-rocket-sv10-japanese-booster-box",
+   "cents": 9499,
+   "currency": "USD",
+   "store": "Primepull TCG",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/629197_in_1000x1000.jpg",
+   "refCents": 18749,
+   "refLabel": "median store price",
+   "savingPct": 49
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "30th Celebration ex Tin [Sylveon ex] (International Version)",
    "url": "https://dexcompare.io/us/p/30th-celebration-ex-tin-sylveon-ex-international-version",
    "cents": 3500,
@@ -263,34 +277,6 @@
    "refCents": 1599,
    "refLabel": "median store price",
    "savingPct": 38
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Slashing Legends Tin - Zacian ex",
-   "url": "https://dexcompare.io/us/p/slashing-legends-tin-zacian-ex",
-   "cents": 3795,
-   "currency": "USD",
-   "store": "Maine Phase Hobbies & Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/623648_in_1000x1000.jpg",
-   "refCents": 5499,
-   "refLabel": "median store price",
-   "savingPct": 31
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
-   "title": "Origin Forme Palkia VSTAR League Battle Deck",
-   "url": "https://dexcompare.io/uk/p/origin-forme-palkia-vstar-league-battle-deck",
-   "cents": 1500,
-   "currency": "GBP",
-   "store": "Gamers@Hart",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/484213_in_1000x1000.jpg",
-   "refCents": 2995,
-   "refLabel": "median store price",
-   "savingPct": 50
   },
   {
    "kind": "deal",
@@ -365,6 +351,20 @@
   {
    "kind": "deal",
    "cluster": "cards",
+   "region": "UK",
+   "title": "Ninja Spinner Japanese Booster Pack (M4)",
+   "url": "https://dexcompare.io/uk/p/ninja-spinner-m4-japanese-booster-pack",
+   "cents": 245,
+   "currency": "GBP",
+   "store": "Titan Cards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/683776_in_1000x1000.jpg",
+   "refCents": 400,
+   "refLabel": "median store price",
+   "savingPct": 39
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
    "region": "CA",
    "title": "V Battle Deck - Deoxys",
    "url": "https://dexcompare.io/ca/p/v-battle-deck-deoxys",
@@ -375,6 +375,20 @@
    "refCents": 2995,
    "refLabel": "median store price",
    "savingPct": 50
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "Temporal Forces 3-Pack Blister (Random Promo)",
+   "url": "https://dexcompare.io/ca/p/temporal-forces-3-pack-blister-random-promo",
+   "cents": 1499,
+   "currency": "CAD",
+   "store": "Cardboard Memories Inc.",
+   "image": "https://cdn.shopify.com/s/files/1/0622/1280/0754/files/Temporal_Forces_3_pack_blister_case_pt_2.png?v=1733059811",
+   "refCents": 2798,
+   "refLabel": "median store price",
+   "savingPct": 46
   },
   {
    "kind": "deal",
@@ -435,20 +449,6 @@
   {
    "kind": "deal",
    "cluster": "cards",
-   "region": "CA",
-   "title": "Holiday Calendar 2025",
-   "url": "https://dexcompare.io/ca/p/holiday-calendar-2025",
-   "cents": 9999,
-   "currency": "CAD",
-   "store": "MyPops.ca",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/639828_in_1000x1000.jpg",
-   "refCents": 16999,
-   "refLabel": "median store price",
-   "savingPct": 41
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
    "region": "EU",
    "title": "Mask of Change Japanese Booster Pack (SV6)",
    "url": "https://dexcompare.io/eu/p/mask-of-change-sv6-japanese-booster-pack",
@@ -473,6 +473,20 @@
    "refCents": 3500,
    "refLabel": "median store price",
    "savingPct": 46
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "Black Bolt & White Flare Unova Victini Illustration Collection",
+   "url": "https://dexcompare.io/eu/p/black-bolt-and-white-flare-unova-victini-illustration-collection",
+   "cents": 5499,
+   "currency": "EUR",
+   "store": "CardyX",
+   "image": "https://cdn.shopify.com/s/files/1/0514/4854/5477/files/websiteimages_91_14b6b72f-82d1-4ba7-b4b7-52889c722c06.png?v=1753750219",
+   "refCents": 9999,
+   "refLabel": "median store price",
+   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -519,20 +533,6 @@
   {
    "kind": "deal",
    "cluster": "cards",
-   "region": "EU",
-   "title": "White Flare Japanese Booster Pack (SV11W)",
-   "url": "https://dexcompare.io/eu/p/white-flare-sv11w-japanese-booster-pack",
-   "cents": 490,
-   "currency": "EUR",
-   "store": "Toy Treasure",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/636737_in_1000x1000.jpg",
-   "refCents": 849,
-   "refLabel": "median store price",
-   "savingPct": 42
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
    "region": "SG",
    "title": "Mega Brave Japanese Booster Pack (M1L)",
    "url": "https://dexcompare.io/sg/p/mega-brave-m1l-japanese-booster-pack",
@@ -562,20 +562,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
-   "title": "First Partner Illustration Collection (Series 2)",
-   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
-   "cents": 3050,
-   "currency": "SGD",
-   "store": "TEFUDA",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 4500,
-   "refLabel": "median store price",
-   "savingPct": 32
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "SG",
    "title": "Mega Dream ex Japanese Booster Pack (M2a)",
    "url": "https://dexcompare.io/sg/p/mega-dream-ex-m2a-japanese-booster-pack",
    "cents": 968,
@@ -585,6 +571,20 @@
    "refCents": 1400,
    "refLabel": "median store price",
    "savingPct": 31
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "SG",
+   "title": "First Partner Illustration Collection (Series 2)",
+   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
+   "cents": 3200,
+   "currency": "SGD",
+   "store": "TEFUDA",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
+   "refCents": 4500,
+   "refLabel": "median store price",
+   "savingPct": 29
   },
   {
    "kind": "deal",
@@ -604,13 +604,13 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
-   "title": "Pitch Black Elite Trainer Box",
-   "url": "https://dexcompare.io/sg/p/pitch-black-elite-trainer-box",
-   "cents": 9700,
+   "title": "Inferno X Japanese Booster Box (M2)",
+   "url": "https://dexcompare.io/sg/p/inferno-x-m2-japanese-booster-box",
+   "cents": 16000,
    "currency": "SGD",
-   "store": "TEFUDA",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692947_in_1000x1000.jpg",
-   "refCents": 13500,
+   "store": "Cardboard Collectible",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/655968_in_1000x1000.jpg",
+   "refCents": 22200,
    "refLabel": "median store price",
    "savingPct": 28
   }
