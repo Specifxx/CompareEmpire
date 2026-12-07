@@ -39,6 +39,8 @@ export function adsToShow(ads: unknown, region: string, now: number, max = 3): F
   for (const a of ads as Partial<FeaturedAd>[]) {
     if (!a || typeof a.title !== "string" || typeof a.url !== "string" || typeof a.image !== "string" || typeof a.id !== "string") continue;
     if (!/^https:\/\//.test(a.url) || !/^https:\/\//.test(a.image)) continue;
+    // A company package (2026-12-07) is drawn by the advertisers' box (components/advertise/SponsorAds.tsx), not here.
+    if ((a as { pkg?: boolean }).pkg === true) continue;
     const start = Date.parse(String(a.startsAt));
     const end = Date.parse(String(a.endsAt));
     if (!(start <= now && now < end)) continue;
