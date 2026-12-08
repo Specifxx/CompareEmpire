@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-08T14:25:18.967Z",
+ "generatedAt": "2026-12-08T21:50:13.261Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -198,6 +198,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "First Partner Illustration Collection (Series 3)",
+   "url": "https://dexcompare.io/us/p/first-partner-illustration-collection-series-3",
+   "cents": 1495,
+   "currency": "USD",
+   "store": "Galactic Toys & Collectibles",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/695400_in_1000x1000.jpg",
+   "refCents": 2948,
+   "refLabel": "median store price",
+   "savingPct": 49
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Glory of Team Rocket Japanese Booster Box (SV10)",
    "url": "https://dexcompare.io/us/p/glory-of-team-rocket-sv10-japanese-booster-box",
    "cents": 9499,
@@ -207,6 +221,20 @@
    "refCents": 18749,
    "refLabel": "median store price",
    "savingPct": 49
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "League Battle Deck - Mega Lucario ex",
+   "url": "https://dexcompare.io/us/p/league-battle-deck-mega-lucario-ex",
+   "cents": 1299,
+   "currency": "USD",
+   "store": "Zulus Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
+   "refCents": 2499,
+   "refLabel": "median store price",
+   "savingPct": 48
   },
   {
    "kind": "deal",
@@ -235,34 +263,6 @@
    "refCents": 2748,
    "refLabel": "median store price",
    "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Guardians Rising Booster Pack",
-   "url": "https://dexcompare.io/us/p/guardians-rising-booster-pack",
-   "cents": 2500,
-   "currency": "USD",
-   "store": "Trading Card World",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/129889_in_1000x1000.jpg",
-   "refCents": 4500,
-   "refLabel": "median store price",
-   "savingPct": 44
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Pokémon Card 151 Japanese Booster Pack (SV2a)",
-   "url": "https://dexcompare.io/us/p/pokemon-card-151-sv2a-japanese-booster-pack",
-   "cents": 1495,
-   "currency": "USD",
-   "store": "Galactic Toys & Collectibles",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565242_in_1000x1000.jpg",
-   "refCents": 2499,
-   "refLabel": "median store price",
-   "savingPct": 40
   },
   {
    "kind": "deal",
