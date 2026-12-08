@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-08T04:40:19.941Z",
+ "generatedAt": "2026-12-08T07:35:32.736Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -86,6 +86,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "AU",
+   "title": "Mega Lucario ex Figure Collection",
+   "url": "https://dexcompare.io/au/p/mega-lucario-ex-figure-collection",
+   "cents": 9000,
+   "currency": "AUD",
+   "store": "Troll Australia",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/656487_in_1000x1000.jpg",
+   "refCents": 13950,
+   "refLabel": "median store price",
+   "savingPct": 35
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
    "title": "Snow Hazard Japanese Booster Pack (SV2P)",
    "url": "https://dexcompare.io/au/p/snow-hazard-sv2p-japanese-booster-pack",
    "cents": 399,
@@ -95,20 +109,6 @@
    "refCents": 600,
    "refLabel": "median store price",
    "savingPct": 34
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
-   "title": "Black Bolt Japanese Booster Pack (SV11B)",
-   "url": "https://dexcompare.io/au/p/black-bolt-sv11b-japanese-booster-pack",
-   "cents": 1000,
-   "currency": "AUD",
-   "store": "Hightide Tabletop Gaming",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/636736_in_1000x1000.jpg",
-   "refCents": 1500,
-   "refLabel": "median store price",
-   "savingPct": 33
   },
   {
    "kind": "deal",
