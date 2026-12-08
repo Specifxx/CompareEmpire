@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { HolidayStrip } from "@/components/HolidayStrip";
 import { SideAds } from "@/components/SideAds";
 import { GutterAds } from "@/components/GutterAds";
+import { RailTilesProvider } from "@/components/RailTiles";
 import { AD_HEAVY } from "@/lib/ad-heavy";
 import { HeavyPopups } from "@/components/heavy/HeavyAds";
 import { regionOrNotFound } from "@/lib/regions";
@@ -43,6 +44,8 @@ export default async function RegionLayout({ children, params }: { children: Rea
       {/* ONE navigation since 2026-11-13 (owner: "we're making things too complicated"): the header. The sidebar that repeated its
           menus down the left of every desktop page is gone; the page is one centred column. */}
       <main id="main" className="relative min-w-0 flex-1">
+        {/* The rails' tiles reach the phone TCGplayer strip that InlineAds draws under 1440px (owner, 2026-12-08). */}
+        <RailTilesProvider tiles={rail}>
         {/* The heavy test's banner pair at the TOP of every page is gone (owner, 2026-11-23 UX review, P0 6: about 200px of header
             before the title; ads below content). The pair stays below the content, as on every site. */}
         {children}
@@ -56,6 +59,7 @@ export default async function RegionLayout({ children, params }: { children: Rea
         <GutterAds region={r.region} tiles={rail} sides={AD_HEAVY ? "both" : "right"} />
         {/* Advertisers' box (owner, 2026-12-07): approved company ads, drawn in the browser; nothing while there are none. */}
         <SponsorAds site="dex" />
+        </RailTilesProvider>
       </main>
       <Footer region={r.region} listed={listed} />
       {/* Narrow screens only, drawn in the browser after a scroll: the phone dock (components/SideAds.tsx, AdDock.tsx). The side rails are gone

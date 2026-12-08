@@ -114,6 +114,7 @@ export const PLACEMENTS = [
   // wide window (from 1440px).
   "gutter-ebay",
   "gutter-tcg",
+  "phone-tcg", // the phone TCGplayer strip (components/InlineAds.tsx PhoneTcgAds, owner 2026-12-08): the rails' sealed picks under 1440px
   "tcgplayer-bf-mode", // the one-day Black Friday bar under the header (lib/bf-mode.ts, owner 2026-11-27)
   "tcgplayer-sale-popup", // TCGplayer's sale card, once a visit while its sale runs (components/TcgSalePopup.tsx, owner 2026-11-27)
   "tcgplayer-offer-bar", // the offer calendar bar's TCGplayer link, after the sale (components/BfModeBar.tsx, lib/offer-calendar.ts, owner 2026-11-28)
