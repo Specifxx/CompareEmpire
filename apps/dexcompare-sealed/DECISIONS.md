@@ -2301,3 +2301,14 @@ no pages of ours. It sat only on set pages (2,992 views in 28 days); product pag
 the set's five dearest cards, "The cards worth pulling from <set>", below the price table, under the placements
 `product-chase-tcgplayer` and `product-chase-ebay`, with a link to the set page's full table. No new URL, no sitemap change.
 Read the two placements' clicks on 21 Dec. Revisit card pages only after the core update settles and MTG's 15 Jan read.
+
+## 2026-12-08: TCGplayer side rails: most popular sealed product first, at the top of both sides
+
+Owner, 8 Dec: "for the TCGplayer banner ads … all be sealed products instead of cards … most popular first at the top for both
+sides." DexCompare's rails were already sealed, but in newest-set order with the first six held back for the (switched-off)
+banners. They now read `railTcgplayerTiles` (`lib/data.ts`): in-stock TCGplayer offers for products with a photo in the twenty
+newest sets, one per product, ordered by `rankItems` (each product's /p/ pages' views and buy clicks from data/demand.json, times
+what a click can earn) with exploration off; the (site) pages get them as `rail` from `/api/ad-tiles`. The tiles are dealt
+alternately (`splitSides`): first top left, second top right, five a side; a right rail alone takes them in order. Placement
+`gutter-tcg`, the tiny Ad label and the width gate are unchanged; the banner, dock, pop-up and strip tiles (`tcgplayerTiles`) are
+untouched. Three tests already failing on main (region page render, a committed table's format, an empty alt text) are unrelated.

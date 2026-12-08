@@ -1,6 +1,6 @@
 import { SponsorAds } from "@/components/advertise/SponsorAds";
 import { LayoutInlineAds } from "@/components/InlineAds";
-import { listedSetCodes, tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
+import { listedSetCodes, railTcgplayerTiles, tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { HolidayStrip } from "@/components/HolidayStrip";
@@ -31,7 +31,11 @@ export default async function RegionLayout({ children, params }: { children: Rea
   // The pre-footer TCGplayer strip's products: read at request time (pages are force-dynamic), never at build; a failure shows none.
   // The sets with a product here, so the menus and footer never link a set page that would 404 (lib/release.ts menuSets); a
   // failed read links every set, as before.
-  const [tcg, listed] = await Promise.all([tcgplayerTiles().catch((): TcgplayerTile[] => []), listedSetCodes(r.market).catch(() => null)]);
+  const [tcg, rail, listed] = await Promise.all([
+    tcgplayerTiles().catch((): TcgplayerTile[] => []),
+    railTcgplayerTiles().catch((): TcgplayerTile[] => []),
+    listedSetCodes(r.market).catch(() => null),
+  ]);
   return (
     <>
       <Header region={r.region} listed={listed} />
@@ -49,7 +53,7 @@ export default async function RegionLayout({ children, params }: { children: Rea
           <LayoutInlineAds region={r.region} tiles={tcg} />
         </div>
         {/* The gutter ads (owner, 2026-11-25): a labelled eBay and TCGplayer column in each empty side of a wide window, from 1440px. */}
-        <GutterAds region={r.region} tiles={tcg} sides={AD_HEAVY ? "both" : "right"} />
+        <GutterAds region={r.region} tiles={rail} sides={AD_HEAVY ? "both" : "right"} />
         {/* Advertisers' box (owner, 2026-12-07): approved company ads, drawn in the browser; nothing while there are none. */}
         <SponsorAds site="dex" />
       </main>

@@ -1,4 +1,4 @@
-import { tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
+import { railTcgplayerTiles, tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
 
 // GET /api/ad-tiles: the TCGplayer products the ad columns, banners, dock and pop-up draw on the pages that sit under the (site) layout
 // (components/SiteAds.tsx). That layout is prerendered at build and must not read the database, so the browser asks here instead; a
@@ -7,6 +7,7 @@ import { tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const tiles = await tcgplayerTiles().catch((): TcgplayerTile[] => []);
-  return Response.json({ tiles }, { headers: { "Cache-Control": "public, s-maxage=21600, stale-while-revalidate=86400" } });
+  // `rail`: the side rails' own, most popular first (owner, 2026-12-08; lib/data.ts railTcgplayerTiles).
+  const [tiles, rail] = await Promise.all([tcgplayerTiles().catch((): TcgplayerTile[] => []), railTcgplayerTiles().catch((): TcgplayerTile[] => [])]);
+  return Response.json({ tiles, rail }, { headers: { "Cache-Control": "public, s-maxage=21600, stale-while-revalidate=86400" } });
 }
