@@ -263,11 +263,11 @@ function PhoneTcgAds({ region, tiles, className = "" }: { region: Region; tiles:
             TCG<span className="text-[#1f6fe5]">player</span>
           </span>
         }
-        headline="Popular sealed Pokémon"
-        sub={us ? "Most popular first · in stock on TCGplayer" : "Most popular first · prices in US$"}
+        headline="Popular sealed"
+        sub={us ? "Most popular first" : "Most popular · US$"}
         cta={
           <OutboundLink href={search} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={PHONE} className="btn-soft shrink-0 px-3 py-1.5 text-xs sm:px-4 sm:text-sm">
-            Shop TCGplayer →
+            Shop →
           </OutboundLink>
         }
       >
