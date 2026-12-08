@@ -2312,3 +2312,9 @@ what a click can earn) with exploration off; the (site) pages get them as `rail`
 alternately (`splitSides`): first top left, second top right, five a side; a right rail alone takes them in order. Placement
 `gutter-tcg`, the tiny Ad label and the width gate are unchanged; the banner, dock, pop-up and strip tiles (`tcgplayerTiles`) are
 untouched. Three tests already failing on main (region page render, a committed table's format, an empty alt text) are unrelated.
+
+## 2026-12-08: TCGplayer side rails rank by strict popularity
+
+Follow-up to the entry above (owner: "most popular first"): the rails' order is now page views + buy clicks × CLICK_WEIGHT from
+data/demand.json, highest first. The home-rank value (price, stock, newness) only breaks ties and orders products nobody has viewed
+yet, so a dear or new product no longer jumps a more viewed one.

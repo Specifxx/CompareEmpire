@@ -19,3 +19,9 @@ test("the rails read sealed TCGplayer tiles ranked by demand, not newest-set ord
   assert.match(read("src/components/SiteAds.tsx"), /<SoftGutterAds tiles=\{rail\} sides=/);
   assert.match(read("src/app/(site)/page.tsx"), /<SoftGutterAds tiles=\{gutterTiles\} sides=/);
 });
+
+test("strict popularity: views and buy clicks only, the value order breaks ties (owner, 2026-12-08)", () => {
+  const s = readFileSync("src/lib/data.ts", "utf8");
+  assert.match(s, /views \+ clicks \* CLICK_WEIGHT/);
+  assert.match(s, /\.sort\(\(a, b\) => b\.p - a\.p\)/);
+});

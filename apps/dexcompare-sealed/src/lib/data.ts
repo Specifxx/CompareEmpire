@@ -12,7 +12,7 @@ import type { Market } from "./regions";
 import { publicRowsBy } from "./public-data/store";
 import { routeRaw } from "./public-data/route";
 import { HOME_DEMAND, rankCards } from "./home-demand";
-import { rankItems } from "./home-rank";
+import { CLICK_WEIGHT, demandOf, rankItems, type RankFacts } from "./home-rank";
 
 export interface ProductCardData {
   slug: string;
@@ -635,12 +635,17 @@ export async function railTcgplayerTiles(take = 10): Promise<TcgplayerTile[]> {
     if (!held || r.priceCents < held.priceCents) one.set(r.product.slug, r);
   }
   const release = (code: string | null) => (code ? SET_BY_CODE.get(code)?.releaseDate ?? jaSetOf(code)?.releaseDate ?? null : null);
-  return rankItems(
-    [...one.values()],
-    (r) => ({ pathSuffix: `/p/${r.product.slug}`, clickKey: r.product.slug, priceCents: r.priceCents, marketplace: true, paidRows: 1, releaseDate: release(r.product.setCode) }),
-    HOME_DEMAND,
-    { explore: false },
-  )
+  const facts = (r: (typeof rows)[number]): RankFacts => ({ pathSuffix: `/p/${r.product.slug}`, clickKey: r.product.slug, priceCents: r.priceCents, marketplace: true, paidRows: 1, releaseDate: release(r.product.setCode) });
+  // Strict popularity (owner, 2026-12-08: "most popular first"): views + buy clicks × CLICK_WEIGHT, highest first; the value order
+  // (price, newness) only breaks ties and orders products nobody has viewed yet. A stable sort keeps it.
+  const pop = (r: (typeof rows)[number]) => {
+    const [views, clicks] = demandOf(facts(r), HOME_DEMAND);
+    return views + clicks * CLICK_WEIGHT;
+  };
+  return rankItems([...one.values()], facts, HOME_DEMAND, { explore: false })
+    .map((r) => ({ r, p: pop(r) }))
+    .sort((a, b) => b.p - a.p)
+    .map(({ r }) => r)
     .slice(0, take)
     .map((r) => ({ slug: r.product.slug, name: r.product.name, imageUrl: r.product.imageUrl!, priceCents: r.priceCents, url: r.url }));
 }
