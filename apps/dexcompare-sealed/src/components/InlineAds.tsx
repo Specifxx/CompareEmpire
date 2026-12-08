@@ -8,6 +8,8 @@ import { money } from "@/lib/format";
 import { thumb } from "@/lib/images";
 import type { Region } from "@/lib/regions";
 import { OutboundLink } from "./OutboundLink";
+import { GUTTER_MIN } from "./GutterAds";
+import { useRailTiles } from "./RailTiles";
 import { interleave } from "./AdDock";
 import { useSoftRegion } from "./RegionSuggest";
 
@@ -147,7 +149,7 @@ export const INLINE_ADS_ON = false;
 type InlineProps = { region: Region; tiles: TcgplayerTile[]; className?: string; ebayPlacement?: Placement; tcgPlacement?: Placement };
 
 export function InlineAds(props: InlineProps) {
-  if (!INLINE_ADS_ON && !String(props.ebayPlacement ?? "").startsWith("heavy")) return null;
+  if (!INLINE_ADS_ON && !String(props.ebayPlacement ?? "").startsWith("heavy")) return PHONE_TCG_ON ? <PhoneTcgAds region={props.region} tiles={props.tiles} className={props.className} /> : null;
   return <InlineAdsOn {...props} />;
 }
 
@@ -199,6 +201,82 @@ function InlineAdsOn({ region, tiles, className = "", ebayPlacement = EBAY, tcgP
           )}
         </Banner>
       </div>
+      <p className="mt-2 h-[15px] text-[11px] leading-[15px] text-muted">
+        Ad. {AFFILIATE_NOTE_SHORT}
+        {!us && " TCGplayer prices are in US$."}
+      </p>
+    </div>
+  );
+}
+
+// The phone TCGplayer strip (owner, 2026-12-08: "TCGplayer earnings have dropped … the ads aren't showing on mobile phone"). The side
+// rails (GutterAds) need GUTTER_MIN px, so phones, tablets and small laptops saw no TCGplayer ad block at all once the banners went off on
+// 2026-12-03. Under that width, the banners' own mount points (below the page's content, never above it) draw ONE TCGplayer banner:
+//
+//   • SEALED products on TCGplayer, most popular first: the rails' own tiles (`railTcgplayerTiles`, handed down by RailTilesProvider),
+//     else the mount's own tiles where no provider sits above; up to PHONE_TCG_MAX, scrolling sideways, and a "Shop TCGplayer" button.
+//   • Small "Ad" pill; rel sponsored through OutboundLink, placement `phone-tcg`, so its clicks read on their own (read 22 Dec).
+//   • Not a pop-up, never pinned to the screen, no prompt. The server HTML holds an empty box of its exact height, hidden from GUTTER_MIN up by CSS, so
+//     nothing moves (CLS 0) and wide windows (which have the rails) never draw it. TCGplayer only, no other marketplace.
+export const PHONE_TCG_ON = true;
+export const PHONE_TCG_MAX = 8;
+const PHONE: Placement = "phone-tcg";
+/** Hidden where the rails show: the same width as GUTTER_MIN (a literal, so Tailwind's scanner sees the class; tests pin them equal). */
+export const PHONE_TCG_HIDE = "min-[1440px]:hidden";
+export const PHONE_TCG_UNTIL = GUTTER_MIN;
+
+/** The strip's tiles: the given sealed tiles in their order (most popular first), up to PHONE_TCG_MAX, placement phone-tcg; none under two. Pure. */
+export function phoneTcgTiles(tiles: TcgplayerTile[], region: Region): Tile[] {
+  if (tiles.length < 2) return [];
+  const us = region === "us";
+  return tiles.slice(0, PHONE_TCG_MAX).map((t) => ({
+    key: `p${t.slug}`,
+    href: tcgplayerAffiliateUrl(t.url, region, PHONE),
+    img: thumb(t.imageUrl, 400) ?? t.imageUrl,
+    title: t.name,
+    price: us ? money(t.priceCents, "US") : `US${money(t.priceCents, "US")}`,
+  }));
+}
+
+function PhoneTcgAds({ region, tiles, className = "" }: { region: Region; tiles: TcgplayerTile[]; className?: string }) {
+  const rail = useRailTiles();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const items = phoneTcgTiles(rail && rail.length >= 2 ? rail : tiles, region);
+  if (!mounted) {
+    return (
+      <div data-inline-ad aria-hidden="true" className={`${className} ${PHONE_TCG_HIDE}`}>
+        <div className="h-[286px] sm:h-[300px]" />
+        <div className="h-[15px]" />
+      </div>
+    );
+  }
+  if (items.length === 0) return null;
+  const us = region === "us";
+  const search = tcgplayerSearchUrl("", region, PHONE);
+  return (
+    <div data-inline-ad data-ad={PHONE} className={`${className} ${PHONE_TCG_HIDE}`}>
+      <Banner
+        label="Ad: popular sealed on TCGplayer"
+        brand={
+          <span className="shrink-0 text-lg font-black leading-none tracking-tight sm:text-xl" aria-label="TCGplayer">
+            TCG<span className="text-[#1f6fe5]">player</span>
+          </span>
+        }
+        headline="Popular sealed Pokémon"
+        sub={us ? "Most popular first · in stock on TCGplayer" : "Most popular first · prices in US$"}
+        cta={
+          <OutboundLink href={search} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={PHONE} className="btn-soft shrink-0 px-3 py-1.5 text-xs sm:px-4 sm:text-sm">
+            Shop TCGplayer →
+          </OutboundLink>
+        }
+      >
+        <ul role="list" className={ROW}>
+          {items.map((t, i) => (
+            <TileLink key={t.key} t={t} kind="tcg" region={region} placement={PHONE} eager={i < 3} />
+          ))}
+        </ul>
+      </Banner>
       <p className="mt-2 h-[15px] text-[11px] leading-[15px] text-muted">
         Ad. {AFFILIATE_NOTE_SHORT}
         {!us && " TCGplayer prices are in US$."}

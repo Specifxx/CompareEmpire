@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation";
 import type { TcgplayerTile } from "@/lib/data";
 import { SoftGutterAds } from "./GutterAds";
 import { SoftInlineAds } from "./InlineAds";
+import { RailTilesProvider } from "./RailTiles";
 import { SoftSideAds } from "./SideAds";
 import { SoftHeavyPopups } from "./heavy/HeavyAds";
 import { AD_HEAVY } from "@/lib/ad-heavy";
@@ -39,7 +40,9 @@ export function SiteAdsBelow() {
   return (
     <>
       <div className="page">
-        <SoftInlineAds tiles={tiles} className="mb-6 mt-8" />
+        <RailTilesProvider tiles={rail}>
+          <SoftInlineAds tiles={tiles} className="mb-6 mt-8" />
+        </RailTilesProvider>
       </div>
       {/* Inside <main> (relative), as on the region pages: the gutter columns are positioned against it. */}
       <SoftGutterAds tiles={rail} sides={AD_HEAVY ? "both" : "right"} />

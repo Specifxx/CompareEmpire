@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SignInSlides } from "@/components/account/SignInSlides";
+import { RailTilesProvider } from "@/components/RailTiles";
 import { GiveawayHomeBanner } from "@/components/giveaway/GiveawayHomeBanner";
 import { Icon } from "@/components/Icon";
 import { SoftSideAds } from "@/components/SideAds";
@@ -140,7 +141,9 @@ export default async function Landing() {
       {/* The two ad banners mid-page (owner, 2026-11-25: "why are the display ads at the very bottom of the site?"): after the products
           the visitor came for, before the reading matter and the FAQ; never under the hero. Browser only, height reserved; labelled Ad. */}
       <div className="page mb-16">
-        <SoftInlineAds tiles={railTiles} />
+        <RailTilesProvider tiles={gutterTiles}>
+          <SoftInlineAds tiles={railTiles} />
+        </RailTilesProvider>
       </div>
 
       <PopularPages />
