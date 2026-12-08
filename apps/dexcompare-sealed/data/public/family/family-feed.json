@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-08T07:35:32.736Z",
+ "generatedAt": "2026-12-08T14:25:18.967Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -36,9 +36,9 @@
    "currency": "AUD",
    "store": "Grand J Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 7250,
+   "refCents": 7000,
    "refLabel": "median store price",
-   "savingPct": 45
+   "savingPct": 43
   },
   {
    "kind": "deal",
@@ -296,20 +296,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
-   "title": "30th Celebration Ultra-Premium Collection (Day)",
-   "url": "https://dexcompare.io/uk/p/30th-celebration-ultra-premium-collection-day",
-   "cents": 16999,
-   "currency": "GBP",
-   "store": "TCG Group",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704190_in_1000x1000.jpg",
-   "refCents": 33500,
-   "refLabel": "median store price",
-   "savingPct": 49
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
    "title": "30th Celebration - 2-Pack Blister",
    "url": "https://dexcompare.io/uk/p/30th-celebration-2-pack-blister",
    "cents": 999,
@@ -317,6 +303,20 @@
    "store": "JustPlay",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/704148_in_1000x1000.jpg",
    "refCents": 1895,
+   "refLabel": "median store price",
+   "savingPct": 47
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
+   "title": "30th Celebration Ultra-Premium Collection (Day)",
+   "url": "https://dexcompare.io/uk/p/30th-celebration-ultra-premium-collection-day",
+   "cents": 16999,
+   "currency": "GBP",
+   "store": "TCG Group",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704190_in_1000x1000.jpg",
+   "refCents": 31999,
    "refLabel": "median store price",
    "savingPct": 47
   },
@@ -578,13 +578,13 @@
    "region": "SG",
    "title": "First Partner Illustration Collection (Series 2)",
    "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
-   "cents": 3200,
+   "cents": 3150,
    "currency": "SGD",
    "store": "TEFUDA",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
    "refCents": 4500,
    "refLabel": "median store price",
-   "savingPct": 29
+   "savingPct": 30
   },
   {
    "kind": "deal",
