@@ -7,7 +7,7 @@ import { SoftInlineAds } from "@/components/InlineAds";
 import { SoftGutterAds } from "@/components/GutterAds";
 import { AD_HEAVY } from "@/lib/ad-heavy";
 import { FEATURE_MIN_USD_CENTS } from "@/lib/feature-floor";
-import { tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
+import { railTcgplayerTiles, tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
 import { HomeRegionGrid } from "@/components/HomeRegionGrid";
 import { RegionChips } from "@/components/RegionChips";
 import { regionPicks } from "@/lib/picks";
@@ -65,7 +65,10 @@ const HERO_LINKS: Way[] = [
 
 export default async function Landing() {
   // The phone dock's TCGplayer tiles, as on the region pages (this page is force-dynamic: read per request, never at build).
-  const railTiles = await tcgplayerTiles({ minCents: FEATURE_MIN_USD_CENTS }).catch((): TcgplayerTile[] => []);
+  const [railTiles, gutterTiles] = await Promise.all([
+    tcgplayerTiles({ minCents: FEATURE_MIN_USD_CENTS }).catch((): TcgplayerTile[] => []),
+    railTcgplayerTiles().catch((): TcgplayerTile[] => []),
+  ]);
   // The default region's ten, from the public data files: the server HTML is already filled. A failed read renders the page without them.
   const picks = await regionPicks(X_DEFAULT_REGION).catch((e) => {
     console.error("[landing] data read failed", e);
@@ -159,7 +162,7 @@ export default async function Landing() {
           that shared the file were removed 2026-11-13; owner 2026-11-06: "the home page must have this as well"). */}
       <SoftSideAds tiles={railTiles} />
       {/* The gutter ads (owner, 2026-11-25): a labelled column in each empty side of a wide window, from 1440px. */}
-      <SoftGutterAds tiles={railTiles} sides={AD_HEAVY ? "both" : "right"} />
+      <SoftGutterAds tiles={gutterTiles} sides={AD_HEAVY ? "both" : "right"} />
     </div>
   );
 }

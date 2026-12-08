@@ -13,14 +13,18 @@ import { SoftSideAds } from "./SideAds";
 import { SoftHeavyPopups } from "./heavy/HeavyAds";
 import { AD_HEAVY } from "@/lib/ad-heavy";
 
-/** The TCGplayer tiles, asked of /api/ad-tiles once per page load (the CDN keeps the answer six hours); none until they arrive. */
-function useAdTiles(): TcgplayerTile[] {
-  const [tiles, setTiles] = useState<TcgplayerTile[]>([]);
+/** The TCGplayer tiles (and the side rails' own, most popular first), asked of /api/ad-tiles once per page load (the CDN keeps the answer
+ * six hours); none until they arrive. */
+type AdTiles = { tiles: TcgplayerTile[]; rail: TcgplayerTile[] };
+const NONE: AdTiles = { tiles: [], rail: [] };
+
+function useAdTiles(): AdTiles {
+  const [tiles, setTiles] = useState<AdTiles>(NONE);
   useEffect(() => {
     let live = true;
     fetch("/api/ad-tiles")
-      .then((r) => (r.ok ? r.json() : { tiles: [] }))
-      .then((j: { tiles?: TcgplayerTile[] }) => live && setTiles(Array.isArray(j.tiles) ? j.tiles : []))
+      .then((r) => (r.ok ? r.json() : NONE))
+      .then((j: { tiles?: TcgplayerTile[]; rail?: TcgplayerTile[] }) => live && setTiles({ tiles: Array.isArray(j.tiles) ? j.tiles : [], rail: Array.isArray(j.rail) ? j.rail : [] }))
       .catch(() => {});
     return () => {
       live = false;
@@ -30,7 +34,7 @@ function useAdTiles(): TcgplayerTile[] {
 }
 
 export function SiteAdsBelow() {
-  const tiles = useAdTiles();
+  const { tiles, rail } = useAdTiles();
   if (usePathname() === "/") return null;
   return (
     <>
@@ -38,13 +42,13 @@ export function SiteAdsBelow() {
         <SoftInlineAds tiles={tiles} className="mb-6 mt-8" />
       </div>
       {/* Inside <main> (relative), as on the region pages: the gutter columns are positioned against it. */}
-      <SoftGutterAds tiles={tiles} sides={AD_HEAVY ? "both" : "right"} />
+      <SoftGutterAds tiles={rail} sides={AD_HEAVY ? "both" : "right"} />
     </>
   );
 }
 
 export function SiteAdsFixed() {
-  const tiles = useAdTiles();
+  const { tiles } = useAdTiles();
   const home = usePathname() === "/";
   return (
     <>

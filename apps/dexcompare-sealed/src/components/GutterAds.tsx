@@ -26,21 +26,25 @@ export const GUTTER_MIN = 1440;
 export const GUTTER_TILES = 10;
 /** Tiles per side. */
 export const PER_SIDE = 5;
-/** The banners show the first six of each side (InlineAds INLINE_MAX); the rails start after them when enough are left. */
-const SKIP = 6;
 const TCG: Placement = "gutter-tcg";
 
 type Tile = { key: string; href: string; img: string; title: string; price: string };
 
-/** The tiles after the banner's own, so a page never shows the same product twice side by side; all of them when too few are left. */
-export function pastBanner<T>(tiles: T[]): T[] {
-  const rest = tiles.slice(SKIP);
-  return (rest.length >= GUTTER_TILES / 2 ? rest : tiles).slice(0, GUTTER_TILES);
-}
 
-/** Left then right, PER_SIDE each; a side with too few tiles keeps what it has. Pure. */
-export function splitSides<T>(tiles: T[]): { left: T[]; right: T[] } {
-  return { left: tiles.slice(0, PER_SIDE), right: tiles.slice(PER_SIDE, PER_SIDE * 2) };
+/**
+ * Most popular first at the top of BOTH rails (owner, 2026-12-08): the tiles come ranked (lib/data.ts `railTcgplayerTiles`) and are
+ * dealt alternately, the best top left, the second top right, the third second left, and so on, up to PER_SIDE each; with the right
+ * rail alone, it takes them in order. The banners are off, so no tile is held back for them. Pure.
+ */
+export function splitSides<T>(tiles: T[], sides: "both" | "right" = "both"): { left: T[]; right: T[] } {
+  if (sides === "right") return { left: [], right: tiles.slice(0, PER_SIDE) };
+  const left: T[] = [];
+  const right: T[] = [];
+  tiles.forEach((t, i) => {
+    const side = i % 2 === 0 ? left : right;
+    if (side.length < PER_SIDE) side.push(t);
+  });
+  return { left, right };
 }
 
 function useWide(): boolean {
@@ -67,7 +71,7 @@ export function GutterAds(props: { region: Region; tiles: TcgplayerTile[]; sides
 function GutterAdsOn({ region, tiles, sides = "both" }: { region: Region; tiles: TcgplayerTile[]; sides?: "both" | "right" }) {
   const wide = useWide();
   if (!wide) return null;
-  const { left, right } = splitSides(pastBanner(tiles));
+  const { left, right } = splitSides(tiles.slice(0, GUTTER_TILES), sides);
   return (
     <>
       {sides === "both" && left.length >= PER_SIDE && <Rail side="left" tiles={toItems(left, region)} />}
