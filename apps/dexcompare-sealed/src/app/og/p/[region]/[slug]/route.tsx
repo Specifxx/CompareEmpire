@@ -16,6 +16,7 @@ import { drawablePhoto } from "@/lib/images";
 export const dynamic = "force-dynamic";
 
 const CDN = "public, s-maxage=86400, stale-while-revalidate=86400";
+const MISSED = "public, s-maxage=60";
 
 export async function GET(_req: Request, { params }: { params: { region: string; slug: string } }) {
   const r = isRegion(params.region) ? REGIONS[params.region] : null;
@@ -40,7 +41,7 @@ export async function GET(_req: Request, { params }: { params: { region: string;
             : stores
               ? `${stores} ${r.adjective} ${stores === 1 ? "store" : "stores"} in stock`
               : `${r.adjective} stores compared daily`,
-          chips: cheapest ? ["In stock, checked daily", `Prices in ${r.currency}`] : [`Prices in ${r.currency}`],
+          chips: cheapest ? ["Checked daily", `Prices in ${r.currency}`] : [`Prices in ${r.currency}`],
         })
       : r && p && gap && open.length >= STATS_MIN_STORES
       ? statsCard({
@@ -63,8 +64,11 @@ export async function GET(_req: Request, { params }: { params: { region: string;
           chips: [`Prices in ${r.currency}`, "In stock, checked daily"],
         })
       : ogCard({ lines: [["Compare Pokémon", false], ["sealed prices", true]], sub: "Booster boxes, Elite Trainer Boxes, bundles and more", chips: [] });
-  res.headers.set("Cache-Control", "public, max-age=3600");
-  res.headers.set("CDN-Cache-Control", CDN);
-  res.headers.set("Vercel-CDN-Cache-Control", CDN);
+  // A photo we wanted and could not fetch (a timeout, a 403) draws a card without it: held one minute, never a day, so the next
+  // fetch (Reddit's crawler freezes the first thumbnail it gets) tries the photo again.
+  const missed = !!p && drawablePhoto(p.imageUrl) && !photo;
+  res.headers.set("Cache-Control", missed ? "public, max-age=60" : "public, max-age=3600");
+  res.headers.set("CDN-Cache-Control", missed ? MISSED : CDN);
+  res.headers.set("Vercel-CDN-Cache-Control", missed ? MISSED : CDN);
   return res;
 }
