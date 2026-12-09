@@ -1,0 +1,22 @@
+name: Check workflow files
+
+# A workflow file GitHub cannot read runs no job and silently stops its schedule (2026-12-09: a duplicate env key in
+# dexcompare-ebay-import.yml failed two runs and held DexCompare's eBay import until it was fixed). This catches it on the PR.
+on:
+  pull_request:
+    paths: [".github/workflows/**", "scripts/check-workflows.py"]
+  push:
+    branches: [main]
+    paths: [".github/workflows/**", "scripts/check-workflows.py"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --quiet pyyaml
+      - run: python3 -I scripts/check-workflows.py

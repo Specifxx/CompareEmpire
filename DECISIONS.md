@@ -857,3 +857,13 @@ and accessories), linked on the page. "Style may vary", pairs and cases are left
 boxes are still among the most-clicked and only had a chase-card guide each, so each gets the shared box-price shape
 (`set-booster-box-price.tsx`); Perfect Order is set beside Phantasmal Flames because Ascended Heroes, the set before it, has no booster box.
 No pull rates, values or forecasts, as every Dex guide.
+
+## 2026-12-09 — Workflow files are checked before they merge
+
+Bill saw "DexCompare import failed twice in a row". The cause: #523 merged `dexcompare-ebay-import.yml` with a duplicate `env`
+key, so GitHub could not read the file and both push runs failed with no job (08:50 and 08:54 UTC); #524 fixed the file. No
+scheduled eBay run fired again that day (GitHub starts them 8-12 h late), so at 21:17 the freshness check found eBay rows 16 h
+old, went red and started the import itself; that run spent 720 calls on the 4,800 cap with no eBay error and published live
+at 21:21. The sealed import never failed. To stop a bad workflow file merging again, `check-workflows.yml` runs
+`scripts/check-workflows.py` (every workflow must be valid YAML with no repeated key and a `jobs:` block) on any PR or push
+that touches `.github/workflows/`.
