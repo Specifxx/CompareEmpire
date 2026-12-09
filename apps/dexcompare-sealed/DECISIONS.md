@@ -2345,3 +2345,29 @@ labelled box under this product's price table (`components/advertise/StoreSpotli
 for visitors in the store's own market and only where that store has the product in stock here. It links to that store's row,
 tagged utm_medium=spotlight, says "Ad", and never enters the table, the best price or the order. US$49 per four weeks for Dex,
 MTG and OP together; paid on RiftCompare (card held at Stripe Checkout, charged on the owner's approval).
+
+## 2026-12-09: Long price lists: the cheapest ten, then the tools
+
+Owner, 9 Dec: "some items have 100+ price rows … optimise and allow users to filter whilst keeping our eBay, Amazon and TCGplayer ones
+visible". This reverses the 2026-10-24 "all rows visible" call for long tables only.
+
+Measured first (data/public/offers.json and data/demand.json, 28 days to 9 Dec): 88% of buy clicks and 98% of product-page views were on
+products with 50 or more store rows in a market; 355 product-markets had 50+ rows, 49 had 100+ (Pitch Black Booster Box US: 133 rows,
+a 9,300px table on a desktop, a 632 KB page). The quick view, capped at 10 rows since 17 Nov, took 6,068 buy clicks against the full
+table's ~3,150 (product-table + listings-offer-row + amazon-table, Vercel, 9 Nov-9 Dec). The 2026-11-16 rows test (rt1) stopped
+logging on 27 Nov (its prop was no longer passed); its one week (109 rt_seen) settled nothing, so it is retired with its code.
+
+What ships (`lib/row-filter.ts`, `components/RowFilter.tsx`, EbayStrip.tsx OfferRowsWithEbay, product page only):
+- eBay, TCGplayer and Amazon stay pinned at the top, never filtered or folded, with their order, tags and Best price rules unchanged.
+- From 13 store rows (`FOLD_FROM`) the table shows the cheapest ten stores you can buy from (`TOP_STORES`) in the visitor's ranking
+  (Price or Price + shipping), then "Show all N in-stock stores"; sold-out and not-checked stores are a further tap. Shorter tables are
+  drawn whole, as before. The quick view keeps its own 10-row cap.
+- A tools bar between the pinned rows and the stores: "Find a store (N)" (name or host, accents and punctuation ignored), In stock (on
+  by default), Free shipping (only where a store's checkout measured free shipping), and a count line "77 in stock · $159 to $250".
+  A search or the free-shipping chip shows every match. The chips are remembered (localStorage `rowfilter1`), the search is not.
+- The server HTML holds the pinned rows and the cheapest ten; the rest is drawn in the browser from the same row data (no extra request).
+  The count line states the Product markup's offerCount, lowPrice and highPrice, so they stay on the page (`tests/jsonld.test.ts`).
+- Rows past FULL_ROWS stay lean in the data, but a row is full when it is in the first FULL_ROWS by price OR by price + shipping, so
+  the visible ten are full rows in either ranking.
+- One `rows_tool` event a visit per tool (a = all | find | stock | free | closed) to read whether people use them.
+- `tableShape` counts the folded table for the ad plan; on long pages the pre-footer strip may now drop for density.
