@@ -54,3 +54,9 @@ export function shrinkImage(url: string, width = 300): string {
     return url;
   }
 }
+
+/** A photo the share card can draw (satori reads PNG and JPEG only): TCGplayer's renditions, or a file named .jpg, .jpeg or .png. */
+export function drawablePhoto(url: string | null | undefined): boolean {
+  if (!url) return false;
+  return /tcgplayer-cdn\.tcgplayer\.com\/product\//.test(url) || /\.(jpe?g|png)(\?|$)/i.test(url);
+}
