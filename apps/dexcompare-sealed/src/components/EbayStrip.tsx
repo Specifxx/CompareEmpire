@@ -31,8 +31,8 @@ import { EbayMark } from "./EbayMark";
 import { Icon } from "./Icon";
 import { OutboundLink } from "./OutboundLink";
 import { SITE_NAME } from "@/lib/site";
-import { RowsTestContext, rtMore, useRowsTestVisit } from "@/lib/rows-test-client";
-import { rtEligible, rtVisible } from "@/lib/rows-test";
+import { applyFilter, folds, openRange } from "@/lib/row-filter";
+import { RowFold, RowTools, useAnchor, useRowFilter } from "./RowFilter";
 
 // The eBay listing strips: real listings from eBay's Browse API as image banners (the look of Rift Compare's
 // "Chase cards on eBay" strip), read from OUR database: a daily GitHub Actions import stores them, the route
@@ -718,7 +718,7 @@ export function useEbayPick({ region, slug, floor, packs, placement }: { region:
 
 // The price table's split into visible rows and collapsed groups, and its store rows (imported here, beside the two functions that use
 // them; OfferTable.tsx imports this module too, which is fine: neither uses the other while the modules load).
-import { EBAY_CAN_BE_BEST, EBAY_ROW_KEY, moreClosedLabel, moreOpenLabel, splitRows } from "@/lib/ebay-offer-row";
+import { EBAY_CAN_BE_BEST, EBAY_ROW_KEY } from "@/lib/ebay-offer-row";
 import { ROW_ACTIONS, ROW_BUTTON_LINK, ROW_GRID, StoreRow, useRankedRows, type StoreRowData } from "./OfferRows";
 import { bestHint } from "@/lib/best-tag";
 import { StockPill } from "./StockPill";
@@ -754,12 +754,9 @@ export function OfferRowsWithEbay({
   packs = null,
   allowBest: allowGiven = true,
   preorder = false,
-  rowsTest = false,
   maxRows,
 }: {
   rows: StoreRowData[];
-  /** The product page's rows test (lib/rows-test.ts); never the quick view. */
-  rowsTest?: boolean;
   /** The TCGplayer row, pinned third, under eBay and Amazon (owner, 2026-11-06; OfferTable builds it); null = none. */
   tcg?: StoreRowData | null;
   /** The Amazon row, pinned second, right under eBay (owner, 2026-11-06; OfferTable builds it where the region has an Amazon tag); null = none. Never the best price. */
@@ -810,47 +807,42 @@ export function OfferRowsWithEbay({
     { key: EBAY_ROW_KEY, open: true, node: ebayRow },
     ...(mktEligible && mktArm === "local" ? [...amazonSlot, ...tcgSlot] : [...tcgSlot, ...amazonSlot]),
   ];
+  // The product page's long lists (lib/row-filter.ts, owner 2026-12-09): from FOLD_FROM store rows the cheapest ten stores show under
+  // the pinned rows, with "Show all N", a store search and the In stock / Free shipping chips. The pinned rows are never filtered.
+  // The quick view (maxRows) keeps its own cap; a shorter table is drawn whole, as before.
+  const tools = maxRows == null && folds(rows.length);
+  const { filter, setFilter, expanded, setExpanded } = useRowFilter();
+  const anchor = useAnchor();
+  const view = tools ? applyFilter(rows, filter, expanded) : null;
+  const storeRows = view ? view.shown : rows;
   const slots: Slot[] = [
     ...pinSlots,
-    ...rows.map((d) => ({ key: d.key, open: d.open, node: <StoreRow key={d.key} d={marketBest ? { ...d, bestDeal: false } : d} preorder={preorder} top={top === "store" && d === store} hint={hint} /> })),
+    ...storeRows.map((d) => ({ key: d.key, open: d.open, node: <StoreRow key={d.key} d={marketBest ? { ...d, bestDeal: false } : d} preorder={preorder} top={top === "store" && d === store} hint={hint} /> })),
   ];
-  // The rows test (lib/rows-test.ts): arm b draws the pinned rows and the cheapest few stores, the rest behind "Show N more stores".
-  const rt = useRowsTestVisit(rowsTest && !preorder && rtEligible(rows.length), region);
-  const split = splitRows(slots, rtVisible(rt?.arm ?? null, slots.length - rows.length, slots.length));
-  // maxRows: the first N slots, no folded groups; the rest is on the full page.
+  // maxRows: the first N slots; the rest is on the full page.
   const capped = maxRows != null && slots.length > maxRows;
-  // The product page lists every row in the server HTML (no folded group), as it did while the marketplaces sat below: only the quick
-  // view (maxRows) is cut, and the folded groups remain for the rows test arm.
-  const flat = maxRows == null && !rowsTest;
-  const shown = capped ? slots.slice(0, maxRows) : flat ? slots : split.shown;
-  const moreOpen = capped || flat ? [] : split.moreOpen;
-  const moreClosed = capped || flat ? [] : split.moreClosed;
+  const shown = capped ? slots.slice(0, maxRows) : slots;
   const hiddenRows = capped ? slots.length - maxRows : 0;
   const list = (part: Slot[]) => part.map((r) => r.node);
-  const more = (label: string, part: Slot[]) => (
-    <details className="group/more px-4 py-1 sm:px-5" onToggle={(e) => e.currentTarget.open && rtMore(rt)}>
-      <summary className="btn-ghost min-h-11 w-full cursor-pointer list-none justify-center [&::-webkit-details-marker]:hidden">
-        <span className="group-open/more:hidden">{label}</span>
-        <span className="hidden group-open/more:inline">Show fewer</span>
-        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 transition-transform group-open/more:rotate-180 motion-reduce:transition-none">
-          <path d="m5 7.5 5 5 5-5" />
-        </svg>
-      </summary>
-      <ul className="-mx-4 -mb-1 mt-1 divide-y divide-line border-t border-line sm:-mx-5">{list(part)}</ul>
-    </details>
-  );
   return (
-    <RowsTestContext.Provider value={rt}>
     <div ref={ref}>
       {/* Keyed lists: when the store rows re-rank, React moves their nodes instead of rebuilding them (focus kept) */}
       <div className="group/offers divide-y divide-line" data-best={top ?? undefined}>
-        <ul className="divide-y divide-line">{list(shown)}</ul>
-        {moreOpen.length > 0 && more(moreOpenLabel(moreOpen, preorder), moreOpen)}
-        {moreClosed.length > 0 && more(moreClosedLabel(moreClosed.length, shown.some((r) => !r.open)), moreClosed)}
+        {view ? (
+          <>
+            <ul className="divide-y divide-line">{list(shown.slice(0, pinSlots.length))}</ul>
+            <div ref={anchor} className="scroll-mt-32">
+              <RowTools filter={filter} setFilter={setFilter} view={view} total={rows.length} preorder={preorder} range={openRange(tcg && !tcg.search && tcg.comparable !== false ? [tcg, ...given] : given)} />
+            </div>
+            {shown.length > pinSlots.length && <ul className="divide-y divide-line">{list(shown.slice(pinSlots.length))}</ul>}
+            <RowFold view={view} filter={filter} setFilter={setFilter} expanded={expanded} setExpanded={setExpanded} preorder={preorder} anchor={anchor} />
+          </>
+        ) : (
+          <ul className="divide-y divide-line">{list(shown)}</ul>
+        )}
         {hiddenRows > 0 && <p className="px-4 py-2.5 text-xs text-muted sm:px-5">{hiddenRows} more listing{hiddenRows === 1 ? "" : "s"} on the full page</p>}
       </div>
     </div>
-    </RowsTestContext.Provider>
   );
 }
 

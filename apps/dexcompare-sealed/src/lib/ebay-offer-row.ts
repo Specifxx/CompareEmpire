@@ -11,6 +11,7 @@
 // nothing be derived from it (8.1(d)): the owner chose this knowing that (DEPLOY.md, "eBay's rules, and how each is met").
 
 import { TCGPLAYER_KEY } from "./affiliate";
+import { folds, TOP_STORES } from "./row-filter";
 import type { TypeKey } from "./sealed-title";
 
 export interface PriceFloor {
@@ -174,6 +175,13 @@ export function splitRows<T extends { open: boolean }>(rows: readonly T[], visib
  */
 export function tableShape(rows: number, openRows: number, ebay = true): { visible: number; moreOpen: number; moreClosed: number; summaries: number } {
   const total = rows + (ebay ? 1 : 0);
+  // The product page's long table (lib/row-filter.ts, 2026-12-09): the eBay and TCGplayer rows, the cheapest TOP_STORES open stores, then
+  // the tools bar and the fold line (two "summaries" for the ad plan). `rows` counts TCGplayer's pinned row among the stores here.
+  if (ebay && folds(rows)) {
+    const open = Math.min(rows, openRows);
+    const visible = Math.min(total, 2 + Math.min(Math.max(open - 1, 0), TOP_STORES));
+    return { visible, moreOpen: Math.max(0, open + 1 - visible), moreClosed: Math.max(0, rows - open), summaries: 2 };
+  }
   const open = Math.min(rows, openRows) + (ebay ? 1 : 0);
   const visible = Math.min(total, VISIBLE_ROWS);
   const moreOpen = Math.max(0, open - VISIBLE_ROWS);
