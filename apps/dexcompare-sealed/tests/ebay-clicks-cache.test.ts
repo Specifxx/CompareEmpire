@@ -170,3 +170,25 @@ test("clicked first skips a product refreshed in the last two hours, and the cap
   await runImport({ db, api: h.deps, env: { EBAY_CLICKED_FIRST: "20" }, log: () => {}, clicks: new Map([["hot1", 3]]) }, { only: ["items"], concurrency: 1 });
   assert.ok(!order.some((q) => q.includes("Surging Sparks")), "an hour-old feed is fresh: not bought again");
 });
+
+test("a pulse (only items, clicked first; Fable review 2026-12-09): the clicked product first, then the uncovered ones, no fixed feed", async () => {
+  const rows = [
+    planRow("etb", "US", usd(80), { id: "hot1", name: "Surging Sparks Elite Trainer Box", slug: "hot1" }),
+    planRow("etb", "US", usd(80), { id: "cold", name: "Paldea Evolved Elite Trainer Box", slug: "cold" }),
+  ];
+  const order: string[] = [];
+  const h = harness((url) => {
+    if (url.includes("/oauth2/token")) return okToken();
+    order.push(new URL(url).searchParams.get("q") ?? "");
+    return json({ itemSummaries: [] });
+  });
+  const s = await runImport(
+    { db: fakeDb(rows), api: h.deps, env: { EBAY_CLICKED_FIRST: "40", EBAY_RUN_CAP: "60", EBAY_SWEEP_CALLS: "0" }, log: () => {}, clicks: new Map([["hot1", 3]]) },
+    { only: ["items"], concurrency: 1 },
+  );
+  assert.ok(order[0].includes("Surging Sparks"), `clicked first (got ${order[0]})`);
+  assert.ok(order.some((q) => q.includes("Paldea Evolved")), "the uncovered product is searched with what is left");
+  assert.equal(order.filter((q) => q.includes("Surging Sparks")).length, 1, "the clicked product once");
+  assert.equal(s.buckets.chase.planned + s.buckets.sealed.planned + s.buckets.types.planned + s.buckets.sets.planned, 0, "no fixed feed");
+  assert.ok(s.searches <= 60);
+});

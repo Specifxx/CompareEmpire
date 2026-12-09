@@ -31,7 +31,12 @@ name: DexCompare eBay import
 # default 2500 is this site's share (half) of a 5,000 keyset shared with the owner's other site: cap that site at 2500 too.
 # Since the sweep, a daily run spends close to the whole 2500.
 #
-# Why 08:37 UTC: it is the FIRST slot after eBay's daily call counter resets in BOTH seasons (midnight Pacific = 07:00 UTC
+# MEASURED 2026-12-08/09 (Fable review): GitHub starts these scheduled runs 8 to 12 HOURS late ("37 8" began at 20:48 UTC,
+# "37 19" at 04:17 UTC), so the slot times below are nominal: a run is not reliably the first of eBay's day and the runs are not
+# six hours apart. Nothing depends on the order: each run's share keys off its cron string, every call is reserved against the
+# persisted per-Pacific-day counter, and a run that finds the day spent stops. Don't build anything on the clock times.
+#
+# Why 08:37 UTC (the intent; see the note above): it is the FIRST slot after eBay's daily call counter resets in BOTH seasons (midnight Pacific = 07:00 UTC
 # in summer, 08:00 in winter: 08:37 UTC is 01:37 PDT / 00:37 PST), so the scheduled run is always the FIRST run of its budget day and
 # gets the full run cap, and a manual "run now" earlier in the Pacific day belongs to the previous day and can never starve it.
 # (An earlier slot, before the reset, was the LAST run of its day: a manual run that day left it only the slack.) It is also a good time for the
@@ -69,9 +74,9 @@ on:
     # ~12 h old; the 08:37 run keeps the full catalogue sweep. It finishes before the 20:47 sealed import, whose release ships it.
     - cron: "37 19 * * *"
     # Four runs a day since 2026-12-09 (owner: "give dexcompare ... these spare calls and have their ebay prices update even more
-    # frequently ... in the best strategic way that maximises the quota"): two pulses between the full run and the evening refresh,
-    # so what visitors click to buy (the clicked-first pass, EBAY_CLICKED_FIRST) is re-searched about every six hours, the age eBay's
-    # licence asks of displayed listings. Each run's share of the daily cap is in the Import step; 02:37 is the last run of its day.
+    # frequently ... in the best strategic way that maximises the quota"): two PULSES that search only what visitors click to buy
+    # (the clicked-first pass, EBAY_CLICKED_FIRST, then the uncovered products), so the products that earn are re-searched more
+    # often than the twice-daily sweep. GitHub starts scheduled runs hours late (note above), so the spacing is nominal.
     - cron: "37 13 * * *"
     - cron: "37 2 * * *"
   workflow_dispatch:
@@ -197,8 +202,8 @@ jobs:
           # set-ebay-quota-moves.ps1 sets the repository variable DEX_EBAY_DAILY_CAP; the code's ceiling is 4,800).
           DAILY: ${{ vars.DEX_EBAY_DAILY_CAP || '4000' }}
           SCHEDULE: ${{ github.event.schedule }}
-          # Calls each run spends first on the clicked products' own searches (most earning first; ebay-import.ts, clicked-first pass).
-          FIRST: ${{ vars.DEX_EBAY_CLICKED_FIRST || '300' }}
+          # Calls a PULSE spends first on the clicked products' own searches (most earning first; ebay-import.ts, clicked-first pass).
+          FIRST: ${{ vars.DEX_EBAY_CLICKED_FIRST || '400' }}
           EBAY_LISTING_MAX_AGE_HOURS: ${{ vars.EBAY_LISTING_MAX_AGE_HOURS }}
           ONLY: ${{ inputs.only }}
           DRY: ${{ inputs.dry_run }}
@@ -206,19 +211,34 @@ jobs:
           PROBE: ${{ inputs.probe }}
         run: |
           if [ "$PROBE" = "true" ]; then npx tsx scripts/ebay-sweep-probe.ts --pages 2 --max-calls 60; exit 0; fi
-          # Each run's share of the daily cap: the full sweep at 08:37 (the first run of eBay's day), a pulse at 13:37, the evening
-          # refresh at 19:37 and a last pulse at 02:37 (it gets whatever the day has left). 45 + 15 + 25 + 15 = 100. A manual run: 15.
+          # Each run's share of the daily cap, keyed off its cron string (never its clock time: GitHub starts runs hours late):
+          # the full sweep "37 8" 45%, the evening sweep "37 19" 25%, and two pulses "37 13" / "37 2" 15% each. 45+25+15+15 = 100.
+          # A manual run: 15%, a sweep run (the pulse shape only applies to the scheduled pulses).
+          # Fable review 2026-12-09: in a sweep run the clicked-first pass mostly re-bought products the sweep covers free (on
+          # 8 Dec only 49 clicked products were left uncovered after the sweep), and buying the fixed feeds (~270) in every run cost
+          # the sweep ~880 calls a day. So a SWEEP run has no clicked-first pass (the clicked products the sweep misses still go
+          # first in the per-product step), and a PULSE buys only items: the clicked-first pass (DEX_EBAY_CLICKED_FIRST, default 400,
+          # at most two thirds of the run), then the uncovered products, no fixed feeds, no sweep.
+          PULSE=false
           case "$SCHEDULE" in
             "37 8 * * *") PCT=45 ;;
             "37 19 * * *") PCT=25 ;;
+            "37 13 * * *"|"37 2 * * *") PCT=15; PULSE=true ;;
             *) PCT=15 ;;
           esac
           export EBAY_DAILY_CAP="$DAILY"
           export EBAY_RUN_CAP=$(( DAILY * PCT / 100 ))
-          export EBAY_CLICKED_FIRST=$(( FIRST < EBAY_RUN_CAP / 3 ? FIRST : EBAY_RUN_CAP / 3 ))
-          # The fixed feeds take about 270; the sweep gets the rest, and whatever it leaves goes to the per-product searches.
-          SW=$(( EBAY_RUN_CAP - EBAY_CLICKED_FIRST - 270 )); export EBAY_SWEEP_CALLS=$(( SW > 0 ? SW : 0 ))
-          echo "Daily cap $EBAY_DAILY_CAP; this run ($PCT%): cap $EBAY_RUN_CAP, clicked first $EBAY_CLICKED_FIRST, sweep $EBAY_SWEEP_CALLS."
+          if [ "$PULSE" = "true" ] && [ -z "$ONLY" ]; then
+            ONLY=items
+            MAXF=$(( EBAY_RUN_CAP * 2 / 3 ))
+            export EBAY_CLICKED_FIRST=$(( FIRST < MAXF ? FIRST : MAXF ))
+            export EBAY_SWEEP_CALLS=0
+          else
+            export EBAY_CLICKED_FIRST=0
+            # The fixed feeds take about 270; the sweep gets the rest, and whatever it leaves goes to the per-product searches.
+            SW=$(( EBAY_RUN_CAP - 270 )); export EBAY_SWEEP_CALLS=$(( SW > 0 ? SW : 0 ))
+          fi
+          echo "Daily cap $EBAY_DAILY_CAP; this run ($PCT%, pulse $PULSE): cap $EBAY_RUN_CAP, clicked first $EBAY_CLICKED_FIRST, sweep $EBAY_SWEEP_CALLS, only ${ONLY:-all}."
           args=()
           if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
           if [ "$DRY" = "true" ]; then args+=(--dry-run); fi

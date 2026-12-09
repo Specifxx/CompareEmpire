@@ -2361,3 +2361,14 @@ the best strategic way that maximises the quota?" (MotorCompare and SportsCardCo
   pass leaves; what it does not spend goes to the per-product searches at the end.
 - **Four runs** (08:37 full sweep 45%, 13:37 pulse 15%, 19:37 evening 25%, 02:37 pulse 15% of the day): what earns is re-searched
   about every six hours, eBay's age limit for displayed listings, and every run publishes live without a release.
+
+## 2026-12-09: eBay pulses buy only what visitors click; sweep runs skip the clicked-first pass (Fable review)
+
+The Fable review of the four-runs-a-day change measured 8 Dec: GitHub started the scheduled runs 8 to 12 hours late ("37 8" at
+20:48 UTC, "37 19" at 04:17 UTC), so slot times are nominal and nothing may depend on run order (shares key off the cron string;
+the per-Pacific-day counter holds the cap). In a sweep run the clicked-first pass mostly re-bought products the sweep covers for
+free (49 clicked products were left uncovered after the sweep), and buying the fixed feeds (~270) in all four runs cut the sweep
+to ~1,920 calls a day at 4,000. Now: the two sweep runs ("37 8" 45%, "37 19" 25%) buy the fixed feeds and the sweep, no clicked-first
+pass (clicked products the sweep misses still go first in the per-product step); the two pulses ("37 13", "37 2", 15% each) buy
+only items: the clicked-first pass (`DEX_EBAY_CLICKED_FIRST`, default 400, at most two thirds of the run), then uncovered products.
+Sweep per day: ~2,260 at 4,000, ~2,820 at 4,800. Baseline to hold (8 Dec): 5,544 item feeds.
