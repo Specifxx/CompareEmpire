@@ -7,7 +7,6 @@ import { abClick, useAb } from "@/lib/ab-client";
 import { ebayPopClick } from "@/lib/ebay-pop";
 import { applyLinkArm } from "@/lib/ebay-link-arm";
 import { mktOrderClick } from "@/lib/mkt-order";
-import { rtClick, useRowsTest } from "@/lib/rows-test-client";
 import { buyEvents, goHref, type BuyItem } from "@/lib/click-events";
 import { xpBuy } from "@/lib/xp";
 import { campaignEvent, readCampaign } from "@/lib/campaign";
@@ -61,8 +60,6 @@ export function OutboundLink({
 }) {
   // Inside the quick view during an A/B test (lib/ab.ts): the click also counts for the visitor's arms. Null everywhere else.
   const ab = useAb();
-  // The product page's rows test (lib/rows-test.ts): null outside it.
-  const rt = useRowsTest();
   function record(el: Element | null) {
     // A "buyclick" window event for any listener; nothing listens since the after-buy card was retired (2026-12-07).
     try {
@@ -84,7 +81,6 @@ export function OutboundLink({
       }
     }
     mktOrderClick(el, retailer);
-    rtClick(rt, retailer, placement, rel);
     try {
       for (const [name, props] of buyEvents({ retailer, placement, rel, pathname: window.location.pathname, item })) track(name, props);
       const extra = campaignEvent(readCampaign(), retailer);
