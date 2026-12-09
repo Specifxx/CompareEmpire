@@ -200,7 +200,6 @@ jobs:
           # Calls each run spends first on the clicked products' own searches (most earning first; ebay-import.ts, clicked-first pass).
           FIRST: ${{ vars.DEX_EBAY_CLICKED_FIRST || '300' }}
           EBAY_LISTING_MAX_AGE_HOURS: ${{ vars.EBAY_LISTING_MAX_AGE_HOURS }}
-          EBAY_LISTING_MAX_AGE_HOURS: ${{ vars.EBAY_LISTING_MAX_AGE_HOURS }}
           ONLY: ${{ inputs.only }}
           DRY: ${{ inputs.dry_run }}
           FORCE: ${{ inputs.force }}
