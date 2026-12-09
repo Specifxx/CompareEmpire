@@ -2345,3 +2345,19 @@ labelled box under this product's price table (`components/advertise/StoreSpotli
 for visitors in the store's own market and only where that store has the product in stock here. It links to that store's row,
 tagged utm_medium=spotlight, says "Ad", and never enters the table, the best price or the order. US$49 per four weeks for Dex,
 MTG and OP together; paid on RiftCompare (card held at Stripe Checkout, charged on the owner's approval).
+
+## 2026-12-09 — eBay: four runs a day, clicked products first, up to 4,800 calls
+
+Owner: "can we give dexcompare and mtgcompare these spare calls and have their ebay prices update even more frequently please in
+the best strategic way that maximises the quota?" (MotorCompare and SportsCardCompare were paused the same day, freeing eBay calls.)
+
+- **One keyset per site, still.** Calls are never pooled across eBay applications (the API Licence Agreement 3.3: "Attempts to
+  circumvent API call limits may result in suspension"). Dex keeps its own keyset; OP Compare moves to the Compare Empire keyset
+  (2,100 spare since SportsCardCompare stopped), which leaves Dex the whole of its own. Until the owner runs
+  `set-ebay-quota-moves.ps1` (it swaps OP's keys and sets the repository variable `DEX_EBAY_DAILY_CAP=4800`), Dex stays at 4,000.
+- **Clicked first, every run** (`EBAY_CLICKED_FIRST`, `ebay-import.ts`): before the fixed feeds and the sweep, each run spends up to
+  300 calls (a third of a small run) on the own searches of the products visitors clicked to buy (data/demand.json), most earning
+  first (clicks × price × market weight), skipping any refreshed in the last two hours or cached empty. The plan is sized to what the
+  pass leaves; what it does not spend goes to the per-product searches at the end.
+- **Four runs** (08:37 full sweep 45%, 13:37 pulse 15%, 19:37 evening 25%, 02:37 pulse 15% of the day): what earns is re-searched
+  about every six hours, eBay's age limit for displayed listings, and every run publishes live without a release.

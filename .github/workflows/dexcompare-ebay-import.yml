@@ -68,6 +68,12 @@ on:
     # sweep 700) that re-reads the first pages of every sweep query, hot sets first, so the listings buyers see are at most
     # ~12 h old; the 08:37 run keeps the full catalogue sweep. It finishes before the 20:47 sealed import, whose release ships it.
     - cron: "37 19 * * *"
+    # Four runs a day since 2026-12-09 (owner: "give dexcompare ... these spare calls and have their ebay prices update even more
+    # frequently ... in the best strategic way that maximises the quota"): two pulses between the full run and the evening refresh,
+    # so what visitors click to buy (the clicked-first pass, EBAY_CLICKED_FIRST) is re-searched about every six hours, the age eBay's
+    # licence asks of displayed listings. Each run's share of the daily cap is in the Import step; 02:37 is the last run of its day.
+    - cron: "37 13 * * *"
+    - cron: "37 2 * * *"
   workflow_dispatch:
     inputs:
       only:
@@ -186,11 +192,14 @@ jobs:
           # The eBay keys exist ONLY in this step's environment.
           EBAY_CLIENT_ID: ${{ secrets.DEXCOMPARE_EBAY_CLIENT_ID || secrets.EBAY_CLIENT_ID }}
           EBAY_CLIENT_SECRET: ${{ secrets.DEXCOMPARE_EBAY_CLIENT_SECRET || secrets.EBAY_CLIENT_SECRET }}
-          # 4,000 a day since 2026-12-06 (2,200 morning + 1,800 evening): the shared keyset's 5,000 less OP Compare's ~700 (OP made 0 calls on 4-5 Dec)
-          # (OP sizes its own run from eBay's live remaining count, so it never runs the keyset dry).
-          EBAY_DAILY_CAP: "4000"
-          EBAY_RUN_CAP: ${{ github.event.schedule == '37 19 * * *' && '1800' || vars.EBAY_RUN_CAP }}
-          EBAY_SWEEP_CALLS: ${{ github.event.schedule == '37 19 * * *' && '1100' || vars.EBAY_SWEEP_CALLS }}
+          # The day's calls: 4,000 while OP Compare shares this keyset (5,000 less OP's ~1,100; OP sizes its own run from eBay's live
+          # remaining count, so it never runs the keyset dry). 4,800 once OP moves to the Compare Empire keyset (2026-12-09,
+          # set-ebay-quota-moves.ps1 sets the repository variable DEX_EBAY_DAILY_CAP; the code's ceiling is 4,800).
+          DAILY: ${{ vars.DEX_EBAY_DAILY_CAP || '4000' }}
+          SCHEDULE: ${{ github.event.schedule }}
+          # Calls each run spends first on the clicked products' own searches (most earning first; ebay-import.ts, clicked-first pass).
+          FIRST: ${{ vars.DEX_EBAY_CLICKED_FIRST || '300' }}
+          EBAY_LISTING_MAX_AGE_HOURS: ${{ vars.EBAY_LISTING_MAX_AGE_HOURS }}
           EBAY_LISTING_MAX_AGE_HOURS: ${{ vars.EBAY_LISTING_MAX_AGE_HOURS }}
           ONLY: ${{ inputs.only }}
           DRY: ${{ inputs.dry_run }}
@@ -198,6 +207,19 @@ jobs:
           PROBE: ${{ inputs.probe }}
         run: |
           if [ "$PROBE" = "true" ]; then npx tsx scripts/ebay-sweep-probe.ts --pages 2 --max-calls 60; exit 0; fi
+          # Each run's share of the daily cap: the full sweep at 08:37 (the first run of eBay's day), a pulse at 13:37, the evening
+          # refresh at 19:37 and a last pulse at 02:37 (it gets whatever the day has left). 45 + 15 + 25 + 15 = 100. A manual run: 15.
+          case "$SCHEDULE" in
+            "37 8 * * *") PCT=45 ;;
+            "37 19 * * *") PCT=25 ;;
+            *) PCT=15 ;;
+          esac
+          export EBAY_DAILY_CAP="$DAILY"
+          export EBAY_RUN_CAP=$(( DAILY * PCT / 100 ))
+          export EBAY_CLICKED_FIRST=$(( FIRST < EBAY_RUN_CAP / 3 ? FIRST : EBAY_RUN_CAP / 3 ))
+          # The fixed feeds take about 270; the sweep gets the rest, and whatever it leaves goes to the per-product searches.
+          SW=$(( EBAY_RUN_CAP - EBAY_CLICKED_FIRST - 270 )); export EBAY_SWEEP_CALLS=$(( SW > 0 ? SW : 0 ))
+          echo "Daily cap $EBAY_DAILY_CAP; this run ($PCT%): cap $EBAY_RUN_CAP, clicked first $EBAY_CLICKED_FIRST, sweep $EBAY_SWEEP_CALLS."
           args=()
           if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
           if [ "$DRY" = "true" ]; then args+=(--dry-run); fi

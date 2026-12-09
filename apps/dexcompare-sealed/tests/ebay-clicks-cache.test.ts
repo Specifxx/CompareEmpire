@@ -125,3 +125,48 @@ test("run: a database with no cache (an old fake, a missing table) still runs, c
   assert.equal(s.buckets.items.emptied, 1);
   assert.equal(s.buckets.items.cachedEmpty, 0);
 });
+
+test("clicked first (owner, 2026-12-09): EBAY_CLICKED_FIRST buys the clicked products' searches BEFORE the fixed feeds and the sweep, inside the run cap", async () => {
+  const rows = [
+    planRow("etb", "US", usd(80), { id: "hot1", name: "Surging Sparks Elite Trainer Box", slug: "hot1" }),
+    planRow("etb", "US", usd(80), { id: "cold", name: "Paldea Evolved Elite Trainer Box", slug: "cold" }),
+  ];
+  const order: string[] = [];
+  const handler = (url: string) => {
+    if (url.includes("/oauth2/token")) return okToken();
+    order.push(new URL(url).searchParams.get("q") ?? "");
+    return json({ itemSummaries: [] });
+  };
+  const db = fakeDb(rows);
+  const h = harness(handler);
+  const s = await runImport(
+    { db, api: h.deps, env: { EBAY_CLICKED_FIRST: "20", EBAY_RUN_CAP: "60", EBAY_SWEEP_CALLS: "0" }, log: () => {}, clicks: new Map([["hot1", 3]]) },
+    { concurrency: 1 },
+  );
+  assert.ok(order[0].includes("Surging Sparks"), `the clicked product is the first search of the run (got ${order[0]})`);
+  assert.equal(s.buckets.items.clickedSearched, 1, "searched once: the end-of-run items step does not buy it again");
+  assert.ok(s.searches <= 60, "the run cap holds with the pass on top");
+  // off by default: the first search is a fixed feed
+  order.length = 0;
+  const h2 = harness(handler);
+  await runImport({ db: fakeDb(rows), api: h2.deps, env: { EBAY_RUN_CAP: "60", EBAY_SWEEP_CALLS: "0" }, log: () => {}, clicks: new Map([["hot1", 3]]) }, { concurrency: 1 });
+  assert.ok(!order[0].includes("Surging Sparks"));
+});
+
+test("clicked first skips a product refreshed in the last two hours, and the cap is 4,800 a day", async () => {
+  const { MAX_DAILY_CAP, capsFromEnv } = await import("../src/lib/ebay-import");
+  assert.equal(MAX_DAILY_CAP, 4800);
+  assert.equal(capsFromEnv({ EBAY_DAILY_CAP: "9999" }).daily, 4800);
+  const rows = [planRow("etb", "US", usd(80), { id: "hot1", name: "Surging Sparks Elite Trainer Box", slug: "hot1" })];
+  const db = fakeDb(rows);
+  const order: string[] = [];
+  const h = harness((url) => {
+    if (url.includes("/oauth2/token")) return okToken();
+    order.push(new URL(url).searchParams.get("q") ?? "");
+    return json({ itemSummaries: [] });
+  });
+  const ages = new Map([[feedKey("EBAY_US", "item", "hot1"), new Date(NOW - 3600_000)]]);
+  db.feedAges = async () => ages;
+  await runImport({ db, api: h.deps, env: { EBAY_CLICKED_FIRST: "20" }, log: () => {}, clicks: new Map([["hot1", 3]]) }, { only: ["items"], concurrency: 1 });
+  assert.ok(!order.some((q) => q.includes("Surging Sparks")), "an hour-old feed is fresh: not bought again");
+});
