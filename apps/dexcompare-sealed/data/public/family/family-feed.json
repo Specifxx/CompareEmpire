@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-09T01:44:44.903Z",
+ "generatedAt": "2026-12-09T05:47:39.690Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -72,20 +72,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "AU",
-   "title": "30th Celebration Japanese Booster Pack (M6a)",
-   "url": "https://dexcompare.io/au/p/30th-celebration-m6a-japanese-booster-pack",
-   "cents": 1200,
-   "currency": "AUD",
-   "store": "One Stop Poke Shop",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
-   "refCents": 1900,
-   "refLabel": "median store price",
-   "savingPct": 37
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
    "title": "Mega Lucario ex Figure Collection",
    "url": "https://dexcompare.io/au/p/mega-lucario-ex-figure-collection",
    "cents": 9000,
@@ -113,16 +99,16 @@
   {
    "kind": "deal",
    "cluster": "cards",
-   "region": "NZ",
-   "title": "Deck Crafters Collection (2026)",
-   "url": "https://dexcompare.io/nz/p/deck-crafters-collection-2026",
-   "cents": 1999,
-   "currency": "NZD",
-   "store": "PlayX",
-   "image": "https://cdn.shopify.com/s/files/1/0593/1037/5046/files/shopping_d8e79727-1561-4245-9f51-d0f19ab27a54.webp?v=1788469730",
-   "refCents": 2500,
+   "region": "AU",
+   "title": "Black Bolt Japanese Booster Pack (SV11B)",
+   "url": "https://dexcompare.io/au/p/black-bolt-sv11b-japanese-booster-pack",
+   "cents": 1000,
+   "currency": "AUD",
+   "store": "Hightide Tabletop Gaming",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/636736_in_1000x1000.jpg",
+   "refCents": 1500,
    "refLabel": "median store price",
-   "savingPct": 20
+   "savingPct": 33
   },
   {
    "kind": "deal",
@@ -197,6 +183,20 @@
   {
    "kind": "deal",
    "cluster": "cards",
+   "region": "NZ",
+   "title": "Chaos Rising Booster Box",
+   "url": "https://dexcompare.io/nz/p/chaos-rising-booster-box",
+   "cents": 34000,
+   "currency": "NZD",
+   "store": "Game Corner",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684444_in_1000x1000.jpg",
+   "refCents": 37888,
+   "refLabel": "median store price",
+   "savingPct": 10
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
    "region": "US",
    "title": "Glory of Team Rocket Japanese Booster Box (SV10)",
    "url": "https://dexcompare.io/us/p/glory-of-team-rocket-sv10-japanese-booster-box",
@@ -232,7 +232,7 @@
    "currency": "USD",
    "store": "Galactic Toys & Collectibles",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/695400_in_1000x1000.jpg",
-   "refCents": 2900,
+   "refCents": 2899,
    "refLabel": "median store price",
    "savingPct": 48
   },
@@ -268,15 +268,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Journey Together - 3 Pack Blister - Yanmega",
-   "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-yanmega",
-   "cents": 1500,
+   "title": "Destined Rivals - 3 Pack Blister - Kangaskhan",
+   "url": "https://dexcompare.io/us/p/destined-rivals-3-pack-blister-kangaskhan",
+   "cents": 2699,
    "currency": "USD",
-   "store": "Devastation Store Miami",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610940_in_1000x1000.jpg",
-   "refCents": 2695,
+   "store": "Wulf Gaming",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/625683_in_1000x1000.jpg",
+   "refCents": 4600,
    "refLabel": "median store price",
-   "savingPct": 44
+   "savingPct": 41
   },
   {
    "kind": "deal",
@@ -442,9 +442,9 @@
    "currency": "CAD",
    "store": "House of Cards",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
-   "refCents": 1722,
+   "refCents": 1695,
    "refLabel": "median store price",
-   "savingPct": 42
+   "savingPct": 41
   },
   {
    "kind": "deal",
