@@ -2346,6 +2346,33 @@ for visitors in the store's own market and only where that store has the product
 tagged utm_medium=spotlight, says "Ad", and never enters the table, the best price or the order. US$49 per four weeks for Dex,
 MTG and OP together; paid on RiftCompare (card held at Stripe Checkout, charged on the owner's approval).
 
+## 2026-12-09 — eBay: four runs a day, clicked products first, up to 4,800 calls
+
+Owner: "can we give dexcompare and mtgcompare these spare calls and have their ebay prices update even more frequently please in
+the best strategic way that maximises the quota?" (MotorCompare and SportsCardCompare were paused the same day, freeing eBay calls.)
+
+- **One keyset per site, still.** Calls are never pooled across eBay applications (the API Licence Agreement 3.3: "Attempts to
+  circumvent API call limits may result in suspension"). Dex keeps its own keyset; OP Compare moves to the Compare Empire keyset
+  (2,100 spare since SportsCardCompare stopped), which leaves Dex the whole of its own. Until the owner runs
+  `set-ebay-quota-moves.ps1` (it swaps OP's keys and sets the repository variable `DEX_EBAY_DAILY_CAP=4800`), Dex stays at 4,000.
+- **Clicked first, every run** (`EBAY_CLICKED_FIRST`, `ebay-import.ts`): before the fixed feeds and the sweep, each run spends up to
+  300 calls (a third of a small run) on the own searches of the products visitors clicked to buy (data/demand.json), most earning
+  first (clicks × price × market weight), skipping any refreshed in the last two hours or cached empty. The plan is sized to what the
+  pass leaves; what it does not spend goes to the per-product searches at the end.
+- **Four runs** (08:37 full sweep 45%, 13:37 pulse 15%, 19:37 evening 25%, 02:37 pulse 15% of the day): what earns is re-searched
+  about every six hours, eBay's age limit for displayed listings, and every run publishes live without a release.
+
+## 2026-12-09: eBay pulses buy only what visitors click; sweep runs skip the clicked-first pass (Fable review)
+
+The Fable review of the four-runs-a-day change measured 8 Dec: GitHub started the scheduled runs 8 to 12 hours late ("37 8" at
+20:48 UTC, "37 19" at 04:17 UTC), so slot times are nominal and nothing may depend on run order (shares key off the cron string;
+the per-Pacific-day counter holds the cap). In a sweep run the clicked-first pass mostly re-bought products the sweep covers for
+free (49 clicked products were left uncovered after the sweep), and buying the fixed feeds (~270) in all four runs cut the sweep
+to ~1,920 calls a day at 4,000. Now: the two sweep runs ("37 8" 45%, "37 19" 25%) buy the fixed feeds and the sweep, no clicked-first
+pass (clicked products the sweep misses still go first in the per-product step); the two pulses ("37 13", "37 2", 15% each) buy
+only items: the clicked-first pass (`DEX_EBAY_CLICKED_FIRST`, default 400, at most two thirds of the run), then uncovered products.
+Sweep per day: ~2,260 at 4,000, ~2,820 at 4,800. Baseline to hold (8 Dec): 5,544 item feeds.
+
 ## 2026-12-09: Long price lists: the cheapest ten, then the tools
 
 Owner, 9 Dec: "some items have 100+ price rows … optimise and allow users to filter whilst keeping our eBay, Amazon and TCGplayer ones

@@ -88,7 +88,15 @@ export const RECENT_CLICK_WEIGHT = 2;
 /** Feeds the sweep writes per database transaction. */
 export const SWEEP_WRITE_BATCH = 100;
 /** The hard ceiling for the daily cap setting: eBay's default limit is 5,000 a day for the whole application, shared with the owner's other site. */
-export const MAX_DAILY_CAP = 4000; // 2,200 morning + 1,800 evening run (owner, 2026-12-06; was 3,200 from 2026-12-03)
+export const MAX_DAILY_CAP = 4800; // four runs a day (owner, 2026-12-09: "give dexcompare ... these spare calls"; 4,000 from 2026-12-06, 3,200 from 2026-12-03)
+/**
+ * The CLICKED-FIRST pass (owner, 2026-12-09: "have their ebay prices update even more frequently ... in the best strategic way"). A run
+ * with EBAY_CLICKED_FIRST > 0 spends up to that many calls BEFORE anything else on the own searches of the products visitors click to
+ * buy (data/demand.json), most earning first (clicks × price × market weight), skipping any refreshed in the last FRESH_SKIP_HOURS and
+ * any whose last own search found nothing in CLICKED_EMPTY_SKIP_DAYS. Four runs a day so refresh what earns about every six hours, the
+ * age eBay's licence asks of displayed listings; the rest of each run is the fixed feeds and the sweep, as before.
+ */
+export const DEFAULT_CLICKED_FIRST = 0;
 export const CONCURRENCY = 3;
 /**
  * Circuit breaker: this many searches in a row that FAILED (a 400/5xx after its retry, malformed JSON, or HTTP 200 with no listings and
@@ -593,6 +601,7 @@ export interface CapEnv {
   EBAY_RUN_CAP?: string;
   EBAY_SWEEP_CALLS?: string;
   EBAY_LISTING_MAX_AGE_HOURS?: string;
+  EBAY_CLICKED_FIRST?: string;
 }
 
 /** The daily cap (default 2500, clamped to 0..2500) and the per-run cap (default 2500). */
@@ -602,6 +611,9 @@ export function capsFromEnv(env: CapEnv): { daily: number; run: number } {
 
 /** The catalogue sweep's call allowance (default 2,100, clamped to 0..2500). */
 export const sweepCallsFromEnv = (env: CapEnv) => clampInt(env.EBAY_SWEEP_CALLS, DEFAULT_SWEEP_CALLS, 0, MAX_DAILY_CAP);
+
+/** The clicked-first pass's allowance (default 0 = off, clamped to 0..MAX_DAILY_CAP). */
+export const clickedFirstFromEnv = (env: CapEnv) => clampInt(env.EBAY_CLICKED_FIRST, DEFAULT_CLICKED_FIRST, 0, MAX_DAILY_CAP);
 
 /** What this run may spend: min(run cap, what is left of today's daily cap, --max-calls). */
 export function runCap(caps: { daily: number; run: number }, usedToday: number, maxCalls?: number): number {
@@ -825,7 +837,11 @@ export async function runImport(deps: ImportDeps, opts: RunOptions = {}): Promis
   }
   const today = new Date(now()).toISOString().slice(0, 10);
   const clicks = deps.clicks ?? new Map<string, number>();
-  const plan = buildPlan(rows, { cap, sweepCalls: sweepCallsFromEnv(env), today, only: opts.only, fresh, clicks });
+  // The clicked-first pass's share comes off the top: the plan (fixed feeds, sweep, items) is sized to what it leaves, and whatever
+  // the pass does not spend goes to the per-product searches at the end.
+  const wantItems = !opts.only || opts.only.includes("items");
+  const firstBudget = wantItems ? Math.min(clickedFirstFromEnv(env), cap) : 0;
+  const plan: Plan = { ...buildPlan(rows, { cap: cap - firstBudget, sweepCalls: sweepCallsFromEnv(env), today, only: opts.only, fresh, clicks }), cap };
   // The empty-search cache: item feeds whose own search found nothing lately (read once; a missing table caches nothing).
   let empty = new Map<string, Date>();
   try {
@@ -881,7 +897,15 @@ export async function runImport(deps: ImportDeps, opts: RunOptions = {}): Promis
     return summary;
   }
 
-  if (dry || (!plan.feeds.length && plan.sweepBudget <= 0)) return close();
+  // 0's list: the clicked products' own searches, most earning first (perProductFeeds' own order), not refreshed lately, not cached empty.
+  const perProduct = wantItems ? perProductFeeds(rows, plan.keys, today, clicks) : [];
+  const firstNow = now();
+  const firstOpen = perProduct.filter((f) => (f.clicks ?? 0) > 0 && !fresh?.has(f.feed) && (opts.force || !emptyCached(f.feed, empty, firstNow, true)));
+  const firstList = firstOpen.slice(0, Math.max(0, firstBudget - retryAllowance(Math.min(firstBudget, firstOpen.length))));
+  const firstDone = new Set(firstList.map((f) => f.feed));
+  if (firstBudget > 0) log(`Clicked first: ${num(firstList.length)} of ${num(firstOpen.length)} due clicked-product searches (up to ${num(firstBudget)} calls) before anything else.`);
+
+  if (dry || (!plan.feeds.length && plan.sweepBudget <= 0 && !firstList.length)) return close();
 
   // One token for the run. A token failure is fatal: nothing else can work.
   const tokens: TokenManager = createTokenManager(api);
@@ -896,11 +920,11 @@ export async function runImport(deps: ImportDeps, opts: RunOptions = {}): Promis
   // STRICT run cap: every search (a first try, a retry, the repeat after a 401) is claimed here BEFORE its await, so three workers can
   // never overshoot it, and retries come out of the same cap as everything else.
   let spent = 0;
-  let retriesLeft = retryAllowance(plan.calls);
+  let retriesLeft = retryAllowance(plan.calls + firstBudget);
 
   /** Reserve one call in the database (atomically) before it is made. Throws StopRun at the run cap, the retry allowance or the daily cap. */
   async function reserve(retry: boolean): Promise<void> {
-    if (spent >= plan.cap) throw new StopRun("cap");
+    if (spent >= cap) throw new StopRun("cap");
     if (retry) {
       if (retriesLeft <= 0) throw new StopRun("retries");
       retriesLeft--;
@@ -1046,6 +1070,14 @@ export async function runImport(deps: ImportDeps, opts: RunOptions = {}): Promis
     await Promise.all(workers);
   }
 
+  // 0. The clicked-first pass: what visitors click to buy, refreshed every run (EBAY_CLICKED_FIRST).
+  if (firstList.length) {
+    buckets.items.planned += firstList.length;
+    buckets.items.clickedSearched += firstList.length;
+    summary.feedsPlanned += firstList.filter(counted).length;
+    await runFeeds(firstList);
+  }
+
   // 1. The fixed feeds (chase, sealed, types, sets): the strips every page shows.
   await runFeeds(plan.feeds.filter((f) => f.bucket !== "items"));
 
@@ -1062,7 +1094,7 @@ export async function runImport(deps: ImportDeps, opts: RunOptions = {}): Promis
       if (freshItems(ix.marketplace) >= Math.max(50, Math.floor(ix.products.length * 0.25))) buckets.sweep.fresh++;
       else todo.push(ix);
     }
-    let left = Math.min(plan.sweepBudget, plan.cap - spent);
+    let left = Math.min(plan.sweepBudget, cap - spent);
     for (let i = 0; i < todo.length && !stop && left > 0; i++) {
       const ix = todo[i];
       buckets.sweep.planned++;
@@ -1145,9 +1177,7 @@ export async function runImport(deps: ImportDeps, opts: RunOptions = {}): Promis
 
   // 3. Per-product searches for what the sweep did not cover, with what is left of the cap: the hot-set products of the US, UK and EU
   //    first (any type, any price), then the eligible keys, most valuable first (perProductFeeds: the plan's own order).
-  const wantItems = !opts.only || opts.only.includes("items");
-  const perProduct = wantItems ? perProductFeeds(rows, plan.keys, today, clicks) : [];
-  const notFresh = perProduct.filter((f) => !fresh?.has(f.feed));
+  const notFresh = perProduct.filter((f) => !fresh?.has(f.feed) && !firstDone.has(f.feed)); // the clicked-first pass's are counted there
   const uncovered = notFresh.filter((f) => !swept.has(f.feed));
   buckets.items.covered = notFresh.length - uncovered.length;
   // The empty-search cache: a product eBay had nothing for lately is not searched again yet (its strip shows the search link).
@@ -1160,13 +1190,13 @@ export async function runImport(deps: ImportDeps, opts: RunOptions = {}): Promis
   summary.hotItems.covered = hotFeeds.filter((f) => !fresh?.has(f.feed) && swept.has(f.feed)).length;
   if (stop && wantItems) summary.feedsPlanned += plan.feeds.filter((f) => f.bucket === "items" && counted(f)).length; // the run stopped first: that work is unfinished, not absent
   if (!stop && wantItems) {
-    const room = Math.max(0, plan.cap - spent);
+    const room = Math.max(0, cap - spent);
     const take = Math.max(0, room - retryAllowance(Math.min(room, open.length)));
     const list = open.slice(0, take);
-    buckets.items.planned = list.length;
+    buckets.items.planned += list.length;
     summary.feedsPlanned += list.filter(counted).length;
     summary.hotItems.searched = list.filter((f) => f.hot).length;
-    buckets.items.clickedSearched = list.filter((f) => (f.clicks ?? 0) > 0).length;
+    buckets.items.clickedSearched += list.filter((f) => (f.clicks ?? 0) > 0).length;
     await runFeeds(list);
     summary.hotItems.refreshed = list.filter((f) => f.hot && itemWritten.has(f.feed)).length;
   }
