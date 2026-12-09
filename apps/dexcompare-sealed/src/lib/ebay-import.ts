@@ -1193,10 +1193,10 @@ export async function runImport(deps: ImportDeps, opts: RunOptions = {}): Promis
     const room = Math.max(0, cap - spent);
     const take = Math.max(0, room - retryAllowance(Math.min(room, open.length)));
     const list = open.slice(0, take);
-    buckets.items.planned = list.length;
+    buckets.items.planned += list.length;
     summary.feedsPlanned += list.filter(counted).length;
     summary.hotItems.searched = list.filter((f) => f.hot).length;
-    buckets.items.clickedSearched = list.filter((f) => (f.clicks ?? 0) > 0).length;
+    buckets.items.clickedSearched += list.filter((f) => (f.clicks ?? 0) > 0).length;
     await runFeeds(list);
     summary.hotItems.refreshed = list.filter((f) => f.hot && itemWritten.has(f.feed)).length;
   }
