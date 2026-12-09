@@ -202,8 +202,8 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "cheapest-way-to-buy-pokemon-packs",
-    title: "The cheapest way to buy Pokémon packs",
-    description: "Which Pokémon TCG product gives the cheapest booster pack today: boxes, bundles, ETBs and loose packs ranked by price per pack, plus ways to pay less.",
+    title: "Cheapest Pokémon Packs Today: Price Per Pack, Ranked",
+    description: "Which Pokémon TCG product gives the cheapest pack today? Booster boxes, bundles, ETBs and loose packs ranked by price per pack, from live store prices.",
     kicker: "Price per pack",
     published: "2026-10-15",
     updated: "2026-10-15",
