@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { AdvertiseKit } from "@/components/advertise/AdvertiseKit";
+import { SpotlightSignup } from "@/components/advertise/SpotlightSignup";
+import { adSite } from "@/lib/advertise/packages";
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
 import { FeatureListingForm } from "@/components/FeatureListingForm";
 import { MAX_WEEKS, WEEK_PRICE_USD } from "@/lib/featured-ads";
@@ -20,6 +22,9 @@ export default function AdvertisePage() {
   return (
     <div className="page max-w-4xl py-12">
       <AdvertiseKit site="dex" contactEmail={CONTACT_EMAIL} origin={SITE_URL} />
+      <div className="adv" style={{ ["--adv-accent" as string]: adSite("dex")?.accent }}>
+        <SpotlightSignup contactEmail={CONTACT_EMAIL} />
+      </div>
       <div className="prose-dex mt-12" id="single">
         <h2>Or feature one listing for a week</h2>
         <p>
