@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-09T05:47:39.690Z",
+ "generatedAt": "2026-12-09T16:17:52.925Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -72,6 +72,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "AU",
+   "title": "30th Celebration Japanese Booster Pack (M6a)",
+   "url": "https://dexcompare.io/au/p/30th-celebration-m6a-japanese-booster-pack",
+   "cents": 1200,
+   "currency": "AUD",
+   "store": "One Stop Poke Shop",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
+   "refCents": 1900,
+   "refLabel": "median store price",
+   "savingPct": 37
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
    "title": "Mega Lucario ex Figure Collection",
    "url": "https://dexcompare.io/au/p/mega-lucario-ex-figure-collection",
    "cents": 9000,
@@ -95,20 +109,6 @@
    "refCents": 600,
    "refLabel": "median store price",
    "savingPct": 34
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
-   "title": "Black Bolt Japanese Booster Pack (SV11B)",
-   "url": "https://dexcompare.io/au/p/black-bolt-sv11b-japanese-booster-pack",
-   "cents": 1000,
-   "currency": "AUD",
-   "store": "Hightide Tabletop Gaming",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/636736_in_1000x1000.jpg",
-   "refCents": 1500,
-   "refLabel": "median store price",
-   "savingPct": 33
   },
   {
    "kind": "deal",
@@ -232,7 +232,7 @@
    "currency": "USD",
    "store": "Galactic Toys & Collectibles",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/695400_in_1000x1000.jpg",
-   "refCents": 2899,
+   "refCents": 2900,
    "refLabel": "median store price",
    "savingPct": 48
   },
@@ -268,15 +268,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Destined Rivals - 3 Pack Blister - Kangaskhan",
-   "url": "https://dexcompare.io/us/p/destined-rivals-3-pack-blister-kangaskhan",
-   "cents": 2699,
+   "title": "Journey Together - 3 Pack Blister - Yanmega",
+   "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-yanmega",
+   "cents": 1500,
    "currency": "USD",
-   "store": "Wulf Gaming",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/625683_in_1000x1000.jpg",
-   "refCents": 4600,
+   "store": "Devastation Store Miami",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610940_in_1000x1000.jpg",
+   "refCents": 2695,
    "refLabel": "median store price",
-   "savingPct": 41
+   "savingPct": 44
   },
   {
    "kind": "deal",
@@ -352,15 +352,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
-   "title": "Nihil Zero Japanese Booster Pack (M3)",
-   "url": "https://dexcompare.io/uk/p/nihil-zero-m3-japanese-booster-pack",
-   "cents": 215,
+   "title": "Cyber Judge Japanese Booster Pack (SV5M)",
+   "url": "https://dexcompare.io/uk/p/cyber-judge-sv5m-japanese-booster-pack",
+   "cents": 175,
    "currency": "GBP",
-   "store": "Titan Cards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/674454_in_1000x1000.jpg",
-   "refCents": 350,
+   "store": "Zatu Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565223_in_1000x1000.jpg",
+   "refCents": 299,
    "refLabel": "median store price",
-   "savingPct": 39
+   "savingPct": 41
   },
   {
    "kind": "deal",
@@ -534,15 +534,29 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
+   "title": "Delta Reign Booster Box",
+   "url": "https://dexcompare.io/sg/p/delta-reign-booster-box",
+   "cents": 13500,
+   "currency": "SGD",
+   "store": "Team Card Game",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/712094_in_1000x1000.jpg",
+   "refCents": 25595,
+   "refLabel": "median store price",
+   "savingPct": 47
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "SG",
    "title": "Mega Brave Japanese Booster Pack (M1L)",
    "url": "https://dexcompare.io/sg/p/mega-brave-m1l-japanese-booster-pack",
    "cents": 274,
    "currency": "SGD",
    "store": "Sawadeekard",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/647498_in_1000x1000.jpg",
-   "refCents": 545,
+   "refCents": 490,
    "refLabel": "median store price",
-   "savingPct": 50
+   "savingPct": 44
   },
   {
    "kind": "deal",
@@ -562,15 +576,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
-   "title": "Mega Dream ex Japanese Booster Pack (M2a)",
-   "url": "https://dexcompare.io/sg/p/mega-dream-ex-m2a-japanese-booster-pack",
-   "cents": 968,
+   "title": "30th Celebration Booster Bundle",
+   "url": "https://dexcompare.io/sg/p/30th-celebration-booster-bundle",
+   "cents": 7500,
    "currency": "SGD",
-   "store": "Sawadeekard",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/666255_in_1000x1000.jpg",
-   "refCents": 1400,
+   "store": "Daimonji TCG",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704171_in_1000x1000.jpg",
+   "refCents": 11777,
    "refLabel": "median store price",
-   "savingPct": 31
+   "savingPct": 36
   },
   {
    "kind": "deal",
@@ -578,13 +592,13 @@
    "region": "SG",
    "title": "First Partner Illustration Collection (Series 2)",
    "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
-   "cents": 3150,
+   "cents": 3200,
    "currency": "SGD",
    "store": "TEFUDA",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
    "refCents": 4500,
    "refLabel": "median store price",
-   "savingPct": 30
+   "savingPct": 29
   },
   {
    "kind": "deal",
@@ -597,20 +611,6 @@
    "store": "Daimonji TCG",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/283397_in_1000x1000.jpg",
    "refCents": 2500,
-   "refLabel": "median store price",
-   "savingPct": 28
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "SG",
-   "title": "Inferno X Japanese Booster Box (M2)",
-   "url": "https://dexcompare.io/sg/p/inferno-x-m2-japanese-booster-box",
-   "cents": 16000,
-   "currency": "SGD",
-   "store": "Cardboard Collectible",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/655968_in_1000x1000.jpg",
-   "refCents": 22200,
    "refLabel": "median store price",
    "savingPct": 28
   }
