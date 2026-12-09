@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-08T21:50:13.261Z",
+ "generatedAt": "2026-12-09T01:44:44.903Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -198,20 +198,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "First Partner Illustration Collection (Series 3)",
-   "url": "https://dexcompare.io/us/p/first-partner-illustration-collection-series-3",
-   "cents": 1495,
-   "currency": "USD",
-   "store": "Galactic Toys & Collectibles",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/695400_in_1000x1000.jpg",
-   "refCents": 2948,
-   "refLabel": "median store price",
-   "savingPct": 49
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Glory of Team Rocket Japanese Booster Box (SV10)",
    "url": "https://dexcompare.io/us/p/glory-of-team-rocket-sv10-japanese-booster-box",
    "cents": 9499,
@@ -233,6 +219,20 @@
    "store": "Zulus Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
    "refCents": 2499,
+   "refLabel": "median store price",
+   "savingPct": 48
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "First Partner Illustration Collection (Series 3)",
+   "url": "https://dexcompare.io/us/p/first-partner-illustration-collection-series-3",
+   "cents": 1495,
+   "currency": "USD",
+   "store": "Galactic Toys & Collectibles",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/695400_in_1000x1000.jpg",
+   "refCents": 2900,
    "refLabel": "median store price",
    "savingPct": 48
   },
@@ -268,15 +268,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Nihil Zero Japanese Booster Pack (M3)",
-   "url": "https://dexcompare.io/us/p/nihil-zero-m3-japanese-booster-pack",
-   "cents": 295,
+   "title": "Journey Together - 3 Pack Blister - Yanmega",
+   "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-yanmega",
+   "cents": 1500,
    "currency": "USD",
-   "store": "Poke-Collect",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/674454_in_1000x1000.jpg",
-   "refCents": 474,
+   "store": "Devastation Store Miami",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610940_in_1000x1000.jpg",
+   "refCents": 2695,
    "refLabel": "median store price",
-   "savingPct": 38
+   "savingPct": 44
   },
   {
    "kind": "deal",
@@ -442,9 +442,9 @@
    "currency": "CAD",
    "store": "House of Cards",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
-   "refCents": 1695,
+   "refCents": 1722,
    "refLabel": "median store price",
-   "savingPct": 41
+   "savingPct": 42
   },
   {
    "kind": "deal",
