@@ -2440,3 +2440,10 @@ Owner, 10 Dec: "find a way to increase our amazon clicks and conversion - I feel
   stock. US, UK and Canada only (Amazon AU converted 2.7% and DE 1% for us). Never in the quick view, a strip, the dock or a pop-up.
   No heading element, so the page outline is unchanged. `tests/amazon-accessories.test.ts`.
 - Read: placement `amazon-accessory` in buy_click and the Associates report (sub-tag) on 24 Dec; remove it if under 20 clicks a week.
+
+## 2026-12-10: Amazon US searchItems 800 → 1,500 a day (owner)
+
+The owner picked "Raise Dex 800→1,500" on 10 Dec. Since ~8 Dec the US Creators API limit is revenue-based and the account's
+status has been "ok" with no 429s, while 496 Dex US products still waited for an ASIN at 800 a day. Amazon pays A$0.55 a tracked
+click against eBay 0.39 and TCGplayer 0.36 (30 days to 9 Dec), so a priced Amazon row on more pages is worth the calls. If 429s
+start, cut MTG, Wargame and Compare Empire first; Dex stays last (ops/amazon-rate-limits.md).
