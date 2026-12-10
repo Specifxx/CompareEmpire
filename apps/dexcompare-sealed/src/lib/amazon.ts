@@ -73,6 +73,7 @@ export const AMAZON_PLACEMENTS = [
   "amazon-guide", // a guide's closing "Where to buy" section
   "amazon-guide-pick", // a guide's per-product "Check price on Amazon" links (the Australian buying guides)
   "amazon-japanese", // the Japanese section (/[region]/japanese): "Check Japanese boxes on Amazon"
+  "amazon-accessory", // product page: the "Protect your pulls" accessory picks under the price table (2026-12-10, lib/amazon-accessories.ts)
 ] as const;
 export type AmazonPlacement = (typeof AMAZON_PLACEMENTS)[number];
 
