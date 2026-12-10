@@ -746,6 +746,8 @@ export interface RunSummary {
   /** the token failure's code and OAuth category, or the search failure's code (e.g. search-http-403), when that is why */
   tokenError: string | null;
   feedsRefreshed: number;
+  /** counted feeds whose search eBay answered with no listing for the product (the old rows stay): an answer, not a failure */
+  feedsEmpty: number;
   /**
    * the fixed feeds and the per-product searches planned (the sweep is reported in `sweep`); a hot-set product that is not an eligible key
    * (a pack, a cheap product) is best effort like the sweep: it is in `hotItems`, not here or in `feedsRefreshed` (the job's exit check)
@@ -874,6 +876,7 @@ export async function runImport(deps: ImportDeps, opts: RunOptions = {}): Promis
     stopped: null,
     tokenError: null,
     feedsRefreshed: 0,
+    feedsEmpty: 0,
     feedsPlanned: plan.feeds.filter((f) => f.bucket !== "items").length,
     sweep: [],
     hot: [],
@@ -1037,6 +1040,7 @@ export async function runImport(deps: ImportDeps, opts: RunOptions = {}): Promis
     const items = selectFeedItems(f, raw, at);
     if (!items.length) {
       b.emptied++; // an empty result keeps the old rows until the bound
+      if (counted(f)) summary.feedsEmpty++;
       if (f.kind === "item") itemEmptied.add(f.feed);
       return;
     }
