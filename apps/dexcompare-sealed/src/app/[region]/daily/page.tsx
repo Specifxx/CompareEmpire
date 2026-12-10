@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 export function generateMetadata({ params }: { params: { region: string } }): Metadata {
   const r = regionOrNotFound(params.region);
   return pageMeta({
-    title: `${SITE_NAME} Price Duel: the daily Pokémon sealed price game`,
+    title: `Daily Pokémon Price Game in ${r.name}: Which Costs More?`,
     description: `Ten pairs of Pokémon sealed products a day: pick the one that costs more at stores in ${r.inName} right now. Same puzzle for everyone, keep your streak, share your score. Free, no account.`,
     path: `/${r.region}/daily`,
     alternates: regionAlternates(r.region, "/daily"),
