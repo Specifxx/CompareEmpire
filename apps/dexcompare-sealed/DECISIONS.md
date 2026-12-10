@@ -2426,3 +2426,17 @@ scroll". Measured at 390×844 before: the phone TCGplayer strip (2026-12-08) sta
 - Placement `phone-tcg-top` (DEPLOY.md), so its clicks read apart from `phone-tcg`. TCGplayer only, rel sponsored, not fixed, no
   prompt, height reserved in the server HTML (CLS 0). Pages the layout serves (deals, types, stores…) keep the block below their content.
 - Reverses "ads below the page's own content" (2026-11-19) for phones only, on the owner's word.
+
+## 2026-12-10: "Protect your pulls": Amazon card-care picks under the price table
+
+Owner, 10 Dec: "find a way to increase our amazon clicks and conversion - I feel like I've been too hellbent on eBay and TCGplayer".
+- Why: in the 30 days to 9 Dec an Amazon click earned A$0.55 (A$822 / 1,499 tracked clicks) against eBay A$0.39 and TCGplayer
+  A$0.36, and 274 of the 290 items our US visitors ordered were NOT the item we linked: Amazon pays on the whole basket for 24 hours.
+  Any useful, closely related reason to visit Amazon earns.
+- What: four card-care picks (penny sleeves, toploaders, Dragon Shield matte sleeves, a Vault X zip binder) in one card under the
+  price table of an in-stock, non-pre-order product page (`components/AmazonAccessories.tsx`, `lib/amazon-accessories.ts`).
+- Rules kept: exact product-name searches (never a bare keyword), the region's hard-coded tag, ascsubtag
+  `dex-<region>-amazon-accessory`, rel sponsored nofollow noopener, an "Ad" label and the Associates statement, NO price, rating or
+  stock. US, UK and Canada only (Amazon AU converted 2.7% and DE 1% for us). Never in the quick view, a strip, the dock or a pop-up.
+  No heading element, so the page outline is unchanged. `tests/amazon-accessories.test.ts`.
+- Read: placement `amazon-accessory` in buy_click and the Associates report (sub-tag) on 24 Dec; remove it if under 20 clicks a week.
