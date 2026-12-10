@@ -54,3 +54,8 @@ test("on phones the strip is on the first screen: compact, phones only, its own 
   for (const f of ["src/app/[region]/page.tsx", "src/app/[region]/p/[slug]/page.tsx", "src/app/[region]/sets/[set]/page.tsx", "src/app/(site)/page.tsx", "src/app/[region]/sealed/Browse.tsx"])
     assert.match(read(f), /at="top"/, `${f} has the phone's top strip`);
 });
+
+test("the set page's title row wraps, so the long share button never squeezes the title and pushes the top strip off the first screen", () => {
+  const src = read("src/app/[region]/sets/[set]/page.tsx");
+  assert.match(src, /flex flex-wrap items-start justify-between[^"]*">\s*<h1 id="set-title" className="min-w-0 flex-1 basis-40/);
+});
