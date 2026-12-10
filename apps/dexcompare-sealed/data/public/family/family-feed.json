@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-09T16:17:52.925Z",
+ "generatedAt": "2026-12-10T00:31:00.890Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -204,23 +204,9 @@
    "currency": "USD",
    "store": "Primepull TCG",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/629197_in_1000x1000.jpg",
-   "refCents": 18749,
+   "refCents": 18499,
    "refLabel": "median store price",
    "savingPct": 49
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "League Battle Deck - Mega Lucario ex",
-   "url": "https://dexcompare.io/us/p/league-battle-deck-mega-lucario-ex",
-   "cents": 1299,
-   "currency": "USD",
-   "store": "Zulus Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
-   "refCents": 2499,
-   "refLabel": "median store price",
-   "savingPct": 48
   },
   {
    "kind": "deal",
@@ -277,6 +263,20 @@
    "refCents": 2695,
    "refLabel": "median store price",
    "savingPct": 44
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Terastal Festival ex Japanese Booster Pack (SV8a)",
+   "url": "https://dexcompare.io/us/p/terastal-festival-ex-sv8a-japanese-booster-pack",
+   "cents": 995,
+   "currency": "USD",
+   "store": "Black Wolf Collectibles",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/603429_in_1000x1000.jpg",
+   "refCents": 1599,
+   "refLabel": "median store price",
+   "savingPct": 38
   },
   {
    "kind": "deal",
@@ -386,7 +386,7 @@
    "currency": "CAD",
    "store": "Just-a-Hobby",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/654567_in_1000x1000.jpg",
-   "refCents": 3249,
+   "refCents": 3272,
    "refLabel": "median store price",
    "savingPct": 45
   },
@@ -414,9 +414,23 @@
    "currency": "CAD",
    "store": "Sky Fox Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 4497,
+   "refCents": 4499,
    "refLabel": "median store price",
    "savingPct": 44
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "Holiday Calendar 2025",
+   "url": "https://dexcompare.io/ca/p/holiday-calendar-2025",
+   "cents": 9999,
+   "currency": "CAD",
+   "store": "MyPops.ca",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/639828_in_1000x1000.jpg",
+   "refCents": 17499,
+   "refLabel": "median store price",
+   "savingPct": 43
   },
   {
    "kind": "deal",
@@ -431,20 +445,6 @@
    "refCents": 599,
    "refLabel": "median store price",
    "savingPct": 42
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "30th Celebration Japanese Booster Pack (M6a)",
-   "url": "https://dexcompare.io/ca/p/30th-celebration-m6a-japanese-booster-pack",
-   "cents": 999,
-   "currency": "CAD",
-   "store": "House of Cards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
-   "refCents": 1695,
-   "refLabel": "median store price",
-   "savingPct": 41
   },
   {
    "kind": "deal",
