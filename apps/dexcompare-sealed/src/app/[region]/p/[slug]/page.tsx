@@ -587,6 +587,9 @@ export default async function ProductPage({ params }: { params: { region: string
   return (
     <div className="page pb-8 pt-4 sm:pt-8">
       {!preFooter && <NoPreFooter />}
+      {/* Phones only: the compact TCGplayer strip at the very top, above the title (owner, 2026-12-10: "It needs to be at the top").
+          Under the best price it sat 640-800px down on a 390px phone, behind the bottom menu (live check, 10 Dec). */}
+      <InlineAds region={r.region} tiles={tcgTiles} className="mb-4" at="top" />
       <Breadcrumbs
         items={[
           { href: `/${r.region}`, label: r.name },
@@ -771,9 +774,6 @@ export default async function ProductPage({ params }: { params: { region: string
           />
         </div>
       </div>
-
-      {/* Phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10: ads "should appear without having to scroll"). */}
-      <InlineAds region={r.region} tiles={tcgTiles} className="mt-5" at="top" />
 
       {/* Jump links (owner, 2026-11-23 UX review, P1 13: a ~9,500px page needs anchors). Sticky under the header. */}
       <nav aria-label="On this page" className="sticky top-[var(--hdr)] z-20 -mx-4 mt-8 border-b border-line bg-bg/95 px-4 backdrop-blur sm:mx-0 sm:px-0">

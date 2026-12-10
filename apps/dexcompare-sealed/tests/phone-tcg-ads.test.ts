@@ -59,3 +59,13 @@ test("the set page's title row wraps, so the long share button never squeezes th
   const src = read("src/app/[region]/sets/[set]/page.tsx");
   assert.match(src, /flex flex-wrap items-start justify-between[^"]*">\s*<h1 id="set-title" className="min-w-0 flex-1 basis-40/);
 });
+
+// 10 Dec live check: on the product page the strip sat under the best price, 640-800px down a 390px screen (behind the bottom
+// menu). The owner asked for the top ("It needs to be at the top"), so it is the page's first block, above the breadcrumbs.
+test("the product page's phone strip is the first block, above the breadcrumbs", () => {
+  const page = read("src/app/[region]/p/[slug]/page.tsx");
+  const strip = page.indexOf('at="top"');
+  assert.ok(strip > 0, "the product page mounts the top strip");
+  assert.ok(strip < page.indexOf("<Breadcrumbs"), "above the breadcrumbs");
+  assert.equal(page.split('at="top"').length - 1, 1, "once");
+});
