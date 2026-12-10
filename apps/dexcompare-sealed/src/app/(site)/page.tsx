@@ -126,6 +126,12 @@ export default async function Landing() {
         <RegionChips className="hero-regions rise mt-6 justify-center" style={riseAt(3)} />
         <SoftWaysIn formId="landing-search" links={HERO_LINKS} />
       </Hero>
+      {/* Phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10: ads "should appear without having to scroll"). */}
+      <div className="page mt-4 md:hidden">
+        <RailTilesProvider tiles={gutterTiles}>
+          <SoftInlineAds tiles={railTiles} at="top" />
+        </RailTilesProvider>
+      </div>
       {/* The giveaway, while it is open (owner, 2026-11-22: "feature it on our homepage"). */}
       <div className="home-give page">
         <SignInSlides surface="home" variant="banner" fallback={<GiveawayHomeBanner />} />
@@ -142,7 +148,7 @@ export default async function Landing() {
           the visitor came for, before the reading matter and the FAQ; never under the hero. Browser only, height reserved; labelled Ad. */}
       <div className="page mb-16">
         <RailTilesProvider tiles={gutterTiles}>
-          <SoftInlineAds tiles={railTiles} />
+          <SoftInlineAds tiles={railTiles} at="bottom" />
         </RailTilesProvider>
       </div>
 

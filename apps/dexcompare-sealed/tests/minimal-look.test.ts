@@ -100,7 +100,7 @@ test("Fold: reading matter stays in the HTML as a closed <details>, its heading 
 
 test("the region home in order: hero, the shelf, the two ad banners below it, the sets, the folds, the questions; nothing the owner cut", () => {
   const page = src("app/[region]/page.tsx");
-  const order = ["<Hero>", "</Hero>", "<Tabs tabs={shelf}", "<InlineAds", "<FeaturedAds", 'title="Latest sets"', "<WeeklyDropsBox", "<Folds", "<RegionReport", "<RegionsCompared", "<SetIndex", "<HubSummaryText", "<HubFaqSection", "<CompareOtherTcgs", "<RecentlyViewed"];
+  const order = ["<Hero>", "</Hero>", "<Tabs tabs={shelf}", 'at="bottom"', "<FeaturedAds", 'title="Latest sets"', "<WeeklyDropsBox", "<Folds", "<RegionReport", "<RegionsCompared", "<SetIndex", "<HubSummaryText", "<HubFaqSection", "<CompareOtherTcgs", "<RecentlyViewed"];
   let at = -1;
   for (const k of order) {
     const i = page.indexOf(k, at + 1);
@@ -116,7 +116,11 @@ test("the region home in order: hero, the shelf, the two ad banners below it, th
   assert.doesNotMatch(page, /HypeNow|CreatorsCornerBadge|HeroCards|HeroSparks|SiteReviews|olderInStockData|<EbayStrip|PreorderBanner|PremiumSlides/);
   for (const f of ["components/HypeNow.tsx", "components/HeroSparks.tsx", "components/SideNav.tsx", "components/creators/CreatorsCornerBadge.tsx", "components/home/HeroCards.tsx", "components/home/SoftHeroCards.tsx"])
     assert.ok(!existsSync(new URL(`../src/${f}`, import.meta.url)), `${f} is deleted, not hidden`);
-  assert.equal((page.match(/<InlineAds/g) ?? []).length, 1, "one ad block");
+  // One block per width (owner, 2026-12-10: phone ads "should appear without having to scroll"): the compact strip after the hero on
+  // phones (at="top", md:hidden), the block under the shelf from md up (at="bottom").
+  assert.equal((page.match(/<InlineAds/g) ?? []).length, 2, "one ad block per width");
+  assert.match(page, /<InlineAds [^>]*at="top"/);
+  assert.match(page, /<InlineAds [^>]*at="bottom"/);
   // What a crawler is told is the page's own business: untouched by the redesign.
   assert.match(page, /export async function generateMetadata/);
   assert.match(page, /const getOverview = cache\(/);

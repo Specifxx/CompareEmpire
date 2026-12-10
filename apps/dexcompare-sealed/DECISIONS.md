@@ -2411,3 +2411,18 @@ marketplaces (TCGplayer), eBay and Amazon never; no store in stock means no pric
 the old cards, never a broken image. Cost: unchanged in kind. The route is still `force-dynamic`, drawn only when someone shares a
 link, and held a day by the CDN (one photo fetch and one render per shared product per day, no ISR, nothing prerendered);
 the PNG is larger with a photo (~0.3 to 0.6 MB), a few dozen a day at most. `tests/og-photo.test.ts`. A photo the route wanted and could not fetch holds its fallback card one minute (`s-maxage=60`, no SWR), never the day: Reddit freezes the first thumbnail it gets (Fable review). The price label says "Cheapest store price today" so pre-orders read right.
+
+## 2026-12-10: Phone ads on the first screen
+
+Owner, 10 Dec: "Mobile phone ads for our websites must be near the top thanks not near the bottom … should appear without having to
+scroll". Measured at 390×844 before: the phone TCGplayer strip (2026-12-08) started 1,970px down the landing page, 2,600px down /us,
+5,074px down a product page and 7,197px down a set page; /us/sealed had none.
+
+- Pages that place their own block now place it twice, one per width: `at="top"` is a compact strip (`PhoneTopStrip`, 162px: Ad pill,
+  the rails' sealed picks, most popular first, 84px tiles, "Shop →") on the phone's first screen, phones only (`md:hidden`); `at="bottom"`
+  is the old block in the old spot, now `max-md:hidden`, so no width draws two. After: landing 651px (under the hero), /us 613px (under
+  "Popular now"), product 588px (under the price alert, before the jump links), set 487px (under the title and chips), /us/sealed 407px
+  (page 1, under "Prices checked", the layout's sealed picks).
+- Placement `phone-tcg-top` (DEPLOY.md), so its clicks read apart from `phone-tcg`. TCGplayer only, rel sponsored, not fixed, no
+  prompt, height reserved in the server HTML (CLS 0). Pages the layout serves (deals, types, stores…) keep the block below their content.
+- Reverses "ads below the page's own content" (2026-11-19) for phones only, on the owner's word.
