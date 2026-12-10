@@ -177,8 +177,10 @@ export default async function SetPage({ params }: { params: { region: string; se
           </div>
           <div className="min-w-0 sm:self-end">
             <div className="eyebrow">{s.series} series</div>
-            <div className="mt-1 flex items-start justify-between gap-3">
-              <h1 id="set-title" className="min-w-0 break-words ph-h1">
+            {/* The row wraps: the share test's long "Share · get a deal" button drops under the title on a phone instead of squeezing it
+                to one word a line, which pushed the first-screen ad strip below the fold (2026-12-10 review). The icon-only button fits beside it. */}
+            <div className="mt-1 flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+              <h1 id="set-title" className="min-w-0 flex-1 basis-40 break-words ph-h1">
                 {setH1(s)}
               </h1>
               <ShareButton title={name} path={`/${r.region}/sets/${s.slug}`} kind="set" deal={`/${r.region}/deals`} />
