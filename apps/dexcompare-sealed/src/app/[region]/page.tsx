@@ -306,6 +306,10 @@ export default async function RegionHome({ params }: { params: { region: string 
           ))}
         </div>
       )}
+      {/* Phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10: ads "should appear without having to scroll"). */}
+      <div className="page mt-4 md:hidden">
+        <InlineAds region={r.region} tiles={tcgTiles} at="top" />
+      </div>
       {/* The page places its own ad block (below): none above the footer. */}
       <NoPreFooter />
       {/* One column (home-flow), so a phone can show the products before the giveaway (globals.css, "The phone's home page,
@@ -327,7 +331,7 @@ export default async function RegionHome({ params }: { params: { region: string 
         )}
 
         {/* The ads sit under the in-stock shelf, never above the page's own content (2026-11-19, core-update quality pass). */}
-        <InlineAds region={r.region} tiles={tcgTiles} className="mt-10" />
+        <InlineAds region={r.region} tiles={tcgTiles} className="mt-10" at="bottom" />
         {/* Paid featured listings (lib/featured-ads.ts): drawn in the browser from RiftCompare's feed, nothing when there are none. */}
         <FeaturedAds region={r.market} className="mt-2" />
 

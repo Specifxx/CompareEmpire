@@ -188,6 +188,8 @@ export default async function SetPage({ params }: { params: { region: string; se
             <SetChips s={s} pre={pre} open={open.length} total={products.length} />
           </ul>
         </div>
+        {/* Phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10: ads "should appear without having to scroll"). */}
+        <InlineAds region={r.region} tiles={tcgTiles} className="mt-4" at="top" />
         {(way || pre || us) && (
           // Two fixed columns from sm (the cheapest pack; then the calendar and the labelled TCGplayer link stacked), so no line
           // wraps differently when the web font arrives and nothing below moves.
@@ -408,7 +410,7 @@ export default async function SetPage({ params }: { params: { region: string; se
       )}
       <HubFaqSection faq={faq} id="set-faq" title={`Questions about ${name}`} />
       {/* Ads sit below the page's own content, never above it (2026-11-19, core-update quality pass). */}
-      <InlineAds region={r.region} tiles={tcgTiles} className="mt-8" />
+      <InlineAds region={r.region} tiles={tcgTiles} className="mt-8" at="bottom" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
     </div>
   );

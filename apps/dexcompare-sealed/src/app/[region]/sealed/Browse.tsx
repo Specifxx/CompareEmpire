@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Ago } from "@/components/Ago";
 import { BrowseGrid } from "@/components/BrowseGrid";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { InlineAds } from "@/components/InlineAds";
 import { EbayStrip } from "@/components/EbayStrip";
 import { WeeklyDropsBox } from "@/components/WeeklyDropsBox";
 import { ALERT_SITE_KEY } from "@/lib/alert-feed";
@@ -74,6 +75,8 @@ export async function BrowsePage({ r, page }: { r: RegionInfo; page: number }) {
           </span>
         </p>
       )}
+      {/* Page 1, phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10), the layout's sealed picks. */}
+      {page === 1 && <InlineAds region={r.region} tiles={[]} className="mt-4" at="top" />}
       <h2 className="sr-only">Products</h2>
       <div className="mt-6">
         {/* Page 1 only: the sealed Pokémon strip (image tiles of real listings; the compact CTA row when there are none), on a row of its

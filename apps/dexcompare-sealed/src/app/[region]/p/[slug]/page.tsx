@@ -771,6 +771,9 @@ export default async function ProductPage({ params }: { params: { region: string
         </div>
       </div>
 
+      {/* Phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10: ads "should appear without having to scroll"). */}
+      <InlineAds region={r.region} tiles={tcgTiles} className="mt-5" at="top" />
+
       {/* Jump links (owner, 2026-11-23 UX review, P1 13: a ~9,500px page needs anchors). Sticky under the header. */}
       <nav aria-label="On this page" className="sticky top-[var(--hdr)] z-20 -mx-4 mt-8 border-b border-line bg-bg/95 px-4 backdrop-blur sm:mx-0 sm:px-0">
         <ul className="scroller gap-1 py-1.5 text-sm font-semibold">
@@ -1015,7 +1018,7 @@ export default async function ProductPage({ params }: { params: { region: string
       <RecentTracker region={r.region} slug={p.slug} />
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />}
       {/* Ads sit below the page's own content, never above it (2026-11-19, core-update quality pass). */}
-      <InlineAds region={r.region} tiles={tcgTiles} className="mt-8" />
+      <InlineAds region={r.region} tiles={tcgTiles} className="mt-8" at="bottom" />
     </div>
   );
 }

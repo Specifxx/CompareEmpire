@@ -57,9 +57,9 @@ export function LayoutInlineAds({ region, tiles }: { region: Region; tiles: Tcgp
 }
 
 /** The same banners on the landing page, in the visitor's suggested or picked region (the US until known). */
-export function SoftInlineAds({ tiles, className = "" }: { tiles: TcgplayerTile[]; className?: string }) {
+export function SoftInlineAds({ tiles, className = "", at }: { tiles: TcgplayerTile[]; className?: string; at?: AdSpot }) {
   const region = useSoftRegion();
-  return <InlineAds key={region} region={region} tiles={tiles} className={className} />;
+  return <InlineAds key={region} region={region} tiles={tiles} className={className} at={at} />;
 }
 
 type Tile = { key: string; href: string; img: string; title: string; price: string };
@@ -146,10 +146,14 @@ function Empty({ loading, href, retailer, placement, label, btn }: { loading: bo
  *  The heavy-ad test's own top pair (heavy-* placements, Bill's test, read 10 Dec) still draws. DECISIONS.md, 2026-12-03. */
 export const INLINE_ADS_ON = false;
 
-type InlineProps = { region: Region; tiles: TcgplayerTile[]; className?: string; ebayPlacement?: Placement; tcgPlacement?: Placement };
+/** Where a mount sits: "top" = the phone's first screen (phones only), "bottom" = the old spot below the content (from tablet width
+ *  up, once the page has a top mount); none = every width under the rails (pages with one mount). */
+export type AdSpot = "top" | "bottom";
+type InlineProps = { region: Region; tiles: TcgplayerTile[]; className?: string; ebayPlacement?: Placement; tcgPlacement?: Placement; at?: AdSpot };
 
 export function InlineAds(props: InlineProps) {
-  if (!INLINE_ADS_ON && !String(props.ebayPlacement ?? "").startsWith("heavy")) return PHONE_TCG_ON ? <PhoneTcgAds region={props.region} tiles={props.tiles} className={props.className} /> : null;
+  if (!INLINE_ADS_ON && !String(props.ebayPlacement ?? "").startsWith("heavy")) return PHONE_TCG_ON ? <PhoneTcgAds region={props.region} tiles={props.tiles} className={props.className} at={props.at} /> : null;
+  if (props.at === "top") return null;
   return <InlineAdsOn {...props} />;
 }
 
@@ -226,22 +230,31 @@ export const PHONE_TCG_HIDE = "min-[1440px]:hidden";
 export const PHONE_TCG_UNTIL = GUTTER_MIN;
 
 /** The strip's tiles: the given sealed tiles in their order (most popular first), up to PHONE_TCG_MAX, placement phone-tcg; none under two. Pure. */
-export function phoneTcgTiles(tiles: TcgplayerTile[], region: Region): Tile[] {
+export function phoneTcgTiles(tiles: TcgplayerTile[], region: Region, placement: Placement = PHONE): Tile[] {
   if (tiles.length < 2) return [];
   const us = region === "us";
   return tiles.slice(0, PHONE_TCG_MAX).map((t) => ({
     key: `p${t.slug}`,
-    href: tcgplayerAffiliateUrl(t.url, region, PHONE),
+    href: tcgplayerAffiliateUrl(t.url, region, placement),
     img: thumb(t.imageUrl, 400) ?? t.imageUrl,
     title: t.name,
     price: us ? money(t.priceCents, "US") : `US${money(t.priceCents, "US")}`,
   }));
 }
 
-function PhoneTcgAds({ region, tiles, className = "" }: { region: Region; tiles: TcgplayerTile[]; className?: string }) {
+// ABOVE THE FOLD ON PHONES (owner, 2026-12-10: "Mobile phone ads for our websites must be near the top … should appear without having to
+// scroll"). Pages that place their own block now place it twice: `at="top"` on the phone's first screen and `at="bottom"` in the old spot.
+// The top one is the compact strip (PhoneTopStrip), phones only (md:hidden), placement phone-tcg-top so its clicks read on their own; the
+// bottom one then shows only from md to the rails' width (max-md:hidden), so no width ever draws two.
+export const PHONE_TOP_H = 162;
+const PHONE_TOP: Placement = "phone-tcg-top";
+
+function PhoneTcgAds({ region, tiles, className = "", at }: { region: Region; tiles: TcgplayerTile[]; className?: string; at?: AdSpot }) {
   const rail = useRailTiles();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+  if (at === "top") return <PhoneTopStrip region={region} tiles={rail && rail.length >= 2 ? rail : tiles} mounted={mounted} className={className} />;
+  if (at === "bottom") className = `${className} max-md:hidden`;
   const items = phoneTcgTiles(rail && rail.length >= 2 ? rail : tiles, region);
   if (!mounted) {
     return (
@@ -283,5 +296,39 @@ function PhoneTcgAds({ region, tiles, className = "" }: { region: Region; tiles:
         {!us && " TCGplayer prices are in US$."}
       </p>
     </div>
+  );
+}
+
+/** The phone's first-screen strip: compact, one row of small sealed tiles scrolling sideways, Ad pill, Shop link. Phones only (md:hidden). */
+function PhoneTopStrip({ region, tiles, mounted, className }: { region: Region; tiles: TcgplayerTile[]; mounted: boolean; className: string }) {
+  const box = `md:hidden ${className}`;
+  if (!mounted) return <div data-inline-ad aria-hidden="true" className={box} style={{ height: PHONE_TOP_H }} />;
+  const items = phoneTcgTiles(tiles, region, PHONE_TOP);
+  if (items.length === 0) return null;
+  const us = region === "us";
+  return (
+    <section role="group" aria-label="Ad: popular sealed on TCGplayer" data-inline-ad data-ad={PHONE_TOP} className={`promo-box flex min-w-0 flex-col p-2 ${box}`} style={{ height: PHONE_TOP_H }}>
+      <div className="flex h-5 shrink-0 items-center gap-1.5">
+        <span className="ad-pill">Ad</span>
+        <span className="min-w-0 flex-1 truncate text-xs font-bold leading-tight text-ink">Top sealed · TCGplayer{us ? "" : " · US$"}</span>
+        <OutboundLink href={tcgplayerSearchUrl("", region, PHONE_TOP)} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={PHONE_TOP} className="shrink-0 text-[11px] font-semibold text-ink hover:underline">
+          Shop →
+        </OutboundLink>
+      </div>
+      <ul role="list" className="scroller mt-1.5 h-[120px] gap-2">
+        {items.map((t, i) => (
+          <li key={t.key} className="w-[84px] shrink-0">
+            <OutboundLink href={t.href} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={PHONE_TOP} title={`${t.title} · ${t.price}`} className="group flex h-[120px] flex-col rounded-lg border border-line bg-surface p-1">
+              <span className="plate relative block h-[74px] w-full shrink-0 overflow-hidden rounded-md">
+                <img src={t.img} alt={t.title} width={76} height={74} loading={i < 3 ? "eager" : "lazy"} decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-contain p-0.5" />
+              </span>
+              <span className="mt-1 block h-[14px] truncate text-[10px] font-semibold leading-[14px]">{t.title}</span>
+              <span className="tabular block h-4 truncate text-xs font-bold leading-4">{t.price}</span>
+              <span className="sr-only">, on TCGplayer</span>
+            </OutboundLink>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

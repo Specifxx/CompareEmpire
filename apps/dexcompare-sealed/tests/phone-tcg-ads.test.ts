@@ -40,3 +40,17 @@ test("it hands over to the rails at exactly their width, is TCGplayer only, labe
   assert.match(read("src/lib/affiliate.ts"), /"phone-tcg"/);
   assert.match(read("src/app/[region]/layout.tsx"), /<RailTilesProvider tiles=\{rail\}>/);
 });
+
+test("on phones the strip is on the first screen: compact, phones only, its own placement, and the lower block skips phones", () => {
+  const s = read("src/components/InlineAds.tsx");
+  const top = s.slice(s.indexOf("function PhoneTopStrip"));
+  assert.match(top, /md:hidden/);
+  assert.match(top, /ad-pill">Ad</);
+  assert.match(top, /height: PHONE_TOP_H/, "height reserved (CLS 0)");
+  assert.match(top, /PHONE_TOP/);
+  assert.doesNotMatch(top, /amazon|ebay|\bfixed\b|sticky/i);
+  assert.match(s, /if \(at === "bottom"\) className = `\$\{className\} max-md:hidden`/);
+  assert.match(read("src/lib/affiliate.ts"), /"phone-tcg-top"/);
+  for (const f of ["src/app/[region]/page.tsx", "src/app/[region]/p/[slug]/page.tsx", "src/app/[region]/sets/[set]/page.tsx", "src/app/(site)/page.tsx", "src/app/[region]/sealed/Browse.tsx"])
+    assert.match(read(f), /at="top"/, `${f} has the phone's top strip`);
+});
