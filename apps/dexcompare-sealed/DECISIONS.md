@@ -2440,6 +2440,8 @@ Owner, 10 Dec: "find a way to increase our amazon clicks and conversion - I feel
   stock. US, UK and Canada only (Amazon AU converted 2.7% and DE 1% for us). Never in the quick view, a strip, the dock or a pop-up.
   No heading element, so the page outline is unchanged. `tests/amazon-accessories.test.ts`.
 - Read: placement `amazon-accessory` in buy_click and the Associates report (sub-tag) on 24 Dec; remove it if under 20 clicks a week.
+- Review fix, same day: the card showed on a sold-out page too (the table still lists the sold-out rows, so `p.offers.length > 0`
+  was true). It now needs an in-stock store offer (`best`), as the entry above says.
 
 ## 2026-12-10: Amazon US searchItems 800 → 1,500 a day (owner)
 
