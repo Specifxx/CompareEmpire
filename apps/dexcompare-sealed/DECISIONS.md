@@ -2442,3 +2442,10 @@ Owner, 10 Dec: "find a way to increase our amazon clicks and conversion - I feel
 - Read: placement `amazon-accessory` in buy_click and the Associates report (sub-tag) on 24 Dec; remove it if under 20 clicks a week.
 - Review fix, same day: the card showed on a sold-out page too (the table still lists the sold-out rows, so `p.offers.length > 0`
   was true). It now needs an in-stock store offer (`best`), as the entry above says.
+
+## 2026-12-10: Amazon US searchItems 800 → 1,500 a day (owner)
+
+The owner picked "Raise Dex 800→1,500" on 10 Dec. Since ~8 Dec the US Creators API limit is revenue-based and the account's
+status has been "ok" with no 429s, while 496 Dex US products still waited for an ASIN at 800 a day. Amazon pays A$0.55 a tracked
+click against eBay 0.39 and TCGplayer 0.36 (30 days to 9 Dec), so a priced Amazon row on more pages is worth the calls. If 429s
+start, cut MTG, Wargame and Compare Empire first; Dex stays last (ops/amazon-rate-limits.md).

@@ -6,7 +6,7 @@
 // after a few days for a product visitors click, else after 14 (missRecheckDays); a miss is searched a second time with
 // Amazon's own title form ("Pokémon TCG: ...") before it is recorded. Without credentials it does nothing; a store whose account has no API access yet (403) ends that region
 // quietly and the next still runs. data/amazon/status-<region>.json says what the last run did.
-//   npx tsx scripts/amazon-asins.ts            searchItems a day: US 800, other regions 300 (SEARCH_BUDGET; owner, 2026-11-26:
+//   npx tsx scripts/amazon-asins.ts            searchItems a day: US 1,500 (owner, 2026-12-10; 800 from 2026-11-26), other regions 300 (SEARCH_BUDGET; owner, 2026-11-26:
 //   DexCompare earns the most, so it takes more of the network's shared allowance; AMAZON_SEARCH_BUDGET can only lower it)
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -20,8 +20,8 @@ import { regionProducts, type PubProduct } from "./amazon-shared";
 
 const DIR = path.join(process.cwd(), "data", "amazon");
 export const API_REGIONS: Region[] = ["au", "us", "uk", "ca", "eu"];
-/** searchItems calls a region a day (owner, 2026-11-26). The env var can only lower it. */
-export const SEARCH_BUDGET: Partial<Record<Region, number>> = { us: 800, uk: 300, ca: 300, au: 300, eu: 300 };
+/** searchItems calls a region a day (owner, 2026-11-26; US 1,500 since 2026-12-10). The env var can only lower it. */
+export const SEARCH_BUDGET: Partial<Record<Region, number>> = { us: 1500, uk: 300, ca: 300, au: 300, eu: 300 };
 export const searchBudget = (r: Region, env: Record<string, string | undefined> = process.env) => {
   const cap = SEARCH_BUDGET[r] ?? 0;
   const asked = Number(env.AMAZON_SEARCH_BUDGET);

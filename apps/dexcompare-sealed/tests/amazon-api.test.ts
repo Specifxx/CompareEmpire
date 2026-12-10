@@ -96,14 +96,14 @@ test("Amazon's row only for types Amazon carries (owner, 2026-11-12)", async () 
 test("Amazon budget: US first and largest, env can only lower it", async () => {
   const { searchBudget, SEARCH_BUDGET } = await import("../scripts/amazon-asins");
   const { buildCalls, BUILD_CALLS } = await import("../scripts/fetch-amazon-prices");
-  assert.equal(SEARCH_BUDGET.us, 800);
+  assert.equal(SEARCH_BUDGET.us, 1500);
   assert.equal(BUILD_CALLS.us, 100);
   for (const r of ["uk", "ca", "au", "eu"] as const) {
     assert.ok(SEARCH_BUDGET[r]! <= 300 && BUILD_CALLS[r]! <= 50, r);
   }
-  assert.equal(searchBudget("us", {}), 800);
+  assert.equal(searchBudget("us", {}), 1500);
   assert.equal(searchBudget("us", { AMAZON_SEARCH_BUDGET: "100" }), 100);
-  assert.equal(searchBudget("us", { AMAZON_SEARCH_BUDGET: "5000" }), 800);
+  assert.equal(searchBudget("us", { AMAZON_SEARCH_BUDGET: "5000" }), 1500);
   assert.equal(searchBudget("us", { AMAZON_SEARCH_BUDGET: "0" }), 0);
   assert.equal(buildCalls("us", { AMAZON_BUILD_CALLS: "9999" }), 100);
   assert.equal(buildCalls("uk", {}), 50);
