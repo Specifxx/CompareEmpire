@@ -130,7 +130,8 @@ test("the region home as a crawler reads it: one h1, every shelf list and every 
   for (const region of ["us", "au"] as const) {
     const html = await regionHome(region);
     assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, `${region}: one h1`);
-    assert.match(html, /^<div><section class="hero">/);
+    // 2026-12-10 (owner: phone ads "at the top"): the phone-only TCGplayer strip box comes first, then the hero.
+    assert.match(html, /^<div>(<div class="page mt-3 md:hidden"><div data-inline-ad="true" aria-hidden="true" class="md:hidden " style="height:162px"><\/div><\/div>)?<section class="hero">/);
     const hero = html.slice(0, html.indexOf("</section>"));
     assert.doesNotMatch(hero, new RegExp(`href="/${region}/p/|pc-link|data-ad`), `${region}: no product and no ad in the hero`);
     assert.match(hero, /role="search"/);
