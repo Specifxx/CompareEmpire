@@ -961,6 +961,8 @@ test("run: a feed's rows are REPLACED (never appended); an empty or failed refre
   assert.equal(db.feeds.get("EBAY_US|item:etb-none")!.items[0].id, "b", "an empty result keeps the old rows");
   assert.equal(s.buckets.items.emptied, 1);
   assert.equal(s.buckets.items.refreshed, 1);
+  // the job's exit check counts an empty answer as answered, not failed (10 Dec 2026)
+  assert.equal(s.feedsRefreshed + s.feedsEmpty, 2);
   // every search of a feed failing keeps the rows too
   const h2 = harness((url) => (url.includes("/oauth2/token") ? okToken() : json({}, 500)));
   const db2 = fakeDb(rows);
@@ -968,6 +970,8 @@ test("run: a feed's rows are REPLACED (never appended); an empty or failed refre
   const s2 = await runImport(deps(db2, h2), { only: ["items"], concurrency: 1 });
   assert.equal(db2.feeds.get("EBAY_US|item:etb-us")!.items[0].id, "a");
   assert.equal(s2.buckets.items.failed, 2);
+  assert.equal(s2.feedsEmpty, 0);
+  assert.equal(s2.feedsRefreshed, 0);
   // a database failure on one feed is that feed's failure only
   const db3 = fakeDb(rows, { failReplace: (f) => f.includes("etb-us") });
   const e3 = ebay();

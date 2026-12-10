@@ -31,7 +31,7 @@
 // optional EBAY_DAILY_CAP (2500, max 2500: this site's share of a 5,000 keyset shared with the owner's other site; set it on
 // BOTH sites), EBAY_RUN_CAP (2200), EBAY_SWEEP_CALLS (1700), EBAY_LISTING_MAX_AGE_HOURS (26).
 // Exit 1: token failure (only eBay's OAuth error category is printed), a search refusal or the circuit breaker, or fewer than
-// half of the planned feeds refreshed (the fixed feeds and the per-product searches; the sweep is reported on its own).
+// half of the planned feeds answered, refreshed or empty (the fixed feeds and the per-product searches; the sweep is reported on its own).
 process.env.DEXCOMPARE_SCRIPT = "1";
 
 import { appendFileSync, readFileSync } from "node:fs";
@@ -97,8 +97,10 @@ async function main() {
   else if (summary.stopped === "forbidden") problems.push(`eBay refused the search (${summary.tokenError ?? "http 401/403"}). The keyset needs Buy API (Browse) access in the production environment; see DEPLOY.md, Troubleshooting. The run stopped after the first refusal.`);
   else if (summary.stopped === "failing") problems.push(`${BREAKER_FAILURES} searches in a row failed (last: ${summary.tokenError ?? "error"}); the run stopped to protect the daily call budget.`);
   else if (summary.stopped === "empty") problems.push(`${BREAKER_EMPTY} searches in a row returned no listings at all; the run stopped to protect the daily call budget. Check the filter syntax and the keyset (DEPLOY.md, Troubleshooting).`);
-  else if (summary.feedsPlanned > 0 && summary.feedsRefreshed < summary.feedsPlanned * 0.5) {
-    problems.push(`Only ${summary.feedsRefreshed} of ${summary.feedsPlanned} planned feeds refreshed${summary.stopped ? ` (run stopped: ${summary.stopped})` : ""}.`);
+  // An empty answer is eBay saying "nothing listed", not a failure (10 Dec: a run that searched 250 clicked or cheap products, 151 of
+  // them with no listing on eBay, went red and skipped its publish). Red only when fewer than half were answered at all.
+  else if (summary.feedsPlanned > 0 && summary.feedsRefreshed + summary.feedsEmpty < summary.feedsPlanned * 0.5) {
+    problems.push(`Only ${summary.feedsRefreshed + summary.feedsEmpty} of ${summary.feedsPlanned} planned feeds answered (${summary.feedsRefreshed} refreshed, ${summary.feedsEmpty} empty)${summary.stopped ? ` (run stopped: ${summary.stopped})` : ""}.`);
   }
   if (summary.stopped === "rate-limited") console.log("::warning::eBay answered 429 (rate limited): the run stopped; the previous rows were kept.");
   if (problems.length) {
