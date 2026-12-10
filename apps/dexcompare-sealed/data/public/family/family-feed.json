@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-10T10:03:47.722Z",
+ "generatedAt": "2026-12-10T18:18:00.684Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -198,6 +198,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "Super Electric Breaker Japanese Booster Pack (SV8)",
+   "url": "https://dexcompare.io/us/p/super-electric-breaker-sv8-japanese-booster-pack",
+   "cents": 499,
+   "currency": "USD",
+   "store": "New Cut - Card N All Gaming",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/587727_in_1000x1000.jpg",
+   "refCents": 997,
+   "refLabel": "median store price",
+   "savingPct": 50
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Glory of Team Rocket Japanese Booster Box (SV10)",
    "url": "https://dexcompare.io/us/p/glory-of-team-rocket-sv10-japanese-booster-box",
    "cents": 9499,
@@ -226,20 +240,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Delta Reign Checklane Blister",
-   "url": "https://dexcompare.io/us/p/delta-reign-checklane-blister",
-   "cents": 549,
-   "currency": "USD",
-   "store": "Keystone Games LLC",
-   "image": "https://cdn.shopify.com/s/files/1/0936/4737/2569/files/220_d6961cd6-9b24-4cc2-9f55-ac87d8825e6e.png?v=1787724140",
-   "refCents": 999,
-   "refLabel": "median store price",
-   "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Journey Together - 3 Pack Blister - Scrafty",
    "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-scrafty",
    "cents": 1500,
@@ -254,20 +254,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Destined Rivals - 3 Pack Blister - Kangaskhan",
-   "url": "https://dexcompare.io/us/p/destined-rivals-3-pack-blister-kangaskhan",
-   "cents": 2699,
-   "currency": "USD",
-   "store": "Wulf Gaming",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/625683_in_1000x1000.jpg",
-   "refCents": 4600,
-   "refLabel": "median store price",
-   "savingPct": 41
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Ascended Heroes - Tech Sticker Collection - Gastly",
    "url": "https://dexcompare.io/us/p/ascended-heroes-tech-sticker-collection-gastly",
    "cents": 2999,
@@ -277,6 +263,20 @@
    "refCents": 4500,
    "refLabel": "median store price",
    "savingPct": 33
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Slashing Legends Tin - Zacian ex",
+   "url": "https://dexcompare.io/us/p/slashing-legends-tin-zacian-ex",
+   "cents": 3795,
+   "currency": "USD",
+   "store": "Maine Phase Hobbies & Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/623648_in_1000x1000.jpg",
+   "refCents": 5499,
+   "refLabel": "median store price",
+   "savingPct": 31
   },
   {
    "kind": "deal",
@@ -296,43 +296,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
-   "title": "30th Celebration - 2-Pack Blister",
-   "url": "https://dexcompare.io/uk/p/30th-celebration-2-pack-blister",
-   "cents": 999,
-   "currency": "GBP",
-   "store": "JustPlay",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704148_in_1000x1000.jpg",
-   "refCents": 1895,
-   "refLabel": "median store price",
-   "savingPct": 47
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
-   "title": "30th Celebration Ultra-Premium Collection (Day)",
-   "url": "https://dexcompare.io/uk/p/30th-celebration-ultra-premium-collection-day",
-   "cents": 16999,
+   "title": "30th Celebration Mewtwo Figure Collection",
+   "url": "https://dexcompare.io/uk/p/30th-celebration-mewtwo-figure-collection",
+   "cents": 2999,
    "currency": "GBP",
    "store": "TCG Group",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704190_in_1000x1000.jpg",
-   "refCents": 31999,
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704194_in_1000x1000.jpg",
+   "refCents": 5499,
    "refLabel": "median store price",
-   "savingPct": 47
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
-   "title": "Stellar Miracle Japanese Booster Pack (SV7)",
-   "url": "https://dexcompare.io/uk/p/stellar-miracle-sv7-japanese-booster-pack",
-   "cents": 195,
-   "currency": "GBP",
-   "store": "Collectors Kingdom",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565216_in_1000x1000.jpg",
-   "refCents": 349,
-   "refLabel": "median store price",
-   "savingPct": 44
+   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -361,6 +333,34 @@
    "refCents": 299,
    "refLabel": "median store price",
    "savingPct": 41
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
+   "title": "Stellar Miracle Japanese Booster Pack (SV7)",
+   "url": "https://dexcompare.io/uk/p/stellar-miracle-sv7-japanese-booster-pack",
+   "cents": 195,
+   "currency": "GBP",
+   "store": "Collectors Kingdom",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565216_in_1000x1000.jpg",
+   "refCents": 324,
+   "refLabel": "median store price",
+   "savingPct": 40
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
+   "title": "30th Celebration Mew Figure Collection",
+   "url": "https://dexcompare.io/uk/p/30th-celebration-mew-figure-collection",
+   "cents": 2999,
+   "currency": "GBP",
+   "store": "TCG Group",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704193_in_1000x1000.jpg",
+   "refCents": 4999,
+   "refLabel": "median store price",
+   "savingPct": 40
   },
   {
    "kind": "deal",
@@ -540,9 +540,9 @@
    "currency": "SGD",
    "store": "Team Card Game",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/712094_in_1000x1000.jpg",
-   "refCents": 25595,
+   "refCents": 25990,
    "refLabel": "median store price",
-   "savingPct": 47
+   "savingPct": 48
   },
   {
    "kind": "deal",
