@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-10T06:22:30.596Z",
+ "generatedAt": "2026-12-10T10:03:47.722Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -114,6 +114,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
+   "title": "Delta Reign Elite Trainer Box",
+   "url": "https://dexcompare.io/nz/p/delta-reign-elite-trainer-box",
+   "cents": 12500,
+   "currency": "NZD",
+   "store": "Game Corner",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/712102_in_1000x1000.jpg",
+   "refCents": 19999,
+   "refLabel": "median store price",
+   "savingPct": 37
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "NZ",
    "title": "League Battle Deck - Mega Lucario ex",
    "url": "https://dexcompare.io/nz/p/league-battle-deck-mega-lucario-ex",
    "cents": 5188,
@@ -137,20 +151,6 @@
    "refCents": 32499,
    "refLabel": "median store price",
    "savingPct": 20
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "NZ",
-   "title": "Perfect Order Booster Box",
-   "url": "https://dexcompare.io/nz/p/perfect-order-booster-box",
-   "cents": 30000,
-   "currency": "NZD",
-   "store": "Game Corner",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/672394_in_1000x1000.jpg",
-   "refCents": 36000,
-   "refLabel": "median store price",
-   "savingPct": 17
   },
   {
    "kind": "deal",
@@ -590,20 +590,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
-   "title": "First Partner Illustration Collection (Series 2)",
-   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
-   "cents": 3200,
-   "currency": "SGD",
-   "store": "TEFUDA",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 4500,
-   "refLabel": "median store price",
-   "savingPct": 29
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "SG",
    "title": "Silver Tempest Sleeved Booster",
    "url": "https://dexcompare.io/sg/p/silver-tempest-sleeved-booster",
    "cents": 1800,
@@ -611,6 +597,20 @@
    "store": "Daimonji TCG",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/283397_in_1000x1000.jpg",
    "refCents": 2500,
+   "refLabel": "median store price",
+   "savingPct": 28
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "SG",
+   "title": "First Partner Illustration Collection (Series 2)",
+   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
+   "cents": 3250,
+   "currency": "SGD",
+   "store": "TEFUDA",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
+   "refCents": 4500,
    "refLabel": "median store price",
    "savingPct": 28
   }
