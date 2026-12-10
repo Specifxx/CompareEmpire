@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-10T00:31:00.890Z",
+ "generatedAt": "2026-12-10T06:22:30.596Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -106,9 +106,9 @@
    "currency": "AUD",
    "store": "One Stop Poke Shop",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/565238_in_1000x1000.jpg",
-   "refCents": 600,
+   "refCents": 599,
    "refLabel": "median store price",
-   "savingPct": 34
+   "savingPct": 33
   },
   {
    "kind": "deal",
@@ -218,7 +218,7 @@
    "currency": "USD",
    "store": "Galactic Toys & Collectibles",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/695400_in_1000x1000.jpg",
-   "refCents": 2900,
+   "refCents": 2899,
    "refLabel": "median store price",
    "savingPct": 48
   },
@@ -254,29 +254,29 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Journey Together - 3 Pack Blister - Yanmega",
-   "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-yanmega",
-   "cents": 1500,
+   "title": "Destined Rivals - 3 Pack Blister - Kangaskhan",
+   "url": "https://dexcompare.io/us/p/destined-rivals-3-pack-blister-kangaskhan",
+   "cents": 2699,
    "currency": "USD",
-   "store": "Devastation Store Miami",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610940_in_1000x1000.jpg",
-   "refCents": 2695,
+   "store": "Wulf Gaming",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/625683_in_1000x1000.jpg",
+   "refCents": 4600,
    "refLabel": "median store price",
-   "savingPct": 44
+   "savingPct": 41
   },
   {
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Terastal Festival ex Japanese Booster Pack (SV8a)",
-   "url": "https://dexcompare.io/us/p/terastal-festival-ex-sv8a-japanese-booster-pack",
-   "cents": 995,
+   "title": "Ascended Heroes - Tech Sticker Collection - Gastly",
+   "url": "https://dexcompare.io/us/p/ascended-heroes-tech-sticker-collection-gastly",
+   "cents": 2999,
    "currency": "USD",
-   "store": "Black Wolf Collectibles",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/603429_in_1000x1000.jpg",
-   "refCents": 1599,
+   "store": "Derium's CCGs",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/666909_in_1000x1000.jpg",
+   "refCents": 4500,
    "refLabel": "median store price",
-   "savingPct": 38
+   "savingPct": 33
   },
   {
    "kind": "deal",
@@ -386,7 +386,7 @@
    "currency": "CAD",
    "store": "Just-a-Hobby",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/654567_in_1000x1000.jpg",
-   "refCents": 3272,
+   "refCents": 3295,
    "refLabel": "median store price",
    "savingPct": 45
   },
@@ -414,7 +414,7 @@
    "currency": "CAD",
    "store": "Sky Fox Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 4499,
+   "refCents": 4495,
    "refLabel": "median store price",
    "savingPct": 44
   },
