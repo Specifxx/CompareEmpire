@@ -14,7 +14,7 @@
 import { useEffect, useState } from "react";
 import { REL_SPONSORED, TCGPLAYER_RETAILER, tcgplayerAffiliateUrl, type Placement } from "@/lib/affiliate";
 import type { TcgplayerTile } from "@/lib/data";
-import { money } from "@/lib/format";
+import { tcgAdPrice } from "@/lib/ad-price";
 import { thumb } from "@/lib/images";
 import type { Region } from "@/lib/regions";
 import { OutboundLink } from "./OutboundLink";
@@ -87,13 +87,12 @@ export function SoftGutterAds({ tiles, sides = "both" }: { tiles: TcgplayerTile[
 }
 
 function toItems(tiles: TcgplayerTile[], region: Region): Tile[] {
-  const us = region === "us";
   return tiles.map((t) => ({
     key: `t${t.slug}`,
     href: tcgplayerAffiliateUrl(t.url, region, TCG),
     img: thumb(t.imageUrl, 400) ?? t.imageUrl,
     title: t.name,
-    price: us ? money(t.priceCents, "US") : `US${money(t.priceCents, "US")}`,
+    price: tcgAdPrice(t.priceCents, region, t.fx),
   }));
 }
 
