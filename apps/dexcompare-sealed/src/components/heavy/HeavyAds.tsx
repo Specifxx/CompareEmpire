@@ -10,7 +10,7 @@ import { AD_HEAVY, countView, heavyBlocked, heavyPhone, notePopup, popupDue, pop
 import { claimPromptSlot, promptSlotHolder } from "@/lib/prompt-slot";
 import { visitorBusy, watchTyping } from "@/lib/visitor-busy";
 import type { TcgplayerTile } from "@/lib/data";
-import { money } from "@/lib/format";
+import { tcgAdPrice } from "@/lib/ad-price";
 import { thumb } from "@/lib/images";
 import type { Region } from "@/lib/regions";
 import { InlineAds } from "../InlineAds";
@@ -23,8 +23,8 @@ const POPUP: Placement = "heavy-popup";
  *  site since 3 Dec, measured at about 1 click per 100 viewers). Off: the pop-up never mounts. The banner pair at the top stays. */
 export const HEAVY_POPUP_ON = false;
 
-function usd(region: Region, cents: number): string {
-  return region === "us" ? money(cents, "US") : `US${money(cents, "US")}`;
+function usd(region: Region, t: TcgplayerTile): string {
+  return tcgAdPrice(t.priceCents, region, t.fx);
 }
 
 /** The banner pair at the TOP of a region page (above the page's own content), under its own placements. */
@@ -45,14 +45,14 @@ function Pick({ t, region, placement, big = false }: { t: TcgplayerTile; region:
       rel={REL_SPONSORED}
       retailer={TCGPLAYER_RETAILER}
       placement={placement}
-      title={`${t.name} · ${usd(region, t.priceCents)}`}
+      title={`${t.name} · ${usd(region, t)}`}
       className={`group flex flex-col rounded-xl border border-line bg-surface p-2 transition-colors hover:border-[#1f6fe5] ${big ? "" : "w-[112px] shrink-0"}`}
     >
       <span className="plate relative block aspect-square w-full overflow-hidden rounded-lg">
         <img src={thumb(t.imageUrl, 400) ?? t.imageUrl} alt={t.name} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-contain p-1" />
       </span>
       <span className="mt-1.5 line-clamp-2 h-8 text-[11px] font-semibold leading-4">{t.name}</span>
-      <span className="tabular mt-1 text-sm font-bold">{usd(region, t.priceCents)}</span>
+      <span className="tabular mt-1 text-sm font-bold">{usd(region, t)}</span>
       <span className="btn-soft mt-1.5 justify-center px-2 py-1 text-[11px]">View deal</span>
     </OutboundLink>
   );
@@ -113,7 +113,7 @@ export function HeavyPopups({ region, tiles }: { region: Region; tiles: Tcgplaye
                   </span>
                 </p>
                 <h2 className="mt-1.5 font-display text-xl font-bold leading-tight text-ink">Recommended for you</h2>
-                <p className="mt-0.5 text-sm text-muted">Sealed Pokémon in stock on TCGplayer today{region === "us" ? "" : " · prices in US$"}.</p>
+                <p className="mt-0.5 text-sm text-muted">Sealed Pokémon in stock on TCGplayer today{region === "us" ? "" : " · prices ≈ converted from US$"}.</p>
               </div>
               <button type="button" onClick={close} autoFocus aria-label="Close" className="-mr-1 -mt-1 grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
