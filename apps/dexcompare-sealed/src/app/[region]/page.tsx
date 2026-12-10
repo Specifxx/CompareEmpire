@@ -236,6 +236,11 @@ export default async function RegionHome({ params }: { params: { region: string 
 
   return (
     <div>
+      {/* Phones only: the compact TCGplayer strip at the very top, above the hero (owner, 2026-12-10: "It needs to be at the top"; under
+          the hero it sat 650px down, behind the bottom menu). */}
+      <div className="page mt-3 md:hidden">
+        <InlineAds region={r.region} tiles={tcgTiles} at="top" />
+      </div>
       <Hero>
         {/* Where the page sits (and its BreadcrumbList), out of the centred column's way: the hero's top left corner. */}
         <div className="hero-crumbs">
@@ -306,10 +311,6 @@ export default async function RegionHome({ params }: { params: { region: string 
           ))}
         </div>
       )}
-      {/* Phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10: ads "should appear without having to scroll"). */}
-      <div className="page mt-4 md:hidden">
-        <InlineAds region={r.region} tiles={tcgTiles} at="top" />
-      </div>
       {/* The page places its own ad block (below): none above the footer. */}
       <NoPreFooter />
       {/* One column (home-flow), so a phone can show the products before the giveaway (globals.css, "The phone's home page,

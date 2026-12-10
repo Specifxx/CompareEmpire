@@ -102,6 +102,13 @@ export default async function Landing() {
       {/* The hero (owner, 2026-11-13: "get rid of the products on the hero"; it reverses the 2026-11-08 featured cards): the words,
           the search, the region row and six ways in, centred. Same h1, same search form. Nothing else lives here: no creators badge,
           no stat chips, no product. The Christmas gift guide is its one small line, in season. */}
+      {/* Phones only: the compact TCGplayer strip at the very top, above the hero (owner, 2026-12-10: "It needs to be at the top"; under
+          the hero it sat 650px down, behind the bottom menu). */}
+      <div className="page mt-3 md:hidden">
+        <RailTilesProvider tiles={gutterTiles}>
+          <SoftInlineAds tiles={railTiles} at="top" />
+        </RailTilesProvider>
+      </div>
       <Hero>
         <ChristmasGifts />
         <h1 className="hero-h1 rise-solid">
@@ -126,12 +133,6 @@ export default async function Landing() {
         <RegionChips className="hero-regions rise mt-6 justify-center" style={riseAt(3)} />
         <SoftWaysIn formId="landing-search" links={HERO_LINKS} />
       </Hero>
-      {/* Phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10: ads "should appear without having to scroll"). */}
-      <div className="page mt-4 md:hidden">
-        <RailTilesProvider tiles={gutterTiles}>
-          <SoftInlineAds tiles={railTiles} at="top" />
-        </RailTilesProvider>
-      </div>
       {/* The giveaway, while it is open (owner, 2026-11-22: "feature it on our homepage"). */}
       <div className="home-give page">
         <SignInSlides surface="home" variant="banner" fallback={<GiveawayHomeBanner />} />
