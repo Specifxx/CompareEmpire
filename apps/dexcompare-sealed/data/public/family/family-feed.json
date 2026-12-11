@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-11T08:03:34.264Z",
+ "generatedAt": "2026-12-11T11:20:01.895Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -36,7 +36,7 @@
    "currency": "AUD",
    "store": "Grand J Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 6998,
+   "refCents": 7000,
    "refLabel": "median store price",
    "savingPct": 43
   },
@@ -324,20 +324,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
-   "title": "Stellar Miracle Japanese Booster Pack (SV7)",
-   "url": "https://dexcompare.io/uk/p/stellar-miracle-sv7-japanese-booster-pack",
-   "cents": 195,
-   "currency": "GBP",
-   "store": "Collectors Kingdom",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565216_in_1000x1000.jpg",
-   "refCents": 324,
-   "refLabel": "median store price",
-   "savingPct": 40
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
    "title": "30th Celebration Mew Figure Collection",
    "url": "https://dexcompare.io/uk/p/30th-celebration-mew-figure-collection",
    "cents": 2999,
@@ -359,6 +345,20 @@
    "store": "Titan Cards",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/674454_in_1000x1000.jpg",
    "refCents": 350,
+   "refLabel": "median store price",
+   "savingPct": 39
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
+   "title": "Ninja Spinner Japanese Booster Pack (M4)",
+   "url": "https://dexcompare.io/uk/p/ninja-spinner-m4-japanese-booster-pack",
+   "cents": 245,
+   "currency": "GBP",
+   "store": "Titan Cards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/683776_in_1000x1000.jpg",
+   "refCents": 400,
    "refLabel": "median store price",
    "savingPct": 39
   },
@@ -464,6 +464,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
+   "title": "Chaos Rising - 3 Pack Blister",
+   "url": "https://dexcompare.io/eu/p/chaos-rising-3-pack-blister",
+   "cents": 1900,
+   "currency": "EUR",
+   "store": "Games Link",
+   "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/Pokemon-MegaEvolution-ChaosRising-3PackBlister.png?v=1773419641",
+   "refCents": 3500,
+   "refLabel": "median store price",
+   "savingPct": 46
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
    "title": "White Flare Japanese Booster Pack (SV11W)",
    "url": "https://dexcompare.io/eu/p/white-flare-sv11w-japanese-booster-pack",
    "cents": 490,
@@ -471,20 +485,6 @@
    "store": "Toy Treasure",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/636737_in_1000x1000.jpg",
    "refCents": 895,
-   "refLabel": "median store price",
-   "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
-   "title": "Chaos Rising - 3 Pack Blister",
-   "url": "https://dexcompare.io/eu/p/chaos-rising-3-pack-blister",
-   "cents": 1900,
-   "currency": "EUR",
-   "store": "Games Link",
-   "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/Pokemon-MegaEvolution-ChaosRising-3PackBlister.png?v=1773419641",
-   "refCents": 3450,
    "refLabel": "median store price",
    "savingPct": 45
   },
@@ -540,9 +540,9 @@
    "currency": "SGD",
    "store": "Team Card Game",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/712094_in_1000x1000.jpg",
-   "refCents": 25990,
+   "refCents": 25595,
    "refLabel": "median store price",
-   "savingPct": 48
+   "savingPct": 47
   },
   {
    "kind": "deal",
@@ -582,9 +582,23 @@
    "currency": "SGD",
    "store": "Daimonji TCG",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/704171_in_1000x1000.jpg",
-   "refCents": 11777,
+   "refCents": 11053,
    "refLabel": "median store price",
-   "savingPct": 36
+   "savingPct": 32
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "SG",
+   "title": "Pitch Black Elite Trainer Box",
+   "url": "https://dexcompare.io/sg/p/pitch-black-elite-trainer-box",
+   "cents": 9300,
+   "currency": "SGD",
+   "store": "TEFUDA",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692947_in_1000x1000.jpg",
+   "refCents": 13500,
+   "refLabel": "median store price",
+   "savingPct": 31
   },
   {
    "kind": "deal",
@@ -597,20 +611,6 @@
    "store": "Daimonji TCG",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/283397_in_1000x1000.jpg",
    "refCents": 2500,
-   "refLabel": "median store price",
-   "savingPct": 28
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "SG",
-   "title": "First Partner Illustration Collection (Series 2)",
-   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
-   "cents": 3250,
-   "currency": "SGD",
-   "store": "TEFUDA",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 4500,
    "refLabel": "median store price",
    "savingPct": 28
   }
