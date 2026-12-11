@@ -17,7 +17,10 @@
 //     (Impact sharedid dex-<region>-tcg-takeover, so TCGplayer sales attribute to it). DECISIONS.md has how to read it.
 // Pure apart from the storage helpers, for the tests.
 
-export const TAKEOVER_ON = true;
+// OFF (owner, 2026-12-11 05:39 UTC: "for the one or two days of the google core update make sure we get rid of any ads or anything
+// that will affect the page ranks of our sites"). Ran about 25 minutes. Set true again once the rollout settles, and move
+// TAKEOVER.end on by the days it was off.
+export const TAKEOVER_ON = false;
 /** 11 Dec 2026 05:00 UTC to the end of 25 Dec 2026 (Sydney): two weeks. Outside it nothing mounts. */
 export const TAKEOVER = { start: Date.parse("2026-12-11T05:00:00Z"), end: Date.parse("2026-12-25T13:00:00Z") };
 export const OPEN_AFTER_MS = 2500;

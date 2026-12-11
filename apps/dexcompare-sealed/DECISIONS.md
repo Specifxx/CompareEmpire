@@ -2608,6 +2608,10 @@ v=how:seconds, k=leave v=seconds open); site-wide visitors, bounce rate and page
 Search Console clicks. Switch off: `TAKEOVER_ON = false` in `lib/takeover.ts` and release; it also stops by itself at
 2026-12-25 13:00 UTC.
 
+**Paused the same day (owner, 11 Dec 05:39 UTC):** "for the one or two days of the google core update make sure we get rid of
+any ads or anything that will affect the page ranks of our sites". `TAKEOVER_ON = false` after about 25 minutes live; the code
+stays. Turn it back on when the rollout settles and extend `TAKEOVER.end` by the days it was off.
+
 ## 2026-12-11: The takeover's independent review (four fixes)
 
 The owner's big-change rule: a second model tests what the first built. Checked in the owner's Chrome on the live site and on a
@@ -2628,3 +2632,9 @@ local production build at 390, 768 and 1440 (44 browser checks: the 5-second loc
 
 Left as built, on purpose: Googlebot gets the sheet too (the owner's known cost), and on a phone the ✕ scrolls with the sheet (the
 "No thanks" button is at its foot).
+
+**When it is switched back on** (it was paused for the core update the same day, before these fixes released): the fixes above
+have never run live, so check one landing in a non-US time zone on a `/us` link opens the sheet on the visitor's own region page;
+`TAKEOVER.end` is still 25 Dec 13:00 UTC, so a later restart needs a new window (and the test's 15-day bound allows no more); the
+`shown` and `leave` counts from 11 Dec 05:20 to the pause are low and high respectively and are not a baseline; and the read
+still has to weigh Google's intrusive-interstitial signal, because Googlebot gets the sheet.
