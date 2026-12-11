@@ -2638,3 +2638,8 @@ have never run live, so check one landing in a non-US time zone on a `/us` link 
 `TAKEOVER.end` is still 25 Dec 13:00 UTC, so a later restart needs a new window (and the test's 15-day bound allows no more); the
 `shown` and `leave` counts from 11 Dec 05:20 to the pause are low and high respectively and are not a baseline; and the read
 still has to weigh Google's intrusive-interstitial signal, because Googlebot gets the sheet.
+
+Later the same day, from the MTG twin's review (mtgcompare 449): the takeover also waits while the tab is not visible (a tab
+opened in the background ran the lock unseen and counted a `shown`), and the sheet's head (Ad label, title, the ✕) is sticky, so on
+a phone the ✕ no longer scrolls away. The twin's region finding does not apply here: `useSoftRegion` already gives a page with no
+region the visitor's own.

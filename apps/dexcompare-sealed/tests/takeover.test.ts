@@ -65,3 +65,10 @@ test("the takeover waits out a region move, holds the keyboard, and counts the S
   // A dialog that is in the page but not drawn never holds the takeover back.
   assert.match(src, /getClientRects\(\)\.length > 0/);
 });
+
+// From the MTG twin's review (mtgcompare 449): never in a background tab, and the close button stays in reach on a phone.
+test("the takeover waits for a visible tab and keeps its close button on screen", () => {
+  const src = readFileSync("src/components/TcgTakeover.tsx", "utf8");
+  assert.match(src, /document\.visibilityState !== "visible" \|\| visitorBusy\(\)/);
+  assert.match(src, /className="sticky -top-4 [^"]*sm:-top-6/);
+});
