@@ -68,7 +68,7 @@ export function PremiumSlides({ className = "" }: { className?: string }) {
             prefetch={false}
             className="btn-tcg min-h-11 px-6 font-bold"
           >
-            Try Premium free
+            See Premium
           </Link>
           <span className="text-xs text-muted">Cancel any time</span>
         </div>
