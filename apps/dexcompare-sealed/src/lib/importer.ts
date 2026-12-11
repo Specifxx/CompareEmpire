@@ -35,7 +35,14 @@ import {
   wooCategories,
   type CollectionRead,
   type FeedProduct,
+  feedItemProduct,
+  WHOLE_CATALOGUE,
 } from "./feeds";
+import { readGoogleShoppingFeed } from "./google-shopping-feed";
+import { CONTACT_EMAIL, SITE_URL } from "./site";
+
+// Who we are when we read a feed a shop sent us: an honest name, unlike the storefront reads' browser UA (scrape-http.ts).
+const FEED_USER_AGENT = `DexCompareBot/1.0 (+${SITE_URL}; ${CONTACT_EMAIL})`;
 import { pageStockVerdict } from "./page-stock-check";
 import { get as getPage, RateLimitedError, REQUEST_DELAY_MS, robotsAllows, SCRAPE_HEADERS, sleep } from "./scrape-http";
 import { readHtmlCategory, type HtmlPlatform } from "./storefront-html";
@@ -277,6 +284,18 @@ async function readHtmlStore(store: StoreConfig, platform: HtmlPlatform): Promis
   return { reads, rediscovered: false, error: null };
 }
 
+// A store read from the Google Shopping XML feed it sent us (lib/google-shopping-feed.ts): one request a run, robots.txt
+// of the feed's host obeyed (RFC 9309 wildcards), the feed's currency checked against the market's on every item. Its
+// items are listings like any store's: identify() still decides what each title is, so the GTIN is not a match on Dex.
+async function readGoogleFeedStore(store: StoreConfig): Promise<{ reads: CollectionRead[]; rediscovered: boolean; error: string | null }> {
+  if (!store.feed) return { reads: [], rediscovered: false, error: "googlefeed store has no feed URL" };
+  const read = await readGoogleShoppingFeed(store.feed, store.base, storeCurrency(store), { userAgent: FEED_USER_AGENT });
+  if (!read.ok) return { reads: [], rediscovered: false, error: read.error };
+  const s = read.skipped;
+  if (s.otherCondition || s.offHost || s.noPrice) console.log(`  ${store.key}: feed items left out: ${s.otherCondition} not new, ${s.offHost} off the shop's host, ${s.noPrice} no price`);
+  return { reads: [{ handle: WHOLE_CATALOGUE, ok: true, products: read.items.map(feedItemProduct) }], rediscovered: false, error: null };
+}
+
 async function readTcgplayer(): Promise<{
   reads: CollectionRead[];
   rediscovered: boolean;
@@ -371,7 +390,9 @@ export async function readStore(store: StoreConfig): Promise<StoreRead> {
           ? await readWooStore(store)
           : store.platform === "bigcommerce" || store.platform === "shopware"
             ? await readHtmlStore(store, store.platform)
-            : await readShopifyStore(store);
+            : store.platform === "googlefeed"
+              ? await readGoogleFeedStore(store)
+              : await readShopifyStore(store);
     const products = reads.reduce((n, r) => n + r.products.length, 0);
     if (error) return { store, ok: false, error, rows: [], products, rediscovered, ms: Date.now() - t0 };
     // An empty read (every collection 404, a block page, a timeout) is a
