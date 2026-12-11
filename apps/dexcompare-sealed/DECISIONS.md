@@ -2655,3 +2655,6 @@ and once more on the same page 45 s after a close. Bigger and bolder: 8 tiles in
 TCGplayer-blue top bar, bigger prices and buttons. Guardrails unchanged: always closable once the countdown ends, no fake or
 hidden close, no redirect, no back-button trap, never while typing, TCGplayer only, tagged. Every `takeover` event now ends in
 `:h2`; the 05:00-08:15 UTC period ("h1") is the events without it. The core-update off switch is unchanged.
+
+**5-second lock again from 11 Dec ~08:45 UTC (owner, 08:35: "Make it a 5 second timer pls"):** the rest of h2 stays (every page,
+12 a visit, 1.5 s, the 45 s re-open, 8 tiles). Events now end in `:h3`.
