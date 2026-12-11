@@ -10,7 +10,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { NoPreFooter } from "@/components/Ebay";
 import { Icon } from "@/components/Icon";
 import { loadGuideData } from "@/content/guides/data";
-import { guideFor, guideIndexed, guideMetaTitle, guideRegions, guidesFor } from "@/content/guides";
+import { guideAuthors, guideFor, guideIndexed, guideMetaTitle, guideRegions, guidesFor } from "@/content/guides";
 import { GuideCard, Toc, TocDisclosure, typeHref } from "@/content/guides/kit";
 import { GUIDE_MODULES } from "@/content/guides/modules";
 import { TOOL_BY_SLUG, toolHref } from "@/content/tools";
@@ -76,16 +76,10 @@ export default async function GuidePage({ params }: { params: { region: string; 
             <h1 className="mt-2 ph-h1">{g.title}</h1>
             <p className="ph-meta sm:mt-4">
               <span className="font-medium text-ink">
-                {g.authors?.length ? (
-                  <>
-                    By{" "}
-                    <Link href="/about" prefetch={false} className="hover:text-brand hover:underline">
-                      {g.authors.join(" and ")}
-                    </Link>
-                  </>
-                ) : (
-                  "By DexCompare"
-                )}
+                By{" "}
+                <Link href="/about" prefetch={false} className="hover:text-brand hover:underline">
+                  {guideAuthors(g).join(" and ")}
+                </Link>
               </span>
               <span aria-hidden="true">·</span>
               <span>
@@ -172,7 +166,7 @@ export default async function GuidePage({ params }: { params: { region: string; 
       </section>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(articleJsonLd({ title: g.title, description: g.description, path, published: g.published, updated: g.updated, authors: g.authors })) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(articleJsonLd({ title: g.title, description: g.description, path, published: g.published, updated: g.updated, authors: guideAuthors(g) })) }}
       />
     </div>
   );
