@@ -56,7 +56,9 @@ function isPhone(): boolean {
 
 function otherDialogOpen(): boolean {
   return [...document.querySelectorAll('[role="dialog"][aria-modal="true"], dialog[open]')].some(
-    (d) => !d.hasAttribute("data-tcg-takeover") && !d.closest('[aria-hidden="true"], [inert]'),
+    // Only a dialog the visitor can see: one kept in the page while closed (display none, off-screen drawer markup) must not hold
+    // the takeover back for the whole visit (MTG Compare's twin never opened behind a hidden cart drawer, 2026-12-11).
+    (d) => !d.hasAttribute("data-tcg-takeover") && !d.closest('[aria-hidden="true"], [inert]') && d.getClientRects().length > 0 && getComputedStyle(d).visibility !== "hidden",
   );
 }
 
@@ -69,6 +71,8 @@ export function TcgTakeover() {
   const [left, setLeft] = useState(CLOSE_LOCK_S);
   const openedAt = useRef(0);
   const clicked = useRef(false);
+  const sheet = useRef<HTMLDivElement>(null);
+  const returnTo = useRef<HTMLElement | null>(null);
   const open = tiles !== null;
 
   useEffect(() => {
@@ -76,31 +80,42 @@ export function TcgTakeover() {
     watchTyping();
     let dead = false;
     let timer = 0;
-    const view = countTakeoverView();
-    void loadPool().then((pool) => {
+    const arm = () => {
       if (dead) return;
-      // Every page view tailors the next pick, whether or not this one opens.
-      const profile = noteView(readProfile(), path, pool);
-      writeProfile(profile);
-      if (pool.length < 2 || !takeoverDue(view, takeoversShown())) return;
-      const { tiles: ranked, personal } = rankPool(pool, profile);
-      const tryOpen = () => {
+      // The region boot script (lib/region-boot.ts) is about to move this visitor to their own region's page: that page is the
+      // landing, not this one. Counting here spent view 1 on a page that never drew, and the visit's first takeover was lost.
+      if (document.documentElement.getAttribute("data-geo") === "pending") {
+        timer = window.setTimeout(arm, 100);
+        return;
+      }
+      const view = countTakeoverView();
+      void loadPool().then((pool) => {
         if (dead) return;
-        if (!takeoverLive(Date.now())) return;
-        if (visitorBusy() || otherDialogOpen()) {
-          timer = window.setTimeout(tryOpen, 1500);
-          return;
-        }
-        noteTakeover();
-        claimPromptSlot("tcg-takeover"); // other prompts stand down this visit; the takeover does not wait for them
-        openedAt.current = Date.now();
-        clicked.current = false;
-        setLeft(CLOSE_LOCK_S);
-        setTiles(ranked.slice(0, SHOW));
-        send("shown", `${isPhone() ? "phone" : "desktop"}:${personal ? "tailored" : "popular"}:v${Math.min(view, 9)}`);
-      };
-      timer = window.setTimeout(tryOpen, OPEN_AFTER_MS);
-    });
+        // Every page view tailors the next pick, whether or not this one opens.
+        const profile = noteView(readProfile(), path, pool);
+        writeProfile(profile);
+        if (pool.length < 2 || !takeoverDue(view, takeoversShown())) return;
+        const { tiles: ranked, personal } = rankPool(pool, profile);
+        const tryOpen = () => {
+          if (dead) return;
+          if (!takeoverLive(Date.now())) return;
+          if (visitorBusy() || otherDialogOpen()) {
+            timer = window.setTimeout(tryOpen, 1500);
+            return;
+          }
+          noteTakeover();
+          claimPromptSlot("tcg-takeover"); // other prompts stand down this visit; the takeover does not wait for them
+          openedAt.current = Date.now();
+          clicked.current = false;
+          returnTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          setLeft(CLOSE_LOCK_S);
+          setTiles(ranked.slice(0, SHOW));
+          send("shown", `${isPhone() ? "phone" : "desktop"}:${personal ? "tailored" : "popular"}:v${Math.min(view, 9)}`);
+        };
+        timer = window.setTimeout(tryOpen, OPEN_AFTER_MS);
+      });
+    };
+    arm();
     return () => {
       dead = true;
       window.clearTimeout(timer);
@@ -121,6 +136,8 @@ export function TcgTakeover() {
       if (left > 0 && !clicked.current) return;
       send("close", `${how}:${closeBucket(Date.now() - openedAt.current)}`);
       setTiles(null);
+      const back = returnTo.current;
+      if (back?.isConnected) back.focus({ preventScroll: true });
     },
     [left],
   );
@@ -130,11 +147,23 @@ export function TcgTakeover() {
     const html = document.documentElement;
     const prev = html.style.overflow;
     html.style.overflow = "hidden";
-    const key = (e: KeyboardEvent) => e.key === "Escape" && close("esc");
+    // A modal dialog holds the keyboard: Tab stays inside it (the page behind is covered, so a focus that wandered there was
+    // invisible and could follow a link under the sheet), and a screen reader hears the dialog because focus moved into it.
+    const stops = () => [...(sheet.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? [])];
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return close("esc");
+      if (e.key !== "Tab") return;
+      const f = stops();
+      const at = f.indexOf(document.activeElement as HTMLElement);
+      const next = e.shiftKey ? (at <= 0 ? f.length - 1 : at - 1) : at < 0 || at === f.length - 1 ? 0 : at + 1;
+      e.preventDefault();
+      (f[next] ?? sheet.current)?.focus();
+    };
     // Left while it was up (closed the tab, switched app, went back): the bounce the takeover may cause.
     const hide = () => document.visibilityState === "hidden" && !clicked.current && send("leave", closeBucket(Date.now() - openedAt.current));
     window.addEventListener("keydown", key);
     document.addEventListener("visibilitychange", hide);
+    if (!sheet.current?.contains(document.activeElement)) sheet.current?.focus({ preventScroll: true });
     return () => {
       html.style.overflow = prev;
       window.removeEventListener("keydown", key);
@@ -144,15 +173,16 @@ export function TcgTakeover() {
 
   if (!tiles) return null;
   const locked = left > 0 && !clicked.current;
+  /** `i` is the tile's index; -1 is the "Shop all" link under them (event value "all"). */
   const onPick = (i: number) => {
     clicked.current = true;
     setLeft(0);
-    send("click", `${i + 1}:${isPhone() ? "phone" : "desktop"}`);
+    send("click", `${i < 0 ? "all" : i + 1}:${isPhone() ? "phone" : "desktop"}`);
   };
   return (
     <div className="fixed inset-0 z-[80] flex items-stretch justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label="Picked for you on TCGplayer (ad)" data-tcg-takeover>
       <div className="absolute inset-0 bg-black/75 backdrop-blur-[3px]" aria-hidden />
-      <div className="relative flex max-h-[100dvh] w-full max-w-3xl flex-col overflow-y-auto bg-surface p-4 shadow-lift sm:max-h-[92vh] sm:rounded-2xl sm:border sm:border-line sm:p-6">
+      <div ref={sheet} tabIndex={-1} className="relative flex max-h-[100dvh] w-full max-w-3xl flex-col overflow-y-auto bg-surface outline-none p-4 shadow-lift sm:max-h-[92vh] sm:rounded-2xl sm:border sm:border-line sm:p-6">
         <div className="flex items-start gap-3">
           <div className="min-w-0 flex-1">
             <p className="flex items-center gap-2">
@@ -208,9 +238,11 @@ export function TcgTakeover() {
           ))}
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <OutboundLink href={tcgplayerSearchUrl("", region, P)} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={P} className="btn-soft px-4 py-2 text-sm">
-            Shop all sealed Pokémon on TCGplayer →
-          </OutboundLink>
+          <span onClickCapture={() => onPick(-1)} onAuxClickCapture={() => onPick(-1)}>
+            <OutboundLink href={tcgplayerSearchUrl("", region, P)} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={P} className="btn-soft px-4 py-2 text-sm">
+              Shop all sealed Pokémon on TCGplayer →
+            </OutboundLink>
+          </span>
           <button type="button" onClick={() => close("no-thanks")} disabled={locked} className="text-sm font-semibold text-muted underline-offset-2 enabled:hover:text-ink enabled:hover:underline disabled:cursor-wait">
             {locked ? `Continue to DexCompare in ${left}…` : "No thanks, continue to DexCompare"}
           </button>

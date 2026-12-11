@@ -2611,3 +2611,30 @@ Search Console clicks. Switch off: `TAKEOVER_ON = false` in `lib/takeover.ts` an
 **Paused the same day (owner, 11 Dec 05:39 UTC):** "for the one or two days of the google core update make sure we get rid of
 any ads or anything that will affect the page ranks of our sites". `TAKEOVER_ON = false` after about 25 minutes live; the code
 stays. Turn it back on when the rollout settles and extend `TAKEOVER.end` by the days it was off.
+
+## 2026-12-11: The takeover's independent review (four fixes)
+
+The owner's big-change rule: a second model tests what the first built. Checked in the owner's Chrome on the live site and on a
+local production build at 390, 768 and 1440 (44 browser checks: the 5-second lock, Esc/backdrop/✕ ignored while locked, views 1,
+5 and 9, typing, tags, ≈ prices, the window's two ends, Googlebot's user agent getting the same sheet). Four things were wrong:
+
+- **A visitor the region script moves never saw the landing takeover.** `lib/region-boot.ts` sends a visitor on another region's
+  page to their own (`location.replace`); the page they left had already counted view 1, so their own page was view 2 and nothing
+  opened until their fifth page. Every non-US visitor arriving on a `/us` link was affected. The count now waits while
+  `html[data-geo="pending"]`.
+- **The keyboard walked out of the dialog.** Focus stayed on the page behind, so Tab reached (and Enter followed) links under the
+  sheet, and a screen reader was never told a dialog opened. Focus now moves into the sheet, Tab cycles inside it, and focus
+  returns where it was on close. A keyboard user still leaves with Esc or either close button after the five seconds.
+- **"Shop all sealed Pokémon on TCGplayer" was read as a leave.** It opened TCGplayer without unlocking the ✕, and the tab switch
+  logged `leave`. It now counts as a click (`takeover` k=click v=`all:<device>`), so the bounce read is not inflated.
+- **A dialog that is in the page but not drawn could hold the takeover back for the whole visit** (MTG Compare's twin never opened
+  behind its hidden cart drawer). Dex had no such dialog today; the guard now counts only dialogs that are drawn.
+
+Left as built, on purpose: Googlebot gets the sheet too (the owner's known cost), and on a phone the ✕ scrolls with the sheet (the
+"No thanks" button is at its foot).
+
+**When it is switched back on** (it was paused for the core update the same day, before these fixes released): the fixes above
+have never run live, so check one landing in a non-US time zone on a `/us` link opens the sheet on the visitor's own region page;
+`TAKEOVER.end` is still 25 Dec 13:00 UTC, so a later restart needs a new window (and the test's 15-day bound allows no more); the
+`shown` and `leave` counts from 11 Dec 05:20 to the pause are low and high respectively and are not a baseline; and the read
+still has to weigh Google's intrusive-interstitial signal, because Googlebot gets the sheet.
