@@ -40,14 +40,18 @@ export const XP_TESTS: readonly XpTest[] = [
   { id: "r1", arms: ["off", "on"], start: "2026-12-08T00:00:00Z", end: "2026-12-22T00:00:00Z" },
   // g1 GROWTH: the best-price card's store button says "View deal at <store>" (b) instead of today's words (a). The quick view's
   //    TCGplayer button test found "View deal" beat "Buy now" by 13% at p 0.005 (ab1 cta, 20 Nov to 3 Dec). Goal: buy clicks per visit.
-  { id: "g1", arms: ["a", "b"], start: "2026-12-08T00:00:00Z", end: "2026-12-22T00:00:00Z" },
+  { id: "g1", arms: ["a", "b"], start: "2026-12-08T00:00:00Z", end: "2026-12-11T05:00:00Z" },
+  // g1 STOPPED 11 Dec (owner, focus plan): arm b hit the guardrail, buy 9.6% vs 21.5% at p 0.000. Everyone gets "a" (today's words).
+  //    Kept in the list so its <XpShow> arms still draw the control,
   // t1 RETENTION: the weekly price drops email box on the product page, under the price table (on), against none (off).
   //    Goals: sign-ups per visit, then coming back on a later day (back / first), read 14 days after the end.
   { id: "t1", arms: ["off", "on"], start: "2026-12-08T00:00:00Z", end: "2026-12-22T00:00:00Z" },
   // WAVE 2 (owner, 2026-12-07: "a series of more A/B testings"):
   // h1 GROWTH: every in-stock product tile carries a "View deals" button (b) under its price, against today's tile (a). Same action
   //    as tapping the tile (the quick view); the question is whether a visible button gets more people to a store. Goal: buy.
-  { id: "h1", arms: ["a", "b"], start: "2026-12-08T00:00:00Z", end: "2026-12-22T00:00:00Z" },
+  { id: "h1", arms: ["a", "b"], start: "2026-12-08T00:00:00Z", end: "2026-12-11T05:00:00Z" },
+  // h1 ENDED 11 Dec (owner, focus plan): arm b won past the guardrail (buy 16.8% vs 10.2%, p 0.000; MTG +166%, Dex level), so the
+  //    "View deals" tile button ships to everyone as an ordinary change (components/ProductCard.tsx),
   // s1 REVENUE: the product page's "See recent eBay sales" link (on, shipped 7 Dec) against none (off): does it add paid clicks or only
   //    move people off the price table? Goal: paid clicks per visit, then eBay clicks.
   { id: "s1", arms: ["on", "off"], start: "2026-12-08T00:00:00Z", end: "2026-12-22T00:00:00Z" },

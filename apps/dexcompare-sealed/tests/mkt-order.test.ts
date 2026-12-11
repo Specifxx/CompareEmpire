@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { MKT_ORDER_START, mktNetwork, mktOrder } from "../src/lib/mkt-order";
+import { MKT_ORDER_END, MKT_ORDER_START, mktNetwork, mktOrder } from "../src/lib/mkt-order";
 
 // The marketplace order test outside the US (owner, 2026-11-24; DECISIONS.md "Marketplace order outside the US, 50/50").
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
@@ -35,4 +35,9 @@ test("clicks count once per network per visit, only after a seen, never in the q
   assert.match(lib, /if \(!sessionStorage\.getItem\(SEEN\)\) return/);
   assert.match(read("src/components/OutboundLink.tsx"), /mktOrderClick\(el, retailer\)/);
   assert.match(read("src/components/AmazonLink.tsx"), /mktOrderClick\(el, amazonLabel\(region\)\)/);
+});
+
+test("mkt-order ended 11 Dec 2026: no arm after the end, everyone keeps today's order", () => {
+  assert.ok(MKT_ORDER_END > MKT_ORDER_START);
+  assert.equal(MKT_ORDER_END, Date.parse("2026-12-11T05:00:00Z"));
 });
