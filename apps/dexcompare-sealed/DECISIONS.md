@@ -2607,3 +2607,7 @@ placement `tcg-takeover`; event `takeover` (k=shown v=phone|desktop:tailored|pop
 v=how:seconds, k=leave v=seconds open); site-wide visitors, bounce rate and pages per visit in Vercel Web Analytics; Google
 Search Console clicks. Switch off: `TAKEOVER_ON = false` in `lib/takeover.ts` and release; it also stops by itself at
 2026-12-25 13:00 UTC.
+
+**Paused the same day (owner, 11 Dec 05:39 UTC):** "for the one or two days of the google core update make sure we get rid of
+any ads or anything that will affect the page ranks of our sites". `TAKEOVER_ON = false` after about 25 minutes live; the code
+stays. Turn it back on when the rollout settles and extend `TAKEOVER.end` by the days it was off.
