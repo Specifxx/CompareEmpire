@@ -2643,3 +2643,8 @@ Later the same day, from the MTG twin's review (mtgcompare 449): the takeover al
 opened in the background ran the lock unseen and counted a `shown`), and the sheet's head (Ad label, title, the ✕) is sticky, so on
 a phone the ✕ no longer scrolls away. The twin's region finding does not apply here: `useSoftRegion` already gives a page with no
 region the visitor's own.
+
+**On again the same day (owner, 11 Dec 07:28 UTC):** "switch it off only for the core update but why can't U turn it on now". The
+core update was pre-announced, not rolling, so the takeover is back on (`TAKEOVER_ON = true`, end moved two hours to 25 Dec 15:00
+UTC for the time it was off). It goes off again, with an urgent release, the moment Google's Search Status Dashboard shows the
+update rolling, and back on when the dashboard shows it complete.
