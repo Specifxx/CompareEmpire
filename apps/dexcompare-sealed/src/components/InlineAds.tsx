@@ -12,6 +12,7 @@ import { GUTTER_MIN } from "./GutterAds";
 import { useRailTiles } from "./RailTiles";
 import { interleave } from "./AdDock";
 import { useSoftRegion } from "./RegionSuggest";
+import { CORE_QUIET } from "@/lib/core-quiet";
 
 // The in-page ad banners (owner, 2026-11-14: "separate, big ad banners for TCGplayer and eBay … at the top of a page, directly under the
 // hero", replacing the one small mixed row of tiles of 2026-11-13). TWO banners side by side from md (stacked on a phone), each its own
@@ -251,8 +252,10 @@ function PhoneTcgAds({ region, tiles, className = "", at }: { region: Region; ti
   const rail = useRailTiles();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+  // Core update quiet mode (lib/core-quiet.ts): no top strip; the bottom mount covers phones again (the 2026-12-08 placement).
+  if (at === "top" && CORE_QUIET) return null;
   if (at === "top") return <PhoneTopStrip region={region} tiles={rail && rail.length >= 2 ? rail : tiles} mounted={mounted} className={className} />;
-  if (at === "bottom") className = `${className} max-md:hidden`;
+  if (at === "bottom" && !CORE_QUIET) className = `${className} max-md:hidden`;
   const items = phoneTcgTiles(rail && rail.length >= 2 ? rail : tiles, region);
   if (!mounted) {
     return (
