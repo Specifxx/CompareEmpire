@@ -8,6 +8,9 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   // `rail`: the side rails' own, most popular first (owner, 2026-12-08; lib/data.ts railTcgplayerTiles).
-  const [tiles, rail] = await Promise.all([tcgplayerTiles().catch((): TcgplayerTile[] => []), railTcgplayerTiles().catch((): TcgplayerTile[] => [])]);
-  return Response.json({ tiles, rail }, { headers: { "Cache-Control": "public, s-maxage=21600, stale-while-revalidate=86400" } });
+  // `pool`: the TCGplayer takeover test's candidates (components/TcgTakeover.tsx, owner 2026-12-11): the same popularity order, deeper,
+  // with each product's set slug and type so the browser can pick what this visitor browsed (lib/takeover.ts).
+  const [tiles, pool] = await Promise.all([tcgplayerTiles().catch((): TcgplayerTile[] => []), railTcgplayerTiles(36).catch((): TcgplayerTile[] => [])]);
+  const rail = pool.slice(0, 10);
+  return Response.json({ tiles, rail, pool }, { headers: { "Cache-Control": "public, s-maxage=21600, stale-while-revalidate=86400" } });
 }

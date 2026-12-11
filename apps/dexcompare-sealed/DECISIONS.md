@@ -2586,3 +2586,24 @@ no button for it: it now offers "Subscribe for US$4.99 a month or US$39.99 a yea
 already Premium (more pass time, or a plan), the page reloaded at once on the cached end and could show the old one for up to an
 hour; it now waits for the new end or source. A cache written before the `source` field is asked again. The home slides button
 said "Try Premium free" (there has been no trial since 3 Dec): it says "See Premium".
+
+## 2026-12-11: The TCGplayer takeover test (two weeks, every visitor)
+
+Owner (11 Dec): "crazy intrusive ad … very hard to escape … you have to wait 5 seconds to close it … pops up on your mobile phone,
+it pops up on your PC … popular products or tailored to the user … run this for 2 weeks … for every user … see how much revenue
+we can get", TCGplayer on DexCompare (eBay on MTG Compare), deployed at once. A deliberate, time-boxed override of the pop-up
+rules (3 Dec: pop-ups off; 23 Nov: one prompt a visit, never on the landing page) for this test only. `TcgTakeover.tsx` +
+`lib/takeover.ts`: a full-screen "Picked for you" sheet of six in-stock TCGplayer sealed products, on the 1st, 5th and 9th page
+of a visit (at most three), 2.5 s after the page draws; the ✕ shows a 5-second countdown first, the backdrop never closes it, a
+product click unlocks it. Picks: `/api/ad-tiles` `pool` (the rails' popularity order, 36 deep) re-ranked in the browser by what
+this visitor opened here (product pages, set pages, product types; localStorage `tko-profile`, never sent). Prices in the
+visitor's currency, ≈ converted from US$ (10 Dec rule). Kept: never while typing or over another open dialog, TCGplayer only,
+labelled Ad, rel sponsored, tagged `tcg-takeover` (Impact sharedid `dex-<region>-tcg-takeover`), never in the Android app.
+Googlebot is NOT treated differently (no cloaking); Google's intrusive-interstitial signal is a known cost of the test, during
+the December core update, so Search clicks are part of the read.
+
+Read (25 Dec, against 27 Nov-10 Dec and against MTG Compare): Impact sales and earnings with sharedid `*tcg-takeover`; buy_click
+placement `tcg-takeover`; event `takeover` (k=shown v=phone|desktop:tailored|popular:vN, k=click v=position, k=close
+v=how:seconds, k=leave v=seconds open); site-wide visitors, bounce rate and pages per visit in Vercel Web Analytics; Google
+Search Console clicks. Switch off: `TAKEOVER_ON = false` in `lib/takeover.ts` and release; it also stops by itself at
+2026-12-25 13:00 UTC.

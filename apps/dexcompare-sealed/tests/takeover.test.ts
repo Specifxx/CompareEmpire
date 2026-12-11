@@ -1,0 +1,51 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { CLOSE_LOCK_S, EMPTY_PROFILE, TAKEOVER, closeBucket, noteView, rankPool, takeoverDue, takeoverLive } from "../src/lib/takeover";
+
+// The TCGplayer takeover test (owner, 2026-12-11; lib/takeover.ts).
+test("live only inside the two-week window and only while switched on", () => {
+  assert.equal(takeoverLive(TAKEOVER.start - 1), false);
+  assert.equal(takeoverLive(TAKEOVER.start + 1), true);
+  assert.equal(takeoverLive(TAKEOVER.end), false);
+  assert.equal(takeoverLive(TAKEOVER.start + 1, false), false);
+  assert.ok(TAKEOVER.end - TAKEOVER.start <= 15 * 86400e3, "two weeks, not open-ended");
+  assert.equal(CLOSE_LOCK_S, 5);
+});
+
+test("opens on views 1, 5, 9 and at most three a visit", () => {
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 9].map((v) => takeoverDue(v, 0)), [true, false, false, false, true, false, true]);
+  assert.equal(takeoverDue(13, 3), false);
+});
+
+test("the pick follows what the visitor browsed, else popularity", () => {
+  const pool = [
+    { slug: "a-box", setSlug: "delta-reign", type: "booster-box" },
+    { slug: "b-etb", setSlug: "pitch-black", type: "etb" },
+    { slug: "c-etb", setSlug: "pitch-black", type: "etb" },
+  ];
+  assert.deepEqual(rankPool(pool, EMPTY_PROFILE).tiles.map((t) => t.slug), ["a-box", "b-etb", "c-etb"]);
+  assert.equal(rankPool(pool, EMPTY_PROFILE).personal, false);
+  let p = noteView(EMPTY_PROFILE, "/au/p/c-etb", pool);
+  p = noteView(p, "/au/sets/pitch-black", pool);
+  const r = rankPool(pool, p);
+  assert.equal(r.personal, true);
+  assert.deepEqual(r.tiles.map((t) => t.slug), ["c-etb", "b-etb", "a-box"]);
+  assert.equal(noteView(p, "/au/deals", pool), p, "other pages change nothing");
+});
+
+test("close buckets", () => {
+  assert.equal(closeBucket(5200), "5s");
+  assert.equal(closeBucket(90_000), "60s+");
+});
+
+test("the takeover is TCGplayer only, tagged, labelled, and waits for typing; the app is excluded", () => {
+  const src = readFileSync("src/components/TcgTakeover.tsx", "utf8");
+  assert.ok(!/amazon|ebay/i.test(src.replace(/\/\/.*$/gm, "")), "no Amazon or eBay in the takeover");
+  assert.match(src, /visitorBusy\(\)/);
+  assert.match(src, /REL_SPONSORED/);
+  assert.match(src, /ad-pill/);
+  assert.match(src, /capacitor-native/);
+  assert.doesNotMatch(src, /googlebot|navigator\.userAgent/i, "no cloaking: crawlers get what visitors get");
+  assert.match(readFileSync("src/app/layout.tsx", "utf8"), /<TcgTakeover \/>/);
+});
