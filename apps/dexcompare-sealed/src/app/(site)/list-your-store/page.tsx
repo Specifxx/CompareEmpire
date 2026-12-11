@@ -23,6 +23,7 @@ export default function ListYourStorePage() {
         {/* The page draws the h1 in the inner pages' header style; the shared component skips its own (2026-11-14). */}
         <h1>List your store on {SITE_NAME}</h1>
         <ListYourStore
+          spotlightHref="/advertise#store-spotlight"
           showTitle={false}
           badge={storeBadge(SITE_URL, SITE_NAME, "Pokémon sealed")}
           site={SITE_NAME}

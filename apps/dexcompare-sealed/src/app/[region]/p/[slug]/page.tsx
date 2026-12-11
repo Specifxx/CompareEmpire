@@ -587,9 +587,6 @@ export default async function ProductPage({ params }: { params: { region: string
   return (
     <div className="page pb-8 pt-4 sm:pt-8">
       {!preFooter && <NoPreFooter />}
-      {/* Phones only: the compact TCGplayer strip at the very top, above the title (owner, 2026-12-10: "It needs to be at the top").
-          Under the best price it sat 640-800px down on a 390px phone, behind the bottom menu (live check, 10 Dec). */}
-      <InlineAds region={r.region} tiles={tcgTiles} className="mb-4" at="top" />
       <Breadcrumbs
         items={[
           { href: `/${r.region}`, label: r.name },
@@ -861,6 +858,10 @@ export default async function ProductPage({ params }: { params: { region: string
           </p>
         )}
       </Section>
+      {/* Phones only: the compact TCGplayer strip right under the price table, the page's main content (2026-12-11, owner, ahead of the
+          December core update). Above the title (2026-12-10/11) it was the first thing a phone saw, against the core-update rule
+          "ads sit below the page's own content". */}
+      <InlineAds region={r.region} tiles={tcgTiles} className="mt-6" at="top" />
       {/* Price history moved under the price table (2026-12-06, owner: the rows first; the chart is secondary). */}
       {showHistory && (
         <section id="history" aria-labelledby="history-h" className="mt-12 sm:mt-14">

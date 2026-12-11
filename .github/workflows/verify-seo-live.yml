@@ -37,6 +37,14 @@ jobs:
           set -e
           code() { curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$1"; }
           echo "www: $(code https://www.dexcompare.app/au || true) (does not resolve since 2026-10-26; fine while the apex is canonical)"
+          # The old host must hand its rankings over: a PERMANENT redirect (301/308), same path, one hop (DECISIONS.md
+          # "Moving to dexcompare.io"). A 302/307 tells Google the move is temporary and blocks Search Console's Change of Address.
+          # It is checked on the response headers, so a Vercel domain-level redirect (which runs before next.config.js) is caught too.
+          for p in / /us/sets/delta-reign /us/p/delta-reign-booster-box; do
+            r=$(code "https://dexcompare.app$p"); echo "dexcompare.app$p: $r"
+            echo "$r" | grep -Eq "^30[18] https://dexcompare\.io${p}$" \
+              || { echo "FAIL: dexcompare.app$p must 301/308 to https://dexcompare.io$p in one hop (a 302/307 is a temporary move). Fix: Vercel > dexcompare project > Settings > Domains > dexcompare.app: Connect to Production (no domain redirect), so next.config.js's 308 answers."; exit 1; }
+          done
           echo "/AU: $(code $SITE/AU)"
           echo "$(code $SITE/AU)" | grep -q '^308 .*/au$' && echo "OK: /AU → /au" || { echo "FAIL: /AU did not 308 to /au"; exit 1; }
           for p in /foo /terms-of-service /Au; do
