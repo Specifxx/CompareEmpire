@@ -38,7 +38,7 @@ const ROWS: [string, string, string][] = [
 ];
 
 const FAQ: [string, string][] = [
-  ["Is there a free trial?", "No. Premium is charged when you subscribe through Stripe's checkout, and you can cancel any time from your account and keep access to the end of the period you paid for."],
+  ["Is there a free trial?", "No. Premium is charged when you subscribe through Stripe's checkout, and you can cancel any time from your account and keep access to the end of the period you paid for. Rather not subscribe? A one-off Day, Week or Month pass gives every Premium feature for that time, charged once, and never renews."],
   ["How do I cancel?", "Sign in, open this page and tap Manage billing. It opens Stripe's own portal, where one tap cancels. Your free alerts and your collection keep working."],
   ["Does Premium change which store is cheapest?", "Never. Premium does not change which stores are shown or in what order: every visitor sees the same stores and prices. It adds tools around them, and never hides a price row or a buy button."],
   ["Where is my collection kept?", "In this browser, so it works without an account. Premium keeps up to a year of daily values there and lets you export it."],
