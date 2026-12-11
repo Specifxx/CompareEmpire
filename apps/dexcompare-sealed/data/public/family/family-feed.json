@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-11T03:06:01.371Z",
+ "generatedAt": "2026-12-11T08:03:34.264Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -36,7 +36,7 @@
    "currency": "AUD",
    "store": "Grand J Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 7000,
+   "refCents": 6998,
    "refLabel": "median store price",
    "savingPct": 43
   },
@@ -100,13 +100,13 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "AU",
-   "title": "Black Bolt Japanese Booster Pack (SV11B)",
-   "url": "https://dexcompare.io/au/p/black-bolt-sv11b-japanese-booster-pack",
-   "cents": 1000,
+   "title": "Abyss Eye Japanese Booster Pack (M5)",
+   "url": "https://dexcompare.io/au/p/abyss-eye-m5-japanese-booster-pack",
+   "cents": 400,
    "currency": "AUD",
-   "store": "Hightide Tabletop Gaming",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/636736_in_1000x1000.jpg",
-   "refCents": 1500,
+   "store": "One Stop Poke Shop",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/695111_in_1000x1000.jpg",
+   "refCents": 600,
    "refLabel": "median store price",
    "savingPct": 33
   },
@@ -240,6 +240,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "Delta Reign - 1 Pack Blister",
+   "url": "https://dexcompare.io/us/p/delta-reign-1-pack-blister",
+   "cents": 795,
+   "currency": "USD",
+   "store": "Poke-Collect",
+   "image": "https://cdn.shopify.com/s/files/1/0866/6441/3526/files/DeltaReign1packblister4.webp?v=1787303588",
+   "refCents": 1449,
+   "refLabel": "median store price",
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Journey Together - 3 Pack Blister - Scrafty",
    "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-scrafty",
    "cents": 1500,
@@ -249,20 +263,6 @@
    "refCents": 2748,
    "refLabel": "median store price",
    "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Shiny Treasure ex Japanese Booster Pack (SV4a)",
-   "url": "https://dexcompare.io/us/p/shiny-treasure-ex-sv4a-japanese-booster-pack",
-   "cents": 1300,
-   "currency": "USD",
-   "store": "Lucky Hits Inc",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565233_in_1000x1000.jpg",
-   "refCents": 2100,
-   "refLabel": "median store price",
-   "savingPct": 38
   },
   {
    "kind": "deal",
@@ -296,6 +296,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
+   "title": "Cyber Judge Japanese Booster Pack (SV5M)",
+   "url": "https://dexcompare.io/uk/p/cyber-judge-sv5m-japanese-booster-pack",
+   "cents": 165,
+   "currency": "GBP",
+   "store": "Zatu Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565223_in_1000x1000.jpg",
+   "refCents": 299,
+   "refLabel": "median store price",
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
    "title": "Storm Emeralda Japanese Booster Box (M6)",
    "url": "https://dexcompare.io/uk/p/storm-emeralda-m6-japanese-booster-box",
    "cents": 4995,
@@ -305,20 +319,6 @@
    "refCents": 8747,
    "refLabel": "median store price",
    "savingPct": 43
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
-   "title": "Cyber Judge Japanese Booster Pack (SV5M)",
-   "url": "https://dexcompare.io/uk/p/cyber-judge-sv5m-japanese-booster-pack",
-   "cents": 175,
-   "currency": "GBP",
-   "store": "Zatu Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565223_in_1000x1000.jpg",
-   "refCents": 299,
-   "refLabel": "median store price",
-   "savingPct": 41
   },
   {
    "kind": "deal",
