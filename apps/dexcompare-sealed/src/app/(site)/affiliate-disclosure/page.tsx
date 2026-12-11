@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 // Bump when the disclosure changes in substance, not for wording.
-const LAST_UPDATED = "29 October 2026";
+const LAST_UPDATED = "11 December 2026";
 
 // The affiliate disclosure (the owner's Amazon Associates round, 2026-10-26), linked from every page's footer beside the Associates
 // statement. Static: no data, no ads (like the Terms and Privacy pages).
@@ -54,7 +54,7 @@ export default function AffiliateDisclosure() {
           </li>
         </ul>
         <p>
-          Links to the independent stores we compare are <b>not</b> affiliate links: no store pays us, and no store pays to be listed or to rank.
+          Most links to the independent stores we compare are <b>not</b> affiliate links. A few stores run their own affiliate or referral programme (some through Awin or Impact); where we have joined it, the link carries our tracking code and that store may pay us a commission on an order. No store pays to be listed or to rank. The one thing a store can buy is the Store spotlight: a box labelled Ad under the price table on pages where it has the item in stock. It never changes the order of the stores and is never called the cheapest.
         </p>
 
         <h2 id="ranking">Commissions never change a ranking</h2>
