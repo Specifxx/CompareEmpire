@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-11T11:20:01.895Z",
+ "generatedAt": "2026-12-11T19:37:14.284Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -240,20 +240,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Delta Reign - 1 Pack Blister",
-   "url": "https://dexcompare.io/us/p/delta-reign-1-pack-blister",
-   "cents": 795,
-   "currency": "USD",
-   "store": "Poke-Collect",
-   "image": "https://cdn.shopify.com/s/files/1/0866/6441/3526/files/DeltaReign1packblister4.webp?v=1787303588",
-   "refCents": 1449,
-   "refLabel": "median store price",
-   "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Journey Together - 3 Pack Blister - Scrafty",
    "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-scrafty",
    "cents": 1500,
@@ -277,6 +263,20 @@
    "refCents": 4500,
    "refLabel": "median store price",
    "savingPct": 33
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Mega Dream ex Japanese Booster Pack (M2a)",
+   "url": "https://dexcompare.io/us/p/mega-dream-ex-m2a-japanese-booster-pack",
+   "cents": 900,
+   "currency": "USD",
+   "store": "Jnstoys",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/666255_in_1000x1000.jpg",
+   "refCents": 1299,
+   "refLabel": "median store price",
+   "savingPct": 31
   },
   {
    "kind": "deal",
@@ -330,7 +330,7 @@
    "currency": "GBP",
    "store": "TCG Group",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/704193_in_1000x1000.jpg",
-   "refCents": 4999,
+   "refCents": 5000,
    "refLabel": "median store price",
    "savingPct": 40
   },
@@ -380,6 +380,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "Storm Emeralda Japanese Booster Pack (M6)",
+   "url": "https://dexcompare.io/ca/p/storm-emeralda-m6-japanese-booster-pack",
+   "cents": 350,
+   "currency": "CAD",
+   "store": "TonkaTom's TCG Station",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/709111_in_1000x1000.jpg",
+   "refCents": 647,
+   "refLabel": "median store price",
+   "savingPct": 46
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "League Battle Deck - Team Rocket’s Mewtwo ex",
    "url": "https://dexcompare.io/ca/p/league-battle-deck-team-rocket-s-mewtwo-ex",
    "cents": 1799,
@@ -403,20 +417,6 @@
    "refCents": 2849,
    "refLabel": "median store price",
    "savingPct": 44
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "Storm Emeralda Japanese Booster Pack (M6)",
-   "url": "https://dexcompare.io/ca/p/storm-emeralda-m6-japanese-booster-pack",
-   "cents": 350,
-   "currency": "CAD",
-   "store": "TonkaTom's TCG Station",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/709111_in_1000x1000.jpg",
-   "refCents": 599,
-   "refLabel": "median store price",
-   "savingPct": 42
   },
   {
    "kind": "deal",
@@ -464,20 +464,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
-   "title": "Chaos Rising - 3 Pack Blister",
-   "url": "https://dexcompare.io/eu/p/chaos-rising-3-pack-blister",
-   "cents": 1900,
-   "currency": "EUR",
-   "store": "Games Link",
-   "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/Pokemon-MegaEvolution-ChaosRising-3PackBlister.png?v=1773419641",
-   "refCents": 3500,
-   "refLabel": "median store price",
-   "savingPct": 46
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
    "title": "White Flare Japanese Booster Pack (SV11W)",
    "url": "https://dexcompare.io/eu/p/white-flare-sv11w-japanese-booster-pack",
    "cents": 490,
@@ -485,6 +471,34 @@
    "store": "Toy Treasure",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/636737_in_1000x1000.jpg",
    "refCents": 895,
+   "refLabel": "median store price",
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "Obsidian Flames Booster Pack",
+   "url": "https://dexcompare.io/eu/p/obsidian-flames-booster-pack",
+   "cents": 599,
+   "currency": "EUR",
+   "store": "Spielewelt Amberg",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/501256_in_1000x1000.jpg",
+   "refCents": 1099,
+   "refLabel": "median store price",
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "Chaos Rising - 3 Pack Blister",
+   "url": "https://dexcompare.io/eu/p/chaos-rising-3-pack-blister",
+   "cents": 1900,
+   "currency": "EUR",
+   "store": "Games Link",
+   "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/Pokemon-MegaEvolution-ChaosRising-3PackBlister.png?v=1773419641",
+   "refCents": 3450,
    "refLabel": "median store price",
    "savingPct": 45
   },
@@ -513,20 +527,6 @@
    "store": "Universe TCG",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/624683_in_1000x1000.jpg",
    "refCents": 1248,
-   "refLabel": "median store price",
-   "savingPct": 44
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
-   "title": "First Partner Booster Collection Series 2",
-   "url": "https://dexcompare.io/eu/p/first-partner-booster-collection-series-2",
-   "cents": 2795,
-   "currency": "EUR",
-   "store": "The Dragoncard",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/701484_in_1000x1000.jpg",
-   "refCents": 4999,
    "refLabel": "median store price",
    "savingPct": 44
   },
