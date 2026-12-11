@@ -582,6 +582,9 @@ export interface TcgplayerTile {
   url: string;
   /** US$ → each currency (the import's day rates, lib/tcg-market.ts) so the tile can show the visitor's currency (lib/ad-price.ts). */
   fx?: Record<string, number>;
+  /** The product's set page slug and product type: the TCGplayer takeover test matches them to what a visitor browsed (lib/takeover.ts). */
+  setSlug?: string;
+  type?: string;
 }
 
 /** The day's US$ rates for the ad tiles; undefined when the file is missing (the tile then shows US$). */
@@ -639,7 +642,7 @@ export async function railTcgplayerTiles(take = 10): Promise<TcgplayerTile[]> {
   const rows = await prisma.offer.findMany({
     where: { store: TCGPLAYER.key, inStock: true, product: { imageUrl: { not: null }, setCode: { in: SETS.slice(0, 20).map((s) => s.code) } } },
     take: 800,
-    select: { url: true, priceCents: true, product: { select: { slug: true, name: true, imageUrl: true, setCode: true } } },
+    select: { url: true, priceCents: true, product: { select: { slug: true, name: true, imageUrl: true, setCode: true, productType: true } } },
   });
   const one = new Map<string, (typeof rows)[number]>();
   for (const r of rows) {
@@ -661,7 +664,16 @@ export async function railTcgplayerTiles(take = 10): Promise<TcgplayerTile[]> {
     .sort((a, b) => b.p - a.p)
     .map(({ r }) => r)
     .slice(0, take)
-    .map((r) => ({ slug: r.product.slug, name: r.product.name, imageUrl: r.product.imageUrl!, priceCents: r.priceCents, url: r.url, fx }));
+    .map((r) => ({
+      slug: r.product.slug,
+      name: r.product.name,
+      imageUrl: r.product.imageUrl!,
+      priceCents: r.priceCents,
+      url: r.url,
+      fx,
+      ...(r.product.setCode && SET_BY_CODE.get(r.product.setCode)?.slug ? { setSlug: SET_BY_CODE.get(r.product.setCode)!.slug } : {}),
+      ...(r.product.productType ? { type: r.product.productType } : {}),
+    }));
 }
 
 /** A set's TCGplayer tiles, topped up with the newest sets' so a small set still gets a full strip (no product twice). */

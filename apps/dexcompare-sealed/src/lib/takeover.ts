@@ -1,0 +1,144 @@
+// THE TCGPLAYER TAKEOVER TEST (owner, 2026-12-11: "crazy intrusive ad … very hard to escape … you have to wait 5 seconds to close
+// it … pops up on your mobile phone, it pops up on your PC … popular products or tailored to the user … run this for 2 weeks, for
+// every user … see how much revenue we can get"; DexCompare gets TCGplayer, MTG Compare gets eBay). A deliberate, time-boxed
+// override of the standing pop-up rules (DECISIONS.md, 2026-12-11), kept to: never while the visitor types, TCGplayer only (no
+// Amazon), every link tagged (real humans are never untagged), labelled Ad, the Android app never sees it, and Googlebot gets
+// exactly what a visitor gets (no cloaking).
+//
+//   • Who: every visitor on every page, phone and desktop, from TAKEOVER.start to TAKEOVER.end. TAKEOVER_ON is the kill switch.
+//   • When: OPEN_AFTER_MS after a page draws on the visit's first page, then again every REPEAT_EVERY page views, at most
+//     MAX_PER_VISIT a visit (sessionStorage). It waits while a field is focused, a key was pressed in the last 5 s or another
+//     modal dialog is open.
+//   • Escape: a full-screen sheet; the ✕ is locked for CLOSE_LOCK_S seconds with a countdown, then ✕, Esc and "No thanks" close it.
+//     The backdrop never closes it. A click on a product unlocks the ✕ at once (they went to TCGplayer in a new tab).
+//   • What: up to SHOW products from /api/ad-tiles `pool` (in-stock TCGplayer sealed, most popular first), ranked for this visitor
+//     by `rankPool`: what they browsed here (localStorage only: product pages, set pages, product types) beats plain popularity.
+//   • Read: events `takeover {k, v}` (shown, close with seconds, leave, click index) and buy_click placement `tcg-takeover`
+//     (Impact sharedid dex-<region>-tcg-takeover, so TCGplayer sales attribute to it). DECISIONS.md has how to read it.
+// Pure apart from the storage helpers, for the tests.
+
+export const TAKEOVER_ON = true;
+/** 11 Dec 2026 05:00 UTC to the end of 25 Dec 2026 (Sydney): two weeks. Outside it nothing mounts. */
+export const TAKEOVER = { start: Date.parse("2026-12-11T05:00:00Z"), end: Date.parse("2026-12-25T13:00:00Z") };
+export const OPEN_AFTER_MS = 2500;
+export const CLOSE_LOCK_S = 5;
+export const REPEAT_EVERY = 4;
+export const MAX_PER_VISIT = 3;
+export const SHOW = 6;
+
+export function takeoverLive(now: number, on = TAKEOVER_ON): boolean {
+  return on && now >= TAKEOVER.start && now < TAKEOVER.end;
+}
+
+/** Whether the visit's `view`-th page (1 = landing) opens the takeover, given how many it already showed. Views 1, 5, 9 … */
+export function takeoverDue(view: number, shown: number): boolean {
+  if (view < 1 || shown >= MAX_PER_VISIT) return false;
+  return (view - 1) % REPEAT_EVERY === 0;
+}
+
+/** What this browser has looked at on DexCompare, kept only in localStorage (`tko-profile`): never sent anywhere. */
+export interface Profile {
+  /** Product slugs, most recent first. */
+  slugs: string[];
+  /** Set page slug → visits (also counted from product pages of that set). */
+  sets: Record<string, number>;
+  /** Product type → visits. */
+  types: Record<string, number>;
+}
+export const EMPTY_PROFILE: Profile = { slugs: [], sets: {}, types: {} };
+const PROFILE_KEY = "tko-profile";
+const SLUG = /^[a-z0-9][a-z0-9-]{0,199}$/;
+
+export interface PoolTile {
+  slug: string;
+  setSlug?: string;
+  type?: string;
+}
+
+/** The profile after a page view at `path` (/au/p/<slug>, /au/sets/<slug>); `pool` tells a product's set and type. Pure. */
+export function noteView(p: Profile, path: string, pool: readonly PoolTile[]): Profile {
+  const m = /^\/[a-z]{2}\/(p|sets)\/([a-z0-9-]+)\/?$/.exec(path);
+  if (!m || !SLUG.test(m[2])) return p;
+  const next: Profile = { slugs: [...p.slugs], sets: { ...p.sets }, types: { ...p.types } };
+  const bump = (o: Record<string, number>, k: string | undefined) => {
+    if (k) o[k] = Math.min(50, (o[k] ?? 0) + 1);
+  };
+  if (m[1] === "sets") bump(next.sets, m[2]);
+  else {
+    next.slugs = [m[2], ...next.slugs.filter((s) => s !== m[2])].slice(0, 20);
+    const t = pool.find((x) => x.slug === m[2]);
+    bump(next.sets, t?.setSlug);
+    bump(next.types, t?.type);
+  }
+  return next;
+}
+
+/**
+ * The pool ordered for this visitor. Score = popularity (the pool's own order, 0..1) + 3 if they opened that product + 1.5 per visit
+ * to its set (at most 3 counted) + 1 per visit to its type (at most 2). With an empty profile it is the pool's order. Pure.
+ */
+export function rankPool<T extends PoolTile>(pool: readonly T[], p: Profile): { tiles: T[]; personal: boolean } {
+  const n = pool.length || 1;
+  const seen = new Set(p.slugs);
+  let personal = false;
+  const scored = pool.map((t, i) => {
+    const pop = 1 - i / n;
+    const mine = (seen.has(t.slug) ? 3 : 0) + 1.5 * Math.min(3, (t.setSlug && p.sets[t.setSlug]) || 0) + Math.min(2, (t.type && p.types[t.type]) || 0);
+    if (mine > 0) personal = true;
+    return { t, s: pop + mine, i };
+  });
+  scored.sort((a, b) => b.s - a.s || a.i - b.i);
+  return { tiles: scored.map((x) => x.t), personal };
+}
+
+/** Seconds the takeover was open, in buckets for the event (one short value). */
+export function closeBucket(ms: number): string {
+  const s = ms / 1000;
+  if (s < 6) return "5s";
+  if (s < 10) return "6-9s";
+  if (s < 20) return "10-19s";
+  if (s < 60) return "20-59s";
+  return "60s+";
+}
+
+export function readProfile(): Profile {
+  try {
+    const v = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null") as Profile | null;
+    if (!v || !Array.isArray(v.slugs) || typeof v.sets !== "object" || typeof v.types !== "object") return EMPTY_PROFILE;
+    return { slugs: v.slugs.filter((s) => typeof s === "string" && SLUG.test(s)).slice(0, 20), sets: v.sets ?? {}, types: v.types ?? {} };
+  } catch {
+    return EMPTY_PROFILE;
+  }
+}
+export function writeProfile(p: Profile): void {
+  try {
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
+  } catch {
+    /* storage refused: no tailoring */
+  }
+}
+
+const VIEWS_KEY = "tko-views";
+const SHOWN_KEY = "tko-shown";
+function readN(key: string): number {
+  try {
+    return Number(sessionStorage.getItem(key)) || 0;
+  } catch {
+    return 0;
+  }
+}
+function writeN(key: string, n: number): void {
+  try {
+    sessionStorage.setItem(key, String(n));
+  } catch {
+    /* storage refused */
+  }
+}
+/** Counts this page view in the visit; returns its number (1 = landing). Without storage every page is 1 (so: once a page load at most). */
+export function countTakeoverView(): number {
+  const n = readN(VIEWS_KEY) + 1;
+  writeN(VIEWS_KEY, n);
+  return n;
+}
+export const takeoversShown = () => readN(SHOWN_KEY);
+export const noteTakeover = () => writeN(SHOWN_KEY, readN(SHOWN_KEY) + 1);

@@ -29,6 +29,7 @@ import { XpRoot } from "@/components/Xp";
 import { XP_BOOT_SCRIPT } from "@/lib/xp";
 import { InviteCapture } from "@/components/InviteCapture";
 import { EbayPopArm } from "@/components/EbayPopArm";
+import { TcgTakeover } from "@/components/TcgTakeover";
 import { NavBoost } from "@/components/NavBoost";
 
 // Empire design v2 "Ledger" (2026-11-27): Geist for words and headings, Geist Mono for figures (OFL, fonts/Geist-OFL.txt).
@@ -120,6 +121,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <InviteCapture />
         {/* The eBay stand-out A/B (lib/ebay-pop.ts, 2026-11-19): sets <html data-ebaypop> in the browser. */}
         <EbayPopArm />
+        {/* The TCGplayer takeover test (lib/takeover.ts, owner 2026-12-11, 11-25 Dec): TAKEOVER_ON is its switch. */}
+        <TcgTakeover />
       </body>
     </html>
   );

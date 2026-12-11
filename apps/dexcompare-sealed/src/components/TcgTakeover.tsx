@@ -1,0 +1,222 @@
+"use client";
+// The TCGplayer takeover (lib/takeover.ts has the rules and why): a full-screen "Picked for you" sheet of TCGplayer sealed products,
+// on phone and desktop, whose ✕ unlocks after a 5-second countdown. Mounted once in the root layout; browser only, nothing in the
+// server HTML, so it never shifts the page's own layout. Labelled Ad, every link rel sponsored and tagged `tcg-takeover`.
+import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { track } from "@vercel/analytics";
+import { REL_SPONSORED, TCGPLAYER_RETAILER, tcgplayerAffiliateUrl, tcgplayerSearchUrl, type Placement } from "@/lib/affiliate";
+import type { TcgplayerTile } from "@/lib/data";
+import { tcgAdPrice, tcgAdConverted } from "@/lib/ad-price";
+import { thumb } from "@/lib/images";
+import { isRegion, type Region } from "@/lib/regions";
+import { claimPromptSlot } from "@/lib/prompt-slot";
+import { visitorBusy, watchTyping } from "@/lib/visitor-busy";
+import {
+  CLOSE_LOCK_S,
+  OPEN_AFTER_MS,
+  SHOW,
+  closeBucket,
+  countTakeoverView,
+  noteTakeover,
+  noteView,
+  rankPool,
+  readProfile,
+  takeoverDue,
+  takeoverLive,
+  takeoversShown,
+  writeProfile,
+} from "@/lib/takeover";
+import { OutboundLink } from "./OutboundLink";
+import { useSoftRegion } from "./RegionSuggest";
+
+const P: Placement = "tcg-takeover";
+
+let poolPromise: Promise<TcgplayerTile[]> | null = null;
+/** /api/ad-tiles `pool` (CDN-cached six hours), read once per page load. */
+function loadPool(): Promise<TcgplayerTile[]> {
+  poolPromise ??= fetch("/api/ad-tiles")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j: { pool?: TcgplayerTile[]; rail?: TcgplayerTile[] } | null) => (j?.pool?.length ? j.pool : j?.rail ?? []).filter((t) => t.imageUrl && t.url))
+    .catch(() => []);
+  return poolPromise;
+}
+
+function send(k: string, v: string): void {
+  try {
+    track("takeover", { k, v });
+  } catch {
+    /* analytics never gets in the way */
+  }
+}
+
+function isPhone(): boolean {
+  return typeof window !== "undefined" && window.innerWidth < 768;
+}
+
+function otherDialogOpen(): boolean {
+  return [...document.querySelectorAll('[role="dialog"][aria-modal="true"], dialog[open]')].some(
+    (d) => !d.hasAttribute("data-tcg-takeover") && !d.closest('[aria-hidden="true"], [inert]'),
+  );
+}
+
+export function TcgTakeover() {
+  const path = usePathname() || "/";
+  const seg = path.split("/")[1] ?? "";
+  const soft = useSoftRegion();
+  const region: Region = isRegion(seg) ? seg : soft;
+  const [tiles, setTiles] = useState<TcgplayerTile[] | null>(null);
+  const [left, setLeft] = useState(CLOSE_LOCK_S);
+  const openedAt = useRef(0);
+  const clicked = useRef(false);
+  const open = tiles !== null;
+
+  useEffect(() => {
+    if (!takeoverLive(Date.now()) || document.documentElement.matches(".capacitor-native")) return;
+    watchTyping();
+    let dead = false;
+    let timer = 0;
+    const view = countTakeoverView();
+    void loadPool().then((pool) => {
+      if (dead) return;
+      // Every page view tailors the next pick, whether or not this one opens.
+      const profile = noteView(readProfile(), path, pool);
+      writeProfile(profile);
+      if (pool.length < 2 || !takeoverDue(view, takeoversShown())) return;
+      const { tiles: ranked, personal } = rankPool(pool, profile);
+      const tryOpen = () => {
+        if (dead) return;
+        if (!takeoverLive(Date.now())) return;
+        if (visitorBusy() || otherDialogOpen()) {
+          timer = window.setTimeout(tryOpen, 1500);
+          return;
+        }
+        noteTakeover();
+        claimPromptSlot("tcg-takeover"); // other prompts stand down this visit; the takeover does not wait for them
+        openedAt.current = Date.now();
+        clicked.current = false;
+        setLeft(CLOSE_LOCK_S);
+        setTiles(ranked.slice(0, SHOW));
+        send("shown", `${isPhone() ? "phone" : "desktop"}:${personal ? "tailored" : "popular"}:v${Math.min(view, 9)}`);
+      };
+      timer = window.setTimeout(tryOpen, OPEN_AFTER_MS);
+    });
+    return () => {
+      dead = true;
+      window.clearTimeout(timer);
+    };
+    // One count per page: the path is the page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [path]);
+
+  // The countdown: the ✕ unlocks after CLOSE_LOCK_S seconds.
+  useEffect(() => {
+    if (!open || left <= 0) return;
+    const t = window.setTimeout(() => setLeft((s) => s - 1), 1000);
+    return () => window.clearTimeout(t);
+  }, [open, left]);
+
+  const close = useCallback(
+    (how: string) => {
+      if (left > 0 && !clicked.current) return;
+      send("close", `${how}:${closeBucket(Date.now() - openedAt.current)}`);
+      setTiles(null);
+    },
+    [left],
+  );
+
+  useEffect(() => {
+    if (!open) return;
+    const html = document.documentElement;
+    const prev = html.style.overflow;
+    html.style.overflow = "hidden";
+    const key = (e: KeyboardEvent) => e.key === "Escape" && close("esc");
+    // Left while it was up (closed the tab, switched app, went back): the bounce the takeover may cause.
+    const hide = () => document.visibilityState === "hidden" && !clicked.current && send("leave", closeBucket(Date.now() - openedAt.current));
+    window.addEventListener("keydown", key);
+    document.addEventListener("visibilitychange", hide);
+    return () => {
+      html.style.overflow = prev;
+      window.removeEventListener("keydown", key);
+      document.removeEventListener("visibilitychange", hide);
+    };
+  }, [open, close]);
+
+  if (!tiles) return null;
+  const locked = left > 0 && !clicked.current;
+  const onPick = (i: number) => {
+    clicked.current = true;
+    setLeft(0);
+    send("click", `${i + 1}:${isPhone() ? "phone" : "desktop"}`);
+  };
+  return (
+    <div className="fixed inset-0 z-[80] flex items-stretch justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label="Picked for you on TCGplayer (ad)" data-tcg-takeover>
+      <div className="absolute inset-0 bg-black/75 backdrop-blur-[3px]" aria-hidden />
+      <div className="relative flex max-h-[100dvh] w-full max-w-3xl flex-col overflow-y-auto bg-surface p-4 shadow-lift sm:max-h-[92vh] sm:rounded-2xl sm:border sm:border-line sm:p-6">
+        <div className="flex items-start gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="flex items-center gap-2">
+              <span className="ad-pill">Ad</span>
+              <span className="text-lg font-black leading-none tracking-tight" aria-label="TCGplayer">
+                TCG<span className="text-[#1f6fe5]">player</span>
+              </span>
+            </p>
+            <h2 className="mt-1.5 font-display text-2xl font-bold leading-tight text-ink sm:text-3xl">Picked for you</h2>
+            <p className="mt-0.5 text-sm text-muted">
+              Sealed Pokémon in stock on TCGplayer today{tcgAdConverted(region, tiles[0]?.fx) ? " · prices ≈ converted from US$" : ""}.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => close("x")}
+            disabled={locked}
+            aria-label={locked ? `Close in ${left} seconds` : "Close"}
+            className="-mr-1 -mt-1 grid h-11 min-w-11 shrink-0 place-items-center rounded-full border border-line px-2 text-sm font-bold text-muted enabled:hover:bg-raised enabled:hover:text-ink disabled:cursor-wait"
+          >
+            {locked ? (
+              <span className="tabular" aria-hidden>
+                {left}
+              </span>
+            ) : (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            )}
+          </button>
+        </div>
+        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+          {tiles.map((t, i) => (
+            <div key={t.slug} onClickCapture={() => onPick(i)} onAuxClickCapture={() => onPick(i)}>
+              <OutboundLink
+                href={tcgplayerAffiliateUrl(t.url, region, P)}
+                rel={REL_SPONSORED}
+                retailer={TCGPLAYER_RETAILER}
+                placement={P}
+                item={{ product: t.slug, store: "tcgplayer", position: i + 1 }}
+                title={`${t.name} · ${tcgAdPrice(t.priceCents, region, t.fx)}`}
+                className="group flex h-full flex-col rounded-xl border border-line bg-surface p-2 transition-colors hover:border-[#1f6fe5]"
+              >
+                <span className="plate relative block aspect-square w-full overflow-hidden rounded-lg">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={thumb(t.imageUrl, 400) ?? t.imageUrl} alt={t.name} loading={i < 4 ? "eager" : "lazy"} decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-contain p-1" />
+                </span>
+                <span className="mt-1.5 line-clamp-2 h-8 text-xs font-semibold leading-4">{t.name}</span>
+                <span className="tabular mt-1 text-base font-bold">{tcgAdPrice(t.priceCents, region, t.fx)}</span>
+                <span className="btn-primary mt-1.5 justify-center px-2 py-1.5 text-xs">View on TCGplayer</span>
+              </OutboundLink>
+            </div>
+          ))}
+        </div>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <OutboundLink href={tcgplayerSearchUrl("", region, P)} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={P} className="btn-soft px-4 py-2 text-sm">
+            Shop all sealed Pokémon on TCGplayer →
+          </OutboundLink>
+          <button type="button" onClick={() => close("no-thanks")} disabled={locked} className="text-sm font-semibold text-muted underline-offset-2 enabled:hover:text-ink enabled:hover:underline disabled:cursor-wait">
+            {locked ? `Continue to DexCompare in ${left}…` : "No thanks, continue to DexCompare"}
+          </button>
+        </div>
+        <p className="mt-3 text-[11px] leading-tight text-muted">Paid links: DexCompare may earn a commission from TCGplayer purchases, at no cost to you.</p>
+      </div>
+    </div>
+  );
+}
