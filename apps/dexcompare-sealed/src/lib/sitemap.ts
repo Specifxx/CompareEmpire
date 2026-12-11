@@ -124,9 +124,10 @@ export function staticSitemap(
   }
   // Every guide, in each region it is offered in (the registry is pure: no database read). No lastmod: a guide's live blocks
   // change with each import, but its text only when it is edited.
-  // The weekly charts (lib/weekly-chart.ts): every published week, in the indexed regions. A week's page never changes once it ends.
+  // The weekly charts (lib/weekly-chart.ts): the latest published week only, in the indexed regions (2026-12-11: past weeks are
+  // noindex,follow, live and linked from /charts).
   const history = readPriceHistory();
-  for (const r of REGION_LIST) for (const w of detailIndexed(r.region) ? publishedWeeks(history, r.market) : []) out.push(url(`/${r.region}/charts/${w}`, new Date(`${w}T00:00:00Z`), "weekly", 0.5));
+  for (const r of REGION_LIST) for (const w of detailIndexed(r.region) ? publishedWeeks(history, r.market).slice(0, 1) : []) out.push(url(`/${r.region}/charts/${w}`, new Date(`${w}T00:00:00Z`), "weekly", 0.5));
   for (const r of REGION_LIST) for (const g of guidesFor(r.region).filter((x) => guideIndexed(r.region, x))) out.push(url(`/${r.region}/guides/${g.slug}`, null, "weekly", 0.6));
   // The tools (src/content/tools): each tool in its TOOL_INDEX_REGIONS only, and the index where one is (2026-11-24). No lastmod:
   // their copy changes only when edited.

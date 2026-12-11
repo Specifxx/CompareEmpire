@@ -15,7 +15,7 @@ export function WeeklyChartView({ r, chart, cards, weeks }: { r: RegionInfo; cha
   const rows = (list: ChartRow[]) => list.map((row) => ({ row, card: cards.get(row.slug) })).filter((x): x is { row: ChartRow; card: ProductCardData } => !!x.card);
   const up = rows(chart.risers);
   const down = rows(chart.fallers);
-  const ld = itemListJsonLd({ name: `Magic sealed weekly price chart, week to ${formatRelease(chart.week)}, ${r.name}`, path, items: up.map(({ card }) => ({ path: `/${r.region}/p/${card.slug}`, name: card.name, image: card.imageUrl })) });
+  const ld = itemListJsonLd({ name: `Pokémon sealed weekly price chart, week to ${formatRelease(chart.week)}, ${r.name}`, path, items: up.map(({ card }) => ({ path: `/${r.region}/p/${card.slug}`, name: card.name, image: card.imageUrl })) });
   const i = weeks.indexOf(chart.week);
   const newer = i > 0 ? weeks[i - 1] : null;
   const older = i >= 0 && i + 1 < weeks.length ? weeks[i + 1] : null;
@@ -48,7 +48,7 @@ export function WeeklyChartView({ r, chart, cards, weeks }: { r: RegionInfo; cha
       <header className="max-w-3xl">
         <div className="eyebrow">Weekly chart · {r.name}</div>
         <h1 className="mt-2 ph-h1">
-          Magic sealed price chart: week to {formatRelease(chart.week)}
+          Pokémon sealed price chart: week to {formatRelease(chart.week)}
         </h1>
         <p className="ph-lede">
           The sealed products whose cheapest in-stock price at {r.adjective} stores rose most from {formatRelease(chart.from)} to {formatRelease(chart.week)}, ranked, with

@@ -17,8 +17,8 @@ export function generateMetadata({ params }: { params: { region: string } }): Me
   const r = regionOrNotFound(params.region);
   const latest = publishedWeeks(readPriceHistory(), r.market)[0];
   return pageMeta({
-    title: `Magic sealed weekly price chart (${r.short})`,
-    description: `Every week, the sealed Magic products whose cheapest price at ${r.adjective} stores rose and fell most, ranked, from MTG Compare's daily price snapshots.`,
+    title: `Pokémon sealed weekly price chart (${r.short})`,
+    description: `Every week, the sealed Pokémon products whose cheapest price at ${r.adjective} stores rose and fell most, ranked, from DexCompare's daily price snapshots.`,
     path: latest ? `/${r.region}/charts/${latest}` : `/${r.region}/charts`,
     alternates: !latest && detailIndexed(r.region) ? regionAlternates(r.region, "/charts") : undefined,
     noindex: !latest || !detailIndexed(r.region),
@@ -34,7 +34,7 @@ export default async function ChartsPage({ params }: { params: { region: string 
     return (
       <div className="page py-8">
         <Breadcrumbs items={[{ href: `/${r.region}`, label: r.name }, { label: "Weekly chart" }]} />
-        <h1 className="ph-h1 mt-2">Magic sealed weekly price chart</h1>
+        <h1 className="ph-h1 mt-2">Pokémon sealed weekly price chart</h1>
         <div className="mt-8">
           <Empty actions={[{ href: `/${r.region}/price-moves`, label: "Price moves today" }]}>No week has enough real price moves in {r.inName} to chart yet.</Empty>
         </div>

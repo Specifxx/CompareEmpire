@@ -2479,3 +2479,89 @@ scrolled past" on phones.
 sits under a visible store price on phones, which may lower its clicks in arm "on". Ship after 22 Dec if the reads should stay clean.
 
 **Roll back.** Delete the `#best-phone` block.
+
+## 2026-12-11: Small core-update cleanups: the NVIDIA story and past chart weeks leave Google; the charts say Pokémon (owner)
+
+Owner, 11 Dec: "Do it for me pls" to the SEO plan's small cleanups ahead of the December core update.
+- "Jensen Huang left NVIDIA. What happens to Pokémon card prices?" gets `indexRegions: []`: a tech-news story off a sealed-price
+  site's topic. Live, linked, noindex,follow, out of the sitemap.
+- The weekly charts: only the newest published week is indexed and in the sitemap; past weeks are near-identical tables, so they
+  stay live and linked from /charts but noindex,follow. /charts keeps its canonical on the newest week.
+- The chart pages, their share image and their ItemList said "Magic sealed" and "MTG Compare's daily price snapshots" (ported from
+  MTG Compare on 2026-11-10 and never renamed). They now say "Pokémon sealed" and "DexCompare's".
+- Not in this change: the product page's store counts (four different numbers on one page). Which count is right needs a live page
+  read first.
+
+## 2026-12-11: Every guide names Bill and George (owner, ahead of the December core update)
+
+Owner, 11 Dec: "Do it for me pls" to the SEO plan's fix "put your name and George's on every guide". Only the NVIDIA guide named
+anyone; the other 62 read "By DexCompare", while the about page names the two people who run the site. A named, linked byline is
+one of the trust basics in the core-update playbook (rule 7).
+- `SITE_AUTHORS` (Bill, George) and `guideAuthors(g)` in `src/content/guides/index.ts`: a guide's own `authors` win, else the site's
+  owners. The guide page's byline links them to /about, and the Article markup names them as Persons. `tests/guide-authors.test.ts`.
+- A template change: ship before Google's dashboard shows the rollout open, or after it ends; never during it.
+
+## 2026-12-11: The product page's phone strip moves under the price table (owner, ahead of the December core update)
+
+Owner, 11 Dec: "Core update is really important for us", then "Do it for me pls" to the SEO plan's fix of moving the phone ad
+strip below the main content. Since #542 (11 Dec) the TCGplayer strip was the first block of a phone product page, above the
+breadcrumbs and title, which reverses the core-update rule "ads sit below the page's own content, never above it" (2026-11-19;
+core-update playbook rule 5) on the template Google ranks most.
+- The phone strip (`at="top"`, placement `phone-tcg-top`, phones only) now sits right under the price table, before the price
+  history. Same component, height reserved (CLS 0); from md up nothing changes.
+- The home, region, set and sealed pages keep their first-screen strips (2026-12-10); only the product page moves.
+- Cost: fewer phone-tcg-top views on product pages. Read its buy clicks on 24 Dec against 4 to 10 Dec.
+
+## 2026-12-11: The 15 "[set] booster box price" guides leave Google (owner, ahead of the December core update)
+
+Owner, 11 Dec: "Core update is really important for us - we need to go top 10 for dexcompare", then "Do it for me pls" to the SEO
+plan's fix of taking these guides out of Google. Each one (14 from `set-booster-box-price.tsx` plus Delta Reign's own) chases the
+same search as its product page (/p/<set>-booster-box), so two of our pages split one query, and fourteen pages from one template
+read as pages made for a search, the pattern a core update demotes. None was among the 119 most-viewed pages in the 28 days to
+10 Dec (data/demand.json); the product pages were (/us/p/delta-reign-booster-box 1,080 views).
+- `indexRegions: []` on each: noindex,follow everywhere, out of the sitemap and hreflang (guideIndexed). URLs stay live, linked from
+  the guides index, and each keeps its product links, so nothing 404s and no redirect is added (the core-update URL freeze).
+- Merging them into the product pages with 301s waits until seven days after the December core update finishes.
+- Ship before Google's dashboard shows the rollout open, or after it ends; never during it.
+## 2026-12-11: Google Shopping feed reader (platform "googlefeed")
+
+Shops whose storefront has no public product JSON (a custom Next.js shop, OpenCart, Squarespace behind a bot wall) keep offering
+the Google Shopping XML feed they already send Google (Bangerpack, PullGold, Card Critter, Mugi; Topaz, Cardarium and Parfumbella
+were asked for one). `src/lib/google-shopping-feed.ts` reads it. It is self-contained (no imports) and byte-identical in
+DexCompare and MTG Compare, so another site copies it as is.
+
+- A store with `platform: "googlefeed"` carries `feed` (the https feed URL) and `collections: ["*"]`: the whole feed, read
+  strictly, so a title must name the game. The title matcher still decides every listing; a feed GTIN is kept, not matched on.
+- robots.txt of the FEED's host is obeyed under RFC 9309 (`*` and `$` wildcards, longest rule wins, Allow wins a tie). A group
+  naming our own bot (the User-Agent's product token) is the one obeyed; with none, every `*` group merged. A missing robots
+  (404, 410, other 4xx) allows; a 5xx or network failure reads nothing that run. The storefront reader (`scrape-http.ts`
+  `robotsAllows`) still matches prefixes only: check wildcard rules by hand when adding a Shopify or Woo store.
+- One robots request and one feed request a run, with an honest User-Agent naming the site and contact address. A 401, 403 or
+  429 on EITHER stops the read for the run, never retried or worked around. An HTML page (a challenge) or a feed over 25 MB
+  fails the read.
+- Every item must state its currency; one item in another currency than the market fails the read (yesterday's rows stay).
+  Prices are never converted. Only `new` items; a link off the shop's own host (or its subdomains) is dropped; a sale price counts
+  only inside its `sale_price_effective_date`. `in stock` and `preorder` are buyable; `backorder` and `out of stock` are not.
+- A feed store is added to `src/data/stores.json` by hand after the usual vetting (a shop under 3 months: ask the owner; never a
+  second storefront of a listed shop). The probe never adds or rewrites one.
+
+**Review the same day (Fable, before the first feed store).** Four things the first version got wrong, each now a test:
+(1) it took the first `<g:price>` anywhere in an item, so a feed that lists `<g:shipping>` (or `<g:loyalty_program>`) before
+the price showed the delivery charge as the product's price; an item's facts are now its OWN child elements only, and an item
+the file cuts off is not read. (2) A robots.txt rule with many `*` hung the import (a backtracking regular expression), and so
+could a malformed feed; every scan is now linear, with no regular expression over the feed or a rule, and both downloads stop
+at their cap while streaming. (3) A robots.txt group naming our bot was ignored and a 401/403/429 for robots.txt was read as
+"no robots"; see above. (4) "1.299 EUR" was read as 1,299: a lone dot with three digits is a thousandfold doubt and is now no
+price, as is anything that is not one plain number ("1e5", "-5"); links must be http(s). Still by design: the feed's redirect
+is followed without a second robots read, and the title matcher alone decides what a listing is.
+
+## 2026-12-11: Free listing, paid Store spotlight on all eight card sites
+
+Owner (card, 11 Dec): stores that ask to be listed are listed free (after the usual checks) and asked for a link back; the one
+paid extra is the Store spotlight, now on all eight card sites together (DexCompare, MTG Compare, OP Compare, RiftCompare,
+TCG Prices, Lorcana, Gundam and Cyberpunk Compare), US$49 per four weeks after four free weeks, same price as before. No
+one-time listing fee: "stores pay to be included" would need its own disclosure and would cut coverage. Paying never skips a
+check, the box is labelled Ad, sits under the price table, never changes the order and is never called the cheapest. The
+List your store page now says so (free listing, three months of trading, a shop we can read, link back within 14 days, the
+Spotlight and its form), and the how-we-make-money copy names the Spotlight. RiftCompare's shared service
+(`lib/sister-ads/spotlight.ts` `SPOTLIGHT_SITES`) holds the list; every site's box is the same `StoreSpotlight.tsx`.
