@@ -2648,3 +2648,10 @@ region the visitor's own.
 core update was pre-announced, not rolling, so the takeover is back on (`TAKEOVER_ON = true`, end moved two hours to 25 Dec 15:00
 UTC for the time it was off). It goes off again, with an urgent release, the moment Google's Search Status Dashboard shows the
 update rolling, and back on when the dashboard shows it complete.
+
+**Harder from 11 Dec ~08:15 UTC (owner, 08:00: "Can we make the ads even more intrusive and show up more frequently"):** every
+page view (was pages 1, 5, 9), at most 12 a visit (was 3), 1.5 s after the page draws (was 2.5 s), the close locked 8 s (was 5),
+and once more on the same page 45 s after a close. Bigger and bolder: 8 tiles in four columns from 1024 px, a darker backdrop, a
+TCGplayer-blue top bar, bigger prices and buttons. Guardrails unchanged: always closable once the countdown ends, no fake or
+hidden close, no redirect, no back-button trap, never while typing, TCGplayer only, tagged. Every `takeover` event now ends in
+`:h2`; the 05:00-08:15 UTC period ("h1") is the events without it. The core-update off switch is unchanged.

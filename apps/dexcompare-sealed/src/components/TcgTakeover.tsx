@@ -15,7 +15,11 @@ import { visitorBusy, watchTyping } from "@/lib/visitor-busy";
 import {
   CLOSE_LOCK_S,
   OPEN_AFTER_MS,
+  REOPENS_PER_PAGE,
+  REOPEN_AFTER_MS,
   SHOW,
+  TAKEOVER_SETTINGS,
+  MAX_PER_VISIT,
   closeBucket,
   countTakeoverView,
   noteTakeover,
@@ -73,6 +77,10 @@ export function TcgTakeover() {
   const clicked = useRef(false);
   const sheet = useRef<HTMLDivElement>(null);
   const returnTo = useRef<HTMLElement | null>(null);
+  /** The current page's opener, kept so a close can bring the sheet back once after REOPEN_AFTER_MS on the same page. */
+  const again = useRef<(() => void) | null>(null);
+  const reopenTimer = useRef(0);
+  const reopens = useRef(0);
   const open = tiles !== null;
 
   useEffect(() => {
@@ -80,6 +88,8 @@ export function TcgTakeover() {
     watchTyping();
     let dead = false;
     let timer = 0;
+    again.current = null;
+    reopens.current = 0;
     const arm = () => {
       if (dead) return;
       // The region boot script (lib/region-boot.ts) is about to move this visitor to their own region's page: that page is the
@@ -111,7 +121,11 @@ export function TcgTakeover() {
           returnTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
           setLeft(CLOSE_LOCK_S);
           setTiles(ranked.slice(0, SHOW));
-          send("shown", `${isPhone() ? "phone" : "desktop"}:${personal ? "tailored" : "popular"}:v${Math.min(view, 9)}`);
+          send("shown", `${isPhone() ? "phone" : "desktop"}:${personal ? "tailored" : "popular"}:v${Math.min(view, 9)}:${TAKEOVER_SETTINGS}`);
+        };
+        again.current = () => {
+          if (dead || takeoversShown() >= MAX_PER_VISIT) return;
+          tryOpen();
         };
         timer = window.setTimeout(tryOpen, OPEN_AFTER_MS);
       });
@@ -120,6 +134,8 @@ export function TcgTakeover() {
     return () => {
       dead = true;
       window.clearTimeout(timer);
+      window.clearTimeout(reopenTimer.current);
+      again.current = null;
     };
     // One count per page: the path is the page.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -135,8 +151,14 @@ export function TcgTakeover() {
   const close = useCallback(
     (how: string) => {
       if (left > 0 && !clicked.current) return;
-      send("close", `${how}:${closeBucket(Date.now() - openedAt.current)}`);
+      send("close", `${how}:${closeBucket(Date.now() - openedAt.current)}:${TAKEOVER_SETTINGS}`);
       setTiles(null);
+      // Still on this page REOPEN_AFTER_MS later: once more (owner, 2026-12-11 08:00: "show up more frequently").
+      if (reopens.current < REOPENS_PER_PAGE && again.current) {
+        reopens.current += 1;
+        window.clearTimeout(reopenTimer.current);
+        reopenTimer.current = window.setTimeout(() => again.current?.(), REOPEN_AFTER_MS);
+      }
       const back = returnTo.current;
       if (back?.isConnected) back.focus({ preventScroll: true });
     },
@@ -178,12 +200,12 @@ export function TcgTakeover() {
   const onPick = (i: number) => {
     clicked.current = true;
     setLeft(0);
-    send("click", `${i < 0 ? "all" : i + 1}:${isPhone() ? "phone" : "desktop"}`);
+    send("click", `${i < 0 ? "all" : i + 1}:${isPhone() ? "phone" : "desktop"}:${TAKEOVER_SETTINGS}`);
   };
   return (
     <div className="fixed inset-0 z-[80] flex items-stretch justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label="Picked for you on TCGplayer (ad)" data-tcg-takeover>
-      <div className="absolute inset-0 bg-black/75 backdrop-blur-[3px]" aria-hidden />
-      <div ref={sheet} tabIndex={-1} className="relative flex max-h-[100dvh] w-full max-w-3xl flex-col overflow-y-auto bg-surface outline-none p-4 shadow-lift sm:max-h-[92vh] sm:rounded-2xl sm:border sm:border-line sm:p-6">
+      <div className="absolute inset-0 bg-black/85 backdrop-blur-[4px]" aria-hidden />
+      <div ref={sheet} tabIndex={-1} className="relative flex max-h-[100dvh] w-full max-w-5xl flex-col border-t-[6px] border-t-[#1f6fe5] overflow-y-auto bg-surface outline-none p-4 shadow-lift sm:max-h-[92vh] sm:rounded-2xl sm:border sm:border-line sm:p-6">
         {/* Sticky: the sheet scrolls on a phone, and the Ad label and the ✕ must never scroll out of reach (top = minus the padding). */}
         <div className="sticky -top-4 z-10 -mx-4 -mt-4 flex items-start gap-3 bg-surface px-4 pb-2 pt-4 sm:-top-6 sm:-mx-6 sm:-mt-6 sm:px-6 sm:pt-6">
           <div className="min-w-0 flex-1">
@@ -193,7 +215,7 @@ export function TcgTakeover() {
                 TCG<span className="text-[#1f6fe5]">player</span>
               </span>
             </p>
-            <h2 className="mt-1.5 font-display text-2xl font-bold leading-tight text-ink sm:text-3xl">Picked for you</h2>
+            <h2 className="mt-1.5 font-display text-3xl font-black leading-tight text-ink sm:text-4xl">Picked for you</h2>
             <p className="mt-0.5 text-sm text-muted">
               Sealed Pokémon in stock on TCGplayer today{tcgAdConverted(region, tiles[0]?.fx) ? " · prices ≈ converted from US$" : ""}.
             </p>
@@ -216,7 +238,7 @@ export function TcgTakeover() {
             )}
           </button>
         </div>
-        <div className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+        <div className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
           {tiles.map((t, i) => (
             <div key={t.slug} onClickCapture={() => onPick(i)} onAuxClickCapture={() => onPick(i)}>
               <OutboundLink
@@ -233,15 +255,15 @@ export function TcgTakeover() {
                   <img src={thumb(t.imageUrl, 400) ?? t.imageUrl} alt={t.name} loading={i < 4 ? "eager" : "lazy"} decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-contain p-1" />
                 </span>
                 <span className="mt-1.5 line-clamp-2 h-8 text-xs font-semibold leading-4">{t.name}</span>
-                <span className="tabular mt-1 text-base font-bold">{tcgAdPrice(t.priceCents, region, t.fx)}</span>
-                <span className="btn-primary mt-1.5 justify-center px-2 py-1.5 text-xs">View on TCGplayer</span>
+                <span className="tabular mt-1 text-lg font-black">{tcgAdPrice(t.priceCents, region, t.fx)}</span>
+                <span className="btn-primary mt-1.5 justify-center px-2 py-2 text-sm font-bold">View on TCGplayer</span>
               </OutboundLink>
             </div>
           ))}
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <span onClickCapture={() => onPick(-1)} onAuxClickCapture={() => onPick(-1)}>
-            <OutboundLink href={tcgplayerSearchUrl("", region, P)} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={P} className="btn-soft px-4 py-2 text-sm">
+            <OutboundLink href={tcgplayerSearchUrl("", region, P)} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={P} className="btn-primary px-5 py-2.5 text-base font-bold">
               Shop all sealed Pokémon on TCGplayer →
             </OutboundLink>
           </span>

@@ -10,12 +10,14 @@ test("live only inside the two-week window and only while switched on", () => {
   assert.equal(takeoverLive(TAKEOVER.end), false);
   assert.equal(takeoverLive(TAKEOVER.start + 1, false), false);
   assert.ok(TAKEOVER.end - TAKEOVER.start <= 15 * 86400e3, "two weeks, not open-ended");
-  assert.equal(CLOSE_LOCK_S, 5);
+  assert.equal(CLOSE_LOCK_S, 8);
+  assert.ok(CLOSE_LOCK_S <= 10, "always closable within ten seconds");
 });
 
-test("opens on views 1, 5, 9 and at most three a visit", () => {
-  assert.deepEqual([1, 2, 3, 4, 5, 6, 9].map((v) => takeoverDue(v, 0)), [true, false, false, false, true, false, true]);
-  assert.equal(takeoverDue(13, 3), false);
+test("opens on every page view, at most twelve a visit (owner, 11 Dec 08:00: more often)", () => {
+  assert.deepEqual([1, 2, 3, 4, 5].map((v) => takeoverDue(v, 0)), [true, true, true, true, true]);
+  assert.equal(takeoverDue(20, 12), false);
+  assert.equal(takeoverDue(20, 11), true);
 });
 
 test("the pick follows what the visitor browsed, else popularity", () => {

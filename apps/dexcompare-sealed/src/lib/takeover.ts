@@ -23,11 +23,18 @@
 export const TAKEOVER_ON = true;
 /** 11 Dec 2026 05:00 UTC to the end of 25 Dec 2026 (Sydney), plus the ~2 h it was off on 11 Dec; move `end` on by any later pause. */
 export const TAKEOVER = { start: Date.parse("2026-12-11T05:00:00Z"), end: Date.parse("2026-12-25T15:00:00Z") };
-export const OPEN_AFTER_MS = 2500;
-export const CLOSE_LOCK_S = 5;
-export const REPEAT_EVERY = 4;
-export const MAX_PER_VISIT = 3;
-export const SHOW = 6;
+// HARDER from 11 Dec 2026 ~08:15 UTC (owner, 08:00: "make the ads even more intrusive and show up more frequently"). Before:
+// 2.5 s, 5 s lock, pages 1/5/9, at most 3 a visit, 6 tiles. Read the two periods apart (event `takeover` v carries "h2" from now).
+export const OPEN_AFTER_MS = 1500;
+export const CLOSE_LOCK_S = 8;
+export const REPEAT_EVERY = 1;
+export const MAX_PER_VISIT = 12;
+export const SHOW = 8;
+/** After a close, staying on the same page this long brings it back once more (at most REOPENS_PER_PAGE extra a page). */
+export const REOPEN_AFTER_MS = 45_000;
+export const REOPENS_PER_PAGE = 1;
+/** The settings version on every event, so the 11 Dec 05:00-08:15 UTC period ("h1") reads apart from this one. */
+export const TAKEOVER_SETTINGS = "h2";
 
 export function takeoverLive(now: number, on = TAKEOVER_ON): boolean {
   return on && now >= TAKEOVER.start && now < TAKEOVER.end;
