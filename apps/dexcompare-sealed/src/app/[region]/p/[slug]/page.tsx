@@ -50,6 +50,7 @@ import { ebayFloorFor, rowPacks, tableShape } from "@/lib/ebay-offer-row";
 import { productPage, setTcgplayerTiles, type ProductCardData } from "@/lib/data";
 import { InlineAds } from "@/components/InlineAds";
 import { AmazonAccessories } from "@/components/AmazonAccessories";
+import { OutboundLink } from "@/components/OutboundLink";
 import { money, plural, timeAgo } from "@/lib/format";
 import { drawablePhoto, thumb } from "@/lib/images";
 import { packsFor } from "@/lib/packs";
@@ -653,6 +654,29 @@ export default async function ProductPage({ params }: { params: { region: string
 
           {best && bestLink ? (
             <>
+              {/* Phones (2026-12-11, owner asked to make the sites' design better): the best store price and its button in the first
+                  screen. Since #best went desktop-only (6 Dec) later strips pushed the first price row to ~1,000px on a 390px phone, and the
+                  only price above it was TCGplayer's ad. Same store, href and /go click as the card's button (placement product-best); the
+                  sticky bar treats this as its anchor on phones (components/StickyBuyBar.tsx). */}
+              <div id="best-phone" className="card mt-3 flex items-center justify-between gap-3 p-3 lg:hidden" data-phone-best="">
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold text-muted">{pre ? "Best pre-order price" : "Best store price"}</div>
+                  <div className="font-display text-xl font-bold text-ink">{money(best.priceCents, r.market)}</div>
+                  <div className="truncate text-xs text-muted">
+                    {best.marketplace ? "on" : "at"} {best.storeName}
+                  </div>
+                </div>
+                <OutboundLink
+                  href={bestLink.href}
+                  rel={bestLink.rel}
+                  retailer={offerRetailer(best.store, best.storeName, r.market)}
+                  placement="product-best"
+                  item={{ product: p.slug, store: best.store, priceCents: best.priceCents, position: 1 }}
+                  go={{ region: r.region, store: best.store }}
+                  className="btn-primary max-w-[55%] shrink-0 truncate px-4 py-2.5 text-sm">
+                  {best.marketplace ? `Buy on ${best.storeName}` : g1Label("Go to", best.storeName)} <span aria-hidden="true">↗</span>
+                </OutboundLink>
+              </div>
               {/* The best price: the cheapest store's, or the product's eBay listing when that is cheaper (BestPriceCard, in the browser). */}
               <div id="best" className="mt-4 hidden lg:block" data-phone-folds-into-rows="">
                 <BestPriceCard
