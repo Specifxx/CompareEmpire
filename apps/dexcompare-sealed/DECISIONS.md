@@ -2462,3 +2462,20 @@ nothing, and `reserve()` still enforces the daily cap. The cron string now decid
 handed more than a quarter of the day runs as a sweep, since a sweep page feeds dozens of products. Two more pulse crons ("7 5",
 "7 23") give more chances to run; they cost nothing extra. If the pace cannot be read the run keeps its old fixed share.
 Tests: `tests/ebay-pace.test.ts`.
+
+## 2026-12-11: The best store price back in a phone's first screen
+
+The owner asked to make the sites' design better. On a 390–500px phone the product page's best-price card has been desktop-only since
+6 Dec ("the price table follows the title"), but the strips added since (the TCGplayer strip, the email alert, the jump tabs, the
+sales-tax note, the ranking toggle, the marketplaces first in the table) pushed the first price row to about 1,000px, and the cheapest
+store's row further still. The only price in the first screen was TCGplayer's "Also on TCGplayer" ad, often dearer than the best store.
+
+**What.** A one-row card under the title, phones only (`#best-phone`, `lg:hidden`): "Best store price", the price, the store, and the
+same button as the best-price card (same href, `product-best` placement and /go click, g1's words). The phone ad strip stays where the
+owner put it (10 Dec). `StickyBuyBar` now anchors on `#best-phone` where it is drawn, because the hidden `#best` read as "already
+scrolled past" on phones.
+
+**Tests running.** g1 and r1 end 22 Dec. g1 now counts this button's words on phones too (both arms equally); r1's "Also on TCGplayer"
+sits under a visible store price on phones, which may lower its clicks in arm "on". Ship after 22 Dec if the reads should stay clean.
+
+**Roll back.** Delete the `#best-phone` block.
