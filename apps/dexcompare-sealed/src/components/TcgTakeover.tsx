@@ -99,7 +99,8 @@ export function TcgTakeover() {
         const tryOpen = () => {
           if (dead) return;
           if (!takeoverLive(Date.now())) return;
-          if (visitorBusy() || otherDialogOpen()) {
+          // Never in a tab nobody is looking at: the 5-second lock would run unseen and "shown" would count a view that never was.
+          if (document.visibilityState !== "visible" || visitorBusy() || otherDialogOpen()) {
             timer = window.setTimeout(tryOpen, 1500);
             return;
           }
@@ -183,7 +184,8 @@ export function TcgTakeover() {
     <div className="fixed inset-0 z-[80] flex items-stretch justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label="Picked for you on TCGplayer (ad)" data-tcg-takeover>
       <div className="absolute inset-0 bg-black/75 backdrop-blur-[3px]" aria-hidden />
       <div ref={sheet} tabIndex={-1} className="relative flex max-h-[100dvh] w-full max-w-3xl flex-col overflow-y-auto bg-surface outline-none p-4 shadow-lift sm:max-h-[92vh] sm:rounded-2xl sm:border sm:border-line sm:p-6">
-        <div className="flex items-start gap-3">
+        {/* Sticky: the sheet scrolls on a phone, and the Ad label and the ✕ must never scroll out of reach (top = minus the padding). */}
+        <div className="sticky -top-4 z-10 -mx-4 -mt-4 flex items-start gap-3 bg-surface px-4 pb-2 pt-4 sm:-top-6 sm:-mx-6 sm:-mt-6 sm:px-6 sm:pt-6">
           <div className="min-w-0 flex-1">
             <p className="flex items-center gap-2">
               <span className="ad-pill">Ad</span>
@@ -214,7 +216,7 @@ export function TcgTakeover() {
             )}
           </button>
         </div>
-        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+        <div className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
           {tiles.map((t, i) => (
             <div key={t.slug} onClickCapture={() => onPick(i)} onAuxClickCapture={() => onPick(i)}>
               <OutboundLink
