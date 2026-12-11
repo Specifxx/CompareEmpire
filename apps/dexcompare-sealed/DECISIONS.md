@@ -2462,3 +2462,23 @@ nothing, and `reserve()` still enforces the daily cap. The cron string now decid
 handed more than a quarter of the day runs as a sweep, since a sweep page feeds dozens of products. Two more pulse crons ("7 5",
 "7 23") give more chances to run; they cost nothing extra. If the pace cannot be read the run keeps its old fixed share.
 Tests: `tests/ebay-pace.test.ts`.
+
+## 2026-12-11: Google Shopping feed reader (platform "googlefeed")
+
+Shops whose storefront has no public product JSON (a custom Next.js shop, OpenCart, Squarespace behind a bot wall) keep offering
+the Google Shopping XML feed they already send Google (Bangerpack, PullGold, Card Critter, Mugi; Topaz, Cardarium and Parfumbella
+were asked for one). `src/lib/google-shopping-feed.ts` reads it. It is self-contained (no imports) and byte-identical in
+DexCompare and MTG Compare, so another site copies it as is.
+
+- A store with `platform: "googlefeed"` carries `feed` (the https feed URL) and `collections: ["*"]`: the whole feed, read
+  strictly, so a title must name the game. The title matcher still decides every listing; a feed GTIN is kept, not matched on.
+- robots.txt of the FEED's host is obeyed under RFC 9309 (`*` and `$` wildcards, longest rule wins, Allow wins a tie, every `*`
+  group merged). A 4xx robots allows; a 5xx or network failure reads nothing that run. The storefront reader (`scrape-http.ts`
+  `robotsAllows`) still matches prefixes only: check wildcard rules by hand when adding a Shopify or Woo store.
+- One robots request and one feed request a run, with an honest User-Agent naming the site and contact address. A 401, 403 or
+  429 stops the read for the run, never retried or worked around. An HTML page (a challenge) or a feed over 25 MB fails the read.
+- Every item must state its currency; one item in another currency than the market fails the read (yesterday's rows stay).
+  Prices are never converted. Only `new` items; a link off the shop's own host (or its subdomains) is dropped; a sale price counts
+  only inside its `sale_price_effective_date`. `in stock` and `preorder` are buyable; `backorder` and `out of stock` are not.
+- A feed store is added to `src/data/stores.json` by hand after the usual vetting (a shop under 3 months: ask the owner; never a
+  second storefront of a listed shop). The probe never adds or rewrites one.
