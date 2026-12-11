@@ -2607,3 +2607,24 @@ placement `tcg-takeover`; event `takeover` (k=shown v=phone|desktop:tailored|pop
 v=how:seconds, k=leave v=seconds open); site-wide visitors, bounce rate and pages per visit in Vercel Web Analytics; Google
 Search Console clicks. Switch off: `TAKEOVER_ON = false` in `lib/takeover.ts` and release; it also stops by itself at
 2026-12-25 13:00 UTC.
+
+## 2026-12-11: The takeover's independent review (four fixes)
+
+The owner's big-change rule: a second model tests what the first built. Checked in the owner's Chrome on the live site and on a
+local production build at 390, 768 and 1440 (44 browser checks: the 5-second lock, Esc/backdrop/✕ ignored while locked, views 1,
+5 and 9, typing, tags, ≈ prices, the window's two ends, Googlebot's user agent getting the same sheet). Four things were wrong:
+
+- **A visitor the region script moves never saw the landing takeover.** `lib/region-boot.ts` sends a visitor on another region's
+  page to their own (`location.replace`); the page they left had already counted view 1, so their own page was view 2 and nothing
+  opened until their fifth page. Every non-US visitor arriving on a `/us` link was affected. The count now waits while
+  `html[data-geo="pending"]`.
+- **The keyboard walked out of the dialog.** Focus stayed on the page behind, so Tab reached (and Enter followed) links under the
+  sheet, and a screen reader was never told a dialog opened. Focus now moves into the sheet, Tab cycles inside it, and focus
+  returns where it was on close. A keyboard user still leaves with Esc or either close button after the five seconds.
+- **"Shop all sealed Pokémon on TCGplayer" was read as a leave.** It opened TCGplayer without unlocking the ✕, and the tab switch
+  logged `leave`. It now counts as a click (`takeover` k=click v=`all:<device>`), so the bounce read is not inflated.
+- **A dialog that is in the page but not drawn could hold the takeover back for the whole visit** (MTG Compare's twin never opened
+  behind its hidden cart drawer). Dex had no such dialog today; the guard now counts only dialogs that are drawn.
+
+Left as built, on purpose: Googlebot gets the sheet too (the owner's known cost), and on a phone the ✕ scrolls with the sheet (the
+"No thanks" button is at its foot).

@@ -49,3 +49,19 @@ test("the takeover is TCGplayer only, tagged, labelled, and waits for typing; th
   assert.doesNotMatch(src, /googlebot|navigator\.userAgent/i, "no cloaking: crawlers get what visitors get");
   assert.match(readFileSync("src/app/layout.tsx", "utf8"), /<TcgTakeover \/>/);
 });
+
+// The Fable review's fixes (2026-12-11, DECISIONS.md).
+test("the takeover waits out a region move, holds the keyboard, and counts the Shop all click", () => {
+  const src = readFileSync("src/components/TcgTakeover.tsx", "utf8");
+  // A visitor the region boot script is moving (html[data-geo="pending"]) is not counted on the page they leave.
+  assert.match(src, /getAttribute\("data-geo"\) === "pending"/);
+  assert.ok(src.indexOf('"data-geo"') < src.indexOf("countTakeoverView()"), "the view is counted only after the region move settles");
+  // Focus goes into the dialog, Tab stays there, and it returns to where it was.
+  assert.match(src, /e\.key !== "Tab"/);
+  assert.match(src, /sheet\.current\?\.focus\(/);
+  assert.match(src, /returnTo\.current/);
+  // "Shop all" is a click (it unlocks the ✕ and is not a "leave").
+  assert.match(src, /onPick\(-1\)/);
+  // A dialog that is in the page but not drawn never holds the takeover back.
+  assert.match(src, /getClientRects\(\)\.length > 0/);
+});
