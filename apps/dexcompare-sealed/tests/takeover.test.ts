@@ -9,7 +9,7 @@ test("live only inside the two-week window and only while switched on", () => {
   assert.equal(takeoverLive(TAKEOVER.start + 1, true), true);
   assert.equal(takeoverLive(TAKEOVER.end), false);
   assert.equal(takeoverLive(TAKEOVER.start + 1, false), false);
-  assert.ok(TAKEOVER.end - TAKEOVER.start <= 15 * 86400e3, "two weeks, not open-ended");
+  assert.ok(TAKEOVER.end - TAKEOVER.start <= 5.5 * 86400e3, "five days (owner, 11 Dec), not open-ended");
   assert.equal(CLOSE_LOCK_S, 5);
   assert.ok(CLOSE_LOCK_S <= 10, "always closable within ten seconds");
 });

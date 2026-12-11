@@ -2658,3 +2658,7 @@ hidden close, no redirect, no back-button trap, never while typing, TCGplayer on
 
 **5-second lock again from 11 Dec ~08:45 UTC (owner, 08:35: "Make it a 5 second timer pls"):** the rest of h2 stays (every page,
 12 a visit, 1.5 s, the 45 s re-open, 8 tiles). Events now end in `:h3`.
+
+**Five days, not two weeks (owner, 11 Dec 09:16 UTC: "make the intrusive ads test 5 days please. I think 2 weeks is too
+long"):** it ends by itself on 16 Dec 07:00 UTC (11 Dec 05:00 + 5 days + the ~2 h it was off). A pause for the core update moves
+the end on by the time paused. Read it on 16 Dec against 6-10 Dec and against MTG Compare.
