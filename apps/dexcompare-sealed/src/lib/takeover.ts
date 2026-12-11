@@ -21,8 +21,9 @@
 // December core update is pre-announced and has not started. Set false and release the moment the Search Status Dashboard shows it
 // rolling (owner, 05:39: "for the one or two days of the google core update … get rid of any ads"), then true again when it ends.
 export const TAKEOVER_ON = true;
-/** 11 Dec 2026 05:00 UTC to the end of 25 Dec 2026 (Sydney), plus the ~2 h it was off on 11 Dec; move `end` on by any later pause. */
-export const TAKEOVER = { start: Date.parse("2026-12-11T05:00:00Z"), end: Date.parse("2026-12-25T15:00:00Z") };
+/** FIVE DAYS (owner, 2026-12-11 09:16 UTC: "make the intrusive ads test 5 days … 2 weeks is too long"): 11 Dec 05:00 UTC to 16 Dec
+ *  05:00 UTC, plus the ~2 h it was off on 11 Dec. Move `end` on by any later pause (the core update). */
+export const TAKEOVER = { start: Date.parse("2026-12-11T05:00:00Z"), end: Date.parse("2026-12-16T07:00:00Z") };
 // HARDER from 11 Dec 2026 ~08:15 UTC (owner, 08:00: "make the ads even more intrusive and show up more frequently"). Before:
 // 2.5 s, 5 s lock, pages 1/5/9, at most 3 a visit, 6 tiles. Read the two periods apart (event `takeover` v carries "h2" from now).
 export const OPEN_AFTER_MS = 1500;
