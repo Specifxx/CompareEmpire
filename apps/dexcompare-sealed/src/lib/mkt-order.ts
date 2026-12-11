@@ -18,6 +18,8 @@ import { track } from "@vercel/analytics";
 
 export const MKT_ORDER_KEY = "mkt-order";
 export const MKT_ORDER_START = Date.parse("2026-12-08T00:00:00Z");
+// ENDED 11 Dec 2026 (owner, focus plan): too few visits to read (9 vs 2 Amazon clicks). Everyone gets "now" from here.
+export const MKT_ORDER_END = Date.parse("2026-12-11T05:00:00Z");
 const SEEN = "mkt-order-seen";
 
 export type MktArm = "now" | "local";
@@ -26,7 +28,7 @@ export type MktNetwork = "ebay" | "tcg" | "amz";
 /** This visitor's arm, tossing the coin on first sight. Null: before the start, no storage, or not in a browser. */
 export function mktOrder(now: number = Date.now()): MktArm | null {
   try {
-    if (typeof window === "undefined" || now < MKT_ORDER_START) return null;
+    if (typeof window === "undefined" || now < MKT_ORDER_START || now >= MKT_ORDER_END) return null;
     let arm = window.localStorage.getItem(MKT_ORDER_KEY);
     if (arm !== "now" && arm !== "local") {
       arm = Math.random() < 0.5 ? "now" : "local";
