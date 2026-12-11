@@ -105,8 +105,18 @@ export interface Guide {
   ebay: { context: "sealed" | `type:${string}`; heading: string };
   /** The tools it pairs with (src/content/tools slugs): the Related block links them. */
   tools?: readonly string[];
-  /** The people who wrote it, for the byline and the Article's author (a news-led article; owner, 2026-11-19). Unset: "By DexCompare". */
+  /** The people who wrote it, for the byline and the Article's author (a news-led article; owner, 2026-11-19). Unset: the site's
+   *  owners, SITE_AUTHORS (guideAuthors, 2026-12-11). */
   authors?: readonly string[];
+}
+
+/** The two people who run DexCompare (the about page names them). Every guide's byline and Article author names people, not the
+ *  brand (owner, 2026-12-11, ahead of the December core update: "who wrote this" is a trust signal). */
+export const SITE_AUTHORS: readonly string[] = ["Bill", "George"];
+
+/** A guide's byline: its own authors, else the site's owners. */
+export function guideAuthors(g: Pick<Guide, "authors">): readonly string[] {
+  return g.authors?.length ? g.authors : SITE_AUTHORS;
 }
 
 export const GUIDES: readonly Guide[] = [

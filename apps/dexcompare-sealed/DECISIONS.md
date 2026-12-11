@@ -2463,6 +2463,15 @@ handed more than a quarter of the day runs as a sweep, since a sweep page feeds 
 "7 23") give more chances to run; they cost nothing extra. If the pace cannot be read the run keeps its old fixed share.
 Tests: `tests/ebay-pace.test.ts`.
 
+## 2026-12-11: Every guide names Bill and George (owner, ahead of the December core update)
+
+Owner, 11 Dec: "Do it for me pls" to the SEO plan's fix "put your name and George's on every guide". Only the NVIDIA guide named
+anyone; the other 62 read "By DexCompare", while the about page names the two people who run the site. A named, linked byline is
+one of the trust basics in the core-update playbook (rule 7).
+- `SITE_AUTHORS` (Bill, George) and `guideAuthors(g)` in `src/content/guides/index.ts`: a guide's own `authors` win, else the site's
+  owners. The guide page's byline links them to /about, and the Article markup names them as Persons. `tests/guide-authors.test.ts`.
+- A template change: ship before Google's dashboard shows the rollout open, or after it ends; never during it.
+
 ## 2026-12-11: The product page's phone strip moves under the price table (owner, ahead of the December core update)
 
 Owner, 11 Dec: "Core update is really important for us", then "Do it for me pls" to the SEO plan's fix of moving the phone ad
