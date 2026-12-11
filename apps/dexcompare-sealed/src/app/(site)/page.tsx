@@ -30,6 +30,7 @@ import { loadMarketReport } from "@/lib/market-report";
 import { REGIONS } from "@/lib/regions";
 import { storesInMarket } from "@/lib/stores";
 import { MascotGuide } from "@/components/MascotGuide";
+import { CORE_QUIET } from "@/lib/core-quiet";
 
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js CDN_PAGES), never at build: the page carries
 // the default region's ten most-stocked products (lib/picks.ts), read from the public data files, so a crawler's first fetch has them. It reads no cookie, header or session: one copy for all.
@@ -104,11 +105,13 @@ export default async function Landing() {
           no stat chips, no product. The Christmas gift guide is its one small line, in season. */}
       {/* Phones only: the compact TCGplayer strip at the very top, above the hero (owner, 2026-12-10: "It needs to be at the top"; under
           the hero it sat 650px down, behind the bottom menu). */}
-      <div className="page mt-3 md:hidden">
-        <RailTilesProvider tiles={gutterTiles}>
-          <SoftInlineAds tiles={railTiles} at="top" />
-        </RailTilesProvider>
-      </div>
+      {!CORE_QUIET && (
+        <div className="page mt-3 md:hidden">
+          <RailTilesProvider tiles={gutterTiles}>
+            <SoftInlineAds tiles={railTiles} at="top" />
+          </RailTilesProvider>
+        </div>
+      )}
       <Hero>
         <ChristmasGifts />
         <h1 className="hero-h1 rise-solid">
