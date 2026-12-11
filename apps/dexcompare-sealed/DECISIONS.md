@@ -2463,6 +2463,17 @@ handed more than a quarter of the day runs as a sweep, since a sweep page feeds 
 "7 23") give more chances to run; they cost nothing extra. If the pace cannot be read the run keeps its old fixed share.
 Tests: `tests/ebay-pace.test.ts`.
 
+## 2026-12-11: The product page's phone strip moves under the price table (owner, ahead of the December core update)
+
+Owner, 11 Dec: "Core update is really important for us", then "Do it for me pls" to the SEO plan's fix of moving the phone ad
+strip below the main content. Since #542 (11 Dec) the TCGplayer strip was the first block of a phone product page, above the
+breadcrumbs and title, which reverses the core-update rule "ads sit below the page's own content, never above it" (2026-11-19;
+core-update playbook rule 5) on the template Google ranks most.
+- The phone strip (`at="top"`, placement `phone-tcg-top`, phones only) now sits right under the price table, before the price
+  history. Same component, height reserved (CLS 0); from md up nothing changes.
+- The home, region, set and sealed pages keep their first-screen strips (2026-12-10); only the product page moves.
+- Cost: fewer phone-tcg-top views on product pages. Read its buy clicks on 24 Dec against 4 to 10 Dec.
+
 ## 2026-12-11: The 15 "[set] booster box price" guides leave Google (owner, ahead of the December core update)
 
 Owner, 11 Dec: "Core update is really important for us - we need to go top 10 for dexcompare", then "Do it for me pls" to the SEO
