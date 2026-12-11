@@ -54,7 +54,7 @@ export default function AffiliateDisclosure() {
           </li>
         </ul>
         <p>
-          Links to the independent stores we compare are <b>not</b> affiliate links: no store pays us, and no store pays to be listed or to rank.
+          Links to the independent stores we compare are <b>not</b> affiliate links: no store pays to be listed or to rank. The one thing a store can buy is the Store spotlight: a box labelled Ad under the price table on pages where it has the item in stock. It never changes the order of the stores and is never called the cheapest.
         </p>
 
         <h2 id="ranking">Commissions never change a ranking</h2>
