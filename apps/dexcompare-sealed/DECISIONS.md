@@ -2463,6 +2463,18 @@ handed more than a quarter of the day runs as a sweep, since a sweep page feeds 
 "7 23") give more chances to run; they cost nothing extra. If the pace cannot be read the run keeps its old fixed share.
 Tests: `tests/ebay-pace.test.ts`.
 
+## 2026-12-11: Small core-update cleanups: the NVIDIA story and past chart weeks leave Google; the charts say Pokémon (owner)
+
+Owner, 11 Dec: "Do it for me pls" to the SEO plan's small cleanups ahead of the December core update.
+- "Jensen Huang left NVIDIA. What happens to Pokémon card prices?" gets `indexRegions: []`: a tech-news story off a sealed-price
+  site's topic. Live, linked, noindex,follow, out of the sitemap.
+- The weekly charts: only the newest published week is indexed and in the sitemap; past weeks are near-identical tables, so they
+  stay live and linked from /charts but noindex,follow. /charts keeps its canonical on the newest week.
+- The chart pages, their share image and their ItemList said "Magic sealed" and "MTG Compare's daily price snapshots" (ported from
+  MTG Compare on 2026-11-10 and never renamed). They now say "Pokémon sealed" and "DexCompare's".
+- Not in this change: the product page's store counts (four different numbers on one page). Which count is right needs a live page
+  read first.
+
 ## 2026-12-11: Every guide names Bill and George (owner, ahead of the December core update)
 
 Owner, 11 Dec: "Do it for me pls" to the SEO plan's fix "put your name and George's on every guide". Only the NVIDIA guide named

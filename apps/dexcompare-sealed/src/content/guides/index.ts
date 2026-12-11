@@ -870,6 +870,8 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "jensen-huang-nvidia-pokemon-card-prices",
+    // Out of Google, live and linked (2026-12-11, ahead of the December core update): a tech-news story off the site's topic.
+    indexRegions: [],
     title: "Jensen Huang left NVIDIA. What happens to Pokémon card prices?",
     description: "Jensen Huang quit as NVIDIA's CEO on 12 Nov 2026. We checked our Pokémon sealed prices the week before and after, then ran three what-if scenarios.",
     kicker: "Market news",

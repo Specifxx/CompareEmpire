@@ -22,7 +22,7 @@ export function GET(_req: Request, { params }: { params: { region: string; week:
   return ogCard({
     tag: `Weekly chart · ${r.name}`,
     lines: [
-      ["Magic sealed", false],
+      ["Pokémon sealed", false],
       ["price chart", false],
       [`week to ${formatRelease(chart.week)}`, true],
     ],
