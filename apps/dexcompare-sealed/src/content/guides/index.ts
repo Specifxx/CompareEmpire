@@ -393,6 +393,8 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "delta-reign-booster-box-price",
+    // Out of Google, live and linked (2026-12-11): the product page owns "<set> booster box price".
+    indexRegions: [],
     title: "Pokémon Delta Reign booster box price, store by store",
     description: "What the Pokémon TCG Delta Reign booster box, Elite Trainer Box and booster bundle cost today, store by store, with the price per pack and the release date.",
     kicker: "Delta Reign",
@@ -406,6 +408,8 @@ export const GUIDES: readonly Guide[] = [
   // The set booster box price guides (2026-11-05): set-booster-box-price.tsx, one per set with a "<set> booster box price" query.
   {
     slug: "phantasmal-flames-booster-box-price",
+    // Out of Google, live and linked (2026-12-11): the product page owns "<set> booster box price".
+    indexRegions: [],
     title: "Pokémon Phantasmal Flames booster box price today",
     description: "What the Pokémon TCG Phantasmal Flames booster box, Elite Trainer Box and booster bundle cost today, store by store, with the price per pack.",
     kicker: "Phantasmal Flames",
@@ -418,6 +422,8 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "destined-rivals-booster-box-price",
+    // Out of Google, live and linked (2026-12-11): the product page owns "<set> booster box price".
+    indexRegions: [],
     title: "Pokémon Destined Rivals booster box price today",
     description: "What the Pokémon TCG Destined Rivals booster box, Elite Trainer Box and booster bundle cost today, store by store, with the price per pack and Journey Together.",
     kicker: "Destined Rivals",
@@ -430,6 +436,8 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "black-bolt-booster-box-price",
+    // Out of Google, live and linked (2026-12-11): the product page owns "<set> booster box price".
+    indexRegions: [],
     title: "Pokémon Black Bolt booster box price today",
     description: "What the Pokémon TCG Black Bolt booster box, Elite Trainer Box and booster bundle cost today, store by store, with the price per pack and White Flare beside it.",
     kicker: "Black Bolt",
@@ -443,6 +451,8 @@ export const GUIDES: readonly Guide[] = [
   // Search Recovery (2026-11-29): Sword & Shield sets people still search for by box and ETB, with no page of their own.
   {
     slug: "astral-radiance-booster-box-price",
+    // Out of Google, live and linked (2026-12-11): the product page owns "<set> booster box price".
+    indexRegions: [],
     title: "Pokémon Astral Radiance booster box and ETB price",
     description: "What the Pokémon TCG Astral Radiance booster box, Elite Trainer Box and booster bundle cost today, store by store, with the price per pack.",
     kicker: "Astral Radiance",
@@ -455,6 +465,8 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "brilliant-stars-booster-box-price",
+    // Out of Google, live and linked (2026-12-11): the product page owns "<set> booster box price".
+    indexRegions: [],
     title: "Pokémon Brilliant Stars booster box price today",
     description: "What the Pokémon TCG Brilliant Stars booster box, Elite Trainer Box and booster bundle cost today, store by store, with the price per pack.",
     kicker: "Brilliant Stars",
@@ -467,6 +479,8 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "surging-sparks-booster-box-price",
+    // Out of Google, live and linked (2026-12-11): the product page owns "<set> booster box price".
+    indexRegions: [],
     title: "Pokémon Surging Sparks booster box price and best value",
     description: "What the Pokémon Surging Sparks booster box, ETB and booster bundle cost today, the price per pack, and how it compares with Stellar Crown.",
     kicker: "Surging Sparks",
@@ -479,6 +493,8 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "pitch-black-booster-box-price",
+    // Out of Google, live and linked (2026-12-11): the product page owns "<set> booster box price".
+    indexRegions: [],
     title: "Pokémon Pitch Black booster box price and best value",
     description: "What the Pokémon Pitch Black booster box, ETB and booster bundle cost today, the price per pack, and how it compares with Chaos Rising.",
     kicker: "Pitch Black",
@@ -491,6 +507,8 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "chaos-rising-booster-box-price",
+    // Out of Google, live and linked (2026-12-11): the product page owns "<set> booster box price".
+    indexRegions: [],
     title: "Pokémon Chaos Rising booster box price and best value",
     description: "What the Pokémon Chaos Rising booster box, ETB and booster bundle cost today, the price per pack, and how it compares with Perfect Order.",
     kicker: "Chaos Rising",
@@ -503,6 +521,8 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "perfect-order-booster-box-price",
+    // Out of Google, live and linked (2026-12-11): the product page owns "<set> booster box price".
+    indexRegions: [],
     title: "Pokémon Perfect Order booster box price and best value",
     description: "What the Pokémon Perfect Order booster box, ETB and booster bundle cost today, the price per pack, and how it compares with Phantasmal Flames.",
     kicker: "Perfect Order",
@@ -515,6 +535,8 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "journey-together-booster-box-price",
+    // Out of Google, live and linked (2026-12-11): the product page owns "<set> booster box price".
+    indexRegions: [],
     title: "Pokémon Journey Together booster box price and best value",
     description: "What the Pokémon Journey Together booster box, ETB and booster bundle cost today, the price per pack, and how it compares with Surging Sparks.",
     kicker: "Journey Together",
@@ -527,6 +549,8 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "paradox-rift-booster-box-price",
+    // Out of Google, live and linked (2026-12-11): the product page owns "<set> booster box price".
+    indexRegions: [],
     title: "Pokémon Paradox Rift booster box price and best value",
     description: "What the Pokémon Paradox Rift booster box, ETB and booster bundle cost today, the price per pack, and how it compares with Obsidian Flames.",
     kicker: "Paradox Rift",
@@ -539,6 +563,8 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "twilight-masquerade-booster-box-price",
+    // Out of Google, live and linked (2026-12-11): the product page owns "<set> booster box price".
+    indexRegions: [],
     title: "Pokémon Twilight Masquerade booster box price and best value",
     description: "What the Pokémon Twilight Masquerade booster box, ETB and booster bundle cost today, the price per pack, and how it compares with Temporal Forces.",
     kicker: "Twilight Masquerade",
@@ -551,6 +577,8 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "temporal-forces-booster-box-price",
+    // Out of Google, live and linked (2026-12-11): the product page owns "<set> booster box price".
+    indexRegions: [],
     title: "Pokémon Temporal Forces booster box price and best value",
     description: "What the Pokémon Temporal Forces booster box, ETB and booster bundle cost today, the price per pack, and how it compares with Paradox Rift.",
     kicker: "Temporal Forces",
@@ -563,6 +591,8 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "lost-origin-booster-box-price",
+    // Out of Google, live and linked (2026-12-11): the product page owns "<set> booster box price".
+    indexRegions: [],
     title: "Pokémon Lost Origin booster box price and best value",
     description: "What the Pokémon Lost Origin booster box, ETB and booster bundle cost today, the price per pack, and how it compares with Astral Radiance.",
     kicker: "Lost Origin",

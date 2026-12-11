@@ -2463,6 +2463,17 @@ handed more than a quarter of the day runs as a sweep, since a sweep page feeds 
 "7 23") give more chances to run; they cost nothing extra. If the pace cannot be read the run keeps its old fixed share.
 Tests: `tests/ebay-pace.test.ts`.
 
+## 2026-12-11: The 15 "[set] booster box price" guides leave Google (owner, ahead of the December core update)
+
+Owner, 11 Dec: "Core update is really important for us - we need to go top 10 for dexcompare", then "Do it for me pls" to the SEO
+plan's fix of taking these guides out of Google. Each one (14 from `set-booster-box-price.tsx` plus Delta Reign's own) chases the
+same search as its product page (/p/<set>-booster-box), so two of our pages split one query, and fourteen pages from one template
+read as pages made for a search, the pattern a core update demotes. None was among the 119 most-viewed pages in the 28 days to
+10 Dec (data/demand.json); the product pages were (/us/p/delta-reign-booster-box 1,080 views).
+- `indexRegions: []` on each: noindex,follow everywhere, out of the sitemap and hreflang (guideIndexed). URLs stay live, linked from
+  the guides index, and each keeps its product links, so nothing 404s and no redirect is added (the core-update URL freeze).
+- Merging them into the product pages with 301s waits until seven days after the December core update finishes.
+- Ship before Google's dashboard shows the rollout open, or after it ends; never during it.
 ## 2026-12-11: Google Shopping feed reader (platform "googlefeed")
 
 Shops whose storefront has no public product JSON (a custom Next.js shop, OpenCart, Squarespace behind a bot wall) keep offering
