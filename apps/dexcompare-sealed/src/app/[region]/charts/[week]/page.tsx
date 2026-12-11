@@ -16,16 +16,20 @@ export const dynamic = "force-dynamic";
 
 export function generateMetadata({ params }: { params: { region: string; week: string } }): Metadata {
   const r = regionOrNotFound(params.region);
-  const chart = weeklyChart(readPriceHistory(), r.market, params.week);
+  const h = readPriceHistory();
+  const chart = weeklyChart(h, r.market, params.week);
   if (!chart?.published) return {};
-  const title = `Magic sealed price chart, week to ${formatRelease(chart.week)} (${r.short})`;
+  // Only the latest published week is indexed (2026-12-11, ahead of the December core update): past weeks are near-identical
+  // tables, so they stay live and linked but noindex,follow, and out of the sitemap (lib/sitemap.ts).
+  const indexed = detailIndexed(r.region) && chart.week === publishedWeeks(h, r.market)[0]; // newest first
+  const title = `Pokémon sealed price chart, week to ${formatRelease(chart.week)} (${r.short})`;
   const top = chart.risers[0];
   const meta = pageMeta({
     title,
-    description: `The sealed Magic products whose cheapest price at ${r.adjective} stores rose most in the week to ${formatRelease(chart.week)}${top ? `, led by a ${top.pct}% rise` : ""}, ranked with last week's places, plus the biggest falls.`.slice(0, 160),
+    description: `The sealed Pokémon products whose cheapest price at ${r.adjective} stores rose most in the week to ${formatRelease(chart.week)}${top ? `, led by a ${top.pct}% rise` : ""}, ranked with last week's places, plus the biggest falls.`.slice(0, 160),
     path: `/${r.region}/charts/${chart.week}`,
-    alternates: detailIndexed(r.region) ? regionAlternates(r.region, `/charts/${chart.week}`) : undefined,
-    noindex: !detailIndexed(r.region),
+    alternates: indexed ? regionAlternates(r.region, `/charts/${chart.week}`) : undefined,
+    noindex: !indexed,
   });
   return { ...meta, openGraph: { ...meta.openGraph, images: [ogCardImage(`/og/charts/${r.region}/${chart.week}`, title)] } };
 }
