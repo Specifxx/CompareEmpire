@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-10T18:18:00.684Z",
+ "generatedAt": "2026-12-11T03:06:01.371Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -39,20 +39,6 @@
    "refCents": 7000,
    "refLabel": "median store price",
    "savingPct": 43
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
-   "title": "Pokemon Day 2026 Collection",
-   "url": "https://dexcompare.io/au/p/pokemon-day-2026-collection",
-   "cents": 7400,
-   "currency": "AUD",
-   "store": "Crystal Collectables TCG",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/668590_in_1000x1000.jpg",
-   "refCents": 11998,
-   "refLabel": "median store price",
-   "savingPct": 38
   },
   {
    "kind": "deal",
@@ -113,6 +99,20 @@
   {
    "kind": "deal",
    "cluster": "cards",
+   "region": "AU",
+   "title": "Black Bolt Japanese Booster Pack (SV11B)",
+   "url": "https://dexcompare.io/au/p/black-bolt-sv11b-japanese-booster-pack",
+   "cents": 1000,
+   "currency": "AUD",
+   "store": "Hightide Tabletop Gaming",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/636736_in_1000x1000.jpg",
+   "refCents": 1500,
+   "refLabel": "median store price",
+   "savingPct": 33
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
    "region": "NZ",
    "title": "Delta Reign Elite Trainer Box",
    "url": "https://dexcompare.io/nz/p/delta-reign-elite-trainer-box",
@@ -156,6 +156,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
+   "title": "Perfect Order Booster Box",
+   "url": "https://dexcompare.io/nz/p/perfect-order-booster-box",
+   "cents": 30000,
+   "currency": "NZD",
+   "store": "Game Corner",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/672394_in_1000x1000.jpg",
+   "refCents": 36000,
+   "refLabel": "median store price",
+   "savingPct": 17
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "NZ",
    "title": "Astral Radiance Booster Box",
    "url": "https://dexcompare.io/nz/p/astral-radiance-booster-box",
    "cents": 68999,
@@ -177,20 +191,6 @@
    "store": "Animal Kingdoms",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/712099_in_1000x1000.jpg",
    "refCents": 1100,
-   "refLabel": "median store price",
-   "savingPct": 10
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "NZ",
-   "title": "Chaos Rising Booster Box",
-   "url": "https://dexcompare.io/nz/p/chaos-rising-booster-box",
-   "cents": 34000,
-   "currency": "NZD",
-   "store": "Game Corner",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684444_in_1000x1000.jpg",
-   "refCents": 37888,
    "refLabel": "median store price",
    "savingPct": 10
   },
@@ -254,6 +254,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "Shiny Treasure ex Japanese Booster Pack (SV4a)",
+   "url": "https://dexcompare.io/us/p/shiny-treasure-ex-sv4a-japanese-booster-pack",
+   "cents": 1300,
+   "currency": "USD",
+   "store": "Lucky Hits Inc",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565233_in_1000x1000.jpg",
+   "refCents": 2100,
+   "refLabel": "median store price",
+   "savingPct": 38
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Ascended Heroes - Tech Sticker Collection - Gastly",
    "url": "https://dexcompare.io/us/p/ascended-heroes-tech-sticker-collection-gastly",
    "cents": 2999,
@@ -263,20 +277,6 @@
    "refCents": 4500,
    "refLabel": "median store price",
    "savingPct": 33
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Slashing Legends Tin - Zacian ex",
-   "url": "https://dexcompare.io/us/p/slashing-legends-tin-zacian-ex",
-   "cents": 3795,
-   "currency": "USD",
-   "store": "Maine Phase Hobbies & Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/623648_in_1000x1000.jpg",
-   "refCents": 5499,
-   "refLabel": "median store price",
-   "savingPct": 31
   },
   {
    "kind": "deal",
@@ -291,20 +291,6 @@
    "refCents": 1999,
    "refLabel": "median store price",
    "savingPct": 50
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
-   "title": "30th Celebration Mewtwo Figure Collection",
-   "url": "https://dexcompare.io/uk/p/30th-celebration-mewtwo-figure-collection",
-   "cents": 2999,
-   "currency": "GBP",
-   "store": "TCG Group",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704194_in_1000x1000.jpg",
-   "refCents": 5499,
-   "refLabel": "median store price",
-   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -365,6 +351,20 @@
   {
    "kind": "deal",
    "cluster": "cards",
+   "region": "UK",
+   "title": "Nihil Zero Japanese Booster Pack (M3)",
+   "url": "https://dexcompare.io/uk/p/nihil-zero-m3-japanese-booster-pack",
+   "cents": 215,
+   "currency": "GBP",
+   "store": "Titan Cards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/674454_in_1000x1000.jpg",
+   "refCents": 350,
+   "refLabel": "median store price",
+   "savingPct": 39
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
    "region": "CA",
    "title": "V Battle Deck - Deoxys",
    "url": "https://dexcompare.io/ca/p/v-battle-deck-deoxys",
@@ -408,34 +408,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "First Partner Illustration Collection (Series 2)",
-   "url": "https://dexcompare.io/ca/p/first-partner-illustration-collection-series-2-2",
-   "cents": 2499,
-   "currency": "CAD",
-   "store": "Sky Fox Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 4495,
-   "refLabel": "median store price",
-   "savingPct": 44
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "Holiday Calendar 2025",
-   "url": "https://dexcompare.io/ca/p/holiday-calendar-2025",
-   "cents": 9999,
-   "currency": "CAD",
-   "store": "MyPops.ca",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/639828_in_1000x1000.jpg",
-   "refCents": 17499,
-   "refLabel": "median store price",
-   "savingPct": 43
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
    "title": "Storm Emeralda Japanese Booster Pack (M6)",
    "url": "https://dexcompare.io/ca/p/storm-emeralda-m6-japanese-booster-pack",
    "cents": 350,
@@ -449,6 +421,34 @@
   {
    "kind": "deal",
    "cluster": "cards",
+   "region": "CA",
+   "title": "30th Celebration Japanese Booster Pack (M6a)",
+   "url": "https://dexcompare.io/ca/p/30th-celebration-m6a-japanese-booster-pack",
+   "cents": 999,
+   "currency": "CAD",
+   "store": "House of Cards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
+   "refCents": 1695,
+   "refLabel": "median store price",
+   "savingPct": 41
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "First Partner Illustration Collection (Series 2)",
+   "url": "https://dexcompare.io/ca/p/first-partner-illustration-collection-series-2-2",
+   "cents": 2499,
+   "currency": "CAD",
+   "store": "Sky Fox Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
+   "refCents": 4248,
+   "refLabel": "median store price",
+   "savingPct": 41
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
    "region": "EU",
    "title": "Mask of Change Japanese Booster Pack (SV6)",
    "url": "https://dexcompare.io/eu/p/mask-of-change-sv6-japanese-booster-pack",
@@ -456,9 +456,23 @@
    "currency": "EUR",
    "store": "Lake Cards",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/565220_in_1000x1000.jpg",
-   "refCents": 470,
+   "refCents": 490,
    "refLabel": "median store price",
-   "savingPct": 47
+   "savingPct": 49
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "White Flare Japanese Booster Pack (SV11W)",
+   "url": "https://dexcompare.io/eu/p/white-flare-sv11w-japanese-booster-pack",
+   "cents": 490,
+   "currency": "EUR",
+   "store": "Toy Treasure",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/636737_in_1000x1000.jpg",
+   "refCents": 895,
+   "refLabel": "median store price",
+   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -470,9 +484,9 @@
    "currency": "EUR",
    "store": "Games Link",
    "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/Pokemon-MegaEvolution-ChaosRising-3PackBlister.png?v=1773419641",
-   "refCents": 3500,
+   "refCents": 3450,
    "refLabel": "median store price",
-   "savingPct": 46
+   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -492,13 +506,13 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
-   "title": "White Flare Japanese Booster Pack (SV11W)",
-   "url": "https://dexcompare.io/eu/p/white-flare-sv11w-japanese-booster-pack",
-   "cents": 490,
+   "title": "Destined Rivals Booster Pack",
+   "url": "https://dexcompare.io/eu/p/destined-rivals-booster-pack",
+   "cents": 700,
    "currency": "EUR",
-   "store": "Toy Treasure",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/636737_in_1000x1000.jpg",
-   "refCents": 872,
+   "store": "Universe TCG",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/624683_in_1000x1000.jpg",
+   "refCents": 1248,
    "refLabel": "median store price",
    "savingPct": 44
   },
@@ -515,20 +529,6 @@
    "refCents": 4999,
    "refLabel": "median store price",
    "savingPct": 44
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
-   "title": "League Battle Deck - Mega Lucario ex",
-   "url": "https://dexcompare.io/eu/p/league-battle-deck-mega-lucario-ex",
-   "cents": 1995,
-   "currency": "EUR",
-   "store": "CollGamers",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
-   "refCents": 3500,
-   "refLabel": "median store price",
-   "savingPct": 43
   },
   {
    "kind": "deal",
