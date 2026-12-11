@@ -49,7 +49,7 @@ test("on phones the strip is on the first screen: compact, phones only, its own 
   assert.match(top, /height: PHONE_TOP_H/, "height reserved (CLS 0)");
   assert.match(top, /PHONE_TOP/);
   assert.doesNotMatch(top, /amazon|ebay|\bfixed\b|sticky/i);
-  assert.match(s, /if \(at === "bottom"\) className = `\$\{className\} max-md:hidden`/);
+  assert.match(s, /if \(at === "bottom" && !CORE_QUIET\) className = `\$\{className\} max-md:hidden`/); // core-quiet (2026-12-11): phones get the lower block while the top strip is off
   assert.match(read("src/lib/affiliate.ts"), /"phone-tcg-top"/);
   for (const f of ["src/app/[region]/page.tsx", "src/app/[region]/p/[slug]/page.tsx", "src/app/[region]/sets/[set]/page.tsx", "src/app/(site)/page.tsx", "src/app/[region]/sealed/Browse.tsx"])
     assert.match(read(f), /at="top"/, `${f} has the phone's top strip`);
