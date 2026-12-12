@@ -35,7 +35,8 @@ test("a store link is an unsponsored link to another site; only eBay and TCGplay
 });
 
 test("mounted once; events whitelisted; GA affiliate click carries the arm; no Amazon in the card", () => {
-  assert.match(src("app/layout.tsx"), /<ReturnNudge \/>/);
+  // Retired 2026-12-12 (416 shown, 2 clicks): the layout no longer mounts it.
+  assert.doesNotMatch(src("app/layout.tsx"), /<ReturnNudge \/>/);
   assert.deepEqual(pickPaidLinks([{ href: "/go?u=https%3A%2F%2Fwww.ebay.com.au%2Fsch%2Fi.html&s=ebay", rel: "sponsored" }, { href: "/go?u=https%3A%2F%2Fpartner.tcgplayer.com%2Fc%2F1&s=tcgplayer", rel: "sponsored" }]), { ebay: "/go?u=https%3A%2F%2Fwww.ebay.com.au%2Fsch%2Fi.html&s=ebay", tcg: "/go?u=https%3A%2F%2Fpartner.tcgplayer.com%2Fc%2F1&s=tcgplayer" }, "/go links are read by destination");
   assert.match(src("components/ReturnNudge.tsx"), /nudge_paid_click/);
   assert.match(src("components/ReturnNudge.tsx"), /\[data-rate-card\]/);
