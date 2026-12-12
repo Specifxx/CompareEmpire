@@ -2427,17 +2427,6 @@
     ]
   },
   {
-    "key": "kingcardcanada",
-    "name": "King Card Canada",
-    "base": "https://kingcard.ca",
-    "market": "CA",
-    "platform": "shopify",
-    "country": "CA",
-    "collections": [
-      "pokemon"
-    ]
-  },
-  {
     "key": "kingdomtitans",
     "name": "Au Royaume des Titans inc.",
     "base": "https://kingdomtitans.ca",
@@ -8563,28 +8552,6 @@
     "collections": [
       "pokemon-sealed-out-of-stock",
       "pokemon-sealed"
-    ]
-  },
-  {
-    "key": "elite4tcg",
-    "name": "Elite4TCG",
-    "base": "https://elite4tcg.com",
-    "market": "US",
-    "platform": "shopify",
-    "country": "US",
-    "collections": [
-      "sealed-product",
-      "booster-boxes",
-      "etbs",
-      "collection-boxes-tins",
-      "booster-bundle"
-    ],
-    "pokemonCollections": [
-      "sealed-product",
-      "booster-boxes",
-      "etbs",
-      "collection-boxes-tins",
-      "booster-bundle"
     ]
   },
   {
