@@ -5,7 +5,6 @@ import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { ShareArrival } from "@/components/ShareArrival";
 import { PaidVisitTagger } from "@/components/PaidVisitTagger";
 import { QuickView } from "@/components/QuickView";
-import { ReturnNudge } from "@/components/ReturnNudge";
 import { BottomNav } from "@/components/BottomNav";
 import { RateCard } from "@/components/site-reviews/RateCard";
 import { SignInCorner } from "@/components/account/SignInCorner";
@@ -107,7 +106,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SignInCorner />
         {/* Rate us (owner, 2026-11-03): the corner card, asking only after real use; RiftCompare keeps the ratings. */}
         <RateCard />
-        <ReturnNudge />
+        {/* The return nudge (ReturnNudge) was retired on 2026-12-12: shown to 416 visitors, clicked by 2. */}
         {/* The phone bottom nav (owner, 2026-11-18): browser only, outside the quick view; BOTTOM_NAV in lib/site.ts is its switch. */}
         {BOTTOM_NAV !== "off" && <BottomNav mode={BOTTOM_NAV} />}
         <SiteAnalytics />
