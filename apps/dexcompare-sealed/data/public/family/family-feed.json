@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-12T08:00:03.381Z",
+ "generatedAt": "2026-12-12T11:27:28.592Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -592,13 +592,13 @@
    "region": "SG",
    "title": "First Partner Illustration Collection (Series 2)",
    "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
-   "cents": 3200,
+   "cents": 3150,
    "currency": "SGD",
    "store": "TEFUDA",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
    "refCents": 4500,
    "refLabel": "median store price",
-   "savingPct": 29
+   "savingPct": 30
   },
   {
    "kind": "deal",
