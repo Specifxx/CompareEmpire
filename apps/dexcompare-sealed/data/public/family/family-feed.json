@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-12T02:53:13.031Z",
+ "generatedAt": "2026-12-12T08:00:03.381Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -36,9 +36,23 @@
    "currency": "AUD",
    "store": "Grand J Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 6998,
+   "refCents": 7000,
    "refLabel": "median store price",
    "savingPct": 43
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
+   "title": "Mega Lucario ex Figure Collection",
+   "url": "https://dexcompare.io/au/p/mega-lucario-ex-figure-collection",
+   "cents": 9000,
+   "currency": "AUD",
+   "store": "Troll Australia",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/656487_in_1000x1000.jpg",
+   "refCents": 15000,
+   "refLabel": "median store price",
+   "savingPct": 40
   },
   {
    "kind": "deal",
@@ -67,20 +81,6 @@
    "refCents": 1900,
    "refLabel": "median store price",
    "savingPct": 37
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
-   "title": "Mega Lucario ex Figure Collection",
-   "url": "https://dexcompare.io/au/p/mega-lucario-ex-figure-collection",
-   "cents": 9000,
-   "currency": "AUD",
-   "store": "Troll Australia",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/656487_in_1000x1000.jpg",
-   "refCents": 13950,
-   "refLabel": "median store price",
-   "savingPct": 35
   },
   {
    "kind": "deal",
@@ -394,6 +394,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "30th Celebration Battle Deck [Umbreon ex]",
+   "url": "https://dexcompare.io/ca/p/30th-celebration-battle-deck-umbreon-ex",
+   "cents": 2000,
+   "currency": "CAD",
+   "store": "Game Breakers",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704188_in_1000x1000.jpg",
+   "refCents": 3979,
+   "refLabel": "median store price",
+   "savingPct": 50
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "League Battle Deck - Team Rocket’s Mewtwo ex",
    "url": "https://dexcompare.io/ca/p/league-battle-deck-team-rocket-s-mewtwo-ex",
    "cents": 1799,
@@ -431,20 +445,6 @@
    "refCents": 3500,
    "refLabel": "median store price",
    "savingPct": 43
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "30th Celebration Japanese Booster Pack (M6a)",
-   "url": "https://dexcompare.io/ca/p/30th-celebration-m6a-japanese-booster-pack",
-   "cents": 999,
-   "currency": "CAD",
-   "store": "House of Cards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
-   "refCents": 1695,
-   "refLabel": "median store price",
-   "savingPct": 41
   },
   {
    "kind": "deal",
