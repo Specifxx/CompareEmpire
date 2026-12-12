@@ -35,6 +35,10 @@
 // - legendsandcollectables (AU, Shopify): last good read 23 Nov.
 // - geekfactorydeauville (EU, WooCommerce): last good read 26 Nov.
 // Add any back once the probe reads it live again.
+//
+// Removed 2026-12-12 (owner's link-or-leave rule, 28 Nov): these shops asked to be listed and were listed on condition
+// of a link back to DexCompare by 12 Dec; asked 28-30 Nov, nudged 7 Dec, no link and no reply by the deadline:
+// - elite4tcg (US), kingcardcanada (CA). Add either back (and drop it here) if it links to us; do not re-add from a probe.
 export const RETIRED_STORES: Readonly<Record<string, "US" | "UK" | "CA" | "AU" | "EU">> = {
   industria61: "EU",
   tradingcardgamestore: "EU",
@@ -50,6 +54,8 @@ export const RETIRED_STORES: Readonly<Record<string, "US" | "UK" | "CA" | "AU" |
   fuhrioustc: "EU",
   legendsandcollectables: "AU",
   geekfactorydeauville: "EU",
+  elite4tcg: "US",
+  kingcardcanada: "CA",
 };
 
 /** Where a retired store's old page goes: its own region's store directory, or null for a key that was never retired. */
