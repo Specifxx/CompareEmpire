@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-12T11:27:28.592Z",
+ "generatedAt": "2026-12-12T18:13:07.311Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -114,20 +114,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
-   "title": "Delta Reign Elite Trainer Box",
-   "url": "https://dexcompare.io/nz/p/delta-reign-elite-trainer-box",
-   "cents": 12500,
-   "currency": "NZD",
-   "store": "Game Corner",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/712102_in_1000x1000.jpg",
-   "refCents": 19999,
-   "refLabel": "median store price",
-   "savingPct": 37
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "NZ",
    "title": "League Battle Deck - Mega Lucario ex",
    "url": "https://dexcompare.io/nz/p/league-battle-deck-mega-lucario-ex",
    "cents": 5188,
@@ -197,6 +183,20 @@
   {
    "kind": "deal",
    "cluster": "cards",
+   "region": "NZ",
+   "title": "Chaos Rising Booster Box",
+   "url": "https://dexcompare.io/nz/p/chaos-rising-booster-box",
+   "cents": 34000,
+   "currency": "NZD",
+   "store": "Game Corner",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684444_in_1000x1000.jpg",
+   "refCents": 37888,
+   "refLabel": "median store price",
+   "savingPct": 10
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
    "region": "US",
    "title": "Super Electric Breaker Japanese Booster Pack (SV8)",
    "url": "https://dexcompare.io/us/p/super-electric-breaker-sv8-japanese-booster-pack",
@@ -232,7 +232,7 @@
    "currency": "USD",
    "store": "Galactic Toys & Collectibles",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/695400_in_1000x1000.jpg",
-   "refCents": 2874,
+   "refCents": 2899,
    "refLabel": "median store price",
    "savingPct": 48
   },
@@ -394,15 +394,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "30th Celebration Battle Deck [Umbreon ex]",
-   "url": "https://dexcompare.io/ca/p/30th-celebration-battle-deck-umbreon-ex",
-   "cents": 2000,
+   "title": "Temporal Forces 3-Pack Blister (Random Promo)",
+   "url": "https://dexcompare.io/ca/p/temporal-forces-3-pack-blister-random-promo",
+   "cents": 1499,
    "currency": "CAD",
-   "store": "Game Breakers",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704188_in_1000x1000.jpg",
-   "refCents": 3979,
+   "store": "Cardboard Memories Inc.",
+   "image": "https://cdn.shopify.com/s/files/1/0622/1280/0754/files/Temporal_Forces_3_pack_blister_case_pt_2.png?v=1733059811",
+   "refCents": 2798,
    "refLabel": "median store price",
-   "savingPct": 50
+   "savingPct": 46
   },
   {
    "kind": "deal",
@@ -436,15 +436,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "30th Celebration Battle Deck [Espeon ex]",
-   "url": "https://dexcompare.io/ca/p/30th-celebration-battle-deck-espeon-ex",
-   "cents": 2000,
+   "title": "30th Celebration Japanese Booster Pack (M6a)",
+   "url": "https://dexcompare.io/ca/p/30th-celebration-m6a-japanese-booster-pack",
+   "cents": 999,
    "currency": "CAD",
-   "store": "Game Breakers",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704187_in_1000x1000.jpg",
-   "refCents": 3500,
+   "store": "House of Cards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
+   "refCents": 1722,
    "refLabel": "median store price",
-   "savingPct": 43
+   "savingPct": 42
   },
   {
    "kind": "deal",
@@ -459,6 +459,20 @@
    "refCents": 490,
    "refLabel": "median store price",
    "savingPct": 49
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "Palafin ex Box",
+   "url": "https://dexcompare.io/eu/p/palafin-ex-box",
+   "cents": 2090,
+   "currency": "EUR",
+   "store": "Spielewelt Amberg",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/547129_in_1000x1000.jpg",
+   "refCents": 3999,
+   "refLabel": "median store price",
+   "savingPct": 48
   },
   {
    "kind": "deal",
@@ -485,20 +499,6 @@
    "store": "Games Link",
    "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/Pokemon-MegaEvolution-ChaosRising-3PackBlister.png?v=1773419641",
    "refCents": 3450,
-   "refLabel": "median store price",
-   "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
-   "title": "Black Bolt & White Flare Unova Victini Illustration Collection",
-   "url": "https://dexcompare.io/eu/p/black-bolt-and-white-flare-unova-victini-illustration-collection",
-   "cents": 5499,
-   "currency": "EUR",
-   "store": "CardyX",
-   "image": "https://cdn.shopify.com/s/files/1/0514/4854/5477/files/websiteimages_91_14b6b72f-82d1-4ba7-b4b7-52889c722c06.png?v=1753750219",
-   "refCents": 9999,
    "refLabel": "median store price",
    "savingPct": 45
   },
