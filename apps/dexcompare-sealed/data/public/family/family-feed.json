@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-11T19:37:14.284Z",
+ "generatedAt": "2026-12-12T02:53:13.031Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -36,7 +36,7 @@
    "currency": "AUD",
    "store": "Grand J Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 7000,
+   "refCents": 6998,
    "refLabel": "median store price",
    "savingPct": 43
   },
@@ -232,7 +232,7 @@
    "currency": "USD",
    "store": "Galactic Toys & Collectibles",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/695400_in_1000x1000.jpg",
-   "refCents": 2899,
+   "refCents": 2874,
    "refLabel": "median store price",
    "savingPct": 48
   },
@@ -296,20 +296,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
-   "title": "Cyber Judge Japanese Booster Pack (SV5M)",
-   "url": "https://dexcompare.io/uk/p/cyber-judge-sv5m-japanese-booster-pack",
-   "cents": 165,
-   "currency": "GBP",
-   "store": "Zatu Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565223_in_1000x1000.jpg",
-   "refCents": 299,
-   "refLabel": "median store price",
-   "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
    "title": "Storm Emeralda Japanese Booster Box (M6)",
    "url": "https://dexcompare.io/uk/p/storm-emeralda-m6-japanese-booster-box",
    "cents": 4995,
@@ -365,16 +351,16 @@
   {
    "kind": "deal",
    "cluster": "cards",
-   "region": "CA",
-   "title": "V Battle Deck - Deoxys",
-   "url": "https://dexcompare.io/ca/p/v-battle-deck-deoxys",
-   "cents": 1499,
-   "currency": "CAD",
-   "store": "TCG and Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/280857_in_1000x1000.jpg",
-   "refCents": 2995,
+   "region": "UK",
+   "title": "Clay Burst Japanese Booster Pack (SV2D)",
+   "url": "https://dexcompare.io/uk/p/clay-burst-sv2d-japanese-booster-pack",
+   "cents": 245,
+   "currency": "GBP",
+   "store": "Titan Cards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565241_in_1000x1000.jpg",
+   "refCents": 395,
    "refLabel": "median store price",
-   "savingPct": 50
+   "savingPct": 38
   },
   {
    "kind": "deal",
@@ -386,9 +372,23 @@
    "currency": "CAD",
    "store": "TonkaTom's TCG Station",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/709111_in_1000x1000.jpg",
-   "refCents": 647,
+   "refCents": 695,
    "refLabel": "median store price",
-   "savingPct": 46
+   "savingPct": 50
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "V Battle Deck - Deoxys",
+   "url": "https://dexcompare.io/ca/p/v-battle-deck-deoxys",
+   "cents": 1499,
+   "currency": "CAD",
+   "store": "TCG and Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/280857_in_1000x1000.jpg",
+   "refCents": 2995,
+   "refLabel": "median store price",
+   "savingPct": 50
   },
   {
    "kind": "deal",
@@ -422,6 +422,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "30th Celebration Battle Deck [Espeon ex]",
+   "url": "https://dexcompare.io/ca/p/30th-celebration-battle-deck-espeon-ex",
+   "cents": 2000,
+   "currency": "CAD",
+   "store": "Game Breakers",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704187_in_1000x1000.jpg",
+   "refCents": 3500,
+   "refLabel": "median store price",
+   "savingPct": 43
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "30th Celebration Japanese Booster Pack (M6a)",
    "url": "https://dexcompare.io/ca/p/30th-celebration-m6a-japanese-booster-pack",
    "cents": 999,
@@ -429,20 +443,6 @@
    "store": "House of Cards",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
    "refCents": 1695,
-   "refLabel": "median store price",
-   "savingPct": 41
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "First Partner Illustration Collection (Series 2)",
-   "url": "https://dexcompare.io/ca/p/first-partner-illustration-collection-series-2-2",
-   "cents": 2499,
-   "currency": "CAD",
-   "store": "Sky Fox Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 4248,
    "refLabel": "median store price",
    "savingPct": 41
   },
@@ -459,20 +459,6 @@
    "refCents": 490,
    "refLabel": "median store price",
    "savingPct": 49
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
-   "title": "White Flare Japanese Booster Pack (SV11W)",
-   "url": "https://dexcompare.io/eu/p/white-flare-sv11w-japanese-booster-pack",
-   "cents": 490,
-   "currency": "EUR",
-   "store": "Toy Treasure",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/636737_in_1000x1000.jpg",
-   "refCents": 895,
-   "refLabel": "median store price",
-   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -515,6 +501,20 @@
    "refCents": 9999,
    "refLabel": "median store price",
    "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "White Flare Japanese Booster Pack (SV11W)",
+   "url": "https://dexcompare.io/eu/p/white-flare-sv11w-japanese-booster-pack",
+   "cents": 500,
+   "currency": "EUR",
+   "store": "Poke Planet (Mr Collect)",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/636737_in_1000x1000.jpg",
+   "refCents": 898,
+   "refLabel": "median store price",
+   "savingPct": 44
   },
   {
    "kind": "deal",
@@ -590,15 +590,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
-   "title": "Pitch Black Elite Trainer Box",
-   "url": "https://dexcompare.io/sg/p/pitch-black-elite-trainer-box",
-   "cents": 9300,
+   "title": "First Partner Illustration Collection (Series 2)",
+   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
+   "cents": 3200,
    "currency": "SGD",
    "store": "TEFUDA",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692947_in_1000x1000.jpg",
-   "refCents": 13500,
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
+   "refCents": 4500,
    "refLabel": "median store price",
-   "savingPct": 31
+   "savingPct": 29
   },
   {
    "kind": "deal",
