@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-13T09:36:39.343Z",
+ "generatedAt": "2026-12-13T18:24:58.249Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -74,13 +74,13 @@
    "region": "AU",
    "title": "30th Celebration Japanese Booster Pack (M6a)",
    "url": "https://dexcompare.io/au/p/30th-celebration-m6a-japanese-booster-pack",
-   "cents": 1200,
+   "cents": 1295,
    "currency": "AUD",
-   "store": "One Stop Poke Shop",
+   "store": "Jamie's Trading Cards",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
-   "refCents": 1900,
+   "refCents": 1950,
    "refLabel": "median store price",
-   "savingPct": 37
+   "savingPct": 34
   },
   {
    "kind": "deal",
@@ -156,6 +156,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
+   "title": "Pitch Black Booster Pack",
+   "url": "https://dexcompare.io/nz/p/pitch-black-booster-pack",
+   "cents": 950,
+   "currency": "NZD",
+   "store": "Card Collective NZ",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692944_in_1000x1000.jpg",
+   "refCents": 1099,
+   "refLabel": "median store price",
+   "savingPct": 14
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "NZ",
    "title": "Astral Radiance Booster Box",
    "url": "https://dexcompare.io/nz/p/astral-radiance-booster-box",
    "cents": 68999,
@@ -177,20 +191,6 @@
    "store": "Animal Kingdoms",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/712099_in_1000x1000.jpg",
    "refCents": 1100,
-   "refLabel": "median store price",
-   "savingPct": 10
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "NZ",
-   "title": "Chaos Rising Booster Box",
-   "url": "https://dexcompare.io/nz/p/chaos-rising-booster-box",
-   "cents": 34000,
-   "currency": "NZD",
-   "store": "Game Corner",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684444_in_1000x1000.jpg",
-   "refCents": 37888,
    "refLabel": "median store price",
    "savingPct": 10
   },
@@ -240,20 +240,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Journey Together - 3 Pack Blister - Scrafty",
-   "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-scrafty",
-   "cents": 1500,
-   "currency": "USD",
-   "store": "Devastation Store Miami",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610948_in_1000x1000.jpg",
-   "refCents": 2748,
-   "refLabel": "median store price",
-   "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Ascended Heroes - Tech Sticker Collection - Gastly",
    "url": "https://dexcompare.io/us/p/ascended-heroes-tech-sticker-collection-gastly",
    "cents": 2999,
@@ -281,16 +267,16 @@
   {
    "kind": "deal",
    "cluster": "cards",
-   "region": "UK",
-   "title": "Origin Forme Palkia VSTAR League Battle Deck",
-   "url": "https://dexcompare.io/uk/p/origin-forme-palkia-vstar-league-battle-deck",
-   "cents": 1000,
-   "currency": "GBP",
-   "store": "Gamers@Hart",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/484213_in_1000x1000.jpg",
-   "refCents": 1999,
+   "region": "US",
+   "title": "Pokémon Card 151 Japanese Booster Box (SV2a)",
+   "url": "https://dexcompare.io/us/p/pokemon-card-151-sv2a-japanese-booster-box",
+   "cents": 27999,
+   "currency": "USD",
+   "store": "Collector Store",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565243_in_1000x1000.jpg",
+   "refCents": 40000,
    "refLabel": "median store price",
-   "savingPct": 50
+   "savingPct": 30
   },
   {
    "kind": "deal",
@@ -365,6 +351,20 @@
   {
    "kind": "deal",
    "cluster": "cards",
+   "region": "UK",
+   "title": "Storm Emeralda Japanese Booster Pack (M6)",
+   "url": "https://dexcompare.io/uk/p/storm-emeralda-m6-japanese-booster-pack",
+   "cents": 300,
+   "currency": "GBP",
+   "store": "CardXchange",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/709111_in_1000x1000.jpg",
+   "refCents": 475,
+   "refLabel": "median store price",
+   "savingPct": 37
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
    "region": "CA",
    "title": "Storm Emeralda Japanese Booster Pack (M6)",
    "url": "https://dexcompare.io/ca/p/storm-emeralda-m6-japanese-booster-pack",
@@ -400,7 +400,7 @@
    "currency": "CAD",
    "store": "Game Breakers",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/704188_in_1000x1000.jpg",
-   "refCents": 3987,
+   "refCents": 3979,
    "refLabel": "median store price",
    "savingPct": 50
   },
@@ -478,6 +478,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
+   "title": "Destined Rivals Booster Pack",
+   "url": "https://dexcompare.io/eu/p/destined-rivals-booster-pack",
+   "cents": 700,
+   "currency": "EUR",
+   "store": "Universe TCG",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/624683_in_1000x1000.jpg",
+   "refCents": 1295,
+   "refLabel": "median store price",
+   "savingPct": 46
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
    "title": "Obsidian Flames Booster Pack",
    "url": "https://dexcompare.io/eu/p/obsidian-flames-booster-pack",
    "cents": 599,
@@ -519,20 +533,6 @@
   {
    "kind": "deal",
    "cluster": "cards",
-   "region": "EU",
-   "title": "Destined Rivals Booster Pack",
-   "url": "https://dexcompare.io/eu/p/destined-rivals-booster-pack",
-   "cents": 700,
-   "currency": "EUR",
-   "store": "Universe TCG",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/624683_in_1000x1000.jpg",
-   "refCents": 1248,
-   "refLabel": "median store price",
-   "savingPct": 44
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
    "region": "SG",
    "title": "Delta Reign Booster Box",
    "url": "https://dexcompare.io/sg/p/delta-reign-booster-box",
@@ -540,9 +540,9 @@
    "currency": "SGD",
    "store": "Team Card Game",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/712094_in_1000x1000.jpg",
-   "refCents": 25595,
+   "refCents": 25200,
    "refLabel": "median store price",
-   "savingPct": 47
+   "savingPct": 46
   },
   {
    "kind": "deal",
@@ -604,15 +604,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
-   "title": "Pitch Black Elite Trainer Box",
-   "url": "https://dexcompare.io/sg/p/pitch-black-elite-trainer-box",
-   "cents": 9300,
+   "title": "Silver Tempest Sleeved Booster",
+   "url": "https://dexcompare.io/sg/p/silver-tempest-sleeved-booster",
+   "cents": 1800,
    "currency": "SGD",
-   "store": "TEFUDA",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692947_in_1000x1000.jpg",
-   "refCents": 13500,
+   "store": "Daimonji TCG",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/283397_in_1000x1000.jpg",
+   "refCents": 2500,
    "refLabel": "median store price",
-   "savingPct": 31
+   "savingPct": 28
   }
  ]
 }
