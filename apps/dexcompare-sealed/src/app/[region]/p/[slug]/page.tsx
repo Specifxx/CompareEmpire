@@ -51,7 +51,7 @@ import { productPage, setTcgplayerTiles, type ProductCardData } from "@/lib/data
 import { InlineAds } from "@/components/InlineAds";
 import { AmazonAccessories } from "@/components/AmazonAccessories";
 import { OutboundLink } from "@/components/OutboundLink";
-import { money, plural, timeAgo } from "@/lib/format";
+import { dayMonthYear, money, plural, timeAgo } from "@/lib/format";
 import { drawablePhoto, thumb } from "@/lib/images";
 import { packsFor } from "@/lib/packs";
 import { cheapestPerPackByType } from "@/lib/per-pack";
@@ -573,6 +573,8 @@ export default async function ProductPage({ params }: { params: { region: string
                       <>
                         {" "}
                         <Ago iso={f.checked} initial={timeAgo(f.checked, now)} />
+                        {/* AEO (2026-12-13): the absolute day, in the server HTML, so a crawler can quote when the price was read. */}
+                        {dayMonthYear(f.checked) && <> · <span data-checked-date="">{dayMonthYear(f.checked)}</span></>}
                       </>
                     )}
                   </>

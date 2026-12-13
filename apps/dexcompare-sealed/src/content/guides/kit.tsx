@@ -19,7 +19,7 @@ import { ProductRail } from "@/components/ProductRail";
 import { ADSENSE_CLIENT, ADSENSE_GUIDE_SLOT } from "@/lib/adsense";
 import { AFFILIATE_NOTE_SHORT, REL_SPONSORED, TCGPLAYER_RETAILER, tcgplayerSearchUrl } from "@/lib/affiliate";
 import type { ProductCardData } from "@/lib/data";
-import { money, plural, timeAgo } from "@/lib/format";
+import { dayMonthYear, money, plural, timeAgo } from "@/lib/format";
 import { packsForLabel, perPackCents } from "@/lib/packs";
 import type { RegionInfo } from "@/lib/regions";
 import { formatRelease } from "@/lib/release";
@@ -188,6 +188,8 @@ export function Checked({ iso }: { iso: string | null }) {
   return (
     <>
       Prices checked <Ago iso={iso} initial={timeAgo(iso)} />
+      {/* AEO (2026-12-13): the absolute day in the server HTML, so an answer engine can quote it. */}
+      {dayMonthYear(iso) && <> · <span data-checked-date="">{dayMonthYear(iso)}</span></>}
     </>
   );
 }
