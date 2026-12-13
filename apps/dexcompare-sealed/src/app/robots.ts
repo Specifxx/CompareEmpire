@@ -4,8 +4,12 @@ import { SITE_URL } from "@/lib/site";
 // Backlink, data and minor-engine crawlers that render page after page of the
 // long tail for someone else's index and send no visitors (2026-10-16, as on
 // RiftCompare). A bot that ignores robots.txt needs the Vercel Firewall instead.
+// META AI IS ALLOWED (owner, 2026-12-13: "we need to get visitors from gemini, claude, muse, grok, etc. as well"). Meta's crawler
+// (meta-externalagent) feeds Meta AI and its Muse agent, which already send us visitors (l.meta.ai in Vercel's referrers) while
+// it was blocked here for cost since 2026-10. It is a heavy crawler, so where a site has a long tail of card pages it keeps
+// off those (each fetch there is a billed render) and reads everything a buyer acts on: sealed, product, set and guide pages.
 const BLOCKED_BOTS = [
-  "Bytespider", "meta-externalagent", "Meta-ExternalAgent",
+  "Bytespider",
   "MJ12bot", "DotBot", "PetalBot", "DataForSeoBot", "BLEXBot", "Barkrowler", "serpstatbot", "SeekportBot", "ImagesiftBot", "Timpibot",
 ];
 
