@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-13T06:26:54.113Z",
+ "generatedAt": "2026-12-13T09:36:39.343Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -36,9 +36,9 @@
    "currency": "AUD",
    "store": "Grand J Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 7000,
+   "refCents": 7250,
    "refLabel": "median store price",
-   "savingPct": 43
+   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -576,6 +576,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
+   "title": "First Partner Illustration Collection (Series 2)",
+   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
+   "cents": 3000,
+   "currency": "SGD",
+   "store": "TEFUDA",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
+   "refCents": 4500,
+   "refLabel": "median store price",
+   "savingPct": 33
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "SG",
    "title": "30th Celebration Booster Bundle",
    "url": "https://dexcompare.io/sg/p/30th-celebration-booster-bundle",
    "cents": 7500,
@@ -590,23 +604,9 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
-   "title": "First Partner Illustration Collection (Series 2)",
-   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
-   "cents": 3100,
-   "currency": "SGD",
-   "store": "TEFUDA",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 4500,
-   "refLabel": "median store price",
-   "savingPct": 31
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "SG",
    "title": "Pitch Black Elite Trainer Box",
    "url": "https://dexcompare.io/sg/p/pitch-black-elite-trainer-box",
-   "cents": 9350,
+   "cents": 9300,
    "currency": "SGD",
    "store": "TEFUDA",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/692947_in_1000x1000.jpg",
