@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-12T18:13:07.311Z",
+ "generatedAt": "2026-12-13T01:27:34.408Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -240,15 +240,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Journey Together - 3 Pack Blister - Scrafty",
-   "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-scrafty",
-   "cents": 1500,
+   "title": "Destined Rivals - 3 Pack Blister - Kangaskhan",
+   "url": "https://dexcompare.io/us/p/destined-rivals-3-pack-blister-kangaskhan",
+   "cents": 2599,
    "currency": "USD",
-   "store": "Devastation Store Miami",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610948_in_1000x1000.jpg",
-   "refCents": 2748,
+   "store": "Wulf Gaming",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/625683_in_1000x1000.jpg",
+   "refCents": 4500,
    "refLabel": "median store price",
-   "savingPct": 45
+   "savingPct": 42
   },
   {
    "kind": "deal",
@@ -394,6 +394,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "30th Celebration Battle Deck [Umbreon ex]",
+   "url": "https://dexcompare.io/ca/p/30th-celebration-battle-deck-umbreon-ex",
+   "cents": 2000,
+   "currency": "CAD",
+   "store": "Game Breakers",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704188_in_1000x1000.jpg",
+   "refCents": 3979,
+   "refLabel": "median store price",
+   "savingPct": 50
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Temporal Forces 3-Pack Blister (Random Promo)",
    "url": "https://dexcompare.io/ca/p/temporal-forces-3-pack-blister-random-promo",
    "cents": 1499,
@@ -431,20 +445,6 @@
    "refCents": 2849,
    "refLabel": "median store price",
    "savingPct": 44
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "30th Celebration Japanese Booster Pack (M6a)",
-   "url": "https://dexcompare.io/ca/p/30th-celebration-m6a-japanese-booster-pack",
-   "cents": 999,
-   "currency": "CAD",
-   "store": "House of Cards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
-   "refCents": 1722,
-   "refLabel": "median store price",
-   "savingPct": 42
   },
   {
    "kind": "deal",
@@ -592,27 +592,27 @@
    "region": "SG",
    "title": "First Partner Illustration Collection (Series 2)",
    "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
-   "cents": 3150,
+   "cents": 3100,
    "currency": "SGD",
    "store": "TEFUDA",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
    "refCents": 4500,
    "refLabel": "median store price",
-   "savingPct": 30
+   "savingPct": 31
   },
   {
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
-   "title": "Silver Tempest Sleeved Booster",
-   "url": "https://dexcompare.io/sg/p/silver-tempest-sleeved-booster",
-   "cents": 1800,
+   "title": "Pitch Black Elite Trainer Box",
+   "url": "https://dexcompare.io/sg/p/pitch-black-elite-trainer-box",
+   "cents": 9350,
    "currency": "SGD",
-   "store": "Daimonji TCG",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/283397_in_1000x1000.jpg",
-   "refCents": 2500,
+   "store": "TEFUDA",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692947_in_1000x1000.jpg",
+   "refCents": 13500,
    "refLabel": "median store price",
-   "savingPct": 28
+   "savingPct": 31
   }
  ]
 }
