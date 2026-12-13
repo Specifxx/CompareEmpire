@@ -10,7 +10,24 @@ import { STORES, storesInMarket } from "@/lib/stores";
 import { SuggestedTypeLinks } from "@/components/RegionSuggest";
 import { COUNTRY_GUIDE } from "@/content/guides/country-prices";
 import { PRODUCT_TYPES } from "@/lib/sealed-title";
-import { jsonLd } from "@/lib/seo";
+import { ORG_ID, jsonLd } from "@/lib/seo";
+
+// AEO (2026-12-13, as MTG Compare 2026-12-08): a Dataset node for the free price file that already exists (/prices.json, listed
+// in /llms.txt), so answer engines and dataset search can find and cite it. It describes the file only: no price is in the JSON-LD.
+const PRICE_DATASET = {
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": `${SITE_URL}/prices.json#dataset`,
+  name: "DexCompare sealed Pokémon TCG price file",
+  description: `The cheapest in-stock store price for each English-language Pokémon TCG sealed product DexCompare compares, per region (${REGION_LIST.map((r) => r.region.toUpperCase()).join(", ")}), in that region's own currency, with a link to each product's comparison page. Store prices only: never eBay and never converted between currencies. Rebuilt with each release.`,
+  url: `${SITE_URL}/prices.json`,
+  creator: { "@id": ORG_ID },
+  publisher: { "@id": ORG_ID },
+  isAccessibleForFree: true,
+  license: { "@type": "CreativeWork", name: "Free for any use, with a visible link back to DexCompare wherever the prices appear" },
+  keywords: ["Pokémon TCG", "booster box prices", "Elite Trainer Box prices", "sealed product prices", "price comparison"],
+  distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE_URL}/prices.json` }],
+};
 
 // The questions a first-time visitor (and a crawler) asks, answered from the facts this page states. Moved here from the landing
 // page when it was cut short (2026-10-25), with its FAQPage JSON-LD: the markup goes only where the answers are shown.
@@ -362,6 +379,7 @@ export default function About() {
         </p>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLdOf(FAQ)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(PRICE_DATASET) }} />
     </div>
   );
 }

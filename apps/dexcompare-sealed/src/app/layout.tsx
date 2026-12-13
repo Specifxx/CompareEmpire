@@ -24,6 +24,7 @@ import "@/components/store-vote.css";
 import "@/components/vault/vault.css";
 import "@/components/site-reviews/site-reviews.css";
 import { ReturnBeacon } from "@/components/ReturnBeacon";
+import { AiReferralTracker } from "@/components/AiReferralTracker";
 import { XpRoot } from "@/components/Xp";
 import { XP_BOOT_SCRIPT } from "@/lib/xp";
 import { InviteCapture } from "@/components/InviteCapture";
@@ -115,6 +116,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Vercel Speed Insights: real visitors' Core Web Vitals, per page (Speed Insights must be enabled on the project). */}
         <SpeedInsights />
         <ReturnBeacon />
+        <AiReferralTracker />
         <XpRoot />
         {/* Member invites (lib/invite.ts): keeps a ?ref= code and sends it once after sign-in. Renders nothing. */}
         <InviteCapture />

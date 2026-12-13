@@ -2718,6 +2718,22 @@ pop-up card, the deals pop-up, the floating phone dock) and renders it only once
 free. Price rows (eBay, Amazon, partners) and the in-content ad block still show to everyone: the 2026-12-02 "Premium sees all
 ads" rule now excludes pop-ups. /premium lists "No pop-up ads". Ad test reads (takeovers, pop-up arms) now exclude members.
 
+## 2026-12-13: answer-engine signals on DexCompare, and an `ai_referral` event (owner: "get cited in AI answers")
+
+DexCompare is the network's most AI-referred site: Vercel's referrers for 7-13 Dec show 184 visitors from chatgpt.com (Google sent
+86, Bing 171), against 252 in the whole 28 days, so the channel is growing fast. It missed the 8 Dec AEO changes MTG Compare,
+RiftCompare, OP Compare and TCG Prices got. Now, with no URL, title, H1, canonical, robots rule, request read or revalidate changed:
+
+- The product page's "Cheapest" fact and the guides' "Prices checked" line also print the absolute UTC day the price was read
+  (`dayMonthYear`, "13 Dec 2026"), in the server HTML. `Ago`'s "3 hours ago" is frozen at render time on a cached page, so a
+  crawler had no date it could quote.
+- `SOCIAL_LINKS` (the Organization's `sameAs`) lists the Instagram and Discord invite the footer already links; it was empty.
+- `/about` carries a `Dataset` node with one `DataDownload` for the existing `/prices.json` (the file only, no price in JSON-LD).
+- `AiReferralTracker` (RiftCompare's, 2026-11-17) sends one `ai_referral` event per session (assistant, landing path), so the
+  weekly report can name the pages assistants cite, not only count visits. `lib/ai-referral.ts` also reads `*.chatgpt.site`
+  (sites people build inside ChatGPT, already linking here) as `chatgpt-app`. `tests/ai-referral.test.ts`.
+
+Read 3 Jan 2027: chatgpt.com referred visitors and buy clicks against the 7-13 Dec baseline (184 visitors/week).
 ## Christmas send-by dates on the gift guides (owner, 2026-12-14)
 
 Owner: "position our sites with a good draw in strategy for last minute christmas gifts". From 1 to 24 December both gift guides
