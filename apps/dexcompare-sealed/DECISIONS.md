@@ -2734,3 +2734,13 @@ RiftCompare, OP Compare and TCG Prices got. Now, with no URL, title, H1, canonic
   (sites people build inside ChatGPT, already linking here) as `chatgpt-app`. `tests/ai-referral.test.ts`.
 
 Read 3 Jan 2027: chatgpt.com referred visitors and buy clicks against the 7-13 Dec baseline (184 visitors/week).
+## Christmas send-by dates on the gift guides (owner, 2026-12-14)
+
+Owner: "position our sites with a good draw in strategy for last minute christmas gifts". From 1 to 24 December both gift guides
+(`pokemon-tcg-christmas-gift-guide`, `pokemon-tcg-gift-guide-australia`) open with "Will it arrive by Christmas?"
+(`content/guides/xmas-order-by.tsx`, `lib/xmas-delivery.ts`, the same data file on Rift, MTG, OP and TCG Prices): the region's
+own national carrier's last recommended send dates (USPS, Canada Post, Royal Mail, Australia Post, NZ Post, read 13-14 Dec
+2026, linked), order two working days earlier, and "too late to post?": the region's own stores (ask about collecting in
+person) and, in the US, a line on TCGplayer's emailed gift card with no link of its own (a guide keeps ONE TCGplayer link).
+EU and SG get the plain advice. From 14 December the home's gift banner reads "Last-minute gifts and send-by dates". No new
+URL or ad slot (core update pending). Carriers' posting dates, never a promise a store delivers in time.

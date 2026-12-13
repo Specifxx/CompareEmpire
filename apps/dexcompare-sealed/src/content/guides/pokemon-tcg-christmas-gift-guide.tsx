@@ -2,6 +2,7 @@
 // The Australian gift guide's picking (bandPicks) and rows, with budget bands in each market's own money (never converted) and copy
 // that names the region. Every price is a store's own listing today; pre-orders are never picked; no delivery date is promised.
 import Link from "next/link";
+import { xmasOrderBySection } from "./xmas-order-by";
 import type { ProductCardData } from "@/lib/data";
 import { money, plural } from "@/lib/format";
 import type { Region, RegionInfo } from "@/lib/regions";
@@ -120,7 +121,9 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
     ),
   });
 
+  const orderBy = xmasOrderBySection(r);
   const sections: GuideSection[] = [
+    ...(orderBy ? [orderBy] : []),
     bandSection(bands[0], true, <>Small gifts and stocking fillers: blister packs, tins and small collections. Below, products of those types in stock at two or more {adj} stores today, the newest set&rsquo;s first, each at the cheapest store&rsquo;s own price before delivery. Every name opens its product page, which lists every store that has it.</>),
     bandSection(bands[1], false, <>This is where most Elite Trainer Boxes, larger collections and premium tins sit. An ETB is the classic gift for a player: a set&rsquo;s packs and everything needed to play with them in one box.</>),
     bandSection(bands[2], false, <>Pokémon Center Elite Trainer Boxes, Ultra-Premium Collections and the bigger collection boxes: gifts that are as much about the box and its promo cards as the packs.</>),

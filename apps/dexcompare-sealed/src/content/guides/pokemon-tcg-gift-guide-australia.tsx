@@ -4,6 +4,7 @@
 // spread of choices, not ten tins. What each type holds is type-about.ts's words; pack counts are packs.ts's. Every product has its
 // Amazon AU "Check price" link (lib/amazon.ts: a search, never an Amazon price) with the Associates statement beside them.
 import Link from "next/link";
+import { xmasOrderBySection } from "./xmas-order-by";
 import type { ProductCardData } from "@/lib/data";
 import { money, plural } from "@/lib/format";
 import type { RegionInfo } from "@/lib/regions";
@@ -138,7 +139,9 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
     ),
   });
 
+  const orderBy = xmasOrderBySection(r);
   const sections: GuideSection[] = [
+    ...(orderBy ? [orderBy] : []),
     bandSection(
       bands[0],
       true,

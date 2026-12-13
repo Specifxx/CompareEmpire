@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CHRISTMAS_FESTIVE_LAYER, seasonMarkupLive } from "@/lib/season";
 import { X_DEFAULT_REGION } from "@/lib/regions";
 import { saleStrip } from "@/lib/black-friday";
+import { xmasLastMinute } from "@/lib/xmas-delivery";
 
 // Christmas (until Boxing Day): the gift-guide banner above the hero's headline (owner, 2026-11-12, tasteful accents only). One
 // line of server HTML, not a heading, linking the existing gift guide. In the HTML only around the season and only while
@@ -19,7 +20,7 @@ export function ChristmasGifts({ today = new Date().toISOString().slice(0, 10) }
           <path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3.5-5-3.5-5-1.5S10.5 8 12 8c1.5 0 5 .5 5-1.5S13.5 4.5 12 8Z" />
         </svg>
         <span className="xmas-banner-text">
-          <b>Christmas gift guide</b>
+          <b>{xmasLastMinute() ? "Last-minute gifts and send-by dates" : "Christmas gift guide"}</b>
           <span className="xmas-banner-more hidden 2xl:inline"> · Pokémon gifts in stock by budget, cheapest first →</span>
         </span>
       </Link>
