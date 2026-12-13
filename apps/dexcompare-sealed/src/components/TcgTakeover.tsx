@@ -33,6 +33,7 @@ import {
 } from "@/lib/takeover";
 import { OutboundLink } from "./OutboundLink";
 import { useSoftRegion } from "./RegionSuggest";
+import { NoPopupsForPremium } from "@/components/premium/NoPopupsForPremium";
 
 const P: Placement = "tcg-takeover";
 
@@ -66,7 +67,7 @@ function otherDialogOpen(): boolean {
   );
 }
 
-export function TcgTakeover() {
+function TcgTakeoverShown() {
   const path = usePathname() || "/";
   const seg = path.split("/")[1] ?? "";
   const soft = useSoftRegion();
@@ -274,5 +275,14 @@ export function TcgTakeover() {
         <p className="mt-3 text-[11px] leading-tight text-muted">Paid links: DexCompare may earn a commission from TCGplayer purchases, at no cost to you.</p>
       </div>
     </div>
+  );
+}
+
+/** Never for Premium members (owner, 2026-12-13): see NoPopupsForPremium. */
+export function TcgTakeover() {
+  return (
+    <NoPopupsForPremium>
+      <TcgTakeoverShown />
+    </NoPopupsForPremium>
   );
 }
