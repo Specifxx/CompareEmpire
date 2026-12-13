@@ -5,7 +5,7 @@
 // Sources, and nothing else: the existing loaders (calendarProducts, productsBySet, lastCheckedAt), typeSummary below (one GROUP BY,
 // at most 16 rows) and, for the booster-box guide only, one query for the pack types of three sets.
 import { setCountsGrouped, typeLabelsInMarket } from "@/lib/hub-data";
-import { calendarProducts, CALENDAR_TYPES, cardSelect, lastCheckedAt, OPEN, productPage, productsBySet, sortCards, toCard, type OfferView, type ProductCardData } from "@/lib/data";
+import { calendarProducts, CALENDAR_TYPES, productsByType, cardSelect, lastCheckedAt, OPEN, productPage, productsBySet, sortCards, toCard, type OfferView, type ProductCardData } from "@/lib/data";
 import { cardOpen } from "@/lib/compact";
 import { prisma } from "@/lib/db";
 import { isOpen, statsInMarket } from "@/lib/public-data/joins";
@@ -259,6 +259,11 @@ export async function loadGuideData(slug: GuideSlug, r: RegionInfo, now: Date = 
       // The set has no booster box: every open product of it is a candidate (30th-celebration-price-per-pack.tsx picks each line's cheapest).
       const open = sortCards((await productsBySet(r.market, "cel30")).filter(cardOpen));
       return done({ sets: ["cel30"], bySet: { cel30: open }, openCount: { cel30: open.length } });
+    }
+    case "pokemon-ultra-premium-collections-compared": {
+      // One product type in one market (productsByType: typically 15–30 rows), open only; the guide keeps one English retail box each.
+      const list = (await productsByType(r.market, "Ultra-Premium Collection")).filter(cardOpen);
+      return done({ sets: [], bySet: {}, openCount: {}, cards: list });
     }
     case "how-many-packs-in-pokemon-products": {
       // The newest set with headline product in stock here: the three newest released sets are read (≤ 27 rows) and the block
