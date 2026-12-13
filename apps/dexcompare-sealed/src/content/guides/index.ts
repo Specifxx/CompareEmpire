@@ -81,7 +81,8 @@ export type GuideSlug =
   | "30th-celebration-price-per-pack"
   | "30th-celebration-ultra-premium-collection-day-vs-night"
   | "chaos-rising-booster-box-price"
-  | "perfect-order-booster-box-price";
+  | "perfect-order-booster-box-price"
+  | "pokemon-ultra-premium-collections-compared";
 
 export interface Guide {
   slug: GuideSlug;
@@ -782,6 +783,18 @@ export const GUIDES: readonly Guide[] = [
     regions: "all",
     topic: { types: ["etb", "booster-bundle"], sets: ["30th-celebration"] },
     ebay: { context: "sealed", heading: "Pokémon 30th Celebration on eBay" },
+    tools: ["value-checker", "trade-calculator"],
+  },
+  {
+    slug: "pokemon-ultra-premium-collections-compared",
+    title: "Pokémon Ultra-Premium Collections compared: which to buy",
+    description: "Every Pokémon Ultra-Premium Collection in stock today, current boxes against collector boxes, what the newest two hold, and which one to buy.",
+    kicker: "Collector boxes",
+    published: "2026-12-13",
+    updated: "2026-12-13",
+    regions: "all",
+    topic: { types: ["upc", "etb"], sets: ["30th-celebration"] },
+    ebay: { context: "type:ultra-premium-collections", heading: "Ultra-Premium Collections on eBay" },
     tools: ["value-checker", "trade-calculator"],
   },
   {

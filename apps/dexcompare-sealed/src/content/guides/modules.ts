@@ -61,6 +61,7 @@ import * as g_mega_evolution_chase_cards from "./mega-evolution-chase-cards";
 import * as g_pokemon_legendary_stadium_cards from "./pokemon-legendary-stadium-cards";
 import * as g_every_mega_evolution_pokemon_ex from "./every-mega-evolution-pokemon-ex";
 import * as upcDayNight from "./30th-celebration-ultra-premium-collection-day-vs-night";
+import * as upcCompared from "./pokemon-ultra-premium-collections-compared";
 import * as chaosRisingBox from "./chaos-rising-booster-box-price";
 import * as perfectOrderBox from "./perfect-order-booster-box-price";
 
@@ -102,6 +103,7 @@ export const GUIDE_MODULES: Record<GuideSlug, GuideModule> = {
   "pitch-black-booster-box-price": pitchBlackBox,
   "journey-together-booster-box-price": journeyBox,
   "30th-celebration-ultra-premium-collection-day-vs-night": upcDayNight,
+  "pokemon-ultra-premium-collections-compared": upcCompared,
   "chaos-rising-booster-box-price": chaosRisingBox,
   "perfect-order-booster-box-price": perfectOrderBox,
   "paradox-rift-booster-box-price": paradoxBox,

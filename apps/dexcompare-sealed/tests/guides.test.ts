@@ -365,6 +365,21 @@ function fixture(slug: GuideSlug): GuideData {
         },
       };
     }
+    case "pokemon-ultra-premium-collections-compared": {
+      const upc = (name: string, cents: number, stores: number, setCode = "cel30", median: number | null = cents + 1500): ProductCardData => ({ ...card(setCode, "Ultra-Premium Collection", cents, stores), slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name, medianOpenCents: median });
+      return {
+        ...d,
+        cards: sorted([
+          upc("Mega Charizard X ex Ultra-Premium Collection", 21000, 20),
+          upc("30th Celebration Ultra-Premium Collection (Day)", 27500, 36),
+          upc("30th Celebration Ultra-Premium Collection (Night)", 30000, 32),
+          upc("Arceus VSTAR Ultra-Premium Collection", 39699, 2),
+          upc("Arecus Vstar Ultra Premium Collection", 48000, 1, "cel30", null),
+          upc("Japanese Mega Charizard X Ultra-Premium Collection", 15000, 3),
+          upc("Scarlet & Violet—151 Ultra-Premium Collection", 78999, 27, "sv3pt5", 120000),
+        ]),
+      };
+    }
     case "flowing-fists-mega-lucario-z":
     case "30th-celebration-chase-cards":
     case "chaos-rising-chase-cards":
@@ -451,7 +466,7 @@ const PAIRS = GUIDES.filter((g) => !ONLY || ONLY.has(g.slug)).flatMap((g) => gui
 
 test("registry: unique slugs, ISO editorial dates (updated ≥ published), descriptions ≤ 160, titles that fit a <title>", () => {
   assert.equal(new Set(GUIDES.map((g) => g.slug)).size, GUIDES.length);
-  assert.equal(GUIDES.length, 61);
+  assert.equal(GUIDES.length, 62);
   for (const g of GUIDES) {
     assert.match(g.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     for (const d of [g.published, g.updated]) {
@@ -494,9 +509,9 @@ test("the MSRP guide is US-only, the five Australian guides AU-only; every other
   for (const r of REGION_LIST.filter((x) => x.region !== "us")) {
     assert.equal(guideFor("pokemon-tcg-msrp", r.region), null, r.region);
     assert.ok(!guidesFor(r.region).some((g) => g.slug === "pokemon-tcg-msrp"), r.region);
-    assert.equal(guidesFor(r.region).length, r.region === "au" ? 58 : r.region === "uk" || r.region === "ca" ? 55 : r.region === "us" ? 54 : 53, r.region);
+    assert.equal(guidesFor(r.region).length, r.region === "au" ? 59 : r.region === "uk" || r.region === "ca" ? 56 : r.region === "us" ? 55 : 54, r.region);
   }
-  assert.equal(guidesFor("us").length, 56);
+  assert.equal(guidesFor("us").length, 57);
   assert.deepEqual(guideRegions(GUIDE_BY_SLUG.get("pokemon-tcg-christmas-gift-guide")!), ["us", "uk", "ca"]);
   for (const g of GUIDES.filter((x) => x.slug !== "pokemon-tcg-msrp" && !AU_ONLY.includes(x.slug) && x.slug !== "pokemon-tcg-christmas-gift-guide" && x.slug !== "pokemon-tcg-stocking-stuffers")) assert.equal(guideRegions(g).length, 8, g.slug);
   assert.equal(guideFor("no-such-guide", "au"), null);
@@ -872,4 +887,18 @@ test("Chaos Rising vs Perfect Order: the 'In this guide' tiles put the two sets 
   const b = { lines: [{ label: "Booster Box", p: null, missing: "None in stock right now" }, { label: "Elite Trainer Box", p: tile("me3-etb", "me3") }, { label: "Booster Bundle", p: tile("me3-bundle", "me3") }] };
   assert.deepEqual(headToHeadTiles(a, b).map((p: { slug: string }) => p.slug), ["me4-box", "me4-etb", "me3-etb", "me4-bundle"]);
   assert.deepEqual(headToHeadTiles({ lines: [] }, { lines: [] }), []);
+});
+
+test("Ultra-Premium Collections compared: one English retail box each, misspelt duplicates folded, store count decides 'general sale'", async () => {
+  const { boxes, WIDE } = await import("../src/content/guides/pokemon-ultra-premium-collections-compared");
+  const list = boxes(fixture("pokemon-ultra-premium-collections-compared").cards);
+  const names = list.map((b) => b.p.name);
+  assert.ok(!names.some((n) => /japanese/i.test(n)), "no other-language box");
+  assert.equal(names.filter((n) => /ar(?:ceus|ecus)/i.test(n)).length, 1, "one Arceus box");
+  assert.ok(names.includes("30th Celebration Ultra-Premium Collection (Day)") && names.includes("30th Celebration Ultra-Premium Collection (Night)"), "Day and Night stay two");
+  assert.deepEqual(names[0], "Mega Charizard X ex Ultra-Premium Collection");
+  for (const b of list) assert.equal(b.wide, b.p.inStockStores >= WIDE);
+  const html = render("pokemon-ultra-premium-collections-compared", "us");
+  assert.match(text(html), /about \$11\.67 a pack/, "Mega Charizard X: 18 packs");
+  assert.match(text(html), /about \$9\.17 a pack/, "30th Celebration: 30 packs");
 });
