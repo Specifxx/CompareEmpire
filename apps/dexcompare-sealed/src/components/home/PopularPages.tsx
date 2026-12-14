@@ -22,6 +22,7 @@ export function popularLinks(today = new Date().toISOString().slice(0, 10)): { h
       : []),
     ...(pre ? [{ href: `/us/preorders/${pre.slug}`, label: `${pre.name} pre-orders` }] : []),
     { href: "/us/cheapest-packs", label: "Cheapest Pokémon packs, by price per pack" },
+    { href: "/us/missed-the-drawing", label: "Missed the Walmart or Target drawing? Cheapest in stock" },
     { href: "/us/guides/cheapest-way-to-buy-pokemon-packs", label: "The cheapest way to buy Pokémon packs" },
     { href: "/us/black-friday", label: "Pokémon Black Friday prices" },
     { href: "/us/tools/value-checker", label: "Sealed value checker" },

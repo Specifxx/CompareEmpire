@@ -2764,3 +2764,17 @@ answer taken, no price shown (the card never gives the answer away). The page ca
 picks today's (UTC), so the CDN's day-old copy is right. "off" is the holdout. Goals: coming back on a later day (back / first),
 then buy (the guard). Sequential read; `back` counts for 14 days after a visitor's first exposure, so its last read is 12 Jan.
 `duel_entry` {from} and `daily_done` count who plays.
+## 2026-12-14: Missed the drawing (/us/missed-the-drawing) and the w1 test
+
+Owner, 14 Dec, approving the untapped-demand research (item 6): Walmart and Target now sell their scarcest Pokémon product by
+drawing ("walmart drawing pokemon" is a breakout search), and most entrants lose. `/us/missed-the-drawing` lists every product the
+newest four drawings offered (`lib/drawings.ts`) with the cheapest US offer in stock today (`lib/drawings-data.ts`, headlineOffer,
+offerLink, placement `missed-drawing`). US only: both drawings are US sales, so other regions 404 and the page has no alternates.
+A drawing goes in as one entry at the top of DRAWINGS, each product by its own catalogue slug (never a lookalike; a product we
+cannot tell apart, like "Tech Sticker Collection" with no art named, is left out), with a named source page, and the retailer's
+drawing price only where that source printed it (Walmart 9 Dec: Delta Reign Booster Bundle US$35, 30th Celebration Mini Tin US$13).
+The page says where today's price sits against that drawing price, never the other way round. Linked from the landing page's
+popular list and /us/back-in-stock, in the sitemap. `tests/drawings.test.ts`.
+Test w1 (`lib/xp.ts`, sequential, 15-29 Dec): control "compare" = each row opens the quick view (the Hot 100 pattern); "direct" = a
+large "Buy at <store> · $X" button straight to the cheapest open offer, comparison as a small link. Goal buy. Built before the
+December core update rolls out; it adds one page and changes no existing URL or ad slot.

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ProductRail } from "@/components/ProductRail";
@@ -45,6 +46,13 @@ export default async function BackInStockPage({ params }: { params: { region: st
           Pokémon sealed product that no {r.adjective} store we track had in stock in one daily check, and that a store has in stock again in a later one (in the last {BACK_DAYS} days), most recent first.
           Store counts are independent stores; TCGplayer is shown apart. Stock moves fast: the store&rsquo;s own page is final.
         </p>
+        {r.region === "us" && (
+          <p className="mt-2 text-sm">
+            <Link href="/us/missed-the-drawing" prefetch={false} className="font-semibold text-brand hover:underline">
+              Missed a Walmart or Target drawing? The cheapest in stock now
+            </Link>
+          </p>
+        )}
         <p className="mt-2 text-sm text-muted">
           {data.days > 0 ? `From DexCompare's daily snapshots: ${data.days} ${data.days === 1 ? "day" : "days"} so far${latest ? `, the latest ${latest}` : ""}.` : "DexCompare's daily snapshots are not available right now."}
         </p>

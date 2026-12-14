@@ -62,6 +62,12 @@ export const XP_TESTS: readonly XpTest[] = [
   //    `back` keeps counting 14 days after a visitor's first exposure, so its final read is 12 Jan. `duel_entry` {from} and
   //    `daily_done` count who plays.
   { id: "d1", arms: ["off", "on"], start: "2026-12-15T00:00:00Z", end: "2026-12-29T00:00:00Z" },
+  // w1 GROWTH (owner, 2026-12-14: untapped-demand research, item 6): /us/missed-the-drawing, the products a Walmart or Target drawing
+  //    offered. Control "compare": each row opens the product's comparison (the quick view), today's pattern. "direct": the row carries
+  //    a large "Buy at <store> · $X" button straight to the cheapest in-stock offer, the comparison a small link beside it. A visitor
+  //    who just lost a drawing wants the product now: does one step less get more of them to a store? Goal: buy clicks per visit.
+  //    SEQUENTIAL (TCGEmpire lib/earnings/experiments.ts): daily look from day 3, early call at p < 0.005 with 100+ hits.
+  { id: "w1", arms: ["compare", "direct"], start: "2026-12-15T00:00:00Z", end: "2026-12-29T00:00:00Z" },
 ];
 
 export const XP_BACK_DAYS = 14;
