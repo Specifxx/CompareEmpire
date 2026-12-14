@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-14T09:52:44.019Z",
+ "generatedAt": "2026-12-14T18:57:10.073Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -39,20 +39,6 @@
    "refCents": 7250,
    "refLabel": "median store price",
    "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
-   "title": "Mega Lucario ex Figure Collection",
-   "url": "https://dexcompare.io/au/p/mega-lucario-ex-figure-collection",
-   "cents": 9000,
-   "currency": "AUD",
-   "store": "Troll Australia",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/656487_in_1000x1000.jpg",
-   "refCents": 15000,
-   "refLabel": "median store price",
-   "savingPct": 40
   },
   {
    "kind": "deal",
@@ -107,6 +93,20 @@
    "store": "One Stop Poke Shop",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/695111_in_1000x1000.jpg",
    "refCents": 600,
+   "refLabel": "median store price",
+   "savingPct": 33
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
+   "title": "Black Bolt Japanese Booster Pack (SV11B)",
+   "url": "https://dexcompare.io/au/p/black-bolt-sv11b-japanese-booster-pack",
+   "cents": 1000,
+   "currency": "AUD",
+   "store": "Hightide Tabletop Gaming",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/636736_in_1000x1000.jpg",
+   "refCents": 1500,
    "refLabel": "median store price",
    "savingPct": 33
   },
@@ -282,15 +282,29 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
-   "title": "Storm Emeralda Japanese Booster Box (M6)",
-   "url": "https://dexcompare.io/uk/p/storm-emeralda-m6-japanese-booster-box",
-   "cents": 4995,
+   "title": "30th Celebration Ultra-Premium Collection (Day)",
+   "url": "https://dexcompare.io/uk/p/30th-celebration-ultra-premium-collection-day",
+   "cents": 16999,
    "currency": "GBP",
-   "store": "Collectors Kingdom",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/709110_in_1000x1000.jpg",
-   "refCents": 8747,
+   "store": "TCG Group",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704190_in_1000x1000.jpg",
+   "refCents": 31999,
    "refLabel": "median store price",
-   "savingPct": 43
+   "savingPct": 47
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
+   "title": "30th Celebration Mewtwo Figure Collection",
+   "url": "https://dexcompare.io/uk/p/30th-celebration-mewtwo-figure-collection",
+   "cents": 2999,
+   "currency": "GBP",
+   "store": "TCG Group",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704194_in_1000x1000.jpg",
+   "refCents": 5500,
+   "refLabel": "median store price",
+   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -347,20 +361,6 @@
    "refCents": 395,
    "refLabel": "median store price",
    "savingPct": 38
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
-   "title": "Storm Emeralda Japanese Booster Pack (M6)",
-   "url": "https://dexcompare.io/uk/p/storm-emeralda-m6-japanese-booster-pack",
-   "cents": 300,
-   "currency": "GBP",
-   "store": "CardXchange",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/709111_in_1000x1000.jpg",
-   "refCents": 475,
-   "refLabel": "median store price",
-   "savingPct": 37
   },
   {
    "kind": "deal",
@@ -436,13 +436,13 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Terastal Festival ex Japanese Booster Pack (SV8a)",
-   "url": "https://dexcompare.io/ca/p/terastal-festival-ex-sv8a-japanese-booster-pack",
-   "cents": 1599,
+   "title": "Pitch Black 3 Pack Blister - Binacle",
+   "url": "https://dexcompare.io/ca/p/pitch-black-3-pack-blister-binacle",
+   "cents": 1499,
    "currency": "CAD",
-   "store": "Adventurebox",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/603429_in_1000x1000.jpg",
-   "refCents": 2849,
+   "store": "Breakaway Sports Cards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692938_in_1000x1000.jpg",
+   "refCents": 2699,
    "refLabel": "median store price",
    "savingPct": 44
   },
@@ -526,23 +526,9 @@
    "currency": "EUR",
    "store": "Poke Planet (Mr Collect)",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/636737_in_1000x1000.jpg",
-   "refCents": 895,
+   "refCents": 898,
    "refLabel": "median store price",
    "savingPct": 44
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "SG",
-   "title": "Delta Reign Booster Box",
-   "url": "https://dexcompare.io/sg/p/delta-reign-booster-box",
-   "cents": 13500,
-   "currency": "SGD",
-   "store": "Team Card Game",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/712094_in_1000x1000.jpg",
-   "refCents": 25200,
-   "refLabel": "median store price",
-   "savingPct": 46
   },
   {
    "kind": "deal",
@@ -611,6 +597,20 @@
    "store": "Daimonji TCG",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/283397_in_1000x1000.jpg",
    "refCents": 2500,
+   "refLabel": "median store price",
+   "savingPct": 28
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "SG",
+   "title": "Inferno X Japanese Booster Box (M2)",
+   "url": "https://dexcompare.io/sg/p/inferno-x-m2-japanese-booster-box",
+   "cents": 16000,
+   "currency": "SGD",
+   "store": "Cardboard Collectible",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/655968_in_1000x1000.jpg",
+   "refCents": 22200,
    "refLabel": "median store price",
    "savingPct": 28
   }
