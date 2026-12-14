@@ -2753,3 +2753,14 @@ Grok none. Every site had blocked Meta's crawler (meta-externalagent) for cost s
 (Sept 2026), was already sending visitors. It is now allowed everywhere (a sealed-only catalogue of CDN-cached pages). `lib/ai-referral.ts` also counts Duck.ai, Poe, Kimi, Qwen, Doubao and Manus. `tests/robots-ai.test.ts`.
 Grok fetches with ordinary browser strings, so robots.txt neither helps nor blocks it; Claude's search reads Brave's index; Gemini
 and AI Overviews read Google's; Copilot reads Bing's. Those are worked on through search, not robots.txt. Bytespider stays blocked.
+
+## 2026-12-14: d1, the daily Price Duel card on the home and product pages (owner: "be bold … new formats, new concepts")
+
+The daily Price Duel (`/<region>/daily`, `lib/daily.ts`, since 3 Nov) is a share-and-return loop nobody finds: one menu link. Owner,
+14 Dec, asked for bold tests of new formats to find hidden opportunities. The test kit's d1 (15-29 Dec, `lib/xp.ts`,
+`components/DuelTeaser.tsx`): the "on" arm sees a card with today's first pair (two product photos, "VS", "Which one costs more?",
+"Play today's duel") under Popular now on the home page and under the price table on the product page; a plain link to /daily, no
+answer taken, no price shown (the card never gives the answer away). The page carries the next week's first pairs and the browser
+picks today's (UTC), so the CDN's day-old copy is right. "off" is the holdout. Goals: coming back on a later day (back / first),
+then buy (the guard). Sequential read; `back` counts for 14 days after a visitor's first exposure, so its last read is 12 Jan.
+`duel_entry` {from} and `daily_done` count who plays.

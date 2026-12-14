@@ -55,6 +55,13 @@ export const XP_TESTS: readonly XpTest[] = [
   // s1 REVENUE: the product page's "See recent eBay sales" link (on, shipped 7 Dec) against none (off): does it add paid clicks or only
   //    move people off the price table? Goal: paid clicks per visit, then eBay clicks.
   { id: "s1", arms: ["on", "off"], start: "2026-12-08T00:00:00Z", end: "2026-12-22T00:00:00Z" },
+  // d1 RETENTION (owner, 2026-12-14: "be bold and try new things, new formats, new concepts"): the daily Price Duel (/daily, since
+  //    3 Nov behind one menu link) gets a card with today's first pair, "Which one costs more?", on the home page (under Popular now)
+  //    and the product page (under the price table) (on), against today's pages (off, the holdout). components/DuelTeaser.tsx.
+  //    Goals: coming back on a later day (back / first), then buy (the guard). Read SEQUENTIALLY (ops/ab-daily/RULES.md, 14 Dec);
+  //    `back` keeps counting 14 days after a visitor's first exposure, so its final read is 12 Jan. `duel_entry` {from} and
+  //    `daily_done` count who plays.
+  { id: "d1", arms: ["off", "on"], start: "2026-12-15T00:00:00Z", end: "2026-12-29T00:00:00Z" },
 ];
 
 export const XP_BACK_DAYS = 14;
