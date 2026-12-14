@@ -47,11 +47,23 @@ export function openWhere(open: readonly { marketplace: boolean }[], noun: strin
 export function productTitle(o: { name: string; market: string; inName: string; cheapestCents: number | null; where: string | null }): PageTitle {
   const name = withPokemon(o.name);
   // A ladder (2026-11-08, Bing's "title too long"): the fullest title that fits TITLE_HARD_MAX, dropping first "and on TCGplayer",
-  // then the store count, then the price; a name longer than that alone goes out as it is.
+  // then the store count. Keep the market on compact titles so dollar prices are unambiguous.
   const price = o.cheapestCents != null && o.where ? money(o.cheapestCents, o.market) : null;
   const ladder = price
-    ? [`${name} — from ${price} ${o.where}`, `${name} — from ${price} ${o.where!.replace(/ and on TCGplayer$/, "")}`, `${name} — from ${price}`]
-    : [`${name} — price & stock in ${o.inName}`, `${name} — price & stock`];
+    ? [
+        `${name} — from ${price} ${o.where}`,
+        `${name} — from ${price} ${o.where!.replace(/ and on TCGplayer$/, "")}`,
+        `${name} — ${o.market} from ${price}`,
+        `${name} ${o.market} from ${price}`,
+        `${name} — ${o.market} price`,
+        `${name} (${o.market})`,
+      ]
+    : [
+        `${name} — price & stock in ${o.inName}`,
+        `${name} — ${o.market} price & stock`,
+        `${name} — ${o.market} stock`,
+        `${name} (${o.market})`,
+      ];
   const t = ladder.find((x) => x.length <= TITLE_HARD_MAX) ?? name;
   return fitTitle(t);
 }

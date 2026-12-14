@@ -438,3 +438,17 @@ test("the page wires it all: one strip, the anchors the buy bar uses, no compare
   assert.equal((src.match(/<h1/g) ?? []).length, 1, "one H1");
   assert.doesNotMatch(src, /unstable_cache|searchParams|headers\(\)|cookies\(\)/);
 });
+
+test("long Day and Night titles preserve the printing and distinguish dollar markets", () => {
+  for (const edition of ["Day", "Night"]) {
+    const name = `30th Celebration Ultra-Premium Collection (${edition})`;
+    for (const market of ["AU", "CA", "US"]) {
+      for (const cheapestCents of [null, 28000]) {
+        const result = renderedTitle(productTitle({ name, market, inName: market, cheapestCents, where: cheapestCents ? `at 12 ${market} stores` : null }));
+        assert.ok(result.includes(name) && result.includes(market), result);
+        assert.ok(result.length <= 70, result);
+        if (!cheapestCents) assert.doesNotMatch(result, /from|\$/);
+      }
+    }
+  }
+});
