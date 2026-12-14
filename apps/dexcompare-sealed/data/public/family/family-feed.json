@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-13T18:24:58.249Z",
+ "generatedAt": "2026-12-14T01:06:28.634Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -240,6 +240,34 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "Delta Reign Checklane Blister",
+   "url": "https://dexcompare.io/us/p/delta-reign-checklane-blister",
+   "cents": 549,
+   "currency": "USD",
+   "store": "Keystone Games LLC",
+   "image": "https://cdn.shopify.com/s/files/1/0936/4737/2569/files/220_d6961cd6-9b24-4cc2-9f55-ac87d8825e6e.png?v=1787724140",
+   "refCents": 999,
+   "refLabel": "median store price",
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Journey Together - 3 Pack Blister - Scrafty",
+   "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-scrafty",
+   "cents": 1500,
+   "currency": "USD",
+   "store": "Devastation Store Miami",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610948_in_1000x1000.jpg",
+   "refCents": 2748,
+   "refLabel": "median store price",
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Ascended Heroes - Tech Sticker Collection - Gastly",
    "url": "https://dexcompare.io/us/p/ascended-heroes-tech-sticker-collection-gastly",
    "cents": 2999,
@@ -249,34 +277,6 @@
    "refCents": 4500,
    "refLabel": "median store price",
    "savingPct": 33
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Mega Dream ex Japanese Booster Pack (M2a)",
-   "url": "https://dexcompare.io/us/p/mega-dream-ex-m2a-japanese-booster-pack",
-   "cents": 900,
-   "currency": "USD",
-   "store": "Jnstoys",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/666255_in_1000x1000.jpg",
-   "refCents": 1299,
-   "refLabel": "median store price",
-   "savingPct": 31
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Pokémon Card 151 Japanese Booster Box (SV2a)",
-   "url": "https://dexcompare.io/us/p/pokemon-card-151-sv2a-japanese-booster-box",
-   "cents": 27999,
-   "currency": "USD",
-   "store": "Collector Store",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565243_in_1000x1000.jpg",
-   "refCents": 40000,
-   "refLabel": "median store price",
-   "savingPct": 30
   },
   {
    "kind": "deal",
@@ -394,20 +394,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "30th Celebration Battle Deck [Umbreon ex]",
-   "url": "https://dexcompare.io/ca/p/30th-celebration-battle-deck-umbreon-ex",
-   "cents": 2000,
-   "currency": "CAD",
-   "store": "Game Breakers",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704188_in_1000x1000.jpg",
-   "refCents": 3979,
-   "refLabel": "median store price",
-   "savingPct": 50
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
    "title": "Temporal Forces 3-Pack Blister (Random Promo)",
    "url": "https://dexcompare.io/ca/p/temporal-forces-3-pack-blister-random-promo",
    "cents": 1499,
@@ -445,6 +431,20 @@
    "refCents": 2849,
    "refLabel": "median store price",
    "savingPct": 44
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "30th Celebration Japanese Booster Pack (M6a)",
+   "url": "https://dexcompare.io/ca/p/30th-celebration-m6a-japanese-booster-pack",
+   "cents": 999,
+   "currency": "CAD",
+   "store": "House of Cards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
+   "refCents": 1722,
+   "refLabel": "median store price",
+   "savingPct": 42
   },
   {
    "kind": "deal",
