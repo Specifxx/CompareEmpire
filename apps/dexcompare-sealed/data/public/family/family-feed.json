@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-14T06:02:07.603Z",
+ "generatedAt": "2026-12-14T09:52:44.019Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -72,20 +72,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "AU",
-   "title": "30th Celebration Sylveon/Greninja ex Box (Random)",
-   "url": "https://dexcompare.io/au/p/30th-celebration-sylveon-greninja-ex-box-random",
-   "cents": 7499,
-   "currency": "AUD",
-   "store": "Irresistible Force",
-   "image": "https://cdn.shopify.com/s/files/1/0660/4603/4152/files/704155.jpg?v=1783262993",
-   "refCents": 11995,
-   "refLabel": "median store price",
-   "savingPct": 37
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
    "title": "30th Celebration Japanese Booster Pack (M6a)",
    "url": "https://dexcompare.io/au/p/30th-celebration-m6a-japanese-booster-pack",
    "cents": 1295,
@@ -107,6 +93,20 @@
    "store": "One Stop Poke Shop",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/565238_in_1000x1000.jpg",
    "refCents": 599,
+   "refLabel": "median store price",
+   "savingPct": 33
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
+   "title": "Abyss Eye Japanese Booster Pack (M5)",
+   "url": "https://dexcompare.io/au/p/abyss-eye-m5-japanese-booster-pack",
+   "cents": 400,
+   "currency": "AUD",
+   "store": "One Stop Poke Shop",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/695111_in_1000x1000.jpg",
+   "refCents": 600,
    "refLabel": "median store price",
    "savingPct": 33
   },
@@ -254,6 +254,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "Delta Reign - 1 Pack Blister",
+   "url": "https://dexcompare.io/us/p/delta-reign-1-pack-blister",
+   "cents": 795,
+   "currency": "USD",
+   "store": "Poke-Collect",
+   "image": "https://cdn.shopify.com/s/files/1/0866/6441/3526/files/DeltaReign1packblister4.webp?v=1787303588",
+   "refCents": 1449,
+   "refLabel": "median store price",
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Journey Together - 3 Pack Blister - Scrafty",
    "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-scrafty",
    "cents": 1500,
@@ -263,20 +277,6 @@
    "refCents": 2748,
    "refLabel": "median store price",
    "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Journey Together - 3 Pack Blister - Yanmega",
-   "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-yanmega",
-   "cents": 1500,
-   "currency": "USD",
-   "store": "Devastation Store Miami",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610940_in_1000x1000.jpg",
-   "refCents": 2695,
-   "refLabel": "median store price",
-   "savingPct": 44
   },
   {
    "kind": "deal",
@@ -394,6 +394,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "Mega Evolution Booster Box",
+   "url": "https://dexcompare.io/ca/p/mega-evolution-booster-box",
+   "cents": 22571,
+   "currency": "CAD",
+   "store": "L'Atelier TCG",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/644298_in_1000x1000.jpg",
+   "refCents": 44999,
+   "refLabel": "median store price",
+   "savingPct": 50
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Temporal Forces 3-Pack Blister (Random Promo)",
    "url": "https://dexcompare.io/ca/p/temporal-forces-3-pack-blister-random-promo",
    "cents": 1499,
@@ -431,20 +445,6 @@
    "refCents": 2849,
    "refLabel": "median store price",
    "savingPct": 44
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "30th Celebration Japanese Booster Pack (M6a)",
-   "url": "https://dexcompare.io/ca/p/30th-celebration-m6a-japanese-booster-pack",
-   "cents": 999,
-   "currency": "CAD",
-   "store": "House of Cards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
-   "refCents": 1722,
-   "refLabel": "median store price",
-   "savingPct": 42
   },
   {
    "kind": "deal",
@@ -526,7 +526,7 @@
    "currency": "EUR",
    "store": "Poke Planet (Mr Collect)",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/636737_in_1000x1000.jpg",
-   "refCents": 898,
+   "refCents": 895,
    "refLabel": "median store price",
    "savingPct": 44
   },
