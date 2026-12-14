@@ -24,6 +24,9 @@ import { marketplaceOf } from "@/lib/ebay-context";
 import { ebayQuery, SoldOutCallout } from "@/components/Marketplaces";
 import { OfferTable } from "@/components/OfferTable";
 import { XpSeen, XpShow } from "@/components/Xp";
+import { DuelTeaser } from "@/components/DuelTeaser";
+import { dayKey, teaserPairs, upcomingPuzzles } from "@/lib/daily";
+import { dailyPool } from "@/lib/daily-data";
 import { TcgAlso } from "@/components/TcgAlso";
 import { WeeklyDropsBox } from "@/components/WeeklyDropsBox";
 import { weeklyBoxLive } from "@/lib/weekly-box";
@@ -229,6 +232,8 @@ export default async function ProductPage({ params }: { params: { region: string
   const r = regionOrNotFound(params.region);
   const loaded = await load(params.slug, r);
   const { p, here } = loaded;
+  // The test kit's d1 (lib/xp.ts): today's Price Duel pair, under the price table for half of the visitors.
+  const duel = teaserPairs(upcomingPuzzles(await dailyPool(r.market).catch(() => []), dayKey(new Date())));
 
   const set = p.setCode ? SET_BY_CODE.get(p.setCode) : null;
   // A Japanese section product (sealed-title.ts identifyJapanese): its Japanese set, which has no set page of its own; the
@@ -861,6 +866,15 @@ export default async function ProductPage({ params }: { params: { region: string
               <WeeklyDropsBox site={ALERT_SITE_KEY} region={r.market} siteName="DexCompare" placement="product" className="mt-6 max-w-2xl" buttonClassName="btn-primary" />
             </XpShow>
             <XpSeen id="t1" />
+          </>
+        )}
+        {/* The test kit's d1 (15-29 Dec): the daily Price Duel's card (on) against none (off). */}
+        {duel.length > 0 && (
+          <>
+            <XpShow id="d1" arm="on">
+              <DuelTeaser region={r.region} pairs={duel} from="product" className="mt-6 max-w-xl" />
+            </XpShow>
+            <XpSeen id="d1" />
           </>
         )}
         <ReportPrice

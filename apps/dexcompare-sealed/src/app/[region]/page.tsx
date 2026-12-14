@@ -45,6 +45,10 @@ import { FeaturedAds } from "@/components/FeaturedAds";
 import { MascotGuide } from "@/components/MascotGuide";
 import { rankCards } from "@/lib/home-demand";
 import { CORE_QUIET } from "@/lib/core-quiet";
+import { DuelTeaser } from "@/components/DuelTeaser";
+import { XpSeen, XpShow } from "@/components/Xp";
+import { dayKey, teaserPairs, upcomingPuzzles } from "@/lib/daily";
+import { dailyPool } from "@/lib/daily-data";
 
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js, CDN_PAGES), never ISR: an ISR write
 // costs about twenty renders, and the data only changes with a release, which empties the CDN anyway.
@@ -90,6 +94,8 @@ export default async function RegionHome({ params }: { params: { region: string 
     typeLabelsInMarket(r.market),
     tcgplayerTiles({ take: 12, minCents: FEATURE_MIN_USD_CENTS }).catch(() => []),
   ]);
+  // The test kit's d1 (lib/xp.ts): today's Price Duel pair, for half of the visitors (components/DuelTeaser.tsx).
+  const duel = teaserPairs(upcomingPuzzles(await dailyPool(r.market).catch(() => []), dayKey(new Date())));
   // The seven regions side by side, moved here from the landing page (2026-10-25).
   const reports = await Promise.all(REGION_LIST.map((x) => (x.region === r.region ? report : loadMarketReport(x.market)))).catch(() => [report]);
   // The soonest upcoming set with a pre-order page: the hero's pill and the pre-order tab's "see all" go there.
@@ -319,6 +325,15 @@ export default async function RegionHome({ params }: { params: { region: string 
       {/* One column (home-flow), so a phone can show the products before the giveaway (globals.css, "The phone's home page,
           tidied", 2026-11-26): the same blocks in the same order in the HTML, the phone's order only. */}
       <div className="home-flow page">
+        {/* The test kit's d1 (15-29 Dec): the daily Price Duel's card (on) against none (off). */}
+        {duel.length > 0 && (
+          <div data-home-duel="">
+            <XpShow id="d1" arm="on">
+              <DuelTeaser region={r.region} pairs={duel} from="home" className="mx-auto mt-6 max-w-xl" />
+            </XpShow>
+            <XpSeen id="d1" />
+          </div>
+        )}
         {/* The giveaway, while it is open (owner, 2026-11-22: "feature it on our homepage"). */}
         <div className="home-give">
           <SignInSlides surface="home" variant="banner" fallback={<GiveawayHomeBanner />} />
