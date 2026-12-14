@@ -108,6 +108,8 @@ export function staticSitemap(
     out.push(url(`/${r.region}/back-in-stock`, m, "daily", 0.6));
     if (!skip.has("/price-moves")) out.push(url(`/${r.region}/price-moves`, m, "daily", 0.5));
     out.push(url(`/${r.region}/out-of-print`, m, "daily", 0.6));
+    // The missed-drawing page (lib/drawings.ts, 2026-12-14): US only, both chains' drawings are US sales.
+    if (r.region === "us") out.push(url("/us/missed-the-drawing", m, "daily", 0.6));
     // The Price Duel (lib/daily.ts): a new puzzle a day.
     out.push(url(`/${r.region}/daily`, m, "daily", 0.5));
     out.push(url(`/${r.region}/guides`, null, "weekly", 0.5));

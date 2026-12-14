@@ -55,6 +55,12 @@ export const XP_TESTS: readonly XpTest[] = [
   // s1 REVENUE: the product page's "See recent eBay sales" link (on, shipped 7 Dec) against none (off): does it add paid clicks or only
   //    move people off the price table? Goal: paid clicks per visit, then eBay clicks.
   { id: "s1", arms: ["on", "off"], start: "2026-12-08T00:00:00Z", end: "2026-12-22T00:00:00Z" },
+  // d1 GROWTH (owner, 2026-12-14: untapped-demand research, item 6): /us/missed-the-drawing, the products a Walmart or Target drawing
+  //    offered. Control "compare": each row opens the product's comparison (the quick view), today's pattern. "direct": the row carries
+  //    a large "Buy at <store> · $X" button straight to the cheapest in-stock offer, the comparison a small link beside it. A visitor
+  //    who just lost a drawing wants the product now: does one step less get more of them to a store? Goal: buy clicks per visit.
+  //    SEQUENTIAL (TCGEmpire lib/earnings/experiments.ts): daily look from day 3, early call at p < 0.005 with 100+ hits.
+  { id: "d1", arms: ["compare", "direct"], start: "2026-12-15T00:00:00Z", end: "2026-12-29T00:00:00Z" },
 ];
 
 export const XP_BACK_DAYS = 14;
