@@ -116,3 +116,18 @@ export function nextStreak(prev: { last: number; count: number } | null, n: numb
   if (prev && prev.last === n) return prev;
   return { last: n, count: prev && prev.last === n - 1 ? prev.count + 1 : 1 };
 }
+
+/** The card that puts today's first pair on the home and product pages (components/DuelTeaser.tsx, the test kit's d1). */
+export interface DuelTeaserPair {
+  day: string;
+  n: number;
+  a: { name: string; image: string };
+  b: { name: string; image: string };
+}
+
+/** The first pair of each upcoming puzzle, for the card. Pure. */
+export function teaserPairs(puzzles: readonly DailyPuzzle[]): DuelTeaserPair[] {
+  return puzzles
+    .filter((p) => p.rounds.length > 0)
+    .map((p) => ({ day: p.day, n: p.n, a: { name: p.rounds[0][0].name, image: p.rounds[0][0].image }, b: { name: p.rounds[0][1].name, image: p.rounds[0][1].image } }));
+}

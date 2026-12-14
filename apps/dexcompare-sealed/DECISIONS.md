@@ -2754,7 +2754,17 @@ Grok none. Every site had blocked Meta's crawler (meta-externalagent) for cost s
 Grok fetches with ordinary browser strings, so robots.txt neither helps nor blocks it; Claude's search reads Brave's index; Gemini
 and AI Overviews read Google's; Copilot reads Bing's. Those are worked on through search, not robots.txt. Bytespider stays blocked.
 
-## 2026-12-14: Missed the drawing (/us/missed-the-drawing) and the d1 test
+## 2026-12-14: d1, the daily Price Duel card on the home and product pages (owner: "be bold … new formats, new concepts")
+
+The daily Price Duel (`/<region>/daily`, `lib/daily.ts`, since 3 Nov) is a share-and-return loop nobody finds: one menu link. Owner,
+14 Dec, asked for bold tests of new formats to find hidden opportunities. The test kit's d1 (15-29 Dec, `lib/xp.ts`,
+`components/DuelTeaser.tsx`): the "on" arm sees a card with today's first pair (two product photos, "VS", "Which one costs more?",
+"Play today's duel") under Popular now on the home page and under the price table on the product page; a plain link to /daily, no
+answer taken, no price shown (the card never gives the answer away). The page carries the next week's first pairs and the browser
+picks today's (UTC), so the CDN's day-old copy is right. "off" is the holdout. Goals: coming back on a later day (back / first),
+then buy (the guard). Sequential read; `back` counts for 14 days after a visitor's first exposure, so its last read is 12 Jan.
+`duel_entry` {from} and `daily_done` count who plays.
+## 2026-12-14: Missed the drawing (/us/missed-the-drawing) and the w1 test
 
 Owner, 14 Dec, approving the untapped-demand research (item 6): Walmart and Target now sell their scarcest Pokémon product by
 drawing ("walmart drawing pokemon" is a breakout search), and most entrants lose. `/us/missed-the-drawing` lists every product the
@@ -2765,6 +2775,6 @@ cannot tell apart, like "Tech Sticker Collection" with no art named, is left out
 drawing price only where that source printed it (Walmart 9 Dec: Delta Reign Booster Bundle US$35, 30th Celebration Mini Tin US$13).
 The page says where today's price sits against that drawing price, never the other way round. Linked from the landing page's
 popular list and /us/back-in-stock, in the sitemap. `tests/drawings.test.ts`.
-Test d1 (`lib/xp.ts`, sequential, 15-29 Dec): control "compare" = each row opens the quick view (the Hot 100 pattern); "direct" = a
+Test w1 (`lib/xp.ts`, sequential, 15-29 Dec): control "compare" = each row opens the quick view (the Hot 100 pattern); "direct" = a
 large "Buy at <store> · $X" button straight to the cheapest open offer, comparison as a small link. Goal buy. Built before the
 December core update rolls out; it adds one page and changes no existing URL or ad slot.

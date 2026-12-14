@@ -22,7 +22,7 @@ import { itemListJsonLd, jsonLd, pageMeta } from "@/lib/seo";
 // recent Walmart or Target Pokémon drawing offered (lib/drawings.ts, each by its own catalogue slug), with the cheapest US store that
 // has it in stock today and, where the source printed it, the drawing's own price beside it. US only: both chains' drawings are US
 // sales, so every other region is a 404 and the page has no regional alternates. Rendered per request and kept by Vercel's CDN
-// (next.config.js CDN_PAGES), never ISR; reads no cookie. The test kit's d1 (lib/xp.ts) draws each row two ways.
+// (next.config.js CDN_PAGES), never ISR; reads no cookie. The test kit's w1 (lib/xp.ts) draws each row two ways.
 export const dynamic = "force-dynamic";
 
 const PATH = "/us/missed-the-drawing";
@@ -55,7 +55,7 @@ export default async function MissedTheDrawingPage({ params }: { params: { regio
 
   return (
     <div className="page py-8">
-      {rows.length > 0 && <XpSeen id="d1" />}
+      {rows.length > 0 && <XpSeen id="w1" />}
       <Breadcrumbs items={[{ href: "/us", label: r.name }, { label: "Missed the drawing" }]} />
       <header className="max-w-3xl">
         <div className="eyebrow">Walmart &amp; Target drawings · {r.name}</div>
@@ -85,10 +85,10 @@ export default async function MissedTheDrawingPage({ params }: { params: { regio
           <ol className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-[repeat(2,minmax(0,1fr))]">
             {rows.map((row, i) => (
               <li key={row.slug}>
-                <XpShow id="d1" arm="compare">
+                <XpShow id="w1" arm="compare">
                   <StockRow p={asCard(row)} r={r} buy extra={<DrawingNote row={row} r={r} />} />
                 </XpShow>
-                <XpShow id="d1" arm="direct">
+                <XpShow id="w1" arm="direct">
                   <DirectRow row={row} r={r} position={i + 1} />
                 </XpShow>
               </li>
@@ -204,7 +204,7 @@ function DrawingNote({ row, r }: { row: DrawingRow; r: RegionInfo }) {
   );
 }
 
-/** d1's "direct" arm: the same facts, and a large button straight to today's cheapest in-stock offer. */
+/** w1's "direct" arm: the same facts, and a large button straight to today's cheapest in-stock offer. */
 function DirectRow({ row, r, position }: { row: DrawingRow; r: RegionInfo; position: number }) {
   const img = thumb(row.imageUrl, 200);
   const href = `/us/p/${row.slug}`;

@@ -47,19 +47,19 @@ test("vsDrawing and drawingDay", () => {
   assert.equal(drawingDay("2026-12-09"), "Wed, Dec 9");
 });
 
-test("the page: US only, its own placement, d1 drawn both ways, sequential window at most 14 days; linked and in the sitemap", () => {
+test("the page: US only, its own placement, w1 drawn both ways, sequential window at most 14 days; linked and in the sitemap", () => {
   const page = read("../src/app/[region]/missed-the-drawing/page.tsx");
   assert.match(page, /r\.region !== "us"\) notFound\(\)/);
   assert.match(page, /export const dynamic = "force-dynamic"/);
   assert.doesNotMatch(page, /revalidate|generateStaticParams|cookies\(|headers\(/);
-  assert.match(page, /<XpShow id="d1" arm="compare">/);
-  assert.match(page, /<XpShow id="d1" arm="direct">/);
-  assert.match(page, /<XpSeen id="d1" \/>/);
+  assert.match(page, /<XpShow id="w1" arm="compare">/);
+  assert.match(page, /<XpShow id="w1" arm="direct">/);
+  assert.match(page, /<XpSeen id="w1" \/>/);
   assert.ok((PLACEMENTS as readonly string[]).includes("missed-drawing"));
-  const d1 = XP_TESTS.find((t) => t.id === "d1");
-  assert.ok(d1);
-  assert.equal(d1!.arms[0], "compare", "the control is today's pattern");
-  assert.ok(Date.parse(d1!.end) - Date.parse(d1!.start) <= 14 * 864e5);
+  const w1 = XP_TESTS.find((t) => t.id === "w1");
+  assert.ok(w1);
+  assert.equal(w1!.arms[0], "compare", "the control is today's pattern");
+  assert.ok(Date.parse(w1!.end) - Date.parse(w1!.start) <= 14 * 864e5);
   assert.match(read("../src/lib/sitemap.ts"), /"\/us\/missed-the-drawing"/);
   assert.ok(popularLinks("2026-12-14").some((l) => l.href === "/us/missed-the-drawing"));
 });
