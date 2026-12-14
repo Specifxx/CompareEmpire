@@ -50,6 +50,7 @@ import { ebayFloorFor, rowPacks, tableShape } from "@/lib/ebay-offer-row";
 import { productPage, setTcgplayerTiles, type ProductCardData } from "@/lib/data";
 import { InlineAds } from "@/components/InlineAds";
 import { AmazonAccessories } from "@/components/AmazonAccessories";
+import { accessoryTopLive } from "@/lib/amazon-accessories";
 import { OutboundLink } from "@/components/OutboundLink";
 import { dayMonthYear, money, plural, timeAgo } from "@/lib/format";
 import { drawablePhoto, thumb } from "@/lib/images";
@@ -239,6 +240,7 @@ export default async function ProductPage({ params }: { params: { region: string
   const now = Date.now();
   const open = p.offers.filter((o) => offerStock(o, now) === "open");
   const best = open[0] ?? null;
+  const topPicks = accessoryTopLive();
   const bestLink = best ? offerLink(best.store, best.url, r.region, "product-best") : null;
   // "Price + shipping" (the table's switch): the in-stock offer cheapest with its cheapest measured shipping, for the best-price card.
   // Null when no in-stock store has a measurement (the card then stays the price card in either ranking).
@@ -814,6 +816,10 @@ export default async function ProductPage({ params }: { params: { region: string
         </ul>
       </nav>
 
+      {/* Amazon card-care picks, moved up from under the table (2026-12-14, lib/amazon-accessories.ts): a compact strip between the
+          buy box and the table from 16 Dec. US, UK and Canada only, only while a store has it in stock, never on a pre-order. */}
+      {best && !pre && topPicks && <AmazonAccessories region={r.region} variant="strip" className="mt-6 max-w-3xl" />}
+
       <Section id="prices" title={tableTitle} className="mt-8 sm:mt-10">
         {p.offers.length ? (
           // The stores first, cheapest first, then eBay, TCGplayer and Amazon in a labelled "Marketplaces" block below
@@ -847,7 +853,7 @@ export default async function ProductPage({ params }: { params: { region: string
           </p>
         )}
         {/* Amazon card-care picks (owner, 2026-12-10: more Amazon clicks; lib/amazon-accessories.ts): US, UK and Canada only, only while a store has it in stock (never on a sold-out page), never on a pre-order. */}
-        {best && !pre && <AmazonAccessories region={r.region} className="mt-5 max-w-3xl" />}
+        {best && !pre && !topPicks && <AmazonAccessories region={r.region} className="mt-5 max-w-3xl" />}
         {/* The test kit's t1 (lib/xp.ts, retention): the weekly price drops email under the table, for half of the visitors. */}
         {weeklyBoxLive() && (
           <>
