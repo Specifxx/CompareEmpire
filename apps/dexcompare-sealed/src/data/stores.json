@@ -123,17 +123,6 @@
     ]
   },
   {
-    "key": "collectorsguildau",
-    "name": "Collectors Guild Australia",
-    "base": "https://collectorsguild.com.au",
-    "market": "AU",
-    "platform": "shopify",
-    "country": "AU",
-    "collections": [
-      "pokemon"
-    ]
-  },
-  {
     "key": "crithit",
     "name": "Crit Hit",
     "base": "https://crithit.com.au",
@@ -1260,17 +1249,6 @@
     "country": "CA",
     "collections": [
       "new-arrivals"
-    ]
-  },
-  {
-    "key": "ateliertcg",
-    "name": "L'Atelier TCG",
-    "base": "https://ateliertcg.com",
-    "market": "CA",
-    "platform": "shopify",
-    "country": "CA",
-    "collections": [
-      "*"
     ]
   },
   {
