@@ -177,6 +177,9 @@ const FOREIGN = new RegExp(
   [
     // CJK / Thai script anywhere.
     "[\\u3040-\\u30ff\\u3400-\\u9fff\\uac00-\\ud7af\\u0e00-\\u0e7f]",
+    // German, French, Italian, Spanish and Japanese words for a box named the same as the English one (2026-12-14: "18er Display",
+    // "Chinesische Version" filed under the English booster box).
+    "\\b(?:chinesisch|japanisch|koreanisch|deutsch|franz[oö]sisch|spanisch|italienisch|japonais)\\w*",
     LANG_NAMES,
     // A language code in brackets, or after a dash at the end: "(JAP)", "[DE]", "- FR".
     "[(\\[]\\s*(?:jp|jpn|jap|kr|kor|cn|sc|tc|th|id|de|ger|dt|fr|fra|it|ita|es|spa|pt|nl|pl)\\s*[)\\]]",
@@ -437,7 +440,7 @@ export function classify(title: string): TypeKey | null {
   // An 18-pack box or display is the half display under another name: a
   // eurozone store's "Pitch Black Booster Box (18 Boosters)" was ranked as the
   // set's €132.99 booster box (2026-10-16).
-  if (/booster\s*(?:box|display)|display\s*box/.test(t) && /\b18\s*x?\s*(?:booster\s*)?(?:packs?|boosters?)\b|\(\s*18\s*\)/.test(t)) return null;
+  if (/booster\s*(?:box|display)|display\s*box|\bdisplay\b/.test(t) && /\b18(?:[\s-]*x?[\s-]*(?:booster\s*)?(?:packs?|boosters?)\b|er\b)|\(\s*18\s*\)/.test(t)) return null;
 
   // "Elite Trainer Box Plus" (more packs, a different price) and cases of
   // Pokémon Center ETBs are not the plain ETB or its case.
