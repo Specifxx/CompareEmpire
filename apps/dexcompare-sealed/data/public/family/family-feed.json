@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-14T01:06:28.634Z",
+ "generatedAt": "2026-12-14T06:02:07.603Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -72,6 +72,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "AU",
+   "title": "30th Celebration Sylveon/Greninja ex Box (Random)",
+   "url": "https://dexcompare.io/au/p/30th-celebration-sylveon-greninja-ex-box-random",
+   "cents": 7499,
+   "currency": "AUD",
+   "store": "Irresistible Force",
+   "image": "https://cdn.shopify.com/s/files/1/0660/4603/4152/files/704155.jpg?v=1783262993",
+   "refCents": 11995,
+   "refLabel": "median store price",
+   "savingPct": 37
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
    "title": "30th Celebration Japanese Booster Pack (M6a)",
    "url": "https://dexcompare.io/au/p/30th-celebration-m6a-japanese-booster-pack",
    "cents": 1295,
@@ -93,20 +107,6 @@
    "store": "One Stop Poke Shop",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/565238_in_1000x1000.jpg",
    "refCents": 599,
-   "refLabel": "median store price",
-   "savingPct": 33
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
-   "title": "Abyss Eye Japanese Booster Pack (M5)",
-   "url": "https://dexcompare.io/au/p/abyss-eye-m5-japanese-booster-pack",
-   "cents": 400,
-   "currency": "AUD",
-   "store": "One Stop Poke Shop",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/695111_in_1000x1000.jpg",
-   "refCents": 600,
    "refLabel": "median store price",
    "savingPct": 33
   },
@@ -268,15 +268,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Ascended Heroes - Tech Sticker Collection - Gastly",
-   "url": "https://dexcompare.io/us/p/ascended-heroes-tech-sticker-collection-gastly",
-   "cents": 2999,
+   "title": "Journey Together - 3 Pack Blister - Yanmega",
+   "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-yanmega",
+   "cents": 1500,
    "currency": "USD",
-   "store": "Derium's CCGs",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/666909_in_1000x1000.jpg",
-   "refCents": 4500,
+   "store": "Devastation Store Miami",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610940_in_1000x1000.jpg",
+   "refCents": 2695,
    "refLabel": "median store price",
-   "savingPct": 33
+   "savingPct": 44
   },
   {
    "kind": "deal",
