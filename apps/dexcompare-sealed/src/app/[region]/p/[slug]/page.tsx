@@ -485,6 +485,7 @@ export default async function ProductPage({ params }: { params: { region: string
     ...(nextSet ? [{ href: `/${r.region}/sets/${nextSet.slug}`, label: nextSet.name }] : []),
     { href: typeLink.href, label: type ? `${type.plural} in ${r.inName}` : `Sealed in ${r.inName}` },
     ...aboutGuides.map((g) => ({ href: `/${r.region}/guides/${g.slug}`, label: g.title })),
+    ...(packs ? [{ href: `/${r.region}/cheapest-packs#pack-budget`, label: "Find packs by budget" }] : []),
     { href: toolHref(r.region, "value-checker"), label: "Value checker" },
     { href: toolHref(r.region, "trade-calculator"), label: "Trade calculator" },
     { href: toolHref(r.region, "selling-fee-calculator"), label: "Selling-fee calculator" },
@@ -790,16 +791,18 @@ export default async function ProductPage({ params }: { params: { region: string
           {/* The price alert, under the best price where people look (2026-11-12: it was a text link under the whole table and the
               service held no alerts). RiftCompare's shared alert service emails when it drops (lib/alert-feed.ts, DECISIONS.md 2026-11-02).
               A button in the server HTML; the form opens in place on a tap, never by itself. */}
-          <PriceAlert
-            site={ALERT_SITE_KEY}
-            productId={p.id}
-            region={r.market}
-            priceCents={here?.lowestPriceCents ?? null}
-            className="mt-3"
-            buttonClassName="btn-ghost"
-            prominent
-            summary={here?.lowestPriceCents == null ? "Email me when a store has it at my price" : "Email me when the price drops"}
-          />
+          <div id="price-alert" className="scroll-mt-28">
+            <PriceAlert
+              site={ALERT_SITE_KEY}
+              productId={p.id}
+              region={r.market}
+              priceCents={here?.lowestPriceCents ?? null}
+              className="mt-3"
+              buttonClassName="btn-ghost"
+              prominent
+              summary={here?.lowestPriceCents == null ? "Email me when a store has it at my price" : "Email me when the price drops"}
+            />
+          </div>
         </div>
       </div>
 
