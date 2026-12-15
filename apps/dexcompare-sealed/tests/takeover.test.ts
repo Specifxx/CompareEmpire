@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { CLOSE_LOCK_S, EMPTY_PROFILE, TAKEOVER, closeBucket, noteView, rankPool, takeoverDue, takeoverLive } from "../src/lib/takeover";
+import { CLOSE_LOCK_S, EMPTY_PROFILE, TAKEOVER, TAKEOVER_SETTINGS, TAKEOVER_STORE, closeBucket, noteView, rankPool, takeoverDue, takeoverLive } from "../src/lib/takeover";
 
 // The TCGplayer takeover test (owner, 2026-12-11; lib/takeover.ts).
 test("live only inside the two-week window and only while switched on", () => {
@@ -41,9 +41,14 @@ test("close buckets", () => {
   assert.equal(closeBucket(90_000), "60s+");
 });
 
-test("the takeover is TCGplayer only, tagged, labelled, and waits for typing; the app is excluded", () => {
+test("the takeover is TCGplayer or eBay only, tagged, labelled, and waits for typing; the app is excluded", () => {
   const src = readFileSync("src/components/TcgTakeover.tsx", "utf8");
-  assert.ok(!/amazon|ebay/i.test(src.replace(/\/\/.*$/gm, "")), "no Amazon or eBay in the takeover");
+  assert.ok(!/amazon/i.test(src.replace(/\/\/.*$/gm, "")), "no Amazon in the takeover");
+  // eBay since 15 Dec (owner): tagged searches only, its own placement, no eBay price claimed.
+  assert.equal(TAKEOVER_STORE, "ebay");
+  assert.equal(TAKEOVER_SETTINGS, "e1", "eBay events read apart from the TCGplayer ones");
+  assert.match(src, /ebaySearchUrl\(t\.name, region, P\)/);
+  assert.match(src, /"ebay-takeover"/);
   assert.match(src, /visitorBusy\(\)/);
   assert.match(src, /REL_SPONSORED/);
   assert.match(src, /ad-pill/);

@@ -35,8 +35,15 @@ export const SHOW = 8;
 /** After a close, staying on the same page this long brings it back once more (at most REOPENS_PER_PAGE extra a page). */
 export const REOPEN_AFTER_MS = 45_000;
 export const REOPENS_PER_PAGE = 1;
-/** The settings version on every event, so the 11 Dec 05:00-08:15 UTC period ("h1") reads apart from this one. */
-export const TAKEOVER_SETTINGS = "h3";
+/** SWAPPED TO EBAY from 15 Dec 2026 ~12:00 UTC (owner, 11:44 UTC: "can we make the tcgplayer pop up ads ebay on dex instead … switch
+ *  immediately I want to do a quick A/B test before they switch off"; MTG Compare's twin goes the other way, to TCGplayer). Same
+ *  sheet, timing, lock and tailored product pick; each tile is a tagged eBay Buy It Now search for that product (placement
+ *  `ebay-takeover`, EPN customid dex-<region>-ebay-takeover-...). No eBay price is claimed (no eBay data in the sheet), no Amazon.
+ *  "tcgplayer" puts the TCGplayer sheet back. */
+export const TAKEOVER_STORE: "tcgplayer" | "ebay" = "ebay";
+/** The settings version on every event, so each period reads apart: "h1" (11 Dec 05:00-08:15 UTC, no suffix), "h2", "h3"
+ *  (TCGplayer, to 15 Dec ~12:00 UTC), "e1" (eBay, from then to the end). */
+export const TAKEOVER_SETTINGS = TAKEOVER_STORE === "ebay" ? "e1" : "h3";
 
 export function takeoverLive(now: number, on = TAKEOVER_ON): boolean {
   return on && now >= TAKEOVER.start && now < TAKEOVER.end;

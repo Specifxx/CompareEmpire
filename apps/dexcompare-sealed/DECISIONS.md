@@ -2788,3 +2788,13 @@ and strip now state the streak check-in the Feb round actually scores (they stil
 our card sites" section from RiftCompare's /api/giveaway/winners: the links to our other sites live only there, nofollow. Winners are
 named only after they claim and say yes.
 The home banner's line names the multipliers (it said +5 a check-in, +25 a friend).
+
+## 2026-12-15: the takeover test swaps to eBay for its last day
+
+Owner, 15 Dec 11:44 UTC: "can we make the tcgplayer pop up ads ebay on dex instead and the MTGcompare ones tcgplayer now? switch
+immediately I want to do a quick A/B test beforee they switch off", then "deploy urgently". `TAKEOVER_STORE = "ebay"` in
+`lib/takeover.ts`: the same sheet, timing, 5 s lock and tailored pick, but every tile and "Shop all" is an EPN-tagged eBay Buy It Now
+search (placement `ebay-takeover`), eBay-blue buttons, no price on the tiles (we hold no eBay listing for them and claim none), no
+Amazon. Events carry ":e1" instead of ":h3", and clicks are buy_click placement `ebay-takeover`, so the eBay day (15 Dec ~12:00 to
+16 Dec 07:00 UTC) reads apart from the TCGplayer days. It is a period comparison, not a randomised split: read clicks per shown and
+earnings per visitor, eBay day against the TCGplayer days, and MTG Compare's mirror swap the other way.

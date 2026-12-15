@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { track } from "@vercel/analytics";
-import { REL_SPONSORED, TCGPLAYER_RETAILER, tcgplayerAffiliateUrl, tcgplayerSearchUrl, type Placement } from "@/lib/affiliate";
+import { REL_SPONSORED, TCGPLAYER_RETAILER, ebayRetailer, ebaySearchUrl, tcgplayerAffiliateUrl, tcgplayerSearchUrl, type Placement } from "@/lib/affiliate";
 import type { TcgplayerTile } from "@/lib/data";
 import { tcgAdPrice, tcgAdConverted } from "@/lib/ad-price";
 import { thumb } from "@/lib/images";
@@ -19,6 +19,7 @@ import {
   REOPEN_AFTER_MS,
   SHOW,
   TAKEOVER_SETTINGS,
+  TAKEOVER_STORE,
   MAX_PER_VISIT,
   closeBucket,
   countTakeoverView,
@@ -35,7 +36,9 @@ import { OutboundLink } from "./OutboundLink";
 import { useSoftRegion } from "./RegionSuggest";
 import { NoPopupsForPremium } from "@/components/premium/NoPopupsForPremium";
 
-const P: Placement = "tcg-takeover";
+/** Since 15 Dec 2026 the sheet can be eBay's (lib/takeover.ts TAKEOVER_STORE): same products, each a tagged eBay search. */
+const EBAY = TAKEOVER_STORE === "ebay";
+const P: Placement = EBAY ? "ebay-takeover" : "tcg-takeover";
 
 let poolPromise: Promise<TcgplayerTile[]> | null = null;
 /** /api/ad-tiles `pool` (CDN-cached six hours), read once per page load. */
@@ -204,7 +207,7 @@ function TcgTakeoverShown() {
     send("click", `${i < 0 ? "all" : i + 1}:${isPhone() ? "phone" : "desktop"}:${TAKEOVER_SETTINGS}`);
   };
   return (
-    <div className="fixed inset-0 z-[80] flex items-stretch justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label="Picked for you on TCGplayer (ad)" data-tcg-takeover>
+    <div className="fixed inset-0 z-[80] flex items-stretch justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={EBAY ? "Picked for you on eBay (ad)" : "Picked for you on TCGplayer (ad)"} data-tcg-takeover>
       <div className="absolute inset-0 bg-black/85 backdrop-blur-[4px]" aria-hidden />
       <div ref={sheet} tabIndex={-1} className="relative flex max-h-[100dvh] w-full max-w-5xl flex-col border-t-[6px] border-t-[#1f6fe5] overflow-y-auto bg-surface outline-none p-4 shadow-lift sm:max-h-[92vh] sm:rounded-2xl sm:border sm:border-line sm:p-6">
         {/* Sticky: the sheet scrolls on a phone, and the Ad label and the ✕ must never scroll out of reach (top = minus the padding). */}
@@ -212,13 +215,24 @@ function TcgTakeoverShown() {
           <div className="min-w-0 flex-1">
             <p className="flex items-center gap-2">
               <span className="ad-pill">Ad</span>
-              <span className="text-lg font-black leading-none tracking-tight" aria-label="TCGplayer">
-                TCG<span className="text-[#1f6fe5]">player</span>
-              </span>
+              {EBAY ? (
+                <span className="text-lg font-black leading-none tracking-tight" aria-label="eBay">
+                  <span className="text-[#e53238]">e</span>
+                  <span className="text-[#0064d2]">b</span>
+                  <span className="text-[#f5af02]">a</span>
+                  <span className="text-[#86b817]">y</span>
+                </span>
+              ) : (
+                <span className="text-lg font-black leading-none tracking-tight" aria-label="TCGplayer">
+                  TCG<span className="text-[#1f6fe5]">player</span>
+                </span>
+              )}
             </p>
             <h2 className="mt-1.5 font-display text-3xl font-black leading-tight text-ink sm:text-4xl">Picked for you</h2>
             <p className="mt-0.5 text-sm text-muted">
-              Sealed Pokémon in stock on TCGplayer today{tcgAdConverted(region, tiles[0]?.fx) ? " · prices ≈ converted from US$" : ""}.
+              {EBAY
+                ? "Sealed Pokémon you might like, Buy It Now on eBay."
+                : `Sealed Pokémon in stock on TCGplayer today${tcgAdConverted(region, tiles[0]?.fx) ? " · prices ≈ converted from US$" : ""}.`}
             </p>
           </div>
           <button
@@ -243,12 +257,12 @@ function TcgTakeoverShown() {
           {tiles.map((t, i) => (
             <div key={t.slug} onClickCapture={() => onPick(i)} onAuxClickCapture={() => onPick(i)}>
               <OutboundLink
-                href={tcgplayerAffiliateUrl(t.url, region, P)}
+                href={EBAY ? ebaySearchUrl(t.name, region, P) : tcgplayerAffiliateUrl(t.url, region, P)}
                 rel={REL_SPONSORED}
-                retailer={TCGPLAYER_RETAILER}
+                retailer={EBAY ? ebayRetailer(region) : TCGPLAYER_RETAILER}
                 placement={P}
-                item={{ product: t.slug, store: "tcgplayer", position: i + 1 }}
-                title={`${t.name} · ${tcgAdPrice(t.priceCents, region, t.fx)}`}
+                item={{ product: t.slug, store: EBAY ? "ebay" : "tcgplayer", position: i + 1 }}
+                title={EBAY ? `${t.name} on eBay` : `${t.name} · ${tcgAdPrice(t.priceCents, region, t.fx)}`}
                 className="group flex h-full flex-col rounded-xl border border-line bg-surface p-2 transition-colors hover:border-[#1f6fe5]"
               >
                 <span className="plate relative block aspect-square w-full overflow-hidden rounded-lg">
@@ -256,23 +270,30 @@ function TcgTakeoverShown() {
                   <img src={thumb(t.imageUrl, 400) ?? t.imageUrl} alt={t.name} loading={i < 4 ? "eager" : "lazy"} decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-contain p-1" />
                 </span>
                 <span className="mt-1.5 line-clamp-2 h-8 text-xs font-semibold leading-4">{t.name}</span>
-                <span className="tabular mt-1 text-lg font-black">{tcgAdPrice(t.priceCents, region, t.fx)}</span>
-                <span className="btn-primary mt-1.5 justify-center px-2 py-2 text-sm font-bold">View on TCGplayer</span>
+                {/* eBay: no price of ours on eBay's tile (no eBay data here); eBay shows its own listings and prices. */}
+                {EBAY ? null : <span className="tabular mt-1 text-lg font-black">{tcgAdPrice(t.priceCents, region, t.fx)}</span>}
+                <span className={`${EBAY ? "btn-ad" : "btn-primary"} mt-1.5 justify-center px-2 py-2 text-sm font-bold`}>{EBAY ? "See deals on eBay" : "View on TCGplayer"}</span>
               </OutboundLink>
             </div>
           ))}
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <span onClickCapture={() => onPick(-1)} onAuxClickCapture={() => onPick(-1)}>
-            <OutboundLink href={tcgplayerSearchUrl("", region, P)} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={P} className="btn-primary px-5 py-2.5 text-base font-bold">
-              Shop all sealed Pokémon on TCGplayer →
+            <OutboundLink
+              href={EBAY ? ebaySearchUrl("", region, P) : tcgplayerSearchUrl("", region, P)}
+              rel={REL_SPONSORED}
+              retailer={EBAY ? ebayRetailer(region) : TCGPLAYER_RETAILER}
+              placement={P}
+              className={`${EBAY ? "btn-ad" : "btn-primary"} px-5 py-2.5 text-base font-bold`}
+            >
+              {EBAY ? "Shop all sealed Pokémon on eBay →" : "Shop all sealed Pokémon on TCGplayer →"}
             </OutboundLink>
           </span>
           <button type="button" onClick={() => close("no-thanks")} disabled={locked} className="text-sm font-semibold text-muted underline-offset-2 enabled:hover:text-ink enabled:hover:underline disabled:cursor-wait">
             {locked ? `Continue to DexCompare in ${left}…` : "No thanks, continue to DexCompare"}
           </button>
         </div>
-        <p className="mt-3 text-[11px] leading-tight text-muted">Paid links: DexCompare may earn a commission from TCGplayer purchases, at no cost to you.</p>
+        <p className="mt-3 text-[11px] leading-tight text-muted">Paid links: DexCompare may earn a commission from {EBAY ? "eBay" : "TCGplayer"} purchases, at no cost to you.</p>
       </div>
     </div>
   );
