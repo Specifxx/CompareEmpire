@@ -11096,5 +11096,16 @@
       "*"
     ],
     "feed": "https://cdn.bangerpack.com/shopping-en.xml"
+  },
+  {
+    "key": "hubpokemon",
+    "name": "Hub Pokémon & Card Shop",
+    "base": "https://hubpokemon.com",
+    "market": "US",
+    "platform": "shopify",
+    "country": "US",
+    "collections": [
+      "*"
+    ]
   }
 ]
