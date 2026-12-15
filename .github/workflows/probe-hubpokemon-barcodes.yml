@@ -1,0 +1,55 @@
+name: probe-hubpokemon-barcodes
+on:
+  push:
+    paths:
+      - ".github/workflows/probe-hubpokemon-barcodes.yml"
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Read every product's barcodes
+        run: |
+          cat > probe.mjs <<'JS'
+          const base = "https://hubpokemon.com";
+          const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+          const ean = (s) => {
+            if (!/^\d{12,13}$/.test(s)) return false;
+            const d = s.split("").map(Number);
+            const check = d.pop();
+            let sum = 0;
+            d.forEach((n, i) => (sum += n * ((s.length === 13 ? (i % 2 ? 3 : 1) : (i % 2 ? 1 : 3)))));
+            return (10 - (sum % 10)) % 10 === check;
+          };
+          const cjk = /[぀-ヿ㐀-鿿가-힯]/;
+          const products = [];
+          for (let page = 1; page < 20; page++) {
+            const r = await fetch(`${base}/products.json?limit=250&page=${page}`, { headers: { "User-Agent": "tcg-probe" } });
+            if (!r.ok) { console.log("list page", page, r.status); break; }
+            const j = await r.json();
+            if (!j.products.length) break;
+            products.push(...j.products);
+          }
+          console.log(`products listed: ${products.length}`);
+          let withValid = 0, withAny = 0, cjkCount = 0, perVariant = 0, validVariant = 0;
+          const rows = [];
+          for (const p of products) {
+            await sleep(1000);
+            const r = await fetch(`${base}/products/${p.handle}.json`, { headers: { "User-Agent": "tcg-probe" } });
+            if (!r.ok) { rows.push([p.handle, "HTTP " + r.status]); continue; }
+            const { product } = await r.json();
+            const bcs = product.variants.map((v) => (v.barcode || "").trim());
+            const valid = bcs.filter(ean);
+            perVariant += bcs.length; validVariant += valid.length;
+            if (bcs.some(Boolean)) withAny++;
+            if (valid.length) withValid++;
+            const isCjk = cjk.test(product.title);
+            if (isCjk) cjkCount++;
+            rows.push([p.handle, `${bcs.length}v`, `barcodes=${bcs.filter(Boolean).length}`, `valid=${valid.length}`, isCjk ? "CJK" : "", product.product_type || "", product.title.slice(0, 70)].join(" | "));
+          }
+          console.log(`products with any barcode: ${withAny}; with a valid EAN/UPC: ${withValid}`);
+          console.log(`variants: ${perVariant}; valid barcodes: ${validVariant}; CJK titles: ${cjkCount}`);
+          rows.forEach((r) => console.log(r));
+          JS
+          node probe.mjs
