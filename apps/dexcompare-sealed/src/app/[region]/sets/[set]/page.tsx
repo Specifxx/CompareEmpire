@@ -107,6 +107,7 @@ export default async function SetPage({ params }: { params: { region: string; se
   // A set with nothing priced is not a page (Bill, 2026-11-30: no set page without prices).
   if (!products.some((p) => p.lowestPriceCents != null)) notFound();
   const pre = isPreorderSet(s.code);
+  const launch = pre || Date.now() < Date.parse(s.releaseDate) + 7 * 86400000;
   const open = products.filter(cardOpen);
   const perPack = cheapestPerPackByType(products);
   const way = cheapestWayIn(products);
@@ -291,7 +292,7 @@ export default async function SetPage({ params }: { params: { region: string; se
         </dl>
       </section>
       <ReleaseWatch key={path} item={{ path, name: s.name, date: s.releaseDate }}
-        launch={pre || Date.now() < Date.parse(s.releaseDate) + 7 * 86400000}
+        launch={launch}
         listings={products.map(p => [p.slug, p.name, cardOpen(p) ? p.lowestPriceCents : null])} />
       <Section id="products" title={`${s.name} sealed products`} kicker={products.length ? `${products.length} listed in ${r.inName}` : undefined} className="mt-10 sm:mt-12">
         {products.length ? (
@@ -341,7 +342,7 @@ export default async function SetPage({ params }: { params: { region: string; se
         </Section>
       )}
 
-      <SetPremiumTip setName={name} setSlug={s.slug} region={r.region} products={products.length} />
+      {!launch && <SetPremiumTip setName={name} setSlug={s.slug} region={r.region} />}
 
       {/* The weekly price-drops email, one field (components/WeeklyDropsBox.tsx, 2026-11-12). */}
       {weeklyBoxLive() && <WeeklyDropsBox site={ALERT_SITE_KEY} region={r.market} siteName="DexCompare" placement="set" className="mt-10 max-w-2xl" buttonClassName="btn-primary" />}

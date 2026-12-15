@@ -38,7 +38,7 @@ export function WatchesView() {
   return (
     <div>
       {watches.length === 0 ? (
-        <p className="text-muted">Nothing followed yet. On any product page, tap &ldquo;Email me when the price drops&rdquo; to follow it: we email you when it drops to your price, or (in the US) once when it comes back in stock after selling out.</p>
+        <p className="text-muted">No individual email alerts yet. On any product page, tap &ldquo;Email me when the price drops&rdquo; to follow it: we email you when it drops to your price, or (in the US) once when it comes back in stock after selling out.</p>
       ) : (
         <ul className="grid gap-3">
           {watches.map((w) => (
