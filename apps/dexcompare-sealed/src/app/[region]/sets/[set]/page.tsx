@@ -1,3 +1,4 @@
+import { ReleaseWatch } from "@/components/premium/ReleaseWatch";
 import { WeeklyDropsBox } from "@/components/WeeklyDropsBox";
 import { weeklyBoxLive } from "@/lib/weekly-box";
 import { ALERT_SITE_KEY } from "@/lib/alert-feed";
@@ -289,6 +290,9 @@ export default async function SetPage({ params }: { params: { region: string; se
           ))}
         </dl>
       </section>
+      <ReleaseWatch key={path} item={{ path, name: s.name, date: s.releaseDate }}
+        launch={pre || Date.now() < Date.parse(s.releaseDate) + 7 * 86400000}
+        listings={products.map(p => [p.slug, p.name, cardOpen(p) ? p.lowestPriceCents : null])} />
       <Section id="products" title={`${s.name} sealed products`} kicker={products.length ? `${products.length} listed in ${r.inName}` : undefined} className="mt-10 sm:mt-12">
         {products.length ? (
           // "In stock only", on by default (components/StockFilter): in stock first; the sold-out ones are in the HTML, hidden until
