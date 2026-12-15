@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-15T12:28:04.459Z",
+ "generatedAt": "2026-12-15T15:48:54.797Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -394,20 +394,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "First Partner Illustration Collection (Series 2)",
-   "url": "https://dexcompare.io/ca/p/first-partner-illustration-collection-series-2-2",
-   "cents": 2295,
-   "currency": "CAD",
-   "store": "Banana Games & Hobby",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 4495,
-   "refLabel": "median store price",
-   "savingPct": 49
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
    "title": "Temporal Forces 3-Pack Blister (Random Promo)",
    "url": "https://dexcompare.io/ca/p/temporal-forces-3-pack-blister-random-promo",
    "cents": 1499,
@@ -445,6 +431,20 @@
    "refCents": 2849,
    "refLabel": "median store price",
    "savingPct": 44
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "First Partner Illustration Collection (Series 2)",
+   "url": "https://dexcompare.io/ca/p/first-partner-illustration-collection-series-2-2",
+   "cents": 2295,
+   "currency": "CAD",
+   "store": "Banana Games & Hobby",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
+   "refCents": 4000,
+   "refLabel": "median store price",
+   "savingPct": 43
   },
   {
    "kind": "deal",
@@ -562,6 +562,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
+   "title": "30th Celebration Booster Pack",
+   "url": "https://dexcompare.io/sg/p/30th-celebration-booster-pack",
+   "cents": 1347,
+   "currency": "SGD",
+   "store": "Sawadeekard",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/696613_in_1000x1000.jpg",
+   "refCents": 2000,
+   "refLabel": "median store price",
+   "savingPct": 33
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "SG",
    "title": "First Partner Illustration Collection (Series 2)",
    "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
    "cents": 3200,
@@ -599,20 +613,6 @@
    "refCents": 22200,
    "refLabel": "median store price",
    "savingPct": 28
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "SG",
-   "title": "Pitch Black Elite Trainer Box",
-   "url": "https://dexcompare.io/sg/p/pitch-black-elite-trainer-box",
-   "cents": 11000,
-   "currency": "SGD",
-   "store": "Cardboard Collectible",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692947_in_1000x1000.jpg",
-   "refCents": 15000,
-   "refLabel": "median store price",
-   "savingPct": 27
   }
  ]
 }
