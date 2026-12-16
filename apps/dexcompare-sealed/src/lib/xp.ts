@@ -68,6 +68,14 @@ export const XP_TESTS: readonly XpTest[] = [
   //    who just lost a drawing wants the product now: does one step less get more of them to a store? Goal: buy clicks per visit.
   //    SEQUENTIAL (TCGEmpire lib/earnings/experiments.ts): daily look from day 3, early call at p < 0.005 with 100+ hits.
   { id: "w1", arms: ["compare", "direct"], start: "2026-12-15T00:00:00Z", end: "2026-12-29T00:00:00Z" },
+  // b1 REVENUE (owner, 2026-12-16: "research and implement more revenue boosting A/B tests"): the quick view's "Cheapest price" box
+  //    says the price and the seller but has no button; the buyer has to find that row in the list below. On: the box carries its own
+  //    "View deal" button to that row's link (placement quickview-best). Off: today's box (the holdout). Over half of all buy clicks
+  //    start in the quick view, a first-screen call to action is the most repeated win in published tests (+25% sales, Conversion
+  //    Rate Experts), and the tile's own "View deals" button won h1 here in three days. Goal: buy clicks per visit that opened a
+  //    quick view with the box; the guard is paid (the button must not take clicks from eBay, TCGplayer and Amazon).
+  //    SEQUENTIAL: daily look from day 3, early call at p < 0.005 with 100+ hits; else p < 0.04 at the end. Same test on MTG Compare.
+  { id: "b1", arms: ["off", "on"], start: "2026-12-17T00:00:00Z", end: "2026-12-31T00:00:00Z" },
 ];
 
 export const XP_BACK_DAYS = 14;

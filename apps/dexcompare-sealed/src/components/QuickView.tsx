@@ -22,6 +22,10 @@ import { AmazonAccessories } from "./AmazonAccessories";
 import { ShareButton } from "./ShareButton";
 import { closeQuickViewUrl, onQuickViewHistory, openQuickViewUrl } from "@/lib/quick-view-url";
 import { AbContext, abSeen, abVisit } from "@/lib/ab-client";
+import { OutboundLink } from "./OutboundLink";
+import { ebayRetailerForHref, REL_SPONSORED } from "@/lib/affiliate";
+import { isCheckoutLink } from "@/lib/checkout-link";
+import { xpArm, xpSeen } from "@/lib/xp";
 
 interface Head {
   api: string;
@@ -311,8 +315,16 @@ function CheapestBox({ got, region }: { got: Data; region: Region }) {
     tcg: tcg && (tcg.open || tcg.stale) && !tcg.search && tcg.comparable !== false ? { cents: tcg.cents, totalCents: null } : null,
     ebay: EBAY_CAN_BE_BEST && bestable && cents != null && item ? { cents, totalCents: ebayDeliveredCents(cents, ebayShipCents(item.ship, item.price.currency)) } : null,
   });
+  // b1 (lib/xp.ts): the box's own buy button. The exposure is a quick view that drew the box, once a visit; the panel exists only in
+  // the browser, so the arm is read here, not drawn by CSS.
+  const drawn = top != null;
+  useEffect(() => {
+    if (drawn) xpSeen("b1");
+  }, [drawn]);
   if (!top) return null;
   const market = REGIONS[region].market;
+  // The link of the row the box names: the row's own href, rel and retailer, so the click is tagged and counted exactly like that row's.
+  const link = top === "ebay" ? { href: item!.href, rel: REL_SPONSORED, retailer: ebayRetailerForHref(item!.href, region) } : top === "tcg" ? { href: tcg!.href, rel: tcg!.rel, retailer: tcg!.retailer } : { href: store!.href, rel: store!.rel, retailer: store!.retailer };
   const price = top === "ebay" ? money(cents!, market) : top === "tcg" ? tcg!.price : store!.price;
   const name = top === "ebay" ? "eBay" : top === "tcg" ? "TCGplayer" : store!.name;
   const ship = item && top === "ebay" ? shipLabel(item.ship) : null;
@@ -336,6 +348,13 @@ function CheapestBox({ got, region }: { got: Data; region: Region }) {
         </p>
       )}
       {top === "tcg" && <p className="mt-0.5 text-xs text-muted">Shipping at checkout</p>}
+      {/* b1: the winning words of the quick view's button test ("View deal", 3 Dec); an eBay or TCGplayer link is marked Ad as its row is. */}
+      {xpArm("b1") === "on" && (
+        <OutboundLink href={link.href} rel={link.rel} retailer={link.retailer} placement="quickview-best" className="btn-primary mt-3 flex min-h-12 w-full justify-center px-6 py-3 text-base">
+          {isCheckoutLink(link.href) ? "Go to checkout" : "View deal"} <span aria-hidden="true">↗</span>
+          <span className="sr-only"> at {name}{top === "store" ? "" : " (ad)"}</span>
+        </OutboundLink>
+      )}
     </div>
   );
 }

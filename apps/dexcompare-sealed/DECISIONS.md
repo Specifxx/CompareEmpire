@@ -2808,3 +2808,13 @@ visitor for that one product, the case the owner accepted for the Amazon row on 
 (o), products closely associated with the page); uninvited pop-ups, strips and the phone dock still never carry Amazon. The quick
 view has its own placement and sub-tag so its clicks read apart from the product page's. Read the placement's clicks 23 Dec and
 30 Dec; remove it if under 20 clicks a week.
+
+## 2026-12-16: A/B b1: a buy button in the quick view's "Cheapest price" box
+
+Owner, 16 Dec: "research and implement more revenue boosting A/B tests". The quick view's "Cheapest price" box names the price and the
+seller but has no button: the buyer must find that row in the list below. Over half of all buy clicks start in the quick view, and the
+tile's "View deals" button (h1) won in three days. Published tests agree a first-screen or sticky call to action is the most repeatable
+win (Conversion Rate Experts: +25% sales from a sticky phone button; Convertica: +35% sales per visitor from a top-picks table with a
+button each). b1 (lib/xp.ts, 17 to 30 Dec, sequential): on = the box carries a "View deal" button to the link of the row it names (the
+store's, TCGplayer's or the eBay listing's; placement `quickview-best`), off = today's box. Exposure: a quick view that drew the box.
+Goal buy per visit; guard paid: if paid clicks per visit fall the button does not ship even if buy wins. Same test on MTG Compare.
