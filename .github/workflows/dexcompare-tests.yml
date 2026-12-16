@@ -1,0 +1,31 @@
+# DexCompare tests on every pull request that touches the app (weekly usage thread, 16 Dec 2026). The app had no test CI, so four
+# tests failed on main for days unseen (fixed in #596). Pull requests only: data commits land on main many times a day.
+name: DexCompare tests
+on:
+  pull_request:
+    paths:
+      - "apps/dexcompare-sealed/**"
+      - ".github/workflows/dexcompare-tests.yml"
+permissions:
+  contents: read
+concurrency:
+  group: dex-tests-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/dexcompare-sealed
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: apps/dexcompare-sealed/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npx prisma generate
+      - run: npm run typecheck
+      - run: npm test
