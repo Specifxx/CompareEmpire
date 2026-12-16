@@ -12,6 +12,7 @@ import {
   dealsAnchor,
   hubTitle,
   nextSet,
+  releaseYears,
   prevNextSet,
   releaseChip,
   releasesTitle,
@@ -167,7 +168,7 @@ test("the other hub titles: sets in order, release dates (the render's year) and
   for (const r of REGION_LIST) for (const t of [setsIndexTitle(r), releasesTitle(r, 2026), storesTitle(r, 82)]) assertTitleRule(t, r.region);
   // Job D 2026-11-29: while a set is still to come, the releases title states its date (and tags the region when it fits).
   const ff = { name: "Flowing Fists", releaseDate: "2027-02-06" };
-  assert.equal(renderedTitle(releasesTitle(REGIONS.nz, 2026, ff)), "Pokémon TCG release dates 2026: Flowing Fists out 6 Feb 2027 (NZ)");
+  assert.equal(renderedTitle(releasesTitle(REGIONS.nz, 2026, ff)), "Pokémon TCG release dates 2026–2027: Flowing Fists out 6 Feb (NZ)");
   for (const r of REGION_LIST) assertTitleRule(releasesTitle(r, 2026, ff), r.region);
   assert.equal(titleText(releasesTitle(REGIONS.us, 2026, { name: "Pokémon Ascended Heroes Extra Long", releaseDate: "2027-02-06" })).includes("(US)"), false);
 });
@@ -459,4 +460,11 @@ test("the hub pages use the hub copy and the capped reads", () => {
     assert.match(src(p), /export const dynamic = "force-dynamic";/, p); // CDN-cached, not ISR (tests/cache-ttl.test.ts)
     assert.doesNotMatch(src(p), /searchParams|headers\(\)|cookies\(\)|unstable_cache/, p);
   }
+});
+
+test("calendar spans New Year until January and keeps the archive year when nothing is scheduled", () => {
+  const next = { releaseDate: "2027-02-06" };
+  assert.equal(releaseYears(2026, next), "2026–2027");
+  assert.equal(releaseYears(2027, next), "2027");
+  assert.equal(releaseYears(2027, null), "2027");
 });

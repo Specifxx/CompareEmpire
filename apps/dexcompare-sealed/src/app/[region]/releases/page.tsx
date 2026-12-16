@@ -13,7 +13,7 @@ import { Empty } from "@/components/Section";
 import { FamilyCluster } from "@/components/FamilyCluster";
 import { calendarProducts, CALENDAR_TYPES } from "@/lib/data";
 import { money, plural, relativeDay } from "@/lib/format";
-import { isoDay, nextSet, releasesTitle, setsOfYear, shortDate, titleText } from "@/lib/hub-copy";
+import { isoDay, nextSet, releaseYears, releasesTitle, setsOfYear, shortDate, titleText } from "@/lib/hub-copy";
 import { setCountsGrouped, type SetCount } from "@/lib/hub-data";
 import { formatRelease, isPreorderSet } from "@/lib/release";
 import { jsonLd, pageMeta, regionAlternates, withPokemon } from "@/lib/seo";
@@ -33,15 +33,17 @@ const RECENT_DAYS = 120;
 export function generateMetadata({ params }: { params: { region: string } }): Metadata {
   const r = regionOrNotFound(params.region);
   // The year is the render's: the page re-renders at least daily (its CDN copy lasts a day), so it rolls over on its own on 1 January.
-  const year = new Date().getUTCFullYear();
-  const next = nextSet();
+  const now = new Date();
+  const year = now.getUTCFullYear();
+  const next = nextSet(now);
+  const years = releaseYears(year, next);
+  const intro = `Pokémon TCG release dates ${years} in ${r.inName}.`;
+  const summary = `${intro} ${next ? `${withPokemon(next.name)} is next on ${shortDate(next.releaseDate)}. ` : ""}Compare local prices, stock and pre-orders.`;
   const title = releasesTitle(r, year, next);
   return {
     ...pageMeta({
       title: titleText(title),
-      description: `Every Pokémon TCG set releasing in ${year}, with English release dates${
-        next ? `: ${withPokemon(next.name)} is next, out ${shortDate(next.releaseDate)}` : ""
-      }. What ${r.adjective} stores have in stock or open for pre-order today.`,
+      description: summary.length <= 160 ? summary : `${intro} Compare local prices, stock and pre-orders.`,
       path: `/${r.region}/releases`,
       alternates: regionAlternates(r.region, "/releases"),
     }),
@@ -74,7 +76,7 @@ export default async function ReleasesPage({ params }: { params: { region: strin
   const ld = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: `Pokémon TCG release dates ${year} (${r.name})`,
+    name: `Pokémon TCG release dates ${releaseYears(year, next)} (${r.name})`,
     itemListElement: listed.map((s, i) => ({
       "@type": "ListItem",
       position: i + 1,
@@ -151,7 +153,7 @@ export default async function ReleasesPage({ params }: { params: { region: strin
   return (
     <div className="page py-8">
       <Breadcrumbs items={[{ href: `/${r.region}`, label: r.name }, { label: "Releases" }]} />
-      <h1 className="ph-h1">Pokémon TCG release dates {year}</h1>
+      <h1 className="ph-h1">Pokémon TCG release dates {releaseYears(year, next)}</h1>
       <p className="ph-lede">
         {/* One text node, so nothing in it moves when the web font arrives. */}
         {`The release calendar for ${r.inName}: upcoming sets and the ones out in the last ${RECENT_DAYS} days, with what ${r.adjective} stores have in stock or open for pre-order today, then every set of ${year} and ${year - 1}. Dates are the English-language release dates; stores may ship pre-orders a few days either side.`}
