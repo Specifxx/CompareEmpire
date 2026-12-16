@@ -34,6 +34,7 @@ import { cheapestWayIn, prevNextSet, releaseChip, setDescription, setFacts, setH
 import { SetPremiumTip } from "@/components/premium/SetPremiumTip";
 import { relatedSets, seriesHref, setFaq, setGuide } from "@/lib/set-guide";
 import { thumb } from "@/lib/images";
+import { setSpreadRows } from "@/lib/set-spread";
 import { cheapestPerPackByType, type PerPackPick } from "@/lib/per-pack";
 import { isPreorderSet } from "@/lib/release";
 import { preorderPath } from "@/lib/preorder-guides";
@@ -99,6 +100,7 @@ export default async function SetPage({ params }: { params: { region: string; se
   const launch = pre || Date.now() < Date.parse(s.releaseDate) + 7 * 86400000;
   const open = products.filter(cardOpen);
   const perPack = cheapestPerPackByType(products);
+  const spread = setSpreadRows(products);
   const way = cheapestWayIn(products);
   const headline = headlineProduct(products);
   // The set's price alert (lib/set-alert.ts): its booster box, else ETB, else bundle, by id for RiftCompare's alert service.
@@ -326,6 +328,37 @@ export default async function SetPage({ params }: { params: { region: string; se
             The lowest {pre ? "pre-order" : "in-stock"} price of each product type in {r.inName}, divided by the booster packs it holds. Extras (promos, sleeves, dice)
             aren&rsquo;t priced in.
           </p>
+        </Section>
+      )}
+
+      {spread.length > 0 && (
+        <Section id="spread" title={`How much ${r.adjective} stores differ on ${s.name}`} kicker="Cheapest listing vs the typical store">
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-left text-muted">
+                  <th className="py-2 pr-3 font-semibold">Product</th>
+                  <th className="px-3 py-2 text-right font-semibold">Cheapest</th>
+                  <th className="px-3 py-2 text-right font-semibold">Typical store</th>
+                  <th className="py-2 pl-3 text-right font-semibold">Difference</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {spread.map((x) => (
+                  <tr key={x.p.slug}>
+                    <td className="py-2.5 pr-3">
+                      <Link href={`/${r.region}/p/${x.p.slug}`} prefetch={false} className="font-semibold text-ink hover:underline">{x.p.name}</Link>
+                      <span className="block text-xs text-muted">{x.p.inStockStores} stores in stock</span>
+                    </td>
+                    <td className="tabular px-3 py-2.5 text-right font-bold text-open">{money(x.lowest, r.market)}</td>
+                    <td className="tabular px-3 py-2.5 text-right">{money(x.median, r.market)}</td>
+                    <td className="tabular py-2.5 pl-3 text-right">{money(x.saveCents, r.market)} ({x.savePct}%) less</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-xs text-muted">The typical store is the median price of the {r.adjective} stores with the product in stock today. Postage not included.</p>
         </Section>
       )}
 
