@@ -13,11 +13,12 @@ g.window = {
   sessionStorage: { getItem: (k: string) => session.get(k) ?? null, setItem: (k: string, v: string) => void session.set(k, v) },
 };
 
-test("every test has two arms, a new id, a start before its end, and runs 14 days at most", async () => {
+test("every test has two or three arms, a new id, a start before its end, and runs 14 days at most", async () => {
   const { XP_TESTS } = await import("../src/lib/xp");
   const ids = new Set<string>();
   for (const t of XP_TESTS) {
-    assert.equal(t.arms.length, 2);
+    assert.ok(t.arms.length === 2 || t.arms.length === 3, `${t.id}: ${t.arms.length} arms`);
+    assert.equal(new Set(t.arms).size, t.arms.length);
     assert.ok(!ids.has(t.id), `duplicate id ${t.id}`);
     ids.add(t.id);
     const days = (Date.parse(t.end) - Date.parse(t.start)) / 864e5;
@@ -138,4 +139,32 @@ test("h1 won and shipped (11 Dec 2026): every in-stock tile carries View deals, 
   const page = readFileSync(new URL("../src/app/[region]/p/[slug]/page.tsx", import.meta.url), "utf8");
   assert.match(page, /<XpShow id="s1" arm="on">\s*<EbaySoldLink/);
   assert.match(page, /<XpSeen id="s1" \/>/);
+});
+
+test("a three-arm test (A/B/C) is a fair three-way draw, sticky, and draws only the visitor's arm", async () => {
+  const { XP_BOOT_SCRIPT, XP_TESTS, xpCss } = await import("../src/lib/xp");
+  const t = XP_TESTS.find((x) => x.arms.length === 3);
+  assert.ok(t, "no three-arm test in the list");
+  const inside = Date.parse(t.start) + 3600e3;
+  const got: Record<string, number> = {};
+  for (let i = 0; i < 3000; i++) {
+    const ls = new Map<string, string>();
+    const styles: string[] = [];
+    const ctx = {
+      Date: { now: () => inside },
+      Math,
+      localStorage: { getItem: (k: string) => ls.get(k) ?? null, setItem: (k: string, v: string) => void ls.set(k, v) },
+      document: { createElement: () => ({ setAttribute() {}, textContent: "" }), head: { appendChild: (s: { textContent: string }) => styles.push(s.textContent) } },
+    };
+    runInNewContext(XP_BOOT_SCRIPT, ctx);
+    const arm = ls.get(`xp-${t.id}`) as string;
+    assert.ok(t.arms.includes(arm));
+    got[arm] = (got[arm] ?? 0) + 1;
+    const css = styles.join("");
+    for (const a of t.arms) assert.ok(css.includes(`[data-xps="${t.id}-${a}"]{display:${a === arm ? "contents" : "none"}!important}`));
+    runInNewContext(XP_BOOT_SCRIPT, ctx);
+    assert.equal(ls.get(`xp-${t.id}`), arm);
+  }
+  for (const a of t.arms) assert.ok(got[a] > 880 && got[a] < 1120, `split ${a} ${got[a]}/3000`);
+  assert.ok(xpCss({ [t.id]: t.arms[2] }).includes(`[data-xps="${t.id}-${t.arms[2]}"]{display:contents!important}`));
 });

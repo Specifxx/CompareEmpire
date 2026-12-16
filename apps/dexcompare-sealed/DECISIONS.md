@@ -2823,3 +2823,20 @@ a short, US-night-only period. The pop-up comes back with the same rules (every 
 16 Dec to 16 Jan 2027. Until the eBay arm's EPN earnings land (17-18 Dec), each browser is dealt TCGplayer or eBay at random and keeps
 it (`TAKEOVER_STORE = "split"`, localStorage `tko-arm`): events read "h4" (TCGplayer) and "e2" (eBay), so the lead is chosen from a
 fair split, then `TAKEOVER_STORE` is set to the winner. `CORE_QUIET` now stops the takeover too, so the core-update switch is one flip.
+## 2026-12-16: k1, the first A/B/C test: a buy button in the quick view's cheapest-price box
+
+Owner, 16 Dec: "use fable to research and implement more revenue boosting A/B tests" and "A/B/C tests could work as well with C
+being a control". The test kit takes three arms now (`XpTest.arms` is a list; the boot script draws one of N fairly and hides the
+others; `tests/xp.test.ts` pins a fair, sticky three-way draw). k1, 18 to 31 Dec, here and on MTG Compare, read pooled: the quick
+view's "Cheapest price" box names a price and a store with no button, although over half of all buy clicks start in that panel.
+Arm `off` is today's box; `go` adds one large "View deal at <store>" button to that same offer (the row's own tagged link, through
+/go); `duo` adds the button and, under it, TCGplayer (its price, or its search) and eBay (its listing's price, or its search) as two
+soft buttons after an Ad label. The box still names the same winner the table crowns (pickBestPrice); the paid pair is never called
+cheaper and sits under the cheapest. Why these: a top-pick box with its own button raised sales per visitor 35% on an affiliate
+comparison page (Convertica, 11 weeks, 97%), a sticky or hero call to action 8 to 25% (Conversion Rate Experts), and h1's visible
+tile button won here on 11 Dec. Not on a pre-order (no box there). Exposure is a quick view that drew the box. Reads (RiftCompare
+`lib/earnings/experiments.ts`, sequential): `k1-go` on buy, `k1-duo` on paid with buy as the guard, each against `off` alone at half
+the usual p bounds because there are two comparisons. `qv_hero` {k: "<arm>:<main|tcg|ebay>"} counts the box's own clicks; the
+links keep the quick view's placements (`quickview-table`, `listings-best-price`), so no new sub-id. Checked in a browser in all
+three arms on a phone and a desktop: the seen, buy, paid, tcg and ebay stages and `qv_hero` all fire. The winner ships as an
+ordinary change; if neither wins the box stays as it is.
