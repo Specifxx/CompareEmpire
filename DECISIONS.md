@@ -876,3 +876,17 @@ now shows three of the visitor's region's most popular in-stock boxes (`/api/pic
 the product id) with the product page's own one-tap alert (10% under today's lowest). RiftCompare counts a sister alert as a watch for
 the free bonus from the February rounds (TCGEmpire, same day). Nothing opens by itself; events `giveaway_watch` {k: shown|set|error}.
 Read: share of February entrants holding a watch, and their 7-day return, in TCGEmpire's `retention-census` (giveaway.* lines).
+
+## 2026-12-16: DexCompare "Split this with friends" card (test x1, 17-31 Dec)
+
+Owner, 16 Dec: "think of new ideas to draw customers in and retain customers and recommend our compare sites to a friend". The share
+button sends almost nobody: across every site, shared links brought 7 to 26 visits a week in the four weeks to 14 Dec (growth report),
+because people do not forward a price comparison. They do forward a plan: collectors split boxes and cases with friends, and a split is
+arranged in a group chat. Under the price table of a product with a fixed pack count of 6 or more (`lib/packs.ts`: bundles, ETBs, boxes,
+cases), a card picks a group size (2-8) and shows each person's share of the cheapest in-stock STORE price (never a marketplace row,
+never converted, rounded up so the shares cover it, "before postage") and their packs, with any left over to roll for; one button sends
+the plan with a link to the product page. The group size rides in the link's `#split=N` hash, so the CDN's one copy serves every friend
+and no function runs; nothing is stored. A friend's link opens the card (scrolled into view once) in either arm.
+It is the test kit's x1 (off/on, sequential, goal buy clicks as the guard: the card must not cost a buy). The word-of-mouth result is
+`split` {k: size|share|arrive} and `share_visit` {medium: split}. Ship to everyone if it does not cost buy clicks and starts 20+
+shares in the two weeks; else remove. Same lib on MTG Compare and TCG Prices (`lib/box-split.ts`).
