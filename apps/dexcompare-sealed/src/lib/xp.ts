@@ -68,6 +68,12 @@ export const XP_TESTS: readonly XpTest[] = [
   //    who just lost a drawing wants the product now: does one step less get more of them to a store? Goal: buy clicks per visit.
   //    SEQUENTIAL (TCGEmpire lib/earnings/experiments.ts): daily look from day 3, early call at p < 0.005 with 100+ hits.
   { id: "w1", arms: ["compare", "direct"], start: "2026-12-15T00:00:00Z", end: "2026-12-29T00:00:00Z" },
+  // x1 GROWTH / WORD OF MOUTH (owner, 2026-12-16: "draw customers in … recommend our compare sites to a friend"): under the price
+  //    table of a product with a fixed pack count of 6+, "Split this with friends" (on): pick a group size, see each person's share of
+  //    the cheapest in-stock store price and their packs, send the plan to the group chat (components/BoxSplit.tsx, lib/box-split.ts).
+  //    Against none (off). Goal: buy clicks per visit (the guard: the card must not cost buy clicks). The word-of-mouth result is read
+  //    from `split` {k: share|arrive} and share_visit {medium: split}, which only the on arm can start. SEQUENTIAL.
+  { id: "x1", arms: ["off", "on"], start: "2026-12-17T00:00:00Z", end: "2026-12-31T00:00:00Z" },
   // k1 REVENUE + GROWTH, the first A/B/C test (owner, 2026-12-16: "research and implement more revenue boosting A/B tests ... A/B/C
   //    tests could work as well with C being a control"). The quick view is where over half of all buy clicks start, and its
   //    "Cheapest price" box at the top names a price and a store with NO button: the visitor has to find that store's row below the ad

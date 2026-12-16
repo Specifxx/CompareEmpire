@@ -2799,6 +2799,12 @@ Amazon. Events carry ":e1" instead of ":h3", and clicks are buy_click placement 
 16 Dec 07:00 UTC) reads apart from the TCGplayer days. It is a period comparison, not a randomised split: read clicks per shown and
 earnings per visitor, eBay day against the TCGplayer days, and MTG Compare's mirror swap the other way.
 
+## 2026-12-16: The "Japanese edition" rows are removed (test failed)
+
+The 2 to 16 Dec test (entry 2026-12-02) passed at 150 taps. The rows were on all 14 set pages (checked live on Prismatic
+Evolutions) and Vercel Analytics recorded no `ja_edition` tap in two weeks; those 14 sets drew about 250 set-page visitors in
+that time, while the busy sets (30th Celebration, Delta Reign) have no Japanese twin. Shoppers on an English set page are not
+after the Japanese box, so the row, `lib/japanese-twins.ts` and its test are gone. The Japanese section itself stays.
 ## 2026-12-16: Amazon card-care picks in the quick view
 
 Owner, 16 Dec: "we need some more amazon links on riftcompare quickviews and our other sites". The card-care picks (sleeves,
@@ -2809,6 +2815,14 @@ visitor for that one product, the case the owner accepted for the Amazon row on 
 view has its own placement and sub-tag so its clicks read apart from the product page's. Read the placement's clicks 23 Dec and
 30 Dec; remove it if under 20 clicks a week.
 
+## 2026-12-16: The takeover stays on, as a randomised TCGplayer/eBay split, to 16 Jan 2027
+
+Owner, 16 Dec 07:39 UTC ("action all of your recommendations … deploy it urgently"), after the 11-16 Dec read: Dex tagged earnings
+A$37.3/day against 19.2 before (Rift +35% the same days), phones up, Google flat; TCGplayer tiles 7.8% clicks per show, eBay 9.4% on
+a short, US-night-only period. The pop-up comes back with the same rules (every page, 5 s lock, Premium never, the app never) from
+16 Dec to 16 Jan 2027. Until the eBay arm's EPN earnings land (17-18 Dec), each browser is dealt TCGplayer or eBay at random and keeps
+it (`TAKEOVER_STORE = "split"`, localStorage `tko-arm`): events read "h4" (TCGplayer) and "e2" (eBay), so the lead is chosen from a
+fair split, then `TAKEOVER_STORE` is set to the winner. `CORE_QUIET` now stops the takeover too, so the core-update switch is one flip.
 ## 2026-12-16: k1, the first A/B/C test: a buy button in the quick view's cheapest-price box
 
 Owner, 16 Dec: "use fable to research and implement more revenue boosting A/B tests" and "A/B/C tests could work as well with C
