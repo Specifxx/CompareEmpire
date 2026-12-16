@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-16T10:03:40.569Z",
+ "generatedAt": "2026-12-16T14:40:29.419Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -268,15 +268,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Ascended Heroes - Tech Sticker Collection - Charmander",
-   "url": "https://dexcompare.io/us/p/ascended-heroes-tech-sticker-collection-charmander",
-   "cents": 2999,
+   "title": "Mega Dream ex Japanese Booster Pack (M2a)",
+   "url": "https://dexcompare.io/us/p/mega-dream-ex-m2a-japanese-booster-pack",
+   "cents": 899,
    "currency": "USD",
-   "store": "Red Fox Gaming",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/666908_in_1000x1000.jpg",
-   "refCents": 4500,
+   "store": "Burbank Sportscards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/666255_in_1000x1000.jpg",
+   "refCents": 1299,
    "refLabel": "median store price",
-   "savingPct": 33
+   "savingPct": 31
   },
   {
    "kind": "deal",
