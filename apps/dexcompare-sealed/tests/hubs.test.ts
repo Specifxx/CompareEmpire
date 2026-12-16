@@ -24,6 +24,7 @@ import {
   setsIndexTitle,
   setsOfYear,
   setTitle,
+  pricedSetTitle,
   shortDate,
   storeIndexable,
   storesTitle,
@@ -438,7 +439,7 @@ test("AddToCalendar: a real button the server renders at its final size, named f
 test("the hub pages use the hub copy and the capped reads", () => {
   const src = (p: string) => readFileSync(new URL(`../src/app/[region]/${p}`, import.meta.url), "utf8");
   const setPage = src("sets/[set]/page.tsx");
-  assert.match(setPage, /setTitle\(s, r\)/);
+  assert.match(setPage, /pricedSetTitle\(s, r, products\)/);
   assert.match(setPage, /setDescription\(s, r, products\)/);
   assert.doesNotMatch(setPage, /image: s\.logo/, "the default share card, not the set's logo");
   assert.match(setPage, /tiles="set"/);
@@ -467,4 +468,13 @@ test("calendar spans New Year until January and keeps the archive year when noth
   assert.equal(releaseYears(2026, next), "2026–2027");
   assert.equal(releaseYears(2027, next), "2027");
   assert.equal(releaseYears(2027, null), "2027");
+});
+
+test("local titles lead with an available format and omit unavailable box prices", () => {
+  const gone = card("gone", "Booster Box", 29900, "rsv10pt5", false);
+  const etb = card("open", "Elite Trainer Box", 13500, "rsv10pt5");
+  const title = (ps: typeof etb[]) => renderedTitle(pricedSetTitle(set("white-flare"), REGIONS.us, ps, TODAY));
+  assert.match(title([gone, etb]), /ETB from \$135/);
+  assert.doesNotMatch(title([gone]), /from|booster box/i);
+  assert.match(renderedTitle(pricedSetTitle(set("delta-reign"), REGIONS.us, [etb], TODAY)), /pre-order/);
 });

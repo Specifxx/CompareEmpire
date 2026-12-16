@@ -136,6 +136,18 @@ export function headlineProduct(products: ProductCardData[]): ProductCardData | 
 
 const typeWord = (label: string) => ({ "Booster Box": "booster box", "Elite Trainer Box": "ETB", "Booster Bundle": "booster bundle" })[label] ?? label.toLowerCase();
 
+/** Use only a priced local format for the release's search title. */
+export function pricedSetTitle(set: PokemonSet, r: Pick<RegionInfo, "inName" | "market">, products: ProductCardData[], now = new Date()): HubTitle {
+  if (isPreorderSet(set.code, now)) return setTitle(set, r, now);
+  const head = headlineProduct(products);
+  const name = withPokemon(set.name);
+  const base = `${name} prices in ${r.inName}`;
+  if (!head || !head.lowestPriceCents) return fitTitle60([base, `${name} prices`, name]);
+  const offer = `${typeWord(head.productType)} from ${money(head.lowestPriceCents, r.market)}`;
+  return fitTitle60([`${name}: ${offer} in ${r.inName}`, `${name}: ${offer}`, base, `${name} prices`, name]);
+}
+
+
 /**
  * The meta description, under SET_DESCRIPTION_MAX: the cheapest price of the set's headline product, how many are in stock, and the
  * release date, from the products loaded only. Pieces drop from the end until it fits.

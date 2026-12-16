@@ -30,7 +30,7 @@ import { HubFaqSection, HubSummaryText } from "@/components/HubSummary";
 import { Fold, Folds } from "@/components/Fold";
 import { hubSummary } from "@/lib/hub-summary";
 import { storesInMarket } from "@/lib/stores";
-import { cheapestWayIn, prevNextSet, releaseChip, setDescription, setFacts, setH1, setIntro, setTitle, shortDate, titleText } from "@/lib/hub-copy";
+import { cheapestWayIn, prevNextSet, releaseChip, setDescription, setFacts, setH1, setIntro, pricedSetTitle, headlineProduct, shortDate, titleText } from "@/lib/hub-copy";
 import { SetPremiumTip } from "@/components/premium/SetPremiumTip";
 import { relatedSets, seriesHref, setFaq, setGuide } from "@/lib/set-guide";
 import { thumb } from "@/lib/images";
@@ -74,7 +74,7 @@ export async function generateMetadata({ params }: { params: { region: string; s
   const regions = indexed ? indexedMarkets.map(regionOfMarket).filter((x): x is RegionInfo => !!x) : [];
   // The title follows the release state (pre-order wording and the date until the set is out; never "booster box" for a set sold
   // without one), and the description is built from the products loaded above. No image: the site's share card (pageMeta's default).
-  const title = setTitle(s, r);
+  const title = pricedSetTitle(s, r, products);
   return {
     ...pageMeta({
       title: titleText(title),
@@ -100,6 +100,7 @@ export default async function SetPage({ params }: { params: { region: string; se
   const open = products.filter(cardOpen);
   const perPack = cheapestPerPackByType(products);
   const way = cheapestWayIn(products);
+  const headline = headlineProduct(products);
   // The set's price alert (lib/set-alert.ts): its booster box, else ETB, else bundle, by id for RiftCompare's alert service.
   const watch = setAlertPick(products);
   const watchId = watch ? await productIdBySlug(watch.slug).catch(() => null) : null;
@@ -183,6 +184,14 @@ export default async function SetPage({ params }: { params: { region: string; se
         </div>
         {/* Phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10: ads "should appear without having to scroll"). */}
         <InlineAds region={r.region} tiles={tcgTiles} className="mt-4" at="top" />
+        {headline && headline.lowestPriceCents != null && headline.slug !== way?.p.slug && (
+          <Link prefetch={false} href={`/${r.region}/p/${headline.slug}`}
+            className="mt-3 inline-flex min-h-11 flex-wrap items-center gap-x-2 rounded-lg text-sm font-semibold text-ink hover:underline">
+            <span>{headline.name}</span>
+            <span className="tabular text-open">{pre ? "Pre-order from" : "From"} {money(headline.lowestPriceCents, r.market)}</span>
+            <span>Compare stores →</span>
+          </Link>
+        )}
         {(way || pre || us) && (
           // Two fixed columns from sm (the cheapest pack; then the calendar and the labelled TCGplayer link stacked), so no line
           // wraps differently when the web font arrives and nothing below moves.
