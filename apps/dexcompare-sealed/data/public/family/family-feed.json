@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-16T07:57:15.225Z",
+ "generatedAt": "2026-12-16T10:03:40.569Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -156,6 +156,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
+   "title": "Ascended Heroes - Focused Fighters Premium Collection",
+   "url": "https://dexcompare.io/nz/p/ascended-heroes-focused-fighters-premium-collection",
+   "cents": 22500,
+   "currency": "NZD",
+   "store": "Animal Kingdoms",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/706959_in_1000x1000.jpg",
+   "refCents": 26999,
+   "refLabel": "median store price",
+   "savingPct": 17
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "NZ",
    "title": "Perfect Order Booster Box",
    "url": "https://dexcompare.io/nz/p/perfect-order-booster-box",
    "cents": 30000,
@@ -177,20 +191,6 @@
    "store": "Card Collective NZ",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/692944_in_1000x1000.jpg",
    "refCents": 1099,
-   "refLabel": "median store price",
-   "savingPct": 14
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "NZ",
-   "title": "Pitch Black Booster Box",
-   "url": "https://dexcompare.io/nz/p/pitch-black-booster-box",
-   "cents": 31000,
-   "currency": "NZD",
-   "store": "Game Corner",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692939_in_1000x1000.jpg",
-   "refCents": 36000,
    "refLabel": "median store price",
    "savingPct": 14
   },
@@ -240,20 +240,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "First Partner Illustration Collection (Series 3)",
-   "url": "https://dexcompare.io/us/p/first-partner-illustration-collection-series-3",
-   "cents": 1495,
-   "currency": "USD",
-   "store": "Galactic Toys & Collectibles",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/695400_in_1000x1000.jpg",
-   "refCents": 2752,
-   "refLabel": "median store price",
-   "savingPct": 46
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Mega Forces Tin",
    "url": "https://dexcompare.io/us/p/mega-forces-tin",
    "cents": 1499,
@@ -268,15 +254,29 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Mega Dream ex Japanese Booster Pack (M2a)",
-   "url": "https://dexcompare.io/us/p/mega-dream-ex-m2a-japanese-booster-pack",
-   "cents": 899,
+   "title": "Shiny Treasure ex Japanese Booster Pack (SV4a)",
+   "url": "https://dexcompare.io/us/p/shiny-treasure-ex-sv4a-japanese-booster-pack",
+   "cents": 1300,
    "currency": "USD",
-   "store": "Burbank Sportscards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/666255_in_1000x1000.jpg",
-   "refCents": 1299,
+   "store": "Lucky Hits Inc",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565233_in_1000x1000.jpg",
+   "refCents": 2100,
    "refLabel": "median store price",
-   "savingPct": 31
+   "savingPct": 38
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Ascended Heroes - Tech Sticker Collection - Charmander",
+   "url": "https://dexcompare.io/us/p/ascended-heroes-tech-sticker-collection-charmander",
+   "cents": 2999,
+   "currency": "USD",
+   "store": "Red Fox Gaming",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/666908_in_1000x1000.jpg",
+   "refCents": 4500,
+   "refLabel": "median store price",
+   "savingPct": 33
   },
   {
    "kind": "deal",
@@ -590,20 +590,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
-   "title": "First Partner Illustration Collection (Series 2)",
-   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
-   "cents": 3250,
-   "currency": "SGD",
-   "store": "TEFUDA",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 4500,
-   "refLabel": "median store price",
-   "savingPct": 28
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "SG",
    "title": "Inferno X Japanese Booster Box (M2)",
    "url": "https://dexcompare.io/sg/p/inferno-x-m2-japanese-booster-box",
    "cents": 16000,
@@ -613,6 +599,20 @@
    "refCents": 22200,
    "refLabel": "median store price",
    "savingPct": 28
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "SG",
+   "title": "First Partner Illustration Collection (Series 2)",
+   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
+   "cents": 3300,
+   "currency": "SGD",
+   "store": "TEFUDA",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
+   "refCents": 4500,
+   "refLabel": "median store price",
+   "savingPct": 27
   }
  ]
 }
