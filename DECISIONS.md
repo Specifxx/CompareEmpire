@@ -867,3 +867,12 @@ old, went red and started the import itself; that run spent 720 calls on the 4,8
 at 21:21. The sealed import never failed. To stop a bad workflow file merging again, `check-workflows.yml` runs
 `scripts/check-workflows.py` (every workflow must be valid YAML with no repeated key and a `jobs:` block) on any PR or push
 that touches `.github/workflows/`.
+
+## 2026-12-16: DexCompare giveaway: one-tap "watch one price" after entering
+
+Owner, 16 Dec: "work iteratively to improve the website until we are at 95% weekly usage". Of 113 December Dex entrants only 2 held a
+watch and about 7% used a site the week after; accounts with a watch come back about three times as often. The entered giveaway panel
+now shows three of the visitor's region's most popular in-stock boxes (`/api/picks/<region>`, the landing page's picks, which now carry
+the product id) with the product page's own one-tap alert (10% under today's lowest). RiftCompare counts a sister alert as a watch for
+the free bonus from the February rounds (TCGEmpire, same day). Nothing opens by itself; events `giveaway_watch` {k: shown|set|error}.
+Read: share of February entrants holding a watch, and their 7-day return, in TCGEmpire's `retention-census` (giveaway.* lines).

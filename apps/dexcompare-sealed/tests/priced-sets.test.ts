@@ -41,7 +41,7 @@ test("the committed table is the serialiser's format and names only known market
   const raw = fs.readFileSync("data/sets/priced.json", "utf8");
   const t = JSON.parse(raw) as Record<string, string[]>;
   assert.equal(serializePricedSets(t), raw);
-  for (const markets of Object.values(t)) for (const m of markets) assert.match(m, /^(US|AU|UK|CA|NZ|EU|SG)$/);
+  for (const markets of Object.values(t)) for (const m of markets) assert.match(m, /^(US|AU|UK|CA|NZ|EU|SG|AE)$/);
 });
 
 test("every pre-order link and page asks the table", () => {

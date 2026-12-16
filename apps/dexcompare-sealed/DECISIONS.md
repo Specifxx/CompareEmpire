@@ -2805,3 +2805,12 @@ The 2 to 16 Dec test (entry 2026-12-02) passed at 150 taps. The rows were on all
 Evolutions) and Vercel Analytics recorded no `ja_edition` tap in two weeks; those 14 sets drew about 250 set-page visitors in
 that time, while the busy sets (30th Celebration, Delta Reign) have no Japanese twin. Shoppers on an English set page are not
 after the Japanese box, so the row, `lib/japanese-twins.ts` and its test are gone. The Japanese section itself stays.
+## 2026-12-16: Amazon card-care picks in the quick view
+
+Owner, 16 Dec: "we need some more amazon links on riftcompare quickviews and our other sites". The card-care picks (sleeves,
+toploaders, holders, binder, deck box: exact product-name searches, the market's own tag, an Ad label, the Associates statement,
+no price, US/UK/CA only) now also sit in the quick view, under the price rows, never on a pre-order. A quick view is opened by the
+visitor for that one product, the case the owner accepted for the Amazon row on 2026-11-06 (Associates Participation Requirements
+(o), products closely associated with the page); uninvited pop-ups, strips and the phone dock still never carry Amazon. The quick
+view has its own placement and sub-tag so its clicks read apart from the product page's. Read the placement's clicks 23 Dec and
+30 Dec; remove it if under 20 clicks a week.

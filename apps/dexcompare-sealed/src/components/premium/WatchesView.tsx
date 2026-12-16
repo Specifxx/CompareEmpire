@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { GiveawayWatchPicks } from "@/components/giveaway/GiveawayWatchPicks";
 import { loadWatches, PREMIUM_SIGN_IN, readStored, writeStored, type Watch } from "@/lib/premium-member";
 
 const SYMBOL: Record<string, string> = { US: "US$", CA: "CA$", AU: "A$", NZ: "NZ$", SG: "S$", UK: "£", EU: "€" };
@@ -38,7 +39,10 @@ export function WatchesView() {
   return (
     <div>
       {watches.length === 0 ? (
-        <p className="text-muted">No individual email alerts yet. On any product page, tap &ldquo;Email me when the price drops&rdquo; to follow it: we email you when it drops to your price, or (in the US) once when it comes back in stock after selling out.</p>
+        <>
+          <p className="text-muted">No individual email alerts yet. On any product page, tap &ldquo;Email me when the price drops&rdquo; to follow it: we email you when it drops to your price, or (in the US) once when it comes back in stock after selling out.</p>
+          <GiveawayWatchPicks surface="watches" />
+        </>
       ) : (
         <ul className="grid gap-3">
           {watches.map((w) => (

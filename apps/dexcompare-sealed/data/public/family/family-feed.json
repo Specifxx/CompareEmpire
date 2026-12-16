@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-15T23:01:42.114Z",
+ "generatedAt": "2026-12-16T04:55:13.439Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -58,6 +58,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "AU",
+   "title": "30th Celebration Japanese Booster Pack (M6a)",
+   "url": "https://dexcompare.io/au/p/30th-celebration-m6a-japanese-booster-pack",
+   "cents": 1200,
+   "currency": "AUD",
+   "store": "One Stop Poke Shop",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
+   "refCents": 1900,
+   "refLabel": "median store price",
+   "savingPct": 37
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
    "title": "30th Celebration Sylveon/Greninja ex Box (Random)",
    "url": "https://dexcompare.io/au/p/30th-celebration-sylveon-greninja-ex-box-random",
    "cents": 7499,
@@ -67,20 +81,6 @@
    "refCents": 11495,
    "refLabel": "median store price",
    "savingPct": 35
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
-   "title": "30th Celebration Japanese Booster Pack (M6a)",
-   "url": "https://dexcompare.io/au/p/30th-celebration-m6a-japanese-booster-pack",
-   "cents": 1295,
-   "currency": "AUD",
-   "store": "Jamie's Trading Cards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
-   "refCents": 1950,
-   "refLabel": "median store price",
-   "savingPct": 34
   },
   {
    "kind": "deal",
@@ -156,6 +156,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
+   "title": "Ascended Heroes - Focused Fighters Premium Collection",
+   "url": "https://dexcompare.io/nz/p/ascended-heroes-focused-fighters-premium-collection",
+   "cents": 22500,
+   "currency": "NZD",
+   "store": "Animal Kingdoms",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/706959_in_1000x1000.jpg",
+   "refCents": 26999,
+   "refLabel": "median store price",
+   "savingPct": 17
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "NZ",
    "title": "Perfect Order Booster Box",
    "url": "https://dexcompare.io/nz/p/perfect-order-booster-box",
    "cents": 30000,
@@ -177,20 +191,6 @@
    "store": "Card Collective NZ",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/692944_in_1000x1000.jpg",
    "refCents": 1099,
-   "refLabel": "median store price",
-   "savingPct": 14
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "NZ",
-   "title": "Pitch Black Booster Box",
-   "url": "https://dexcompare.io/nz/p/pitch-black-booster-box",
-   "cents": 31000,
-   "currency": "NZD",
-   "store": "Game Corner",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692939_in_1000x1000.jpg",
-   "refCents": 36000,
    "refLabel": "median store price",
    "savingPct": 14
   },
@@ -226,6 +226,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "First Partner Illustration Collection (Series 3)",
+   "url": "https://dexcompare.io/us/p/first-partner-illustration-collection-series-3",
+   "cents": 1495,
+   "currency": "USD",
+   "store": "Galactic Toys & Collectibles",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/695400_in_1000x1000.jpg",
+   "refCents": 2801,
+   "refLabel": "median store price",
+   "savingPct": 47
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Glory of Team Rocket Japanese Booster Box (SV10)",
    "url": "https://dexcompare.io/us/p/glory-of-team-rocket-sv10-japanese-booster-box",
    "cents": 9499,
@@ -235,20 +249,6 @@
    "refCents": 17999,
    "refLabel": "median store price",
    "savingPct": 47
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "First Partner Illustration Collection (Series 3)",
-   "url": "https://dexcompare.io/us/p/first-partner-illustration-collection-series-3",
-   "cents": 1495,
-   "currency": "USD",
-   "store": "Galactic Toys & Collectibles",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/695400_in_1000x1000.jpg",
-   "refCents": 2752,
-   "refLabel": "median store price",
-   "savingPct": 46
   },
   {
    "kind": "deal",
