@@ -114,7 +114,7 @@ export function pageTypeOfPlacement(placement: string): string {
   if (placement.startsWith("product")) return "product";
   if (placement.startsWith("preorders")) return "preorders";
   if (placement.startsWith("browse")) return "browse";
-  if (placement === "store-page") return "store";
+  if (placement === "store-page" || placement === "store-product") return "store";
   return placement;
 }
 

@@ -1,3 +1,4 @@
+import { goAllowed } from "@/lib/go";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
@@ -151,6 +152,7 @@ export async function StorePage({ r, s, page }: { r: RegionInfo; s: StoreConfig;
                     </StockPill>
                     {shop ? (
                       <OutboundLink href={shop.href} rel={shop.rel} retailer={storeRetailer(s.name, s.market)} placement="store-product"
+                        go={goAllowed(s.key, shop.href) ? { region: r.region, store: s.key } : undefined}
                         item={{ product: o.product.slug, store: s.key, priceCents: o.priceCents, position: index + 1 }}
                         aria-label={`${pre ? "Pre-order" : "Shop"} ${o.product.name} at ${s.name} for ${money(o.priceCents, s.market)}${shop.sponsored ? ", affiliate link" : ""}`}
                         className="relative z-10 inline-flex min-h-11 flex-col items-end justify-center rounded-lg bg-raised px-2 text-right font-semibold text-brand hover:underline focus-visible:ring-2">

@@ -119,3 +119,13 @@ test("/go: a declared bot is sent on unrecorded and to TCGplayer untagged; a sus
   assert.ok(route.indexOf("looksLikeBot(req.headers)") < route.indexOf("track(name"), "the bot check comes before the event");
   assert.ok(route.indexOf("suspectClick(req.headers)") < route.indexOf("track(name"), "a suspect click is left out of the event");
 });
+
+test("retailer listing tracks a store product and preserves the selected variant", () => {
+  const dest = storeUrl + "?variant=123456789";
+  const path = goHref({ dest, region: "au", store: store.key, placement: "store-product", product: "test-product", priceCents: 495, position: 1 });
+  const params = parseGo(new URL(path, "https://dexcompare.io").searchParams);
+  assert.ok(params);
+  assert.equal(params.dest, dest);
+  assert.equal(goEvent(params, 8)[1].page, "store");
+  assert.equal(goEvent(params, 2)[1].placement, "store-product");
+});
