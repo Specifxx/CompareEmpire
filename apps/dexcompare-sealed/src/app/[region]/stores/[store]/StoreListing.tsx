@@ -9,7 +9,8 @@ import { EbayStrip } from "@/components/EbayStrip";
 import { OutboundLink } from "@/components/OutboundLink";
 import { pageHref, Pagination } from "@/components/Pagination";
 import { StockPill } from "@/components/StockPill";
-import { REL_STORE, storeRetailer } from "@/lib/affiliate";
+import { storeProduct } from "@/lib/store-product";
+import { offerLink, REL_STORE, storeRetailer } from "@/lib/affiliate";
 import { PAGE_SIZE, storeOffers, storeStat, storeTypeRows } from "@/lib/data";
 import { listHasRoomForFooter } from "@/lib/ebay-ads";
 import { money, timeAgo } from "@/lib/format";
@@ -54,6 +55,7 @@ export function storeInRegion(key: string, r: RegionInfo): StoreConfig {
 }
 
 // One read of the store's StoreStat row per render, shared by generateMetadata (the noindex rule) and the page.
+const getOffers = cache((key: string, page: number) => storeOffers(key, page));
 const getStoreStat = cache((key: string) => storeStat(key));
 
 /**
@@ -61,15 +63,18 @@ const getStoreStat = cache((key: string) => storeStat(key));
  * sitemap). The page itself still renders, for the links product pages make to it.
  */
 export async function storeMeta(r: RegionInfo, s: StoreConfig, page: number): Promise<Metadata> {
-  const st = await getStoreStat(s.key);
+  const [st, rows] = await Promise.all([getStoreStat(s.key), getOffers(s.key, page)]);
+  const now = Date.now();
+  const sample = rows.find(o => offerStock(o, now) === "open" && o.priceCents > 0 && !isPreorderSet(o.product.setCode));
+  const intro = `Compare Pokémon prices at ${s.name} in ${r.inName}.${page > 1 ? ` Page ${page}.` : ""}`;
+  const example = sample ? `${intro} ${sample.product.name} is listed at ${money(sample.priceCents, s.market)} before shipping.` : "";
+
   // "<Store> Pokémon Prices vs Other US Stores" (hub-copy.ts storeTitle); past 65 characters with " | DexCompare" it goes out without the suffix.
   const title = storeTitle(s.name, r, page);
   return {
     ...pageMeta({
       title: titleText(title),
-      description: st?.listed
-        ? `${st.inStock} Pokémon sealed products in stock at ${s.name} (${storeHost(s)}) today, ${st.listed} listed: booster boxes, ETBs and more in ${r.currency}, compared with other ${r.adjective} stores.`
-        : `Pokémon booster boxes, ETBs and sealed product at ${s.name} (${storeHost(s)}), with stock and prices compared against other ${r.adjective} stores.`,
+      description: example && example.length <= 160 ? example : `${intro} Check stock and compare sealed products across ${r.adjective} stores.`,
       path: pageHref(`/${r.region}/stores/${s.key}`, page),
       noindex: !storeIndexable(st),
     }),
@@ -79,7 +84,7 @@ export async function storeMeta(r: RegionInfo, s: StoreConfig, page: number): Pr
 
 export async function StorePage({ r, s, page }: { r: RegionInfo; s: StoreConfig; page: number }) {
   // The intro (page 1 only: later pages are the same store's list, and say so) reads the store's listings by type: one store's rows.
-  const [offers, st, typeRows] = await Promise.all([storeOffers(s.key, page), getStoreStat(s.key), page === 1 ? storeTypeRows(s.key) : Promise.resolve([])]);
+  const [offers, st, typeRows] = await Promise.all([getOffers(s.key, page), getStoreStat(s.key), page === 1 ? storeTypeRows(s.key) : Promise.resolve([])]);
   const listed = Math.max(st?.listed ?? 0, offers.length);
   const pages = Math.max(1, Math.ceil(listed / PAGE_SIZE));
   if (page > 1 && !offers.length) notFound();
@@ -121,11 +126,13 @@ export async function StorePage({ r, s, page }: { r: RegionInfo; s: StoreConfig;
       {offers.length ? (
         <div className="mt-6 overflow-hidden rounded-2xl border border-line bg-surface/60">
           <ul className="divide-y divide-line">
-            {offers.map((o) => {
+            {offers.map((o, index) => {
               const state = offerStock(o, now);
+              const shop = state === "open" && storeProduct(o.url, s.base, o.priceCents)
+                ? offerLink(s.key, o.url, r.region, "store-product") : null;
               const pre = isPreorderSet(o.product.setCode);
               return (
-                <li key={o.product.slug} className="relative flex items-center gap-4 px-4 py-3 transition-colors hover:bg-raised sm:px-5">
+                <li key={o.product.slug} className="relative flex items-center gap-2 px-3 py-3 sm:gap-4 transition-colors hover:bg-raised sm:px-5">
                   <div className="plate h-14 w-14 shrink-0">
                     {o.product.imageUrl && (
                       <img src={thumb(o.product.imageUrl, 120)!} alt={o.product.name} width={56} height={56} loading="lazy" decoding="async" className="h-full w-full object-contain p-1 mix-blend-multiply" />
@@ -142,7 +149,18 @@ export async function StorePage({ r, s, page }: { r: RegionInfo; s: StoreConfig;
                     <StockPill state={state} preorder={pre}>
                       {offerStockLabel(state, pre)}
                     </StockPill>
-                    <div className={`tabular text-right font-display font-bold sm:w-24 ${state === "open" ? "" : "text-faint"}`}>{money(o.priceCents, s.market)}</div>
+                    {shop ? (
+                      <OutboundLink href={shop.href} rel={shop.rel} retailer={storeRetailer(s.name, s.market)} placement="store-product"
+                        item={{ product: o.product.slug, store: s.key, priceCents: o.priceCents, position: index + 1 }}
+                        aria-label={`${pre ? "Pre-order" : "Shop"} ${o.product.name} at ${s.name} for ${money(o.priceCents, s.market)}${shop.sponsored ? ", affiliate link" : ""}`}
+                        className="relative z-10 inline-flex min-h-11 flex-col items-end justify-center rounded-lg bg-raised px-2 text-right font-semibold text-brand hover:underline focus-visible:ring-2">
+                        <span className="tabular">{money(o.priceCents, s.market)}</span>
+                        <span className="text-xs">{pre ? "Pre-order" : "Shop"} ↗</span>
+                        {shop.sponsored && <span className="text-[10px] text-muted">Affiliate link</span>}
+                      </OutboundLink>
+                    ) : (
+                      <div className={`tabular text-right font-display font-bold sm:w-24 ${state === "open" ? "" : "text-faint"}`}>{money(o.priceCents, s.market)}</div>
+                    )}
                   </div>
                 </li>
               );
