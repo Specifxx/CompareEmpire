@@ -2798,3 +2798,13 @@ search (placement `ebay-takeover`), eBay-blue buttons, no price on the tiles (we
 Amazon. Events carry ":e1" instead of ":h3", and clicks are buy_click placement `ebay-takeover`, so the eBay day (15 Dec ~12:00 to
 16 Dec 07:00 UTC) reads apart from the TCGplayer days. It is a period comparison, not a randomised split: read clicks per shown and
 earnings per visitor, eBay day against the TCGplayer days, and MTG Compare's mirror swap the other way.
+
+## 2026-12-16: Amazon card-care picks in the quick view
+
+Owner, 16 Dec: "we need some more amazon links on riftcompare quickviews and our other sites". The card-care picks (sleeves,
+toploaders, holders, binder, deck box: exact product-name searches, the market's own tag, an Ad label, the Associates statement,
+no price, US/UK/CA only) now also sit in the quick view, under the price rows, never on a pre-order. A quick view is opened by the
+visitor for that one product, the case the owner accepted for the Amazon row on 2026-11-06 (Associates Participation Requirements
+(o), products closely associated with the page); uninvited pop-ups, strips and the phone dock still never carry Amazon. The quick
+view has its own placement and sub-tag so its clicks read apart from the product page's. Read the placement's clicks 23 Dec and
+30 Dec; remove it if under 20 clicks a week.
