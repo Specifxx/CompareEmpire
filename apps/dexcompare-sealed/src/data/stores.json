@@ -1,5 +1,16 @@
 [
   {
+    "key": "colorlandtoys",
+    "name": "Colorland Toys",
+    "base": "https://colorlandtoys.com",
+    "market": "AE",
+    "platform": "shopify",
+    "country": "AE",
+    "collections": [
+      "pokemon"
+    ]
+  },
+  {
     "key": "acecollectibles",
     "name": "Ace Collectibles",
     "base": "https://acecollectibles.com.au",
@@ -3493,6 +3504,18 @@
     ]
   },
   {
+    "key": "bangerpack",
+    "name": "Bangerpack",
+    "base": "https://bangerpack.com",
+    "market": "EU",
+    "platform": "googlefeed",
+    "country": "SE",
+    "collections": [
+      "*"
+    ],
+    "feed": "https://cdn.bangerpack.com/shopping-en.xml"
+  },
+  {
     "key": "baruzcard",
     "name": "Baruzcard.it",
     "base": "https://baruzcard.it",
@@ -6963,6 +6986,17 @@
     ]
   },
   {
+    "key": "drakesandcardstcg",
+    "name": "Drakes & Cards TCG",
+    "base": "https://drakesandcardstcg.co.uk",
+    "market": "UK",
+    "platform": "shopify",
+    "country": "GB",
+    "collections": [
+      "pokemon"
+    ]
+  },
+  {
     "key": "dungeonsandjoypads",
     "name": "Dungeons and Joypads",
     "base": "https://dungeonsandjoypads.com",
@@ -7480,6 +7514,17 @@
     "collections": [
       "pokemon",
       "booster-pack"
+    ]
+  },
+  {
+    "key": "testvalleytcg",
+    "name": "Test Valley TCG",
+    "base": "https://testvalleytcg.co.uk",
+    "market": "UK",
+    "platform": "shopify",
+    "country": "GB",
+    "collections": [
+      "english-sealed-pokemon-tcg"
     ]
   },
   {
@@ -8622,6 +8667,17 @@
     ]
   },
   {
+    "key": "flexvibeusa",
+    "name": "FlexVibe Collectibles",
+    "base": "https://flexvibeusa.com",
+    "market": "US",
+    "platform": "shopify",
+    "country": "US",
+    "collections": [
+      "sealed-products"
+    ]
+  },
+  {
     "key": "flipsidegaming",
     "name": "Flipside Gaming",
     "base": "https://flipsidegaming.com",
@@ -9060,6 +9116,17 @@
     "country": "US",
     "collections": [
       "pokemon-tcg"
+    ]
+  },
+  {
+    "key": "hubpokemon",
+    "name": "Hub Pokémon & Card Shop",
+    "base": "https://hubpokemon.com",
+    "market": "US",
+    "platform": "shopify",
+    "country": "US",
+    "collections": [
+      "*"
     ]
   },
   {
@@ -10210,6 +10277,18 @@
     ]
   },
   {
+    "key": "royalcrestcollectibles",
+    "name": "Royal Crest Collectibles",
+    "base": "https://royalcrestcollectibles.com",
+    "market": "US",
+    "platform": "shopify",
+    "country": "US",
+    "collections": [
+      "sealed-pokemon-gifts-under-75",
+      "all-sealed-products"
+    ]
+  },
+  {
     "key": "safarizone",
     "name": "Safari Zone Collectibles",
     "base": "https://safari-zone.com",
@@ -11072,40 +11151,6 @@
       "tins",
       "booster-bundle",
       "pokemon-booster-boxes-1"
-    ]
-  },
-  {
-    "key": "colorlandtoys",
-    "name": "Colorland Toys",
-    "base": "https://colorlandtoys.com",
-    "market": "AE",
-    "platform": "shopify",
-    "country": "AE",
-    "collections": [
-      "pokemon"
-    ]
-  },
-  {
-    "key": "bangerpack",
-    "name": "Bangerpack",
-    "base": "https://bangerpack.com",
-    "market": "EU",
-    "platform": "googlefeed",
-    "country": "SE",
-    "collections": [
-      "*"
-    ],
-    "feed": "https://cdn.bangerpack.com/shopping-en.xml"
-  },
-  {
-    "key": "hubpokemon",
-    "name": "Hub Pokémon & Card Shop",
-    "base": "https://hubpokemon.com",
-    "market": "US",
-    "platform": "shopify",
-    "country": "US",
-    "collections": [
-      "*"
     ]
   }
 ]
