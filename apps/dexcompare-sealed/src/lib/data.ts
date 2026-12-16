@@ -16,6 +16,8 @@ import { CLICK_WEIGHT, demandOf, rankItems, type RankFacts } from "./home-rank";
 import { readTcgMarket } from "./tcg-market";
 
 export interface ProductCardData {
+  /** The product's id (the price-alert key), when the loader selected it (cardSelect does). */
+  id?: string;
   slug: string;
   name: string;
   productType: string;
@@ -40,7 +42,7 @@ export const cardSelect = {
   listedStores: true,
   marketplaceOpen: true,
   medianOpenCents: true,
-  product: { select: { slug: true, name: true, productType: true, setCode: true, imageUrl: true } },
+  product: { select: { id: true, slug: true, name: true, productType: true, setCode: true, imageUrl: true } },
 } as const;
 
 export type CardRow = {
@@ -49,7 +51,7 @@ export type CardRow = {
   listedStores: number;
   marketplaceOpen: boolean;
   medianOpenCents: number | null;
-  product: { slug: string; name: string; productType: string; setCode: string | null; imageUrl: string | null };
+  product: { id?: string; slug: string; name: string; productType: string; setCode: string | null; imageUrl: string | null };
 };
 
 export function toCard(r: CardRow): ProductCardData {
