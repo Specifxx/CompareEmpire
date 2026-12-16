@@ -20,10 +20,14 @@
 // ON again 11 Dec ~07:40 UTC (owner, 07:28: "switch it off only for the core update but why can't U turn it on now"): Google's
 // December core update is pre-announced and has not started. Set false and release the moment the Search Status Dashboard shows it
 // rolling (owner, 05:39: "for the one or two days of the google core update … get rid of any ads"), then true again when it ends.
+import { CORE_QUIET } from "./core-quiet";
 export const TAKEOVER_ON = true;
 /** FIVE DAYS (owner, 2026-12-11 09:16 UTC: "make the intrusive ads test 5 days … 2 weeks is too long"): 11 Dec 05:00 UTC to 16 Dec
  *  05:00 UTC, plus the ~2 h it was off on 11 Dec. Move `end` on by any later pause (the core update). */
-export const TAKEOVER = { start: Date.parse("2026-12-11T05:00:00Z"), end: Date.parse("2026-12-16T07:00:00Z") };
+// KEPT ON (owner, 2026-12-16 07:39 UTC: "action all of your recommendations … deploy it urgently"; the 11-16 Dec read: Dex tagged
+// A$37.3/day vs 19.2 before, Google flat). Second window from 16 Dec ~08:00 UTC to 16 Jan 2027, same rules; the first run's
+// 07:00 UTC end left a gap of about an hour. Not open-ended: a new end needs the owner. CORE_QUIET (lib/core-quiet.ts) stops it too.
+export const TAKEOVER = { start: Date.parse("2026-12-11T05:00:00Z"), end: Date.parse("2027-01-16T00:00:00Z") };
 // HARDER from 11 Dec 2026 ~08:15 UTC (owner, 08:00: "make the ads even more intrusive and show up more frequently"). Before:
 // 2.5 s, 5 s lock, pages 1/5/9, at most 3 a visit, 6 tiles. Read the two periods apart (event `takeover` v carries "h2" from now).
 export const OPEN_AFTER_MS = 1500;
@@ -40,12 +44,38 @@ export const REOPENS_PER_PAGE = 1;
  *  sheet, timing, lock and tailored product pick; each tile is a tagged eBay Buy It Now search for that product (placement
  *  `ebay-takeover`, EPN customid dex-<region>-ebay-takeover-...). No eBay price is claimed (no eBay data in the sheet), no Amazon.
  *  "tcgplayer" puts the TCGplayer sheet back. */
-export const TAKEOVER_STORE: "tcgplayer" | "ebay" = "ebay";
+/** "split" (from 16 Dec 2026, owner's yes to the recommendation): each browser is dealt TCGplayer or eBay at random, 50/50, and keeps
+ *  it (localStorage `tko-arm`), so the lead is picked on the eBay arm's earnings (EPN lands 17-18 Dec) from a randomised read, not
+ *  hours of the day. Set "tcgplayer" or "ebay" to give everyone the winner. */
+export const TAKEOVER_STORE: "tcgplayer" | "ebay" | "split" = "split";
+export type TakeoverArm = "tcgplayer" | "ebay";
 /** The settings version on every event, so each period reads apart: "h1" (11 Dec 05:00-08:15 UTC, no suffix), "h2", "h3"
- *  (TCGplayer, to 15 Dec ~12:00 UTC), "e1" (eBay, from then to the end). */
-export const TAKEOVER_SETTINGS = TAKEOVER_STORE === "ebay" ? "e1" : "h3";
+ *  (TCGplayer, to 15 Dec ~12:00 UTC), "e1" (eBay, 15 Dec ~12:00 UTC to 16 Dec 07:00 UTC), then the randomised split from 16 Dec:
+ *  "h4" (TCGplayer arm) and "e2" (eBay arm). */
+export function takeoverSettings(arm: TakeoverArm): string {
+  if (TAKEOVER_STORE === "split") return arm === "ebay" ? "e2" : "h4";
+  return arm === "ebay" ? "e1" : "h3";
+}
+const ARM_KEY = "tko-arm";
+/** This browser's arm: the fixed store, or for "split" a 50/50 draw kept in localStorage (no storage: drawn per page load). */
+export function takeoverArm(rand: () => number = Math.random): TakeoverArm {
+  if (TAKEOVER_STORE !== "split") return TAKEOVER_STORE;
+  try {
+    const kept = localStorage.getItem(ARM_KEY);
+    if (kept === "tcgplayer" || kept === "ebay") return kept;
+  } catch {
+    /* storage refused */
+  }
+  const arm: TakeoverArm = rand() < 0.5 ? "tcgplayer" : "ebay";
+  try {
+    localStorage.setItem(ARM_KEY, arm);
+  } catch {
+    /* storage refused */
+  }
+  return arm;
+}
 
-export function takeoverLive(now: number, on = TAKEOVER_ON): boolean {
+export function takeoverLive(now: number, on = TAKEOVER_ON && !CORE_QUIET): boolean {
   return on && now >= TAKEOVER.start && now < TAKEOVER.end;
 }
 

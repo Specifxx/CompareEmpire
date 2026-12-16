@@ -18,8 +18,9 @@ import {
   REOPENS_PER_PAGE,
   REOPEN_AFTER_MS,
   SHOW,
-  TAKEOVER_SETTINGS,
-  TAKEOVER_STORE,
+  takeoverArm,
+  takeoverSettings,
+  type TakeoverArm,
   MAX_PER_VISIT,
   closeBucket,
   countTakeoverView,
@@ -36,9 +37,8 @@ import { OutboundLink } from "./OutboundLink";
 import { useSoftRegion } from "./RegionSuggest";
 import { NoPopupsForPremium } from "@/components/premium/NoPopupsForPremium";
 
-/** Since 15 Dec 2026 the sheet can be eBay's (lib/takeover.ts TAKEOVER_STORE): same products, each a tagged eBay search. */
-const EBAY = TAKEOVER_STORE === "ebay";
-const P: Placement = EBAY ? "ebay-takeover" : "tcg-takeover";
+/** Since 15 Dec 2026 the sheet can be eBay's (lib/takeover.ts TAKEOVER_STORE): same products, each a tagged eBay search. From 16 Dec
+ *  each browser keeps one arm (takeoverArm), drawn on the first page that opens it. */
 
 let poolPromise: Promise<TcgplayerTile[]> | null = null;
 /** /api/ad-tiles `pool` (CDN-cached six hours), read once per page load. */
@@ -86,6 +86,11 @@ function TcgTakeoverShown() {
   const reopenTimer = useRef(0);
   const reopens = useRef(0);
   const open = tiles !== null;
+  const [arm, setArm] = useState<TakeoverArm>("tcgplayer");
+  const armRef = useRef<TakeoverArm>("tcgplayer");
+  const EBAY = arm === "ebay";
+  const P: Placement = EBAY ? "ebay-takeover" : "tcg-takeover";
+  const settings = takeoverSettings(arm);
 
   useEffect(() => {
     if (!takeoverLive(Date.now()) || document.documentElement.matches(".capacitor-native")) return;
@@ -123,9 +128,12 @@ function TcgTakeoverShown() {
           openedAt.current = Date.now();
           clicked.current = false;
           returnTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          const a = takeoverArm();
+          armRef.current = a;
+          setArm(a);
           setLeft(CLOSE_LOCK_S);
           setTiles(ranked.slice(0, SHOW));
-          send("shown", `${isPhone() ? "phone" : "desktop"}:${personal ? "tailored" : "popular"}:v${Math.min(view, 9)}:${TAKEOVER_SETTINGS}`);
+          send("shown", `${isPhone() ? "phone" : "desktop"}:${personal ? "tailored" : "popular"}:v${Math.min(view, 9)}:${takeoverSettings(a)}`);
         };
         again.current = () => {
           if (dead || takeoversShown() >= MAX_PER_VISIT) return;
@@ -155,7 +163,7 @@ function TcgTakeoverShown() {
   const close = useCallback(
     (how: string) => {
       if (left > 0 && !clicked.current) return;
-      send("close", `${how}:${closeBucket(Date.now() - openedAt.current)}:${TAKEOVER_SETTINGS}`);
+      send("close", `${how}:${closeBucket(Date.now() - openedAt.current)}:${takeoverSettings(armRef.current)}`);
       setTiles(null);
       // Still on this page REOPEN_AFTER_MS later: once more (owner, 2026-12-11 08:00: "show up more frequently").
       if (reopens.current < REOPENS_PER_PAGE && again.current) {
@@ -204,7 +212,7 @@ function TcgTakeoverShown() {
   const onPick = (i: number) => {
     clicked.current = true;
     setLeft(0);
-    send("click", `${i < 0 ? "all" : i + 1}:${isPhone() ? "phone" : "desktop"}:${TAKEOVER_SETTINGS}`);
+    send("click", `${i < 0 ? "all" : i + 1}:${isPhone() ? "phone" : "desktop"}:${settings}`);
   };
   return (
     <div className="fixed inset-0 z-[80] flex items-stretch justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={EBAY ? "Picked for you on eBay (ad)" : "Picked for you on TCGplayer (ad)"} data-tcg-takeover>

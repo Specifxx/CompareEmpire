@@ -2808,3 +2808,12 @@ visitor for that one product, the case the owner accepted for the Amazon row on 
 (o), products closely associated with the page); uninvited pop-ups, strips and the phone dock still never carry Amazon. The quick
 view has its own placement and sub-tag so its clicks read apart from the product page's. Read the placement's clicks 23 Dec and
 30 Dec; remove it if under 20 clicks a week.
+
+## 2026-12-16: The takeover stays on, as a randomised TCGplayer/eBay split, to 16 Jan 2027
+
+Owner, 16 Dec 07:39 UTC ("action all of your recommendations … deploy it urgently"), after the 11-16 Dec read: Dex tagged earnings
+A$37.3/day against 19.2 before (Rift +35% the same days), phones up, Google flat; TCGplayer tiles 7.8% clicks per show, eBay 9.4% on
+a short, US-night-only period. The pop-up comes back with the same rules (every page, 5 s lock, Premium never, the app never) from
+16 Dec to 16 Jan 2027. Until the eBay arm's EPN earnings land (17-18 Dec), each browser is dealt TCGplayer or eBay at random and keeps
+it (`TAKEOVER_STORE = "split"`, localStorage `tko-arm`): events read "h4" (TCGplayer) and "e2" (eBay), so the lead is chosen from a
+fair split, then `TAKEOVER_STORE` is set to the winner. `CORE_QUIET` now stops the takeover too, so the core-update switch is one flip.
