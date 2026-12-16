@@ -19,6 +19,7 @@ import {
   REOPEN_AFTER_MS,
   SHOW,
   takeoverArm,
+  takeoverHeldOut,
   takeoverSettings,
   type TakeoverArm,
   MAX_PER_VISIT,
@@ -94,6 +95,19 @@ function TcgTakeoverShown() {
 
   useEffect(() => {
     if (!takeoverLive(Date.now()) || document.documentElement.matches(".capacitor-native")) return;
+    // The 10% holdout (lib/takeover.ts TAKEOVER_HOLDOUT): never opens; one "hold" event a visit so visits per arm can be counted.
+    if (takeoverHeldOut()) {
+      document.documentElement.dataset.tko = "hold";
+      try {
+        if (!sessionStorage.getItem("tko-hold-sent")) {
+          sessionStorage.setItem("tko-hold-sent", "1");
+          send("hold", isPhone() ? "phone" : "desktop");
+        }
+      } catch {
+        /* storage refused */
+      }
+      return;
+    }
     watchTyping();
     let dead = false;
     let timer = 0;

@@ -191,3 +191,25 @@ export function countTakeoverView(): number {
 }
 export const takeoversShown = () => readN(SHOWN_KEY);
 export const noteTakeover = () => writeN(SHOWN_KEY, readN(SHOWN_KEY) + 1);
+
+/** HOLDOUT (from 16 Dec 2026; the coordinator's rollout note on the owner's "apply the optimal recommendation to all our other sites"):
+ *  this share of browsers never sees the takeover, so the pop-up's NET effect on earnings stays measurable (it took about a third
+ *  of the page's other buy clicks, 11-16 Dec). Drawn once per browser (localStorage `tko-hold`), apart from the arm. Browsers that
+ *  already had an arm are drawn too, so the holdout is not only new visitors. 0 switches it off. */
+export const TAKEOVER_HOLDOUT = 0.1;
+export function takeoverHeldOut(rand: () => number = Math.random, share = TAKEOVER_HOLDOUT): boolean {
+  if (share <= 0) return false;
+  try {
+    const kept = localStorage.getItem("tko-hold");
+    if (kept === "1" || kept === "0") return kept === "1";
+  } catch {
+    /* storage refused */
+  }
+  const held = rand() < share;
+  try {
+    localStorage.setItem("tko-hold", held ? "1" : "0");
+  } catch {
+    /* storage refused */
+  }
+  return held;
+}

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { CLOSE_LOCK_S, EMPTY_PROFILE, TAKEOVER, TAKEOVER_STORE, closeBucket, takeoverArm, takeoverSettings, noteView, rankPool, takeoverDue, takeoverLive } from "../src/lib/takeover";
+import { CLOSE_LOCK_S, EMPTY_PROFILE, TAKEOVER, TAKEOVER_STORE, closeBucket, takeoverArm, takeoverHeldOut, takeoverSettings, noteView, rankPool, takeoverDue, takeoverLive } from "../src/lib/takeover";
 
 // The TCGplayer takeover test (owner, 2026-12-11; lib/takeover.ts).
 test("live only inside the two-week window and only while switched on", () => {
@@ -98,4 +98,14 @@ test("split arm: a 50/50 draw kept for the browser; CORE_QUIET stops the takeove
   assert.equal(takeoverArm(() => 0.1), "tcgplayer");
   delete (globalThis as { localStorage?: unknown }).localStorage;
   assert.match(readFileSync("src/lib/takeover.ts", "utf8"), /on = TAKEOVER_ON && !CORE_QUIET/);
+});
+
+test("takeover: a 10% holdout never sees it, drawn once per browser", () => {
+  const store = new Map<string, string>();
+  (globalThis as { localStorage?: unknown }).localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) };
+  assert.equal(takeoverHeldOut(() => 0.05), true);
+  assert.equal(takeoverHeldOut(() => 0.9), true, "kept");
+  store.clear();
+  assert.equal(takeoverHeldOut(() => 0.5), false);
+  assert.equal(takeoverHeldOut(() => 0.01, 0), false, "0 switches it off");
 });
