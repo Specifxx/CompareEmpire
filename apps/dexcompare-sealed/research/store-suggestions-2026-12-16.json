@@ -1,0 +1,8 @@
+[
+ { "name": "Test Valley TCG", "base": "https://testvalleytcg.co.uk", "market": "UK" },
+ { "name": "Drakes & Cards TCG", "base": "https://drakesandcardstcg.co.uk", "market": "UK" },
+ { "name": "Royal Crest Collectibles", "base": "https://royalcrestcollectibles.com", "market": "US" },
+ { "name": "Jaytolmes TCG", "base": "https://jaytolmes-tcg.com", "market": "US" },
+ { "name": "FlexVibe Collectibles", "base": "https://flexvibeusa.com", "market": "US" },
+ { "name": "PokeStore", "base": "https://pokestore.com.au", "market": "AU" }
+]
