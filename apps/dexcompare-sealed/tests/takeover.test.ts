@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { CLOSE_LOCK_S, EMPTY_PROFILE, TAKEOVER, TAKEOVER_SETTINGS, TAKEOVER_STORE, closeBucket, noteView, rankPool, takeoverDue, takeoverLive } from "../src/lib/takeover";
+import { CLOSE_LOCK_S, EMPTY_PROFILE, TAKEOVER, TAKEOVER_STORE, closeBucket, takeoverArm, takeoverSettings, noteView, rankPool, takeoverDue, takeoverLive } from "../src/lib/takeover";
 
 // The TCGplayer takeover test (owner, 2026-12-11; lib/takeover.ts).
 test("live only inside the two-week window and only while switched on", () => {
@@ -9,7 +9,9 @@ test("live only inside the two-week window and only while switched on", () => {
   assert.equal(takeoverLive(TAKEOVER.start + 1, true), true);
   assert.equal(takeoverLive(TAKEOVER.end), false);
   assert.equal(takeoverLive(TAKEOVER.start + 1, false), false);
-  assert.ok(TAKEOVER.end - TAKEOVER.start <= 5.5 * 86400e3, "five days (owner, 11 Dec), not open-ended");
+  // Kept on after the 11-16 Dec read (owner, 16 Dec), to 16 Jan 2027: still a dated window, never open-ended.
+  assert.equal(TAKEOVER.end, Date.parse("2027-01-16T00:00:00Z"));
+  assert.ok(TAKEOVER.end - TAKEOVER.start <= 40 * 86400e3, "not open-ended");
   assert.equal(CLOSE_LOCK_S, 5);
   assert.ok(CLOSE_LOCK_S <= 10, "always closable within ten seconds");
 });
@@ -45,8 +47,12 @@ test("the takeover is TCGplayer or eBay only, tagged, labelled, and waits for ty
   const src = readFileSync("src/components/TcgTakeover.tsx", "utf8");
   assert.ok(!/amazon/i.test(src.replace(/\/\/.*$/gm, "")), "no Amazon in the takeover");
   // eBay since 15 Dec (owner): tagged searches only, its own placement, no eBay price claimed.
-  assert.equal(TAKEOVER_STORE, "ebay");
-  assert.equal(TAKEOVER_SETTINGS, "e1", "eBay events read apart from the TCGplayer ones");
+  // From 16 Dec a randomised split: each browser keeps one arm, events read apart ("h4" TCGplayer, "e2" eBay).
+  assert.equal(TAKEOVER_STORE, "split");
+  assert.equal(takeoverSettings("ebay"), "e2");
+  assert.equal(takeoverSettings("tcgplayer"), "h4");
+  assert.match(src, /tcgplayerAffiliateUrl\(t\.url, region, P\)/);
+  assert.match(src, /"tcg-takeover"/);
   assert.match(src, /ebaySearchUrl\(t\.name, region, P\)/);
   assert.match(src, /"ebay-takeover"/);
   assert.match(src, /visitorBusy\(\)/);
@@ -78,4 +84,18 @@ test("the takeover waits for a visible tab and keeps its close button on screen"
   const src = readFileSync("src/components/TcgTakeover.tsx", "utf8");
   assert.match(src, /document\.visibilityState !== "visible" \|\| visitorBusy\(\)/);
   assert.match(src, /className="sticky -top-4 [^"]*sm:-top-6/);
+});
+
+test("split arm: a 50/50 draw kept for the browser; CORE_QUIET stops the takeover", () => {
+  const store = new Map<string, string>();
+  (globalThis as { localStorage?: unknown }).localStorage = {
+    getItem: (k: string) => store.get(k) ?? null,
+    setItem: (k: string, v: string) => void store.set(k, v),
+  };
+  assert.equal(takeoverArm(() => 0.9), "ebay");
+  assert.equal(takeoverArm(() => 0.1), "ebay", "kept once drawn");
+  store.clear();
+  assert.equal(takeoverArm(() => 0.1), "tcgplayer");
+  delete (globalThis as { localStorage?: unknown }).localStorage;
+  assert.match(readFileSync("src/lib/takeover.ts", "utf8"), /on = TAKEOVER_ON && !CORE_QUIET/);
 });
