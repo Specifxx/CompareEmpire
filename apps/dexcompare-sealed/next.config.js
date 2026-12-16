@@ -82,6 +82,10 @@ const nextConfig = {
       { source: "/sealed", destination: "/au/sealed", permanent: true },
       { source: "/sealed/:slug", destination: "/au/sealed", permanent: true },
       { source: "/browse", destination: "/au/sealed", permanent: true },
+      // /search is the address people and browsers guess for site search (design pass 2026-12-16: it 404ed). The query
+      // string rides the redirect, and the sealed list reads ?q= (the WebSite SearchAction target), like MTG Compare's rule.
+      { source: "/search", destination: "/au/sealed", permanent: true },
+      { source: "/:region(au|us|uk|ca|nz|eu|sg)/search", destination: "/:region/sealed", permanent: true },
       { source: "/sets", destination: "/au/sets", permanent: true },
       { source: "/sets/:set", destination: "/au/sets/:set", permanent: true },
       { source: "/stores", destination: "/au/stores", permanent: true },
