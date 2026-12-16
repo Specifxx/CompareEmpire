@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-16T14:40:29.419Z",
+ "generatedAt": "2026-12-16T20:01:23.816Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -246,9 +246,23 @@
    "currency": "USD",
    "store": "Holo Horse Games LLC",
    "image": "https://cdn.shopify.com/s/files/1/0620/7658/4128/files/1-3-high-bfejpe.webp?v=1781378154",
-   "refCents": 2799,
+   "refCents": 2797,
    "refLabel": "median store price",
    "savingPct": 46
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Pokémon Card 151 Japanese Booster Pack (SV2a)",
+   "url": "https://dexcompare.io/us/p/pokemon-card-151-sv2a-japanese-booster-pack",
+   "cents": 1199,
+   "currency": "USD",
+   "store": "CardsHQ",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565242_in_1000x1000.jpg",
+   "refCents": 2199,
+   "refLabel": "median store price",
+   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -267,16 +281,16 @@
   {
    "kind": "deal",
    "cluster": "cards",
-   "region": "US",
-   "title": "Mega Dream ex Japanese Booster Pack (M2a)",
-   "url": "https://dexcompare.io/us/p/mega-dream-ex-m2a-japanese-booster-pack",
-   "cents": 899,
-   "currency": "USD",
-   "store": "Burbank Sportscards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/666255_in_1000x1000.jpg",
-   "refCents": 1299,
+   "region": "UK",
+   "title": "Storm Emeralda Japanese Booster Box (M6)",
+   "url": "https://dexcompare.io/uk/p/storm-emeralda-m6-japanese-booster-box",
+   "cents": 4995,
+   "currency": "GBP",
+   "store": "Collectors Kingdom",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/709110_in_1000x1000.jpg",
+   "refCents": 8747,
    "refLabel": "median store price",
-   "savingPct": 31
+   "savingPct": 43
   },
   {
    "kind": "deal",
@@ -345,20 +359,6 @@
    "store": "Collectors Kingdom",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/580710_in_1000x1000.jpg",
    "refCents": 499,
-   "refLabel": "median store price",
-   "savingPct": 35
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
-   "title": "Stellar Crown Booster Pack",
-   "url": "https://dexcompare.io/uk/p/stellar-crown-booster-pack",
-   "cents": 600,
-   "currency": "GBP",
-   "store": "Elemental Cards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/557331_in_1000x1000.jpg",
-   "refCents": 922,
    "refLabel": "median store price",
    "savingPct": 35
   },
