@@ -20,6 +20,7 @@ import { useRankedRows, type StoreRowData } from "./OfferRows";
 import { PriceAlert } from "./premium/PriceAlert";
 import { AmazonAccessories } from "./AmazonAccessories";
 import { ShareButton } from "./ShareButton";
+import { CompareButton } from "./CompareTwo";
 import { closeQuickViewUrl, onQuickViewHistory, openQuickViewUrl } from "@/lib/quick-view-url";
 import { AbContext, abSeen, abVisit } from "@/lib/ab-client";
 import { track } from "@vercel/analytics";
@@ -221,6 +222,7 @@ export function QuickView() {
               </p>
             )}
             {got && <ShareButton title={name} path={head.href} kind="product" text={got.share} className="mt-2" />}
+            {got && <CompareButton item={{ api: head.api, href: head.href, region: head.region, name, img }} />}
           </div>
         {/* Prices first on a phone (calm palette, 2026-11-12): the ad pair sat above the rows and pushed every store's price off the
             first screen of the sheet. Below sm it follows the price table; from sm, where the rows are in view either way, it leads. */}
