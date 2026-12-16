@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-16T20:01:23.816Z",
+ "generatedAt": "2026-12-16T23:05:22.686Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -240,29 +240,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Mega Forces Tin",
-   "url": "https://dexcompare.io/us/p/mega-forces-tin",
-   "cents": 1499,
+   "title": "First Partner Illustration Collection (Series 3)",
+   "url": "https://dexcompare.io/us/p/first-partner-illustration-collection-series-3",
+   "cents": 1495,
    "currency": "USD",
-   "store": "Holo Horse Games LLC",
-   "image": "https://cdn.shopify.com/s/files/1/0620/7658/4128/files/1-3-high-bfejpe.webp?v=1781378154",
-   "refCents": 2797,
+   "store": "Galactic Toys & Collectibles",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/695400_in_1000x1000.jpg",
+   "refCents": 2752,
    "refLabel": "median store price",
    "savingPct": 46
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Pokémon Card 151 Japanese Booster Pack (SV2a)",
-   "url": "https://dexcompare.io/us/p/pokemon-card-151-sv2a-japanese-booster-pack",
-   "cents": 1199,
-   "currency": "USD",
-   "store": "CardsHQ",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565242_in_1000x1000.jpg",
-   "refCents": 2199,
-   "refLabel": "median store price",
-   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -277,6 +263,20 @@
    "refCents": 2100,
    "refLabel": "median store price",
    "savingPct": 38
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Inferno X Japanese Booster Box (M2)",
+   "url": "https://dexcompare.io/us/p/inferno-x-m2-japanese-booster-box",
+   "cents": 10499,
+   "currency": "USD",
+   "store": "Primepull TCG",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/655968_in_1000x1000.jpg",
+   "refCents": 15995,
+   "refLabel": "median store price",
+   "savingPct": 34
   },
   {
    "kind": "deal",
@@ -590,6 +590,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
+   "title": "First Partner Illustration Collection (Series 2)",
+   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
+   "cents": 3250,
+   "currency": "SGD",
+   "store": "TEFUDA",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
+   "refCents": 4500,
+   "refLabel": "median store price",
+   "savingPct": 28
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "SG",
    "title": "Inferno X Japanese Booster Box (M2)",
    "url": "https://dexcompare.io/sg/p/inferno-x-m2-japanese-booster-box",
    "cents": 16000,
@@ -599,20 +613,6 @@
    "refCents": 22200,
    "refLabel": "median store price",
    "savingPct": 28
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "SG",
-   "title": "First Partner Illustration Collection (Series 2)",
-   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
-   "cents": 3300,
-   "currency": "SGD",
-   "store": "TEFUDA",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 4500,
-   "refLabel": "median store price",
-   "savingPct": 27
   }
  ]
 }
