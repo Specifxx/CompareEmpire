@@ -28,7 +28,7 @@ export function DuelTeaser({ region, pairs, from, className = "" }: { region: st
   const side = (x: DuelTeaserPair["a"]) => (
     <span className="flex min-w-0 flex-1 flex-col items-center gap-1">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={thumb(x.image, 200) ?? x.image} alt="" loading="lazy" className="aspect-square w-full max-w-[96px] rounded-lg bg-white object-contain" />
+      <img src={thumb(x.image, 200) ?? x.image} alt={x.name} loading="lazy" className="aspect-square w-full max-w-[96px] rounded-lg bg-white object-contain" />
       <span className="line-clamp-2 text-center text-[11px] font-semibold leading-tight text-muted">{x.name}</span>
     </span>
   );
