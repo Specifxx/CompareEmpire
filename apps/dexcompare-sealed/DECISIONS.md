@@ -2798,3 +2798,10 @@ search (placement `ebay-takeover`), eBay-blue buttons, no price on the tiles (we
 Amazon. Events carry ":e1" instead of ":h3", and clicks are buy_click placement `ebay-takeover`, so the eBay day (15 Dec ~12:00 to
 16 Dec 07:00 UTC) reads apart from the TCGplayer days. It is a period comparison, not a randomised split: read clicks per shown and
 earnings per visitor, eBay day against the TCGplayer days, and MTG Compare's mirror swap the other way.
+
+## 2026-12-16: The "Japanese edition" rows are removed (test failed)
+
+The 2 to 16 Dec test (entry 2026-12-02) passed at 150 taps. The rows were on all 14 set pages (checked live on Prismatic
+Evolutions) and Vercel Analytics recorded no `ja_edition` tap in two weeks; those 14 sets drew about 250 set-page visitors in
+that time, while the busy sets (30th Celebration, Delta Reign) have no Japanese twin. Shoppers on an English set page are not
+after the Japanese box, so the row, `lib/japanese-twins.ts` and its test are gone. The Japanese section itself stays.
