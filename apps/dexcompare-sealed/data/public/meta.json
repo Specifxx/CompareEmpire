@@ -1,13 +1,13 @@
 {
  "format": 1,
- "generatedAt": "2026-12-16T10:12:52.108Z",
+ "generatedAt": "2026-12-16T13:46:35.213Z",
  "source": "actions-postgres",
  "counts": {
   "Product": 1873,
   "Offer": 91424,
   "ProductStat": 8479,
   "StoreStat": 950,
-  "EbayListing": 18625
+  "EbayListing": 18677
  },
  "seen": {
   "151collectables": "2026-12-16T09:22:20.054Z",
