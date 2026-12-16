@@ -1,14 +1,15 @@
 import type { MetadataRoute } from "next";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 
-// Static (no request data), built once. The icons are the ball mark (src/lib/logo-mark.ts).
+// Static (no request data), built once. The icons are the ball mark (src/lib/logo-mark.ts). Standalone since 2026-12-16 (UI pass):
+// "Add to home screen" (the phone menu's InstallApp entry) opens the site like an app.
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE_NAME,
     short_name: SITE_NAME,
     description: SITE_TAGLINE,
     start_url: "/",
-    display: "browser",
+    display: "standalone",
     background_color: "#ffffff",
     theme_color: "#d2300a",
     icons: [
