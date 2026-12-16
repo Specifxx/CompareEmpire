@@ -31,6 +31,19 @@ import { Chevron, ShippingToggle, StoreRows, type StoreRowData } from "./OfferRo
 // store and its stock pill, the price, the host and when it was read, the button beside the last two. The long explanations sit in one
 // "How these prices work" <details> under the table; the labels that belong next to a link ("affiliate link", "Ad") stay beside it.
 
+/** The store's country on an EU row (one region, many countries: delivery depends on where the store is); null elsewhere. */
+function storeFrom(o: OfferView, region: Region): { code: string; name: string } | null {
+  const c = o.storeCountry?.toUpperCase();
+  if (region !== "eu" || !c || c === "EU" || o.marketplace) return null;
+  let name = c;
+  try {
+    name = new Intl.DisplayNames(["en"], { type: "region" }).of(c) ?? c;
+  } catch {
+    /* an unknown code keeps its letters */
+  }
+  return { code: c, name };
+}
+
 export function OfferTable({
   offers,
   region,
@@ -219,6 +232,7 @@ export function offerRowsData({
         rel: link.rel,
         sponsored: link.sponsored,
         retailer: offerRetailer(o.store, o.storeName, r.market),
+      from: storeFrom(o, region),
         placement,
         region,
         product,
@@ -250,6 +264,7 @@ export function offerRowsData({
       rel: link.rel,
       sponsored: link.sponsored,
       retailer: offerRetailer(o.store, o.storeName, r.market),
+      from: storeFrom(o, region),
       placement,
       region,
       product,
