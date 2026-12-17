@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-17T02:34:29.044Z",
+ "generatedAt": "2026-12-17T09:55:30.999Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -148,9 +148,9 @@
    "currency": "NZD",
    "store": "The Game Tree NZ",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
-   "refCents": 6500,
+   "refCents": 6299,
    "refLabel": "median store price",
-   "savingPct": 20
+   "savingPct": 18
   },
   {
    "kind": "deal",
@@ -184,13 +184,13 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
-   "title": "Pitch Black Booster Pack",
-   "url": "https://dexcompare.io/nz/p/pitch-black-booster-pack",
-   "cents": 950,
+   "title": "Pitch Black Booster Box",
+   "url": "https://dexcompare.io/nz/p/pitch-black-booster-box",
+   "cents": 31000,
    "currency": "NZD",
-   "store": "Card Collective NZ",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692944_in_1000x1000.jpg",
-   "refCents": 1099,
+   "store": "Game Corner",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692939_in_1000x1000.jpg",
+   "refCents": 35999,
    "refLabel": "median store price",
    "savingPct": 14
   },
@@ -240,20 +240,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Pokémon Card 151 Japanese Booster Pack (SV2a)",
-   "url": "https://dexcompare.io/us/p/pokemon-card-151-sv2a-japanese-booster-pack",
-   "cents": 1199,
-   "currency": "USD",
-   "store": "CardsHQ",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565242_in_1000x1000.jpg",
-   "refCents": 2199,
-   "refLabel": "median store price",
-   "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Shiny Treasure ex Japanese Booster Pack (SV4a)",
    "url": "https://dexcompare.io/us/p/shiny-treasure-ex-sv4a-japanese-booster-pack",
    "cents": 1300,
@@ -277,6 +263,34 @@
    "refCents": 15995,
    "refLabel": "median store price",
    "savingPct": 34
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Pokémon Card 151 Japanese Booster Box (SV2a)",
+   "url": "https://dexcompare.io/us/p/pokemon-card-151-sv2a-japanese-booster-box",
+   "cents": 27999,
+   "currency": "USD",
+   "store": "Collector Store",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565243_in_1000x1000.jpg",
+   "refCents": 40000,
+   "refLabel": "median store price",
+   "savingPct": 30
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
+   "title": "30th Celebration Ditto Premium Collection",
+   "url": "https://dexcompare.io/uk/p/30th-celebration-ditto-premium-collection",
+   "cents": 3999,
+   "currency": "GBP",
+   "store": "TCG Group",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704189_in_1000x1000.jpg",
+   "refCents": 6999,
+   "refLabel": "median store price",
+   "savingPct": 43
   },
   {
    "kind": "deal",
@@ -351,20 +365,6 @@
   {
    "kind": "deal",
    "cluster": "cards",
-   "region": "UK",
-   "title": "Paradise Dragona Japanese Booster Pack (SV7a)",
-   "url": "https://dexcompare.io/uk/p/paradise-dragona-sv7a-japanese-booster-pack",
-   "cents": 325,
-   "currency": "GBP",
-   "store": "Collectors Kingdom",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/580710_in_1000x1000.jpg",
-   "refCents": 499,
-   "refLabel": "median store price",
-   "savingPct": 35
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
    "region": "CA",
    "title": "Storm Emeralda Japanese Booster Pack (M6)",
    "url": "https://dexcompare.io/ca/p/storm-emeralda-m6-japanese-booster-pack",
@@ -408,20 +408,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "League Battle Deck - Team Rocket’s Mewtwo ex",
-   "url": "https://dexcompare.io/ca/p/league-battle-deck-team-rocket-s-mewtwo-ex",
-   "cents": 1799,
-   "currency": "CAD",
-   "store": "Just-a-Hobby",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/654567_in_1000x1000.jpg",
-   "refCents": 3295,
-   "refLabel": "median store price",
-   "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
    "title": "Terastal Festival ex Japanese Booster Pack (SV8a)",
    "url": "https://dexcompare.io/ca/p/terastal-festival-ex-sv8a-japanese-booster-pack",
    "cents": 1599,
@@ -431,6 +417,20 @@
    "refCents": 2849,
    "refLabel": "median store price",
    "savingPct": 44
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "First Partner Illustration Collection (Series 2)",
+   "url": "https://dexcompare.io/ca/p/first-partner-illustration-collection-series-2-2",
+   "cents": 2295,
+   "currency": "CAD",
+   "store": "Banana Games & Hobby",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
+   "refCents": 4000,
+   "refLabel": "median store price",
+   "savingPct": 43
   },
   {
    "kind": "deal",
