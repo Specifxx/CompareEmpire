@@ -612,12 +612,12 @@ export function TocDisclosure({ sections }: { sections: readonly Pick<GuideSecti
 }
 
 /**
- * A guide's thumbnail: the photo of the product it is about, on the site's white plate, with that product's price today (the index
+ * A guide's thumbnail: the photo of the product it is about (even where the guide has a drawn cover: owner, 2026-12-17, real products), on the site's white plate, with that product's price today (the index
  * reads them, thumbs.ts); without one, the guide's own share image (/og/guides/<slug>, a static PNG made at build).
  */
 export function GuideThumb({ r, guide, product }: { r: RegionInfo; guide: { slug: string; thumb?: { src: string; alt: string } }; product?: ProductCardData | null }) {
   const img = product ? thumb(product.imageUrl, 400) : null;
-  if (guide.thumb || !product || !img) {
+  if (!product || !img) {
     return (
       <div className="relative aspect-[1200/630] overflow-hidden rounded-2xl bg-raised ring-1 ring-line">
         <img src={guide.thumb?.src ?? `/og/guides/${guide.slug}`} alt={guide.thumb?.alt ?? `${guide.slug.replace(/-/g, " ")} guide`} width={1200} height={630} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
