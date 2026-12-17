@@ -47,7 +47,7 @@ import { pageStockVerdict } from "./page-stock-check";
 import { get as getPage, RateLimitedError, REQUEST_DELAY_MS, robotsAllows, SCRAPE_HEADERS, sleep } from "./scrape-http";
 import { readHtmlCategory, type HtmlPlatform } from "./storefront-html";
 import { usMsrpCents } from "./rrp";
-import { canonicalName, cleanName, floorCents, identifyAny, isIdentity, roughUsdCents, slugify, type SealedIdentity, type TypeKey } from "./sealed-title";
+import { canonicalName, cleanName, floorCents, foreignByHandle, identifyAny, isIdentity, roughUsdCents, slugify, type SealedIdentity, type TypeKey } from "./sealed-title";
 import { headlineOffer, offerStock } from "./sealed-offers";
 import { hostOf, loadDenylist } from "./denylist";
 import { SOURCES, STORE_BY_KEY, isMarketplace, storeCurrency, type StoreConfig } from "./stores";
@@ -214,6 +214,8 @@ export function rowsFromReads(store: StoreConfig, reads: CollectionRead[]): Impo
       // identifyAny: English products, and the Japanese section's boxes and packs (sealed-title.ts identifyJapanese).
       const id = identifyAny(p.title, { strict });
       if (!isIdentity(id)) continue;
+      // An English product whose URL handle names another language (a Japanese product is judged by its own title).
+      if (!id.jaSet && foreignByHandle(p.url, p.title)) continue;
       const price = priceOf(p, floorCents(id.type, store.market));
       if (!price) continue;
       // The priced variant on the URL, in-stock Shopify rows only: the buy link opens the

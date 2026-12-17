@@ -17,6 +17,7 @@ import type { AsinFile } from "../src/lib/amazon-live";
 import type { Region } from "../src/lib/regions";
 import { identifyAny } from "../src/lib/sealed-title";
 import { regionProducts, type PubProduct } from "./amazon-shared";
+import { merchAsins } from "./merch-amazon";
 
 const DIR = path.join(process.cwd(), "data", "amazon");
 export const API_REGIONS: Region[] = ["au", "us", "uk", "ca", "eu"];
@@ -42,7 +43,7 @@ export function amazonTitleMatches(p: Pick<PubProduct, "groupKey">, title: strin
   return typeof id === "object" && id.groupKey === p.groupKey;
 }
 
-async function region(r: Region) {
+async function region(r: Region): Promise<number | void> {
   const store = amazonFor(r);
   if (!store || !MARKETS[r]) return;
   const FILE = path.join(DIR, `asins-${r}.json`);
@@ -100,6 +101,9 @@ async function region(r: Region) {
   const asins = Object.values(out).filter((e) => e.asin).length;
   status({ state: refused && !searched ? "refused" : "ok", searched, calls, found, known: asins, waiting: Math.max(0, todo.length - searched), ...(refused ? { note: refused } : {}) });
   console.log(`Amazon ASINs ${r}: ${searched} searched, ${found} found, ${asins} known, ${Math.max(0, todo.length - searched)} waiting.`);
+  // The merch hub's items (scripts/merch-amazon.ts) get what the sealed products left of today's searches, at most 40; never after a refusal.
+  if (!refused) await merchAsins(r, budget - calls).catch((e) => console.log(`Amazon merch ASINs ${r} skipped: ${(e as Error).message}`));
+  return calls;
 }
 
 async function main() {

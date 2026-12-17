@@ -55,6 +55,7 @@ export const SECTION_PATHS = {
   tins: "/type/tins",
   japanese: "/japanese",
   pokemon: "/pokemon",
+  merch: "/merch",
   perPack: "/cheapest-packs",
   sets: "/sets",
   releases: "/releases",

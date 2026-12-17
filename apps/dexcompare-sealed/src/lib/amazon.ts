@@ -76,6 +76,8 @@ export const AMAZON_PLACEMENTS = [
   "amazon-accessory", // product page: the "Protect your pulls" accessory picks under the price table (2026-12-10, lib/amazon-accessories.ts)
   "amazon-accessory-top", // product page: the same picks as a compact strip between the buy box and the price table (2026-12-16)
   "amazon-accessory-quickview", // the quick view: the same strip under the price rows (owner, 2026-12-16)
+  "merch-amazon", // the merch hub's item page: its Amazon row (Amazon's own price from the Creators API while under 24 hours old)
+  "merch-amazon-quickview", // a merch tile's quick view: the item's Amazon link, no price
 ] as const;
 export type AmazonPlacement = (typeof AMAZON_PLACEMENTS)[number];
 

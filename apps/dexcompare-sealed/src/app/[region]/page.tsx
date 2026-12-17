@@ -1,3 +1,7 @@
+import { MerchGrid } from "@/components/merch/MerchGrid";
+import { MERCH_ITEMS } from "@/content/merch";
+import { orderMerch } from "@/lib/merch";
+import { merchClicks } from "@/lib/merch-data";
 import { SignInSlides } from "@/components/account/SignInSlides";
 import { GiveawayHomeBanner } from "@/components/giveaway/GiveawayHomeBanner";
 import { WeeklyDropsBox } from "@/components/WeeklyDropsBox";
@@ -368,6 +372,11 @@ export default async function RegionHome({ params }: { params: { region: string 
             </ul>
           </Section>
         )}
+
+        {/* Beyond the cards (the merch hub, lib/merch.ts, 2026-12-17): its four hottest items, Amazon and eBay side by side. */}
+        <Section title="Pokémon games, LEGO and plush" kicker="Beyond the cards" href={`/${r.region}/merch`} linkLabel="All merch & games" className="reveal mt-16 sm:mt-24">
+          <MerchGrid items={orderMerch(MERCH_ITEMS, merchClicks).slice(0, 4)} region={r.region} />
+        </Section>
 
         {/* The weekly price-drops email, one field (components/WeeklyDropsBox.tsx, 2026-11-12). */}
         {weeklyBoxLive() && <WeeklyDropsBox site={ALERT_SITE_KEY} region={r.market} siteName="DexCompare" placement="home" className="reveal mx-auto mt-16 max-w-2xl sm:mt-24" buttonClassName="btn-primary" />}
