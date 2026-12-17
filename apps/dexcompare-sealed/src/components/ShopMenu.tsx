@@ -103,7 +103,7 @@ export function pokemonMenuColumns(region: Region): MenuColumn[] {
   return [
     { title: "Shop by Pokémon", href: sectionHref(region, "pokemon"), links: [...POKEMON_MENU.slice(0, 4).map(hub), { href: sectionHref(region, "pokemon"), label: "Every Pokémon →" }] },
     { title: "And more", links: POKEMON_MENU.slice(4).map(hub) },
-    { title: "Japan", links: [{ href: sectionHref(region, "japanese"), label: "Japanese boxes" }] },
+    { title: "Beyond the cards", href: sectionHref(region, "merch"), links: [{ href: sectionHref(region, "merch"), label: "Merch, games & LEGO" }, { href: `/${region}/merch/video-games`, label: "Pokémon games" }, { href: `/${region}/merch/lego`, label: "LEGO Pokémon" }, { href: `/${region}/merch/plush`, label: "Plush & Squishmallows" }, { href: sectionHref(region, "japanese"), label: "Japanese boxes" }] },
   ];
 }
 

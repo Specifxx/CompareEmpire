@@ -12,16 +12,17 @@ import type { Region } from "@/lib/regions";
 // from <set>", with its own placements and a link to the set page's full table. Product pages get about five times the set
 // pages' visits, and this is where a buyer asks what the box can hold.
 export const CHASE_ON_PRODUCT = 5;
-export function ChaseCards({ setName, region, cards, on = "set", setHref }: { setName: string; region: Region; cards: readonly ChaseCard[]; on?: "set" | "product"; setHref?: string }) {
+export function ChaseCards({ setName, region, cards, on = "set", setHref }: { setName: string; region: Region; cards: readonly ChaseCard[]; on?: "set" | "product" | "merch"; setHref?: string }) {
   if (!cards.length) return null;
-  const product = on === "product";
+  // `on="merch"` (2026-12-17): the merch hub's "cards people are chasing" table, the newest set's top five, under its own placements.
+  const product = on === "product" || on === "merch";
   const rows = product ? cards.slice(0, CHASE_ON_PRODUCT) : cards;
-  const tcgPlacement = product ? "product-chase-tcgplayer" : "set-chase-tcgplayer";
-  const ebayPlacement = product ? "product-chase-ebay" : "set-chase-ebay";
+  const tcgPlacement = on === "merch" ? "merch-chase-tcgplayer" : product ? "product-chase-tcgplayer" : "set-chase-tcgplayer";
+  const ebayPlacement = on === "merch" ? "merch-chase-ebay" : product ? "product-chase-ebay" : "set-chase-ebay";
   return (
     <Section
       id="chase-cards"
-      title={product ? `The cards worth pulling from ${setName}` : `${setName} chase cards`}
+      title={on === "merch" ? `The cards everyone is chasing: ${setName}` : product ? `The cards worth pulling from ${setName}` : `${setName} chase cards`}
       kicker="TCGplayer market price, US$"
       href={product && cards.length > rows.length ? setHref : undefined}
       linkLabel="All chase cards"

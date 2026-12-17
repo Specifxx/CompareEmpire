@@ -127,6 +127,13 @@ export const PLACEMENTS = [
   "tcg-takeover", // the TCGplayer takeover test (components/TcgTakeover.tsx, lib/takeover.ts, owner 2026-12-11, 11-25 Dec 2026)
   "missed-drawing", // /us/missed-the-drawing (lib/drawings.ts, 2026-12-14): each drawing product's cheapest in-stock offer
   "product-sold", // "See recent eBay sales" under the product page's price history: eBay's own sold listings (owner, 2026-12-07)
+  // The Pokémon merch, games and LEGO hub (/[region]/merch, owner 2026-12-17; lib/merch.ts). Named "merch-…" so the empire report's
+  // placement column (the third part of dex-<region>-<placement>) groups the whole hub under "merch".
+  "merch-ebay", // an item page's eBay rows (the daily merch pass's listings, US) or its tagged eBay search (other regions)
+  "merch-quickview-ebay", // a hub tile's quick view: the same eBay row or search
+  "merch-tcgplayer", // a card accessory's TCGplayer supplies search (item page and quick view)
+  "merch-chase-tcgplayer", // the hub's "Cards people are buying" table: TCGplayer link
+  "merch-chase-ebay", // the same table: eBay search link
 ] as const;
 export type Placement = (typeof PLACEMENTS)[number];
 
@@ -237,6 +244,14 @@ export function ebayCardSearchUrl(query: string, region: Region, placement: Plac
 export function ebaySoldUrl(name: string, region: Region, placement: Placement): string {
   const terms = searchTerms(name);
   return epnSearch(/\bpokemon\b/i.test(terms) ? `${terms} sealed` : `Pokemon ${terms} sealed`, region, placement, true);
+}
+
+/**
+ * A tagged Buy It Now search for exactly these words (the merch hub, lib/merch.ts merchEbayQuery): no "sealed" added, since a game,
+ * a plush or a LEGO set is not sealed TCG product.
+ */
+export function ebayQuerySearchUrl(q: string, region: Region, placement: Placement): string {
+  return epnSearch(searchTerms(q), region, placement);
 }
 
 function epnSearch(q: string, region: Region, placement: Placement, sold = false): string {
@@ -498,6 +513,15 @@ export function tcgplayerSearchUrl(name: string, region: Region, placement: Plac
   if (q) u.searchParams.set("q", q);
   u.searchParams.set("view", "grid");
   u.searchParams.set("ProductTypeName", "Sealed Products");
+  return tcgplayerAffiliateUrl(u.toString(), region, placement);
+}
+
+/** A TCGplayer search of its card supplies (sleeves, binders, toploaders), wrapped: the merch hub's card accessories. */
+export function tcgplayerSuppliesSearchUrl(q: string, region: Region, placement: Placement): string {
+  const u = new URL("https://www.tcgplayer.com/search/supplies/product");
+  u.searchParams.set("productLineName", "supplies");
+  u.searchParams.set("q", searchTerms(q));
+  u.searchParams.set("view", "grid");
   return tcgplayerAffiliateUrl(u.toString(), region, placement);
 }
 

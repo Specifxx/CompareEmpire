@@ -5,6 +5,8 @@
 // Layout (Next's generateSitemaps): /sitemap.xml is the index; /sitemap/0.xml
 // is the static pages and every store page; /sitemap/1.xml … /sitemap/7.xml
 // is one region each — its types, sets and comparable products.
+import { MERCH_CATEGORIES } from "../content/merch";
+import { merchIndexable } from "./merch";
 import type { MetadataRoute } from "next";
 import { guideIndexed, guidesFor } from "../content/guides";
 import { COUNTRY_GUIDE } from "../content/guides/country-prices";
@@ -151,6 +153,8 @@ export interface RegionSitemapData {
   productSlugs: Iterable<string>;
   /** Pokémon hubs (lib/pokemon-hubs.ts) with POKEMON_INDEX_MIN comparable products; empty outside INDEXED_DETAIL_REGIONS. */
   pokemonSlugs?: Iterable<string>;
+  /** List the merch hub and its categories (the route passes merchIndexable(region); lib/merch.ts). */
+  merch?: boolean;
   /** The market's last import: the lastmod of a page `changed` has no date for. */
   lastmod: Date | null;
   /** When each product, set and type page last really changed (sitemapChanges below), from the daily price history. */
@@ -209,6 +213,11 @@ export function regionSitemap(r: RegionInfo, d: RegionSitemapData): MetadataRout
   const pokemon = [...(d.pokemonSlugs ?? [])];
   if (pokemon.length) out.push(url(`/${r.region}/pokemon`, d.lastmod, "daily", 0.6));
   for (const slug of pokemon) out.push(url(`/${r.region}/pokemon/${slug}`, d.lastmod, "daily", 0.6));
+  // The merch hub and its categories (lib/merch.ts, 2026-12-17), only where they are indexable; the item pages are noindex.
+  if (d.merch && merchIndexable(r.region)) {
+    out.push(url(`/${r.region}/merch`, d.lastmod, "daily", 0.6));
+    for (const c of MERCH_CATEGORIES) out.push(url(`/${r.region}/merch/${c.slug}`, d.lastmod, "daily", 0.5));
+  }
   for (const slug of d.productSlugs) out.push(url(`/${r.region}/p/${slug}`, d.changed?.products.get(slug) ?? d.lastmod, "daily", 0.7));
   return out;
 }

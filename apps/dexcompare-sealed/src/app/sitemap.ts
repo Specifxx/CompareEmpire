@@ -53,7 +53,7 @@ export default async function sitemap({ id }: { id: number }): Promise<MetadataR
       lastChanges(r.market),
     ]);
     const pokemonSlugs = [...pokemon].filter(([, n]) => n >= POKEMON_INDEX_MIN).map(([slug]) => slug);
-    return regionSitemap(r, { typeLabels, setCodes, productSlugs, pokemonSlugs, lastmod, changed });
+    return regionSitemap(r, { typeLabels, setCodes, productSlugs, pokemonSlugs, lastmod, changed, merch: true });
   } catch (e) {
     if (process.env.NEXT_PHASE === "phase-production-build") {
       console.error(`sitemap/${n}: database unavailable at build (${(e as Error).message}); written without products until the first refresh.`);

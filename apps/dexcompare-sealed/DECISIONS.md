@@ -2874,3 +2874,29 @@ the boot script now also marks `<html data-xp-<id>="<arm>">` and globals.css (`.
 first paint, so the server HTML, the CDN copy and the JSON-LD counts are the same for everyone and nothing shifts. Event `f1`
 {k: "open"} counts the fold opened. If `fold` wins on paid clicks per visit without losing past the guard, it ships to every
 card site; if paid clicks only move without rising, the control stays.
+
+## 2026-12-17 — Pokémon merch, games and LEGO hub (/[region]/merch)
+
+Owner: an "all things Pokémon" price comparison (games, merchandise, items, some cards), "on Dex compare", end to end on our
+recommendation. Built as a hub on DexCompare, not a new site: Dex already has the traffic, the trading-card side of the network and
+the affiliate tags, and a new domain would start from zero in the middle of the December core update.
+
+- Catalogue: `src/content/merch.ts`, about 100 hand-picked items in seven categories (Switch/Switch 2 games, LEGO Pokémon by set
+  number, plush and Squishmallows, Funko/MEGA/figures, card accessories, gaming accessories, books and board games), hottest first.
+  Never an auto-generated long tail. No price, MSRP or date is written in; blurbs state only checkable facts.
+- Matching (`lib/merch.ts merchTitleMatches`) only refuses: every `must` group, no `not` word, no second-hand/custom/fake word, and a
+  Pokémon context. LEGO is matched by its set number.
+- Amazon: the existing scripts give merch what the sealed products leave, at most 40 searches a region a day (`scripts/merch-amazon.ts`,
+  data/amazon/merch-<region>.json) and 10 getItems a build (data/amazon-live/merch-<region>.json, git-ignored, 24 hours). Amazon's price
+  shows only on the item page's Amazon row (`lib/merch-amazon.ts`, pinned by tests/merch.test.ts); tiles and quick views link only.
+- eBay: `scripts/merch-ebay.ts`, inside the eBay import step before the pace is read, once a day, at most 110 Browse calls on eBay US,
+  each reserved on the same EbayCallDay counter and cap as the import (never on top of it). New, Buy It Now, US seller, postage stated,
+  over the item's floor, cheapest three by price + postage. data/public/merch-ebay.json, shown 48 hours. Other regions: a tagged search.
+- TCGplayer: a supplies search on card accessories; the hub shows the newest set's chase cards (`ChaseCards on="merch"`).
+- Google: the hub and category pages are indexable only in US, UK, CA, AU, EU (own Amazon store) and in the sitemap there; the ~100 item
+  pages are noindex, follow until the 14 Jan 2027 read says which earn.
+- Attribution: placements `merch-*` (EPN customid / Impact sharedid / Amazon ascsubtag `dex-<region>-merch-…`), so the empire report's
+  placement column groups the hub as "merch"; every link names the item as `merch-<slug>` in buy_product / amazon_click, and those
+  clicks reorder the hub (`orderMerch`).
+- Reads: 31 Dec (clicks, Amazon and eBay coverage) and 14 Jan 2027 (earnings; whether to index item pages, move eBay quota, or spin
+  the hub into its own site, only if it earns).
