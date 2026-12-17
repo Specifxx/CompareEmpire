@@ -11,11 +11,13 @@ import {
   EBAY_CAMPAIGN_ID,
   PLACEMENTS,
   ebayCardSearchUrl,
+  ebayQuerySearchUrl,
   ebaySearchUrl,
   epnTagUrl,
   listingHref,
   tcgplayerAffiliateUrl,
   tcgplayerSearchUrl,
+  tcgplayerSuppliesSearchUrl,
 } from "./affiliate";
 import { REGIONS, type Region } from "./regions";
 
@@ -51,6 +53,8 @@ export function tagLintProblems(root = process.cwd()): string[] {
       check(`eBay card search ${region}/${placement}`, ebayCardSearchUrl("Booster Box", region, placement));
       check(`TCGplayer product ${region}/${placement}`, tcgplayerAffiliateUrl("https://www.tcgplayer.com/product/123456", region, placement));
       check(`TCGplayer search ${region}/${placement}`, tcgplayerSearchUrl("Booster Box", region, placement));
+      check(`eBay query search ${region}/${placement}`, ebayQuerySearchUrl("LEGO 72151 Eevee", region, placement));
+      check(`TCGplayer supplies search ${region}/${placement}`, tcgplayerSuppliesSearchUrl("Ultra PRO Penny Sleeves", region, placement));
     }
     check(`eBay listing tag ${region}`, epnTagUrl("https://www.ebay.com/itm/123456789012", region, "lint"));
   }

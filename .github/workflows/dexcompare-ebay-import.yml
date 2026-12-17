@@ -216,6 +216,10 @@ jobs:
           PROBE: ${{ inputs.probe }}
         run: |
           if [ "$PROBE" = "true" ]; then npx tsx scripts/ebay-sweep-probe.ts --pages 2 --max-calls 60; exit 0; fi
+          # The Pokémon merch hub's eBay rows (scripts/merch-ebay.ts, 2026-12-17): once a day (it skips itself within 20 hours of its
+          # last run), at most 110 searches on eBay US, reserved from the SAME daily counter and cap as the import (never on top of it),
+          # before the pace below is read, so the import sizes itself on what is left. Never fails the run.
+          if [ "$DRY" != "true" ]; then EBAY_DAILY_CAP="$DAILY" npx tsx scripts/merch-ebay.ts || echo "::warning::Merch eBay pass failed; the import goes on."; fi
           # Each run's share of the daily cap, keyed off its cron string (never its clock time: GitHub starts runs hours late):
           # the full sweep "37 8" 45%, the evening sweep "37 19" 25%, and two pulses "37 13" / "37 2" 15% each. 45+25+15+15 = 100.
           # A manual run: 15%, a sweep run (the pulse shape only applies to the scheduled pulses).

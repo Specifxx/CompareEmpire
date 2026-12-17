@@ -15,6 +15,7 @@ import { AmazonRefused, credentialsFor, creatorsClient, DEAL_RESOURCE, MARKETS, 
 import type { AsinFile, LiveFile } from "../src/lib/amazon-live";
 import type { Region } from "../src/lib/regions";
 import { median, regionProducts } from "./amazon-shared";
+import { merchPrices } from "./merch-amazon";
 
 const API_REGIONS: Region[] = ["au", "us", "uk", "ca", "eu"];
 /** getItems calls a region a build (owner, 2026-11-26). The env var can only lower it. */
@@ -27,16 +28,22 @@ export const buildCalls = (r: Region, env: Record<string, string | undefined> = 
 const asinsFile = (r: Region) => path.join(process.cwd(), "data", "amazon", `asins-${r}.json`);
 const OUT_DIR = path.join(process.cwd(), "data", "amazon-live");
 
-async function region(r: Region) {
+async function region(r: Region): Promise<number> {
   const store = amazonFor(r);
   const market = MARKETS[r];
-  if (!store || !market) return;
+  if (!store || !market) return 0;
   const creds = credentialsFor(r);
-  if (!creds || !existsSync(asinsFile(r))) return console.log(`Amazon prices ${r}: no credentials or no ASINs yet, skipped.`);
+  if (!creds || !existsSync(asinsFile(r))) {
+    console.log(`Amazon prices ${r}: no credentials or no ASINs yet, skipped.`);
+    return 0;
+  }
   const known = JSON.parse(readFileSync(asinsFile(r), "utf8")) as AsinFile;
   const wanted = regionProducts(r).filter((x) => known[x.p.slug]?.asin);
   const todo = wanted.slice(0, buildCalls(r) * 10);
-  if (!todo.length) return console.log(`Amazon prices ${r}: no ASINs for in-stock products yet.`);
+  if (!todo.length) {
+    console.log(`Amazon prices ${r}: no ASINs for in-stock products yet.`);
+    return 0;
+  }
   const api = await creatorsClient(r, store.tag, creds);
   const fetchedAt = new Date().toISOString();
   const prices: LiveFile["prices"] = {};
@@ -87,16 +94,27 @@ async function region(r: Region) {
     }
   }
   const why = `not priced: ${dropped.missing} not returned, ${dropped.noNewInStock} no new in-stock listing, ${dropped.under60} under 60% and ${dropped.over160} over 160% of the store median`;
-  if (!Object.keys(prices).length) return console.log(`Amazon prices ${r}: none (${api.calls()} calls; ${why}).`);
+  if (!Object.keys(prices).length) {
+    console.log(`Amazon prices ${r}: none (${api.calls()} calls; ${why}).`);
+    return api.calls();
+  }
   mkdirSync(OUT_DIR, { recursive: true });
   writeFileSync(path.join(OUT_DIR, `${r}.json`), JSON.stringify({ fetchedAt, prices } satisfies LiveFile) + "\n");
   const onSale = Object.values(prices).filter((x) => x.off || x.deal).length;
   console.log(`Amazon prices ${r}: ${Object.keys(prices).length} of ${todo.length} ASINs priced in ${api.calls()} calls, ${onSale} on sale at Amazon; ${why}.`);
+  return api.calls();
 }
 
 async function main() {
   rmSync(OUT_DIR, { recursive: true, force: true });
-  for (const r of API_REGIONS) await region(r).catch((e) => console.log(`Amazon prices ${r} skipped: ${(e as Error).message}`));
+  for (const r of API_REGIONS) {
+    const used = await region(r).catch((e) => {
+      console.log(`Amazon prices ${r} skipped: ${(e as Error).message}`);
+      return buildCalls(r); // a refused store: no merch calls either
+    });
+    // The merch hub's items (scripts/merch-amazon.ts): what the sealed products left of this build's calls, at most 10.
+    await merchPrices(r, buildCalls(r) - used).catch((e) => console.log(`Amazon merch prices ${r} skipped: ${(e as Error).message}`));
+  }
 }
 
 if (process.argv[1] && /fetch-amazon-prices\.ts$/.test(process.argv[1])) main().catch((e) => console.log(`Amazon prices skipped: ${(e as Error).message}`));
