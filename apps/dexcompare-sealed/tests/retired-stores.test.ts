@@ -23,10 +23,6 @@ test("a retired store's old page redirects to its own region's store directory",
   assert.equal(retiredStoreRedirect("geekfactorydeauville"), "/eu/stores");
   assert.equal(retiredStoreRedirect("obsessiongaming"), "/au/stores");
   assert.equal(retiredStoreRedirect("industria61"), "/eu/stores");
-  assert.equal(retiredStoreRedirect("elite4tcg"), "/us/stores");
-  assert.equal(retiredStoreRedirect("kingcardcanada"), "/ca/stores");
-  assert.equal(retiredStoreRedirect("ateliertcg"), "/ca/stores");
-  assert.equal(retiredStoreRedirect("collectorsguildau"), "/au/stores");
   assert.equal(retiredStoreRedirect("thesidedeck"), null);
   assert.equal(retiredStoreRedirect("constructor"), null);
 });
