@@ -4,6 +4,7 @@
 //                     script's CSS shows the visitor's own arm before the first paint (display: contents, so the wrapper adds no box).
 //   <XpSeen id />     the exposure: once a visit, when the page that carries the test is drawn. Render it only where the test applies.
 //   <XpRoot />        once in the root layout: counts a return (`back`). Buy clicks reach the kit from OutboundLink and AmazonLink (xpBuy).
+import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { XP_TESTS, xpGoal, xpReturn, xpSeen } from "@/lib/xp";
 
@@ -17,8 +18,11 @@ export function XpShow({ id, arm, inline = false, children }: { id: string; arm:
   );
 }
 
-export function XpSeen({ id }: { id: string }) {
-  useEffect(() => xpSeen(id), [id]);
+export function XpSeen({ id, deep = false }: { id: string; deep?: boolean }) {
+  const path = usePathname();
+  // With `deep` (a site-wide test in the root layout) it runs on every page of the visit, so the second page counts `deep`.
+  const page = deep ? path : "";
+  useEffect(() => xpSeen(id, Date.now(), deep), [id, deep, page]);
   return null;
 }
 
