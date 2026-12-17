@@ -18,6 +18,7 @@ import { hubSummary } from "@/lib/hub-summary";
 import { ProductGrid } from "@/components/ProductGrid";
 import { SearchBox } from "@/components/SearchBox";
 import { Hero, HeroPill, riseAt, WaysIn, type Way } from "@/components/home/Hero";
+import { FlagshipSisters } from "@/components/FlagshipSisters";
 import { RegionChips } from "@/components/RegionChips";
 import { Empty, Section, type EmptyAction } from "@/components/Section";
 import { Tabs, type Tab } from "@/components/Tabs";
@@ -324,6 +325,8 @@ export default async function RegionHome({ params }: { params: { region: string 
           ))}
         </div>
       )}
+      {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/FlagshipSisters.tsx). */}
+      <FlagshipSisters className="mt-3" />
       {/* The page places its own ad block (below): none above the footer. */}
       <NoPreFooter />
       {/* One column (home-flow), so a phone can show the products before the giveaway (globals.css, "The phone's home page,

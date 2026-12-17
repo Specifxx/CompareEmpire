@@ -2916,3 +2916,14 @@ pages, €79-€180 beside €3 packs). `classify` now reads a display named bes
 "Booster / Display" and "Booster (Display 36b)", which some shops use for ONE pack sold from a display (€6.95, €9.50). Over today's
 titles only pack→box (40) and pack→none (17) changed. The rest of the spread on the Japanese box pages is real store pricing
 (US$85 to US$180 for Stellar Miracle, all Japanese), not English boxes mixed in.
+## Flagship sites link each other from the home page (owner, 2026-12-17)
+
+Bill: "our flagship website should have some really, really strong links to each other … like Dex Compare on the homepage, somewhere
+near the top … also play MTG, check out MTG Compare", and the same between RiftCompare and OP Compare. This reverses, for the five
+flagship card sites' home pages only, the 2026-11-19 core-update pass that left `/our-sites` in the footer as a page's one family link.
+`FlagshipSisters` draws one thin row of chips under the hero ("Also play Magic? **MTG Compare** →"), one sideways row on a phone, so
+nothing paid or priced moves off the first screen. Picks: Dex → MTG, OP, TCG Prices; MTG → Dex, Rift, TCG Prices; Rift → OP, Dex,
+TCG Prices; OP → Rift, Dex, TCG Prices; TCG Prices → Dex, MTG, Rift, OP. Why home pages only: a block on every product, set or browse
+page is the sitewide mesh Google reads as a link network; one block on five home pages, with anchors that say what each site is,
+is a recommendation. Card side only (two-sides rule), plain followed links to each site's own home, the same for Premium members,
+no new URL. A click sends `cross_site_click` {from, to}; read clicks per site pair on 31 Dec 2026 and drop a pair that earns no clicks.

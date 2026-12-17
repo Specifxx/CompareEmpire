@@ -18,6 +18,7 @@ import { regionIndexed } from "@/lib/index-tiers";
 import { SITE_NAME, SITE_URL, sectionHref } from "@/lib/site";
 import { STORES } from "@/lib/stores";
 import { ChristmasGifts } from "@/components/season/ChristmasGifts";
+import { FlagshipSisters } from "@/components/FlagshipSisters";
 import { Hero, riseAt, type Way } from "@/components/home/Hero";
 import { SoftWaysIn } from "@/components/home/SoftWaysIn";
 import { PopularPages } from "@/components/home/PopularPages";
@@ -136,6 +137,8 @@ export default async function Landing() {
         <RegionChips className="hero-regions rise mt-6 justify-center" style={riseAt(3)} />
         <SoftWaysIn formId="landing-search" links={HERO_LINKS} />
       </Hero>
+      {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/FlagshipSisters.tsx). */}
+      <FlagshipSisters className="mt-4" />
       {/* The giveaway, while it is open (owner, 2026-11-22: "feature it on our homepage"). */}
       <div className="home-give page">
         <SignInSlides surface="home" variant="banner" fallback={<GiveawayHomeBanner />} />
