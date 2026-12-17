@@ -128,7 +128,8 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
           <Prose>
             <p>
               Spending more? The <Link href={guideHref(r, "pokemon-tcg-christmas-gift-guide")}>Christmas gift guide by budget</Link> goes up to booster boxes, and the{" "}
-              <Link href={guideHref(r, "best-pokemon-tcg-product-for-beginners")}>beginner&rsquo;s guide</Link> covers what a new player needs.
+              <Link href={guideHref(r, "best-pokemon-tcg-product-for-beginners")}>beginner&rsquo;s guide</Link> covers what a new player needs. The{" "}
+              <Link href={guideHref(r, "pokemon-day-2027-collection")}>Pokémon Day 2027 collection</Link> is a small box out in late January.
             </p>
           </Prose>
           <NextLinks

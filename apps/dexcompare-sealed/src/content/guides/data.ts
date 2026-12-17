@@ -227,6 +227,7 @@ export function cheapestHeadline(products: ProductCardData[]): ProductCardData[]
 const REVEAL_SETS: Partial<Record<GuideSlug, [string, string]>> = {
   "pitch-black-chase-cards": ["me5", "me4"],
   "flowing-fists-mega-lucario-z": ["me7", "me6"],
+  "flowing-fists-booster-box-vs-etb": ["me7", "me6"],
   "30th-celebration-chase-cards": ["cel30", "me5"],
   "chaos-rising-chase-cards": ["me4", "me3"],
   "perfect-order-chase-cards": ["me3", "me2pt5"],
@@ -263,6 +264,11 @@ export async function loadGuideData(slug: GuideSlug, r: RegionInfo, now: Date = 
     case "pokemon-ultra-premium-collections-compared": {
       // One product type in one market (productsByType: typically 15–30 rows), open only; the guide keeps one English retail box each.
       const list = (await productsByType(r.market, "Ultra-Premium Collection")).filter(cardOpen);
+      return done({ sets: [], bySet: {}, openCount: {}, cards: list });
+    }
+    case "pokemon-day-2027-collection": {
+      // One product type in one market (typically 30-80 rows), open only; the guide keeps the Pokémon Day boxes (dayBoxes()).
+      const list = (await productsByType(r.market, "Collection")).filter(cardOpen);
       return done({ sets: [], bySet: {}, openCount: {}, cards: list });
     }
     case "how-many-packs-in-pokemon-products": {
@@ -473,6 +479,7 @@ export async function loadGuideData(slug: GuideSlug, r: RegionInfo, now: Date = 
     case "delta-reign-booster-box-vs-etb":
     case "pitch-black-chase-cards":
     case "flowing-fists-mega-lucario-z":
+    case "flowing-fists-booster-box-vs-etb":
     case "30th-celebration-chase-cards":
     case "chaos-rising-chase-cards":
     case "perfect-order-chase-cards":

@@ -701,6 +701,9 @@ export function revealOutline(guide: Guide, angle: RevealAngle, rv: Reveal, r: R
         links: [
           { href: guideHref(r, "pokemon-mega-evolution-sealed-price-guide"), label: "Mega Evolution price guide" },
           { href: guideHref(r, "booster-box-vs-etb-vs-booster-bundle"), label: "Box vs ETB vs bundle" },
+          // Flowing Fists has its own box-vs-ETB guide (2026-12-17): its other reveal guide links it.
+          ...(guide.slug === "flowing-fists-mega-lucario-z" ? [{ href: guideHref(r, "flowing-fists-booster-box-vs-etb"), label: "Flowing Fists box vs ETB" }] : []),
+          ...(guide.slug === "flowing-fists-booster-box-vs-etb" ? [{ href: guideHref(r, "flowing-fists-mega-lucario-z"), label: "Flowing Fists: what we know" }] : []),
         ],
       }),
     ],

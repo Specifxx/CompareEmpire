@@ -12,8 +12,8 @@ export function LatestGuides({ region, n = 6 }: { region: Region; n?: number }) 
         <li key={g.slug}>
           <Link href={`/${region}/guides/${g.slug}`} prefetch={false} className="tile group flex h-full flex-col overflow-hidden">
             <img
-              src={`/og/guides/${g.slug}`}
-              alt={`${g.title}: guide cover`}
+              src={g.thumb?.src ?? `/og/guides/${g.slug}`}
+              alt={g.thumb?.alt ?? `${g.title}: guide cover`}
               width={1200}
               height={630}
               loading="lazy"

@@ -69,6 +69,8 @@ export type GuideSlug =
   | "pokemon-tcg-stocking-stuffers"
   | "best-pokemon-tcg-product-for-beginners"
   | "flowing-fists-mega-lucario-z"
+  | "flowing-fists-booster-box-vs-etb"
+  | "pokemon-day-2027-collection"
   | "30th-celebration-chase-cards"
   | "chaos-rising-chase-cards"
   | "perfect-order-chase-cards"
@@ -106,6 +108,9 @@ export interface Guide {
   ebay: { context: "sealed" | `type:${string}`; heading: string };
   /** The tools it pairs with (src/content/tools slugs): the Related block links them. */
   tools?: readonly string[];
+  /** A hand-made cover (public/guide-covers/<slug>.jpg, 1200×630, real prices on the day it was written): the guide's og:image and its
+   *  thumbnail on the home and index when set; otherwise the built /og/guides/<slug> card (2026-12-17). */
+  thumb?: { src: string; alt: string };
   /** The people who wrote it, for the byline and the Article's author (a news-led article; owner, 2026-11-19). Unset: the site's
    *  owners, SITE_AUTHORS (guideAuthors, 2026-12-11). */
   authors?: readonly string[];
@@ -737,6 +742,33 @@ export const GUIDES: readonly Guide[] = [
   },
   // The set guides (2026-11-03): one per set of the Mega Evolution series, its chase cards and what is new, from the publisher's
   // announcements (set-reveal.tsx REVEALS, sourced there), plus two explainers: Legendary Stadiums and every Mega ex so far.
+  // December 2026 batch (2026-12-17): two buyer-question guides, the winning shape (A vs B, "what is it / is it worth it").
+  {
+    slug: "flowing-fists-booster-box-vs-etb",
+    title: "Pokémon Flowing Fists booster box vs ETB: which to buy",
+    description: "Flowing Fists booster box or Elite Trainer Box? Pack counts, price per pack and what each holds, with today's pre-order prices at stores.",
+    kicker: "Flowing Fists",
+    published: "2026-12-17",
+    updated: "2026-12-17",
+    regions: "all",
+    topic: { types: ["booster-box", "etb", "booster-bundle"], sets: ["flowing-fists"] },
+    ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
+    tools: ["value-checker"],
+    thumb: { src: "/guide-covers/flowing-fists-booster-box-vs-etb.jpg", alt: "Flowing Fists booster box vs Elite Trainer Box: US pre-order prices and price per pack, 17 December 2026" },
+  },
+  {
+    slug: "pokemon-day-2027-collection",
+    title: "Pokémon Day 2027 collection: what's inside and price",
+    description: "The Pokémon Day 2027 collection: 3 packs, a stamped foil Pikachu promo and a coin, US$14.99 MSRP, out 29 January. Today's pre-order prices.",
+    kicker: "Pokémon Day",
+    published: "2026-12-17",
+    updated: "2026-12-17",
+    regions: "all",
+    topic: { types: ["collection"] },
+    ebay: { context: "sealed", heading: "Pokémon Day collections on eBay" },
+    tools: ["value-checker"],
+    thumb: { src: "/guide-covers/pokemon-day-2027-collection.jpg", alt: "Pokémon Day 2027 collection: US pre-order price, MSRP and packs inside, 17 December 2026" },
+  },
   {
     slug: "flowing-fists-mega-lucario-z",
     title: "Pokémon Flowing Fists: Mega Lucario Z ex and what we know",
