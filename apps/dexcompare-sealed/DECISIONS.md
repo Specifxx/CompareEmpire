@@ -2840,3 +2840,17 @@ the usual p bounds because there are two comparisons. `qv_hero` {k: "<arm>:<main
 links keep the quick view's placements (`quickview-table`, `listings-best-price`), so no new sub-id. Checked in a browser in all
 three arms on a phone and a desktop: the seen, buy, paid, tcg and ebay stages and `qv_hero` all fire. The winner ships as an
 ordinary change; if neither wins the box stays as it is.
+
+## 2026-12-17 — f1: paid rows first, the cheapest store, then "Compare N more stores" (A/B)
+
+The owner (17 Dec): about 80% of buy clicks should go to eBay, TCGplayer and Amazon, "we're giving the other ones too much room".
+Vercel buy clicks 3-16 Dec: 42% of Dex's (without the pop-ups) and 48% of MTG's reached a paying row; the store rows under the
+paid rows took the rest, most of it in the quick view (Dex 1,021, MTG 654) and the product table (502 / 412). Test `f1`
+(lib/xp.ts, 18 Dec to 1 Jan, sequential, goal paid, guard buy): arm `fold` draws every price list (product page and quick view)
+as the paid rows, then only the first store you can buy from in the visitor's ranking (the cheapest, with its price, badge and
+button untouched), then "Compare N more in-stock stores", which opens the rest (and the tools bar) in place. Nothing is
+re-ranked or renamed and the cheapest price is always in view, so the list stays honest. The list is drawn once for both arms:
+the boot script now also marks `<html data-xp-<id>="<arm>">` and globals.css (`.f1-rest`, `.f1-more`) folds by CSS before the
+first paint, so the server HTML, the CDN copy and the JSON-LD counts are the same for everyone and nothing shifts. Event `f1`
+{k: "open"} counts the fold opened. If `fold` wins on paid clicks per visit without losing past the guard, it ships to every
+card site; if paid clicks only move without rising, the control stays.
