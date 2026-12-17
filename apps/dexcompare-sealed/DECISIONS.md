@@ -2900,3 +2900,19 @@ the affiliate tags, and a new domain would start from zero in the middle of the 
   clicks reorder the hub (`orderMerch`).
 - Reads: 31 Dec (clicks, Amazon and eBay coverage) and 14 Jan 2027 (earnings; whether to index item pages, move eBay quota, or spin
   the hub into its own site, only if it earns).
+
+## 2026-12-17: the language in a store's URL handle, and a display beside its boosters is the box
+
+A batch check after the One Piece "wrong cheapest box" report (OP Compare and TCG Prices, same day) found 23 in-stock Dex rows in
+another language: the title read as English, but the shop's URL handle said otherwise (universetcg's "-spanish", German "-de",
+biridama's "s-chinese", kadoone's duplicated listings whose handle ends in Chinese "copy" 副本/复制 and are often another product).
+`foreignByHandle(url, title)` in `sealed-title.ts` refuses such a row in `rowsFromReads`: a CJK character in the handle, or a
+language name or a trailing language code there. A title that says English outranks the handle (shops copy a listing and keep
+its old handle), and Japanese products (`id.jaSet`) are skipped, since their handle says Japanese on purpose.
+
+The same check found Dex's Japanese single-pack pages carrying whole boxes: "Booster-Display (Japanisch)", "Display 36 Booster",
+"Display de 36 Boosters" read as a pack because the pack rule ran before the bare-display rule (21 in-stock rows on Japanese pack
+pages, €79-€180 beside €3 packs). `classify` now reads a display named beside its boosters as the booster box, and refuses
+"Booster / Display" and "Booster (Display 36b)", which some shops use for ONE pack sold from a display (€6.95, €9.50). Over today's
+titles only pack→box (40) and pack→none (17) changed. The rest of the spread on the Japanese box pages is real store pricing
+(US$85 to US$180 for Stellar Miracle, all Japanese), not English boxes mixed in.
