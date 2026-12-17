@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-17T09:55:30.999Z",
+ "generatedAt": "2026-12-17T16:20:11.555Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -268,15 +268,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Pokémon Card 151 Japanese Booster Box (SV2a)",
-   "url": "https://dexcompare.io/us/p/pokemon-card-151-sv2a-japanese-booster-box",
-   "cents": 27999,
+   "title": "Ascended Heroes - Tech Sticker Collection - Charmander",
+   "url": "https://dexcompare.io/us/p/ascended-heroes-tech-sticker-collection-charmander",
+   "cents": 2999,
    "currency": "USD",
-   "store": "Collector Store",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565243_in_1000x1000.jpg",
-   "refCents": 40000,
+   "store": "Red Fox Gaming",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/666908_in_1000x1000.jpg",
+   "refCents": 4500,
    "refLabel": "median store price",
-   "savingPct": 30
+   "savingPct": 33
   },
   {
    "kind": "deal",
