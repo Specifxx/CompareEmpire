@@ -43,7 +43,7 @@ export function generateMetadata({ params }: { params: { region: string; slug: s
   return {
     ...meta,
     title: guideMetaTitle(g.title),
-    openGraph: { ...meta.openGraph, type: "article", publishedTime: g.published, modifiedTime: g.updated, images: [ogCardImage(`/og/guides/${g.slug}`, g.title)] },
+    openGraph: { ...meta.openGraph, type: "article", publishedTime: g.published, modifiedTime: g.updated, images: [ogCardImage(g.thumb?.src ?? `/og/guides/${g.slug}`, g.thumb?.alt ?? g.title)] },
   };
 }
 
