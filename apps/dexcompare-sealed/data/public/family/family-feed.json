@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-17T16:20:11.555Z",
+ "generatedAt": "2026-12-17T20:07:32.778Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -130,13 +130,13 @@
    "region": "NZ",
    "title": "30th Celebration Elite Trainer Box",
    "url": "https://dexcompare.io/nz/p/30th-celebration-elite-trainer-box",
-   "cents": 21999,
+   "cents": 26000,
    "currency": "NZD",
-   "store": "OCARE",
+   "store": "TCG Mana Vault",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/704143_in_1000x1000.jpg",
-   "refCents": 30500,
+   "refCents": 34999,
    "refLabel": "median store price",
-   "savingPct": 28
+   "savingPct": 26
   },
   {
    "kind": "deal",
@@ -282,20 +282,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
-   "title": "30th Celebration Ditto Premium Collection",
-   "url": "https://dexcompare.io/uk/p/30th-celebration-ditto-premium-collection",
-   "cents": 3999,
-   "currency": "GBP",
-   "store": "TCG Group",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704189_in_1000x1000.jpg",
-   "refCents": 6999,
-   "refLabel": "median store price",
-   "savingPct": 43
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
    "title": "Storm Emeralda Japanese Booster Box (M6)",
    "url": "https://dexcompare.io/uk/p/storm-emeralda-m6-japanese-booster-box",
    "cents": 4995,
@@ -361,6 +347,20 @@
    "refCents": 550,
    "refLabel": "median store price",
    "savingPct": 36
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
+   "title": "Paradise Dragona Japanese Booster Pack (SV7a)",
+   "url": "https://dexcompare.io/uk/p/paradise-dragona-sv7a-japanese-booster-pack",
+   "cents": 325,
+   "currency": "GBP",
+   "store": "Collectors Kingdom",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/580710_in_1000x1000.jpg",
+   "refCents": 499,
+   "refLabel": "median store price",
+   "savingPct": 35
   },
   {
    "kind": "deal",
