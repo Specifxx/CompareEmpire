@@ -10,8 +10,8 @@ import { STORE_BY_KEY } from "../src/lib/stores";
 // as read on 2026-10-26 (titles, prices and availability as served; handles and ids filled in), trimmed to the fields the
 // importer reads: its other games, its Pokémon sealed, one sold-out.
 test("L'Atelier TCG: the whole-catalogue feed lists its Pokémon sealed only, linking its own product pages", async () => {
-  // The store left the registry on 2026-12-14 (link-or-leave, retired-stores.ts); the feed-format test keeps its old entry.
-  const store = {
+  const store = STORE_BY_KEY.get("ateliertcg")!;
+  assert.deepEqual(store, {
     key: "ateliertcg",
     name: "L'Atelier TCG",
     base: "https://ateliertcg.com",
@@ -19,7 +19,7 @@ test("L'Atelier TCG: the whole-catalogue feed lists its Pokémon sealed only, li
     platform: "shopify",
     country: "CA",
     collections: [WHOLE_CATALOGUE],
-  } as unknown as NonNullable<ReturnType<typeof STORE_BY_KEY.get>>;
+  });
   const feed = readFileSync(new URL("./fixtures/ateliertcg-products-2026-10-26.json", import.meta.url), "utf8");
   const realFetch = globalThis.fetch;
   const asked: string[] = [];

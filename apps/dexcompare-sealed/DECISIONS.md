@@ -2840,3 +2840,13 @@ the usual p bounds because there are two comparisons. `qv_hero` {k: "<arm>:<main
 links keep the quick view's placements (`quickview-table`, `listings-best-price`), so no new sub-id. Checked in a browser in all
 three arms on a phone and a desktop: the seen, buy, paid, tcg and ebay stages and `qv_hero` all fire. The winner ships as an
 ordinary change; if neither wins the box stays as it is.
+
+## 2026-12-17: link-or-leave retired; Elite4TCG, King Card, L'Atelier and Collectors Guild AU back on
+
+Owner, 17 Dec: "take your recommendation ... fix it based on what actually works now". The 28 Nov rule that a store listed on
+request must link back or be removed is over. A read of Search Console and Vercel referrers (17 Dec) found only two stores ever
+linked (PrimePull, Iconic), all store links together sent about 21 visitors in 30 days, 99% of the links Google counts to Dex
+are from our own sites, and a link required in exchange for a listing is a link scheme in Google's spam policies. So the four
+stores removed for no link (#572, #586) are listed again, their store pages un-retired. Stores are now asked for an affiliate
+code, a shopper discount code, a post to their followers and Spotlight; a link is welcome, never a condition. Vetting is
+unchanged.
