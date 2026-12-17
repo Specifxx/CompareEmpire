@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-16T23:05:22.686Z",
+ "generatedAt": "2026-12-17T02:34:29.044Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -240,15 +240,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "First Partner Illustration Collection (Series 3)",
-   "url": "https://dexcompare.io/us/p/first-partner-illustration-collection-series-3",
-   "cents": 1495,
+   "title": "Pokémon Card 151 Japanese Booster Pack (SV2a)",
+   "url": "https://dexcompare.io/us/p/pokemon-card-151-sv2a-japanese-booster-pack",
+   "cents": 1199,
    "currency": "USD",
-   "store": "Galactic Toys & Collectibles",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/695400_in_1000x1000.jpg",
-   "refCents": 2752,
+   "store": "CardsHQ",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565242_in_1000x1000.jpg",
+   "refCents": 2199,
    "refLabel": "median store price",
-   "savingPct": 46
+   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -436,13 +436,13 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "First Partner Illustration Collection (Series 2)",
-   "url": "https://dexcompare.io/ca/p/first-partner-illustration-collection-series-2-2",
-   "cents": 2295,
+   "title": "Destined Rivals - 3 Pack Blister - Kangaskhan",
+   "url": "https://dexcompare.io/ca/p/destined-rivals-3-pack-blister-kangaskhan",
+   "cents": 4000,
    "currency": "CAD",
-   "store": "Banana Games & Hobby",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 4000,
+   "store": "Poke Gems MTL",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/625683_in_1000x1000.jpg",
+   "refCents": 6995,
    "refLabel": "median store price",
    "savingPct": 43
   },
@@ -562,20 +562,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
-   "title": "30th Celebration Booster Pack",
-   "url": "https://dexcompare.io/sg/p/30th-celebration-booster-pack",
-   "cents": 1347,
-   "currency": "SGD",
-   "store": "Sawadeekard",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/696613_in_1000x1000.jpg",
-   "refCents": 2000,
-   "refLabel": "median store price",
-   "savingPct": 33
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "SG",
    "title": "Silver Tempest Sleeved Booster",
    "url": "https://dexcompare.io/sg/p/silver-tempest-sleeved-booster",
    "cents": 1800,
@@ -613,6 +599,20 @@
    "refCents": 22200,
    "refLabel": "median store price",
    "savingPct": 28
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "SG",
+   "title": "Pitch Black Elite Trainer Box",
+   "url": "https://dexcompare.io/sg/p/pitch-black-elite-trainer-box",
+   "cents": 11000,
+   "currency": "SGD",
+   "store": "Cardboard Collectible",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692947_in_1000x1000.jpg",
+   "refCents": 15000,
+   "refLabel": "median store price",
+   "savingPct": 27
   }
  ]
 }
