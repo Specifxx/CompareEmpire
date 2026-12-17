@@ -477,6 +477,14 @@ export function classify(title: string): TypeKey | null {
   ) {
     return "collection";
   }
+  // A display named beside its boosters is the box, not one pack (17 Dec: "Booster-Display (Japanisch)", "Display 36 Booster",
+  // "Display de 36 Boosters" sat on Japanese and English single-pack pages at €79-€270). "Booster / Display" and "Booster (Display
+  // 36b)" are how some shops sell ONE pack from a display (€6.95, €9.50), so a pack word joined to "display" by a slash or a bracket
+  // is no product at all: a wrong match is worse than none.
+  if (/\bdisplay\b/.test(t) && /booster|\bpacks?\b|\bbuste\b|\bsobres?\b/.test(t)) {
+    if (/(?:boosters?|packs?)\s*[/(]\s*display|display\s*\/\s*(?:boosters?|packs?)/.test(t)) return null;
+    return "booster-box";
+  }
   if (/booster\s*packs?|\bboosters?\b|\bpacks?\b/.test(t)) return "booster-pack";
   // Any other named box ("Morpeko V Union Box", "Paldea Box", "Let's Play
   // Box") is a collection-style product.
@@ -1157,4 +1165,26 @@ function jaCanonicalName(groupKey: string): string | null {
 export function identifyAny(title: string, opts: { strict?: boolean } = {}): SealedIdentity | Rejection {
   const en = identify(title, opts);
   return en === "foreign" ? identifyJapanese(title, opts) : en;
+}
+
+// A title that says English in a shop's own language ("Englisch", "Inglés", "Anglais", "(EN)").
+const SAYS_ENGLISH = /\b(?:english|englisch|ingl[eé]s|anglais|inglese|engels|engelsk|eng)\b|[([]\s*en\s*[)\]]|\s-?\s*en\s*$/i;
+
+/**
+ * The store's URL handle names another language where its title does not (2026-12-17, the One Piece wrong-cheapest audit run here
+ * too): a Spanish shop's "Pokémon TCG: Pitch Black Elite Trainer Box" at /products/…-oscuridad-absoluta-…-spanish, a Canadian
+ * shop's duplicated listings whose handles end in Chinese "copy" (副本, 复制) and are often another product. A title that says English
+ * outranks a handle copied from the shop's other-language listing. Only refuses.
+ */
+export function foreignByHandle(url: string, title: string): boolean {
+  const m = /\/products\/([^/?#]+)/.exec(url);
+  if (!m) return false;
+  let h = m[1];
+  try {
+    h = decodeURIComponent(h);
+  } catch {}
+  if (/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(h)) return true;
+  if (SAYS_ENGLISH.test(title)) return false;
+  const words = h.replace(/[-_+.]+/g, " ").toLowerCase();
+  return LANG_NAMES_RE.test(words) || /(?<!\b(?:the|of|and|a|to))\s(?:jp|jpn|jap|kr|cn|de|fr|pt|nl|pl|vf)\s*$/.test(words);
 }

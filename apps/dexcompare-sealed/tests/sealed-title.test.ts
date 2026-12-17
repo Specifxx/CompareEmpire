@@ -3,7 +3,7 @@
 // assert that two different products do NOT share a groupKey.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { canonicalName, classify, cleanName, detectSet, identify, isIdentity, floorCents, titleCase } from "../src/lib/sealed-title";
+import { canonicalName, classify, cleanName, detectSet, foreignByHandle, identify, isIdentity, floorCents, titleCase } from "../src/lib/sealed-title";
 
 function key(title: string, strict = false): string {
   const id = identify(title, { strict });
@@ -821,4 +821,31 @@ test("a delayed or back-ordered pre-order note is not a word of the product", ()
     assert.ok(isIdentity(id), t);
     assert.equal(id.groupKey, plain.groupKey, t);
   }
+});
+
+test("foreignByHandle: the language hidden in the store's URL handle (17 Dec)", () => {
+  const u = (h: string) => `https://shop.example/products/${h}`;
+  assert.equal(foreignByHandle(u("pokemon-tcg-mega-evolution-oscuridad-absoluta-elite-trainer-box-spanish"), "Pokémon TCG: Pitch Black Elite Trainer Box"), true);
+  assert.equal(foreignByHandle(u("prismatic-evolutions-booster-bundle-de"), "Prismatic Evolutions Booster Bundle"), true);
+  assert.equal(foreignByHandle(u("surging-sparks-booster-box-%E5%89%AF%E6%9C%AC"), "Surging Sparks Booster Box"), true);
+  assert.equal(foreignByHandle(u("151-booster-bundle-s-chinese"), "151 Booster Bundle"), true);
+  // the title says English: the shop copied an old listing
+  assert.equal(foreignByHandle(u("journey-together-booster-bundle-de"), "Journey Together Booster Bundle en"), false);
+  assert.equal(foreignByHandle(u("journey-together-booster-bundle-fr"), "Journey Together Booster Bundle (English)"), false);
+  assert.equal(foreignByHandle(u("journey-together-booster-bundle"), "Journey Together Booster Bundle"), false);
+});
+
+test("classify: a display named beside its boosters is the box, never one pack (17 Dec)", () => {
+  assert.equal(classify("Pokémon Ancient Roar SV4K – Booster-Display (Japanisch)"), "booster-box");
+  assert.equal(classify("Pokemon Scarlet & Violet SV07 Stellar Crown Display 36 Booster (englisch)"), "booster-box");
+  assert.equal(classify("Pokémon – Display de 36 Boosters EV02 Evolutions à Paldea"), "booster-box");
+  assert.equal(classify("Pokémon - Phantasmal Flames - ME02 - Display Booster - EN"), "booster-box");
+  assert.equal(classify("Pokémon High Class Pack VSTAR Universe s12a Display 10 Buste JAP"), "booster-box");
+  // one pack sold from a display: neither the pack nor the box
+  assert.equal(classify("Pokémon: Surging Sparks Booster/Display (Englisch)"), null);
+  assert.equal(classify("Pokémon: Future Flash (SV4M) Booster / Display (Japanisch)"), null);
+  assert.equal(classify("Pokemon ME01 : Méga-Evolution – Booster (Display 36b)"), null);
+  assert.equal(classify("Mega Evolution 05 Pitch Black - Booster Packs/ Display(36ct)"), null);
+  // a plain pack is still a pack
+  assert.equal(classify("Pokémon TCG: Mask of Change Japanese Booster"), "booster-pack");
 });
