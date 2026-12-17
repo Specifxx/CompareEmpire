@@ -5,6 +5,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { track } from "@vercel/analytics";
+import { POPUP_UPSELL_TEXT, notePopupUpsellClick } from "@/lib/popup-upsell";
+import { trackPremium } from "@/lib/premium-member";
 import { REL_SPONSORED, TCGPLAYER_RETAILER, ebayRetailer, ebaySearchUrl, tcgplayerAffiliateUrl, tcgplayerSearchUrl, type Placement } from "@/lib/affiliate";
 import type { TcgplayerTile } from "@/lib/data";
 import { tcgAdPrice, tcgAdConverted } from "@/lib/ad-price";
@@ -315,7 +317,24 @@ function TcgTakeoverShown() {
             {locked ? `Continue to DexCompare in ${left}…` : "No thanks, continue to DexCompare"}
           </button>
         </div>
-        <p className="mt-3 text-[11px] leading-tight text-muted">Paid links: DexCompare may earn a commission from {EBAY ? "eBay" : "TCGplayer"} purchases, at no cost to you.</p>
+        {/* The Premium line (owner, 2026-12-17; lib/popup-upsell.ts): small, under the close control, a plain link to /premium. */}
+        <p className="mt-3 text-xs leading-snug text-muted">
+          <a
+            href="/premium"
+            data-popup-upsell
+            onClick={() => {
+              notePopupUpsellClick(arm);
+              trackPremium("premium_cta", { surface: "popup-upsell" });
+            }}
+            className="font-semibold text-ink underline decoration-[#d4d4d8] underline-offset-2"
+          >
+            <span aria-hidden className="text-[#b7791f]">
+              ★{" "}
+            </span>
+            {POPUP_UPSELL_TEXT}
+          </a>
+        </p>
+        <p className="mt-2 text-[11px] leading-tight text-muted">Paid links: DexCompare may earn a commission from {EBAY ? "eBay" : "TCGplayer"} purchases, at no cost to you.</p>
       </div>
     </div>
   );
