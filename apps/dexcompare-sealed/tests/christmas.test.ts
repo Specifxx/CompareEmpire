@@ -50,7 +50,10 @@ test("the boot script stamps Christmas from the visitor's date and takes a ?seas
 });
 
 test("Christmas is tasteful accents in the site's own colours (owner, 2026-11-08 tone-down, 2026-11-12 more festive)", () => {
-  const css = read("src/app/globals.css");
+  // The wt1 winter look (owner, 2026-12-17: "light blue and snowflakes") is a test of its own with its own block, keyed on
+  // data-xp-wt1, never on the season: it is cut out here and pinned in tests/winter.test.ts.
+  const all = read("src/app/globals.css");
+  const css = all.slice(0, all.indexOf("/* winter-wt1:start")) + all.slice(all.indexOf("/* winter-wt1:end */"));
   for (const gone of [".xmas-snow", ".xmas-lights", ".xmas-art", ".xmas-hero", ".xmas-logo-hat", "/xmas/", "#dc2626 0 10px", "snowfall", "flake"]) {
     assert.ok(!css.includes(gone), `${gone} is gone`);
   }

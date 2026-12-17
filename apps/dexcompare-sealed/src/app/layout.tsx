@@ -25,7 +25,7 @@ import "@/components/vault/vault.css";
 import "@/components/site-reviews/site-reviews.css";
 import { ReturnBeacon } from "@/components/ReturnBeacon";
 import { AiReferralTracker } from "@/components/AiReferralTracker";
-import { XpRoot } from "@/components/Xp";
+import { XpRoot, XpSeen } from "@/components/Xp";
 import { XP_BOOT_SCRIPT } from "@/lib/xp";
 import { InviteCapture } from "@/components/InviteCapture";
 import { EbayPopArm } from "@/components/EbayPopArm";
@@ -94,6 +94,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         )}
       </head>
       <body className="flex min-h-screen flex-col">
+        {/* wt1, the winter look (lib/xp.ts): a light snowfall in the top band, shown only with data-xp-wt1="on" (globals.css). */}
+        <div className="wt-snow" aria-hidden="true">
+          <i />
+          <i />
+        </div>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-surface focus:px-4 focus:py-2">
           Skip to content
         </a>
@@ -118,6 +123,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ReturnBeacon />
         <AiReferralTracker />
         <XpRoot />
+        <XpSeen id="wt1" deep />
         {/* Member invites (lib/invite.ts): keeps a ?ref= code and sends it once after sign-in. Renders nothing. */}
         <InviteCapture />
         {/* The eBay stand-out A/B (lib/ebay-pop.ts, 2026-11-19): sets <html data-ebaypop> in the browser. */}
