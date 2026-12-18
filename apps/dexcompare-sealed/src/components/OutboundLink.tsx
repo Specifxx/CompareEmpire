@@ -9,6 +9,8 @@ import { applyLinkArm } from "@/lib/ebay-link-arm";
 import { mktOrderClick } from "@/lib/mkt-order";
 import { buyEvents, goHref, type BuyItem } from "@/lib/click-events";
 import { xpBuy } from "@/lib/xp";
+import { bxClick } from "@/lib/bx";
+import { tierName } from "@/lib/sealed-rank";
 import { campaignEvent, readCampaign } from "@/lib/campaign";
 import type { Region } from "@/lib/regions";
 
@@ -81,6 +83,16 @@ export function OutboundLink({
       }
     }
     mktOrderClick(el, retailer);
+    // Boxes and cases programme (lib/bx.ts, lib/sealed-rank.ts): the click's tier (a wrapper may name it with data-tier, else the
+    // product slug; an Elite Trainer Box counts as a box on DexCompare) in its own two-property event, and the holdout's stages.
+    try {
+      const tierEl = el?.closest<HTMLElement>("[data-tier]");
+      const tier = tierEl?.dataset.tier ?? (item?.product ? tierName(item.product.replace(/-/g, " "), { boxAlso: ["elite trainer box", "etb"] }) : undefined);
+      if (tier) track("buy_tier", { k: tier, placement });
+      bxClick((n, p) => track(n, p as Record<string, string | number | boolean | null>), { paid: /\bsponsored\b/.test(rel ?? ""), sealed: !!tier, tier });
+    } catch {
+      /* never in the link's way */
+    }
     try {
       for (const [name, props] of buyEvents({ retailer, placement, rel, pathname: window.location.pathname, item })) track(name, props);
       const extra = campaignEvent(readCampaign(), retailer);

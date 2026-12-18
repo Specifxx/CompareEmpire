@@ -1,0 +1,35 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+// Boxes and cases everywhere (owner, 2026-12-18; DECISIONS.md): the shared ranking file, the 80/20 holdout and their wiring here.
+const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
+
+test("rails: the popular set first, then case, box (an ETB counts as a box), the rest only to fill", async () => {
+  const { boxFirstTiles } = await import("../src/lib/data");
+  const t = (slug: string, set: string, type: string, pop: number) => ({ slug, name: slug, imageUrl: "x", priceCents: 100, url: "u", setSlug: set, type, pop });
+  const out = boxFirstTiles([t("a-pack", "a", "Booster Pack", 90), t("a-etb", "a", "Elite Trainer Box", 10), t("b-box", "b", "Booster Box", 5), t("a-case", "a", "Booster Box Case", 1)], 4);
+  assert.deepEqual(out.map((x) => x.slug), ["a-case", "a-etb", "b-box", "a-pack"]);
+});
+
+test("search: a query about one set leads with its case and box from the whole index, from 22 Dec only", async () => {
+  const { boxFirstProducts } = await import("../src/lib/search-box-first");
+  const p = (slug: string, setCode: string, productType: string, open = true) => ({ slug, name: slug, productType, setCode, marketplaceOpen: open, inStockStores: 1 });
+  const results = [p("s-pack", "S", "Booster Pack"), p("s-bundle", "S", "Booster Bundle"), p("s-tin", "S", "Tin")];
+  const all = [...results, p("s-case", "S", "Booster Box Case"), p("s-box", "S", "Booster Box"), p("s-dead", "S", "Elite Trainer Box Case", false)];
+  const after = Date.parse("2026-12-23T00:00:00Z");
+  assert.deepEqual(boxFirstProducts(results, all, "stellar", 8, after).products.map((x) => x.slug), ["s-case", "s-box", "s-pack", "s-bundle", "s-tin"]);
+  assert.deepEqual(boxFirstProducts(results, all, "stellar", 8, Date.parse("2026-12-20T00:00:00Z")).products.map((x) => x.slug), ["s-pack", "s-bundle", "s-tin"]);
+});
+
+test("the holdout boots in <head>, hides bx-only blocks, and buy clicks carry their tier", () => {
+  assert.match(read("src/app/layout.tsx"), /BX_BOOT_SCRIPT/);
+  assert.match(read("src/app/layout.tsx"), /<BxTracker \/>/);
+  assert.match(read("src/app/globals.css"), /html:not\(\[data-bx="on"\]\) \.bx-only \{ display: none !important; \}/);
+  const link = read("src/components/OutboundLink.tsx");
+  assert.match(link, /track\("buy_tier", \{ k: tier, placement \}\)/);
+  assert.match(link, /bxClick\(/);
+  assert.match(read("src/components/GuideSetBox.tsx"), /className="bx-only/);
+  // The takeover keeps its own popularity pool; only the rails are box-first.
+  assert.match(read("src/app/api/ad-tiles/route.ts"), /const rail = boxFirstTiles\(pool, 20\);[\s\S]*\{ tiles, rail, pool \}/);
+});
