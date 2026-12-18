@@ -16,6 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { floorCents, TYPE_BY_LABEL } from "./sealed-title";
+import { CASE_OF } from "./case-link";
 
 export const ALERT_SITE_KEY = "dex";
 
@@ -26,7 +27,7 @@ export interface AlertFeed {
   v: 1;
   site: string;
   generatedAt: string;
-  items: Record<string, { n: string; u: string; p: Record<string, number> }>;
+  items: Record<string, { n: string; u: string; p: Record<string, number>; c?: string }>;
   deals: { n: string; u: string; r: string; p: number; ref?: number; refLabel?: string }[];
 }
 
@@ -57,6 +58,17 @@ export function buildAlertFeed(dir = path.join(process.cwd(), "data", "public"),
       list.push({ n: p.name, u: `/${s.market.toLowerCase()}/p/${p.slug}`, r: s.market, p: s.lowestPriceCents, ref: s.medianOpenCents, ratio: s.lowestPriceCents / s.medianOpenCents });
       dealsByMarket.set(s.market, list);
     }
+  }
+  // Boxes and cases W9 (owner, 2026-12-18): a box, ETB or bundle points at its same-set case (lib/case-link.ts CASE_OF), when the case
+  // is itself a priced item here; RiftCompare's alert email then adds one line with the case's own store price. Two cases: the cheaper.
+  for (const [id, it] of Object.entries(items)) {
+    const p = products.get(id);
+    const caseType = p ? CASE_OF[p.productType] : undefined;
+    if (!p?.setCode || !caseType) continue;
+    const cases = [...products.values()].filter((c) => c.setCode === p.setCode && c.productType === caseType && items[c.id]);
+    const low = (c: ProductRow) => Math.min(...Object.values(items[c.id].p));
+    const best = cases.sort((a, b) => low(a) - low(b))[0];
+    if (best) it.c = best.id;
   }
   const deals: AlertFeed["deals"] = [];
   for (const list of dealsByMarket.values()) {
