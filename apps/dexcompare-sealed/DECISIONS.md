@@ -2972,3 +2972,11 @@ headless browser (Rift's `lib/bot-click.ts` list, Cubot taken out). It ONLY deci
 click, redirect or page changes, nothing is challenged, and every in-app, privacy and old-phone browser still counts
 (`tests/automated-browser.test.ts`). Expect visitor, buy_click and A/B "seen" counts to drop slightly from the first release that
 carries it: the drop is bots that were never people; compare tests within one side of that date.
+
+
+## 2026-12-18: Boxes and cases in price alert emails (W9)
+
+Owner, 2026-12-18: "boxes and cases everywhere". The alert feed (`/alert-feed.json`) gives a box, ETB or bundle item an optional
+`c`: the id of its same-set case, itself an item of the feed (lib/case-link.ts pairing). RiftCompare's shared alert email then adds one
+line under a fired box alert: the case's own lowest in-stock store price in that region and a link to its page (utm `email-case`).
+No count or per-box figure is claimed; no extra email is sent.
