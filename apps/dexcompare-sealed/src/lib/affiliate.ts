@@ -122,6 +122,7 @@ export const PLACEMENTS = [
   "tcgplayer-offer-bar", // the offer calendar bar's TCGplayer link, after the sale (components/BfModeBar.tsx, lib/offer-calendar.ts, owner 2026-11-28)
   "tcgplayer-gift-popup", // the Christmas gift ideas in the TCGplayer card (components/TcgSalePopup.tsx, owner 2026-12-01)
   "product-tcg-also", // the test kit's r1 (lib/xp.ts, 5-19 Dec 2026): "Also on TCGplayer" under the best-price card
+  "tile-tcg", // the test kit's tt1 (lib/xp.ts, 18 Dec 2026 - 1 Jan 2027): "or TCGplayer US$…" under a product tile's View deals button
   "ebay-sale-popup", // the eBay arm of the pop-up advertiser test (lib/popup-ab.ts, 3-10 Dec 2026, owner 2026-12-03)
   "ebay-takeover", // the takeover test swapped to eBay (owner, 2026-12-15; lib/takeover.ts TAKEOVER_STORE)
   "tcg-takeover", // the TCGplayer takeover test (components/TcgTakeover.tsx, lib/takeover.ts, owner 2026-12-11, 11-25 Dec 2026)
