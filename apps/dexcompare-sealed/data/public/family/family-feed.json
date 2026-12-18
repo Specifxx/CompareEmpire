@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-17T20:07:32.778Z",
+ "generatedAt": "2026-12-18T00:46:34.940Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -114,20 +114,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
-   "title": "Pitch Black Elite Trainer Box",
-   "url": "https://dexcompare.io/nz/p/pitch-black-elite-trainer-box",
-   "cents": 12500,
-   "currency": "NZD",
-   "store": "Game Corner",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692947_in_1000x1000.jpg",
-   "refCents": 19999,
-   "refLabel": "median store price",
-   "savingPct": 37
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "NZ",
    "title": "30th Celebration Elite Trainer Box",
    "url": "https://dexcompare.io/nz/p/30th-celebration-elite-trainer-box",
    "cents": 26000,
@@ -197,6 +183,20 @@
   {
    "kind": "deal",
    "cluster": "cards",
+   "region": "NZ",
+   "title": "Delta Reign Booster Box",
+   "url": "https://dexcompare.io/nz/p/delta-reign-booster-box",
+   "cents": 31500,
+   "currency": "NZD",
+   "store": "Game Corner",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/712094_in_1000x1000.jpg",
+   "refCents": 36000,
+   "refLabel": "median store price",
+   "savingPct": 13
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
    "region": "US",
    "title": "Super Electric Breaker Japanese Booster Pack (SV8)",
    "url": "https://dexcompare.io/us/p/super-electric-breaker-sv8-japanese-booster-pack",
@@ -221,20 +221,6 @@
    "refCents": 13499,
    "refLabel": "median store price",
    "savingPct": 49
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Glory of Team Rocket Japanese Booster Box (SV10)",
-   "url": "https://dexcompare.io/us/p/glory-of-team-rocket-sv10-japanese-booster-box",
-   "cents": 9499,
-   "currency": "USD",
-   "store": "Primepull TCG",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/629197_in_1000x1000.jpg",
-   "refCents": 17999,
-   "refLabel": "median store price",
-   "savingPct": 47
   },
   {
    "kind": "deal",
@@ -277,6 +263,20 @@
    "refCents": 4500,
    "refLabel": "median store price",
    "savingPct": 33
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Black Bolt Japanese Booster Box (SV11B)",
+   "url": "https://dexcompare.io/us/p/black-bolt-sv11b-japanese-booster-box",
+   "cents": 14499,
+   "currency": "USD",
+   "store": "Collector Store",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/637384_in_1000x1000.jpg",
+   "refCents": 20995,
+   "refLabel": "median store price",
+   "savingPct": 31
   },
   {
    "kind": "deal",
@@ -394,6 +394,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "Paldea Evolved Build & Battle Box",
+   "url": "https://dexcompare.io/ca/p/paldea-evolved-build-and-battle-box",
+   "cents": 5003,
+   "currency": "CAD",
+   "store": "L'Atelier TCG",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/496929_in_1000x1000.jpg",
+   "refCents": 9851,
+   "refLabel": "median store price",
+   "savingPct": 49
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Temporal Forces 3-Pack Blister (Random Promo)",
    "url": "https://dexcompare.io/ca/p/temporal-forces-3-pack-blister-random-promo",
    "cents": 1499,
@@ -429,20 +443,6 @@
    "store": "Banana Games & Hobby",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
    "refCents": 4000,
-   "refLabel": "median store price",
-   "savingPct": 43
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "Destined Rivals - 3 Pack Blister - Kangaskhan",
-   "url": "https://dexcompare.io/ca/p/destined-rivals-3-pack-blister-kangaskhan",
-   "cents": 4000,
-   "currency": "CAD",
-   "store": "Poke Gems MTL",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/625683_in_1000x1000.jpg",
-   "refCents": 6995,
    "refLabel": "median store price",
    "savingPct": 43
   },
