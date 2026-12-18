@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-18T16:14:51.937Z",
+ "generatedAt": "2026-12-18T19:59:55.175Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -232,9 +232,9 @@
    "currency": "USD",
    "store": "Primepull TCG",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/629197_in_1000x1000.jpg",
-   "refCents": 18499,
+   "refCents": 17999,
    "refLabel": "median store price",
-   "savingPct": 49
+   "savingPct": 47
   },
   {
    "kind": "deal",
@@ -422,6 +422,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "Chaos Rising Sleeved Booster",
+   "url": "https://dexcompare.io/ca/p/chaos-rising-sleeved-booster",
+   "cents": 545,
+   "currency": "CAD",
+   "store": "Taps Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684448_in_1000x1000.jpg",
+   "refCents": 995,
+   "refLabel": "median store price",
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Journey Together Build & Battle Box",
    "url": "https://dexcompare.io/ca/p/journey-together-build-and-battle-box",
    "cents": 3002,
@@ -431,34 +445,6 @@
    "refCents": 5499,
    "refLabel": "median store price",
    "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "Terastal Festival ex Japanese Booster Pack (SV8a)",
-   "url": "https://dexcompare.io/ca/p/terastal-festival-ex-sv8a-japanese-booster-pack",
-   "cents": 1599,
-   "currency": "CAD",
-   "store": "Adventurebox",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/603429_in_1000x1000.jpg",
-   "refCents": 2849,
-   "refLabel": "median store price",
-   "savingPct": 44
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
-   "title": "30th Celebration - 2-Pack Blister",
-   "url": "https://dexcompare.io/eu/p/30th-celebration-2-pack-blister",
-   "cents": 1750,
-   "currency": "EUR",
-   "store": "Oh My Game",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704148_in_1000x1000.jpg",
-   "refCents": 3497,
-   "refLabel": "median store price",
-   "savingPct": 50
   },
   {
    "kind": "deal",
@@ -529,6 +515,20 @@
    "refCents": 4999,
    "refLabel": "median store price",
    "savingPct": 44
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "League Battle Deck - Mega Lucario ex",
+   "url": "https://dexcompare.io/eu/p/league-battle-deck-mega-lucario-ex",
+   "cents": 1995,
+   "currency": "EUR",
+   "store": "CollGamers",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
+   "refCents": 3500,
+   "refLabel": "median store price",
+   "savingPct": 43
   },
   {
    "kind": "deal",
