@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-18T09:47:39.027Z",
+ "generatedAt": "2026-12-18T16:14:51.937Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -128,6 +128,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
+   "title": "Unova Heavy Hitters Premium Collection",
+   "url": "https://dexcompare.io/nz/p/unova-heavy-hitters-premium-collection",
+   "cents": 19999,
+   "currency": "NZD",
+   "store": "OCARE",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/668632_in_1000x1000.jpg",
+   "refCents": 24999,
+   "refLabel": "median store price",
+   "savingPct": 20
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "NZ",
    "title": "League Battle Deck - Mega Lucario ex",
    "url": "https://dexcompare.io/nz/p/league-battle-deck-mega-lucario-ex",
    "cents": 5188,
@@ -179,20 +193,6 @@
    "refCents": 35999,
    "refLabel": "median store price",
    "savingPct": 14
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "NZ",
-   "title": "Astral Radiance Booster Box",
-   "url": "https://dexcompare.io/nz/p/astral-radiance-booster-box",
-   "cents": 68999,
-   "currency": "NZD",
-   "store": "Poke Stash",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/265519_in_1000x1000.jpg",
-   "refCents": 77888,
-   "refLabel": "median store price",
-   "savingPct": 11
   },
   {
    "kind": "deal",
@@ -284,13 +284,13 @@
    "region": "UK",
    "title": "Storm Emeralda Japanese Booster Box (M6)",
    "url": "https://dexcompare.io/uk/p/storm-emeralda-m6-japanese-booster-box",
-   "cents": 4995,
+   "cents": 4795,
    "currency": "GBP",
    "store": "Collectors Kingdom",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/709110_in_1000x1000.jpg",
    "refCents": 8747,
    "refLabel": "median store price",
-   "savingPct": 43
+   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -422,6 +422,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "Journey Together Build & Battle Box",
+   "url": "https://dexcompare.io/ca/p/journey-together-build-and-battle-box",
+   "cents": 3002,
+   "currency": "CAD",
+   "store": "L'Atelier TCG",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610954_in_1000x1000.jpg",
+   "refCents": 5499,
+   "refLabel": "median store price",
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Terastal Festival ex Japanese Booster Pack (SV8a)",
    "url": "https://dexcompare.io/ca/p/terastal-festival-ex-sv8a-japanese-booster-pack",
    "cents": 1599,
@@ -431,20 +445,6 @@
    "refCents": 2849,
    "refLabel": "median store price",
    "savingPct": 44
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "First Partner Illustration Collection (Series 2)",
-   "url": "https://dexcompare.io/ca/p/first-partner-illustration-collection-series-2-2",
-   "cents": 2295,
-   "currency": "CAD",
-   "store": "Banana Games & Hobby",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 4000,
-   "refLabel": "median store price",
-   "savingPct": 43
   },
   {
    "kind": "deal",
