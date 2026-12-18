@@ -47,14 +47,16 @@ export const REOPENS_PER_PAGE = 1;
 /** "split" (from 16 Dec 2026, owner's yes to the recommendation): each browser is dealt TCGplayer or eBay at random, 50/50, and keeps
  *  it (localStorage `tko-arm`), so the lead is picked on the eBay arm's earnings (EPN lands 17-18 Dec) from a randomised read, not
  *  hours of the day. Set "tcgplayer" or "ebay" to give everyone the winner. */
-export const TAKEOVER_STORE: "tcgplayer" | "ebay" | "split" = "split";
+/** TCGPLAYER from 19 Dec 2026 (owner, 18 Dec: "the pop-up ads should be more focused around TCG player"). The split's read, 12-18 Dec
+ *  tags: Dex's TCGplayer takeover A$132.29 from 9 orders, its eBay takeover A$10.56 from 3. Settings "h5"; the holdout stays. */
+export const TAKEOVER_STORE: "tcgplayer" | "ebay" | "split" = "tcgplayer";
 export type TakeoverArm = "tcgplayer" | "ebay";
 /** The settings version on every event, so each period reads apart: "h1" (11 Dec 05:00-08:15 UTC, no suffix), "h2", "h3"
  *  (TCGplayer, to 15 Dec ~12:00 UTC), "e1" (eBay, 15 Dec ~12:00 UTC to 16 Dec 07:00 UTC), then the randomised split from 16 Dec:
- *  "h4" (TCGplayer arm) and "e2" (eBay arm). */
+ *  "h4" (TCGplayer arm) and "e2" (eBay arm); "h5" TCGplayer for everyone from 19 Dec. */
 export function takeoverSettings(arm: TakeoverArm): string {
   if (TAKEOVER_STORE === "split") return arm === "ebay" ? "e2" : "h4";
-  return arm === "ebay" ? "e1" : "h3";
+  return arm === "ebay" ? "e1" : "h5";
 }
 const ARM_KEY = "tko-arm";
 /** This browser's arm: the fixed store, or for "split" a 50/50 draw kept in localStorage (no storage: drawn per page load). */
