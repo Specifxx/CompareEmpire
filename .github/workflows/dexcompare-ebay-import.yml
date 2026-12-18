@@ -295,4 +295,8 @@ jobs:
         env:
           # The canonical host (DEXCOMPARE_SITE_URL still names the old dexcompare.com, which answers a script 403).
           SITE_URL: https://dexcompare.io
+          # Publish live, but leave the CDN purge to the four sealed runs (Vercel cost pass, 18 Dec 2026): ~13 site-wide purges a
+          # day re-rendered every crawled page each time. Running instances still load this snapshot within minutes, so any page
+          # rendered from now on carries the new eBay rows; cached pages pick them up at the next sealed purge (six hours at most).
+          LIVE_DATA_PURGE: "0"
         run: bash apps/dexcompare-sealed/scripts/publish-live-data.sh
