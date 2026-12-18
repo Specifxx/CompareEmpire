@@ -726,6 +726,8 @@ import { bestHint } from "@/lib/best-tag";
 import { StockPill } from "./StockPill";
 import { StoreVote } from "./StoreVote";
 import { CartAddButton } from "./cart/CartAddButton";
+import { CaseLine } from "./CaseLine";
+import type { CaseLineData } from "@/lib/case-line";
 
 /**
  * A product's price table with eBay, TCGplayer and Amazon as rows at the TOP of the one table, eBay first, then TCGplayer, then Amazon, then the
@@ -757,6 +759,7 @@ export function OfferRowsWithEbay({
   allowBest: allowGiven = true,
   preorder = false,
   maxRows,
+  caseLine = null,
 }: {
   rows: StoreRowData[];
   /** The TCGplayer row, pinned third, under eBay and Amazon (owner, 2026-11-06; OfferTable builds it); null = none. */
@@ -772,6 +775,8 @@ export function OfferRowsWithEbay({
   preorder?: boolean;
   /** The quick view lists at most this many rows (owner, 2026-11-17: 10), the paid rows first and then the cheapest; the product page lists all. */
   maxRows?: number;
+  /** cm1 (lib/case-line.ts): this box's case at TCGplayer, a line under the paid rows for the test's "line" arm; null = none. */
+  caseLine?: CaseLineData | null;
 }) {
   const placement: Placement = "listings-offer-row";
   const { ref, item, cents, bestable, stale: ebayStale, age } = useEbayPick({ region, slug, floor, packs, placement });
@@ -872,6 +877,7 @@ export function OfferRowsWithEbay({
         {view ? (
           <>
             <ul className="divide-y divide-line">{list(shown.slice(0, pinSlots.length))}</ul>
+            {caseLine && !preorder && <CaseLine data={caseLine} />}
             <div ref={anchor} className="f1-rest scroll-mt-32" data-open={restOpen}>
               <RowTools filter={filter} setFilter={setFilter} view={view} total={rows.length} preorder={preorder} range={openRange(tcg && !tcg.search && tcg.comparable !== false ? [tcg, ...given] : given)} />
             </div>
@@ -884,7 +890,15 @@ export function OfferRowsWithEbay({
           </>
         ) : (
           <>
-            <ul className="divide-y divide-line">{list([...shown.slice(0, pinSlots.length), ...lead])}</ul>
+            {caseLine && !preorder ? (
+              <>
+                <ul className="divide-y divide-line">{list(shown.slice(0, pinSlots.length))}</ul>
+                <CaseLine data={caseLine} />
+                {lead.length > 0 && <ul className="divide-y divide-line">{list(lead)}</ul>}
+              </>
+            ) : (
+              <ul className="divide-y divide-line">{list([...shown.slice(0, pinSlots.length), ...lead])}</ul>
+            )}
             {more}
             {rest.length > 0 && (
               <ul className="f1-rest divide-y divide-line" data-open={restOpen}>

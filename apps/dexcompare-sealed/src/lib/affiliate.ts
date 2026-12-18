@@ -123,6 +123,7 @@ export const PLACEMENTS = [
   "tcgplayer-gift-popup", // the Christmas gift ideas in the TCGplayer card (components/TcgSalePopup.tsx, owner 2026-12-01)
   "product-tcg-also", // the test kit's r1 (lib/xp.ts, 5-19 Dec 2026): "Also on TCGplayer" under the best-price card
   "guide-box", // boxes and cases W6 (owner, 2026-12-18): a set guide's "Open the set" box, the set's case and box on TCGplayer
+  "case-line", // cm1 (boxes and cases W2, 2 Jan 2027): a box price list's "Case of N at TCGplayer" line under the paid rows
   "tile-tcg", // the test kit's tt1 (lib/xp.ts, 18 Dec 2026 - 1 Jan 2027): "or TCGplayer US$…" under a product tile's View deals button
   "ebay-sale-popup", // the eBay arm of the pop-up advertiser test (lib/popup-ab.ts, 3-10 Dec 2026, owner 2026-12-03)
   "ebay-takeover", // the takeover test swapped to eBay (owner, 2026-12-15; lib/takeover.ts TAKEOVER_STORE)
