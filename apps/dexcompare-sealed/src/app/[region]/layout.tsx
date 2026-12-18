@@ -1,6 +1,6 @@
 import { SponsorAds } from "@/components/advertise/SponsorAds";
 import { LayoutInlineAds } from "@/components/InlineAds";
-import { listedSetCodes, railTcgplayerTiles, tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
+import { boxFirstTiles, listedSetCodes, railTcgplayerTiles, tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { HolidayStrip } from "@/components/HolidayStrip";
@@ -34,7 +34,7 @@ export default async function RegionLayout({ children, params }: { children: Rea
   // failed read links every set, as before.
   const [tcg, rail, listed] = await Promise.all([
     tcgplayerTiles().catch((): TcgplayerTile[] => []),
-    railTcgplayerTiles().catch((): TcgplayerTile[] => []),
+    railTcgplayerTiles(30).then((t) => boxFirstTiles(t, 20)).catch((): TcgplayerTile[] => []),
     listedSetCodes(r.market).catch(() => null),
   ]);
   return (

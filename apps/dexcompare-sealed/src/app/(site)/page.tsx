@@ -8,7 +8,7 @@ import { SoftInlineAds } from "@/components/InlineAds";
 import { SoftGutterAds } from "@/components/GutterAds";
 import { AD_HEAVY } from "@/lib/ad-heavy";
 import { FEATURE_MIN_USD_CENTS } from "@/lib/feature-floor";
-import { railTcgplayerTiles, tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
+import { boxFirstTiles, railTcgplayerTiles, tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
 import { HomeRegionGrid } from "@/components/HomeRegionGrid";
 import { RegionChips } from "@/components/RegionChips";
 import { regionPicks } from "@/lib/picks";
@@ -70,7 +70,7 @@ export default async function Landing() {
   // The phone dock's TCGplayer tiles, as on the region pages (this page is force-dynamic: read per request, never at build).
   const [railTiles, gutterTiles] = await Promise.all([
     tcgplayerTiles({ minCents: FEATURE_MIN_USD_CENTS }).catch((): TcgplayerTile[] => []),
-    railTcgplayerTiles().catch((): TcgplayerTile[] => []),
+    railTcgplayerTiles(30).then((t) => boxFirstTiles(t, 20)).catch((): TcgplayerTile[] => []),
   ]);
   // The default region's ten, from the public data files: the server HTML is already filled. A failed read renders the page without them.
   const picks = await regionPicks(X_DEFAULT_REGION).catch((e) => {

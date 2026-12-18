@@ -12,6 +12,8 @@
 //   • Never in the app (.capacitor-native). Static: nothing animates, opens or covers anything.
 //   • `sides`: "both" (the heavy-ad site, lib/ad-heavy.ts) draws the left and right rails; "right" draws the right rail only.
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { pinContext } from "@/lib/sealed-rank";
 import { REL_SPONSORED, TCGPLAYER_RETAILER, tcgplayerAffiliateUrl, type Placement } from "@/lib/affiliate";
 import type { TcgplayerTile } from "@/lib/data";
 import { tcgAdPrice } from "@/lib/ad-price";
@@ -70,8 +72,12 @@ export function GutterAds(props: { region: Region; tiles: TcgplayerTile[]; sides
 
 function GutterAdsOn({ region, tiles, sides = "both" }: { region: Region; tiles: TcgplayerTile[]; sides?: "both" | "right" }) {
   const wide = useWide();
+  const pathname = usePathname();
   if (!wide) return null;
-  const { left, right } = splitSides(tiles.slice(0, GUTTER_TILES), sides);
+  // Boxes and cases (owner, 2026-12-18; lib/sealed-rank.ts): on a set's page that set's case, then box, take the first tiles.
+  const set = /\/sets\/([^/?#]+)/.exec(pathname ?? "")?.[1] ?? null;
+  const ordered = set ? pinContext(tiles, (t) => ({ set: t.setSlug ?? null, type: `${t.type ?? ""} ${t.name}` }), { set }, { boxAlso: ["elite trainer box", "etb"] }) : tiles;
+  const { left, right } = splitSides(ordered.slice(0, GUTTER_TILES), sides);
   return (
     <>
       {sides === "both" && left.length >= PER_SIDE && <Rail side="left" tiles={toItems(left, region)} />}

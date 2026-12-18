@@ -2938,6 +2938,25 @@ checkout would refuse never gets a checkout button: their plan reads "Your curre
 whom checkout accepts, keeps the ordinary buttons and the price-rise note; nobody already paying sees that note. Passes a member
 cannot buy show as prices only. `tests/premium-member-plans.test.ts`; RiftCompare DECISIONS.md, 2026-12-17.
 
+## 2026-12-18: Boxes and cases everywhere (ranking, 80/20 holdout, tier tracking, rails, search, guides)
+
+Owner, 18 Dec: "boxes and cases everywhere", planned by Fable, built in one pass; Rift Compare holds the reader and the shared
+files (TCGEmpire DECISIONS.md, same day). Here:
+
+- `lib/sealed-rank.ts`, `lib/bx-boot.ts`, `lib/bx.ts`, `lib/ad-seen.ts` are byte copies of Rift's. An Elite Trainer Box counts as a
+  BOX on DexCompare (ETBs are most of Dex's TCGplayer clicks).
+- The programme holdout (`bx-arm`: 80% on, 20% hold, 22 Dec-16 Jan, then 5%) boots in `<head>`; `bx-only` blocks hide for the hold.
+  Event `bx` {k} and `ad_seen` {k, w} (one view in five) stay within Vercel Pro's two properties. `buy_click` keeps its two; the
+  tier goes in its own `buy_tier` {k: case|box|bundle|other, placement} (from a `data-tier` wrapper or the product slug).
+- Side rails and the phone TCGplayer strip: the popular SET first, then case, box, bundle (`boxFirstTiles`), replacing strict
+  popularity (2026-12-08) there; on a set page that set's case and box come first. The takeover's `pool` keeps its own order
+  (another thread owns it). The layout hands down 20 tiles so the page's set can be pinned.
+- Search: a query about one set (a sealed word, or the top three results share a set) leads with that set's case and box from the
+  whole index, TCGplayer-open only, at most two (`lib/search-box-first.ts`), for the "on" arm from 22 Dec.
+- Set guides: "Open the set" under the contents (`GuideSetBox`, placement `guide-box`): the guide's first set's case then box on
+  TCGplayer, the case's per-box price only when its title states the count.
+- Not here yet: cm1 (the case line in price lists and quick views, 2-15 Jan), last-viewed rail tile, return card, case chip (all
+  gated to 2 Jan, after the 22 Dec reads). Never in the tt1 slot under View deals.
 ## Bot traffic and the analytics bill: scripted browsers send no events (2026-12-18)
 
 Owner, 18 Dec: "follow the same principle that TCGplayer uses, like their type of bot protection". Read from TCGplayer's public
