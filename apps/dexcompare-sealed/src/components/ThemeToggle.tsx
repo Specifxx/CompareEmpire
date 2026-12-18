@@ -1,14 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { THEME_COLOR, THEME_KEY, type Theme } from "@/lib/theme";
+import { THEME_COLOR, THEME_KEY, TH1_IN, type Theme } from "@/lib/theme";
+import { xpOnce } from "@/lib/xp";
 
 // The header's light/dark switch. The page renders dark (the default) with no cookie read; the boot script (lib/theme.ts) has
 // already applied a saved light choice before paint, and this button only reads what it set and saves a new choice.
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const [theme, setTheme] = useState<Theme | null>(null);
   useEffect(() => {
-    setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
+    const t: Theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    setTheme(t);
+    // The browser bar follows the theme the boot script chose (th1's light arm opens light with no saved choice).
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", THEME_COLOR[t]));
   }, []);
   const next: Theme = theme === "light" ? "dark" : "light";
   function flip() {
@@ -23,6 +27,12 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     }
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", THEME_COLOR[next]));
     setTheme(next);
+    // th1: a browser in the default-theme test that flips away from the theme it was drawn (once a browser).
+    try {
+      if (localStorage.getItem(TH1_IN) === "1") xpOnce("th1", "switch");
+    } catch {
+      /* no storage: nothing */
+    }
   }
   return (
     <button

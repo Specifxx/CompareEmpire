@@ -15,5 +15,16 @@ export function themeFromSaved(saved: string | null | undefined): Theme {
   return saved === "light" ? "light" : "dark";
 }
 
+// th1, the default-theme A/B (lib/xp.ts, 19 Dec - 1 Jan): the test kit's boot script (which layout.tsx runs BEFORE this one) marks
+// <html data-xp-th1="dark|light"> while the test runs. A browser with no saved theme the first time it meets the test is marked
+// TH1_IN and opens in its arm's theme; a saved choice (before or during the test) always wins; after the test, dark again.
+export const TH1_IN = "xp-th1-in";
+
+/** The theme the boot script applies. Pure; kept in step with THEME_BOOT_SCRIPT by tests/theme-th1.test.ts. */
+export function bootTheme(saved: string | null | undefined, arm: string | null | undefined, inTest: boolean): Theme {
+  if (saved === "light" || saved === "dark") return saved;
+  return inTest && arm === "light" ? "light" : "dark";
+}
+
 // Inline, dependency-free, never throws (storage blocked: dark).
-export const THEME_BOOT_SCRIPT = `(function(){try{var t=null;try{t=localStorage.getItem(${JSON.stringify(THEME_KEY)})}catch(e){}if(t!=="light")return;var e=document.documentElement;e.setAttribute("data-theme","light");if(typeof MutationObserver=="function")new MutationObserver(function(){var w=window.__dexTheme||"light";if(e.getAttribute("data-theme")!==w&&w==="light")e.setAttribute("data-theme",w)}).observe(e,{attributes:true,attributeFilter:["data-theme"]})}catch(e){}})();`;
+export const THEME_BOOT_SCRIPT = `(function(){try{var e=document.documentElement,t=null,a=e.getAttribute("data-xp-th1"),n=false;try{t=localStorage.getItem(${JSON.stringify(THEME_KEY)});if(a&&t!=="light"&&t!=="dark"&&!localStorage.getItem(${JSON.stringify(TH1_IN)}))localStorage.setItem(${JSON.stringify(TH1_IN)},"1");n=localStorage.getItem(${JSON.stringify(TH1_IN)})==="1"}catch(x){}var w=t==="light"||t==="dark"?t:n&&a==="light"?"light":"dark";if(w!=="light")return;e.setAttribute("data-theme","light");window.__dexTheme=window.__dexTheme||"light";if(typeof MutationObserver=="function")new MutationObserver(function(){var v=window.__dexTheme||"light";if(e.getAttribute("data-theme")!==v&&v==="light")e.setAttribute("data-theme",v)}).observe(e,{attributes:true,attributeFilter:["data-theme"]})}catch(e){}})();`;
