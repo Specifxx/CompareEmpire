@@ -21,10 +21,10 @@ test("region match, https only, at most three, junk ignored", () => {
   assert.deepEqual(adsToShow([null, 5, {}], "AU", now), []);
 });
 
-test("the service is RiftCompare's, the price is US$100 a week", () => {
+test("the service is RiftCompare's, the price is US$19 a week", () => {
   assert.equal(ADS_SERVICE, "https://riftcompare.com/api/sister-ads");
   assert.equal(ADS_FEED, "https://riftcompare.com/api/sister-ads/dex");
-  assert.equal(WEEK_PRICE_USD, 100);
+  assert.equal(WEEK_PRICE_USD, 19);
 });
 
 test("the banner is labelled a paid link, kept out of the comparison, and its link is sponsored", () => {
