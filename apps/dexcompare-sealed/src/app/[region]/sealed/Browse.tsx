@@ -16,6 +16,7 @@ import type { RegionInfo } from "@/lib/regions";
 import { pageMeta, regionAlternates } from "@/lib/seo";
 import { storesInMarket } from "@/lib/stores";
 import { weeklyBoxLive } from "@/lib/weekly-box";
+import { ReturnCard } from "@/components/ReturnCard";
 
 // Shared by /[region]/sealed (page 1) and /[region]/sealed/page/[n]. Both are CDN-cached renders of the same list: a page segment, not
 // ?page=, because reading searchParams would make the route dynamic and re-query the database on every request (src/lib/db.ts,
@@ -79,6 +80,7 @@ export async function BrowsePage({ r, page }: { r: RegionInfo; page: number }) {
       {page === 1 && <InlineAds region={r.region} tiles={[]} className="mt-4" at="top" />}
       <h2 className="sr-only">Products</h2>
       <div className="mt-6">
+        <ReturnCard />
         {/* Page 1 only: the sealed Pokémon strip (image tiles of real listings; the compact CTA row when there are none), on a row of its
             own after the first products of the unfiltered list (BrowseGrid places it). */}
         <BrowseGrid
