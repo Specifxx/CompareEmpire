@@ -692,6 +692,15 @@ export default async function ProductPage({ params }: { params: { region: string
                 <ShareButton title={heading} path={`/${r.region}/p/${p.slug}`} kind="product" deal={`/${r.region}/deals`} text={shareText(heading, priceGap(open.filter((o) => !o.marketplace).map((o) => ({ priceCents: o.priceCents, storeName: o.storeName }))), (c) => money(c, r.market))} className="float-right -mt-1 ml-2" />
                 <h1 className="ph-h1-sm">{heading}</h1>
               </div>
+              {/* AEO (2026-12-18): one plain sentence an answer engine can quote, under the h1: the cheapest open offer here (a store or
+                  TCGplayer, never eBay or Amazon), the day it was read and how many of this region's stores have it. Visible, server-rendered. */}
+              {best && (
+                <p className="mt-1 text-sm text-muted" data-answer="">
+                  {pre ? "Cheapest pre-order price" : "Cheapest in-stock price"} for {heading} in {r.inName} (checked {dayMonthYear(best.lastSeen ?? new Date(now))}):{" "}
+                  <strong className="text-ink">{money(best.priceCents, r.market)}</strong> {best.marketplace ? "on" : "at"} {best.storeName}
+                  {stores.length ? `, ${openStores} of ${plural(stores.length, `${r.adjective} store`)} ${pre ? "taking pre-orders" : "in stock"}` : ""}.
+                </p>
+              )}
               {/* My collection (lib/vault.ts): valued in this region from /prices.json, kept in the browser only. */}
               <VaultAddButton id={p.id} name={heading} href={`/${r.region}/p/${p.slug}`} image={img?.small ?? null} market={r.market} currency={r.currency} addedCents={here?.lowestPriceCents ?? 0} className="mt-3" />
             </div>
