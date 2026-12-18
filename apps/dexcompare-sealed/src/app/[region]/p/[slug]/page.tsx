@@ -72,6 +72,7 @@ import { caseFor } from "@/lib/case-link";
 import { caseLineFor } from "@/lib/case-line";
 import { detailIndexed, productNoindex } from "@/lib/index-tiers";
 import { productFaq } from "@/lib/product-faq";
+import { faqJsonLd } from "@/lib/hub-summary";
 import { isPreorderSet } from "@/lib/release";
 import { regionOrNotFound, REGION_LIST, type Market, type RegionInfo } from "@/lib/regions";
 import { RRP_NOTE, usMsrpCents } from "@/lib/rrp";
@@ -1137,6 +1138,8 @@ export default async function ProductPage({ params }: { params: { region: string
       {/* Remembered in this browser only, for the region home's "Recently viewed" (components/Recent.tsx). */}
       <RecentTracker region={r.region} slug={p.slug} />
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />}
+      {/* GEO (Bill, 18 Dec 2026): the questions the page answers in its visible FAQ, as FAQPage, so answer engines can quote them. */}
+      {faq.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd(faq)) }} />}
       {/* Ads sit below the page's own content, never above it (2026-11-19, core-update quality pass). */}
       <InlineAds region={r.region} tiles={tcgTiles} className="mt-8" at="bottom" />
     </div>
