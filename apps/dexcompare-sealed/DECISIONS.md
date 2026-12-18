@@ -2937,3 +2937,11 @@ checkout would refuse never gets a checkout button: their plan reads "Your curre
 (an in-place Stripe update through the same route, never a second subscription), anything else opens billing. A pass holder,
 whom checkout accepts, keeps the ordinary buttons and the price-rise note; nobody already paying sees that note. Passes a member
 cannot buy show as prices only. `tests/premium-member-plans.test.ts`; RiftCompare DECISIONS.md, 2026-12-17.
+
+
+## 2026-12-18: Address-bar search (OpenSearch)
+
+Bill asked how to get people to check us instead of Google. `/opensearch.xml` (lib/opensearch.ts, one static file) and a
+`<link rel="search">` in the root layout let Chrome, Edge and Firefox add the site as a search engine (type the address,
+press Tab, search). The template is the page the site's own search box opens, tagged `utm_source=browser-search` so these
+searches are counted (Vercel query params). No suggestions endpoint: it would be a function per keystroke.
