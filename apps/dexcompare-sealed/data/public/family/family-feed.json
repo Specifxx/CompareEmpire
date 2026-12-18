@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-18T00:46:34.940Z",
+ "generatedAt": "2026-12-18T09:47:39.027Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -39,6 +39,20 @@
    "refCents": 7500,
    "refLabel": "median store price",
    "savingPct": 47
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
+   "title": "Chaos Rising Build & Battle Box",
+   "url": "https://dexcompare.io/au/p/chaos-rising-build-and-battle-box",
+   "cents": 4500,
+   "currency": "AUD",
+   "store": "Ozzie Collectables",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684454_in_1000x1000.jpg",
+   "refCents": 7499,
+   "refLabel": "median store price",
+   "savingPct": 40
   },
   {
    "kind": "deal",
@@ -99,20 +113,6 @@
   {
    "kind": "deal",
    "cluster": "cards",
-   "region": "AU",
-   "title": "Black Bolt Japanese Booster Pack (SV11B)",
-   "url": "https://dexcompare.io/au/p/black-bolt-sv11b-japanese-booster-pack",
-   "cents": 1000,
-   "currency": "AUD",
-   "store": "Hightide Tabletop Gaming",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/636736_in_1000x1000.jpg",
-   "refCents": 1500,
-   "refLabel": "median store price",
-   "savingPct": 33
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
    "region": "NZ",
    "title": "30th Celebration Elite Trainer Box",
    "url": "https://dexcompare.io/nz/p/30th-celebration-elite-trainer-box",
@@ -162,7 +162,7 @@
    "currency": "NZD",
    "store": "Game Corner",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/672394_in_1000x1000.jpg",
-   "refCents": 36000,
+   "refCents": 35999,
    "refLabel": "median store price",
    "savingPct": 17
   },
@@ -184,15 +184,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
-   "title": "Delta Reign Booster Box",
-   "url": "https://dexcompare.io/nz/p/delta-reign-booster-box",
-   "cents": 31500,
+   "title": "Astral Radiance Booster Box",
+   "url": "https://dexcompare.io/nz/p/astral-radiance-booster-box",
+   "cents": 68999,
    "currency": "NZD",
-   "store": "Game Corner",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/712094_in_1000x1000.jpg",
-   "refCents": 36000,
+   "store": "Poke Stash",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/265519_in_1000x1000.jpg",
+   "refCents": 77888,
    "refLabel": "median store price",
-   "savingPct": 13
+   "savingPct": 11
   },
   {
    "kind": "deal",
@@ -219,6 +219,20 @@
    "store": "OneStopTCG",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/230401_in_1000x1000.jpg",
    "refCents": 13499,
+   "refLabel": "median store price",
+   "savingPct": 49
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Glory of Team Rocket Japanese Booster Box (SV10)",
+   "url": "https://dexcompare.io/us/p/glory-of-team-rocket-sv10-japanese-booster-box",
+   "cents": 9499,
+   "currency": "USD",
+   "store": "Primepull TCG",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/629197_in_1000x1000.jpg",
+   "refCents": 18499,
    "refLabel": "median store price",
    "savingPct": 49
   },
@@ -263,20 +277,6 @@
    "refCents": 4500,
    "refLabel": "median store price",
    "savingPct": 33
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Black Bolt Japanese Booster Box (SV11B)",
-   "url": "https://dexcompare.io/us/p/black-bolt-sv11b-japanese-booster-box",
-   "cents": 14499,
-   "currency": "USD",
-   "store": "Collector Store",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/637384_in_1000x1000.jpg",
-   "refCents": 20995,
-   "refLabel": "median store price",
-   "savingPct": 31
   },
   {
    "kind": "deal",
@@ -478,20 +478,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
-   "title": "Palafin ex Box",
-   "url": "https://dexcompare.io/eu/p/palafin-ex-box",
-   "cents": 2090,
-   "currency": "EUR",
-   "store": "Spielewelt Amberg",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/547129_in_1000x1000.jpg",
-   "refCents": 3999,
-   "refLabel": "median store price",
-   "savingPct": 48
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
    "title": "Destined Rivals Booster Pack",
    "url": "https://dexcompare.io/eu/p/destined-rivals-booster-pack",
    "cents": 700,
@@ -526,7 +512,21 @@
    "currency": "EUR",
    "store": "Poke Planet (Mr Collect)",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/636737_in_1000x1000.jpg",
-   "refCents": 898,
+   "refCents": 900,
+   "refLabel": "median store price",
+   "savingPct": 44
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "First Partner Booster Collection Series 2",
+   "url": "https://dexcompare.io/eu/p/first-partner-booster-collection-series-2",
+   "cents": 2795,
+   "currency": "EUR",
+   "store": "The Dragoncard",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/701484_in_1000x1000.jpg",
+   "refCents": 4999,
    "refLabel": "median store price",
    "savingPct": 44
   },
@@ -557,6 +557,20 @@
    "refCents": 390,
    "refLabel": "median store price",
    "savingPct": 37
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "SG",
+   "title": "30th Celebration - 2-Pack Blister",
+   "url": "https://dexcompare.io/sg/p/30th-celebration-2-pack-blister",
+   "cents": 2500,
+   "currency": "SGD",
+   "store": "The TCG Alchemists",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704148_in_1000x1000.jpg",
+   "refCents": 3590,
+   "refLabel": "median store price",
+   "savingPct": 30
   },
   {
    "kind": "deal",
@@ -599,20 +613,6 @@
    "refCents": 22200,
    "refLabel": "median store price",
    "savingPct": 28
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "SG",
-   "title": "Pitch Black Elite Trainer Box",
-   "url": "https://dexcompare.io/sg/p/pitch-black-elite-trainer-box",
-   "cents": 11000,
-   "currency": "SGD",
-   "store": "Cardboard Collectible",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692947_in_1000x1000.jpg",
-   "refCents": 15000,
-   "refLabel": "median store price",
-   "savingPct": 27
   }
  ]
 }
