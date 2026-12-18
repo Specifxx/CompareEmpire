@@ -421,7 +421,11 @@ Guides are typed TSX modules, not MDX (`src/content/guides/`):
 3. Link at least three product, set or type pages. The page adds the byline, the table of contents (from the H2s),
    the one eBay strip (`listings-guide`, after the first data block), and in the US the labelled TCGplayer search
    (`guide-tcgplayer`) in the closing "Where to buy" section.
-4. The sitemap (`staticSitemap`) and the `/guides` index pick it up from the registry; `tests/guides.test.ts` checks
+4. Give it one to three real product photos in `src/content/guides/photos.ts`: TCGplayer product ids (from
+   `data/public/products.json`) of the boxes, ETBs, bundles or collections it is about (owner, 2026-12-18: every guide's thumbnail
+   is an actual product, never a drawn or generic image). The first is its link preview (og:image); the photos are its index
+   thumbnail when no live product is open in the region. `tests/guide-photos.test.ts` fails a guide without them.
+5. The sitemap (`staticSitemap`) and the `/guides` index pick it up from the registry; `tests/guides.test.ts` checks
    the dates, description length, links, `BANNED_COPY` and the pack and MSRP numbers. To win back an old URL, add a
    redirect in `next.config.js` above the blanket `/guides/:path(...)` rule (it sends every other `/guides/<slug>` to `/about`,
    except the by-country guide's slug, which it skips), only for a slug that existed under that prefix
