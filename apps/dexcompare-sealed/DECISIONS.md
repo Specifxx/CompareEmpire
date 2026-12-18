@@ -3007,3 +3007,17 @@ product the visitor viewed is often not among them.
 The copy in `src/lib/advertise/` follows RiftCompare (TCGEmpire DECISIONS.md, same date): Bronze US$1.50 per 1,000 monthly
 visits, ending in 9, min US$19 (Silver 2x+1, Gold 3x+2, all nine 40% off); single listing US$19 a week; Store spotlight US$49;
 shops may pay on results through their own affiliate programme. Prices only change in RiftCompare first, then here byte-for-byte.
+
+## 2026-12-18 — TCGplayer leads: the takeover is TCGplayer for everyone, and tg1 (TCGplayer row glow)
+
+Owner, 18 Dec: "TCG player is our biggest lever … the pop-up ads should be more focused around TCG player … the price rows should be
+more focused on TCG player. Maybe TCG player can have a bit of a glow." Numbers (RiftCompare /admin/earnings tags against Vercel
+buy_click): 1-17 Dec on Dex, TCGplayer A$292 tagged from 1,647 clicks (A$0.18 a click) against eBay A$61 from 1,058 (A$0.06); across
+Dex, MTG, Rift, OP and TCG Prices A$0.28 against A$0.16. The takeover split, 12-18 Dec tags: TCGplayer arm A$132.29 (9 orders), eBay arm
+A$10.56 (3). eBay's untagged phone-app sales (about A$40 a day network-wide) are not in the eBay figures, so the row change is an A/B
+guarded on paid clicks, not a straight switch.
+- `TAKEOVER_STORE` = "tcgplayer" from the next release (settings "h5"); the 10% holdout stays, so the pop-up's net effect stays readable.
+- tg1 (lib/xp.ts): "glow" gives li[data-row="tcgplayer"] a soft blue wash, a blue left edge and a ring on its button (globals.css; CSS
+  only, nothing moves, the Ad tag stays, no row is called the cheapest). The calm-palette rule gives way for this row only, by the
+  owner's ask. Goal TCGplayer clicks per visit, guard paid; 19 Dec to 2 Jan, sequential. Ship if TCGplayer clicks rise and paid and
+  buy clicks do not fall.
