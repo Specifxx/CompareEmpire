@@ -3,12 +3,16 @@
 import { useEffect } from "react";
 import { Analytics, type BeforeSendEvent } from "@vercel/analytics/react";
 import { readCampaign } from "@/lib/campaign";
+import { isAutomatedBrowser } from "@/lib/automated-browser";
 
 // Vercel Web Analytics, with the query string dropped from every page view:
 // /au/sealed?q=… would otherwise send whatever a visitor typed into search.
 // The path is enough to count the page. beforeSend has to be a client-side
 // function, which is why this is its own component rather than the layout's.
+// A scripted browser (navigator.webdriver, or a UA naming itself a bot) sends nothing: each event is billed and scraper fleets
+// run real Chrome (lib/automated-browser.ts). People are never filtered; links and tags are untouched.
 function stripQuery(event: BeforeSendEvent): BeforeSendEvent | null {
+  if (isAutomatedBrowser()) return null;
   try {
     const u = new URL(event.url);
     if (!u.search) return event;
