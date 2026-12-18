@@ -1,4 +1,4 @@
-import { railTcgplayerTiles, tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
+import { boxFirstTiles, railTcgplayerTiles, tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
 
 // GET /api/ad-tiles: the TCGplayer products the ad columns, banners, dock and pop-up draw on the pages that sit under the (site) layout
 // (components/SiteAds.tsx). That layout is prerendered at build and must not read the database, so the browser asks here instead; a
@@ -11,6 +11,7 @@ export async function GET() {
   // `pool`: the TCGplayer takeover test's candidates (components/TcgTakeover.tsx, owner 2026-12-11): the same popularity order, deeper,
   // with each product's set slug and type so the browser can pick what this visitor browsed (lib/takeover.ts).
   const [tiles, pool] = await Promise.all([tcgplayerTiles().catch((): TcgplayerTile[] => []), railTcgplayerTiles(36).catch((): TcgplayerTile[] => [])]);
-  const rail = pool.slice(0, 10);
+  // The rails: boxes and cases first (lib/sealed-rank.ts, owner 2026-12-18); the takeover pool keeps its popularity order.
+  const rail = boxFirstTiles(pool, 20);
   return Response.json({ tiles, rail, pool }, { headers: { "Cache-Control": "public, s-maxage=21600, stale-while-revalidate=86400" } });
 }
