@@ -32,13 +32,16 @@ export const TAKEOVER = { start: Date.parse("2026-12-11T05:00:00Z"), end: Date.p
 // 2.5 s, 5 s lock, pages 1/5/9, at most 3 a visit, 6 tiles. Read the two periods apart (event `takeover` v carries "h2" from now).
 export const OPEN_AFTER_MS = 1500;
 // Back to 5 s from 11 Dec ~08:45 UTC (owner, 08:35: "Make it a 5 second timer pls"); everything else of h2 stays: "h3".
-export const CLOSE_LOCK_S = 5;
-export const REPEAT_EVERY = 1;
-export const MAX_PER_VISIT = 12;
+// SOFTER "h6" from 19 Dec 2026 (owner: a visitor called one of our sites "really annoying with mandatory pop up ads, with countdown
+// timers … Avoid it"; "make the pop-ups less mandatory … like 3 seconds"; the shared kit's "k2" on every other site): 3 s lock,
+// pages 1/4/7/10, at most 4 a visit, and no same-page re-open after a close.
+export const CLOSE_LOCK_S = 3;
+export const REPEAT_EVERY = 3;
+export const MAX_PER_VISIT = 4;
 export const SHOW = 8;
 /** After a close, staying on the same page this long brings it back once more (at most REOPENS_PER_PAGE extra a page). */
 export const REOPEN_AFTER_MS = 45_000;
-export const REOPENS_PER_PAGE = 1;
+export const REOPENS_PER_PAGE = 0;
 /** SWAPPED TO EBAY from 15 Dec 2026 ~12:00 UTC (owner, 11:44 UTC: "can we make the tcgplayer pop up ads ebay on dex instead … switch
  *  immediately I want to do a quick A/B test before they switch off"; MTG Compare's twin goes the other way, to TCGplayer). Same
  *  sheet, timing, lock and tailored product pick; each tile is a tagged eBay Buy It Now search for that product (placement
@@ -53,10 +56,10 @@ export const TAKEOVER_STORE: "tcgplayer" | "ebay" | "split" = "tcgplayer";
 export type TakeoverArm = "tcgplayer" | "ebay";
 /** The settings version on every event, so each period reads apart: "h1" (11 Dec 05:00-08:15 UTC, no suffix), "h2", "h3"
  *  (TCGplayer, to 15 Dec ~12:00 UTC), "e1" (eBay, 15 Dec ~12:00 UTC to 16 Dec 07:00 UTC), then the randomised split from 16 Dec:
- *  "h4" (TCGplayer arm) and "e2" (eBay arm); "h5" TCGplayer for everyone from 19 Dec. */
+ *  "h4" (TCGplayer arm) and "e2" (eBay arm); "h5" TCGplayer for everyone from 19 Dec, "h6" the softer timing (3 s lock, pages 1/4/7/10, 4 a visit) from its release. */
 export function takeoverSettings(arm: TakeoverArm): string {
   if (TAKEOVER_STORE === "split") return arm === "ebay" ? "e2" : "h4";
-  return arm === "ebay" ? "e1" : "h5";
+  return arm === "ebay" ? "e1" : "h6";
 }
 const ARM_KEY = "tko-arm";
 /** This browser's arm: the fixed store, or for "split" a 50/50 draw kept in localStorage (no storage: drawn per page load). */
@@ -81,7 +84,7 @@ export function takeoverLive(now: number, on = TAKEOVER_ON && !CORE_QUIET): bool
   return on && now >= TAKEOVER.start && now < TAKEOVER.end;
 }
 
-/** Whether the visit's `view`-th page (1 = landing) opens the takeover, given how many it already showed. Views 1, 5, 9 … */
+/** Whether the visit's `view`-th page (1 = landing) opens the takeover, given how many it already showed. Views 1, 4, 7, 10. */
 export function takeoverDue(view: number, shown: number): boolean {
   if (view < 1 || shown >= MAX_PER_VISIT) return false;
   return (view - 1) % REPEAT_EVERY === 0;
@@ -145,8 +148,8 @@ export function rankPool<T extends PoolTile>(pool: readonly T[], p: Profile): { 
 /** Seconds the takeover was open, in buckets for the event (one short value). */
 export function closeBucket(ms: number): string {
   const s = ms / 1000;
-  if (s < 6) return "5s";
-  if (s < 10) return "6-9s";
+  if (s < 4) return "3s";
+  if (s < 10) return "4-9s";
   if (s < 20) return "10-19s";
   if (s < 60) return "20-59s";
   return "60s+";

@@ -12,14 +12,14 @@ test("live only inside the two-week window and only while switched on", () => {
   // Kept on after the 11-16 Dec read (owner, 16 Dec), to 16 Jan 2027: still a dated window, never open-ended.
   assert.equal(TAKEOVER.end, Date.parse("2027-01-16T00:00:00Z"));
   assert.ok(TAKEOVER.end - TAKEOVER.start <= 40 * 86400e3, "not open-ended");
-  assert.equal(CLOSE_LOCK_S, 5);
+  assert.equal(CLOSE_LOCK_S, 3);
   assert.ok(CLOSE_LOCK_S <= 10, "always closable within ten seconds");
 });
 
 test("opens on every page view, at most twelve a visit (owner, 11 Dec 08:00: more often)", () => {
-  assert.deepEqual([1, 2, 3, 4, 5].map((v) => takeoverDue(v, 0)), [true, true, true, true, true]);
-  assert.equal(takeoverDue(20, 12), false);
-  assert.equal(takeoverDue(20, 11), true);
+  assert.deepEqual([1, 2, 3, 4, 5, 7].map((v) => takeoverDue(v, 0)), [true, false, false, true, false, true]);
+  assert.equal(takeoverDue(10, 4), false);
+  assert.equal(takeoverDue(10, 3), true);
 });
 
 test("the pick follows what the visitor browsed, else popularity", () => {
@@ -39,7 +39,7 @@ test("the pick follows what the visitor browsed, else popularity", () => {
 });
 
 test("close buckets", () => {
-  assert.equal(closeBucket(5200), "5s");
+  assert.equal(closeBucket(3200), "3s");
   assert.equal(closeBucket(90_000), "60s+");
 });
 
@@ -49,7 +49,7 @@ test("the takeover is TCGplayer or eBay only, tagged, labelled, and waits for ty
   // eBay since 15 Dec (owner): tagged searches only, its own placement, no eBay price claimed.
   // From 16 Dec a randomised split: each browser keeps one arm, events read apart ("h4" TCGplayer, "e2" eBay).
   assert.equal(TAKEOVER_STORE, "tcgplayer");
-  assert.equal(takeoverSettings("tcgplayer"), "h5");
+  assert.equal(takeoverSettings("tcgplayer"), "h6");
   assert.match(src, /tcgplayerAffiliateUrl\(t\.url, region, P\)/);
   assert.match(src, /"tcg-takeover"/);
   assert.match(src, /ebaySearchUrl\(t\.name, region, P\)/);
