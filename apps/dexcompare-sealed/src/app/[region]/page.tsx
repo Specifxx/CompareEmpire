@@ -24,7 +24,7 @@ import { Empty, Section, type EmptyAction } from "@/components/Section";
 import { NEAR_RETAIL_PATH } from "@/lib/near-retail";
 import { Tabs, type Tab } from "@/components/Tabs";
 import { Fold, Folds } from "@/components/Fold";
-import { homeRails, regionOverview, tcgplayerTiles, type ProductCardData } from "@/lib/data";
+import { homeRails, hotSingleTiles, regionOverview, tcgplayerTiles, withSingles, type ProductCardData } from "@/lib/data";
 import { InlineAds } from "@/components/InlineAds";
 import { dealsCopy, dealsInMarket, fitTitle, homeCopy, nearestRegion } from "@/lib/deals";
 import { cardOpen } from "@/lib/compact";
@@ -98,7 +98,7 @@ export default async function RegionHome({ params }: { params: { region: string 
     loadMarketReport(r.market),
     setCountsGrouped(r.market),
     typeLabelsInMarket(r.market),
-    tcgplayerTiles({ take: 12, minCents: FEATURE_MIN_USD_CENTS }).catch(() => []),
+    tcgplayerTiles({ take: 12, minCents: FEATURE_MIN_USD_CENTS }).then((t) => withSingles(t, hotSingleTiles([]))).catch(() => []),
   ]);
   // The test kit's d1 (lib/xp.ts): today's Price Duel pair, for half of the visitors (components/DuelTeaser.tsx).
   const duel = teaserPairs(upcomingPuzzles(await dailyPool(r.market).catch(() => []), dayKey(new Date())));

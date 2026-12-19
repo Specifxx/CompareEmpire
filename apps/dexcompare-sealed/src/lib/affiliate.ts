@@ -148,8 +148,27 @@ export const PLACEMENTS = [
   "merch-chase-ebay", // the same table: eBay search link
   "preorder-reveal-tcgplayer", // an upcoming set's pre-order page: its revealed cards (components/RevealedCards.tsx, 2026-12-19)
   "preorder-reveal-chase-tcgplayer", // the same block: the dearest revealed cards picked out
+  // SINGLES IN THE ADS (owner, 2026-12-19; lib/ad-singles.ts): a single card's tile in a TCGplayer ad reads apart from the sealed
+  // tiles beside it, so its earnings are attributable. Each is the "-single" twin of the surface's own placement (tilePlacement).
+  "gutter-tcg-single",
+  "phone-tcg-top-single",
+  "phone-tcg-single",
+  "tcgplayer-strip-inline-single",
+  "tcgplayer-strip-dock-single",
+  "tcgplayer-strip-quickview-single",
+  "heavy-top-tcg-single",
+  "heavy-popup-single",
+  "tcg-takeover-single",
+  "tcg-bubble-single",
 ] as const;
 export type Placement = (typeof PLACEMENTS)[number];
+
+/** A tile's placement: the surface's own for a sealed product, its "-single" twin for a single card (lib/ad-singles.ts). */
+export function tilePlacement(placement: Placement, tile: { kind?: string } | null | undefined): Placement {
+  if (tile?.kind !== "single") return placement;
+  const twin = `${placement}-single`;
+  return (PLACEMENTS as readonly string[]).includes(twin) ? (twin as Placement) : placement;
+}
 
 // Both networks give us one free-text field per click, and it is the only way
 // to learn WHERE revenue comes from. Format: dex-<region>-<placement>, e.g.

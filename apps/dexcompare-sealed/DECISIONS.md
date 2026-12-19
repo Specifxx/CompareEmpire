@@ -3105,3 +3105,17 @@ A$77), while a tagged box order earns about A$3.
 
 Read on 2 Jan 2027: clicks on the `*-chase-graded` and `hot-cards-*` placements and `/chase-cards` visits (Vercel), and EPN sales
 on `dex-*-*-chase-graded` / `hot-cards-*` custom ids.
+
+## 2026-12-19: Singles back in the TCGplayer ads, one tile in three (owner)
+
+Owner, 19 Dec: "we need some popular single cards in the ad listings for dex/mtgcompare. It should be a 1:2 split between
+singles:sealed on the ads." This replaces the sealed-only rule of 2026-12-08 for every TCGplayer ad that lists products: the side
+rails, the phone top strip and phone strip, the heavy banners and pop-up, the takeover, the deals bubble, the dock and the in-page
+strips. `lib/ad-singles.ts` (the same file as MTG Compare's) deals the cards in at positions 2, 5, 8 …, so any three tiles hold two
+sealed products and one card and the lead tile stays the most popular sealed product. The cards are the chase cards
+(data/cards/chase.json) of the RELEASED sets whose sealed product is most viewed, round-robin across those sets, US$10-500 at
+TCGplayer's market price, one printing per name, each linking to its TCGplayer product page through Impact; never a presale price.
+A set page puts its own cards first; the boxes-first pin and the takeover's per-visitor ranking reorder each kind on its own, then
+the split is dealt again. Every card tile reads under the "-single" twin of its surface's placement (`gutter-tcg-single`,
+`tcg-takeover-single` …), so card earnings stay attributable. Still no card pages and nothing new in the sitemap (2026-11-30 stands).
+The eBay strips stay sealed: the eBay feeds hold no single-card listings. Tests: `tests/ad-singles.test.ts`.

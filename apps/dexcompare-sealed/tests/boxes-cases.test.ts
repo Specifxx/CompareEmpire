@@ -31,7 +31,8 @@ test("the holdout boots in <head>, hides bx-only blocks, and buy clicks carry th
   assert.match(link, /bxClick\(/);
   assert.match(read("src/components/GuideSetBox.tsx"), /className="bx-only/);
   // The takeover keeps its own popularity pool; only the rails are box-first.
-  assert.match(read("src/app/api/ad-tiles/route.ts"), /const rail = boxFirstTiles\(pool, 20\);[\s\S]*\{ tiles, rail, pool \}/);
+  // Singles in the ads (owner, 2026-12-19): one tile in three a single card, dealt in after the boxes-first order.
+  assert.match(read("src/app/api/ad-tiles/route.ts"), /const rail = withSingles\(boxFirstTiles\(sealedPool, 20\), singles\);[\s\S]*\{ tiles, rail, pool \}/);
 });
 
 test("alert feed: a box points at its same-set case (RiftCompare's alert email adds the case line)", async () => {

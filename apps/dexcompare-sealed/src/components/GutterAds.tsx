@@ -14,7 +14,8 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { pinContext } from "@/lib/sealed-rank";
-import { REL_SPONSORED, TCGPLAYER_RETAILER, tcgplayerAffiliateUrl, type Placement } from "@/lib/affiliate";
+import { REL_SPONSORED, TCGPLAYER_RETAILER, tcgplayerAffiliateUrl, tilePlacement, type Placement } from "@/lib/affiliate";
+import { ownSetFirst, remix } from "@/lib/ad-singles";
 import type { TcgplayerTile } from "@/lib/data";
 import { tcgAdPrice } from "@/lib/ad-price";
 import { thumb } from "@/lib/images";
@@ -30,7 +31,7 @@ export const GUTTER_TILES = 10;
 export const PER_SIDE = 5;
 const TCG: Placement = "gutter-tcg";
 
-type Tile = { key: string; href: string; img: string; title: string; price: string };
+type Tile = { key: string; href: string; img: string; title: string; price: string; placement: Placement };
 
 
 /**
@@ -76,7 +77,9 @@ function GutterAdsOn({ region, tiles, sides = "both" }: { region: Region; tiles:
   if (!wide) return null;
   // Boxes and cases (owner, 2026-12-18; lib/sealed-rank.ts): on a set's page that set's case, then box, take the first tiles.
   const set = /\/sets\/([^/?#]+)/.exec(pathname ?? "")?.[1] ?? null;
-  const ordered = set ? pinContext(tiles, (t) => ({ set: t.setSlug ?? null, type: `${t.type ?? ""} ${t.name}` }), { set }, { boxAlso: ["elite trainer box", "etb"] }) : tiles;
+  // One in three a single card (owner, 2026-12-19; lib/ad-singles.ts): the pin reorders the sealed tiles only, then the split is dealt
+  // again, the set's own chase cards first.
+  const ordered = set ? remix(tiles, (s) => pinContext(s, (t) => ({ set: t.setSlug ?? null, type: `${t.type ?? ""} ${t.name}` }), { set }, { boxAlso: ["elite trainer box", "etb"] }), (c) => ownSetFirst(c, set)) : tiles;
   const { left, right } = splitSides(ordered.slice(0, GUTTER_TILES), sides);
   return (
     <>
@@ -95,10 +98,11 @@ export function SoftGutterAds({ tiles, sides = "both" }: { tiles: TcgplayerTile[
 function toItems(tiles: TcgplayerTile[], region: Region): Tile[] {
   return tiles.map((t) => ({
     key: `t${t.slug}`,
-    href: tcgplayerAffiliateUrl(t.url, region, TCG),
+    href: tcgplayerAffiliateUrl(t.url, region, tilePlacement(TCG, t)),
     img: thumb(t.imageUrl, 400) ?? t.imageUrl,
     title: t.name,
     price: tcgAdPrice(t.priceCents, region, t.fx),
+    placement: tilePlacement(TCG, t),
   }));
 }
 
@@ -109,7 +113,7 @@ function Rail({ side, tiles }: { side: "left" | "right"; tiles: Tile[] }) {
       <ul role="list" className="gutter-list">
         {tiles.map((t) => (
           <li key={t.key}>
-            <OutboundLink href={t.href} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={TCG} title={`${t.title} · ${t.price}`} className="group block">
+            <OutboundLink href={t.href} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={t.placement} title={`${t.title} · ${t.price}`} className="group block">
               <span className="relative block aspect-[3/4] w-full overflow-hidden rounded-md">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={t.img} alt={t.title} width={160} height={213} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-contain opacity-90 transition-opacity group-hover:opacity-100" />

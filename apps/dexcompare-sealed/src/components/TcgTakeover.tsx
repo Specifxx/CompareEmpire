@@ -7,7 +7,8 @@ import { usePathname } from "next/navigation";
 import { track } from "@vercel/analytics";
 import { POPUP_UPSELL_TEXT, notePopupUpsellClick } from "@/lib/popup-upsell";
 import { trackPremium } from "@/lib/premium-member";
-import { REL_SPONSORED, TCGPLAYER_RETAILER, ebayRetailer, ebaySearchUrl, tcgplayerAffiliateUrl, tcgplayerSearchUrl, type Placement } from "@/lib/affiliate";
+import { REL_SPONSORED, TCGPLAYER_RETAILER, ebayRetailer, ebaySearchUrl, tcgplayerAffiliateUrl, tcgplayerSearchUrl, tilePlacement, type Placement } from "@/lib/affiliate";
+import { isSingleSlug, remix } from "@/lib/ad-singles";
 import type { TcgplayerTile } from "@/lib/data";
 import { tcgAdPrice, tcgAdConverted } from "@/lib/ad-price";
 import { thumb } from "@/lib/images";
@@ -133,7 +134,10 @@ function TcgTakeoverShown() {
         const profile = noteView(readProfile(), path, pool);
         writeProfile(profile);
         if (pool.length < 2 || !takeoverDue(view, takeoversShown())) return;
-        const { tiles: ranked, personal } = rankPool(pool, profile);
+        // The visitor's ranking, then one tile in three a single card again (owner, 2026-12-19; lib/ad-singles.ts): each kind keeps its
+        // tailored order, so a card of the set they browse leads the cards.
+        const { tiles: tailored, personal } = rankPool(pool, profile);
+        const ranked = remix(tailored);
         const tryOpen = () => {
           if (dead) return;
           if (!takeoverLive(Date.now())) return;
@@ -284,10 +288,10 @@ function TcgTakeoverShown() {
           {tiles.map((t, i) => (
             <div key={t.slug} onClickCapture={() => onPick(i)} onAuxClickCapture={() => onPick(i)}>
               <OutboundLink
-                href={EBAY ? ebaySearchUrl(t.name, region, P) : tcgplayerAffiliateUrl(t.url, region, P)}
+                href={EBAY ? ebaySearchUrl(t.name, region, P) : tcgplayerAffiliateUrl(t.url, region, tilePlacement(P, t))}
                 rel={REL_SPONSORED}
                 retailer={EBAY ? ebayRetailer(region) : TCGPLAYER_RETAILER}
-                placement={P}
+                placement={EBAY ? P : tilePlacement(P, t)}
                 item={{ product: t.slug, store: EBAY ? "ebay" : "tcgplayer", position: i + 1 }}
                 title={EBAY ? `${t.name} on eBay` : `${t.name} · ${tcgAdPrice(t.priceCents, region, t.fx)}`}
                 className="group flex h-full flex-col rounded-xl border border-line bg-surface p-2 transition-colors hover:border-[#1f6fe5]"
@@ -404,12 +408,12 @@ function TakeoverOrBubble() {
       view={view}
       load={() =>
         loadRail().then((tiles) =>
-          tiles.map((t) => ({ key: t.slug, href: tcgplayerAffiliateUrl(t.url, region, P), image: thumb(t.imageUrl, 200) ?? t.imageUrl, name: t.name, price: tcgAdPrice(t.priceCents, region, t.fx) })),
+          tiles.map((t) => ({ key: t.slug, href: tcgplayerAffiliateUrl(t.url, region, tilePlacement(P, t)), image: thumb(t.imageUrl, 200) ?? t.imageUrl, name: t.name, price: tcgAdPrice(t.priceCents, region, t.fx) })),
         )
       }
       renderLink={(t, i, className, children, onPick) => (
         <span style={{ display: "contents" }} onClickCapture={onPick} onAuxClickCapture={onPick}>
-          <OutboundLink href={t.href} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={P} item={{ product: t.key, store: "tcgplayer", position: i + 1 }} title={t.price ? `${t.name} · ${t.price}` : t.name} className={className}>
+          <OutboundLink href={t.href} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={isSingleSlug(t.key) ? "tcg-bubble-single" : P} item={{ product: t.key, store: "tcgplayer", position: i + 1 }} title={t.price ? `${t.name} · ${t.price}` : t.name} className={className}>
             {children}
           </OutboundLink>
         </span>
