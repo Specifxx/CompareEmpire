@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-18T19:59:55.175Z",
+ "generatedAt": "2026-12-19T00:39:10.807Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -394,20 +394,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Paldea Evolved Build & Battle Box",
-   "url": "https://dexcompare.io/ca/p/paldea-evolved-build-and-battle-box",
-   "cents": 5003,
-   "currency": "CAD",
-   "store": "L'Atelier TCG",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/496929_in_1000x1000.jpg",
-   "refCents": 9851,
-   "refLabel": "median store price",
-   "savingPct": 49
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
    "title": "Temporal Forces 3-Pack Blister (Random Promo)",
    "url": "https://dexcompare.io/ca/p/temporal-forces-3-pack-blister-random-promo",
    "cents": 1499,
@@ -436,15 +422,29 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Journey Together Build & Battle Box",
-   "url": "https://dexcompare.io/ca/p/journey-together-build-and-battle-box",
-   "cents": 3002,
+   "title": "Terastal Festival ex Japanese Booster Pack (SV8a)",
+   "url": "https://dexcompare.io/ca/p/terastal-festival-ex-sv8a-japanese-booster-pack",
+   "cents": 1599,
    "currency": "CAD",
-   "store": "L'Atelier TCG",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610954_in_1000x1000.jpg",
-   "refCents": 5499,
+   "store": "Adventurebox",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/603429_in_1000x1000.jpg",
+   "refCents": 2849,
    "refLabel": "median store price",
-   "savingPct": 45
+   "savingPct": 44
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "First Partner Illustration Collection (Series 2)",
+   "url": "https://dexcompare.io/ca/p/first-partner-illustration-collection-series-2-2",
+   "cents": 2295,
+   "currency": "CAD",
+   "store": "Banana Games & Hobby",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
+   "refCents": 4000,
+   "refLabel": "median store price",
+   "savingPct": 43
   },
   {
    "kind": "deal",
@@ -470,7 +470,21 @@
    "currency": "EUR",
    "store": "Universe TCG",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/624683_in_1000x1000.jpg",
-   "refCents": 1295,
+   "refCents": 1297,
+   "refLabel": "median store price",
+   "savingPct": 46
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "Shiny Treasure ex Japanese Booster Pack (SV4a)",
+   "url": "https://dexcompare.io/eu/p/shiny-treasure-ex-sv4a-japanese-booster-pack",
+   "cents": 999,
+   "currency": "EUR",
+   "store": "Side7",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565233_in_1000x1000.jpg",
+   "refCents": 1849,
    "refLabel": "median store price",
    "savingPct": 46
   },
@@ -515,20 +529,6 @@
    "refCents": 4999,
    "refLabel": "median store price",
    "savingPct": 44
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
-   "title": "League Battle Deck - Mega Lucario ex",
-   "url": "https://dexcompare.io/eu/p/league-battle-deck-mega-lucario-ex",
-   "cents": 1995,
-   "currency": "EUR",
-   "store": "CollGamers",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
-   "refCents": 3500,
-   "refLabel": "median store price",
-   "savingPct": 43
   },
   {
    "kind": "deal",
