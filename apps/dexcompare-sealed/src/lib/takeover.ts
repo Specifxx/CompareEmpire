@@ -32,13 +32,16 @@ export const TAKEOVER = { start: Date.parse("2026-12-11T05:00:00Z"), end: Date.p
 // 2.5 s, 5 s lock, pages 1/5/9, at most 3 a visit, 6 tiles. Read the two periods apart (event `takeover` v carries "h2" from now).
 export const OPEN_AFTER_MS = 1500;
 // Back to 5 s from 11 Dec ~08:45 UTC (owner, 08:35: "Make it a 5 second timer pls"); everything else of h2 stays: "h3".
-export const CLOSE_LOCK_S = 5;
-export const REPEAT_EVERY = 1;
-export const MAX_PER_VISIT = 12;
+// CALMER from 19 Dec 2026 (owner, after a visitor wrote "a really annoying site with mandatory pop up ads, with countdown timers …
+// avoid it": "make the pop-ups less mandatory … like 3 seconds"): lock 3 s, every second page, at most 6 a visit, and a close stays
+// closed on that page (no 45 s reopen). Settings "h6" (TCGplayer) / "e3" (eBay) on every event; read apart from h5.
+export const CLOSE_LOCK_S = 3;
+export const REPEAT_EVERY = 2;
+export const MAX_PER_VISIT = 6;
 export const SHOW = 8;
-/** After a close, staying on the same page this long brings it back once more (at most REOPENS_PER_PAGE extra a page). */
+/** After a close, staying on the same page this long would bring it back (at most REOPENS_PER_PAGE extra a page; 0 since 19 Dec). */
 export const REOPEN_AFTER_MS = 45_000;
-export const REOPENS_PER_PAGE = 1;
+export const REOPENS_PER_PAGE = 0;
 /** SWAPPED TO EBAY from 15 Dec 2026 ~12:00 UTC (owner, 11:44 UTC: "can we make the tcgplayer pop up ads ebay on dex instead … switch
  *  immediately I want to do a quick A/B test before they switch off"; MTG Compare's twin goes the other way, to TCGplayer). Same
  *  sheet, timing, lock and tailored product pick; each tile is a tagged eBay Buy It Now search for that product (placement
@@ -53,10 +56,10 @@ export const TAKEOVER_STORE: "tcgplayer" | "ebay" | "split" = "tcgplayer";
 export type TakeoverArm = "tcgplayer" | "ebay";
 /** The settings version on every event, so each period reads apart: "h1" (11 Dec 05:00-08:15 UTC, no suffix), "h2", "h3"
  *  (TCGplayer, to 15 Dec ~12:00 UTC), "e1" (eBay, 15 Dec ~12:00 UTC to 16 Dec 07:00 UTC), then the randomised split from 16 Dec:
- *  "h4" (TCGplayer arm) and "e2" (eBay arm); "h5" TCGplayer for everyone from 19 Dec. */
+ *  "h4" (TCGplayer arm) and "e2" (eBay arm); "h5" TCGplayer for everyone from 19 Dec; "h6"/"e3" (and "h7"/"e4" split) the calmer settings from 19 Dec. */
 export function takeoverSettings(arm: TakeoverArm): string {
-  if (TAKEOVER_STORE === "split") return arm === "ebay" ? "e2" : "h4";
-  return arm === "ebay" ? "e1" : "h5";
+  if (TAKEOVER_STORE === "split") return arm === "ebay" ? "e4" : "h7";
+  return arm === "ebay" ? "e3" : "h6";
 }
 const ARM_KEY = "tko-arm";
 /** This browser's arm: the fixed store, or for "split" a 50/50 draw kept in localStorage (no storage: drawn per page load). */
@@ -81,7 +84,7 @@ export function takeoverLive(now: number, on = TAKEOVER_ON && !CORE_QUIET): bool
   return on && now >= TAKEOVER.start && now < TAKEOVER.end;
 }
 
-/** Whether the visit's `view`-th page (1 = landing) opens the takeover, given how many it already showed. Views 1, 5, 9 … */
+/** Whether the visit's `view`-th page (1 = landing) opens the takeover, given how many it already showed. Views 1, 3, 5 … */
 export function takeoverDue(view: number, shown: number): boolean {
   if (view < 1 || shown >= MAX_PER_VISIT) return false;
   return (view - 1) % REPEAT_EVERY === 0;
