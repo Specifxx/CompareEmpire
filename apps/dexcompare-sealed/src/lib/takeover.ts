@@ -35,9 +35,12 @@ export const OPEN_AFTER_MS = 1500;
 // CALMER from 19 Dec 2026 (owner, after a visitor wrote "a really annoying site with mandatory pop up ads, with countdown timers …
 // avoid it": "make the pop-ups less mandatory … like 3 seconds"): lock 3 s, every second page, at most 6 a visit, and a close stays
 // closed on that page (no 45 s reopen). Settings "h6" (TCGplayer) / "e3" (eBay) on every event; read apart from h5.
-export const CLOSE_LOCK_S = 3;
+// TONED DOWN from 19 Dec 2026 (owner, after the pop-up retention read: pages per phone visit -19% here, a third of shows ended
+// with the tab hidden; "Tone it down then please. And also reduce the time - make it less than 5 seconds"): never on the landing
+// page, only the visit's 2nd and 4th page, at most 2 a visit, lock 2 s. Settings "h8" (TCGplayer) / "e5" (eBay).
+export const CLOSE_LOCK_S = 2;
 export const REPEAT_EVERY = 2;
-export const MAX_PER_VISIT = 6;
+export const MAX_PER_VISIT = 2;
 export const SHOW = 8;
 /** After a close, staying on the same page this long would bring it back (at most REOPENS_PER_PAGE extra a page; 0 since 19 Dec). */
 export const REOPEN_AFTER_MS = 45_000;
@@ -56,10 +59,11 @@ export const TAKEOVER_STORE: "tcgplayer" | "ebay" | "split" = "tcgplayer";
 export type TakeoverArm = "tcgplayer" | "ebay";
 /** The settings version on every event, so each period reads apart: "h1" (11 Dec 05:00-08:15 UTC, no suffix), "h2", "h3"
  *  (TCGplayer, to 15 Dec ~12:00 UTC), "e1" (eBay, 15 Dec ~12:00 UTC to 16 Dec 07:00 UTC), then the randomised split from 16 Dec:
- *  "h4" (TCGplayer arm) and "e2" (eBay arm); "h5" TCGplayer for everyone from 19 Dec; "h6"/"e3" (and "h7"/"e4" split) the calmer settings from 19 Dec. */
+ *  "h4" (TCGplayer arm) and "e2" (eBay arm); "h5" TCGplayer for everyone from 19 Dec; "h6"/"e3" (and "h7"/"e4" split) the calmer settings from 19 Dec;
+ *  "h8"/"e5" (and "h9"/"e6" split) the toned-down settings from 19 Dec (no landing page, pages 2 and 4, 2 s). */
 export function takeoverSettings(arm: TakeoverArm): string {
-  if (TAKEOVER_STORE === "split") return arm === "ebay" ? "e4" : "h7";
-  return arm === "ebay" ? "e3" : "h6";
+  if (TAKEOVER_STORE === "split") return arm === "ebay" ? "e6" : "h9";
+  return arm === "ebay" ? "e5" : "h8";
 }
 const ARM_KEY = "tko-arm";
 /** This browser's arm: the fixed store, or for "split" a 50/50 draw kept in localStorage (no storage: drawn per page load). */
@@ -84,10 +88,10 @@ export function takeoverLive(now: number, on = TAKEOVER_ON && !CORE_QUIET): bool
   return on && now >= TAKEOVER.start && now < TAKEOVER.end;
 }
 
-/** Whether the visit's `view`-th page (1 = landing) opens the takeover, given how many it already showed. Views 1, 3, 5 … */
+/** Whether the visit's `view`-th page (1 = landing) opens the takeover, given how many it already showed. Views 2 and 4, never the landing page. */
 export function takeoverDue(view: number, shown: number): boolean {
-  if (view < 1 || shown >= MAX_PER_VISIT) return false;
-  return (view - 1) % REPEAT_EVERY === 0;
+  if (view < 2 || shown >= MAX_PER_VISIT) return false;
+  return view % REPEAT_EVERY === 0;
 }
 
 /** What this browser has looked at on DexCompare, kept only in localStorage (`tko-profile`): never sent anywhere. */
