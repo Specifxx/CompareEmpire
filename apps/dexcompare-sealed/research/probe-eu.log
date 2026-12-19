@@ -1,23 +1,75 @@
-probing 18 stores, 8 at a time…
-[1/18] SG Hideyoshi TCG (https://hideyoshitcg.com): – only 0 ·  · 2s
-[2/18] SG 4elements (https://4elements.sg): – only 0 ·  · 2s
-[3/18] SG OBO Collectibles (https://obocollectibles.com): – only 2 · pokemon · 3s
-[4/18] SG Cards Citadel (https://cardscitadel.com): – only 0 ·  · 4s
-[5/18] SG Mana Pro (https://sg-manapro.com): – only 0 ·  · 4s
-[6/18] SG Hideout (https://hideoutcg.com): – only 0 ·  · 5s
-[7/18] SG Pushas (https://pushas.com): ✗ charges AUD, market SG is SGD ·  · 2s
-[8/18] SG Fyendal Hobby (https://fyendalhobby.com): – only 0 ·  · 5s
-[9/18] SG Card Arena (https://cardarena.sg): – only 0 ·  · 4s
-[10/18] SG Challenger (https://online.challenger.sg): – only 1 · pokemon · 4s
-[11/18] NZ Card Merchant Nelson (https://cardmerchantnelson.co.nz): – only 2 · pokemon-collection · 3s
-[12/18] NZ Game Corner (https://gamecorner.co.nz): ✓ 45 sealed (2 in stock) · pokemon · 4s
-[13/18] NZ Ironhorse Hobbies (https://ironhorsehobbies.co.nz): – only 0 ·  · 4s
-[14/18] NZ Hobby City (https://hobbycity.nz): ✓ 3 sealed (3 in stock) · pokemon · 4s
-[15/18] SG Game Academia (main domain) (https://game-academia.com): ✓ 502 sealed (11 in stock) · pokemon-trading-card-game · 6s
-[16/18] NZ Kapiti Hobbies (https://kapitihobbies.com): – only 0 ·  · 4s
-[17/18] SG Team Board Game (https://teamboardgame.com): – only 1 · search:pokemon · 14s
-[18/18] NZ JB Hi-Fi NZ (https://www.jbhifi.co.nz): – only 0 ·  · 7s
+probing 70 stores, 8 at a time…
+[1/70] EU Arcane Forge (https://arcaneforge.nl): – only 0 ·  · 1s
+[2/70] EU Cards Beyond (https://cardsbeyond.com): ✗ charges CZK, market EU is EUR ·  · 1s
+[3/70] EU CARDWORLD (https://cardworld.be): ✗ no public Shopify or WooCommerce feed ·  · 1s
+[4/70] EU BaronCollections (https://baroncollections.fr): – only 0 ·  · 2s
+[5/70] EU AZ Card & Games (https://azcardtrading.it): – only 0 ·  · 2s
+[6/70] EU Card Collector (https://card-collector.net): – only 2 · pokemon-side-events · 3s
+[7/70] EU Derive Geek (https://derivegeek.fr): – only 0 ·  · 2s
+[8/70] EU CCN Cards (https://ccncards.de): – only 0 ·  · 3s
+[9/70] EU DrawPhase (https://drawphase.pt): ✓ 11 sealed (10 in stock) · pokemon-tcg-portugal · 2s
+[10/70] EU Dungeon Street (https://dungeonstreet.com): – only 0 ·  · 1s
+[11/70] EU DutchTCGCompany (https://dutchtcgcompany.com): – only 0 ·  · 1s
+[12/70] EU Card Club (https://cardclub.de): – only 2 · pokemon-display · 5s
+[13/70] EU EL TURNO EXTRA (https://elturnoextra.es): – only 0 ·  · 1s
+[14/70] EU Collect Avenue (https://collect-avenue.com): – only 2 · pokemon-scelle-display, pokemon-scelle-booster-a-lunite · 4s
+[15/70] EU BSA Carte Collezionabili (https://bsastore.it): – only 0 ·  · 6s
+[16/70] EU EngelFuẞ Verlag & Atelier (https://engelfuss.com): – only 0 ·  · 1s
+[17/70] EU Fuhrious Tradingcards (https://fuhrious-tc.shop): ✗ no public Shopify or WooCommerce feed ·  · 1s
+[18/70] EU Dadi e Mattoncini (https://dadiemattoncini.it): – only 0 ·  · 5s
+[19/70] EU End Turn (https://endturn.pt): – only 0 ·  · 2s
+[20/70] EU Fumetteria Geco (https://fumetteriageco.it): – only 0 ·  · 1s
+[21/70] EU Glitchless Game Store (https://glitchless.de): – only 0 ·  · 1s
+[22/70] EU 1UP (https://1uprm.com): ✗ no public Shopify or WooCommerce feed ·  · 8s
+[23/70] EU Eclipse TCG (https://eclipsetcg.be): – only 0 ·  · 4s
+[24/70] EU Kai of Cards (https://kaiofcards.com): – only 0 ·  · 1s
+[25/70] EU KaibaCards e.U. (https://kaibacards.at): – only 0 ·  · 1s
+[26/70] EU FREAKSHOW STORE GIRONA, SL (https://freakshowstore.com): – only 0 ·  · 3s
+[27/70] EU Fire & Dice (https://fireanddice.it): – only 0 ·  · 3s
+[28/70] EU Grand Line Cards (https://grandlinecards.shop): – only 0 ·  · 2s
+[29/70] EU L'ALIANE (https://laliane.com): – only 1 · pokemon · 1s
+[30/70] EU La Rocca Del Wargaming (https://laroccadelwargaming.it): – only 0 ·  · 1s
+[31/70] EU KARDS Greifswald (https://kardsgreifswald.de): – only 1 · pokemon-tcg · 2s
+[32/70] EU La Gilda di Busto (https://lagildastore.it): – only 2 · pokemon · 2s
+[33/70] EU Legacy of Legends (https://legacy-tcg.com): – only 1 · pokemon · 2s
+[34/70] EU La Contea Cards and Games (https://laconteacardsandgames.it): – only 0 ·  · 3s
+[35/70] EU Lucky Dice (https://luckydice.it): – only 1 · pokemon · 1s
+[36/70] EU LeSpatioport (https://lespatioportboutique.com): – only 0 ·  · 2s
+[37/70] EU Heartforcards (https://heartforcards.com): – only 1 · pokemon · 5s
+[38/70] EU Ludus Belli (https://ludusbelli.com): – only 0 ·  · 1s
+[39/70] EU Kartenbasis (https://kartenbasis.de): – only 0 ·  · 4s
+[40/70] EU MoCards (https://mocards.de): – only 2 · pokemon-tcg-1 · 1s
+[41/70] EU Mental Vault (https://mentalvaultgames.com): – only 0 ·  · 2s
+[42/70] EU Ludisphere (https://ludisphere.fr): – only 0 ·  · 4s
+[43/70] EU NextGen TCG (https://nextgen-tcg.de): – only 1 · pokemon · 1s
+[44/70] EU McGillicuddy's Toy Shop (https://mcgillicuddystoyshop.com): – only 0 ·  · 4s
+[45/70] EU ManaTrust (https://manatrust.com): – only 0 ·  · 4s
+[46/70] EU Leman TCG (https://lemantcg.fr): – only 1 · pochettes-pokemon · 6s
+[47/70] EU olli-baba sammelkarten (https://olli-baba.de): – only 2 · pokemon-sammelkarten · 1s
+[48/70] EU Mulligan TCG Shop (https://mulligantcg.com): – only 0 ·  · 4s
+[49/70] EU Moon-Shadow Store (https://moon-shadow.de): – only 0 ·  · 4s
+[50/70] EU Pocketcards.at (https://pocketcards.at): – only 0 ·  · 1s
+[51/70] EU Ninpo Store (https://ninpostore.com): – only 0 ·  · 2s
+[52/70] EU SephiGames (https://sephigames.com): ✗ no public Shopify or WooCommerce feed ·  · 1s
+[53/70] EU Ronin il Covo dei Samurai (https://ronintcg.it): – only 0 ·  · 2s
+[54/70] EU s'Kartahus (https://skartahus.at): – only 2 · pokemon-tcg · 2s
+[55/70] EU Boutique Carte One Piece (onepiece-cards.com) (https://onepiece-cards.com): – only 0 ·  · 5s
+[56/70] EU Spielewelt (https://nerdbank.de): ✓ 139 sealed (48 in stock) · pokemon · 6s
+[57/70] EU Prückis Cards (https://pruckis.de): ✓ 5 sealed (5 in stock) · pokemon-englisch · 4s
+[58/70] EU Speldorado (https://speldorado.com): ✓ 25 sealed (3 in stock) · pokemon-boosters, pokemon-tcg · 2s
+[59/70] EU SpellNexus (https://spellnexus.com): ✓ 3 sealed (0 in stock) · pokemon · 3s
+[60/70] EU TCG Garden (https://tcg-garden.myshopify.com): – only 0 ·  · 1s
+[61/70] EU TCGFAMILY (https://tcgfamily.nl): – only 0 ·  · 2s
+[62/70] EU Three Stones Games (https://threestonesgames.com): – only 2 · pokemon-tcg · 1s
+[63/70] EU House of Games (https://thehouseofgames.eu): – only 1 · pokemon-trading-card-game · 2s
+[64/70] EU Tierra616 (https://tierra616.es): – only 0 ·  · 2s
+[65/70] EU T-REX TCG (https://t-rextcg.com): – only 2 · singole-5k-pkmn · 4s
+[66/70] EU Shopponi Store (https://shopponistore.com): – only 0 ·  · 6s
+[67/70] EU ReCollectibles (https://recollectibles.de): – only 2 · pokemon-booster, pokemon-blister · 7s
+[68/70] EU spiel-es.de (https://spiel-es.de): – only 2 · pokemon-tin-box, pokemon-displays · 5s
+[69/70] EU Vault of Delights (https://vaultofdelights.com): – only 0 ·  · 3s
+[70/70] EU Ventura Games (https://venturacardgames.com): ✓ 3 sealed (2 in stock) · pokemon-blisters, pokemon-collection-boxes, pokemon-elite-trainer-boxes · 6s
 
-3/18 stores clear the bar (≥3 sealed products): { NZ: 2, SG: 1 }
+6/70 stores clear the bar (≥3 sealed products): { EU: 6 }
 full results: research/probe-eu.json
-wrote 956 stores to src/data/stores.json
+wrote 959 stores to src/data/stores.json

@@ -1,5 +1,16 @@
 [
   {
+    "key": "colorlandtoys",
+    "name": "Colorland Toys",
+    "base": "https://colorlandtoys.com",
+    "market": "AE",
+    "platform": "shopify",
+    "country": "AE",
+    "collections": [
+      "pokemon"
+    ]
+  },
+  {
     "key": "acecollectibles",
     "name": "Ace Collectibles",
     "base": "https://acecollectibles.com.au",
@@ -3526,6 +3537,18 @@
     ]
   },
   {
+    "key": "bangerpack",
+    "name": "Bangerpack",
+    "base": "https://bangerpack.com",
+    "market": "EU",
+    "platform": "googlefeed",
+    "country": "SE",
+    "collections": [
+      "*"
+    ],
+    "feed": "https://cdn.bangerpack.com/shopping-en.xml"
+  },
+  {
     "key": "baruzcard",
     "name": "Baruzcard.it",
     "base": "https://baruzcard.it",
@@ -4165,6 +4188,17 @@
       "pokemon-booster-bundles",
       "pokemon-checklane-blister",
       "pokemon-booster-displays"
+    ]
+  },
+  {
+    "key": "drawphase",
+    "name": "DrawPhase",
+    "base": "https://drawphase.pt",
+    "market": "EU",
+    "platform": "shopify",
+    "country": "PT",
+    "collections": [
+      "pokemon-tcg-portugal"
     ]
   },
   {
@@ -5517,6 +5551,17 @@
     ]
   },
   {
+    "key": "pruckis",
+    "name": "Prückis Cards",
+    "base": "https://pruckis.de",
+    "market": "EU",
+    "platform": "shopify",
+    "country": "DE",
+    "collections": [
+      "pokemon-englisch"
+    ]
+  },
+  {
     "key": "psydeck",
     "name": "Psydeck TCG",
     "base": "https://psydeck.com",
@@ -5676,6 +5721,18 @@
     ]
   },
   {
+    "key": "speldorado",
+    "name": "Speldorado",
+    "base": "https://speldorado.com",
+    "market": "EU",
+    "platform": "shopify",
+    "country": "NL",
+    "collections": [
+      "pokemon-boosters",
+      "pokemon-tcg"
+    ]
+  },
+  {
     "key": "spelenmeer",
     "name": "Spel en Meer",
     "base": "https://spelenmeer.nl",
@@ -5685,6 +5742,17 @@
     "collections": [
       "pokemon",
       "pokemon-trading-card-game"
+    ]
+  },
+  {
+    "key": "spellnexus",
+    "name": "SpellNexus",
+    "base": "https://spellnexus.com",
+    "market": "EU",
+    "platform": "shopify",
+    "country": "ES",
+    "collections": [
+      "pokemon"
     ]
   },
   {
@@ -6099,6 +6167,19 @@
     "collections": [
       "carte_pokemon_japonaises",
       "carte_pokemon_francaises"
+    ]
+  },
+  {
+    "key": "venturacardgames",
+    "name": "Ventura Games",
+    "base": "https://venturacardgames.com",
+    "market": "EU",
+    "platform": "shopify",
+    "country": "PT",
+    "collections": [
+      "pokemon-blisters",
+      "pokemon-collection-boxes",
+      "pokemon-elite-trainer-boxes"
     ]
   },
   {
@@ -9118,6 +9199,17 @@
     ]
   },
   {
+    "key": "hubpokemon",
+    "name": "Hub Pokémon & Card Shop",
+    "base": "https://hubpokemon.com",
+    "market": "US",
+    "platform": "shopify",
+    "country": "US",
+    "collections": [
+      "*"
+    ]
+  },
+  {
     "key": "hypercollectiblestcg",
     "name": "Hyper Collectibles",
     "base": "https://hypercollectiblestcg.com",
@@ -11127,40 +11219,6 @@
       "tins",
       "booster-bundle",
       "pokemon-booster-boxes-1"
-    ]
-  },
-  {
-    "key": "colorlandtoys",
-    "name": "Colorland Toys",
-    "base": "https://colorlandtoys.com",
-    "market": "AE",
-    "platform": "shopify",
-    "country": "AE",
-    "collections": [
-      "pokemon"
-    ]
-  },
-  {
-    "key": "bangerpack",
-    "name": "Bangerpack",
-    "base": "https://bangerpack.com",
-    "market": "EU",
-    "platform": "googlefeed",
-    "country": "SE",
-    "collections": [
-      "*"
-    ],
-    "feed": "https://cdn.bangerpack.com/shopping-en.xml"
-  },
-  {
-    "key": "hubpokemon",
-    "name": "Hub Pokémon & Card Shop",
-    "base": "https://hubpokemon.com",
-    "market": "US",
-    "platform": "shopify",
-    "country": "US",
-    "collections": [
-      "*"
     ]
   }
 ]
