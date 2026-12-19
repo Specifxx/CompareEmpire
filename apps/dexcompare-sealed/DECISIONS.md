@@ -3061,3 +3061,25 @@ websites ... make sure like it's pretty beautiful."
   (Rift, own coin `pb1-arm`, event `rift_pb1`). Bubble events: `bubble` {k: shown|open|close|click|dismiss|empty, v}.
 - **Ship rule.** Bubble wins if paid clicks per exposed visitor hold or rise and buy, deep and back do not fall: then the bubble
   replaces the pop-up on phones. Otherwise the pop-up stays and the bubble is removed.
+## 2026-12-19: In stock at MSRP (owner)
+
+Owner, 19 Dec (growth ventures card, picked "Pokemon push + Warhammer relaunch"): a US "buyable today at or near retail" page with
+restock email alerts and a weekly Reddit post from it. `/us/in-stock-at-msrp` (`src/app/[region]/in-stock-at-msrp/page.tsx`).
+
+- **What counts.** A product rrp.ts prices (Scarlet & Violet and Mega Evolution boxes, ETBs, PC ETBs, bundles, Build & Battle boxes,
+  packs) that is open today at no more than 10% over MSRP (`NEAR_RETAIL_MAX_OVER`, `lib/near-retail.ts`), with 2+ independent
+  stores in stock or TCGplayer (one shop's lone listing under MSRP is too often a misread title), at least half MSRP and its type's
+  floor, and never a booster box of a `noBoosterBox` set. TCGplayer counts: it is buyable and pays. On day one: 15 products (7 boxes
+  and ETBs, 7 bundles and Build & Battle boxes, 1 pack). Most current ETBs sit at $59.99 (20% over), so they are on the alert list.
+- **The list.** One capped read of the US ProductStat rows (`lib/near-retail-data.ts`), then up to 40 product reads for each row's
+  cheapest open offer, drawn as "Buy at <store> · $X" through /go with placement `near-retail` (the drawing page's direct-button
+  pattern). Rendered per request, held by the CDN and purged by every import, so it follows each import. US only (MSRP is TPCi's US
+  list price): every other region 404s, no alternates. No Amazon on the page.
+- **The alerts.** "Not near retail yet": the boxes, ETBs and bundles 2+ stores list that are not near retail, most likely to earn
+  first (`rankCards`), each with `NearRetailAlert`: ONE price alert on RiftCompare's shared service at the near-retail ceiling,
+  sent with `restock: true` (lib/follow.ts), so it fires at that price or when it is back after selling out. No service change.
+- **Links.** The landing hero's one line (`MsrpLink`, US visitors only), "Popular right now", the US home's "In stock today" shelf
+  link, every US sold-out product page (`data-near-retail`), the sitemap.
+- **Measured by.** Buy clickers with placement `near-retail` (empire report, dex-us-near-retail), and alert sign-ups: events
+  `near_retail_alert` {product} and `alert_created` {from: "near-retail"}. Target (estimate): +300-600 buy clickers a week by mid Feb
+  with the weekly Reddit post. `tests/near-retail.test.ts`.

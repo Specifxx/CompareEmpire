@@ -130,6 +130,7 @@ export const PLACEMENTS = [
   "ebay-takeover", // the takeover test swapped to eBay (owner, 2026-12-15; lib/takeover.ts TAKEOVER_STORE)
   "tcg-bubble", // pb1 (lib/deals-bubble.ts, owner 2026-12-19): the phone deals bubble's sheet, tested against the takeover
   "tcg-takeover", // the TCGplayer takeover test (components/TcgTakeover.tsx, lib/takeover.ts, owner 2026-12-11, 11-25 Dec 2026)
+  "near-retail", // /us/in-stock-at-msrp (lib/near-retail.ts, owner 2026-12-19): each near-MSRP product's cheapest in-stock offer
   "missed-drawing", // /us/missed-the-drawing (lib/drawings.ts, 2026-12-14): each drawing product's cheapest in-stock offer
   "product-sold", // "See recent eBay sales" under the product page's price history: eBay's own sold listings (owner, 2026-12-07)
   // The Pokémon merch, games and LEGO hub (/[region]/merch, owner 2026-12-17; lib/merch.ts). Named "merch-…" so the empire report's

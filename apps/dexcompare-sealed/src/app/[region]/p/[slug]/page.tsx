@@ -37,6 +37,7 @@ import { ReportPrice } from "@/components/ReportForms";
 import { PriceAlert } from "@/components/premium/PriceAlert";
 import { RestockAlert } from "@/components/premium/RestockAlert";
 import { ALERT_SITE_KEY } from "@/lib/alert-feed";
+import { NEAR_RETAIL_PATH } from "@/lib/near-retail";
 import { ProductGrid } from "@/components/ProductGrid";
 import { ProductRail } from "@/components/ProductRail";
 import { Section } from "@/components/Section";
@@ -851,6 +852,14 @@ export default async function ProductPage({ params }: { params: { region: string
               </p>
               {optionLink}
               {caseLink}
+              {/* US: what can be bought today at or near MSRP instead (lib/near-retail.ts, owner 2026-12-19). */}
+              {r.region === "us" && (
+                <p className="mt-3 text-sm" data-near-retail="">
+                  <Link href={NEAR_RETAIL_PATH} prefetch={false} className="font-semibold text-brand hover:underline">
+                    See what&rsquo;s in stock at MSRP today <span aria-hidden="true">→</span>
+                  </Link>
+                </p>
+              )}
             </div>
           )}
           {best && historyStats && (

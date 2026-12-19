@@ -21,6 +21,7 @@ import { ChristmasGifts } from "@/components/season/ChristmasGifts";
 import { FlagshipSisters } from "@/components/FlagshipSisters";
 import { Hero, riseAt, type Way } from "@/components/home/Hero";
 import { SoftWaysIn } from "@/components/home/SoftWaysIn";
+import { MsrpLink } from "@/components/home/MsrpLink";
 import { PopularPages } from "@/components/home/PopularPages";
 import { HubFaqSection, HubSummaryText } from "@/components/HubSummary";
 import { RegionsCompared } from "@/components/MarketReport";
@@ -136,6 +137,8 @@ export default async function Landing() {
         {/* The region row, with flags (owner, 2026-11-02): picks in place, like the header's switcher. */}
         <RegionChips className="hero-regions rise mt-6 justify-center" style={riseAt(3)} />
         <SoftWaysIn formId="landing-search" links={HERO_LINKS} />
+        {/* In stock at MSRP (owner, 2026-12-19; lib/near-retail.ts): one line, US visitors only. */}
+        <MsrpLink />
       </Hero>
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/FlagshipSisters.tsx). */}
       <FlagshipSisters className="mt-4" />
