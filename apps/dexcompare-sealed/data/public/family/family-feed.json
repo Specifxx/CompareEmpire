@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-19T09:27:40.156Z",
+ "generatedAt": "2026-12-19T15:30:58.808Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -240,6 +240,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "Journey Together - 3 Pack Blister - Yanmega",
+   "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-yanmega",
+   "cents": 1500,
+   "currency": "USD",
+   "store": "Devastation Store Miami",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610940_in_1000x1000.jpg",
+   "refCents": 2747,
+   "refLabel": "median store price",
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Shiny Treasure ex Japanese Booster Pack (SV4a)",
    "url": "https://dexcompare.io/us/p/shiny-treasure-ex-sv4a-japanese-booster-pack",
    "cents": 1300,
@@ -263,20 +277,6 @@
    "refCents": 15995,
    "refLabel": "median store price",
    "savingPct": 34
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Mega Forces Tin - Mega Darkrai ex",
-   "url": "https://dexcompare.io/us/p/mega-forces-tin-mega-darkrai-ex",
-   "cents": 1999,
-   "currency": "USD",
-   "store": "Phantomich",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/702506_in_1000x1000.jpg",
-   "refCents": 2799,
-   "refLabel": "median store price",
-   "savingPct": 29
   },
   {
    "kind": "deal",
@@ -422,6 +422,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "Valentine’s Collection Box",
+   "url": "https://dexcompare.io/ca/p/valentine-s-collection-box",
+   "cents": 3295,
+   "currency": "CAD",
+   "store": "Vulcan Collectibles",
+   "image": "https://cdn.shopify.com/s/files/1/0620/7658/4128/files/DISOUNT_InstagramPost_-2026-10-29T134616.163.webp?v=1793406775",
+   "refCents": 5995,
+   "refLabel": "median store price",
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Terastal Festival ex Japanese Booster Pack (SV8a)",
    "url": "https://dexcompare.io/ca/p/terastal-festival-ex-sv8a-japanese-booster-pack",
    "cents": 1599,
@@ -431,20 +445,6 @@
    "refCents": 2849,
    "refLabel": "median store price",
    "savingPct": 44
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "First Partner Illustration Collection (Series 2)",
-   "url": "https://dexcompare.io/ca/p/first-partner-illustration-collection-series-2-2",
-   "cents": 2295,
-   "currency": "CAD",
-   "store": "Banana Games & Hobby",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 4000,
-   "refLabel": "median store price",
-   "savingPct": 43
   },
   {
    "kind": "deal",
@@ -492,20 +492,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
-   "title": "Obsidian Flames Booster Pack",
-   "url": "https://dexcompare.io/eu/p/obsidian-flames-booster-pack",
-   "cents": 599,
-   "currency": "EUR",
-   "store": "Spielewelt Amberg",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/501256_in_1000x1000.jpg",
-   "refCents": 1099,
-   "refLabel": "median store price",
-   "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
    "title": "White Flare Japanese Booster Pack (SV11W)",
    "url": "https://dexcompare.io/eu/p/white-flare-sv11w-japanese-booster-pack",
    "cents": 500,
@@ -526,9 +512,23 @@
    "currency": "EUR",
    "store": "The Dragoncard",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/701484_in_1000x1000.jpg",
-   "refCents": 4999,
+   "refCents": 4995,
    "refLabel": "median store price",
    "savingPct": 44
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "League Battle Deck - Mega Lucario ex",
+   "url": "https://dexcompare.io/eu/p/league-battle-deck-mega-lucario-ex",
+   "cents": 1995,
+   "currency": "EUR",
+   "store": "CollGamers",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
+   "refCents": 3500,
+   "refLabel": "median store price",
+   "savingPct": 43
   },
   {
    "kind": "deal",
