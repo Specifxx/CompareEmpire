@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-19T15:30:58.808Z",
+ "generatedAt": "2026-12-19T19:36:03.527Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -226,6 +226,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "League Battle Deck - Mega Lucario ex",
+   "url": "https://dexcompare.io/us/p/league-battle-deck-mega-lucario-ex",
+   "cents": 1299,
+   "currency": "USD",
+   "store": "Zulus Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
+   "refCents": 2499,
+   "refLabel": "median store price",
+   "savingPct": 48
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Glory of Team Rocket Japanese Booster Box (SV10)",
    "url": "https://dexcompare.io/us/p/glory-of-team-rocket-sv10-japanese-booster-box",
    "cents": 9499,
@@ -235,20 +249,6 @@
    "refCents": 17999,
    "refLabel": "median store price",
    "savingPct": 47
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Journey Together - 3 Pack Blister - Yanmega",
-   "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-yanmega",
-   "cents": 1500,
-   "currency": "USD",
-   "store": "Devastation Store Miami",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610940_in_1000x1000.jpg",
-   "refCents": 2747,
-   "refLabel": "median store price",
-   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -422,20 +422,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Valentine’s Collection Box",
-   "url": "https://dexcompare.io/ca/p/valentine-s-collection-box",
-   "cents": 3295,
-   "currency": "CAD",
-   "store": "Vulcan Collectibles",
-   "image": "https://cdn.shopify.com/s/files/1/0620/7658/4128/files/DISOUNT_InstagramPost_-2026-10-29T134616.163.webp?v=1793406775",
-   "refCents": 5995,
-   "refLabel": "median store price",
-   "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
    "title": "Terastal Festival ex Japanese Booster Pack (SV8a)",
    "url": "https://dexcompare.io/ca/p/terastal-festival-ex-sv8a-japanese-booster-pack",
    "cents": 1599,
@@ -443,6 +429,20 @@
    "store": "Adventurebox",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/603429_in_1000x1000.jpg",
    "refCents": 2849,
+   "refLabel": "median store price",
+   "savingPct": 44
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "League Battle Deck [Mega Greninja ex]",
+   "url": "https://dexcompare.io/ca/p/league-battle-deck-mega-greninja-ex",
+   "cents": 1675,
+   "currency": "CAD",
+   "store": "Geek & Co.",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718643_in_1000x1000.jpg",
+   "refCents": 3000,
    "refLabel": "median store price",
    "savingPct": 44
   },
@@ -470,7 +470,7 @@
    "currency": "EUR",
    "store": "Universe TCG",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/624683_in_1000x1000.jpg",
-   "refCents": 1297,
+   "refCents": 1299,
    "refLabel": "median store price",
    "savingPct": 46
   },
