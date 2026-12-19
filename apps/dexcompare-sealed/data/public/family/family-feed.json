@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-19T00:39:10.807Z",
+ "generatedAt": "2026-12-19T09:27:40.156Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -128,20 +128,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
-   "title": "Unova Heavy Hitters Premium Collection",
-   "url": "https://dexcompare.io/nz/p/unova-heavy-hitters-premium-collection",
-   "cents": 19999,
-   "currency": "NZD",
-   "store": "OCARE",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/668632_in_1000x1000.jpg",
-   "refCents": 24999,
-   "refLabel": "median store price",
-   "savingPct": 20
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "NZ",
    "title": "League Battle Deck - Mega Lucario ex",
    "url": "https://dexcompare.io/nz/p/league-battle-deck-mega-lucario-ex",
    "cents": 5188,
@@ -193,6 +179,20 @@
    "refCents": 35999,
    "refLabel": "median store price",
    "savingPct": 14
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "NZ",
+   "title": "Astral Radiance Booster Box",
+   "url": "https://dexcompare.io/nz/p/astral-radiance-booster-box",
+   "cents": 68999,
+   "currency": "NZD",
+   "store": "Poke Stash",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/265519_in_1000x1000.jpg",
+   "refCents": 77888,
+   "refLabel": "median store price",
+   "savingPct": 11
   },
   {
    "kind": "deal",
@@ -268,15 +268,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Ascended Heroes - Tech Sticker Collection - Charmander",
-   "url": "https://dexcompare.io/us/p/ascended-heroes-tech-sticker-collection-charmander",
-   "cents": 2999,
+   "title": "Mega Forces Tin - Mega Darkrai ex",
+   "url": "https://dexcompare.io/us/p/mega-forces-tin-mega-darkrai-ex",
+   "cents": 1999,
    "currency": "USD",
-   "store": "Red Fox Gaming",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/666908_in_1000x1000.jpg",
-   "refCents": 4500,
+   "store": "Phantomich",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/702506_in_1000x1000.jpg",
+   "refCents": 2799,
    "refLabel": "median store price",
-   "savingPct": 33
+   "savingPct": 29
   },
   {
    "kind": "deal",
@@ -291,6 +291,20 @@
    "refCents": 8747,
    "refLabel": "median store price",
    "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
+   "title": "Origin Forme Palkia VSTAR League Battle Deck",
+   "url": "https://dexcompare.io/uk/p/origin-forme-palkia-vstar-league-battle-deck",
+   "cents": 1200,
+   "currency": "GBP",
+   "store": "Gamers@Hart",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/484213_in_1000x1000.jpg",
+   "refCents": 1999,
+   "refLabel": "median store price",
+   "savingPct": 40
   },
   {
    "kind": "deal",
@@ -347,20 +361,6 @@
    "refCents": 550,
    "refLabel": "median store price",
    "savingPct": 36
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
-   "title": "Paradise Dragona Japanese Booster Pack (SV7a)",
-   "url": "https://dexcompare.io/uk/p/paradise-dragona-sv7a-japanese-booster-pack",
-   "cents": 325,
-   "currency": "GBP",
-   "store": "Collectors Kingdom",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/580710_in_1000x1000.jpg",
-   "refCents": 499,
-   "refLabel": "median store price",
-   "savingPct": 35
   },
   {
    "kind": "deal",
