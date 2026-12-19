@@ -21,6 +21,7 @@ import { Hero, HeroPill, riseAt, WaysIn, type Way } from "@/components/home/Hero
 import { FlagshipSisters } from "@/components/FlagshipSisters";
 import { RegionChips } from "@/components/RegionChips";
 import { Empty, Section, type EmptyAction } from "@/components/Section";
+import { NEAR_RETAIL_PATH } from "@/lib/near-retail";
 import { Tabs, type Tab } from "@/components/Tabs";
 import { Fold, Folds } from "@/components/Fold";
 import { homeRails, regionOverview, tcgplayerTiles, type ProductCardData } from "@/lib/data";
@@ -351,7 +352,8 @@ export default async function RegionHome({ params }: { params: { region: string 
             <Empty actions={[{ href: `/${other.region}`, label: `DexCompare ${other.name}` }]}>We&rsquo;re still reading {r.adjective} stores for the first time. Check back shortly.</Empty>
           </div>
         ) : (
-          <Section title="In stock today" className="home-shelf reveal mt-8 sm:mt-12">
+          // US: the shelf's link goes to what is in stock at MSRP (lib/near-retail.ts, owner 2026-12-19).
+          <Section title="In stock today" {...(r.region === "us" ? { href: NEAR_RETAIL_PATH, linkLabel: "In stock at MSRP" } : {})} className="home-shelf reveal mt-8 sm:mt-12">
             <Tabs tabs={shelf} label={`In stock in ${r.inName} today`} />
           </Section>
         )}
