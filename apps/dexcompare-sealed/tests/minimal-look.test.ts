@@ -147,7 +147,9 @@ test("the region home as a crawler reads it: one h1, every shelf list and every 
     }
     // The outline: the shelf, the sets, then the reading matter (folded) and the questions, by their own headings.
     const h2 = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => text(m[1]).trim());
-    assert.deepEqual(h2.slice(0, 2), ["In stock today", "Latest sets"], region);
+    // Today's biggest movers (owner, 2026-12-19) sits between the shelf and the sets when the history has moves.
+    const movers = h2[1] === "Today's biggest movers" || h2[1] === "This week's biggest movers";
+    assert.deepEqual(h2.filter((_, i) => !(movers && i === 1)).slice(0, 2), ["In stock today", "Latest sets"], region);
     assert.equal(h2.at(-1), "Questions about these prices");
     const folds = [...html.matchAll(/<details class="fold" data-fold="([^"]+)"/g)].map((m) => m[1]);
     for (const id of ["report-h", "regions-compared-h", "every-set-h", "today-h"]) assert.ok(folds.includes(id), `${region}: the ${id} fold`);

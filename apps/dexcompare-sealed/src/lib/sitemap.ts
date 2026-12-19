@@ -12,7 +12,7 @@ import { guideIndexed, guidesFor } from "../content/guides";
 import { COUNTRY_GUIDE } from "../content/guides/country-prices";
 import { TOOLS, toolIndexed, toolsIndexIndexed } from "../content/tools";
 import { openPreorderGuides } from "./preorder-guides";
-import { REGION_LIST, REGIONS, regionOfMarket, type Region, type RegionInfo } from "./regions";
+import { REGION_LIST, REGIONS, regionOfMarket, X_DEFAULT_REGION, type Region, type RegionInfo } from "./regions";
 import { JAPANESE_TYPES, PRODUCT_TYPES } from "./sealed-title";
 import { SETS } from "./sets";
 import { SITE_URL } from "./site";
@@ -64,6 +64,8 @@ export function staticSitemap(
   activeStores?: Iterable<string>,
   today = new Date().toISOString().slice(0, 10),
   thin: Partial<Record<Region, readonly string[]>> = {},
+  /** The default region\'s winners & losers weeks that are indexable (yyyy-mm-dd, lib/winners.ts), newest first. */
+  editions: readonly string[] = [],
 ): MetadataRoute.Sitemap {
   const active = activeStores ? new Set(activeStores) : null;
   const out: MetadataRoute.Sitemap = [
@@ -109,6 +111,10 @@ export function staticSitemap(
     // stock; all change with each import.
     out.push(url(`/${r.region}/back-in-stock`, m, "daily", 0.6));
     if (!skip.has("/price-moves")) out.push(url(`/${r.region}/price-moves`, m, "daily", 0.5));
+    // Winners & losers (owner, 2026-12-19; lib/winners.ts): the index in every region while its latest week is not thin, and the
+    // default region's own weeks (the other regions' weeks are noindex).
+    if (!skip.has("/winners-losers")) out.push(url(`/${r.region}/winners-losers`, m, "weekly", 0.6));
+    if (r.region === X_DEFAULT_REGION) for (const d of editions) out.push(url(`/${r.region}/winners-losers/${d}`, null, "monthly", 0.5));
     out.push(url(`/${r.region}/out-of-print`, m, "daily", 0.6));
     // The missed-drawing page (lib/drawings.ts, 2026-12-14): US only, both chains' drawings are US sales.
     if (r.region === "us") out.push(url("/us/missed-the-drawing", m, "daily", 0.6));
