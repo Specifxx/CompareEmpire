@@ -138,6 +138,8 @@ export const PLACEMENTS = [
   "merch-tcgplayer", // a card accessory's TCGplayer supplies search (item page and quick view)
   "merch-chase-tcgplayer", // the hub's "Cards people are buying" table: TCGplayer link
   "merch-chase-ebay", // the same table: eBay search link
+  "preorder-reveal-tcgplayer", // an upcoming set's pre-order page: its revealed cards (components/RevealedCards.tsx, 2026-12-19)
+  "preorder-reveal-chase-tcgplayer", // the same block: the dearest revealed cards picked out
 ] as const;
 export type Placement = (typeof PLACEMENTS)[number];
 
