@@ -12,6 +12,8 @@ import { Ago } from "@/components/Ago";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PreorderMarketplaces } from "@/components/Marketplaces";
 import { OfferTable } from "@/components/OfferTable";
+import { RevealedCards } from "@/components/RevealedCards";
+import { revealsFor } from "@/lib/chase-cards";
 import { Empty, Section } from "@/components/Section";
 import { lastCheckedAt, productIdBySlug, setMarketplaceOffers, setOfferGroups, setStoreReach, type SetOfferGroup, type UsMarketplaceOffer } from "@/lib/data";
 import { cardOpen } from "@/lib/compact";
@@ -121,6 +123,8 @@ export default async function PreorderPage({ params }: Params) {
   ]);
   const now = Date.now();
   const today = new Date(now).toISOString().slice(0, 10);
+  // The set-launch reveal hub (DECISIONS.md 2026-12-19): every card TCGplayer lists for the set so far, while it is on pre-order.
+  const reveals = pre ? revealsFor(set.slug) : [];
   const listed = groups.filter((g) => g.offers.length > 0);
   const open = listed.filter((g) => cardOpen(g.product));
   // The page's one price alert (2026-11-23, site loop Job C: /us/preorders/flowing-fists drew 50 US views in its first week with no
@@ -260,6 +264,8 @@ export default async function PreorderPage({ params }: Params) {
         ))}
 
       {/* A blank guide (an automatic page, lib/preorder-guides.ts) has no announced contents: no section. */}
+      {reveals.length > 0 && <RevealedCards setName={set.name} region={r.region} cards={reveals} today={today} />}
+
       {guide.products.length > 0 && (
       <Section title={`What each ${set.name} product is`} kicker={guide.cardCount ? `${guide.cardCount}${guide.headliners[0] ? ` · headlined by ${guide.headliners[0]}` : ""}` : undefined}>
         <p className="max-w-3xl text-sm text-muted">

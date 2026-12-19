@@ -3030,6 +3030,38 @@ second page, never comes back on a page after it was closed (the 45-60 s same-pa
 (was 8-12). Holdouts, Premium exclusion and the window are unchanged. Events carry a new settings version so the old and new periods
 read apart.
 
+## 2026-12-19: Set-launch reveal hubs on pre-order pages
+
+Owner, 19 Dec (traffic plateau, picked "Hubs + weekly movers + Reddit"): every upcoming set gets a reveal hub. "<set> spoilers" and
+"<set> card list" are the searches a new set brings, and the pre-order page is the set's indexed page before release. The daily
+chase import (`scripts/chase-import.ts`) now also keeps, for every set not out yet, every card TCGplayer lists for it
+(`revealsOfGroup`, no price floor, `reveals` in `data/cards/chase.json`), each with the day we first saw it; the pre-order page draws
+them as "<set> spoilers: every card revealed so far" (`RevealedCards`), newest first, the dearest priced ones picked out, each card's
+link TCGplayer's own page (placements `preorder-reveal-*`). Still no card pages of our own (2026-11-30). Flowing Fists has no TCGplayer
+group yet (19 Dec), so the block appears by itself the day TCGplayer lists its first card. No title, URL or robots change.
+## 2026-12-19: pb1, the phone deals bubble against the pop-up (owner)
+
+Owner, 19 Dec: "a little bubble in the bottom left ... TCG player deals ... you can also have the three dots and you can just
+dismiss that ... we shouldn't include it when we have pop-up ads ... It's either the pop-up ads or that ... do it on our flagship
+websites ... make sure like it's pretty beautiful."
+
+- **The test.** pb1, 20 Dec 2026 to 2 Jan 2027, phones (<768px) only, while the takeover runs, on RiftCompare, DexCompare, MTG
+  Compare and TCG Prices. Arm `popup` (control) keeps the toned-down takeover (k3) exactly as it is; arm `bubble` gets NO pop-up and
+  instead, from the visit's 2nd page, a "TCGplayer deals" pill bottom-left (`components/DealsBubble.tsx`, the same file on all four
+  sites; rules in `lib/deals-bubble.ts`). A tap opens a bottom sheet of TCGplayer's sealed deals, cases first, then boxes; the ⋮
+  menu hides it for the visit or for good. Desktop and each site's existing holdout (Rift 20%, Dex and MTG 10%) are untouched;
+  TCG Prices' takeover has no holdout.
+- **Rules it keeps.** TCGplayer only (no Amazon, no eBay), labelled Ad, rel sponsored; never on the landing page; never while
+  typing, over another dialog or over the phone ad dock; never for Premium (inside `NoPopupsForPremium`); stays dismissed; fixed
+  and slid in from off-screen, so no layout shift and nothing in the page's flow; lifts itself above a fixed or floating bottom menu.
+  Light or dark is read from the page's own background.
+- **Exposure and goals.** Exposed: a phone in the test on its visit's 2nd page, both arms; `deep` on its 3rd. Goal paid; guard buy;
+  `deep` and `back` (return within 14 days) answer Bill's retention worry. SEQUENTIAL (daily look from day 3, early call at
+  p<0.005 with 100+ hits). Reader: TCGEmpire `experiments.ts` lines `pb1` (Dex + MTG + TCG Prices pooled, event `xp`) and `rc-pb1`
+  (Rift, own coin `pb1-arm`, event `rift_pb1`). Bubble events: `bubble` {k: shown|open|close|click|dismiss|empty, v}.
+- **Ship rule.** Bubble wins if paid clicks per exposed visitor hold or rise and buy, deep and back do not fall: then the bubble
+  replaces the pop-up on phones. Otherwise the pop-up stays and the bubble is removed.
+
 ## 2026-12-19 — Today's biggest movers and a weekly winners & losers post
 
 Owner, 19 Dec, after "have we peaked?" (traffic flat 20-25% under the November peak while revenue grew): "Hubs + weekly movers +
