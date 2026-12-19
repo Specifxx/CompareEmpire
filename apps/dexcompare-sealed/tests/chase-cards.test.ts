@@ -89,8 +89,9 @@ test("the block: one row a card, links say 'link', both sponsored, no card pages
   );
   assert.match(html, /Surging Sparks chase cards/);
   assert.match(html, /US\$204\.67/);
-  assert.equal((html.match(/>link</g) ?? []).length, 2);
-  assert.equal((html.match(/rel="sponsored/g) ?? []).length, 2);
+  // TCGplayer, eBay and (US$20+, owner 2026-12-19) PSA 10 on eBay.
+  assert.equal((html.match(/>link</g) ?? []).length, 3);
+  assert.equal((html.match(/rel="sponsored/g) ?? []).length, 3);
   assert.match(html, /partner\.tcgplayer\.com/);
   assert.match(html, /ebay\.com\/sch\/i\.html\?_nkw=Pokemon\+Pikachu\+ex/);
   assert.ok(!/href="\/(?:us\/)?card/.test(html), "no card page of our own");
@@ -114,8 +115,8 @@ test("the product page: the set's five dearest cards under its own placements, w
   const cards = Array.from({ length: 8 }, (_, i) => ({ id: 593355 + i, n: `Card ${i}`, no: `${i}/191`, r: null, v: 9000 - i * 100 }));
   const html = renderToStaticMarkup(React.createElement(ChaseCards, { on: "product", setName: "Surging Sparks", region: "us", cards, setHref: "/us/sets/surging-sparks#chase-cards" }));
   assert.match(html, /The cards worth pulling from Surging Sparks/);
-  assert.equal((html.match(/>link</g) ?? []).length, 10);
-  assert.equal((html.match(/rel="sponsored/g) ?? []).length, 10);
+  assert.equal((html.match(/>link</g) ?? []).length, 15, "three links a row, every card US$20+");
+  assert.equal((html.match(/rel="sponsored/g) ?? []).length, 15);
   assert.match(html, /product-chase-tcgplayer/);
   assert.ok(!/set-chase/.test(html), "the set page's placements stay the set page's");
   assert.match(html, /href="\/us\/sets\/surging-sparks#chase-cards"/);

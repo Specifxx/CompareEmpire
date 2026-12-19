@@ -3083,3 +3083,25 @@ restock email alerts and a weekly Reddit post from it. `/us/in-stock-at-msrp` (`
 - **Measured by.** Buy clickers with placement `near-retail` (empire report, dex-us-near-retail), and alert sign-ups: events
   `near_retail_alert` {product} and `alert_created` {from: "near-retail"}. Target (estimate): +300-600 buy clickers a week by mid Feb
   with the weekly Reddit post. `tests/near-retail.test.ts`.
+
+## 2026-12-19: Singles back: PSA 10 copies on every chase table, and a hottest-cards page (owner)
+
+Owner, 19 Dec: "If CCG individual cards is number 1 in search on eBay shouldn't we put some focus on those? Especially for Pokemon
+… bring back some of the singles features". The 2026-12-07 verdict (no card pages of our own) stands: a second copy of TCGplayer's
+card prices on a young host is the network duplicate the November update punished, and the December update is still pending. What
+changes is how hard the singles we already show work for eBay, where the money in singles is: the network's biggest eBay
+commissions in the 30 days to 18 Dec were slabs and high-value singles bought after a visit (Gaea's Cradle CGC 9 A$69, a Lorcana promo
+A$77), while a tagged box order earns about A$3.
+
+- **"PSA 10 (Ad)" on every chase table** (set pages, product pages, the merch hub): for a card worth US$20 or more, the card's tagged
+  eBay search with "PSA 10" (`ebayGradedCardUrl`); on eBay US it is held to CCG Individual Cards (183454) with eBay's own Graded = Yes
+  filter, elsewhere the search alone (other eBay sites number their categories differently). Placements `set-chase-graded`,
+  `product-chase-graded`, `merch-chase-graded`. We claim no graded price.
+- **`/[region]/chase-cards`, "The Pokémon cards worth pulling right now"**: the chase cards of the six newest RELEASED sets with three
+  or more fresh cards (`hotCardSets`), newest first (hype first: the newest sets are what people open), each row with TCGplayer, eBay
+  and PSA 10 links (`hot-cards-*`). Linked from the phone menu ("Chase cards (singles)") and the Deals mega menu's "Singles" column.
+  **noindex,follow** on every region until the core update settles: putting it in front of Google is the owner's call then.
+- Not changed: no card page, no sitemap entry, the old `/card/*` URLs stay 410.
+
+Read on 2 Jan 2027: clicks on the `*-chase-graded` and `hot-cards-*` placements and `/chase-cards` visits (Vercel), and EPN sales
+on `dex-*-*-chase-graded` / `hot-cards-*` custom ids.
