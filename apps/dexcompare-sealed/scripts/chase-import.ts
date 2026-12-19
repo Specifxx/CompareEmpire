@@ -4,7 +4,7 @@
 // GitHub Actions, never by a page. A set that fails keeps yesterday's cards; a run that cannot read the groups changes nothing.
 import fs from "node:fs";
 import path from "node:path";
-import { CHASE_FILE, CHASE_MAX_SETS, chaseOfGroup, groupOfSet, readChase, type ChaseFile, type TcgcsvGroup, type TcgcsvPrice, type TcgcsvProduct } from "../src/lib/chase-cards";
+import { CHASE_FILE, CHASE_MAX_SETS, chaseOfGroup, groupOfSet, readChase, revealsOfGroup, type ChaseFile, type TcgcsvGroup, type TcgcsvPrice, type TcgcsvProduct } from "../src/lib/chase-cards";
 import { SETS } from "../src/lib/sets";
 
 const BASE = "https://tcgcsv.com/tcgplayer/3";
@@ -34,7 +34,13 @@ async function main(): Promise<void> {
   // The newest sets that are out or about to be (TCGplayer lists cards weeks ahead); older sets keep no block.
   const horizon = new Date(Date.now() + 45 * 86_400_000).toISOString().slice(0, 10);
   const wanted = SETS.filter((s) => s.releaseDate <= horizon).slice(0, CHASE_MAX_SETS);
-  const out: ChaseFile = { generatedAt: new Date().toISOString(), source: "TCGplayer market prices via tcgcsv.com", sets: {}, asOf: {} };
+  const out: ChaseFile = { generatedAt: new Date().toISOString(), source: "TCGplayer market prices via tcgcsv.com", sets: {}, asOf: {}, reveals: {} };
+  // The set-launch reveal hubs (2026-12-19): every set not out yet keeps every card TCGplayer lists for it, read below.
+  const upcoming = SETS.filter((s) => s.releaseDate > today);
+  const revealLines: string[] = [];
+  const keepReveals = (slug: string) => {
+    if (prev?.reveals?.[slug]) out.reveals![slug] = prev.reveals[slug];
+  };
   const lines: string[] = [];
   const nowIso = out.generatedAt;
   // A set not read today keeps yesterday's cards AND yesterday's read day, so chaseFor ages it out.
@@ -48,11 +54,16 @@ async function main(): Promise<void> {
     if (!g) {
       lines.push(`- ${s.name}: no TCGplayer group of that name`);
       carry(s.slug);
+      keepReveals(s.slug);
       continue;
     }
     try {
       const [p, pr] = await Promise.all([getJson<{ results: TcgcsvProduct[] }>(`${BASE}/${g.groupId}/products`), getJson<{ results: TcgcsvPrice[] }>(`${BASE}/${g.groupId}/prices`)]);
       const cards = chaseOfGroup(p.results ?? [], pr.results ?? []);
+      if (s.releaseDate > today && (p.results ?? []).length) {
+        out.reveals![s.slug] = revealsOfGroup(p.results ?? [], pr.results ?? [], prev?.reveals?.[s.slug], today);
+        revealLines.push(`- ${s.name}: ${out.reveals![s.slug].length} revealed`);
+      } else if (s.releaseDate > today) keepReveals(s.slug);
       if (cards.length) {
         out.sets[s.slug] = cards;
         out.asOf![s.slug] = nowIso;
@@ -61,6 +72,27 @@ async function main(): Promise<void> {
     } catch (e) {
       lines.push(`- ${s.name}: FAILED (${(e as Error).message}); kept yesterday's`);
       carry(s.slug);
+      keepReveals(s.slug);
+    }
+    await sleep(250);
+  }
+  // Upcoming sets past the chase horizon (announced months ahead): their revealed cards only.
+  for (const s of upcoming) {
+    if (wanted.includes(s)) continue;
+    const g = groupOfSet(groups, s.name);
+    if (!g) {
+      revealLines.push(`- ${s.name}: no TCGplayer group yet`);
+      keepReveals(s.slug);
+      continue;
+    }
+    try {
+      const [p, pr] = await Promise.all([getJson<{ results: TcgcsvProduct[] }>(`${BASE}/${g.groupId}/products`), getJson<{ results: TcgcsvPrice[] }>(`${BASE}/${g.groupId}/prices`)]);
+      if ((p.results ?? []).length) out.reveals![s.slug] = revealsOfGroup(p.results ?? [], pr.results ?? [], prev?.reveals?.[s.slug], today);
+      else keepReveals(s.slug);
+      revealLines.push(`- ${s.name}: ${out.reveals![s.slug]?.length ?? 0} revealed`);
+    } catch (e) {
+      revealLines.push(`- ${s.name}: FAILED (${(e as Error).message}); kept yesterday's`);
+      keepReveals(s.slug);
     }
     await sleep(250);
   }
@@ -69,7 +101,7 @@ async function main(): Promise<void> {
   if (n < wanted.length / 2) throw new Error(`only ${n} of ${wanted.length} sets have chase cards; file left as it was`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(out)}\n`);
-  const text = [`### Chase cards (${today}): ${n} sets, ${Object.values(out.sets).reduce((t, c) => t + c.length, 0)} cards`, "", ...lines, ""].join("\n");
+  const text = [`### Chase cards (${today}): ${n} sets, ${Object.values(out.sets).reduce((t, c) => t + c.length, 0)} cards`, "", ...lines, "", `### Revealed cards of upcoming sets: ${upcoming.length} sets`, "", ...revealLines, ""].join("\n");
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, text + "\n");
   console.log(text);
 }

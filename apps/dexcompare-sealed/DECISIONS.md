@@ -3029,3 +3029,13 @@ the pop-ups less mandatory … like 3 seconds". The takeover pop-up now locks it
 second page, never comes back on a page after it was closed (the 45-60 s same-page repeat is gone), and shows at most 6 times a visit
 (was 8-12). Holdouts, Premium exclusion and the window are unchanged. Events carry a new settings version so the old and new periods
 read apart.
+
+## 2026-12-19: Set-launch reveal hubs on pre-order pages
+
+Owner, 19 Dec (traffic plateau, picked "Hubs + weekly movers + Reddit"): every upcoming set gets a reveal hub. "<set> spoilers" and
+"<set> card list" are the searches a new set brings, and the pre-order page is the set's indexed page before release. The daily
+chase import (`scripts/chase-import.ts`) now also keeps, for every set not out yet, every card TCGplayer lists for it
+(`revealsOfGroup`, no price floor, `reveals` in `data/cards/chase.json`), each with the day we first saw it; the pre-order page draws
+them as "<set> spoilers: every card revealed so far" (`RevealedCards`), newest first, the dearest priced ones picked out, each card's
+link TCGplayer's own page (placements `preorder-reveal-*`). Still no card pages of our own (2026-11-30). Flowing Fists has no TCGplayer
+group yet (19 Dec), so the block appears by itself the day TCGplayer lists its first card. No title, URL or robots change.

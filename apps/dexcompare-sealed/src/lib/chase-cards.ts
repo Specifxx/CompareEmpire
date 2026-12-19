@@ -35,6 +35,14 @@ export interface ChaseFile {
   sets: Record<string, ChaseCard[]>;
   /** The day each set's cards were last READ (ISO); a set carried forward over a failed read keeps its old day. Absent: generatedAt. */
   asOf?: Record<string, string>;
+  /** Upcoming sets only (the set-launch reveal hubs, 2026-12-19): every card TCGplayer lists for the set so far, newest first. */
+  reveals?: Record<string, RevealCard[]>;
+}
+
+/** A card of an upcoming set as TCGplayer lists it: `v` 0 when no presale sale gives a market price yet. */
+export interface RevealCard extends ChaseCard {
+  /** The day our import first saw TCGplayer list it (YYYY-MM-DD): the reveal day, at the latest. */
+  since: string;
 }
 
 export interface TcgcsvGroup {
@@ -86,6 +94,34 @@ export function chaseOfGroup(products: readonly TcgcsvProduct[], prices: readonl
     if (v >= min) out.push({ id: p.productId, n: p.name, no: no ?? "", r, v });
   }
   return out.sort((a, b) => b.v - a.v || a.id - b.id).slice(0, n);
+}
+
+/** Most cards kept per upcoming set (a main set lists ~200 printings by release). */
+export const REVEALS_MAX = 400;
+
+/**
+ * Every card of an upcoming set's group (the set-launch reveal hubs, DECISIONS.md 2026-12-19), no price floor, newest first then by
+ * number. A card seen before keeps its first day (`prev`); a new one gets `today`. Same card test as chaseOfGroup.
+ */
+export function revealsOfGroup(products: readonly TcgcsvProduct[], prices: readonly TcgcsvPrice[], prev: readonly RevealCard[] | undefined, today: string): RevealCard[] {
+  const seen = new Map((prev ?? []).map((c) => [c.id, c.since]));
+  const all = chaseOfGroup(products, prices, Number.MAX_SAFE_INTEGER, 0);
+  const num = (no: string) => {
+    const m = /\d+/.exec(no);
+    return m ? Number(m[0]) : Number.MAX_SAFE_INTEGER;
+  };
+  return all
+    .map((c) => ({ ...c, since: seen.get(c.id) ?? today }))
+    .sort((a, b) => b.since.localeCompare(a.since) || num(a.no) - num(b.no) || a.id - b.id)
+    .slice(0, REVEALS_MAX);
+}
+
+/** An upcoming set's revealed cards, or [] when the file is missing, has none for it, or was last written over CHASE_MAX_AGE_DAYS ago. */
+export function revealsFor(slug: string, file: ChaseFile | null = readChase(), now = Date.now()): RevealCard[] {
+  if (!file?.reveals) return [];
+  const age = (now - Date.parse(file.generatedAt)) / 86_400_000;
+  if (!Number.isFinite(age) || age > CHASE_MAX_AGE_DAYS) return [];
+  return file.reveals[slug] ?? [];
 }
 
 export function readChase(file = path.join(process.cwd(), CHASE_FILE)): ChaseFile | null {
