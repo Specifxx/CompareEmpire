@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { track } from "@vercel/analytics";
-import { REL_SPONSORED, TCGPLAYER_RETAILER, tcgplayerAffiliateUrl, tcgplayerSearchUrl, type Placement } from "@/lib/affiliate";
+import { REL_SPONSORED, TCGPLAYER_RETAILER, tcgplayerAffiliateUrl, tcgplayerSearchUrl, tilePlacement, type Placement } from "@/lib/affiliate";
 import { AD_HEAVY, countView, heavyBlocked, heavyPhone, notePopup, popupDue, popupsShown } from "@/lib/ad-heavy";
 import { claimPromptSlot, promptSlotHolder } from "@/lib/prompt-slot";
 import { visitorBusy, watchTyping } from "@/lib/visitor-busy";
@@ -41,10 +41,10 @@ export function HeavyTopAds({ region, tiles }: { region: Region; tiles: Tcgplaye
 function Pick({ t, region, placement, big = false }: { t: TcgplayerTile; region: Region; placement: Placement; big?: boolean }) {
   return (
     <OutboundLink
-      href={tcgplayerAffiliateUrl(t.url, region, placement)}
+      href={tcgplayerAffiliateUrl(t.url, region, tilePlacement(placement, t))}
       rel={REL_SPONSORED}
       retailer={TCGPLAYER_RETAILER}
-      placement={placement}
+      placement={tilePlacement(placement, t)}
       title={`${t.name} · ${usd(region, t)}`}
       className={`group flex flex-col rounded-xl border border-line bg-surface p-2 transition-colors hover:border-[#1f6fe5] ${big ? "" : "w-[112px] shrink-0"}`}
     >

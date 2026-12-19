@@ -50,7 +50,7 @@ test("the takeover is TCGplayer or eBay only, tagged, labelled, and waits for ty
   // From 16 Dec a randomised split: each browser keeps one arm, events read apart ("h4" TCGplayer, "e2" eBay).
   assert.equal(TAKEOVER_STORE, "tcgplayer");
   assert.equal(takeoverSettings("tcgplayer"), "h8");
-  assert.match(src, /tcgplayerAffiliateUrl\(t\.url, region, P\)/);
+  assert.match(src, /tcgplayerAffiliateUrl\(t\.url, region, tilePlacement\(P, t\)\)/); // a single card's tile: "tcg-takeover-single"
   assert.match(src, /"tcg-takeover"/);
   assert.match(src, /ebaySearchUrl\(t\.name, region, P\)/);
   assert.match(src, /"ebay-takeover"/);

@@ -72,7 +72,7 @@ test("the quick view carries the product page's eBay + TCGplayer mini pair under
   assert.match(qv, /<MiniSealedAds[\s\S]*ebayPlacement="listings-quickview-mini"[\s\S]*tcgPlacement="tcgplayer-strip-quickview"/);
   for (const p of ["listings-quickview-mini", "tcgplayer-strip-quickview"]) assert.ok((PLACEMENTS as readonly string[]).includes(p), `${p} is a placement`);
   const api = src("app/api/quick/[region]/[slug]/route.ts");
-  assert.match(api, /tcgplayerAffiliateUrl\(t\.url, region, "tcgplayer-strip-quickview"\)/, "tiles tagged on the server");
+  assert.match(api, /tcgplayerAffiliateUrl\(t\.url, region, tilePlacement\("tcgplayer-strip-quickview", t\)\)/, "tiles tagged on the server");
   assert.match(api, /context: `item:\$\{p\.slug\}`/, "the product's own listings");
   assert.doesNotMatch(api, /amazon: null/, "the product page's tagged Amazon link, without its price (tests/amazon-api.test.ts)");
 });

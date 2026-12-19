@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { AFFILIATE_NOTE_SHORT, ebayRetailerForHref, REL_SPONSORED, TCGPLAYER_RETAILER, tcgplayerAffiliateUrl, tcgplayerSearchUrl, type Placement } from "@/lib/affiliate";
+import { AFFILIATE_NOTE_SHORT, ebayRetailerForHref, REL_SPONSORED, TCGPLAYER_RETAILER, tcgplayerAffiliateUrl, tcgplayerSearchUrl, tilePlacement, type Placement } from "@/lib/affiliate";
 import type { TcgplayerTile } from "@/lib/data";
 import { tcgAdPrice, TCG_FX_NOTE } from "@/lib/ad-price";
 import { thumb } from "@/lib/images";
@@ -63,7 +63,7 @@ export function SoftInlineAds({ tiles, className = "", at }: { tiles: TcgplayerT
   return <InlineAds key={region} region={region} tiles={tiles} className={className} at={at} />;
 }
 
-type Tile = { key: string; href: string; img: string; title: string; price: string };
+type Tile = { key: string; href: string; img: string; title: string; price: string; /** A single card's tile reads under its own placement (lib/ad-singles.ts). */ placement?: Placement };
 
 /** One banner: every height set (phone / desktop), so nothing moves when the tiles arrive. */
 const BANNER = "promo-box flex h-[286px] min-w-0 flex-col p-3.5 sm:h-[300px] sm:p-4";
@@ -107,7 +107,7 @@ function TileLink({ t, kind, region, eager = false, placement }: { t: Tile; kind
         href={t.href}
         rel={REL_SPONSORED}
         retailer={kind === "ebay" ? ebayRetailerForHref(t.href, region) : TCGPLAYER_RETAILER}
-        placement={placement ?? (kind === "ebay" ? EBAY : TCG)}
+        placement={t.placement ?? placement ?? (kind === "ebay" ? EBAY : TCG)}
         title={`${t.title} · ${t.price}`}
         className="group flex h-[184px] flex-col rounded-xl border border-line bg-surface p-1.5 transition-colors hover:border-ink/40 sm:h-[200px]"
       >
@@ -164,7 +164,7 @@ function InlineAdsOn({ region, tiles, className = "", ebayPlacement = EBAY, tcgP
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const us = region === "us";
-  const tcg: Tile[] = tiles.slice(0, INLINE_MAX).map((t) => ({ key: `t${t.slug}`, href: tcgplayerAffiliateUrl(t.url, region, TCG_P), img: thumb(t.imageUrl, 400) ?? t.imageUrl, title: t.name, price: tcgAdPrice(t.priceCents, region, t.fx) }));
+  const tcg: Tile[] = tiles.slice(0, INLINE_MAX).map((t) => ({ key: `t${t.slug}`, href: tcgplayerAffiliateUrl(t.url, region, tilePlacement(TCG_P, t)), img: thumb(t.imageUrl, 400) ?? t.imageUrl, title: t.name, price: tcgAdPrice(t.priceCents, region, t.fx), placement: tilePlacement(TCG_P, t) }));
   const tcgSearch = tcgplayerSearchUrl("", region, TCG_P);
   // Browser only (as the one block always was): the server HTML holds two empty boxes of the banners' exact height, so no crawler
   // sees an ad unit and nothing moves when they draw.
@@ -234,10 +234,11 @@ export function phoneTcgTiles(tiles: TcgplayerTile[], region: Region, placement:
   if (tiles.length < 2) return [];
   return tiles.slice(0, PHONE_TCG_MAX).map((t) => ({
     key: `p${t.slug}`,
-    href: tcgplayerAffiliateUrl(t.url, region, placement),
+    href: tcgplayerAffiliateUrl(t.url, region, tilePlacement(placement, t)),
     img: thumb(t.imageUrl, 400) ?? t.imageUrl,
     title: t.name,
     price: tcgAdPrice(t.priceCents, region, t.fx),
+    placement: tilePlacement(placement, t),
   }));
 }
 
@@ -272,13 +273,13 @@ function PhoneTcgAds({ region, tiles, className = "", at }: { region: Region; ti
   return (
     <div data-inline-ad data-ad={PHONE} className={`${className} ${PHONE_TCG_HIDE}`}>
       <Banner
-        label="Ad: popular sealed on TCGplayer"
+        label="Ad: popular sealed and singles on TCGplayer"
         brand={
           <span className="shrink-0 text-lg font-black leading-none tracking-tight sm:text-xl" aria-label="TCGplayer">
             TCG<span className="text-[#1f6fe5]">player</span>
           </span>
         }
-        headline="Popular sealed"
+        headline="Popular sealed and singles"
         sub={us ? "Most popular first" : "Most popular · ≈ from US$"}
         cta={
           <OutboundLink href={search} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={PHONE} className="btn-soft shrink-0 px-3 py-1.5 text-xs sm:px-4 sm:text-sm">
@@ -308,10 +309,10 @@ function PhoneTopStrip({ region, tiles, mounted, className }: { region: Region; 
   if (items.length === 0) return null;
   const us = region === "us";
   return (
-    <section role="group" aria-label="Ad: popular sealed on TCGplayer" data-inline-ad data-ad={PHONE_TOP} className={`promo-box flex min-w-0 flex-col p-2 ${box}`} style={{ height: PHONE_TOP_H }}>
+    <section role="group" aria-label="Ad: popular sealed and singles on TCGplayer" data-inline-ad data-ad={PHONE_TOP} className={`promo-box flex min-w-0 flex-col p-2 ${box}`} style={{ height: PHONE_TOP_H }}>
       <div className="flex h-5 shrink-0 items-center gap-1.5">
         <span className="ad-pill">Ad</span>
-        <span className="min-w-0 flex-1 truncate text-xs font-bold leading-tight text-ink">Top sealed · TCGplayer{us ? "" : " · ≈ from US$"}</span>
+        <span className="min-w-0 flex-1 truncate text-xs font-bold leading-tight text-ink">Top picks · TCGplayer{us ? "" : " · ≈ from US$"}</span>
         <OutboundLink href={tcgplayerSearchUrl("", region, PHONE_TOP)} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={PHONE_TOP} className="shrink-0 text-[11px] font-semibold text-ink hover:underline">
           Shop →
         </OutboundLink>
@@ -319,7 +320,7 @@ function PhoneTopStrip({ region, tiles, mounted, className }: { region: Region; 
       <ul role="list" className="scroller mt-1.5 h-[120px] gap-2">
         {items.map((t, i) => (
           <li key={t.key} className="w-[84px] shrink-0">
-            <OutboundLink href={t.href} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={PHONE_TOP} title={`${t.title} · ${t.price}`} className="group flex h-[120px] flex-col rounded-lg border border-line bg-surface p-1">
+            <OutboundLink href={t.href} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={t.placement ?? PHONE_TOP} title={`${t.title} · ${t.price}`} className="group flex h-[120px] flex-col rounded-lg border border-line bg-surface p-1">
               <span className="plate relative block h-[74px] w-full shrink-0 overflow-hidden rounded-md">
                 <img src={t.img} alt={t.title} width={76} height={74} loading={i < 3 ? "eager" : "lazy"} decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-contain p-0.5" />
               </span>

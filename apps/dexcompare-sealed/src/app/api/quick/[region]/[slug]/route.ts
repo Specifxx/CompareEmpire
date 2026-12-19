@@ -1,7 +1,7 @@
 import { offerRowsData } from "@/components/OfferTable";
 import { ebayQuery } from "@/components/Marketplaces";
 import { productPage, setTcgplayerTiles } from "@/lib/data";
-import { tcgplayerAffiliateUrl, tcgplayerSearchUrl } from "@/lib/affiliate";
+import { tcgplayerAffiliateUrl, tcgplayerSearchUrl, tilePlacement } from "@/lib/affiliate";
 import { thumb } from "@/lib/images";
 import { SET_BY_CODE } from "@/lib/sets";
 import { marketplaceOf } from "@/lib/ebay-context";
@@ -79,7 +79,7 @@ export async function GET(_req: Request, { params }: { params: { region: string;
       caseLine,
       ebay: { slug: p.slug, query: ebayQuery(p.name, tcgplayer), floor, packs: rowPacks(type?.key, packs), context: `item:${p.slug}` },
       ads: {
-        tcg: tiles.map((t) => ({ slug: t.slug, name: t.name, imageUrl: thumb(t.imageUrl, 120) ?? t.imageUrl, priceCents: t.priceCents, href: tcgplayerAffiliateUrl(t.url, region, "tcgplayer-strip-quickview") })),
+        tcg: tiles.map((t) => ({ slug: t.slug, name: t.name, imageUrl: thumb(t.imageUrl, 120) ?? t.imageUrl, priceCents: t.priceCents, href: tcgplayerAffiliateUrl(t.url, region, tilePlacement("tcgplayer-strip-quickview", t)) })),
         tcgSearch: tcgplayerSearchUrl(setName, region, "tcgplayer-strip-quickview"),
       },
       preorder: pre,
