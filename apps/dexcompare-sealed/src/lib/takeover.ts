@@ -32,7 +32,8 @@ export const TAKEOVER = { start: Date.parse("2026-12-11T05:00:00Z"), end: Date.p
 // 2.5 s, 5 s lock, pages 1/5/9, at most 3 a visit, 6 tiles. Read the two periods apart (event `takeover` v carries "h2" from now).
 export const OPEN_AFTER_MS = 1500;
 // Back to 5 s from 11 Dec ~08:45 UTC (owner, 08:35: "Make it a 5 second timer pls"); everything else of h2 stays: "h3".
-export const CLOSE_LOCK_S = 5;
+// 3 s from 19 Dec (owner: a visitor left over the 5 s countdown, "make it like 3 seconds").
+export const CLOSE_LOCK_S = 3;
 export const REPEAT_EVERY = 1;
 export const MAX_PER_VISIT = 12;
 export const SHOW = 8;

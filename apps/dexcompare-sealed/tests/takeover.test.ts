@@ -12,7 +12,7 @@ test("live only inside the two-week window and only while switched on", () => {
   // Kept on after the 11-16 Dec read (owner, 16 Dec), to 16 Jan 2027: still a dated window, never open-ended.
   assert.equal(TAKEOVER.end, Date.parse("2027-01-16T00:00:00Z"));
   assert.ok(TAKEOVER.end - TAKEOVER.start <= 40 * 86400e3, "not open-ended");
-  assert.equal(CLOSE_LOCK_S, 5);
+  assert.equal(CLOSE_LOCK_S, 3);
   assert.ok(CLOSE_LOCK_S <= 10, "always closable within ten seconds");
 });
 
