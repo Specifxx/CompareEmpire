@@ -37,6 +37,12 @@ export const PLACEMENTS = [
   "set-chase-ebay", // set page: the chase cards table's eBay search link (components/ChaseCards.tsx, owner 2026-11-30)
   "product-chase-tcgplayer", // product page: "The cards worth pulling from <set>" table's TCGplayer link (components/ChaseCards.tsx on="product", 2026-12-07)
   "product-chase-ebay", // product page: the same table's eBay search link
+  "set-chase-graded", // set page: the chase table's "PSA 10 (Ad)" eBay search, cards worth US$20+ (owner 2026-12-19: singles back)
+  "product-chase-graded", // product page: the same graded search
+  "merch-chase-graded", // the merch hub's table: the same graded search
+  "hot-cards-tcgplayer", // /[region]/chase-cards, the hottest Pokémon cards page (2026-12-19): TCGplayer link
+  "hot-cards-ebay", // the same page: eBay search link
+  "hot-cards-graded", // the same page: PSA 10 eBay search, cards worth US$20+
   "set-tcgplayer", // set page, US only: the labelled "Shop <set> on TCGplayer" search link in the hero card
   "guide-tcgplayer", // a guide, US only: the labelled TCGplayer search link in its closing "Where to buy" section
   // TCGplayer PRODUCT STRIPS (components/TcgplayerStrip.tsx, 2026-10-28): real sealed products with their photo and
@@ -241,6 +247,21 @@ export function ebaySearchUrl(name: string, region: Region, placement: Placement
 export function ebayCardSearchUrl(query: string, region: Region, placement: Placement): string {
   const terms = searchTerms(query);
   return epnSearch(/\bpokemon\b/i.test(terms) ? terms : `Pokemon ${terms}`, region, placement);
+}
+
+/**
+ * "PSA 10 on eBay" for a chase card (owner, 2026-12-19: singles back; eBay's biggest commissions are slabs and high-value singles,
+ * MTG Compare's "Graded copies" 2026-12-17): the card's tagged Buy It Now search with "PSA 10" added. On eBay US it is also held to
+ * CCG Individual Cards (183454) with eBay's own Graded = Yes filter; other eBay sites number their categories differently, so there
+ * it is the search alone. We claim no price: eBay shows its own.
+ */
+export function ebayGradedCardUrl(query: string, region: Region, placement: Placement): string {
+  const u = new URL(ebayCardSearchUrl(`${query} PSA 10`, region, placement));
+  if (EBAY_FOR_REGION[region] === "www.ebay.com") {
+    u.searchParams.set("_sacat", "183454");
+    u.searchParams.set("Graded", "Yes");
+  }
+  return u.toString();
 }
 
 /**
