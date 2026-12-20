@@ -3119,3 +3119,19 @@ A set page puts its own cards first; the boxes-first pin and the takeover's per-
 the split is dealt again. Every card tile reads under the "-single" twin of its surface's placement (`gutter-tcg-single`,
 `tcg-takeover-single` …), so card earnings stay attributable. Still no card pages and nothing new in the sitemap (2026-11-30 stands).
 The eBay strips stay sealed: the eBay feeds hold no single-card listings. Tests: `tests/ad-singles.test.ts`.
+
+## 2026-12-20: Analysis guides may carry a labelled estimate (owner)
+
+Owner, 20 Dec: blogs and guides are "our biggest lever to get visitors" and must be "insightful … some very unique ideas. Like, for
+example, our prediction, the Pokemon 30th edition is going to be worth 3 times the amount in 2 years, with a graphical analysis".
+The guides registry's old line "no forecast" gives way for analysis guides only: a guide may state OUR estimate of a future price when
+(1) it is labelled as our estimate, not a promise, (2) the method and the data behind it are on the page, from our own price records
+and sourced list prices, (3) a table carries the same numbers as each chart, and (4) it never says buy, keep or sell. Every other copy
+rule stands (BANNED_COPY, and no pull rates, EV or the word "invest" anywhere in a guide).
+
+The first is `will-30th-celebration-etb-triple`: every Scarlet & Violet and Mega Evolution ETB's cheapest US store price on 19 Dec
+2026 as a multiple of its US$49.99 shelf price, against its age. The nine ETBs 1.4 to 2.6 years old sit between 1.8x and 2.83x
+(median 2.4x), none at 3x; the four at 3x or more are 2.9 to 3.5 years old. Applied to the 30th Celebration at about 2.26 years, that
+is about US$120 by December 2028 (range US$90 to US$141), against US$98.95 today. The numbers are fixed in the module (`COHORT`,
+`ETB_WEEKS`, `ANCHORS`) as a dated record; the live block shows today's prices. The charts are plain server-drawn SVG (no script).
+Offered in every region, indexed in the US only (`indexRegions`), where its numbers are. Revisit the numbers about every three months.

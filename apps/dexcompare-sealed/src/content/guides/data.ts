@@ -255,6 +255,7 @@ export async function loadGuideData(slug: GuideSlug, r: RegionInfo, now: Date = 
   };
 
   switch (slug) {
+    case "will-30th-celebration-etb-triple":
     case "30th-celebration-ultra-premium-collection-day-vs-night":
     case "30th-celebration-price-per-pack": {
       // The set has no booster box: every open product of it is a candidate (30th-celebration-price-per-pack.tsx picks each line's cheapest).

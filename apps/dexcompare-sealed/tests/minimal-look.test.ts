@@ -100,7 +100,7 @@ test("Fold: reading matter stays in the HTML as a closed <details>, its heading 
 
 test("the region home in order: hero, the shelf, the two ad banners below it, the sets, the folds, the questions; nothing the owner cut", () => {
   const page = src("app/[region]/page.tsx");
-  const order = ["<Hero>", "</Hero>", "<Tabs tabs={shelf}", 'at="bottom"', "<FeaturedAds", 'title="Latest sets"', "<WeeklyDropsBox", "<Folds", "<RegionReport", "<RegionsCompared", "<SetIndex", "<HubSummaryText", "<HubFaqSection", "<CompareOtherTcgs", "<RecentlyViewed"];
+  const order = ["<Hero>", "</Hero>", "<Tabs tabs={shelf}", 'at="bottom"', "<FeaturedAds", "<HomeGuides", 'title="Latest sets"', "<WeeklyDropsBox", "<Folds", "<RegionReport", "<RegionsCompared", "<SetIndex", "<HubSummaryText", "<HubFaqSection", "<CompareOtherTcgs", "<RecentlyViewed"];
   let at = -1;
   for (const k of order) {
     const i = page.indexOf(k, at + 1);
@@ -145,9 +145,10 @@ test("the region home as a crawler reads it: one h1, every shelf list and every 
       const until = p.indexOf('role="tabpanel"') > 0 ? p.indexOf('role="tabpanel"') : p.length;
       assert.ok((p.slice(0, until).match(new RegExp(`href="/${region}/p/`, "g")) ?? []).length >= 1, `${region}: the "${tabs[i]}" list is in the HTML`);
     }
-    // The outline: the shelf, the sets, then the reading matter (folded) and the questions, by their own headings.
+    // The outline: the shelf, the guides (owner, 2026-12-20), the sets, then the reading matter (folded) and the questions.
     const h2 = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => text(m[1]).trim());
-    assert.deepEqual(h2.slice(0, 2), ["In stock today", "Latest sets"], region);
+    assert.deepEqual(h2.slice(0, 3), ["In stock today", "Guides & price analysis", "Latest sets"], region);
+    assert.ok((html.match(new RegExp(`data-home-guides[\\s\\S]*?href="/${region}/guides/`)) ?? []).length === 1, `${region}: the guides shelf links guides`);
     assert.equal(h2.at(-1), "Questions about these prices");
     const folds = [...html.matchAll(/<details class="fold" data-fold="([^"]+)"/g)].map((m) => m[1]);
     for (const id of ["report-h", "regions-compared-h", "every-set-h", "today-h"]) assert.ok(folds.includes(id), `${region}: the ${id} fold`);
