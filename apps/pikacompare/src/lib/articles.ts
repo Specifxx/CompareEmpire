@@ -8,7 +8,8 @@ export type Block =
   | { h: string }
   | { list: string[] }
   | { live: "cheapest-by-kind" }
-  | { live: "picks"; guide: string; n: number };
+  | { live: "picks"; guide: string; n: number }
+  | { live: "deals"; n: number };
 
 export interface Article {
   slug: string;
@@ -94,6 +95,145 @@ export const ARTICLES: Article[] = [
         "Wrapping a tin or an ETB is easy, and they look like a real present.",
       ] },
       { live: "picks", guide: "medium-gifts", n: 9 },
+    ],
+  },
+  {
+    slug: "pokemon-cards-by-age",
+    title: "Pokémon cards by age: what to buy a 5, 8, 11 or 14 year old",
+    summary: "What children actually do with Pokémon cards at each age, and the box that fits, with today's cheapest in-stock prices.",
+    photoKinds: ["mini-tin", "build-battle", "etb"],
+    blocks: [
+      { p: "Pokémon cards are sold as one game for everyone, but a five-year-old and a fourteen-year-old use them very differently. Younger children sort, swap and look at the pictures; older ones play the game, chase particular cards and care which set a pack comes from. Buying for how the child uses the cards matters more than the price." },
+      { h: "Ages 4 to 6: things to hold and keep" },
+      { p: "At this age the fun is opening something and owning it. A tin or a mini tin works well: a few packs and a box to keep cards in. Collection boxes with a figure or a big card are popular because there is something to play with even after the packs are open. Small children bend cards, so do not spend big here." },
+      { live: "picks", guide: "first-pokemon-cards", n: 3 },
+      { h: "Ages 7 to 10: swapping and starting to play" },
+      { p: "This is when cards go to school and get traded. Most children start to learn the game, so a box with things for playing helps: an Elite Trainer Box has packs plus card sleeves, dice and markers, and a Build & Battle box comes with enough to build a first deck. If they already play, a booster bundle simply gives more packs." },
+      { live: "picks", guide: "gifts-for-kids", n: 3 },
+      { h: "Ages 11 and up: sets and collecting" },
+      { p: "Older children and teenagers usually know which set they want, often the newest one. Ask them, or look for the most recent set that is in stock. Bigger boxes make sense here: a booster box is a lot of packs from one set, and premium collections are for the fan who wants the special card inside." },
+      { live: "picks", guide: "teens-and-collectors", n: 3 },
+      { h: "A quick rule of thumb" },
+      { list: [
+        "If they ask for 'Pokémon cards' and nothing more: a tin (younger) or an Elite Trainer Box (older).",
+        "If they name a set: buy a product from that set; the box type matters less.",
+        "If they say they want to play: a Build & Battle box or a ready-to-play deck.",
+        "If you are unsure of the age group, the gift guides by budget are a safe place to start.",
+      ] },
+    ],
+  },
+  {
+    slug: "learn-pokemon-card-game-with-kids",
+    title: "How to start playing the Pokémon card game with your child",
+    summary: "You do not need to know the rules to get started. What to buy first, and the easiest way to learn together.",
+    photoKinds: ["build-battle", "deck", "etb"],
+    blocks: [
+      { p: "Many parents buy cards and then discover the child wants someone to play with. The good news is that the Pokémon Trading Card Game is designed to be learned in an afternoon, and the products for beginners do most of the work for you." },
+      { h: "What you need to play" },
+      { p: "Each player needs a deck of 60 cards, built around a few Pokémon plus the energy and helper cards that power them. Booster packs on their own are random, so a pile of opened packs rarely makes a working deck. That is why the beginner products exist." },
+      { list: [
+        "Ready-to-play decks: a complete deck straight out of the box. The simplest way for two people to play at once (buy two).",
+        "Build & Battle boxes: packs plus a set of cards that together make a deck, made for a first deck of your own.",
+        "Elite Trainer Box: packs plus sleeves, dice and markers. Great once there are a few cards to build from.",
+      ] },
+      { h: "Learning together" },
+      { list: [
+        "Start with two ready-made decks and play with the cards face up, talking through each turn.",
+        "The official Pokémon TCG Live app for phones and computers has a free tutorial that teaches the turn step by step.",
+        "Many local game stores run free beginner days; ask the store where you bought the cards.",
+        "Do not worry about rare cards while learning: any card that does something is useful.",
+      ] },
+      { live: "picks", guide: "learn-to-play", n: 6 },
+      { h: "Keeping it fair between siblings" },
+      { p: "Opening packs is random, so one child can get better cards than another. Ready-to-play decks avoid arguments because both decks are complete and roughly even. Packs can be a treat once everyone has a deck." },
+    ],
+  },
+  {
+    slug: "where-to-buy-pokemon-cards",
+    title: "Card store, eBay, TCGplayer or Amazon: where should parents buy Pokémon cards?",
+    summary: "The same box can cost very different amounts. How each kind of shop works and when to use it.",
+    photoKinds: ["etb", "bundle", "collection"],
+    blocks: [
+      { p: "A sealed Pokémon product is the same box wherever it is sold, but the price and the risk are not. Here is how the four kinds of shop on PikaCompare differ." },
+      { h: "Independent card stores" },
+      { p: "Hobby and game stores that sell through their own websites. They are often the cheapest for sealed product, they sell the real thing, and many offer local pickup. Stock changes quickly before Christmas and new releases. Every store row on PikaCompare is a store we have seen in stock recently, sorted by price." },
+      { h: "TCGplayer" },
+      { p: "A large US marketplace of card sellers. Useful when stores have sold out, and prices are competitive. Look at the seller's rating and where they ship from." },
+      { h: "eBay" },
+      { p: "Anyone can sell on eBay, so you find everything there, including boxes the stores no longer have. Check that the listing says new and sealed, the seller has plenty of good feedback, and the photos show the real item. Pay through eBay so you are covered if something goes wrong." },
+      { h: "Amazon" },
+      { p: "Handy for fast delivery and easy returns. The seller is not always Amazon itself: look for 'Ships from and sold by Amazon' or a well-rated seller, and compare the price with the stores here first. We never show a price for Amazon that Amazon itself has not given us." },
+      { h: "The cheapest box today, by type" },
+      { live: "cheapest-by-kind" },
+      { p: "Delivery is not included in the prices we show, so a store that is slightly dearer but ships free can work out cheaper. Check the total at checkout." },
+    ],
+  },
+  {
+    slug: "pokemon-card-deals-today",
+    title: "Pokémon card deals today: boxes selling under the typical store price",
+    summary: "Products where one store is well under the typical price the other stores charge today, updated every day.",
+    photoKinds: ["etb", "bundle", "collection"],
+    blocks: [
+      { p: "Prices for the same Pokémon box move around between stores and over the weeks. Each day we compare the cheapest in-stock price for every product with the typical (middle) price across all the stores that have it. These are the products, sold by at least three stores, where the cheapest store is furthest under that typical price right now." },
+      { live: "deals", n: 12 },
+      { h: "How to tell a real deal" },
+      { list: [
+        "A deal here means one store is cheaper than the typical store price today. It is a store price, not a marketplace one.",
+        "Prices exclude delivery; a cheap box with expensive postage may not be a deal.",
+        "Good deals sell out. If one is gone, check the next store in the price table.",
+        "A price far below every store, anywhere, is a reason to be careful, not excited.",
+      ] },
+      { p: "This page changes every day as the prices do. Open a product to see every store, cheapest first." },
+    ],
+  },
+  {
+    slug: "keep-pokemon-cards-safe",
+    title: "How kids can keep Pokémon cards safe: sleeves, binders and boxes",
+    summary: "Cards bend, get wet and go missing. Simple, cheap ways to look after a collection, and the gift boxes that come with storage.",
+    photoKinds: ["etb", "tin", "mini-tin"],
+    blocks: [
+      { p: "Most children keep their cards in a pile, a pocket or a shoebox. That is fine for everyday cards, but the ones they care about will last much longer with a little protection, and it saves tears later." },
+      { h: "The basics" },
+      { list: [
+        "Sleeves: thin plastic covers, one per card. The cheapest protection there is, and needed for playing anyway.",
+        "Binder: a folder with plastic pocket pages. Lets children show their collection without handling every card.",
+        "Deck box: a small box that holds one sleeved deck, for taking cards to school or a friend's house.",
+        "Storage box: the long cardboard boxes stores sell, for the bulk of everyday cards.",
+      ] },
+      { h: "Gifts that already include storage" },
+      { p: "Several gift boxes come with somewhere to keep the cards. An Elite Trainer Box includes sleeves and a sturdy box with dividers, and tins and mini tins are a keepsake box once the packs are open. Giving one of these means the cards have a home from day one." },
+      { live: "picks", guide: "gifts-for-kids", n: 6 },
+      { h: "Habits that help" },
+      { list: [
+        "Keep cards away from drinks, sun and damp.",
+        "Hold cards by the edges and do not use rubber bands on them.",
+        "Put the favourite cards in a sleeve straight after opening the pack.",
+      ] },
+    ],
+  },
+  {
+    slug: "pokemon-pack-opening-party",
+    title: "Plan a Pokémon pack opening party (without overspending)",
+    summary: "A birthday or holiday idea kids love: everyone opens packs together. What to buy and how to make it fair.",
+    photoKinds: ["bundle", "pack", "box"],
+    blocks: [
+      { p: "Opening packs together is one of the most fun things to do with Pokémon cards, and it works for a birthday party, a sleepover or a family holiday. The trick is buying packs at a good price and keeping it fair." },
+      { h: "What to buy" },
+      { list: [
+        "Booster bundles: a small box of packs and nothing else, usually the most packs for the money in gift-sized boxes.",
+        "A booster box: many packs from one set, good for a bigger group or a whole family.",
+        "Mini tins as party bags: a few packs in a tin each child takes home.",
+      ] },
+      { live: "picks", guide: "small-gifts", n: 6 },
+      { h: "Keeping it fair" },
+      { list: [
+        "Give everyone the same number of packs.",
+        "Take turns opening one pack each, so nobody finishes early.",
+        "Set up a trading table afterwards: children swap duplicates for cards they want.",
+        "A small prize for the funniest or strangest card means everyone can win, not just the luckiest.",
+      ] },
+      { h: "Budget" },
+      { p: "Work out the number of children and packs first, then compare the boxes above against loose packs in the price tables. Bigger boxes usually cost less per pack, but only buy one if you will open it all." },
     ],
   },
 ];

@@ -5,7 +5,7 @@ import PerRegion from "@/components/PerRegion";
 import { TileBody } from "@/components/ProductTile";
 import { ARTICLE_BY_SLUG, ARTICLES, type Block } from "@/lib/articles";
 import { catalogue, KIND_LABEL, type Kind } from "@/lib/data";
-import { GUIDE_BY_SLUG, guidePicks, picksFor } from "@/lib/gifts";
+import { GUIDE_BY_SLUG, guidePicks, picksFor, saving } from "@/lib/gifts";
 import { money } from "@/lib/regions";
 
 export const dynamicParams = false;
@@ -55,6 +55,18 @@ function Live({ b }: { b: Block }) {
             </tbody>
           </table>
         )}
+      </PerRegion>
+    );
+  }
+  if (b.live === "deals") {
+    return (
+      <PerRegion className="grid">
+        {(r) =>
+          picksFor(products, r, NOW, (_p, v) => saving(v) >= 0.08 && v.offers.length >= 3, b.n * 4, 2)
+            .sort((x, y) => saving(y.regions[r]) - saving(x.regions[r]))
+            .slice(0, b.n)
+            .map((p) => <TileBody key={p.id} p={p} region={r} />)
+        }
       </PerRegion>
     );
   }

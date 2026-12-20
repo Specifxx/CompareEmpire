@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { amazonUrl, ebaySearchUrl, retagListing, tcgplayerUrl, tcgplayerSearchUrl } from "../src/lib/links";
 import { buildCatalogue, EBAY_MIN_SHARE, kindOf } from "../src/lib/data";
-import { SITE } from "../src/lib/site";
+import { PRODUCT_PAGES_IN_GOOGLE, SITE } from "../src/lib/site";
 import { inTier, picksFor } from "../src/lib/gifts";
 
 const root = path.resolve(__dirname, "..");
@@ -26,11 +26,16 @@ test("static export only: no functions, no ISR, no request reads, no middleware"
   assert.ok(!files.some((f) => /[\\/]route\.tsx?$/.test(f)), "no route handlers");
 });
 
-test("not in search engines yet: noindex, follow everywhere and no sitemap", () => {
-  assert.equal(SITE.indexable, false, "flip only with the owner's yes");
-  assert.match(src("src/app/layout.tsx"), /index: false, follow: true/);
-  assert.ok(!files.some((f) => /sitemap/.test(path.basename(f))));
-  assert.doesNotMatch(src("public/robots.txt"), /Sitemap:|Disallow: \//, "crawlers must be able to see the noindex");
+test("Google: own writing indexed and in the sitemap; product pages and the finder stay noindex", () => {
+  assert.equal(SITE.indexable, true);
+  assert.equal(PRODUCT_PAGES_IN_GOOGLE, false, "product pages mirror Dex: on only with the owner");
+  assert.match(src("src/app/layout.tsx"), /index: true, follow: true/);
+  assert.match(src("src/app/p/[slug]/page.tsx"), /PRODUCT_PAGES_IN_GOOGLE \? undefined : \{ index: false, follow: true \}/);
+  assert.match(src("src/app/find/page.tsx"), /index: false, follow: true/);
+  const sm = src("src/app/sitemap.ts");
+  assert.doesNotMatch(sm, /\/p\/|\/find/, "no product or finder URL in the sitemap");
+  assert.match(src("public/robots.txt"), /Sitemap: https:\/\/pikacompare\.com\/sitemap\.xml/);
+  assert.doesNotMatch(src("public/robots.txt"), /Disallow: \//);
 });
 
 test("no eBay API: nothing calls eBay or holds an eBay key", () => {

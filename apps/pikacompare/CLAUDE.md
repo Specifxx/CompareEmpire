@@ -1,6 +1,6 @@
 # Working in this repo (apps/pikacompare)
 
-PikaCompare (pikacompare.com, domain not bought yet): a light, kid- and gift-friendly Pokémon TCG sealed price guide for
+PikaCompare (pikacompare.com, bought 2026-12-20, Vercel project "pikacompare"): a light, kid- and gift-friendly Pokémon TCG sealed price guide for
 parents and gift buyers (owner, 2026-12-20). It is NOT a reskin of DexCompare: its own front door ("what to buy today"),
 gift guides by budget and age, parent guides and its own look. Read `README.md`, then the PikaCompare entries in the root
 `DECISIONS.md`.
@@ -21,10 +21,12 @@ gift guides by budget and age, parent guides and its own look. Read `README.md`,
   the cheapest STORE carries "Best price". Store link text is exactly "link". Amazon rows never show a number ("Check price").
 - No pop-ups, no interstitials, no Amazon outside the price table and guides. Clicks fire `buy_click` {site: pika, ...}.
 
-## Google: noindex until it has its own content (owner)
+## Google: our own writing only (owner, 2026-12-20: "strong blog posts that are indexed")
 
-`SITE.indexable` is false: every page is `noindex, follow`, there is no sitemap. Grow through Reddit and Instagram first;
-turn indexing on only with the owner. `tests/rules.test.ts` pins it.
+Home, gift guides (`/gifts/*`), parent guides (`/guides/*`) and About are indexable and in `sitemap.ts`. Product pages
+(`PRODUCT_PAGES_IN_GOOGLE` false) and `/find` are `noindex, follow`: they list the same products DexCompare already serves to
+Google. Every guide answers one parent's question in its own words with live price blocks; never copy a Dex guide, never invent
+a pack count, MSRP or date. `tests/rules.test.ts` pins it.
 
 ## Cost: a static export
 

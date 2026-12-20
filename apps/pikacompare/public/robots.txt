@@ -1,4 +1,4 @@
-# PikaCompare is not in search engines yet (owner, 2026-12-20): every page carries noindex, follow.
-# Crawling stays allowed so search engines can see that noindex. No sitemap until the owner says so.
 User-agent: *
 Allow: /
+
+Sitemap: https://pikacompare.com/sitemap.xml

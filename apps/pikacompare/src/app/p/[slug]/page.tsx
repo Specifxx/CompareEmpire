@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PRODUCT_PAGES_IN_GOOGLE } from "@/lib/site";
 import { notFound } from "next/navigation";
 import PerRegion from "@/components/PerRegion";
 import PriceTable from "@/components/PriceTable";
@@ -21,6 +22,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     title: `${p.name}: is it a good gift?`,
     description: `${KIND_LABEL[p.kind]} from ${p.setName ?? "Pokémon TCG"}. ${us ? `From ${money(us, "us")} in the US today. ` : ""}What's in it, who it suits, and where it is cheapest.`,
     alternates: { canonical: `/p/${p.slug}` },
+    robots: PRODUCT_PAGES_IN_GOOGLE ? undefined : { index: false, follow: true },
     openGraph: p.image ? { images: [{ url: p.image }] } : undefined,
   };
 }
