@@ -9,6 +9,7 @@ Tailwind), tuned to its vertical.
 | **CompareEmpire** (hub) | `apps/hub` | 3000 | Tracks all subsidiaries with live counts |
 | **CameraCompare** | `apps/cameracompare` | 3002 | Cameras, across **AU · US · UK** |
 | **DexCompare** | `apps/dexcompare-sealed` | 3003 | Pokémon TCG **sealed only** — booster boxes, ETBs, bundles, collections, tins — stock & prices across independent stores in **AU · US · UK · CA · NZ · EU · SG**. See [its README](apps/dexcompare-sealed/README.md) and [deploy guide](apps/dexcompare-sealed/DEPLOY.md). |
+| **PikaCompare** | `apps/pikacompare` | 3007 | Kid- and gift-friendly Pokémon sealed guide (gift ideas by budget and age) built from DexCompare's data; static export, noindex for now. See [its README](apps/pikacompare/README.md). |
 | **CarCompare** | `apps/carcompare` | 3004 | New cars (72 models, 18 makes), across **AU · US · UK** |
 | **PhoneCompare** | `apps/phonecompare` | 3005 | Smartphones (33 models, 9 brands), across **AU · US · UK** |
 | **LaptopCompare** | `apps/laptopcompare` | 3006 | Laptops (32 models, 10 brands), across **AU · US · UK** |

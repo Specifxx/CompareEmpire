@@ -890,3 +890,15 @@ and no function runs; nothing is stored. A friend's link opens the card (scrolle
 It is the test kit's x1 (off/on, sequential, goal buy clicks as the guard: the card must not cost a buy). The word-of-mouth result is
 `split` {k: size|share|arrive} and `share_visit` {medium: split}. Ship to everyone if it does not cost buy clicks and starts 20+
 shares in the two weeks; else remove. Same lib on MTG Compare and TCG Prices (`lib/box-split.ts`).
+
+## 2026-12-20: PikaCompare, a kid- and gift-friendly Pokémon site on DexCompare's data (`apps/pikacompare`)
+
+Owner, 20 Dec: make pikacompare.com "kid and gift friendly", different from DexCompare, with every affiliate, but "I don't think I
+can give it any eBay quota, so we gotta work around that". So it is a static export (no functions, ~0 Vercel cost beyond one build
+on Dex's daily release) that reads Dex's published files at build: prices, stores, Amazon ASINs, popularity and Dex's
+already-imported eBay listings, retagged `pika-` under campaign 5339155912 and kept only when fresh (30 h), new and 80-200% of the
+reference; else a tagged eBay search with our labelled Estimate. The difference from Dex is real, not cosmetic: the front door is
+"what to buy today", nine gift guides by budget (per-region price bands) and age, four parent guides, a gift finder, and
+plain-language "what is it / good for" copy on each product; only giftable products get a page (4+ stores in one region or Dex
+demand 20+, about 680). It stays `noindex` with no sitemap until it has grown its own content and audience (Reddit, Instagram); the
+owner decides when to ask Google. One family link: the footer credit to dexcompare.io.
