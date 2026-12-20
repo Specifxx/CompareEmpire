@@ -48,8 +48,9 @@ test("the takeover is TCGplayer or eBay only, tagged, labelled, and waits for ty
   assert.ok(!/amazon/i.test(src.replace(/\/\/.*$/gm, "")), "no Amazon in the takeover");
   // eBay since 15 Dec (owner): tagged searches only, its own placement, no eBay price claimed.
   // From 16 Dec a randomised split: each browser keeps one arm, events read apart ("h4" TCGplayer, "e2" eBay).
-  assert.equal(TAKEOVER_STORE, "tcgplayer");
-  assert.equal(takeoverSettings("tcgplayer"), "h8");
+  assert.equal(TAKEOVER_STORE, "split");
+  assert.equal(takeoverSettings("tcgplayer"), "h9");
+  assert.equal(takeoverSettings("ebay"), "e6");
   assert.match(src, /tcgplayerAffiliateUrl\(t\.url, region, tilePlacement\(P, t\)\)/); // a single card's tile: "tcg-takeover-single"
   assert.match(src, /"tcg-takeover"/);
   assert.match(src, /ebaySearchUrl\(t\.name, region, P\)/);
@@ -85,15 +86,16 @@ test("the takeover waits for a visible tab and keeps its close button on screen"
   assert.match(src, /className="sticky -top-4 [^"]*sm:-top-6/);
 });
 
-test("TCGplayer for everyone from 19 Dec: a kept eBay arm no longer counts; CORE_QUIET stops the takeover", () => {
-  const store = new Map<string, string>([["tko-arm", "ebay"]]);
+test("split again from 20 Dec: a 50/50 draw kept for the browser; CORE_QUIET stops the takeover", () => {
+  const store = new Map<string, string>();
   (globalThis as { localStorage?: unknown }).localStorage = {
     getItem: (k: string) => store.get(k) ?? null,
     setItem: (k: string, v: string) => void store.set(k, v),
   };
-  assert.equal(takeoverArm(() => 0.9), "tcgplayer");
+  assert.equal(takeoverArm(() => 0.9), "ebay");
+  assert.equal(takeoverArm(() => 0.1), "ebay", "kept once drawn");
   store.clear();
-  assert.equal(takeoverArm(() => 0.9), "tcgplayer");
+  assert.equal(takeoverArm(() => 0.1), "tcgplayer");
   delete (globalThis as { localStorage?: unknown }).localStorage;
   assert.match(readFileSync("src/lib/takeover.ts", "utf8"), /on = TAKEOVER_ON && !CORE_QUIET/);
 });

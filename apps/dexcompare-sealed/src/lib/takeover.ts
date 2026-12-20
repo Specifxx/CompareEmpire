@@ -55,7 +55,9 @@ export const REOPENS_PER_PAGE = 0;
  *  hours of the day. Set "tcgplayer" or "ebay" to give everyone the winner. */
 /** TCGPLAYER from 19 Dec 2026 (owner, 18 Dec: "the pop-up ads should be more focused around TCG player"). The split's read, 12-18 Dec
  *  tags: Dex's TCGplayer takeover A$132.29 from 9 orders, its eBay takeover A$10.56 from 3. Settings "h5"; the holdout stays. */
-export const TAKEOVER_STORE: "tcgplayer" | "ebay" | "split" = "tcgplayer";
+/** SPLIT AGAIN from 20 Dec 2026 (owner, 20 Dec: eBay clicks fell to ~50 by midday and he asked for them back): half of browsers
+ *  get the eBay sheet again, half TCGplayer, kept per browser. Settings "h9" / "e6" (toned-down timing). */
+export const TAKEOVER_STORE: "tcgplayer" | "ebay" | "split" = "split";
 export type TakeoverArm = "tcgplayer" | "ebay";
 /** The settings version on every event, so each period reads apart: "h1" (11 Dec 05:00-08:15 UTC, no suffix), "h2", "h3"
  *  (TCGplayer, to 15 Dec ~12:00 UTC), "e1" (eBay, 15 Dec ~12:00 UTC to 16 Dec 07:00 UTC), then the randomised split from 16 Dec:
