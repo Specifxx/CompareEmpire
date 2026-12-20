@@ -377,6 +377,7 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
             <NextLinks
               links={[
                 { href: setHref(r, set), label: "All 30th Celebration sealed", icon: "tag" },
+                { href: guideHref(r, "will-30th-celebration-etb-triple"), label: "Will the ETB triple by 2028?", icon: "arrow-right" },
                 { href: guideHref(r, "30th-celebration-chase-cards"), label: "30th Celebration chase cards", icon: "arrow-right" },
                 { href: guideHref(r, "30th-celebration-ultra-premium-collection-day-vs-night"), label: "Ultra-Premium Collection: Day or Night?", icon: "arrow-right" },
                 { href: guideHref(r, "cheapest-way-to-buy-pokemon-packs"), label: "Cheapest way to buy packs", icon: "arrow-right" },

@@ -84,7 +84,8 @@ export type GuideSlug =
   | "30th-celebration-ultra-premium-collection-day-vs-night"
   | "chaos-rising-booster-box-price"
   | "perfect-order-booster-box-price"
-  | "pokemon-ultra-premium-collections-compared";
+  | "pokemon-ultra-premium-collections-compared"
+  | "will-30th-celebration-etb-triple";
 
 export interface Guide {
   slug: GuideSlug;
@@ -926,6 +927,21 @@ export const GUIDES: readonly Guide[] = [
     topic: { types: ["booster-box", "etb", "booster-pack"] },
     ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
     tools: ["value-checker", "trade-calculator"],
+    authors: ["Bill", "George"],
+  },
+  {
+    slug: "will-30th-celebration-etb-triple",
+    // A data-led analysis on US prices (owner, 2026-12-20): offered everywhere, indexed in the US only, where its numbers are.
+    indexRegions: ["us"],
+    title: "Will the Pokémon 30th Celebration ETB triple by 2028?",
+    description: "We lined up 23 Pokémon ETBs from our own price records to estimate the 30th Celebration ETB's price in December 2028. Charts, method and odds.",
+    kicker: "Price analysis",
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    regions: "all",
+    topic: { types: ["etb", "pc-etb", "booster-bundle"], sets: ["30th-celebration"] },
+    ebay: { context: "type:elite-trainer-boxes", heading: "Elite Trainer Boxes on eBay" },
+    tools: ["value-checker"],
     authors: ["Bill", "George"],
   },
 ];

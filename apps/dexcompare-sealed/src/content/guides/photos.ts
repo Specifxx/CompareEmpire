@@ -59,6 +59,7 @@ export const GUIDE_PHOTOS: Record<string, readonly number[]> = {
   "30th-celebration-chase-cards": [704143, 704171, 704190],
   "30th-celebration-price-per-pack": [704143, 704171, 696613],
   "30th-celebration-ultra-premium-collection-day-vs-night": [704190, 704191],
+  "will-30th-celebration-etb-triple": [704143, 704144, 704190],
   "pokemon-ultra-premium-collections-compared": [704190, 654213, 656997],
   "chaos-rising-chase-cards": [684444, 684450, 684456],
   "perfect-order-chase-cards": [672394, 672401, 672396],

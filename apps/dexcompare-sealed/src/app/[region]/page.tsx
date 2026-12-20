@@ -48,6 +48,9 @@ import { SetIndex } from "@/components/SetIndex";
 import { setCountsGrouped, typeLabelsInMarket } from "@/lib/hub-data";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FeaturedAds } from "@/components/FeaturedAds";
+import { HomeGuides } from "@/components/home/HomeGuides";
+import { homeGuides } from "@/content/guides/home";
+import { guideThumbs } from "@/content/guides/thumbs";
 import { MascotGuide } from "@/components/MascotGuide";
 import { rankCards } from "@/lib/home-demand";
 import { CORE_QUIET } from "@/lib/core-quiet";
@@ -91,7 +94,9 @@ export async function generateMetadata({ params }: { params: { region: string } 
  */
 export default async function RegionHome({ params }: { params: { region: string } }) {
   const r = regionOrNotFound(params.region);
-  const [{ boxes, etbs, packs, bundles, upcs, preorders, latestSets: bySet }, overview, allDeals, report, setCounts, listedTypes, tcgTiles] = await Promise.all([
+  // The guides shelf (2026-12-20): four guides and one scoped read for their product photos (thumbs.ts).
+  const guides = homeGuides(r.region);
+  const [{ boxes, etbs, packs, bundles, upcs, preorders, latestSets: bySet }, overview, allDeals, report, setCounts, listedTypes, tcgTiles, guidePhotos] = await Promise.all([
     homeRails(r.market),
     getOverview(r.market),
     dealsInMarket(r.market, { take: 24 }),
@@ -99,6 +104,7 @@ export default async function RegionHome({ params }: { params: { region: string 
     setCountsGrouped(r.market),
     typeLabelsInMarket(r.market),
     tcgplayerTiles({ take: 12, minCents: FEATURE_MIN_USD_CENTS }).then((t) => withSingles(t, hotSingleTiles([]))).catch(() => []),
+    guideThumbs(r, guides, new Date().toISOString().slice(0, 10)),
   ]);
   // The test kit's d1 (lib/xp.ts): today's Price Duel pair, for half of the visitors (components/DuelTeaser.tsx).
   const duel = teaserPairs(upcomingPuzzles(await dailyPool(r.market).catch(() => []), dayKey(new Date())));
@@ -362,6 +368,9 @@ export default async function RegionHome({ params }: { params: { region: string 
         <InlineAds region={r.region} tiles={tcgTiles} className="mt-10" at="bottom" />
         {/* Paid featured listings (lib/featured-ads.ts): drawn in the browser from RiftCompare's feed, nothing when there are none. */}
         <FeaturedAds region={r.market} className="mt-2" />
+
+        {/* Guides and price analysis, the second block (owner, 2026-12-20: guides "very easily accessible" on the home page). */}
+        <HomeGuides r={r} guides={guides} thumbs={guidePhotos} />
 
         {latestSets.length > 0 && (
           <Section title="Latest sets" href={`/${r.region}/sets`} linkLabel="All sets" className="reveal mt-16 sm:mt-24">
