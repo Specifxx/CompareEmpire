@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-20T15:41:36.175Z",
+ "generatedAt": "2026-12-20T19:34:37.292Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -394,6 +394,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "League Battle Deck [Mega Greninja ex]",
+   "url": "https://dexcompare.io/ca/p/league-battle-deck-mega-greninja-ex",
+   "cents": 1620,
+   "currency": "CAD",
+   "store": "Geek & Co.",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718643_in_1000x1000.jpg",
+   "refCents": 3195,
+   "refLabel": "median store price",
+   "savingPct": 49
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Temporal Forces 3-Pack Blister (Random Promo)",
    "url": "https://dexcompare.io/ca/p/temporal-forces-3-pack-blister-random-promo",
    "cents": 1499,
@@ -401,20 +415,6 @@
    "store": "Cardboard Memories Inc.",
    "image": "https://cdn.shopify.com/s/files/1/0622/1280/0754/files/Temporal_Forces_3_pack_blister_case_pt_2.png?v=1733059811",
    "refCents": 2798,
-   "refLabel": "median store price",
-   "savingPct": 46
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "League Battle Deck [Mega Greninja ex]",
-   "url": "https://dexcompare.io/ca/p/league-battle-deck-mega-greninja-ex",
-   "cents": 1620,
-   "currency": "CAD",
-   "store": "Geek & Co.",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718643_in_1000x1000.jpg",
-   "refCents": 3000,
    "refLabel": "median store price",
    "savingPct": 46
   },
