@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-20T00:21:29.758Z",
+ "generatedAt": "2026-12-20T09:39:59.353Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -436,15 +436,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Valentine’s Collection Box",
-   "url": "https://dexcompare.io/ca/p/valentine-s-collection-box",
-   "cents": 3295,
+   "title": "Terastal Festival ex Japanese Booster Pack (SV8a)",
+   "url": "https://dexcompare.io/ca/p/terastal-festival-ex-sv8a-japanese-booster-pack",
+   "cents": 1599,
    "currency": "CAD",
-   "store": "Vulcan Collectibles",
-   "image": "https://cdn.shopify.com/s/files/1/0620/7658/4128/files/DISOUNT_InstagramPost_-2026-10-29T134616.163.webp?v=1793406775",
-   "refCents": 5995,
+   "store": "Adventurebox",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/603429_in_1000x1000.jpg",
+   "refCents": 2849,
    "refLabel": "median store price",
-   "savingPct": 45
+   "savingPct": 44
   },
   {
    "kind": "deal",
