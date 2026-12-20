@@ -21,7 +21,7 @@
 // December core update is pre-announced and has not started. Set false and release the moment the Search Status Dashboard shows it
 // rolling (owner, 05:39: "for the one or two days of the google core update … get rid of any ads"), then true again when it ends.
 import { CORE_QUIET } from "./core-quiet";
-export const TAKEOVER_ON = true;
+export const TAKEOVER_ON = false; // OFF (owner, 2026-12-20: pop-ups hurt the sites; reversible)
 /** FIVE DAYS (owner, 2026-12-11 09:16 UTC: "make the intrusive ads test 5 days … 2 weeks is too long"): 11 Dec 05:00 UTC to 16 Dec
  *  05:00 UTC, plus the ~2 h it was off on 11 Dec. Move `end` on by any later pause (the core update). */
 // KEPT ON (owner, 2026-12-16 07:39 UTC: "action all of your recommendations … deploy it urgently"; the 11-16 Dec read: Dex tagged
