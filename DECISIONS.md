@@ -902,3 +902,11 @@ reference; else a tagged eBay search with our labelled Estimate. The difference 
 plain-language "what is it / good for" copy on each product; only giftable products get a page (4+ stores in one region or Dex
 demand 20+, about 680). It stays `noindex` with no sitemap until it has grown its own content and audience (Reddit, Instagram); the
 owner decides when to ask Google. One family link: the footer credit to dexcompare.io.
+
+## 2026-12-20: PikaCompare in Google: guides yes, product pages no
+
+Owner, 20 Dec evening: "highly sophisticated with strong blog posts that are indexed". The site's own writing (home, 9 gift guides,
+now 10 parent guides, About) is indexable and in the sitemap; the six new guides answer parents' questions (by age, learning the game,
+where to buy, deals today, keeping cards safe, a pack-opening party) with live price blocks. Product pages and the gift finder stay
+`noindex, follow` (`PRODUCT_PAGES_IN_GOOGLE`): they list the same products and prices DexCompare already ranks for, and two of our
+sites competing for one query, or Google reading one as a copy, would cost Dex. Revisit once Search Console shows the guides indexed.

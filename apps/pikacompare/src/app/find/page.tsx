@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Pokémon gift finder",
   description: "Filter Pokémon card gifts by budget, age and kind of box, with today's cheapest in-stock price where you live.",
   alternates: { canonical: "/find" },
+  robots: { index: false, follow: true },
 };
 
 const NOW = Date.now();
