@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-19T19:36:03.527Z",
+ "generatedAt": "2026-12-20T00:21:29.758Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -184,15 +184,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
-   "title": "Astral Radiance Booster Box",
-   "url": "https://dexcompare.io/nz/p/astral-radiance-booster-box",
-   "cents": 68999,
+   "title": "Pitch Black Booster Pack",
+   "url": "https://dexcompare.io/nz/p/pitch-black-booster-pack",
+   "cents": 950,
    "currency": "NZD",
-   "store": "Poke Stash",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/265519_in_1000x1000.jpg",
-   "refCents": 77888,
+   "store": "Card Collective NZ",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692944_in_1000x1000.jpg",
+   "refCents": 1079,
    "refLabel": "median store price",
-   "savingPct": 11
+   "savingPct": 12
   },
   {
    "kind": "deal",
@@ -422,29 +422,29 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Terastal Festival ex Japanese Booster Pack (SV8a)",
-   "url": "https://dexcompare.io/ca/p/terastal-festival-ex-sv8a-japanese-booster-pack",
-   "cents": 1599,
-   "currency": "CAD",
-   "store": "Adventurebox",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/603429_in_1000x1000.jpg",
-   "refCents": 2849,
-   "refLabel": "median store price",
-   "savingPct": 44
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
    "title": "League Battle Deck [Mega Greninja ex]",
    "url": "https://dexcompare.io/ca/p/league-battle-deck-mega-greninja-ex",
-   "cents": 1675,
+   "cents": 1652,
    "currency": "CAD",
    "store": "Geek & Co.",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/718643_in_1000x1000.jpg",
    "refCents": 3000,
    "refLabel": "median store price",
-   "savingPct": 44
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "Valentine’s Collection Box",
+   "url": "https://dexcompare.io/ca/p/valentine-s-collection-box",
+   "cents": 3295,
+   "currency": "CAD",
+   "store": "Vulcan Collectibles",
+   "image": "https://cdn.shopify.com/s/files/1/0620/7658/4128/files/DISOUNT_InstagramPost_-2026-10-29T134616.163.webp?v=1793406775",
+   "refCents": 5995,
+   "refLabel": "median store price",
+   "savingPct": 45
   },
   {
    "kind": "deal",
