@@ -9,8 +9,8 @@
 //   • When: OPEN_AFTER_MS after a page draws on the visit's first page, then again every REPEAT_EVERY page views, at most
 //     MAX_PER_VISIT a visit (sessionStorage). It waits while a field is focused, a key was pressed in the last 5 s or another
 //     modal dialog is open.
-//   • Escape: a full-screen sheet; the ✕ is locked for CLOSE_LOCK_S seconds with a countdown, then ✕, Esc and "No thanks" close it.
-//     The backdrop never closes it. A click on a product unlocks the ✕ at once (they went to TCGplayer in a new tab).
+//   • Escape: a full-screen sheet; ✕, Esc, "No thanks" and (since 20 Dec, no timer) a tap on the dim close it at once.
+//     A click on a product unlocks the ✕ at once (they went to TCGplayer in a new tab).
 //   • What: up to SHOW products from /api/ad-tiles `pool` (in-stock TCGplayer sealed, most popular first), ranked for this visitor
 //     by `rankPool`: what they browsed here (localStorage only: product pages, set pages, product types) beats plain popularity.
 //   • Read: events `takeover {k, v}` (shown, close with seconds, leave, click index) and buy_click placement `tcg-takeover`
@@ -38,7 +38,11 @@ export const OPEN_AFTER_MS = 1500;
 // TONED DOWN from 19 Dec 2026 (owner, after the pop-up retention read: pages per phone visit -19% here, a third of shows ended
 // with the tab hidden; "Tone it down then please. And also reduce the time - make it less than 5 seconds"): never on the landing
 // page, only the visit's 2nd and 4th page, at most 2 a visit, lock 2 s. Settings "h8" (TCGplayer) / "e5" (eBay).
-export const CLOSE_LOCK_S = 2;
+// NO TIMER from 20 Dec 2026 (owner: "I think it's scaring a lot of people away … make it more subtle … maybe we even just get rid of
+// the timer altogether"): no countdown, ✕/Esc/"No thanks"/a tap on the dim close it at once; the dim is lighter, unblurred. Timing is
+// the toned-down one. Settings "h10" (TCGplayer) / "e7" (eBay) in the split, "h11"/"e8" otherwise. Never put a countdown back
+// without the owner.
+export const CLOSE_LOCK_S = 0;
 export const REPEAT_EVERY = 2;
 export const MAX_PER_VISIT = 2;
 export const SHOW = 8;
@@ -62,10 +66,11 @@ export type TakeoverArm = "tcgplayer" | "ebay";
 /** The settings version on every event, so each period reads apart: "h1" (11 Dec 05:00-08:15 UTC, no suffix), "h2", "h3"
  *  (TCGplayer, to 15 Dec ~12:00 UTC), "e1" (eBay, 15 Dec ~12:00 UTC to 16 Dec 07:00 UTC), then the randomised split from 16 Dec:
  *  "h4" (TCGplayer arm) and "e2" (eBay arm); "h5" TCGplayer for everyone from 19 Dec; "h6"/"e3" (and "h7"/"e4" split) the calmer settings from 19 Dec;
- *  "h8"/"e5" (and "h9"/"e6" split) the toned-down settings from 19 Dec (no landing page, pages 2 and 4, 2 s). */
+ *  "h8"/"e5" (and "h9"/"e6" split) the toned-down settings from 19 Dec (no landing page, pages 2 and 4, 2 s); "h10"/"e7" split
+ *  (and "h11"/"e8") the same with no timer from 20 Dec. */
 export function takeoverSettings(arm: TakeoverArm): string {
-  if (TAKEOVER_STORE === "split") return arm === "ebay" ? "e6" : "h9";
-  return arm === "ebay" ? "e5" : "h8";
+  if (TAKEOVER_STORE === "split") return arm === "ebay" ? "e7" : "h10";
+  return arm === "ebay" ? "e8" : "h11";
 }
 const ARM_KEY = "tko-arm";
 /** This browser's arm: the fixed store, or for "split" a 50/50 draw kept in localStorage (no storage: drawn per page load). */

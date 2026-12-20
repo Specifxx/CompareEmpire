@@ -12,7 +12,7 @@ test("live only inside the two-week window and only while switched on", () => {
   // Kept on after the 11-16 Dec read (owner, 16 Dec), to 16 Jan 2027: still a dated window, never open-ended.
   assert.equal(TAKEOVER.end, Date.parse("2027-01-16T00:00:00Z"));
   assert.ok(TAKEOVER.end - TAKEOVER.start <= 40 * 86400e3, "not open-ended");
-  assert.equal(CLOSE_LOCK_S, 2, "owner 19 Dec: under 5 s");
+  assert.equal(CLOSE_LOCK_S, 0, "owner 20 Dec: no timer at all");
   assert.ok(CLOSE_LOCK_S <= 10, "always closable within ten seconds");
 });
 
@@ -49,8 +49,8 @@ test("the takeover is TCGplayer or eBay only, tagged, labelled, and waits for ty
   // eBay since 15 Dec (owner): tagged searches only, its own placement, no eBay price claimed.
   // From 16 Dec a randomised split: each browser keeps one arm, events read apart ("h4" TCGplayer, "e2" eBay).
   assert.equal(TAKEOVER_STORE, "split");
-  assert.equal(takeoverSettings("tcgplayer"), "h9");
-  assert.equal(takeoverSettings("ebay"), "e6");
+  assert.equal(takeoverSettings("tcgplayer"), "h10");
+  assert.equal(takeoverSettings("ebay"), "e7");
   assert.match(src, /tcgplayerAffiliateUrl\(t\.url, region, tilePlacement\(P, t\)\)/); // a single card's tile: "tcg-takeover-single"
   assert.match(src, /"tcg-takeover"/);
   assert.match(src, /ebaySearchUrl\(t\.name, region, P\)/);
