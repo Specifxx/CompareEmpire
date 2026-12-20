@@ -239,7 +239,7 @@ function TcgTakeoverShown() {
   };
   return (
     <div className="fixed inset-0 z-[80] flex items-stretch justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={EBAY ? "Picked for you on eBay (ad)" : "Picked for you on TCGplayer (ad)"} data-tcg-takeover>
-      <div className="absolute inset-0 bg-black/85 backdrop-blur-[4px]" aria-hidden />
+      <div className="absolute inset-0 bg-black/50" aria-hidden onClick={() => close("backdrop")} />
       <div ref={sheet} tabIndex={-1} className="relative flex max-h-[100dvh] w-full max-w-5xl flex-col border-t-[6px] border-t-[#1f6fe5] overflow-y-auto bg-surface outline-none p-4 shadow-lift sm:max-h-[92vh] sm:rounded-2xl sm:border sm:border-line sm:p-6">
         {/* Sticky: the sheet scrolls on a phone, and the Ad label and the ✕ must never scroll out of reach (top = minus the padding). */}
         <div className="sticky -top-4 z-10 -mx-4 -mt-4 flex items-start gap-3 bg-surface px-4 pb-2 pt-4 sm:-top-6 sm:-mx-6 sm:-mt-6 sm:px-6 sm:pt-6">
