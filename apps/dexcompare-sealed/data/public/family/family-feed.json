@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-20T09:39:59.353Z",
+ "generatedAt": "2026-12-20T15:41:36.175Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -184,15 +184,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
-   "title": "Pitch Black Booster Pack",
-   "url": "https://dexcompare.io/nz/p/pitch-black-booster-pack",
-   "cents": 950,
+   "title": "Delta Reign Booster Box",
+   "url": "https://dexcompare.io/nz/p/delta-reign-booster-box",
+   "cents": 31500,
    "currency": "NZD",
-   "store": "Card Collective NZ",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692944_in_1000x1000.jpg",
-   "refCents": 1079,
+   "store": "Game Corner",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/712094_in_1000x1000.jpg",
+   "refCents": 36000,
    "refLabel": "median store price",
-   "savingPct": 12
+   "savingPct": 13
   },
   {
    "kind": "deal",
@@ -408,6 +408,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "League Battle Deck [Mega Greninja ex]",
+   "url": "https://dexcompare.io/ca/p/league-battle-deck-mega-greninja-ex",
+   "cents": 1620,
+   "currency": "CAD",
+   "store": "Geek & Co.",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718643_in_1000x1000.jpg",
+   "refCents": 3000,
+   "refLabel": "median store price",
+   "savingPct": 46
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Chaos Rising Sleeved Booster",
    "url": "https://dexcompare.io/ca/p/chaos-rising-sleeved-booster",
    "cents": 545,
@@ -415,20 +429,6 @@
    "store": "Taps Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/684448_in_1000x1000.jpg",
    "refCents": 995,
-   "refLabel": "median store price",
-   "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "League Battle Deck [Mega Greninja ex]",
-   "url": "https://dexcompare.io/ca/p/league-battle-deck-mega-greninja-ex",
-   "cents": 1652,
-   "currency": "CAD",
-   "store": "Geek & Co.",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718643_in_1000x1000.jpg",
-   "refCents": 3000,
    "refLabel": "median store price",
    "savingPct": 45
   },
