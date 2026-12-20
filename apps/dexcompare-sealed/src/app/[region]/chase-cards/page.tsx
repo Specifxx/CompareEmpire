@@ -13,7 +13,7 @@ import { pageMeta, regionAlternates } from "@/lib/seo";
 // region, noindex,follow until the December 2026 core update settles (the owner decides when it goes to Google); linked from the menu
 // and from the set pages' chase tables.
 export const dynamic = "force-dynamic";
-export const HOT_CARD_SETS = 6;
+const HOT_CARD_SETS = 6;
 
 export async function generateMetadata({ params }: { params: { region: string } }): Promise<Metadata> {
   const r = regionOrNotFound(params.region);
