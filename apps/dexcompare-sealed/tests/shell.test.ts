@@ -300,7 +300,7 @@ test("landing page: per request behind the CDN, short: a hero of words and a sea
   for (const f of ["components/home/HeroCards.tsx", "components/home/SoftHeroCards.tsx", "components/HeroSparks.tsx"]) assert.ok(!existsSync(new URL(`../src/${f}`, import.meta.url)), `${f} is gone`);
   // No "Continue to <region>" step (owner, 2026-10-28): the search, then the shortcuts in the visitor's region.
   assert.match(page, /<form\s+id="landing-search"\s+action=\{`\/\$\{X_DEFAULT_REGION\}\/sealed`\}\s+method="get"/);
-  assert.match(page, /<\/form>[\s\S]*<RegionChips [^>]*\/>\s*<SoftWaysIn formId="landing-search" links=\{HERO_LINKS\} \/>/);
+  assert.match(page, /<\/form>[\s\S]*<RegionChips [^>]*\/>\s*(?:<\/div>\s*)?<SoftWaysIn formId="landing-search" links=\{HERO_LINKS\} \/>/);
   assert.match(page, /<HomeRegionGrid initial=\{picks\} \/>/);
   assert.ok(page.indexOf("</Hero>") < page.indexOf("<HomeRegionGrid"), "the products come after the hero, not in it");
   // What moved to /about, the guides index and the region homes stays off the landing page.

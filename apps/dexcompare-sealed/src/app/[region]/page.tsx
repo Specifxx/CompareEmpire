@@ -25,7 +25,7 @@ import { NEAR_RETAIL_PATH } from "@/lib/near-retail";
 import { Tabs, type Tab } from "@/components/Tabs";
 import { Fold, Folds } from "@/components/Fold";
 import { homeRails, hotSingleTiles, regionOverview, tcgplayerTiles, withSingles, type ProductCardData } from "@/lib/data";
-import { InlineAds } from "@/components/InlineAds";
+import { InlineAds, PHONE_TOP_ON } from "@/components/InlineAds";
 import { dealsCopy, dealsInMarket, fitTitle, homeCopy, nearestRegion } from "@/lib/deals";
 import { cardOpen } from "@/lib/compact";
 import { dayMonthYear, money, plural, timeAgo } from "@/lib/format";
@@ -257,7 +257,7 @@ export default async function RegionHome({ params }: { params: { region: string 
     <div>
       {/* Phones only: the compact TCGplayer strip at the very top, above the hero (owner, 2026-12-10: "It needs to be at the top"; under
           the hero it sat 650px down, behind the bottom menu). */}
-      {!CORE_QUIET && (
+      {PHONE_TOP_ON && !CORE_QUIET && (
         <div className="page mt-3 md:hidden">
           <InlineAds region={r.region} tiles={tcgTiles} at="top" />
         </div>
@@ -296,8 +296,12 @@ export default async function RegionHome({ params }: { params: { region: string 
           <SearchBox region={r.region} size="lg" />
         </div>
         {/* Penny suggests a first search (owner, 2026-11-27: "a little mascot saying, hey, search this term here"). */}
-        <MascotGuide examples={["Prismatic Evolutions", "Destined Rivals", "Elite Trainer Box"]} compact />
-        <RegionChips region={r.region} className="hero-markets rise mt-6 justify-center" style={riseAt(3)} />
+        {/* Phones get the title, the search and the ways in only (owner, 2026-12-21: "a search bar and 21 things I could click" before
+            any product): the gift line, Penny and the region flags are md and up; the header keeps the region switcher. */}
+        <div className="max-md:hidden">
+          <MascotGuide examples={["Prismatic Evolutions", "Destined Rivals", "Elite Trainer Box"]} compact />
+          <RegionChips region={r.region} className="hero-markets rise mt-6 justify-center" style={riseAt(3)} />
+        </div>
         <WaysIn links={ways} label={`Popular pages in ${r.inName}`} />
         {/* One quiet line of facts (it was three chips). A live <time>: the page is cached for a day, so a fixed "3 hours ago" would freeze. */}
         <p className="hero-meta rise" style={riseAt(5)}>
@@ -333,7 +337,7 @@ export default async function RegionHome({ params }: { params: { region: string 
         </div>
       )}
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/FlagshipSisters.tsx). */}
-      <FlagshipSisters className="mt-3" />
+      <FlagshipSisters className="mt-3 max-md:hidden" />
       {/* The page places its own ad block (below): none above the footer. */}
       <NoPreFooter />
       {/* One column (home-flow), so a phone can show the products before the giveaway (globals.css, "The phone's home page,
