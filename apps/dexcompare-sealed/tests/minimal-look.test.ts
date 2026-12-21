@@ -100,7 +100,7 @@ test("Fold: reading matter stays in the HTML as a closed <details>, its heading 
 
 test("the region home in order: hero, the shelf, the two ad banners below it, the sets, the folds, the questions; nothing the owner cut", () => {
   const page = src("app/[region]/page.tsx");
-  const order = ["<Hero>", "</Hero>", "<Tabs tabs={shelf}", 'at="bottom"', "<FeaturedAds", "<HomeGuides", 'title="Latest sets"', "<WeeklyDropsBox", "<Folds", "<RegionReport", "<RegionsCompared", "<SetIndex", "<HubSummaryText", "<HubFaqSection", "<CompareOtherTcgs", "<RecentlyViewed"];
+  const order = ["<Hero>", "</Hero>", "<Tabs tabs={shelf}", 'at="bottom"', "<FeaturedAds", "<HomeGuides", "<MoversBox", 'title="Latest sets"', "<WeeklyDropsBox", "<Folds", "<RegionReport", "<RegionsCompared", "<SetIndex", "<HubSummaryText", "<HubFaqSection", "<CompareOtherTcgs", "<RecentlyViewed"];
   let at = -1;
   for (const k of order) {
     const i = page.indexOf(k, at + 1);
@@ -147,7 +147,9 @@ test("the region home as a crawler reads it: one h1, every shelf list and every 
     }
     // The outline: the shelf, the guides (owner, 2026-12-20), the sets, then the reading matter (folded) and the questions.
     const h2 = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => text(m[1]).trim());
-    assert.deepEqual(h2.slice(0, 3), ["In stock today", "Guides & price analysis", "Latest sets"], region);
+    // Today's biggest movers (owner, 2026-12-19) sits after the guides when the history has moves.
+    const movers = h2[2] === "Today's biggest movers" || h2[2] === "This week's biggest movers";
+    assert.deepEqual(h2.filter((_, i) => !(movers && i === 2)).slice(0, 3), ["In stock today", "Guides & price analysis", "Latest sets"], region);
     assert.ok((html.match(new RegExp(`data-home-guides[\\s\\S]*?href="/${region}/guides/`)) ?? []).length === 1, `${region}: the guides shelf links guides`);
     assert.equal(h2.at(-1), "Questions about these prices");
     const folds = [...html.matchAll(/<details class="fold" data-fold="([^"]+)"/g)].map((m) => m[1]);

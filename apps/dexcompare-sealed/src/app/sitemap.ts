@@ -7,9 +7,10 @@ import { routeRaw } from "@/lib/public-data/route";
 import { activeStoreKeys, pokemonCounts } from "@/lib/hub-data";
 import { POKEMON_INDEX_MIN } from "@/lib/pokemon-hubs";
 import { detailIndexed, MIN_HUB_PRODUCTS, MIN_TYPE_INDEX_OPEN, sitemapProductSlugs, typeHubIndexed } from "@/lib/index-tiers";
-import { readPriceHistory } from "@/lib/price-history";
+import { isoOfDay, readPriceHistory } from "@/lib/price-history";
 import { regionOfSitemapId, SITEMAP_IDS, STATIC_SITEMAP_ID, regionSitemap, sitemapChanges, staticSitemap, type SitemapChanges } from "@/lib/sitemap";
-import { REGION_LIST, type Market } from "@/lib/regions";
+import { REGION_LIST, REGIONS, X_DEFAULT_REGION, type Market } from "@/lib/regions";
+import { edition, editionDays, editionIndexable } from "@/lib/winners";
 import { thinSections } from "@/lib/section-thin";
 
 export const revalidate = 86400;
@@ -40,7 +41,10 @@ export default async function sitemap({ id }: { id: number }): Promise<MetadataR
         activeStoreKeys(),
         Promise.all(REGION_LIST.map(async (r) => [r.region, await thinSections(r.market)] as const)),
       ]);
-      return staticSitemap(lastmod, active, undefined, Object.fromEntries(thin));
+      // The default region's indexable winners & losers weeks (lib/winners.ts), from the history file alone.
+      const h = readPriceHistory();
+      const editions = editionDays(h).filter((d) => editionIndexable(edition(h, REGIONS[X_DEFAULT_REGION].market, d))).map(isoOfDay);
+      return staticSitemap(lastmod, active, undefined, Object.fromEntries(thin), editions);
     }
     const r = regionOfSitemapId(n);
     if (!r) return [];

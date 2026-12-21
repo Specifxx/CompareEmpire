@@ -52,6 +52,8 @@ import { HomeGuides } from "@/components/home/HomeGuides";
 import { homeGuides } from "@/content/guides/home";
 import { guideThumbs } from "@/content/guides/thumbs";
 import { MascotGuide } from "@/components/MascotGuide";
+import { MoversBox } from "@/components/MoversBox";
+import { todaysMoversData } from "@/lib/stock-data";
 import { rankCards } from "@/lib/home-demand";
 import { CORE_QUIET } from "@/lib/core-quiet";
 import { DuelTeaser } from "@/components/DuelTeaser";
@@ -96,7 +98,7 @@ export default async function RegionHome({ params }: { params: { region: string 
   const r = regionOrNotFound(params.region);
   // The guides shelf (2026-12-20): four guides and one scoped read for their product photos (thumbs.ts).
   const guides = homeGuides(r.region);
-  const [{ boxes, etbs, packs, bundles, upcs, preorders, latestSets: bySet }, overview, allDeals, report, setCounts, listedTypes, tcgTiles, guidePhotos] = await Promise.all([
+  const [{ boxes, etbs, packs, bundles, upcs, preorders, latestSets: bySet }, overview, allDeals, report, setCounts, listedTypes, tcgTiles, guidePhotos, movers] = await Promise.all([
     homeRails(r.market),
     getOverview(r.market),
     dealsInMarket(r.market, { take: 24 }),
@@ -105,6 +107,8 @@ export default async function RegionHome({ params }: { params: { region: string 
     typeLabelsInMarket(r.market),
     tcgplayerTiles({ take: 12, minCents: FEATURE_MIN_USD_CENTS }).then((t) => withSingles(t, hotSingleTiles([]))).catch(() => []),
     guideThumbs(r, guides, new Date().toISOString().slice(0, 10)),
+    // Today's biggest movers (owner, 2026-12-19; lib/winners.ts): from the price-history file, never a reason to fail the page.
+    todaysMoversData(r.market).catch(() => null),
   ]);
   // The test kit's d1 (lib/xp.ts): today's Price Duel pair, for half of the visitors (components/DuelTeaser.tsx).
   const duel = teaserPairs(upcomingPuzzles(await dailyPool(r.market).catch(() => []), dayKey(new Date())));
@@ -366,11 +370,16 @@ export default async function RegionHome({ params }: { params: { region: string 
 
         {/* The ads sit under the in-stock shelf, never above the page's own content (2026-11-19, core-update quality pass). */}
         <InlineAds region={r.region} tiles={tcgTiles} className="mt-10" at="bottom" />
+
         {/* Paid featured listings (lib/featured-ads.ts): drawn in the browser from RiftCompare's feed, nothing when there are none. */}
         <FeaturedAds region={r.market} className="mt-2" />
 
         {/* Guides and price analysis, the second block (owner, 2026-12-20: guides "very easily accessible" on the home page). */}
         <HomeGuides r={r} guides={guides} thumbs={guidePhotos} />
+
+        {/* Today's biggest movers, three up and three down, and the way to this week's winners & losers (owner, 2026-12-19: the
+            MTGStocks habit loop; components/MoversBox.tsx). After the products and the guides. */}
+        {movers && <MoversBox data={movers} r={r} className="reveal mt-16 sm:mt-24" />}
 
         {latestSets.length > 0 && (
           <Section title="Latest sets" href={`/${r.region}/sets`} linkLabel="All sets" className="reveal mt-16 sm:mt-24">
