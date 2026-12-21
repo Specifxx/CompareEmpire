@@ -3201,3 +3201,9 @@ The accessory picks (strip above the price table, quick-view row, the older card
 in the 6-20 Dec non-row ads read, while every pick took space beside the prices. `AMAZON_PICKS_ON = false` in
 `lib/amazon-accessories.ts` turns every one off through `showsAccessories`; `accessoryEligible` keeps the old market rule and
 the render tests skip while it is off. Set it true to restore. Amazon rows in the price table are unchanged.
+
+## 2026-12-21: a public changelog
+
+From the owner's Reddit feedback brief ("a feedback system and a public changelog"). `/changelog` (noindex, follow; a new URL,
+nothing else moved) lists every visible change, newest first, with who asked when visitors did (`src/lib/changelog.ts`); /feedback's
+"You asked, we built it" is the same list filtered to `from`. Add a line with every visible change; never invent one.
