@@ -26,15 +26,19 @@ export interface SetCount {
 export async function setCountsGrouped(market: Market): Promise<Map<string, SetCount>> {
   const fromFiles = () => {
     const acc = new Map<string, { setCode: string; products: number; inStock: number }>();
+    const priced = new Set<string>();
     for (const { s, p } of statsInMarket(market)) {
       const code = p.setCode as string | null;
       if (!code) continue;
       const a = acc.get(code) ?? { setCode: code, products: 0, inStock: 0 };
       a.products++;
       if (isOpen(s)) a.inStock++;
+      if (s.lowestPriceCents != null) priced.add(code);
       acc.set(code, a);
     }
-    return [...acc.values()].slice(0, 150);
+    // Only sets with a page: one with nothing priced here is a 404 (sets/[set]/page.tsx, owner 2026-11-30), and every reader of this
+    // map links the sets it holds (technical SEO audit, 2026-12-21: 166 set URLs linked as 404s, /au/sets/cosmic-eclipse from 370 pages).
+    return [...acc.values()].filter((a) => priced.has(a.setCode)).slice(0, 150);
   };
   const rows = await routeRaw(fromFiles, () => prisma.$queryRaw<{ setCode: string; products: number; inStock: number }[]>`
     SELECT p."setCode" AS "setCode",
@@ -43,6 +47,7 @@ export async function setCountsGrouped(market: Market): Promise<Map<string, SetC
     FROM "ProductStat" s JOIN "Product" p ON p."id" = s."productId"
     WHERE s."market" = ${market} AND p."setCode" IS NOT NULL
     GROUP BY p."setCode"
+    HAVING count(*) FILTER (WHERE s."lowestPriceCents" IS NOT NULL) > 0
     LIMIT 150`);
   return new Map(rows.map((r) => [r.setCode, { products: Number(r.products), inStock: Number(r.inStock) }]));
 }
@@ -126,7 +131,14 @@ export async function setIndexedMarkets(setCode: string): Promise<Market[]> {
   const fromFiles = () => {
     const n = new Map<string, number>();
     for (const { market: m } of REGION_LIST) {
-      for (const { s, p } of statsInMarket(m)) if (p.setCode === setCode && isComparable(s)) n.set(m, (n.get(m) ?? 0) + 1);
+      let priced = false;
+      for (const { s, p } of statsInMarket(m)) {
+        if (p.setCode !== setCode) continue;
+        if (s.lowestPriceCents != null) priced = true;
+        if (isComparable(s)) n.set(m, (n.get(m) ?? 0) + 1);
+      }
+      // A copy with nothing priced is a 404 (sets/[set]/page.tsx): never an indexed copy, so never in another copy's hreflang.
+      if (!priced) n.delete(m);
     }
     return [...n].map(([market, products]) => ({ market, products }));
   };
@@ -134,7 +146,8 @@ export async function setIndexedMarkets(setCode: string): Promise<Market[]> {
     SELECT s."market" AS "market", count(*)::int AS "products"
     FROM "ProductStat" s JOIN "Product" p ON p."id" = s."productId"
     WHERE p."setCode" = ${setCode} AND (s."inStockStores" > 0 OR s."marketplaceOpen" OR s."listedStores" >= 2)
-    GROUP BY 1`);
+    GROUP BY 1
+    HAVING COUNT(*) FILTER (WHERE s."lowestPriceCents" IS NOT NULL) > 0`);
   return rows.filter((r) => setHubIndexed(Number(r.products))).map((r) => r.market as Market);
 }
 

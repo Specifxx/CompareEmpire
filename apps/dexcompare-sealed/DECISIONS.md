@@ -3146,3 +3146,25 @@ purged by each import). Topics `msrp` (on `/us/in-stock-at-msrp`) and `preorders
 pushed. The button draws only when `NEXT_PUBLIC_VAPID_PUBLIC_KEY` is set, the browser supports push and before 18 Jan 2027; the same button
 turns it off. Counting: `push_optin` / `push_optout` {topic}; notification links carry `utm_source=push&utm_campaign=push-msrp|push-preorders`,
 so the existing SiteAnalytics page views and `campaign_buy` events count the visits and buy clicks. Privacy page updated.
+
+## 2026-12-21: Technical SEO audit: no link, sitemap URL or hreflang to a 404
+
+Bill, 21 Dec: a technical SEO audit with safe fixes. A local production build was crawled from today's data: every sitemap URL (1,852)
+and every internal link on those pages (11,703). Canonicals, robots, query strings, pagination, lastmod, server-rendered h1/prices and
+the Product markup were clean. The faults were all links to pages that 404:
+
+- **Sets with nothing priced.** A set page 404s when no product of it has a price here (owner, 2026-11-30), but `setCounts`
+  (`lib/data.ts`), `setCountsGrouped` and `setIndexedMarkets` (`lib/hub-data.ts`) and the sitemap's set list counted a set as listed
+  with products and no price. So 13 sitemap URLs were 404s, other copies' hreflang named them, and the header's Sets menu, the sets
+  page, the releases page, guide set chips and prev/next set links linked 166 such set URLs (`/au/sets/cosmic-eclipse` from every AU page).
+  All four now drop a set with no priced product: the rule the page itself uses, so the lists, the sitemap and the page cannot disagree.
+- **TCGplayer tiles.** "Goes with this" (gw1) and the guide "Open the set" box link each tile's name to `/<region>/p/<slug>`; a tile is
+  a TCGplayer (US) product that a region's stores often don't list, and that page is a 404 there. The name links only where the product
+  has a page in the region (`listedSlugs`, one scoped read of at most four slugs); otherwise it is plain text. The TCGplayer button is
+  unchanged.
+- **US-only sections.** The region switcher follows a link to a one-segment section in every region; `/missed-the-drawing` and
+  `/in-stock-at-msrp` exist only in the US, so their other copies are nofollow now (`US_ONLY_SECTIONS`, `components/RegionSwitcher.tsx`).
+
+Not changed, on purpose: no title, URL or template change during the core-update freeze (to 25 Dec). The region home and
+`/compare-pokemon-card-prices` share one title in every region; that and the other findings are in the audit report
+(`/mnt/project-files/seo/dex-technical-audit-2026-12-21/`).

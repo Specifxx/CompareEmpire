@@ -16,7 +16,7 @@ import { GUIDE_MODULES } from "@/content/guides/modules";
 import { TOOL_BY_SLUG, toolHref } from "@/content/tools";
 import { timeAgo } from "@/lib/format";
 import { GuideSetBox } from "@/components/GuideSetBox";
-import { tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
+import { listedSlugs, tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
 import { orderSealed } from "@/lib/sealed-rank";
 import { SETS } from "@/lib/sets";
 import { regionOrNotFound } from "@/lib/regions";
@@ -68,6 +68,7 @@ export default async function GuidePage({ params }: { params: { region: string; 
     tiers: [0, 1],
     boxAlso: ["elite trainer box", "etb"],
   });
+  const boxLinkable = boxTiles.length ? await listedSlugs(r.market, boxTiles.map((t) => t.slug)).catch(() => new Set<string>()) : new Set<string>();
   const toc = mod.outline(r, data).sections.map(({ id, title }) => ({ id, title }));
   const path = `/${r.region}/guides/${g.slug}`;
   const more = guidesFor(r.region).filter((x) => x.slug !== g.slug);
@@ -111,7 +112,7 @@ export default async function GuidePage({ params }: { params: { region: string; 
             </p>
           </header>
           <TocDisclosure sections={toc} />
-          {boxSet ? <GuideSetBox region={r.region} setName={boxSet.name} tiles={boxTiles} /> : null}
+          {boxSet ? <GuideSetBox region={r.region} setName={boxSet.name} tiles={boxTiles} linkable={boxLinkable} /> : null}
           <mod.Body r={r} data={data} />
         </article>
         <aside className="hidden lg:block">

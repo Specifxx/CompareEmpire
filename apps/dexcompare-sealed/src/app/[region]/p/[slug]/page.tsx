@@ -53,7 +53,7 @@ import { RecentTracker } from "@/components/Recent";
 import { REL_SPONSORED, TCGPLAYER_KEY, ebayLabel, ebayRetailer, ebaySearchUrl, offerLink, offerRetailer, tcgplayerAffiliateUrl, tcgplayerSearchUrl } from "@/lib/affiliate";
 import { productAdPlan, soldOutAdPlan } from "@/lib/ebay-ads";
 import { ebayFloorFor, rowPacks, tableShape } from "@/lib/ebay-offer-row";
-import { productPage, setTcgplayerTiles, tcgplayerTiles, type ProductCardData } from "@/lib/data";
+import { listedSlugs, productPage, setTcgplayerTiles, tcgplayerTiles, type ProductCardData } from "@/lib/data";
 import { GoesWith, goesWithPicks, gw1Live } from "@/components/GoesWith";
 import { InlineAds } from "@/components/InlineAds";
 import { AmazonAccessories } from "@/components/AmazonAccessories";
@@ -308,6 +308,7 @@ export default async function ProductPage({ params }: { params: { region: string
   const tcgTiles = await setTcgplayerTiles(p.setCode, p.slug).catch(() => []);
   // gw1 (components/GoesWith.tsx, lib/xp.ts): this set's other products in stock on TCGplayer, cases first, for "Goes with this".
   const goesWith = set && gw1Live() ? goesWithPicks(await tcgplayerTiles({ setCode: p.setCode!, exclude: p.slug, take: 12 }).catch(() => []), p.slug) : [];
+  const goesWithLinkable = goesWith.length ? await listedSlugs(r.market, goesWith.map((t) => t.slug)).catch(() => new Set<string>()) : new Set<string>();
   // In-stock products of the type: "In stock instead" on a sold-out page, "More <type> in <region>" on an in-stock one with no set.
   // The page's one new read (LIMIT 4; the headline types' cheapest when the type has none open).
   const alternatives = !best || !p.setCode ? await inStockAlternatives(r.market, p.productType, p.setCode, p.slug) : [];
@@ -949,7 +950,7 @@ export default async function ProductPage({ params }: { params: { region: string
         {set && goesWith.length > 0 && (
           <>
             <XpShow id="gw1" arm="on">
-              <GoesWith region={r.region} setName={set.name} picks={goesWith} />
+              <GoesWith region={r.region} setName={set.name} picks={goesWith} linkable={goesWithLinkable} />
             </XpShow>
             <XpSeen id="gw1" />
           </>

@@ -118,9 +118,14 @@ test("the region switcher follows links to pages every region has, nofollow to t
   assert.equal(regionSwitchFollow("/au/p/some-box", "au"), false);
   assert.equal(regionSwitchFollow("/au/sets/pitch-black", "au"), false);
   assert.equal(regionSwitchFollow("/about", null), true, "no region: the links go to region homes");
+  // A US-only section: followed to the US copy, nofollow to the other regions' 404s.
+  assert.equal(regionSwitchFollow("/us/missed-the-drawing", "us", "au"), false);
+  assert.equal(regionSwitchFollow("/us/in-stock-at-msrp", "us", "uk"), false);
+  assert.equal(regionSwitchFollow("/au/in-stock-at-msrp", "au", "us"), true);
+  assert.equal(regionSwitchFollow("/us/deals", "us", "au"), true);
   // A soft page (no region of its own, showing the visitor's) judges its links as a page with no region.
-  assert.match(src("components/RegionSwitcher.tsx"), /rel=\{r\.region !== region && !regionSwitchFollow\(pathname, soft \? null : region\) \? "nofollow" : undefined\}/);
-  assert.match(src("components/MobileMenu.tsx"), /const from = soft \? null : region;[\s\S]*rel=\{!on && !regionSwitchFollow\(pathname, from\) \? "nofollow" : undefined\}/);
+  assert.match(src("components/RegionSwitcher.tsx"), /rel=\{r\.region !== region && !regionSwitchFollow\(pathname, soft \? null : region, r\.region\) \? "nofollow" : undefined\}/);
+  assert.match(src("components/MobileMenu.tsx"), /const from = soft \? null : region;[\s\S]*rel=\{!on && !regionSwitchFollow\(pathname, from, r\.region\) \? "nofollow" : undefined\}/);
 });
 
 test("one canonical host: any old host (dexcompare.app, either www) in NEXT_PUBLIC_SITE_URL still means dexcompare.io", () => {

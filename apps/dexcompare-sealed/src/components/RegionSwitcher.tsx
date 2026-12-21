@@ -30,9 +30,15 @@ export function regionSwitchHref(pathname: string, to: Region, current: Region |
  * a store) exists only where something is listed: elsewhere it is a 404, and the switcher would hand crawlers six of those per page.
  * Those links are nofollow; the page's own hreflang set (lib/seo.ts regionAlternates) names the regional copies that do exist.
  */
-export function regionSwitchFollow(pathname: string, current: Region | null): boolean {
-  return !current || pathAfterRegion(pathname).split("/").filter(Boolean).length < 2;
+export function regionSwitchFollow(pathname: string, current: Region | null, to?: Region): boolean {
+  const rest = pathAfterRegion(pathname).split("/").filter(Boolean);
+  // A US-only section (its other regional copies are 404s) is followed only to the US (technical SEO audit, 2026-12-21).
+  if (current && to && to !== "us" && rest.length === 1 && US_ONLY_SECTIONS.includes(rest[0])) return false;
+  return !current || rest.length < 2;
 }
+
+/** Sections that exist only under /us: every other region's copy is a 404 (their pages call notFound() outside the US). */
+export const US_ONLY_SECTIONS: readonly string[] = ["missed-the-drawing", "in-stock-at-msrp"];
 
 // Plain links, not a redirect: each region is its own set of pages.
 //
@@ -104,7 +110,7 @@ export function RegionSwitcher({ region, compact = false, soft = false }: { regi
               <Link
                 href={regionSwitchHref(pathname, r.region, soft ? null : region)}
                 prefetch={false}
-                rel={r.region !== region && !regionSwitchFollow(pathname, soft ? null : region) ? "nofollow" : undefined}
+                rel={r.region !== region && !regionSwitchFollow(pathname, soft ? null : region, r.region) ? "nofollow" : undefined}
                 aria-current={r.region === region ? "true" : undefined}
                 onClick={(e) => {
                   if (r.region !== region) send(regionSwitchEvent(region ?? null, r.region));

@@ -38,7 +38,9 @@ export function goesWithPicks(tiles: readonly TcgplayerTile[], self: string): Tc
  * (labelled Ad). An extra product offered beside what the visitor is looking at, not their click moved to another placement: the
  * table, its order and the best price are untouched. Server HTML, drawn only in the "on" arm (<XpShow>).
  */
-export function GoesWith({ region, setName, picks }: { region: Region; setName: string; picks: readonly TcgplayerTile[] }) {
+// `linkable`: the picks' slugs with a page in this region (data.ts listedSlugs); the others are plain text, never a link to a 404
+// (technical SEO audit, 2026-12-21: a TCGplayer case is a US product that most regions' stores never list).
+export function GoesWith({ region, setName, picks, linkable }: { region: Region; setName: string; picks: readonly TcgplayerTile[]; linkable: ReadonlySet<string> }) {
   if (!picks.length) return null;
   return (
     <section data-ad="goes-with" aria-label={`Goes with this: ${setName}`} className="card mt-6 max-w-3xl p-4">
@@ -50,9 +52,13 @@ export function GoesWith({ region, setName, picks }: { region: Region; setName: 
           <li key={t.slug} data-tier={tierName(`${t.type ?? ""} ${t.name}`, { boxAlso: BOX_ALSO })} className="flex items-center gap-3 rounded-xl border border-line p-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={thumb(t.imageUrl, 160) ?? t.imageUrl} alt={t.name} width={48} height={48} loading="lazy" className="h-12 w-12 shrink-0 object-contain" />
-            <Link href={`/${region}/p/${t.slug}`} prefetch={false} className="line-clamp-2 min-w-0 flex-1 text-sm font-semibold hover:text-brand hover:underline">
-              {t.name}
-            </Link>
+            {linkable.has(t.slug) ? (
+              <Link href={`/${region}/p/${t.slug}`} prefetch={false} className="line-clamp-2 min-w-0 flex-1 text-sm font-semibold hover:text-brand hover:underline">
+                {t.name}
+              </Link>
+            ) : (
+              <span className="line-clamp-2 min-w-0 flex-1 text-sm font-semibold">{t.name}</span>
+            )}
             <OutboundLink
               href={tcgplayerAffiliateUrl(t.url, region, "goes-with")}
               rel={REL_SPONSORED}

@@ -242,7 +242,7 @@ export function MenuSheet({
                 <Link
                   href={regionSwitchHref(pathname, r.region, from)}
                   prefetch={false}
-                  rel={!on && !regionSwitchFollow(pathname, from) ? "nofollow" : undefined}
+                  rel={!on && !regionSwitchFollow(pathname, from, r.region) ? "nofollow" : undefined}
                   onClick={(e) => {
                     if (soft && !(e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0)) {
                       e.preventDefault();
