@@ -41,7 +41,7 @@ import { OutboundLink } from "./OutboundLink";
 import { useSoftRegion } from "./RegionSuggest";
 import { NoPopupsForPremium } from "@/components/premium/NoPopupsForPremium";
 import { DealsBubble } from "./DealsBubble";
-import { PB1, bubbleDue, bubblePathAllowed, countBubbleView, db1Id, db1Live, isPhoneWidth, pb1Live } from "@/lib/deals-bubble";
+import { PB1, bubbleDue, bubblePathAllowed, bubbleStore, countBubbleView, db1Id, db1Live, isPhoneWidth, pb1Live, type BubbleStore } from "@/lib/deals-bubble";
 import { xpArm, xpSeen } from "@/lib/xp";
 
 /** Since 15 Dec 2026 the sheet can be eBay's (lib/takeover.ts TAKEOVER_STORE): same products, each a tagged eBay search. From 16 Dec
@@ -375,6 +375,7 @@ function TakeoverOrBubble() {
   const [view, setView] = useState(0);
   const [phoneTest, setPhoneTest] = useState(false);
   const [db1, setDb1] = useState<string | null>(null);
+  const [store, setStore] = useState<BubbleStore>("tcgplayer");
 
   useEffect(() => {
     const now = Date.now();
@@ -385,6 +386,8 @@ function TakeoverOrBubble() {
       if (!arm) return setMode("kit");
       setDb1(id);
       setPhoneTest(true);
+      // Which store fills the bubble: half eBay, half TCGplayer (owner, 2026-12-21), drawn only for a browser that gets one.
+      if (arm === "bubble") setStore(bubbleStore());
       setMode(arm === "bubble" ? "bubble" : "kit");
       return;
     }
@@ -411,31 +414,40 @@ function TakeoverOrBubble() {
   if (mode === null) return null;
   if (mode === "kit") return <TcgTakeoverShown />;
   if (!view || !bubblePathAllowed(path)) return null;
-  const P: Placement = "tcg-bubble";
+  const EBAY = store === "ebay";
+  const P: Placement = EBAY ? "ebay-bubble" : "tcg-bubble";
+  // eBay half: the same sealed products, cases first, each a tagged eBay search (no eBay price of ours; eBay shows its own).
+  const allHref = EBAY ? ebaySearchUrl("", region, P) : tcgplayerSearchUrl("", region, P);
+  const retailer = EBAY ? ebayRetailer(region) : TCGPLAYER_RETAILER;
   return (
     <DealsBubble
-      key={path}
+      key={`${path}:${store}`}
       site="dex"
       siteName="DexCompare"
       what="sealed Pokémon"
+      store={store}
       converted={region !== "us"}
-      allHref={tcgplayerSearchUrl("", region, P)}
+      allHref={allHref}
       view={view}
       load={() =>
         loadRail().then((tiles) =>
-          tiles.map((t) => ({ key: t.slug, href: tcgplayerAffiliateUrl(t.url, region, tilePlacement(P, t)), image: thumb(t.imageUrl, 200) ?? t.imageUrl, name: t.name, price: tcgAdPrice(t.priceCents, region, t.fx) })),
+          tiles.map((t) =>
+            EBAY
+              ? { key: t.slug, href: ebaySearchUrl(t.name, region, P), image: thumb(t.imageUrl, 200) ?? t.imageUrl, name: t.name, price: null }
+              : { key: t.slug, href: tcgplayerAffiliateUrl(t.url, region, tilePlacement(P, t)), image: thumb(t.imageUrl, 200) ?? t.imageUrl, name: t.name, price: tcgAdPrice(t.priceCents, region, t.fx) },
+          ),
         )
       }
       renderLink={(t, i, className, children, onPick) => (
         <span style={{ display: "contents" }} onClickCapture={onPick} onAuxClickCapture={onPick}>
-          <OutboundLink href={t.href} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={isSingleSlug(t.key) ? "tcg-bubble-single" : P} item={{ product: t.key, store: "tcgplayer", position: i + 1 }} title={t.price ? `${t.name} · ${t.price}` : t.name} className={className}>
+          <OutboundLink href={t.href} rel={REL_SPONSORED} retailer={retailer} placement={EBAY ? P : isSingleSlug(t.key) ? "tcg-bubble-single" : P} item={{ product: t.key, store: EBAY ? "ebay" : "tcgplayer", position: i + 1 }} title={EBAY ? `${t.name} on eBay` : t.price ? `${t.name} · ${t.price}` : t.name} className={className}>
             {children}
           </OutboundLink>
         </span>
       )}
       renderAll={(className, children, onPick) => (
         <span style={{ display: "contents" }} onClickCapture={onPick} onAuxClickCapture={onPick}>
-          <OutboundLink href={tcgplayerSearchUrl("", region, P)} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={P} className={className}>
+          <OutboundLink href={allHref} rel={REL_SPONSORED} retailer={retailer} placement={P} className={className}>
             {children}
           </OutboundLink>
         </span>
