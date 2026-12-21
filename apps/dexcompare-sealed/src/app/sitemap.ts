@@ -94,11 +94,20 @@ async function typesInMarket(market: Market): Promise<string[]> {
   return rows.map((r) => r.k);
 }
 
+// A set page needs at least one priced product in the market too, or it is a 404 (sets/[set]/page.tsx, owner 2026-11-30: no set
+// page without prices). Comparable alone let sold-out sets (listed at two stores, no price anywhere) into the sitemap as 404s
+// (technical SEO audit, 2026-12-21: 13 such URLs, mostly old EU sets).
+function setKeysFromFiles(market: Market): { k: string }[] {
+  const priced = new Set<string>();
+  for (const { s, p } of statsInMarket(market)) if (p.setCode != null && s.lowestPriceCents != null) priced.add(String(p.setCode));
+  return hubKeysFromFiles(market, (p) => p.setCode).filter(({ k }) => priced.has(k));
+}
+
 async function setsInMarket(market: Market): Promise<string[]> {
-  const rows = await routeRaw(() => hubKeysFromFiles(market, (p) => p.setCode), () => prisma.$queryRaw<{ k: string }[]>`
+  const rows = await routeRaw(() => setKeysFromFiles(market), () => prisma.$queryRaw<{ k: string }[]>`
     SELECT p."setCode" AS k FROM "ProductStat" s JOIN "Product" p ON p."id" = s."productId"
     WHERE s."market" = ${market} AND p."setCode" IS NOT NULL AND (s."inStockStores" > 0 OR s."marketplaceOpen" OR s."listedStores" >= 2)
-    GROUP BY 1 HAVING COUNT(*) >= ${MIN_HUB_PRODUCTS}`);
+    GROUP BY 1 HAVING COUNT(*) >= ${MIN_HUB_PRODUCTS} AND COUNT(*) FILTER (WHERE s."lowestPriceCents" IS NOT NULL) > 0`);
   return rows.map((r) => r.k);
 }
 

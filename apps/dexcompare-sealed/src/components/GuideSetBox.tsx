@@ -15,7 +15,11 @@ const BOX_ALSO = ["elite trainer box", "etb"] as const;
  * the case's per-box price only when the case's own title says how many boxes it holds. Server HTML from the guide's request-time
  * read; `bx-only` so the programme's 20% holdout never sees it. Nothing to draw (no open case or box) draws nothing.
  */
-export function GuideSetBox({ region, setName, tiles }: { region: Region; setName: string; tiles: readonly TcgplayerTile[] }) {
+/**
+ * `linkable`: the tiles' slugs that have a page in this region (data.ts listedSlugs). A TCGplayer tile is a US product, and its page
+ * is a 404 where no store here lists it, so those names are plain text (technical SEO audit, 2026-12-21: 404 links from guides).
+ */
+export function GuideSetBox({ region, setName, tiles, linkable }: { region: Region; setName: string; tiles: readonly TcgplayerTile[]; linkable: ReadonlySet<string> }) {
   if (!tiles.length) return null;
   const box = tiles.find((t) => sealedTier(`${t.type ?? ""} ${t.name}`, { boxAlso: BOX_ALSO }) === 1);
   return (
@@ -30,9 +34,13 @@ export function GuideSetBox({ region, setName, tiles }: { region: Region; setNam
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={thumb(t.imageUrl, 160) ?? t.imageUrl} alt={t.name} width={48} height={48} loading="lazy" className="h-12 w-12 shrink-0 object-contain" />
               <div className="min-w-0 flex-1">
-                <Link href={`/${region}/p/${t.slug}`} prefetch={false} className="line-clamp-1 text-sm font-semibold hover:text-brand hover:underline">
-                  {t.name}
-                </Link>
+                {linkable.has(t.slug) ? (
+                  <Link href={`/${region}/p/${t.slug}`} prefetch={false} className="line-clamp-1 text-sm font-semibold hover:text-brand hover:underline">
+                    {t.name}
+                  </Link>
+                ) : (
+                  <span className="line-clamp-1 text-sm font-semibold">{t.name}</span>
+                )}
                 {maths?.count && maths.perBoxCents ? (
                   <p className="text-xs text-muted">
                     {maths.count} boxes, about {tcgAdPrice(maths.perBoxCents, region, t.fx)} a box

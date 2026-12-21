@@ -397,16 +397,22 @@ export async function japaneseProducts(market: Market): Promise<ProductCardData[
 export async function setCounts(market: Market): Promise<Map<string, { products: number; inStock: number }>> {
   const rows = await prisma.productStat.findMany({
     where: { market, product: { setCode: { not: null } } },
-    select: { inStockStores: true, marketplaceOpen: true, product: { select: { setCode: true } } },
+    select: { inStockStores: true, marketplaceOpen: true, lowestPriceCents: true, product: { select: { setCode: true } } },
   });
   const out = new Map<string, { products: number; inStock: number }>();
+  const priced = new Set<string>();
   for (const r of rows) {
     const code = r.product.setCode!;
     const c = out.get(code) ?? { products: 0, inStock: 0 };
     c.products++;
     if (r.inStockStores > 0 || r.marketplaceOpen) c.inStock++;
+    if (r.lowestPriceCents != null) priced.add(code);
     out.set(code, c);
   }
+  // A set with nothing priced here has no page (a 404: sets/[set]/page.tsx, owner 2026-11-30), so it is not "listed": the menus,
+  // set chips and prev/next links that read this would link a 404 (technical SEO audit, 2026-12-21: /au/sets/cosmic-eclipse from
+  // every AU page's menu).
+  for (const code of [...out.keys()]) if (!priced.has(code)) out.delete(code);
   return out;
 }
 
@@ -579,6 +585,14 @@ export async function cardsBySlugs(market: Market, slugs: readonly string[]): Pr
   const rows = await prisma.productStat.findMany({ where: { market, product: { slug: { in: some } } }, take: some.length, select: cardSelect });
   const bySlug = new Map(rows.map(toCard).map((c) => [c.slug, c]));
   return some.map((s) => bySlug.get(s)).filter((c): c is ProductCardData => !!c);
+}
+
+/**
+ * Which of these slugs have a page in this market (a ProductStat row here: the product page 404s without one, or offers). For links
+ * built from TCGplayer tiles, which are US products: a link only where the page exists. At most 48, like cardsBySlugs.
+ */
+export async function listedSlugs(market: Market, slugs: readonly string[]): Promise<Set<string>> {
+  return new Set((await cardsBySlugs(market, slugs)).map((c) => c.slug));
 }
 
 /** One tile of the TCGplayer product strip (components/TcgplayerStrip.tsx): a real product with its photo and TCGplayer's price. */
