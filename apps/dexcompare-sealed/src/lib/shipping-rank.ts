@@ -41,3 +41,15 @@ export function cheapestDelivered<T extends RankableRow>(rows: readonly T[]): { 
   }
   return best;
 }
+
+/**
+ * The median delivered total (price + cheapest measured shipping) of the open rows whose shipping is measured, and how many there are:
+ * the median on the same basis as the "Price + shipping" headline (Reddit feedback, 2026-12-21). Null under 3 such rows. A row whose
+ * shipping is unknown is left out, never counted as free.
+ */
+export function medianDelivered<T extends RankableRow>(rows: readonly T[]): { cents: number; stores: number } | null {
+  const totals = rows.filter((r) => r.open && r.ship).map((r) => r.cents + r.ship!.min).sort((a, b) => a - b);
+  if (totals.length < 3) return null;
+  const m = totals.length >> 1;
+  return { cents: totals.length % 2 ? totals[m] : Math.round((totals[m - 1] + totals[m]) / 2), stores: totals.length };
+}

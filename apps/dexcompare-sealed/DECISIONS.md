@@ -3201,3 +3201,16 @@ The accessory picks (strip above the price table, quick-view row, the older card
 in the 6-20 Dec non-row ads read, while every pick took space beside the prices. `AMAZON_PICKS_ON = false` in
 `lib/amazon-accessories.ts` turns every one off through `showsAccessories`; `accessoryEligible` keeps the old market rule and
 the render tests skip while it is off. Set it true to restore. Amazon rows in the price table are unchanged.
+
+## 2026-12-21: The median on the delivered basis under "Price + shipping"
+
+Reddit feedback (owner's reddit-feedback.md, item 3: "show the median alongside the low on the same cost basis"; MTG Compare the same
+day). Under "Price + shipping" (the default) the best-price card's store headline is a delivered total, but its "X% below the median"
+badge and its "Median in-stock price" line were item prices. In that ranking both now use the median DELIVERED total of the in-stock
+stores whose shipping is measured (`medianDelivered`, lib/shipping-rank.ts; 3 or more, else no figure), worded "median delivered
+price … with measured shipping". Stores with unknown shipping are left out, never counted as free. Under "Price" nothing changes; MSRP
+stays compared with the item price; the deals page and JSON-LD keep the item median. `tests/median-delivered.test.ts`.
+
+Seen and left for the owner: under "Price + shipping" TCGplayer is compared by its item price (`pickBestPrice`, 2026-12-02), so it
+can wear "Best price" against a store's known delivered total while its own shipping is unknown. The Reddit feedback asks that unknown
+shipping stay out of cheapest-delivered claims; changing it moves the badge off a paid row, so it is the owner's call.
