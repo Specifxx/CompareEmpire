@@ -296,7 +296,7 @@ export default async function RegionHome({ params }: { params: { region: string 
           <SearchBox region={r.region} size="lg" />
         </div>
         {/* Penny suggests a first search (owner, 2026-11-27: "a little mascot saying, hey, search this term here"). */}
-        <MascotGuide examples={["Prismatic Evolutions", "Destined Rivals", "Elite Trainer Box"]} />
+        <MascotGuide examples={["Prismatic Evolutions", "Destined Rivals", "Elite Trainer Box"]} compact />
         <RegionChips region={r.region} className="hero-markets rise mt-6 justify-center" style={riseAt(3)} />
         <WaysIn links={ways} label={`Popular pages in ${r.inName}`} />
         {/* One quiet line of facts (it was three chips). A live <time>: the page is cached for a day, so a fixed "3 hours ago" would freeze. */}
