@@ -7,6 +7,7 @@
 // The price is TCGplayer's market price (recent sales, US$), never a seller's ask, and never converted.
 import fs from "node:fs";
 import path from "node:path";
+import { SETS } from "./sets";
 
 export const CHASE_FILE = path.join("data", "cards", "chase.json");
 /** Cards kept per set, and the sets kept (newest first): about 300 cards in all. */
@@ -35,6 +36,14 @@ export interface ChaseFile {
   sets: Record<string, ChaseCard[]>;
   /** The day each set's cards were last READ (ISO); a set carried forward over a failed read keeps its old day. Absent: generatedAt. */
   asOf?: Record<string, string>;
+  /** Upcoming sets only (the set-launch reveal hubs, 2026-12-19): every card TCGplayer lists for the set so far, newest first. */
+  reveals?: Record<string, RevealCard[]>;
+}
+
+/** A card of an upcoming set as TCGplayer lists it: `v` 0 when no presale sale gives a market price yet. */
+export interface RevealCard extends ChaseCard {
+  /** The day our import first saw TCGplayer list it (YYYY-MM-DD): the reveal day, at the latest. */
+  since: string;
 }
 
 export interface TcgcsvGroup {
@@ -88,6 +97,34 @@ export function chaseOfGroup(products: readonly TcgcsvProduct[], prices: readonl
   return out.sort((a, b) => b.v - a.v || a.id - b.id).slice(0, n);
 }
 
+/** Most cards kept per upcoming set (a main set lists ~200 printings by release). */
+export const REVEALS_MAX = 400;
+
+/**
+ * Every card of an upcoming set's group (the set-launch reveal hubs, DECISIONS.md 2026-12-19), no price floor, newest first then by
+ * number. A card seen before keeps its first day (`prev`); a new one gets `today`. Same card test as chaseOfGroup.
+ */
+export function revealsOfGroup(products: readonly TcgcsvProduct[], prices: readonly TcgcsvPrice[], prev: readonly RevealCard[] | undefined, today: string): RevealCard[] {
+  const seen = new Map((prev ?? []).map((c) => [c.id, c.since]));
+  const all = chaseOfGroup(products, prices, Number.MAX_SAFE_INTEGER, 0);
+  const num = (no: string) => {
+    const m = /\d+/.exec(no);
+    return m ? Number(m[0]) : Number.MAX_SAFE_INTEGER;
+  };
+  return all
+    .map((c) => ({ ...c, since: seen.get(c.id) ?? today }))
+    .sort((a, b) => b.since.localeCompare(a.since) || num(a.no) - num(b.no) || a.id - b.id)
+    .slice(0, REVEALS_MAX);
+}
+
+/** An upcoming set's revealed cards, or [] when the file is missing, has none for it, or was last written over CHASE_MAX_AGE_DAYS ago. */
+export function revealsFor(slug: string, file: ChaseFile | null = readChase(), now = Date.now()): RevealCard[] {
+  if (!file?.reveals) return [];
+  const age = (now - Date.parse(file.generatedAt)) / 86_400_000;
+  if (!Number.isFinite(age) || age > CHASE_MAX_AGE_DAYS) return [];
+  return file.reveals[slug] ?? [];
+}
+
 export function readChase(file = path.join(process.cwd(), CHASE_FILE)): ChaseFile | null {
   try {
     const j = JSON.parse(fs.readFileSync(file, "utf8")) as ChaseFile;
@@ -109,3 +146,18 @@ export function chaseFor(slug: string, file: ChaseFile | null = readChase(), now
 export const tcgplayerCardUrl = (id: number) => `https://www.tcgplayer.com/product/${Number(id)}`;
 export const chaseImage = (id: number) => `https://tcgplayer-cdn.tcgplayer.com/product/${Number(id)}_200w.jpg`;
 export const chaseUsd = (cents: number) => `US$${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+/**
+ * The hottest cards page (/[region]/chase-cards, owner 2026-12-19): the newest RELEASED sets (lib/sets.ts is newest first) with at
+ * least three fresh chase cards, at most `n`. An upcoming set's presale prices are the reveal hub's, not this page's.
+ */
+export function hotCardSets(n: number, file: ChaseFile | null = readChase(), today = new Date().toISOString().slice(0, 10), now = Date.now()): { set: (typeof SETS)[number]; cards: ChaseCard[] }[] {
+  const out: { set: (typeof SETS)[number]; cards: ChaseCard[] }[] = [];
+  for (const set of SETS) {
+    if (out.length >= n) break;
+    if (set.releaseDate > today) continue;
+    const cards = chaseFor(set.slug, file, now);
+    if (cards.length >= 3) out.push({ set, cards });
+  }
+  return out;
+}

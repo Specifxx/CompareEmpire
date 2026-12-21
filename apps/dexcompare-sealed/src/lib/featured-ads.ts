@@ -7,7 +7,7 @@ export const ADS_SITE_KEY = "dex";
 export const ADS_SERVICE = "https://riftcompare.com/api/sister-ads";
 export const ADS_FEED = `${ADS_SERVICE}/${ADS_SITE_KEY}`;
 export const ADS_PRIVACY = "https://riftcompare.com/privacy#sister-ads";
-export const WEEK_PRICE_USD = 100;
+export const WEEK_PRICE_USD = 19;
 export const MAX_WEEKS = 4;
 export const AD_REGIONS: [string, string][] = [
   ["ALL", "Everywhere"],

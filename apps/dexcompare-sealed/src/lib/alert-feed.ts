@@ -16,6 +16,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { floorCents, TYPE_BY_LABEL } from "./sealed-title";
+import { CASE_OF } from "./case-link";
+import { SETS, type PokemonSet } from "./sets";
+import { inLaunchWindow, launchAlertId, LAUNCH_PRODUCTS } from "./launch";
 
 export const ALERT_SITE_KEY = "dex";
 
@@ -26,7 +29,7 @@ export interface AlertFeed {
   v: 1;
   site: string;
   generatedAt: string;
-  items: Record<string, { n: string; u: string; p: Record<string, number> }>;
+  items: Record<string, { n: string; u: string; p: Record<string, number>; c?: string }>;
   deals: { n: string; u: string; r: string; p: number; ref?: number; refLabel?: string }[];
 }
 
@@ -42,7 +45,7 @@ export function feedIsDeal(s: Pick<StatRow, "lowestPriceCents" | "medianOpenCent
 
 const read = <T,>(dir: string, file: string): T => JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")) as T;
 
-export function buildAlertFeed(dir = path.join(process.cwd(), "data", "public"), now = new Date()): AlertFeed {
+export function buildAlertFeed(dir = path.join(process.cwd(), "data", "public"), now = new Date(), sets: readonly PokemonSet[] = SETS): AlertFeed {
   const products = new Map(read<ProductRow[]>(dir, "products.json").map((p) => [p.id, p]));
   const stats = read<StatRow[]>(dir, "product-stats.json");
   const items: AlertFeed["items"] = {};
@@ -56,6 +59,31 @@ export function buildAlertFeed(dir = path.join(process.cwd(), "data", "public"),
       const list = dealsByMarket.get(s.market) ?? [];
       list.push({ n: p.name, u: `/${s.market.toLowerCase()}/p/${p.slug}`, r: s.market, p: s.lowestPriceCents, ref: s.medianOpenCents, ratio: s.lowestPriceCents / s.medianOpenCents });
       dealsByMarket.set(s.market, list);
+    }
+  }
+  // Boxes and cases W9 (owner, 2026-12-18): a box, ETB or bundle points at its same-set case (lib/case-link.ts CASE_OF), when the case
+  // is itself a priced item here; RiftCompare's alert email then adds one line with the case's own store price. Two cases: the cheaper.
+  for (const [id, it] of Object.entries(items)) {
+    const p = products.get(id);
+    const caseType = p ? CASE_OF[p.productType] : undefined;
+    if (!p?.setCode || !caseType) continue;
+    const cases = [...products.values()].filter((c) => c.setCode === p.setCode && c.productType === caseType && items[c.id]);
+    const low = (c: ProductRow) => Math.min(...Object.values(items[c.id].p));
+    const best = cases.sort((a, b) => low(a) - low(b))[0];
+    if (best) it.c = best.id;
+  }
+  // Launch alerts (lib/launch.ts): after the street date only, the cheapest in-stock price of each launching set's Elite Trainer
+  // Box and Booster Box, per region. Absent before release, so a pre-order can never fire a launch alert.
+  for (const set of sets) {
+    if (!inLaunchWindow(set, now)) continue;
+    for (const lp of LAUNCH_PRODUCTS) {
+      const p: Record<string, number> = {};
+      for (const s of stats) {
+        const prod = products.get(s.productId);
+        if (prod?.setCode !== set.code || prod.productType !== lp.label || !s.lowestPriceCents || s.lowestPriceCents <= 0 || s.inStockStores < 1) continue;
+        if (!p[s.market] || s.lowestPriceCents < p[s.market]) p[s.market] = s.lowestPriceCents;
+      }
+      if (Object.keys(p).length) items[launchAlertId(set.code, lp.key)] = { n: `${set.name} ${lp.label} (in stock after release)`, u: `/{r}/preorders/${set.slug}`, p };
     }
   }
   const deals: AlertFeed["deals"] = [];

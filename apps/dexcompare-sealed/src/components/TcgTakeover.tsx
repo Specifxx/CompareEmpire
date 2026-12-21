@@ -7,7 +7,8 @@ import { usePathname } from "next/navigation";
 import { track } from "@vercel/analytics";
 import { POPUP_UPSELL_TEXT, notePopupUpsellClick } from "@/lib/popup-upsell";
 import { trackPremium } from "@/lib/premium-member";
-import { REL_SPONSORED, TCGPLAYER_RETAILER, ebayRetailer, ebaySearchUrl, tcgplayerAffiliateUrl, tcgplayerSearchUrl, type Placement } from "@/lib/affiliate";
+import { REL_SPONSORED, TCGPLAYER_RETAILER, ebayRetailer, ebaySearchUrl, tcgplayerAffiliateUrl, tcgplayerSearchUrl, tilePlacement, type Placement } from "@/lib/affiliate";
+import { isSingleSlug, remix } from "@/lib/ad-singles";
 import type { TcgplayerTile } from "@/lib/data";
 import { tcgAdPrice, tcgAdConverted } from "@/lib/ad-price";
 import { thumb } from "@/lib/images";
@@ -39,6 +40,9 @@ import {
 import { OutboundLink } from "./OutboundLink";
 import { useSoftRegion } from "./RegionSuggest";
 import { NoPopupsForPremium } from "@/components/premium/NoPopupsForPremium";
+import { DealsBubble } from "./DealsBubble";
+import { PB1, bubbleDue, bubblePathAllowed, countBubbleView, db1Id, db1Live, isPhoneWidth, pb1Live } from "@/lib/deals-bubble";
+import { xpArm, xpSeen } from "@/lib/xp";
 
 /** Since 15 Dec 2026 the sheet can be eBay's (lib/takeover.ts TAKEOVER_STORE): same products, each a tagged eBay search. From 16 Dec
  *  each browser keeps one arm (takeoverArm), drawn on the first page that opens it. */
@@ -130,7 +134,10 @@ function TcgTakeoverShown() {
         const profile = noteView(readProfile(), path, pool);
         writeProfile(profile);
         if (pool.length < 2 || !takeoverDue(view, takeoversShown())) return;
-        const { tiles: ranked, personal } = rankPool(pool, profile);
+        // The visitor's ranking, then one tile in three a single card again (owner, 2026-12-19; lib/ad-singles.ts): each kind keeps its
+        // tailored order, so a card of the set they browse leads the cards.
+        const { tiles: tailored, personal } = rankPool(pool, profile);
+        const ranked = remix(tailored);
         const tryOpen = () => {
           if (dead) return;
           if (!takeoverLive(Date.now())) return;
@@ -232,7 +239,7 @@ function TcgTakeoverShown() {
   };
   return (
     <div className="fixed inset-0 z-[80] flex items-stretch justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={EBAY ? "Picked for you on eBay (ad)" : "Picked for you on TCGplayer (ad)"} data-tcg-takeover>
-      <div className="absolute inset-0 bg-black/85 backdrop-blur-[4px]" aria-hidden />
+      <div className="absolute inset-0 bg-black/50" aria-hidden onClick={() => close("backdrop")} />
       <div ref={sheet} tabIndex={-1} className="relative flex max-h-[100dvh] w-full max-w-5xl flex-col border-t-[6px] border-t-[#1f6fe5] overflow-y-auto bg-surface outline-none p-4 shadow-lift sm:max-h-[92vh] sm:rounded-2xl sm:border sm:border-line sm:p-6">
         {/* Sticky: the sheet scrolls on a phone, and the Ad label and the ✕ must never scroll out of reach (top = minus the padding). */}
         <div className="sticky -top-4 z-10 -mx-4 -mt-4 flex items-start gap-3 bg-surface px-4 pb-2 pt-4 sm:-top-6 sm:-mx-6 sm:-mt-6 sm:px-6 sm:pt-6">
@@ -281,10 +288,10 @@ function TcgTakeoverShown() {
           {tiles.map((t, i) => (
             <div key={t.slug} onClickCapture={() => onPick(i)} onAuxClickCapture={() => onPick(i)}>
               <OutboundLink
-                href={EBAY ? ebaySearchUrl(t.name, region, P) : tcgplayerAffiliateUrl(t.url, region, P)}
+                href={EBAY ? ebaySearchUrl(t.name, region, P) : tcgplayerAffiliateUrl(t.url, region, tilePlacement(P, t))}
                 rel={REL_SPONSORED}
                 retailer={EBAY ? ebayRetailer(region) : TCGPLAYER_RETAILER}
-                placement={P}
+                placement={EBAY ? P : tilePlacement(P, t)}
                 item={{ product: t.slug, store: EBAY ? "ebay" : "tcgplayer", position: i + 1 }}
                 title={EBAY ? `${t.name} on eBay` : `${t.name} · ${tcgAdPrice(t.priceCents, region, t.fx)}`}
                 className="group flex h-full flex-col rounded-xl border border-line bg-surface p-2 transition-colors hover:border-[#1f6fe5]"
@@ -340,11 +347,115 @@ function TcgTakeoverShown() {
   );
 }
 
+let railPromise: Promise<TcgplayerTile[]> | null = null;
+/** /api/ad-tiles `rail`: TCGplayer's sealed, cases first, then boxes (lib/sealed-rank.ts boxFirstTiles), for the deals bubble. */
+function loadRail(): Promise<TcgplayerTile[]> {
+  railPromise ??= fetch("/api/ad-tiles")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j: { pool?: TcgplayerTile[]; rail?: TcgplayerTile[] } | null) => (j?.rail?.length ? j.rail : j?.pool ?? []).filter((t) => t.imageUrl && t.url))
+    .catch(() => []);
+  return railPromise;
+}
+
+/**
+ * pb1 (lib/deals-bubble.ts, lib/xp.ts pb1; owner, 2026-12-19): on a phone the takeover's holdout did not take, the browsers in arm
+ * "bubble" get the deals bubble INSTEAD of the pop-up; arm "popup" (the control), desktop and the holdout are exactly as before. The
+ * visit's pages are counted for both arms here: the exposure is its 2nd page, `deep` its 3rd.
+ *
+ * db1 (lib/deals-bubble.ts, lib/xp.ts db1p/db1d; owner, 2026-12-21): while NO takeover runs, the bubble on its own, phones and desktop,
+ * against nothing: arm "bubble" gets it from the visit's 2nd page, arm "hold" (the control) gets nothing. A coin per device (db1p under
+ * 768px, db1d from 768px), so the two read apart. Both arms count the visit's pages; outside the Android app only.
+ */
+function TakeoverOrBubble() {
+  const path = usePathname() || "/";
+  const seg = path.split("/")[1] ?? "";
+  const soft = useSoftRegion();
+  const region: Region = isRegion(seg) ? seg : soft;
+  const [mode, setMode] = useState<"kit" | "bubble" | null>(null);
+  const [view, setView] = useState(0);
+  const [phoneTest, setPhoneTest] = useState(false);
+  const [db1, setDb1] = useState<string | null>(null);
+
+  useEffect(() => {
+    const now = Date.now();
+    if (!takeoverLive(now)) {
+      if (!db1Live(now) || document.documentElement.matches(".capacitor-native")) return setMode("kit");
+      const id = db1Id(window.innerWidth);
+      const arm = xpArm(id, now);
+      if (!arm) return setMode("kit");
+      setDb1(id);
+      setPhoneTest(true);
+      setMode(arm === "bubble" ? "bubble" : "kit");
+      return;
+    }
+    if (!takeoverLive(now) || !pb1Live(now) || !isPhoneWidth(window.innerWidth) || document.documentElement.matches(".capacitor-native") || takeoverHeldOut()) {
+      setMode("kit");
+      return;
+    }
+    const arm = xpArm(PB1.id, now);
+    if (!arm) return setMode("kit");
+    setPhoneTest(true);
+    if (arm === "bubble") document.documentElement.dataset.tko = "bubble";
+    setMode(arm === "bubble" ? "bubble" : "kit");
+  }, []);
+
+  useEffect(() => {
+    if (!phoneTest) return;
+    // The region boot script may be about to move this visitor to their own region's page: that page is the landing.
+    if (document.documentElement.getAttribute("data-geo") === "pending") return;
+    const v = countBubbleView();
+    if (bubbleDue(v) && (!db1 || bubblePathAllowed(path))) xpSeen(db1 ?? PB1.id, Date.now(), true);
+    setView(v);
+  }, [phoneTest, db1, path]);
+
+  if (mode === null) return null;
+  if (mode === "kit") return <TcgTakeoverShown />;
+  if (!view || !bubblePathAllowed(path)) return null;
+  const P: Placement = "tcg-bubble";
+  return (
+    <DealsBubble
+      key={path}
+      site="dex"
+      siteName="DexCompare"
+      what="sealed Pokémon"
+      converted={region !== "us"}
+      allHref={tcgplayerSearchUrl("", region, P)}
+      view={view}
+      load={() =>
+        loadRail().then((tiles) =>
+          tiles.map((t) => ({ key: t.slug, href: tcgplayerAffiliateUrl(t.url, region, tilePlacement(P, t)), image: thumb(t.imageUrl, 200) ?? t.imageUrl, name: t.name, price: tcgAdPrice(t.priceCents, region, t.fx) })),
+        )
+      }
+      renderLink={(t, i, className, children, onPick) => (
+        <span style={{ display: "contents" }} onClickCapture={onPick} onAuxClickCapture={onPick}>
+          <OutboundLink href={t.href} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={isSingleSlug(t.key) ? "tcg-bubble-single" : P} item={{ product: t.key, store: "tcgplayer", position: i + 1 }} title={t.price ? `${t.name} · ${t.price}` : t.name} className={className}>
+            {children}
+          </OutboundLink>
+        </span>
+      )}
+      renderAll={(className, children, onPick) => (
+        <span style={{ display: "contents" }} onClickCapture={onPick} onAuxClickCapture={onPick}>
+          <OutboundLink href={tcgplayerSearchUrl("", region, P)} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={P} className={className}>
+            {children}
+          </OutboundLink>
+        </span>
+      )}
+      onEvent={(k, v) => {
+        try {
+          track("bubble", { k, v: db1 ? `${v}:${db1}` : v });
+        } catch {
+          /* analytics never gets in the way */
+        }
+      }}
+    />
+  );
+}
+
 /** Never for Premium members (owner, 2026-12-13): see NoPopupsForPremium. */
 export function TcgTakeover() {
   return (
     <NoPopupsForPremium>
-      <TcgTakeoverShown />
+      <TakeoverOrBubble />
     </NoPopupsForPremium>
   );
 }

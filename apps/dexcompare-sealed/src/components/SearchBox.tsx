@@ -5,6 +5,8 @@ import { send } from "@/lib/track-client";
 import { track } from "@vercel/analytics";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { bxArmNow } from "@/lib/bx";
+import { boxFirstProducts } from "@/lib/search-box-first";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import type { ProductCardData } from "@/lib/data";
@@ -138,7 +140,13 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
   }, [load, region]);
 
   const term = q.trim();
-  const ranked = useMemo(() => (engine && ix && term ? engine.rankSearch(ix.cards, term, LIMIT) : { products: [], total: 0 }), [engine, ix, term]);
+  const ranked = useMemo(() => {
+    if (!(engine && ix && term)) return { products: [], total: 0 };
+    const r = engine.rankSearch(ix.cards, term, LIMIT);
+    // Boxes and cases (lib/search-box-first.ts): a search about one set leads with its case and box; not for the holdout.
+    if (!r.total || bxArmNow() !== "on") return r;
+    return { ...r, products: boxFirstProducts(r.products, ix.cards, term, LIMIT).products };
+  }, [engine, ix, term]);
   // No match: the most widely stocked products instead of a dead end (owner, 2026-11-23 UX review, P0 5 and P2 18).
   const popular = useMemo(
     () => (ix && term && ranked.total === 0 ? [...ix.cards].filter((c) => c.inStockStores > 0).sort((a, b) => b.inStockStores - a.inStockStores).slice(0, 4) : []),

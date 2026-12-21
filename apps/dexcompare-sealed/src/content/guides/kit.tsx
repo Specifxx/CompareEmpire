@@ -6,6 +6,7 @@
 // styles every descendant <a>, <p> and <ul>, which would underline a card's link and put bullets on a row of chips.
 //
 // No JSX runs when this module loads (the tests set globalThis.React after their imports): everything here is a function.
+import { guidePhotoUrls } from "./photos";
 import { AmazonLink } from "@/components/AmazonLink";
 import { AMAZON_ASSOCIATE_STATEMENT, amazonFor, amazonHref, amazonUrl } from "@/lib/amazon";
 import Link from "next/link";
@@ -618,9 +619,19 @@ export function TocDisclosure({ sections }: { sections: readonly Pick<GuideSecti
 export function GuideThumb({ r, guide, product }: { r: RegionInfo; guide: { slug: string; thumb?: { src: string; alt: string } }; product?: ProductCardData | null }) {
   const img = product ? thumb(product.imageUrl, 400) : null;
   if (!product || !img) {
+    const fallback = guidePhotoUrls(guide.slug);
     return (
       <div className="relative aspect-[1200/630] overflow-hidden rounded-2xl bg-raised ring-1 ring-line">
-        <img src={guide.thumb?.src ?? `/og/guides/${guide.slug}`} alt={guide.thumb?.alt ?? `${guide.slug.replace(/-/g, " ")} guide`} width={1200} height={630} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        {fallback.length > 0 ? (
+          // No live product open here: the guide's own product photos (photos.ts; owner, 2026-12-18), never a drawn cover.
+          <div className="absolute inset-0 flex items-center justify-center gap-2 p-3">
+            {fallback.map((src) => (
+              <img key={src} src={src} alt={`${guide.slug.replace(/-/g, " ")}: product photo`} loading="lazy" decoding="async" className="h-full min-w-0 flex-1 object-contain mix-blend-multiply" />
+            ))}
+          </div>
+        ) : (
+          <img src={guide.thumb?.src ?? `/og/guides/${guide.slug}`} alt={guide.thumb?.alt ?? `${guide.slug.replace(/-/g, " ")} guide`} width={1200} height={630} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        )}
       </div>
     );
   }

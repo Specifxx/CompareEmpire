@@ -1,20 +1,137 @@
 [
  {
-  "key": "hideyoshitcg",
-  "name": "Hideyoshi TCG",
-  "base": "https://hideyoshitcg.com",
-  "market": "SG",
+  "key": "arcaneforge",
+  "name": "Arcane Forge",
+  "base": "https://arcaneforge.nl",
+  "market": "EU",
   "platform": "shopify",
-  "currency": "SGD",
+  "currency": "EUR",
   "currencyOk": true,
-  "country": "SG",
+  "country": "NL",
   "collections": [],
   "sealedProducts": 0,
   "inStock": 0,
   "allFound": 0,
   "read": [
    {
-    "handle": "pokemon-sealed",
+    "handle": "pre-orders",
+    "ok": true,
+    "products": 7,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "not-pokemon": 7
+  },
+  "samples": [],
+  "error": null,
+  "ms": 973
+ },
+ {
+  "key": "cardsbeyond",
+  "name": "Cards Beyond",
+  "base": "https://cardsbeyond.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "CZK",
+  "currencyOk": false,
+  "country": "CZ",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [],
+  "rejections": {},
+  "samples": [],
+  "error": "charges CZK, market EU is EUR",
+  "ms": 1166
+ },
+ {
+  "key": "cardworld",
+  "name": "CARDWORLD",
+  "base": "https://cardworld.be",
+  "market": "EU",
+  "platform": null,
+  "currency": null,
+  "currencyOk": false,
+  "country": "DE",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [],
+  "rejections": {},
+  "samples": [],
+  "error": "no public Shopify or WooCommerce feed",
+  "ms": 834
+ },
+ {
+  "key": "baroncollections",
+  "name": "BaronCollections",
+  "base": "https://baroncollections.fr",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "FR",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "protections-en-plexiglass-pokemon",
+    "ok": true,
+    "products": 5,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 2,
+   "multiple": 1,
+   "no-set": 2
+  },
+  "samples": [
+   {
+    "reason": "no-set",
+    "title": "Pokémon - Protection en plexiglass pour display japonaise grand format"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon - Protection en plexiglass pour display japonaise petit format"
+   }
+  ],
+  "error": null,
+  "ms": 2125
+ },
+ {
+  "key": "azcardtrading",
+  "name": "AZ Card & Games",
+  "base": "https://azcardtrading.it",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "IT",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "preorder",
     "ok": true,
     "products": 0,
     "accepted": 0
@@ -23,103 +140,913 @@
   "rejections": {},
   "samples": [],
   "error": null,
-  "ms": 1939
+  "ms": 2250
  },
  {
-  "key": "4elements",
-  "name": "4elements",
-  "base": "https://4elements.sg",
-  "market": "SG",
+  "key": "cardcollector",
+  "name": "Card Collector",
+  "base": "https://card-collector.net",
+  "market": "EU",
   "platform": "shopify",
-  "currency": "SGD",
+  "currency": "EUR",
   "currencyOk": true,
-  "country": "SG",
-  "collections": [],
-  "sealedProducts": 0,
-  "inStock": 0,
-  "allFound": 0,
-  "read": [
-   {
-    "handle": "booster-pack",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   }
-  ],
-  "rejections": {},
-  "samples": [],
-  "error": null,
-  "ms": 2356
- },
- {
-  "key": "obocollectibles",
-  "name": "OBO Collectibles",
-  "base": "https://obocollectibles.com",
-  "market": "SG",
-  "platform": "shopify",
-  "currency": "SGD",
-  "currencyOk": true,
-  "country": "SG",
+  "country": "DE",
   "collections": [
-   "pokemon"
+   "pokemon-side-events"
   ],
   "sealedProducts": 2,
-  "inStock": 2,
+  "inStock": 0,
   "allFound": 2,
   "read": [
    {
     "handle": "pokemon",
     "ok": true,
-    "products": 2,
-    "accepted": 2
+    "products": 7,
+    "accepted": 0
    },
    {
-    "handle": "sealed-product",
+    "handle": "pokemon-chinesisch",
+    "ok": true,
+    "products": 13,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-side-events",
+    "ok": true,
+    "products": 6,
+    "accepted": 2
+   }
+  ],
+  "rejections": {
+   "unclassified": 9,
+   "foreign": 13,
+   "accessory": 1,
+   "no-set": 1
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "Card Collector Pokemon Community Day - Donnerstag 10.12.2026 von 16:00 - 18:00 Uhr"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Card Collector Liga – Freitag 11.12.2026 ab 18:00 Uhr"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Card Collector Pokemon Community Day - Donnerstag 17.12.2026 von 16:00 - 18:00 Uhr"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Card Collector Liga Challenge – Samstag 19.12.2026 ab 14:00 Uhr"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Card Collector Liga Challenge – Samstag 16.01.2027 ab 14:00 Uhr"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Card Collector Liga Challenge – Samstag 27.02.2027 ab 14:00 Uhr"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokemon TCG Liga Cup Turnier Samstag 13.02.2027 ab 12 Uhr"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon TCG – King of the Hill Side Event | Werde der neue Arenaleiter"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon TCG – Sealed Play Side Event | 6 Deckbau-Booster + 2 Booster-Leben"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokemon Reisegefährten Pre Release Side Event / 2 bis 16 Spieler - 90 bis 180 Minuten Spielzeit"
+   }
+  ],
+  "error": null,
+  "ms": 2672
+ },
+ {
+  "key": "derivegeek",
+  "name": "Derive Geek",
+  "base": "https://derivegeek.fr",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "FR",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 4,
+    "accepted": 0
+   },
+   {
+    "handle": "tournois-pokemon",
+    "ok": true,
+    "products": 3,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 4,
+   "not-sealed": 3
+  },
+  "samples": [],
+  "error": null,
+  "ms": 1532
+ },
+ {
+  "key": "ccncards",
+  "name": "CCN Cards",
+  "base": "https://ccncards.de",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "DE",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon-sealed-eng",
     "ok": true,
     "products": 0,
     "accepted": 0
    },
    {
-    "handle": "pre-orders",
+    "handle": "pokemon-sealed-ger",
     "ok": true,
-    "products": 1,
+    "products": 0,
     "accepted": 0
    },
    {
-    "handle": "pokemon-jap",
+    "handle": "pokemon",
     "ok": true,
-    "products": 1,
+    "products": 36,
     "accepted": 0
    },
    {
-    "handle": "pokemon-eng",
+    "handle": "pokemon-reisegefahrten-de-eng",
     "ok": true,
     "products": 0,
     "accepted": 0
    }
   ],
   "rejections": {
-   "not-pokemon": 1,
+   "unclassified": 23,
+   "foreign": 11,
+   "accessory": 2
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Battle Partners - SV9 - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Battle Partners - SV9 - Collection File Set \"N\" - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Battle Partners - SV9 - Collection File Set Lillie - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Super Electric Breaker - SV8 - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Paradise Dragona - SV7a - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Stellar Miracle - SV7 - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Ruler of the Black Flame - SV3 - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Crimson Haze - SV5a - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Night Wanderer - SV6a - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Mask of Change - SV6 - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Wild Force - SV5K - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Future Flash - SV4M - JAP"
+   }
+  ],
+  "error": null,
+  "ms": 2772
+ },
+ {
+  "key": "drawphase",
+  "name": "DrawPhase",
+  "base": "https://drawphase.pt",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "PT",
+  "collections": [
+   "pokemon-tcg-portugal"
+  ],
+  "sealedProducts": 11,
+  "inStock": 10,
+  "allFound": 11,
+  "read": [
+   {
+    "handle": "booster-box",
+    "ok": true,
+    "products": 25,
+    "accepted": 0
+   },
+   {
+    "handle": "booster-pack",
+    "ok": true,
+    "products": 3,
+    "accepted": 1
+   },
+   {
+    "handle": "pokemon-tcg-portugal",
+    "ok": true,
+    "products": 11,
+    "accepted": 11
+   }
+  ],
+  "rejections": {
+   "not-pokemon": 25,
+   "multiple": 2
+  },
+  "samples": [],
+  "error": null,
+  "ms": 2194
+ },
+ {
+  "key": "dungeonstreet",
+  "name": "Dungeon Street",
+  "base": "https://dungeonstreet.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "IT",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 8,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "accessory": 6,
+   "foreign": 2
+  },
+  "samples": [],
+  "error": null,
+  "ms": 1137
+ },
+ {
+  "key": "dutchtcgcompany",
+  "name": "DutchTCGCompany",
+  "base": "https://dutchtcgcompany.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "NL",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pre-orders",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {},
+  "samples": [],
+  "error": null,
+  "ms": 1223
+ },
+ {
+  "key": "cardclub",
+  "name": "Card Club",
+  "base": "https://cardclub.de",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "DE",
+  "collections": [
+   "pokemon-display"
+  ],
+  "sealedProducts": 2,
+  "inStock": 0,
+  "allFound": 2,
+  "read": [
+   {
+    "handle": "pokemon-display",
+    "ok": true,
+    "products": 16,
+    "accepted": 2
+   },
+   {
+    "handle": "pokemon-booster",
+    "ok": true,
+    "products": 3,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-blister",
+    "ok": true,
+    "products": 9,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-tin-boxen",
+    "ok": true,
+    "products": 10,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 80,
+    "accepted": 2
+   },
+   {
+    "handle": "pokemon-starter-deck",
+    "ok": true,
+    "products": 8,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-kollektionen",
+    "ok": true,
+    "products": 14,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-einzelkarten",
+    "ok": true,
+    "products": 1,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 131,
+   "accessory": 5,
+   "no-set": 1
+  },
+  "samples": [
+   {
+    "reason": "no-set",
+    "title": "Pokemon - Stellarkrone - Top Trainer Box - Englisch"
+   }
+  ],
+  "error": null,
+  "ms": 5303
+ },
+ {
+  "key": "elturnoextra",
+  "name": "EL TURNO EXTRA",
+  "base": "https://elturnoextra.es",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "ES",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 6,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "accessory": 4,
+   "foreign": 1,
    "unclassified": 1
   },
   "samples": [
    {
     "reason": "unclassified",
-    "title": "ST04"
+    "title": "Peluche Pokémon Capitán Pikachu 23 cm – Jazwares"
    }
   ],
   "error": null,
-  "ms": 3007
+  "ms": 917
  },
  {
-  "key": "cardscitadel",
-  "name": "Cards Citadel",
-  "base": "https://cardscitadel.com",
-  "market": "SG",
+  "key": "collectavenue",
+  "name": "Collect Avenue",
+  "base": "https://collect-avenue.com",
+  "market": "EU",
   "platform": "shopify",
-  "currency": "SGD",
+  "currency": "EUR",
   "currencyOk": true,
-  "country": "SG",
+  "country": "FR",
+  "collections": [
+   "pokemon-scelle-display",
+   "pokemon-scelle-booster-a-lunite"
+  ],
+  "sealedProducts": 2,
+  "inStock": 0,
+  "allFound": 2,
+  "read": [
+   {
+    "handle": "pokemon-scelle-etb",
+    "ok": true,
+    "products": 19,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-scelle-bundle",
+    "ok": true,
+    "products": 9,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-scelle-display",
+    "ok": true,
+    "products": 23,
+    "accepted": 1
+   },
+   {
+    "handle": "pokemon-scelle-duo-pack",
+    "ok": true,
+    "products": 4,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-scelle-mini-tin",
+    "ok": true,
+    "products": 5,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-scelle-case-scelle",
+    "ok": true,
+    "products": 6,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-scelle-booster-a-lunite",
+    "ok": true,
+    "products": 19,
+    "accepted": 1
+   },
+   {
+    "handle": "pokemon-scelle-pack-de-partage-special",
+    "ok": true,
+    "products": 6,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 89
+  },
+  "samples": [],
+  "error": null,
+  "ms": 4103
+ },
+ {
+  "key": "bsastore",
+  "name": "BSA Carte Collezionabili",
+  "base": "https://bsastore.it",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "IT",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon-tin-ita",
+    "ok": true,
+    "products": 135,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-tins-eng",
+    "ok": true,
+    "products": 6,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-blister-eng",
+    "ok": true,
+    "products": 9,
+    "accepted": 0
+   },
+   {
+    "handle": "blister-pokemon-ita-1",
+    "ok": true,
+    "products": 62,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-collections-chn",
+    "ok": true,
+    "products": 10,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-collections-jap",
+    "ok": true,
+    "products": 7,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-booster-boxes-eng",
+    "ok": true,
+    "products": 14,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-booster-boxes-jap",
+    "ok": true,
+    "products": 33,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 236,
+   "unclassified": 40
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "Collezione Pokemon Center Set - Mega Expansion Pack - Mega Symphonia - m1S - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Collezione Pokemon Center Set - Mega Expansion Pack - Mega Brave - m1L - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Collezione Pokemon Center - Hiroshima Special Box - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Collezione Pokemon Center - Tohoku Special Box - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Collezione Pokemon Precious Collector Box - Sword and Shield - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Collezione Pokemon Center - Fukuoka Special Box - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Deck Build Box Battle Partners - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Box Display 30 Bustine Mega - Ninja Spinner - m4 - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Box Display 30 Bustine Mega - Nihil Zero - m3 - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Box Display 10 Bustine Mega - Dream ex - m2a - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Box Display 30 Bustine Mega - Inferno X - m2 - JAP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Collezione Pokemon Center Set - Mega Expansion Pack - Mega Symphonia - m1S - JAP"
+   }
+  ],
+  "error": null,
+  "ms": 6191
+ },
+ {
+  "key": "engelfuss",
+  "name": "EngelFuẞ Verlag & Atelier",
+  "base": "https://engelfuss.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "DE",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {},
+  "samples": [],
+  "error": null,
+  "ms": 1263
+ },
+ {
+  "key": "fuhrioustc",
+  "name": "Fuhrious Tradingcards",
+  "base": "https://fuhrious-tc.shop",
+  "market": "EU",
+  "platform": null,
+  "currency": null,
+  "currencyOk": false,
+  "country": "DE",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [],
+  "rejections": {},
+  "samples": [],
+  "error": "no public Shopify or WooCommerce feed",
+  "ms": 509
+ },
+ {
+  "key": "dadiemattoncini",
+  "name": "Dadi e Mattoncini",
+  "base": "https://dadiemattoncini.it",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "IT",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "box-pokemon",
+    "ok": true,
+    "products": 2,
+    "accepted": 0
+   },
+   {
+    "handle": "carte-pokemon",
+    "ok": true,
+    "products": 125,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-company",
+    "ok": true,
+    "products": 118,
+    "accepted": 0
+   },
+   {
+    "handle": "bustine-pokemon",
+    "ok": true,
+    "products": 24,
+    "accepted": 0
+   },
+   {
+    "handle": "30-anniversario-pokemon",
+    "ok": true,
+    "products": 18,
+    "accepted": 0
+   },
+   {
+    "handle": "carte-pokemon-edizione-ita",
+    "ok": true,
+    "products": 95,
+    "accepted": 0
+   },
+   {
+    "handle": "carte-pokemon-edizione-jap",
+    "ok": true,
+    "products": 12,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 345,
+   "unclassified": 48,
+   "accessory": 1
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "pokemon violet-ex sv1v - bustina singola 5 carte (jap)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "pokemon scarlet and violet mask of change sv6 - bustina singola 5 carte (jap)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "pokemon snow hazard sv2p - bustina singola 5 carte (jap)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "pokemon scarlet and violet crimson haze sv5a - bustina singola 5 carte (jap)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "pokemon spada e scudo - paradigm trigger s12 - bustina singola 5 carte (jap)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "pokemon scarlatto e violetto - ancient roar sv4k - bustina singola 5 carte (jap)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "pokemon scarlatto e violetto - cyber judge sv5m - bustina singola 5 carte (jap)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "pokemon scarlatto e violetto - future flash sv4m - bustina singola 5 carte (jap)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "pokemon scarlatto e violetto - scarlet-ex sv15 - bustina singola 5 carte (jap)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "pokemon battle partners sv9 - bustina singola 5 carte (jap)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "pokemon scarlatto e violetto - wild force sv5k- bustina singola 5 carte (jap)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "pokemon heat wave arena - bustina singola 5 carte (jap) - sv9a"
+   }
+  ],
+  "error": null,
+  "ms": 4720
+ },
+ {
+  "key": "endturn",
+  "name": "End Turn",
+  "base": "https://endturn.pt",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "PT",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "new-arrivals",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {},
+  "samples": [],
+  "error": null,
+  "ms": 2287
+ },
+ {
+  "key": "fumetteriageco",
+  "name": "Fumetteria Geco",
+  "base": "https://fumetteriageco.it",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "IT",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 12,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 11,
+   "unclassified": 1
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "POKEMON - POKEMON INVENTARIO DELL’ALLENATORE 2025"
+   }
+  ],
+  "error": null,
+  "ms": 1043
+ },
+ {
+  "key": "glitchless",
+  "name": "Glitchless Game Store",
+  "base": "https://glitchless.de",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "DE",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 4,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 4
+  },
+  "samples": [],
+  "error": null,
+  "ms": 958
+ },
+ {
+  "key": "1uprm",
+  "name": "1UP",
+  "base": "https://1uprm.com",
+  "market": "EU",
+  "platform": null,
+  "currency": null,
+  "currencyOk": false,
+  "country": "DE",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [],
+  "rejections": {},
+  "samples": [],
+  "error": "no public Shopify or WooCommerce feed",
+  "ms": 8462
+ },
+ {
+  "key": "eclipsetcg",
+  "name": "Eclipse TCG",
+  "base": "https://eclipsetcg.be",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "BE",
   "collections": [],
   "sealedProducts": 0,
   "inStock": 0,
@@ -132,68 +1059,602 @@
     "accepted": 0
    },
    {
-    "handle": "new-arrivals",
+    "handle": "pokemon-english",
     "ok": true,
-    "products": 750,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pre-orders",
+    "ok": true,
+    "products": 3,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-francais-1",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-japonais-1",
+    "ok": true,
+    "products": 0,
     "accepted": 0
    }
   ],
   "rejections": {
    "unclassified": 3,
-   "not-pokemon": 749,
-   "multiple": 1
+   "not-pokemon": 3
   },
   "samples": [
    {
     "reason": "unclassified",
-    "title": "Rapid Strike Urshifu Vmax"
+    "title": "Mega Brave (JP)"
    },
    {
     "reason": "unclassified",
-    "title": "Single Strike Urshifu Vmax"
+    "title": "Incandescent Arcana (JP)"
    },
    {
     "reason": "unclassified",
-    "title": "Reshiram & Charizard - GX"
+    "title": "Ninja Spinner (JP)"
    }
   ],
   "error": null,
-  "ms": 4452
+  "ms": 3734
  },
  {
-  "key": "sgmanapro",
-  "name": "Mana Pro",
-  "base": "https://sg-manapro.com",
-  "market": "SG",
+  "key": "kaiofcards",
+  "name": "Kai of Cards",
+  "base": "https://kaiofcards.com",
+  "market": "EU",
   "platform": "shopify",
-  "currency": "SGD",
+  "currency": "EUR",
   "currencyOk": true,
-  "country": "SG",
+  "country": "NL",
   "collections": [],
   "sealedProducts": 0,
   "inStock": 0,
   "allFound": 0,
   "read": [
    {
-    "handle": "pokemon-booster-box",
+    "handle": "preorder",
+    "ok": true,
+    "products": 8,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "not-pokemon": 8
+  },
+  "samples": [],
+  "error": null,
+  "ms": 1015
+ },
+ {
+  "key": "kaibacards",
+  "name": "KaibaCards e.U.",
+  "base": "https://kaibacards.at",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "AT",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 6,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 6
+  },
+  "samples": [],
+  "error": null,
+  "ms": 1333
+ },
+ {
+  "key": "freakshowstore",
+  "name": "FREAKSHOW STORE GIRONA, SL",
+  "base": "https://freakshowstore.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "ES",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "bundles-pokemon-tcg",
+    "ok": true,
+    "products": 1,
+    "accepted": 0
+   },
+   {
+    "handle": "elite-trainer-boxes-pokemon-tcg",
     "ok": true,
     "products": 0,
     "accepted": 0
    },
    {
-    "handle": "booster-boxes",
+    "handle": "pokemon-tcg",
+    "ok": true,
+    "products": 25,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-espada-y-escudo",
     "ok": true,
     "products": 0,
     "accepted": 0
    },
    {
-    "handle": "sealed-products",
+    "handle": "cajas-de-sobres-pokemon-tcg",
+    "ok": true,
+    "products": 10,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 22,
+   "unclassified": 14
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "SOBRE DE 5 CARTAS ABYSS EYE (JAPONÉS)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "CAJA DE 30 SOBRES ABYSS EYE (JAPONÉS)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "SOBRE DE MEGA BRAVE - POKEMON TCG (JAPONÉS)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "CAJA DE 30 SOBRES MEGA BRAVE - POKEMON TCG (JAPONÉS)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "SOBRE MEGA SYMPHONIA - POKEMON TCG (JAPONÉS)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "CAJA DE 30 SOBRES MEGA SYMPHONIA - POKEMON TCG (JAPONÉS)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "SOBRE DE 5 CARTAS STELLAR CROWN - STELLAR MIRACLE - POKEMON TCG (JAPONÉS)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "CAJA DE 30 SOBRES JOURNEY TOGETHER - BATTLE PARTNERS - POKEMON TCG (JAPONÉS)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "SOBRE DE 5 CARTAS JOURNEY TOGETHER - BATTLE PARTNERS - POKEMON TCG (JAPONÉS)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "SOBRE DE MEGA BRAVE - POKEMON TCG (JAPONÉS)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "SOBRE MEGA SYMPHONIA - POKEMON TCG (JAPONÉS)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "CAJA DE 30 SOBRES MEGA SYMPHONIA - POKEMON TCG (JAPONÉS)"
+   }
+  ],
+  "error": null,
+  "ms": 3141
+ },
+ {
+  "key": "fireanddice",
+  "name": "Fire & Dice",
+  "base": "https://fireanddice.it",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "IT",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon",
     "ok": true,
     "products": 0,
     "accepted": 0
    },
    {
-    "handle": "preorders",
+    "handle": "booster-box",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "elite-trainer-box",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "preorder",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {},
+  "samples": [],
+  "error": null,
+  "ms": 3309
+ },
+ {
+  "key": "grandlinecards",
+  "name": "Grand Line Cards",
+  "base": "https://grandlinecards.shop",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "IT",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon-tcg",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "booster-box",
+    "ok": true,
+    "products": 11,
+    "accepted": 0
+   },
+   {
+    "handle": "new-arrivals",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "not-pokemon": 11
+  },
+  "samples": [],
+  "error": null,
+  "ms": 2424
+ },
+ {
+  "key": "laliane",
+  "name": "L'ALIANE",
+  "base": "https://laliane.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "FR",
+  "collections": [
+   "pokemon"
+  ],
+  "sealedProducts": 1,
+  "inStock": 0,
+  "allFound": 1,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 17,
+    "accepted": 1
+   }
+  ],
+  "rejections": {
+   "foreign": 3,
+   "no-set": 1,
+   "accessory": 5,
+   "unclassified": 7
+  },
+  "samples": [
+   {
+    "reason": "no-set",
+    "title": "Pokémon ME04 Chaos Ascendant : booster"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon ME03 : Cahier range-cartes - 80 cartes"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon ME04 : Cahier range-cartes - 252 cartes"
+   },
+   {
+    "reason": "unclassified",
+    "title": "4D Build Pokémon - Salameche"
+   },
+   {
+    "reason": "unclassified",
+    "title": "4D Build Pokémon - Evoli"
+   },
+   {
+    "reason": "unclassified",
+    "title": "4D Build Pokémon - Miaouss"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon : Pokébox Q3 2026"
+   },
+   {
+    "reason": "unclassified",
+    "title": "4D Build Pokémon - Carapuce"
+   }
+  ],
+  "error": null,
+  "ms": 979
+ },
+ {
+  "key": "laroccadelwargaming",
+  "name": "La Rocca Del Wargaming",
+  "base": "https://laroccadelwargaming.it",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "IT",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 4,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 4
+  },
+  "samples": [],
+  "error": null,
+  "ms": 1200
+ },
+ {
+  "key": "kardsgreifswald",
+  "name": "KARDS Greifswald",
+  "base": "https://kardsgreifswald.de",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "DE",
+  "collections": [
+   "pokemon-tcg"
+  ],
+  "sealedProducts": 1,
+  "inStock": 0,
+  "allFound": 1,
+  "read": [
+   {
+    "handle": "pokemon-tcg",
+    "ok": true,
+    "products": 10,
+    "accepted": 1
+   },
+   {
+    "handle": "preorder",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 5,
+   "not-sealed": 4
+  },
+  "samples": [],
+  "error": null,
+  "ms": 1940
+ },
+ {
+  "key": "lagildastore",
+  "name": "La Gilda di Busto",
+  "base": "https://lagildastore.it",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "IT",
+  "collections": [
+   "pokemon"
+  ],
+  "sealedProducts": 2,
+  "inStock": 2,
+  "allFound": 2,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 43,
+    "accepted": 2
+   },
+   {
+    "handle": "pokemon-mega-evoluzioni",
+    "ok": true,
+    "products": 1,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "unclassified": 2,
+   "foreign": 22,
+   "accessory": 18
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "ISCRIZIONE League Cup Domenica 15 Novembre"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Mazzi dei Campionati Mondiali 2023 Pokémon - [Packaging danneggiato]"
+   }
+  ],
+  "error": null,
+  "ms": 1601
+ },
+ {
+  "key": "legacytcg",
+  "name": "Legacy of Legends",
+  "base": "https://legacy-tcg.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "NL",
+  "collections": [
+   "pokemon"
+  ],
+  "sealedProducts": 1,
+  "inStock": 0,
+  "allFound": 1,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 1,
+    "accepted": 1
+   }
+  ],
+  "rejections": {},
+  "samples": [],
+  "error": null,
+  "ms": 1616
+ },
+ {
+  "key": "laconteacardsandgames",
+  "name": "La Contea Cards and Games",
+  "base": "https://laconteacardsandgames.it",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "IT",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 7,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-1",
+    "ok": true,
+    "products": 2,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-2",
+    "ok": true,
+    "products": 3,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 5,
+   "accessory": 1,
+   "multiple": 1,
+   "unclassified": 3,
+   "not-pokemon": 2
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "Cieli Scintillanti - Preludio"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Ursula's Return Illumineer's Quest-Deep Trouble"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokemon Ascended Heroes Set Allenatore Fuoriclasse  (Eng)"
+   }
+  ],
+  "error": null,
+  "ms": 2511
+ },
+ {
+  "key": "luckydice",
+  "name": "Lucky Dice",
+  "base": "https://luckydice.it",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "IT",
+  "collections": [
+   "pokemon"
+  ],
+  "sealedProducts": 1,
+  "inStock": 1,
+  "allFound": 1,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 3,
+    "accepted": 1
+   }
+  ],
+  "rejections": {
+   "foreign": 2
+  },
+  "samples": [],
+  "error": null,
+  "ms": 1056
+ },
+ {
+  "key": "lespatioportboutique",
+  "name": "LeSpatioport",
+  "base": "https://lespatioportboutique.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "FR",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon",
     "ok": true,
     "products": 0,
     "accepted": 0
@@ -201,28 +1662,336 @@
    {
     "handle": "new-arrivals",
     "ok": true,
-    "products": 750,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {},
+  "samples": [],
+  "error": null,
+  "ms": 1518
+ },
+ {
+  "key": "heartforcards",
+  "name": "Heartforcards",
+  "base": "https://heartforcards.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "DE",
+  "collections": [
+   "pokemon"
+  ],
+  "sealedProducts": 1,
+  "inStock": 1,
+  "allFound": 1,
+  "read": [
+   {
+    "handle": "pokemon-booster",
+    "ok": true,
+    "products": 6,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-booster-packs",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-einzel-booster",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-booster-display",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-booster-deutsch",
+    "ok": true,
+    "products": 1,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-booster-englisch",
+    "ok": true,
+    "products": 1,
+    "accepted": 0
+   },
+   {
+    "handle": "decks-und-premium-sets-pokemon",
+    "ok": true,
+    "products": 2,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 13,
+    "accepted": 1
+   }
+  ],
+  "rejections": {
+   "foreign": 20,
+   "not-pokemon": 1,
+   "multiple": 1
+  },
+  "samples": [],
+  "error": null,
+  "ms": 4759
+ },
+ {
+  "key": "ludusbelli",
+  "name": "Ludus Belli",
+  "base": "https://ludusbelli.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "ES",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 10,
+    "accepted": 0
+   },
+   {
+    "handle": "marca-pokemon",
+    "ok": true,
+    "products": 11,
     "accepted": 0
    }
   ],
   "rejections": {
-   "not-sealed": 481,
-   "not-pokemon": 178,
-   "foreign": 91
+   "foreign": 17,
+   "unclassified": 4
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "Baraja Combate de Liga de Mega-Lucario ex"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Minilatas Ciudad Luminalia"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Baraja Combate de Liga de Mega-Lucario ex"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Minilatas Ciudad Luminalia"
+   }
+  ],
+  "error": null,
+  "ms": 1385
+ },
+ {
+  "key": "kartenbasis",
+  "name": "Kartenbasis",
+  "base": "https://kartenbasis.de",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "DE",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon-tin-boxen",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-tins-decks",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-booster-bundles",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-displays-booster",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-blister-spezialkollektionen",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-buttons",
+    "ok": true,
+    "products": 1,
+    "accepted": 0
+   },
+   {
+    "handle": "beliebte-pokemon",
+    "ok": true,
+    "products": 5,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "unclassified": 1,
+   "not-sealed": 2,
+   "foreign": 3
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "DEIN Pokemon Button (Individualisiert)"
+   }
+  ],
+  "error": null,
+  "ms": 3923
+ },
+ {
+  "key": "mocards",
+  "name": "MoCards",
+  "base": "https://mocards.de",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "DE",
+  "collections": [
+   "pokemon-tcg-1"
+  ],
+  "sealedProducts": 2,
+  "inStock": 0,
+  "allFound": 2,
+  "read": [
+   {
+    "handle": "pokemon-tcg-1",
+    "ok": true,
+    "products": 25,
+    "accepted": 2
+   }
+  ],
+  "rejections": {
+   "no-set": 1,
+   "accessory": 5,
+   "foreign": 8,
+   "unclassified": 9
+  },
+  "samples": [
+   {
+    "reason": "no-set",
+    "title": "Pokémon - Wachsendes Chaos - Top-Trainer Box"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokemon Plüschfigur Corduroy"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokemon Plüschfigur Kanto Starter"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokemon Plüschfigur Serie 2"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Difuzed - Glumanda Plüsch-Kappe"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Difuzed - Schiggy Plüsch-Kappe"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokemon Liga-Cup Q4"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokemon - Prismatische Entwicklungen - Überraschungsbox"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Difuzed - Nachtara Plüsch-Kappe"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Pikachu Trinkflasche"
+   }
+  ],
+  "error": null,
+  "ms": 1103
+ },
+ {
+  "key": "mentalvaultgames",
+  "name": "Mental Vault",
+  "base": "https://mentalvaultgames.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "CY",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pre-orders",
+    "ok": true,
+    "products": 8,
+    "accepted": 0
+   },
+   {
+    "handle": "new-arrivals",
+    "ok": true,
+    "products": 26,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "not-pokemon": 33,
+   "accessory": 1
   },
   "samples": [],
   "error": null,
-  "ms": 4489
+  "ms": 1591
  },
  {
-  "key": "hideoutcg",
-  "name": "Hideout",
-  "base": "https://hideoutcg.com",
-  "market": "SG",
+  "key": "ludisphere",
+  "name": "Ludisphere",
+  "base": "https://ludisphere.fr",
+  "market": "EU",
   "platform": "shopify",
-  "currency": "SGD",
+  "currency": "EUR",
   "currencyOk": true,
-  "country": "SG",
+  "country": "FR",
   "collections": [],
   "sealedProducts": 0,
   "inStock": 0,
@@ -280,17 +2049,551 @@
   "rejections": {},
   "samples": [],
   "error": null,
-  "ms": 4749
+  "ms": 3958
  },
  {
-  "key": "pushas",
-  "name": "Pushas",
-  "base": "https://pushas.com",
-  "market": "SG",
+  "key": "nextgentcg",
+  "name": "NextGen TCG",
+  "base": "https://nextgen-tcg.de",
+  "market": "EU",
   "platform": "shopify",
-  "currency": "AUD",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "DE",
+  "collections": [
+   "pokemon"
+  ],
+  "sealedProducts": 1,
+  "inStock": 1,
+  "allFound": 1,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 16,
+    "accepted": 1
+   }
+  ],
+  "rejections": {
+   "unclassified": 4,
+   "accessory": 7,
+   "foreign": 4
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "Jazwares – Pokémon | Battle Figure Adventskalender | 24 Überraschungen"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokemon Wachsendes Chaos Einzelbooster"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Jazwares – Pokémon | Pikachu | 20 cm | Plüschfigur"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Jazwares - Pokémon | Bisasam | 60cm | Riesen-Plüschfigur"
+   }
+  ],
+  "error": null,
+  "ms": 1365
+ },
+ {
+  "key": "mcgillicuddystoyshopeu",
+  "name": "McGillicuddy's Toy Shop",
+  "base": "https://mcgillicuddystoyshop.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "IE",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon-sealed",
+    "ok": false,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-sealed-products",
+    "ok": false,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon",
+    "ok": false,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-tcg",
+    "ok": false,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "sealed",
+    "ok": false,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pre-orders",
+    "ok": false,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "preorders",
+    "ok": false,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "booster-boxes",
+    "ok": false,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {},
+  "samples": [],
+  "error": null,
+  "ms": 3549
+ },
+ {
+  "key": "manatrust",
+  "name": "ManaTrust",
+  "base": "https://manatrust.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "IT",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon-sealed",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-sealed-products",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-tcg",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "sealed",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pre-orders",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "preorders",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "booster-boxes",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {},
+  "samples": [],
+  "error": null,
+  "ms": 4236
+ },
+ {
+  "key": "lemantcg",
+  "name": "Leman TCG",
+  "base": "https://lemantcg.fr",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "FR",
+  "collections": [
+   "pochettes-pokemon"
+  ],
+  "sealedProducts": 1,
+  "inStock": 0,
+  "allFound": 1,
+  "read": [
+   {
+    "handle": "etb",
+    "ok": true,
+    "products": 39,
+    "accepted": 0
+   },
+   {
+    "handle": "eb10-5-pokemon-go",
+    "ok": true,
+    "products": 92,
+    "accepted": 0
+   },
+   {
+    "handle": "pochettes-pokemon",
+    "ok": true,
+    "products": 13,
+    "accepted": 1
+   },
+   {
+    "handle": "ev3-5-pokemon-151",
+    "ok": true,
+    "products": 213,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 37,
+   "not-pokemon": 2,
+   "not-sealed": 303,
+   "unclassified": 14
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Protèges Cartes - Standard x65 - Hélio"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Protèges Cartes - Standard x65 - Sophora"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Protèges Cartes - Standard x65 - Garde-de-fer"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Protèges Cartes - Standard x65 - Mimiqui"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Protèges Cartes - Standard x65 - Evolutions Prismatiques EV8.5"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Protèges Cartes - Standard x65 - Rugit-Lune"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Protèges Cartes - Standard x65 - Iono"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Protèges Cartes - Standard x65 - Fable Nébuleuse"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Protèges Cartes - Standard x65 - Serpente-Eau"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Protèges Cartes - Standard x65 - Vert-de-Fer"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Protèges Cartes - Standard x65 - Carmadura"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon - Protèges Cartes - Standard x65 - Terapagos"
+   }
+  ],
+  "error": null,
+  "ms": 5511
+ },
+ {
+  "key": "ollibaba",
+  "name": "olli-baba sammelkarten",
+  "base": "https://olli-baba.de",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "DE",
+  "collections": [
+   "pokemon-sammelkarten"
+  ],
+  "sealedProducts": 2,
+  "inStock": 0,
+  "allFound": 2,
+  "read": [
+   {
+    "handle": "pokemon-sammelkarten",
+    "ok": true,
+    "products": 2,
+    "accepted": 2
+   }
+  ],
+  "rejections": {},
+  "samples": [],
+  "error": null,
+  "ms": 1361
+ },
+ {
+  "key": "mulligantcg",
+  "name": "Mulligan TCG Shop",
+  "base": "https://mulligantcg.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "DE",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon-sealed",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-sealed-products",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-tcg",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "sealed",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pre-orders",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "preorders",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "booster-boxes",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {},
+  "samples": [],
+  "error": null,
+  "ms": 3891
+ },
+ {
+  "key": "moonshadow",
+  "name": "Moon-Shadow Store",
+  "base": "https://moon-shadow.de",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "DE",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon-blister",
+    "ok": true,
+    "products": 1,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-displays",
+    "ok": true,
+    "products": 3,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-tin-boxen",
+    "ok": true,
+    "products": 2,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 18,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-1",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-decks",
+    "ok": true,
+    "products": 4,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-zubehor",
+    "ok": true,
+    "products": 15,
+    "accepted": 0
+   },
+   {
+    "handle": "30-jahre-pokemon",
+    "ok": true,
+    "products": 10,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 38,
+   "accessory": 15
+  },
+  "samples": [],
+  "error": null,
+  "ms": 4377
+ },
+ {
+  "key": "pocketcards",
+  "name": "Pocketcards.at",
+  "base": "https://pocketcards.at",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "AT",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 3,
+    "accepted": 0
+   },
+   {
+    "handle": "tins",
+    "ok": true,
+    "products": 10,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 9,
+   "no-set": 1,
+   "not-pokemon": 3
+  },
+  "samples": [
+   {
+    "reason": "no-set",
+    "title": "30 Jahre Top Trainer Box"
+   }
+  ],
+  "error": null,
+  "ms": 1478
+ },
+ {
+  "key": "ninpostore",
+  "name": "Ninpo Store",
+  "base": "https://ninpostore.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "ES",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon-tcg-boosters",
+    "ok": true,
+    "products": 1,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-tcg",
+    "ok": true,
+    "products": 15,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-tcg-cajas-de-sobres",
+    "ok": true,
+    "products": 8,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 23,
+   "accessory": 1
+  },
+  "samples": [],
+  "error": null,
+  "ms": 2420
+ },
+ {
+  "key": "sephigames",
+  "name": "SephiGames",
+  "base": "https://sephigames.com",
+  "market": "EU",
+  "platform": null,
+  "currency": null,
   "currencyOk": false,
-  "country": "SG",
+  "country": "DE",
   "collections": [],
   "sealedProducts": 0,
   "inStock": 0,
@@ -298,679 +2601,105 @@
   "read": [],
   "rejections": {},
   "samples": [],
-  "error": "charges AUD, market SG is SGD",
-  "ms": 2131
+  "error": "no public Shopify or WooCommerce feed",
+  "ms": 1192
  },
  {
-  "key": "fyendalhobby",
-  "name": "Fyendal Hobby",
-  "base": "https://fyendalhobby.com",
-  "market": "SG",
+  "key": "ronintcg",
+  "name": "Ronin il Covo dei Samurai",
+  "base": "https://ronintcg.it",
+  "market": "EU",
   "platform": "shopify",
-  "currency": "SGD",
+  "currency": "EUR",
   "currencyOk": true,
-  "country": "SG",
+  "country": "IT",
   "collections": [],
   "sealedProducts": 0,
   "inStock": 0,
   "allFound": 0,
   "read": [
    {
-    "handle": "booster-box",
+    "handle": "pokemon",
     "ok": true,
-    "products": 36,
-    "accepted": 0
-   },
-   {
-    "handle": "sealed-products",
-    "ok": true,
-    "products": 245,
-    "accepted": 0
-   },
-   {
-    "handle": "new-arrivals",
-    "ok": true,
-    "products": 70,
-    "accepted": 0
-   },
-   {
-    "handle": "pokemon-1",
-    "ok": true,
-    "products": 96,
+    "products": 14,
     "accepted": 0
    }
   ],
   "rejections": {
-   "not-pokemon": 337,
-   "foreign": 29,
-   "accessory": 11,
-   "not-sealed": 12,
-   "unclassified": 58
+   "unclassified": 1,
+   "foreign": 13
   },
   "samples": [
    {
     "reason": "unclassified",
-    "title": "[Rotary] Pinsir CBB4C-0304/07"
-   },
-   {
-    "reason": "unclassified",
-    "title": "[Poke Ball Holo] Infernape CBB4C-0902/07"
-   },
-   {
-    "reason": "unclassified",
-    "title": "[Poke Ball Holo] Relicanth CBB4C-0702/07"
-   },
-   {
-    "reason": "unclassified",
-    "title": "[Stars] Grotle CBB4C-0803/07"
-   },
-   {
-    "reason": "unclassified",
-    "title": "[Poke Ball Holo] Grotle CBB4C-0802/07"
-   },
-   {
-    "reason": "unclassified",
-    "title": "[Poke Ball Holo] Mudsdale CBB4C-2302/07"
-   },
-   {
-    "reason": "unclassified",
-    "title": "[Rotary] Annihilape CBB3C-1804/07"
-   },
-   {
-    "reason": "unclassified",
-    "title": "[Stars] Annihilape CBB3C-1803/07"
-   },
-   {
-    "reason": "unclassified",
-    "title": "[Poke Ball Holo] Annihilape CBB3C-1802/07"
-   },
-   {
-    "reason": "unclassified",
-    "title": "[Rotary] Absol CBB3C-0804/07"
-   },
-   {
-    "reason": "unclassified",
-    "title": "[Stars] Absol CBB3C-0803/07"
-   },
-   {
-    "reason": "unclassified",
-    "title": "[Poke Ball Holo] Absol CBB3C-0802/07"
+    "title": "Lo Scrigno del Ronin di Natale 2026"
    }
   ],
   "error": null,
-  "ms": 5189
+  "ms": 1669
  },
  {
-  "key": "cardarena",
-  "name": "Card Arena",
-  "base": "https://cardarena.sg",
-  "market": "SG",
+  "key": "skartahus",
+  "name": "s'Kartahus",
+  "base": "https://skartahus.at",
+  "market": "EU",
   "platform": "shopify",
-  "currency": "SGD",
+  "currency": "EUR",
   "currencyOk": true,
-  "country": "SG",
-  "collections": [],
-  "sealedProducts": 0,
-  "inStock": 0,
-  "allFound": 0,
-  "read": [
-   {
-    "handle": "pokemon-sealed",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "pokemon-sealed-products",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "pokemon",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "pokemon-tcg",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "sealed",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "pre-orders",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "preorders",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "booster-boxes",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   }
-  ],
-  "rejections": {},
-  "samples": [],
-  "error": null,
-  "ms": 4058
- },
- {
-  "key": "onlinesg",
-  "name": "Challenger",
-  "base": "https://online.challenger.sg",
-  "market": "SG",
-  "platform": "shopify",
-  "currency": "SGD",
-  "currencyOk": true,
-  "country": "SG",
+  "country": "AT",
   "collections": [
-   "pokemon"
-  ],
-  "sealedProducts": 1,
-  "inStock": 0,
-  "allFound": 1,
-  "read": [
-   {
-    "handle": "pokemon",
-    "ok": true,
-    "products": 10,
-    "accepted": 1
-   },
-   {
-    "handle": "pre-order",
-    "ok": true,
-    "products": 43,
-    "accepted": 0
-   },
-   {
-    "handle": "new-release",
-    "ok": true,
-    "products": 102,
-    "accepted": 0
-   },
-   {
-    "handle": "new-arrivals",
-    "ok": true,
-    "products": 43,
-    "accepted": 0
-   }
-  ],
-  "rejections": {
-   "accessory": 17,
-   "not-sealed": 6,
-   "not-pokemon": 171,
-   "multiple": 3
-  },
-  "samples": [],
-  "error": null,
-  "ms": 3969
- },
- {
-  "key": "cardmerchantnelson",
-  "name": "Card Merchant Nelson",
-  "base": "https://cardmerchantnelson.co.nz",
-  "market": "NZ",
-  "platform": "shopify",
-  "currency": "NZD",
-  "currencyOk": true,
-  "country": "NZ",
-  "collections": [
-   "pokemon-collection"
+   "pokemon-tcg"
   ],
   "sealedProducts": 2,
   "inStock": 2,
   "allFound": 2,
   "read": [
    {
-    "handle": "pokemon-sealed-product",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "pre-orders",
-    "ok": true,
-    "products": 2,
-    "accepted": 0
-   },
-   {
-    "handle": "preorder-ygo",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "pre-orders-fab",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "pokemon-collection",
-    "ok": true,
-    "products": 2,
-    "accepted": 2
-   },
-   {
-    "handle": "pre-orders-pokemon",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   }
-  ],
-  "rejections": {
-   "not-pokemon": 2
-  },
-  "samples": [],
-  "error": null,
-  "ms": 3479
- },
- {
-  "key": "gamecorner",
-  "name": "Game Corner",
-  "base": "https://gamecorner.co.nz",
-  "market": "NZ",
-  "platform": "shopify",
-  "currency": "NZD",
-  "currencyOk": true,
-  "country": "NZ",
-  "collections": [
-   "pokemon"
-  ],
-  "sealedProducts": 45,
-  "inStock": 2,
-  "allFound": 45,
-  "read": [
-   {
-    "handle": "1-member-pokemon-booster-box",
-    "ok": true,
-    "products": 7,
-    "accepted": 6
-   },
-   {
-    "handle": "pokemon",
-    "ok": true,
-    "products": 47,
-    "accepted": 45
-   },
-   {
-    "handle": "pre-orders",
-    "ok": true,
-    "products": 2,
-    "accepted": 0
-   },
-   {
-    "handle": "pkmn-s-v",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "pkmn-s-v-6",
-    "ok": true,
-    "products": 1,
-    "accepted": 1
-   },
-   {
-    "handle": "pkmn-s-v-5",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "pkmn-s-v-4",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "pkmn-s-v-3",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   }
-  ],
-  "rejections": {
-   "unclassified": 2,
-   "multiple": 1,
-   "not-pokemon": 2
-  },
-  "samples": [
-   {
-    "reason": "unclassified",
-    "title": "Pokémon TCG Mega Evolution Enhanced Booster Box"
-   },
-   {
-    "reason": "unclassified",
-    "title": "Pokémon TCG Mega Evolution Enhanced Booster Box"
-   }
-  ],
-  "error": null,
-  "ms": 4354
- },
- {
-  "key": "ironhorsehobbies",
-  "name": "Ironhorse Hobbies",
-  "base": "https://ironhorsehobbies.co.nz",
-  "market": "NZ",
-  "platform": "shopify",
-  "currency": "NZD",
-  "currencyOk": true,
-  "country": "NZ",
-  "collections": [],
-  "sealedProducts": 0,
-  "inStock": 0,
-  "allFound": 0,
-  "read": [
-   {
-    "handle": "pre-orders",
-    "ok": true,
-    "products": 2,
-    "accepted": 0
-   },
-   {
-    "handle": "preorder-ija",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "pre-order-aos",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "pre-orders-sm",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "pre-order-crux",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "pre-order-gobbo",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "pre-order-horus",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "pre-order-units",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   }
-  ],
-  "rejections": {
-   "not-pokemon": 2
-  },
-  "samples": [],
-  "error": null,
-  "ms": 4223
- },
- {
-  "key": "hobbycity",
-  "name": "Hobby City",
-  "base": "https://hobbycity.nz",
-  "market": "NZ",
-  "platform": "shopify",
-  "currency": "NZD",
-  "currencyOk": true,
-  "country": "NZ",
-  "collections": [
-   "pokemon"
-  ],
-  "sealedProducts": 3,
-  "inStock": 3,
-  "allFound": 3,
-  "read": [
-   {
-    "handle": "pokemon-sealed",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "pokemon-sealed-products",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "pokemon",
-    "ok": true,
-    "products": 120,
-    "accepted": 3
-   },
-   {
     "handle": "pokemon-tcg",
     "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "sealed",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "pre-orders",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "preorders",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
-   },
-   {
-    "handle": "booster-boxes",
-    "ok": true,
-    "products": 0,
-    "accepted": 0
+    "products": 16,
+    "accepted": 2
    }
   ],
   "rejections": {
-   "accessory": 110,
-   "unclassified": 6,
-   "no-set": 1
+   "foreign": 8,
+   "unclassified": 5,
+   "accessory": 1
   },
   "samples": [
    {
     "reason": "unclassified",
-    "title": "Pokemon Adults Pokemon 72150 72150"
+    "title": "Pokémon TCG Premium Quajutsu ex"
    },
    {
     "reason": "unclassified",
-    "title": "Pokemon Trainer Expert - Z1125155"
+    "title": "Erste Partner Set I - S-CHI"
    },
    {
     "reason": "unclassified",
-    "title": "Pokemon Adults Pokemon 72160 72160"
+    "title": "Erste Partner Set Vol. 2 - S-CHI"
    },
    {
     "reason": "unclassified",
-    "title": "Pokemon Adults Pokemon 72154 72154"
+    "title": "Erste Partner Set 3 S-CHI"
    },
    {
     "reason": "unclassified",
-    "title": "Pokemon Adults Pokemon 72168 72168"
-   },
-   {
-    "reason": "no-set",
-    "title": "EVORETRO Pokemon Booster Box Protective Case w/ Sliding Lid - 7573"
-   },
-   {
-    "reason": "unclassified",
-    "title": "AAA Merchandise Pokemon Christmas Jumper (Size XXXXL) Apparel - 1128559"
+    "title": "Dream Painting Set - 151, Water, Eeevee oder 30 Any. Pikachu"
    }
   ],
   "error": null,
-  "ms": 4285
+  "ms": 1563
  },
  {
-  "key": "gameacademiasg",
-  "name": "Game Academia (main domain)",
-  "base": "https://game-academia.com",
-  "market": "SG",
+  "key": "onepiececards",
+  "name": "Boutique Carte One Piece (onepiece-cards.com)",
+  "base": "https://onepiece-cards.com",
+  "market": "EU",
   "platform": "shopify",
-  "currency": "SGD",
+  "currency": "EUR",
   "currencyOk": true,
-  "country": "SG",
-  "collections": [
-   "pokemon-trading-card-game"
-  ],
-  "sealedProducts": 502,
-  "inStock": 11,
-  "allFound": 502,
-  "read": [
-   {
-    "handle": "pokemon-tcg-tin-set",
-    "ok": true,
-    "products": 98,
-    "accepted": 96
-   },
-   {
-    "handle": "pokemon-tcg-booster-box",
-    "ok": true,
-    "products": 59,
-    "accepted": 57
-   },
-   {
-    "handle": "pokemon-ocg-booster-boxes",
-    "ok": true,
-    "products": 37,
-    "accepted": 0
-   },
-   {
-    "handle": "pokemon-tcg-elite-trainer-box",
-    "ok": true,
-    "products": 62,
-    "accepted": 51
-   },
-   {
-    "handle": "pokemon-tcg-blister-collection",
-    "ok": true,
-    "products": 51,
-    "accepted": 50
-   },
-   {
-    "handle": "pokemon-trading-card-game",
-    "ok": true,
-    "products": 523,
-    "accepted": 502
-   },
-   {
-    "handle": "tcg-pre-order-catalog",
-    "ok": true,
-    "products": 21,
-    "accepted": 0
-   },
-   {
-    "handle": "pokemon-tcg-theme-deck",
-    "ok": true,
-    "products": 26,
-    "accepted": 26
-   }
-  ],
-  "rejections": {
-   "unclassified": 10,
-   "no-set": 28,
-   "foreign": 27,
-   "vague": 7,
-   "accessory": 1,
-   "multiple": 2,
-   "not-pokemon": 20
-  },
-  "samples": [
-   {
-    "reason": "unclassified",
-    "title": "Pokémon TCG: 30th Celebrations Mini Tin Display"
-   },
-   {
-    "reason": "no-set",
-    "title": "Pokémon TCG: Trick or Trade - BOOster Bundle (2023)"
-   },
-   {
-    "reason": "no-set",
-    "title": "Pokémon TCG: [ME01] Mega Evolution 18-Pack Booster Box"
-   },
-   {
-    "reason": "no-set",
-    "title": "Pokémon TCG: [ME01] Mega Evolution 36-Pack Booster Box"
-   },
-   {
-    "reason": "no-set",
-    "title": "Pokémon OCG: [S12] Sword & Shield - Paradigm Trigger Booster Box"
-   },
-   {
-    "reason": "no-set",
-    "title": "Pokémon OCG: [S11] Sword & Shield - Lost Abyss Booster Box"
-   },
-   {
-    "reason": "no-set",
-    "title": "Pokémon OCG: [S9] Sword & Shield - Star Birth Booster Box"
-   },
-   {
-    "reason": "no-set",
-    "title": "Pokémon OCG: [S8] Sword & Shield - Fusion Arts Booster Box"
-   },
-   {
-    "reason": "no-set",
-    "title": "Pokémon OCG: [S4] Sword & Shield - Shocking Volt Tackle Booster Box"
-   },
-   {
-    "reason": "no-set",
-    "title": "Pokémon OCG: [S3] Sword & Shield - Infinity Zone Booster Box"
-   },
-   {
-    "reason": "no-set",
-    "title": "Pokémon OCG: [S2] Sword & Shield - Rebellious Clash Booster Box"
-   },
-   {
-    "reason": "no-set",
-    "title": "Pokémon OCG: [SM12] Sun & Moon - Alter Genesis Booster Box"
-   }
-  ],
-  "error": null,
-  "ms": 5556
- },
- {
-  "key": "kapitihobbies",
-  "name": "Kapiti Hobbies",
-  "base": "https://kapitihobbies.com",
-  "market": "NZ",
-  "platform": "shopify",
-  "currency": "NZD",
-  "currencyOk": true,
-  "country": "NZ",
+  "country": "FR",
   "collections": [],
   "sealedProducts": 0,
   "inStock": 0,
@@ -1028,102 +2757,1178 @@
   "rejections": {},
   "samples": [],
   "error": null,
-  "ms": 4354
+  "ms": 4548
  },
  {
-  "key": "teamboardgame",
-  "name": "Team Board Game",
-  "base": "https://teamboardgame.com",
-  "market": "SG",
-  "platform": "woocommerce",
-  "currency": "SGD",
+  "key": "nerdbank",
+  "name": "Spielewelt",
+  "base": "https://nerdbank.de",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
   "currencyOk": true,
-  "country": "SG",
+  "country": "DE",
   "collections": [
-   "search:pokemon"
+   "pokemon"
+  ],
+  "sealedProducts": 139,
+  "inStock": 48,
+  "allFound": 139,
+  "read": [
+   {
+    "handle": "pokemon-tins",
+    "ok": true,
+    "products": 44,
+    "accepted": 24
+   },
+   {
+    "handle": "pokemon-blister",
+    "ok": true,
+    "products": 37,
+    "accepted": 18
+   },
+   {
+    "handle": "pokemon-booster",
+    "ok": true,
+    "products": 34,
+    "accepted": 24
+   },
+   {
+    "handle": "pokemon-displays",
+    "ok": true,
+    "products": 58,
+    "accepted": 8
+   },
+   {
+    "handle": "pokemon-display-sc",
+    "ok": true,
+    "products": 26,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-collections",
+    "ok": true,
+    "products": 93,
+    "accepted": 39
+   },
+   {
+    "handle": "pokemon-elite-trainer-box",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 337,
+    "accepted": 139
+   }
+  ],
+  "rejections": {
+   "foreign": 303,
+   "no-set": 45,
+   "unclassified": 21,
+   "multiple": 3,
+   "accessory": 5
+  },
+  "samples": [
+   {
+    "reason": "no-set",
+    "title": "Pokémon CS5aC Brave Enchanting Stars: Mei Booster Display SC"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon Blade Awakening Jumbo Display - SC"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon Brilliant Fantasy Jumbo Display - SC"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon Bonus Round Jumbo Display - SC"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon 30-Jahre Display - SC"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon Terastal Gathering Display - SC"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon Brave Enchanting Stars: Mei Jumbo Display - SC"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon Primordial Arts: Mao Jumbo Display - SC"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Mega Dream ex - JP"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Scarlet & Violet 151 Mini Tin Display - EN"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Mega Heroes Mini Tin Display - EN"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Mega Evolution Enhanced Display - EN"
+   }
+  ],
+  "error": null,
+  "ms": 6356
+ },
+ {
+  "key": "pruckis",
+  "name": "Prückis Cards",
+  "base": "https://pruckis.de",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "DE",
+  "collections": [
+   "pokemon-englisch"
+  ],
+  "sealedProducts": 5,
+  "inStock": 5,
+  "allFound": 5,
+  "read": [
+   {
+    "handle": "pokemon-booster-deutsch",
+    "ok": true,
+    "products": 7,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-dri",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-mega",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-center",
+    "ok": true,
+    "products": 23,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-deutsch",
+    "ok": true,
+    "products": 27,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-englisch",
+    "ok": true,
+    "products": 6,
+    "accepted": 5
+   },
+   {
+    "handle": "pokemon-chinesisch",
+    "ok": true,
+    "products": 1,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-einzelkarten",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 35,
+   "unclassified": 14,
+   "accessory": 9,
+   "not-sealed": 1
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Center Relaxo Gestanzte Spielunterlage Spielmatte (61x41cm)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Center Tohoku Special Box – Japanisch"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Center Hiroshima Special Box Set – Japanisch"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Center Pokeball & Pikachu Münzwürfel"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Center Pikachu im Comicstil Spielunterlage Spielmatte (61x35cm)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Center ESA Spielunterlage Spielmatte (61x35cm)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Center Relaxo Gestanzte Spielunterlage Spielmatte (61x41cm)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Center Versengendes Glurak Premium-Spielunterlage Spielmatte (61x35cm)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Center Pokopia Relaxo Plüsch Stofftier"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Center Skytree Town Pikachu Plüsch"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Center Schlafendes Blitza Plüsch Stofftier"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Center Fukuoka Special Box Set – Japanisch"
+   }
+  ],
+  "error": null,
+  "ms": 4165
+ },
+ {
+  "key": "speldorado",
+  "name": "Speldorado",
+  "base": "https://speldorado.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "NL",
+  "collections": [
+   "pokemon-boosters",
+   "pokemon-tcg"
+  ],
+  "sealedProducts": 25,
+  "inStock": 3,
+  "allFound": 26,
+  "read": [
+   {
+    "handle": "pokemon-boosters",
+    "ok": true,
+    "products": 23,
+    "accepted": 22
+   },
+   {
+    "handle": "pokemon-tcg",
+    "ok": true,
+    "products": 10,
+    "accepted": 3
+   },
+   {
+    "handle": "pre-order",
+    "ok": true,
+    "products": 59,
+    "accepted": 0
+   },
+   {
+    "handle": "nieuw-uit-van-pokemon",
+    "ok": true,
+    "products": 2,
+    "accepted": 2
+   }
+  ],
+  "rejections": {
+   "accessory": 5,
+   "unclassified": 6,
+   "not-pokemon": 55,
+   "foreign": 1
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "Portofolio 4 - Pocket"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Portofolio 4 - Pocket"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Portofolio 4 - Pocket"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Portofolio 9-Pocket"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Portofolio 9-Pocket"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Portofolio SV01 4POCKET"
+   }
+  ],
+  "error": null,
+  "ms": 2440
+ },
+ {
+  "key": "spellnexus",
+  "name": "SpellNexus",
+  "base": "https://spellnexus.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "ES",
+  "collections": [
+   "pokemon"
+  ],
+  "sealedProducts": 3,
+  "inStock": 0,
+  "allFound": 3,
+  "read": [
+   {
+    "handle": "pokemon-sealed",
+    "ok": true,
+    "products": 9,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-tcg-sealed",
+    "ok": true,
+    "products": 9,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 149,
+    "accepted": 3
+   }
+  ],
+  "rejections": {
+   "foreign": 24,
+   "no-set": 3,
+   "not-sealed": 43,
+   "unclassified": 94
+  },
+  "samples": [
+   {
+    "reason": "no-set",
+    "title": "Pokemon TCG Aura Seeker Booster Box Japanese"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokemon TCG Aura Seeker Booster Box Japanese"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokemon TCG Aura Seeker Booster Box Japanese"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pawmot - Paldea Evolved (Rare) [PAL-076]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Twin Energy - Rebel Clash (Promo) [RCL-174]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Drakloak - Silver Tempest (Uncommon) [SIT-088]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Slurpuff - Silver Tempest (Uncommon) [SIT-084]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Noivern - Silver Tempest (Rare) [SIT-133]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Ferrothorn - Silver Tempest (Uncommon) [SIT-122]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Meowstic - Silver Tempest (Uncommon) [SIT-082]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Unidentified Fossil - Silver Tempest (Uncommon) [SIT-165]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Emolga - Silver Tempest (Common) [SIT-054]"
+   }
+  ],
+  "error": null,
+  "ms": 2593
+ },
+ {
+  "key": "tcggarden",
+  "name": "TCG Garden",
+  "base": "https://tcg-garden.myshopify.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "DE",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 4,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 4
+  },
+  "samples": [],
+  "error": null,
+  "ms": 1249
+ },
+ {
+  "key": "tcgfamily",
+  "name": "TCGFAMILY",
+  "base": "https://tcgfamily.nl",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "NL",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "preorder",
+    "ok": true,
+    "products": 14,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "not-pokemon": 11,
+   "multiple": 1,
+   "accessory": 2
+  },
+  "samples": [],
+  "error": null,
+  "ms": 2108
+ },
+ {
+  "key": "threestonesgames",
+  "name": "Three Stones Games",
+  "base": "https://threestonesgames.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "ES",
+  "collections": [
+   "pokemon-tcg"
+  ],
+  "sealedProducts": 2,
+  "inStock": 2,
+  "allFound": 2,
+  "read": [
+   {
+    "handle": "pokemon-tcg",
+    "ok": true,
+    "products": 41,
+    "accepted": 2
+   },
+   {
+    "handle": "pokemon-plakoro",
+    "ok": true,
+    "products": 3,
+    "accepted": 1
+   }
+  ],
+  "rejections": {
+   "unclassified": 23,
+   "no-set": 3,
+   "foreign": 8,
+   "accessory": 6,
+   "vague": 1
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Mega Brave – Sobre en japonés"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon Mega Symphonia – Sobre en japonés"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Gummy Pokémon - Ninja Spinner"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pack Llaveros Bsidelabel (10 modelos)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Tapete Pokémon Center Everyone Celebrate Night 2026 · Premium Half · Goma"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Fundas Pokémon - Morpeko"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Fundas Pokémon Pikachu Large Gathering · 64 unidades · Importación Japón"
+   },
+   {
+    "reason": "no-set",
+    "title": "Pokémon TCG: Expansion Elite Trainer Box Oscuridad absoluta"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokémon TCG MEGA Starter Set ex · Sprigatito y Meowscarada ex · Japonés"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Fundas Pokémon - Tiempos Pasados y Futuros"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Archivador Pokémon Pikachu Large Gathering"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Tapete Pokémon Pikachu Large Gathering"
+   }
+  ],
+  "error": null,
+  "ms": 1488
+ },
+ {
+  "key": "thehouseofgames",
+  "name": "House of Games",
+  "base": "https://thehouseofgames.eu",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "HR",
+  "collections": [
+   "pokemon-trading-card-game"
   ],
   "sealedProducts": 1,
   "inStock": 0,
   "allFound": 1,
   "read": [
    {
-    "handle": "search:pokemon",
+    "handle": "pokemon-trading-card-game",
     "ok": true,
-    "products": 9,
+    "products": 1,
+    "accepted": 1
+   },
+   {
+    "handle": "pokemon-tcg-scarlet-violet-151",
+    "ok": true,
+    "products": 1,
     "accepted": 1
    }
   ],
-  "rejections": {
-   "unclassified": 1,
-   "accessory": 7
-  },
-  "samples": [
-   {
-    "reason": "unclassified",
-    "title": "Pokémon GOITA"
-   }
-  ],
+  "rejections": {},
+  "samples": [],
   "error": null,
-  "ms": 13523
+  "ms": 2459
  },
  {
-  "key": "jbhifi",
-  "name": "JB Hi-Fi NZ",
-  "base": "https://www.jbhifi.co.nz",
-  "market": "NZ",
+  "key": "tierra616",
+  "name": "Tierra616",
+  "base": "https://tierra616.es",
+  "market": "EU",
   "platform": "shopify",
-  "currency": "NZD",
+  "currency": "EUR",
   "currencyOk": true,
-  "country": "NZ",
+  "country": "ES",
   "collections": [],
   "sealedProducts": 0,
   "inStock": 0,
   "allFound": 0,
   "read": [
    {
-    "handle": "pre-orders",
+    "handle": "pokemon",
+    "ok": true,
+    "products": 11,
+    "accepted": 0
+   },
+   {
+    "handle": "etb",
+    "ok": true,
+    "products": 3,
+    "accepted": 0
+   },
+   {
+    "handle": "booster-box",
+    "ok": true,
+    "products": 5,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 10,
+   "accessory": 3,
+   "unclassified": 1,
+   "not-pokemon": 5
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "Sobre Pokémon Nihil Zero Japones"
+   }
+  ],
+  "error": null,
+  "ms": 1906
+ },
+ {
+  "key": "trextcg",
+  "name": "T-REX TCG",
+  "base": "https://t-rextcg.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "IT",
+  "collections": [
+   "singole-5k-pkmn"
+  ],
+  "sealedProducts": 2,
+  "inStock": 0,
+  "allFound": 2,
+  "read": [
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 1,
+    "accepted": 0
+   },
+   {
+    "handle": "sealed",
     "ok": true,
     "products": 0,
     "accepted": 0
    },
    {
-    "handle": "powera-pokemon-day",
+    "handle": "singole-5k-pkmn",
+    "ok": true,
+    "products": 285,
+    "accepted": 2
+   }
+  ],
+  "rejections": {
+   "foreign": 7,
+   "unclassified": 81,
+   "not-sealed": 196
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "Antique Old Amber - Pokémon Card 151: Additionals (Common) [xsv2a-156]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Crobat  Lv.44 - 30th Celebration (Uncommon) [30C-PL 47]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Dark Tyranitar - 30th Celebration (Rare) [30C-TRR 19]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Sneasel - 30th Celebration (Rare) [30C-NG 25]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Diglett - Pokémon Card 151: Additionals (Common) [xsv2a-050]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Rattata - Pokémon Card 151: Additionals (Common) [xsv2a-019]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Gengar - Pokémon Card 151: Additionals (Rare) [xsv2a-094]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "N - Noble Victories (Uncommon) [NVI-92]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Superior Energy Retrieval - Plasma Freeze (Uncommon) [PLF-103]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Goldeen - Pokémon Card 151: Additionals (Common) [xsv2a-118]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Cyndaquil - EX Unseen Forces (Common) [UF-54]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Lampent - White Flare: Additionals (Common) [xWHT-017]"
+   }
+  ],
+  "error": null,
+  "ms": 3731
+ },
+ {
+  "key": "shopponistore",
+  "name": "Shopponi Store",
+  "base": "https://shopponistore.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "IT",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon-xy",
+    "ok": true,
+    "products": 4,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-151",
+    "ok": true,
+    "products": 23,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-fossil",
+    "ok": true,
+    "products": 5,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-jungle",
+    "ok": true,
+    "products": 3,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-team-up",
+    "ok": true,
+    "products": 21,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-sun-moon",
+    "ok": true,
+    "products": 7,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-base-set",
+    "ok": true,
+    "products": 7,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-flashfire",
+    "ok": true,
+    "products": 16,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "not-sealed": 37,
+   "unclassified": 19,
+   "foreign": 30
+  },
+  "samples": [
+   {
+    "reason": "unclassified",
+    "title": "Malamar - XY (Rare) [XY-76]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Ekans - Fossil (Common) [FO-46]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Fossile Misterioso - Fossil (Common) [FO-62]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Mr. Fuji - Fossil (Uncommon) [FO-58]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Ricerca di Energia - Fossil (Common) [FO-59]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pikachu - Jungle (Common) [JU-60]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Bronzong - Team Up (Rare) [TEU-101]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Ferrothorn - Team Up (Rare) [TEU-103]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Fischietto dell'Arbitro - Team Up (Uncommon) [TEU-146]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Honedge - Team Up (Common) [TEU-107]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Mr. Mime - Team Up (Rare) [TEU-66]"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Nidorina - Team Up (Uncommon) [TEU-55]"
+   }
+  ],
+  "error": null,
+  "ms": 6405
+ },
+ {
+  "key": "recollectibles",
+  "name": "ReCollectibles",
+  "base": "https://recollectibles.de",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "DE",
+  "collections": [
+   "pokemon-booster",
+   "pokemon-blister"
+  ],
+  "sealedProducts": 2,
+  "inStock": 1,
+  "allFound": 2,
+  "read": [
+   {
+    "handle": "pokemon-tins",
     "ok": true,
     "products": 0,
     "accepted": 0
    },
    {
-    "handle": "pokemon-legends-z-a",
+    "handle": "pokemon-booster",
+    "ok": true,
+    "products": 1,
+    "accepted": 1
+   },
+   {
+    "handle": "pokemon-blister",
+    "ok": true,
+    "products": 14,
+    "accepted": 1
+   },
+   {
+    "handle": "pokemon-displays",
     "ok": true,
     "products": 0,
     "accepted": 0
    },
    {
-    "handle": "pokemon-stellar-crown",
+    "handle": "pokemon-go",
+    "ok": true,
+    "products": 8,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-decks",
+    "ok": true,
+    "products": 1,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-hullen",
+    "ok": true,
+    "products": 1,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-box-set",
+    "ok": true,
+    "products": 17,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 39,
+   "accessory": 1
+  },
+  "samples": [],
+  "error": null,
+  "ms": 7135
+ },
+ {
+  "key": "spieles",
+  "name": "spiel-es.de",
+  "base": "https://spiel-es.de",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "DE",
+  "collections": [
+   "pokemon-tin-box",
+   "pokemon-displays"
+  ],
+  "sealedProducts": 2,
+  "inStock": 1,
+  "allFound": 2,
+  "read": [
+   {
+    "handle": "pokemon-tin-box",
+    "ok": true,
+    "products": 13,
+    "accepted": 1
+   },
+   {
+    "handle": "pokemon-blister",
+    "ok": true,
+    "products": 9,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-booster",
+    "ok": true,
+    "products": 14,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-displays",
+    "ok": true,
+    "products": 9,
+    "accepted": 1
+   },
+   {
+    "handle": "pokemon",
+    "ok": true,
+    "products": 39,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-151",
     "ok": true,
     "products": 0,
     "accepted": 0
    },
    {
-    "handle": "pokemon-tcg-shrouded-fable",
+    "handle": "pokemon-zubehoer",
+    "ok": true,
+    "products": 43,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-30-jahre",
+    "ok": true,
+    "products": 23,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "foreign": 94,
+   "accessory": 39,
+   "not-sealed": 3,
+   "no-set": 4,
+   "unclassified": 7,
+   "not-pokemon": 1
+  },
+  "samples": [
+   {
+    "reason": "no-set",
+    "title": "Bitty POP!: Pokemon Schiggy - 4 Pack Series 4"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokemon 30 Jahre Ordner"
+   },
+   {
+    "reason": "no-set",
+    "title": "Bitty POP!: Pokemon Glumanda - 4 Pack Series 2"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokemon Hüllen – Pokeball Toolkit 2022 (65 Stück)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokemon Hüllen – Zacian & Zamazenta – Zenit der Könige (65 Stück)"
+   },
+   {
+    "reason": "no-set",
+    "title": "Bitty POP!: Pokemon Schiggy - 4 Pack Series 4"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokemon Würfel Set Spiel (zufällig)"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokemon Pikachu Wanduhr"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokemon 30 Jahre Ordner"
+   },
+   {
+    "reason": "no-set",
+    "title": "Bitty POP!: Pokemon Glumanda - 4 Pack Series 2"
+   },
+   {
+    "reason": "unclassified",
+    "title": "Pokemon 30 Jahre Ordner"
+   }
+  ],
+  "error": null,
+  "ms": 4972
+ },
+ {
+  "key": "vaultofdelights",
+  "name": "Vault of Delights",
+  "base": "https://vaultofdelights.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "HR",
+  "collections": [],
+  "sealedProducts": 0,
+  "inStock": 0,
+  "allFound": 0,
+  "read": [
+   {
+    "handle": "pokemon-cards",
+    "ok": true,
+    "products": 2,
+    "accepted": 0
+   },
+   {
+    "handle": "preorder-watch",
+    "ok": true,
+    "products": 12,
+    "accepted": 0
+   },
+   {
+    "handle": "card-game-preorders",
+    "ok": true,
+    "products": 1,
+    "accepted": 0
+   }
+  ],
+  "rejections": {
+   "accessory": 2,
+   "not-pokemon": 12,
+   "multiple": 1
+  },
+  "samples": [],
+  "error": null,
+  "ms": 2819
+ },
+ {
+  "key": "venturacardgames",
+  "name": "Ventura Games",
+  "base": "https://venturacardgames.com",
+  "market": "EU",
+  "platform": "shopify",
+  "currency": "EUR",
+  "currencyOk": true,
+  "country": "PT",
+  "collections": [
+   "pokemon-blisters",
+   "pokemon-collection-boxes",
+   "pokemon-elite-trainer-boxes"
+  ],
+  "sealedProducts": 3,
+  "inStock": 2,
+  "allFound": 3,
+  "read": [
+   {
+    "handle": "pokemon-tins",
     "ok": true,
     "products": 0,
     "accepted": 0
    },
    {
-    "handle": "tonies-pokemon_4yw7k3xsl77fj5orwcrw3f",
+    "handle": "pokemon-blisters",
+    "ok": true,
+    "products": 1,
+    "accepted": 1
+   },
+   {
+    "handle": "pokemon-booster-boxes",
     "ok": true,
     "products": 0,
     "accepted": 0
    },
    {
-    "handle": "pokemon-trading-cards_4fdnuhmwlhppfdu8dw9ja2",
+    "handle": "pokemon-booster-packs",
     "ok": true,
     "products": 0,
     "accepted": 0
    },
    {
-    "handle": "pokemon-tcg-scarlet-and-violet-8-surging-sparks",
+    "handle": "pokemon-pin-collections",
+    "ok": true,
+    "products": 0,
+    "accepted": 0
+   },
+   {
+    "handle": "pokemon-collection-boxes",
+    "ok": true,
+    "products": 1,
+    "accepted": 1
+   },
+   {
+    "handle": "pokemon-elite-trainer-boxes",
+    "ok": true,
+    "products": 1,
+    "accepted": 1
+   },
+   {
+    "handle": "pokemon-tcg-hidden-fates-tins",
     "ok": true,
     "products": 0,
     "accepted": 0
@@ -1132,6 +3937,6 @@
   "rejections": {},
   "samples": [],
   "error": null,
-  "ms": 7363
+  "ms": 6228
  }
 ]

@@ -2,6 +2,7 @@
 // store and selects only the columns a page renders (src/lib/db.ts, rules 1–2).
 // Pages that call these are ISR-cached and re-rendered once per import.
 import { prisma } from "./db";
+import { orderSealed } from "./sealed-rank";
 import { SET_BY_CODE, SETS } from "./sets";
 import { JAPANESE_TYPE_LABELS, typeRank } from "./sealed-title";
 import { jaSetOf } from "./sets-ja";
@@ -14,6 +15,8 @@ import { routeRaw } from "./public-data/route";
 import { HOME_DEMAND, rankCards } from "./home-demand";
 import { CLICK_WEIGHT, demandOf, rankItems, type RankFacts } from "./home-rank";
 import { readTcgMarket } from "./tcg-market";
+import { chaseFor, readChase } from "./chase-cards";
+import { mixSingles, ownSetFirst, pickSingles, SINGLE_POOL, singleImage, singleSlug, singleUrl, type SingleCard } from "./ad-singles";
 
 export interface ProductCardData {
   /** The product's id (the price-alert key), when the loader selected it (cardSelect does). */
@@ -590,6 +593,10 @@ export interface TcgplayerTile {
   /** The product's set page slug and product type: the TCGplayer takeover test matches them to what a visitor browsed (lib/takeover.ts). */
   setSlug?: string;
   type?: string;
+  /** Views + buy clicks × CLICK_WEIGHT (rails only): the boxes and cases ranking sums it per set (lib/sealed-rank.ts). */
+  pop?: number;
+  /** A single card, not a sealed product (lib/ad-singles.ts, owner 2026-12-19: 1 single to 2 sealed in the ads). */
+  kind?: "single";
 }
 
 /** The day's US$ rates for the ad tiles; undefined when the file is missing (the tile then shows US$). */
@@ -634,7 +641,7 @@ export async function tcgplayerTiles(opts: { setCode?: string; exclude?: string;
     picked.push(r);
   }
   const fx = adFx();
-  return picked.map((r) => ({ slug: r.product.slug, name: r.product.name, imageUrl: r.product.imageUrl!, priceCents: r.priceCents, url: r.url, fx }));
+  return picked.map((r) => ({ slug: r.product.slug, name: r.product.name, imageUrl: r.product.imageUrl!, priceCents: r.priceCents, url: r.url, fx, type: r.product.productType }));
 }
 
 /**
@@ -667,9 +674,8 @@ export async function railTcgplayerTiles(take = 10): Promise<TcgplayerTile[]> {
   return rankItems([...one.values()], facts, HOME_DEMAND, { explore: false })
     .map((r) => ({ r, p: pop(r) }))
     .sort((a, b) => b.p - a.p)
-    .map(({ r }) => r)
     .slice(0, take)
-    .map((r) => ({
+    .map(({ r, p }) => ({
       slug: r.product.slug,
       name: r.product.name,
       imageUrl: r.product.imageUrl!,
@@ -678,15 +684,59 @@ export async function railTcgplayerTiles(take = 10): Promise<TcgplayerTile[]> {
       fx,
       ...(r.product.setCode && SET_BY_CODE.get(r.product.setCode)?.slug ? { setSlug: SET_BY_CODE.get(r.product.setCode)!.slug } : {}),
       ...(r.product.productType ? { type: r.product.productType } : {}),
+      pop: p,
     }));
+}
+
+/**
+ * The hottest single cards as ad tiles (owner, 2026-12-19; lib/ad-singles.ts): the chase cards (data/cards/chase.json, each recent
+ * set's dearest at TCGplayer's market price) of the RELEASED sets whose sealed product is most popular in `popular` (the rails'
+ * strict popularity order), then the newest released sets, round-robin, US$10-500, each linking to its TCGplayer product page.
+ * No database read. An upcoming set's presale prices are never used.
+ */
+export function hotSingleTiles(popular: readonly TcgplayerTile[], take = SINGLE_POOL, today = new Date().toISOString().slice(0, 10)): TcgplayerTile[] {
+  try {
+    const file = readChase();
+    if (!file) return [];
+    const released = new Set(SETS.filter((s) => s.releaseDate <= today).map((s) => s.slug));
+    const sets = [...popular.map((t) => t.setSlug).filter((s): s is string => !!s), ...SETS.map((s) => s.slug)].filter((s) => released.has(s));
+    const cardsOf = (slug: string): SingleCard[] => chaseFor(slug, file).map((c) => ({ id: c.id, name: c.n, cents: c.v, set: slug }));
+    const fx = adFx();
+    return pickSingles(sets, cardsOf, take).map((c) => ({ slug: singleSlug(c.id), name: c.name, imageUrl: singleImage(c.id), priceCents: c.cents, url: singleUrl(c.id), fx, setSlug: c.set, type: "Single card", kind: "single" as const }));
+  } catch {
+    return [];
+  }
+}
+
+/** Sealed tiles with the hottest singles dealt in, one in three (owner, 2026-12-19). `set`: that set's own cards first. */
+export function withSingles(sealed: readonly TcgplayerTile[], singles: readonly TcgplayerTile[], set?: string | null): TcgplayerTile[] {
+  return mixSingles(sealed, ownSetFirst(singles, set));
+}
+
+/**
+ * Boxes and cases everywhere (owner, 2026-12-18; lib/sealed-rank.ts): the rails' tiles in the shared order: the popular SET first,
+ * then its case, box (an Elite Trainer Box counts as a box here), bundle; anything else only to fill. Every tile is a live TCGplayer
+ * row. Replaces strict popularity (2026-12-08) for the rails and the phone strip only; the takeover's pool keeps its own order.
+ */
+/** An Elite Trainer Box counts as a box on DexCompare (the plan's tier map). */
+export const DEX_BOX_ALSO = ["elite trainer box", "etb"] as const;
+
+export function boxFirstTiles(tiles: readonly TcgplayerTile[], take = 10): TcgplayerTile[] {
+  return orderSealed(tiles, (t) => ({ set: t.setSlug ?? null, type: `${t.type ?? ""} ${t.name}`, pop: t.pop ?? 0, live: true }), {
+    limit: take,
+    min: take,
+    boxAlso: DEX_BOX_ALSO,
+  });
 }
 
 /** A set's TCGplayer tiles, topped up with the newest sets' so a small set still gets a full strip (no product twice). */
 export async function setTcgplayerTiles(setCode: string | null, exclude?: string, take = 10): Promise<TcgplayerTile[]> {
   const own = setCode ? await tcgplayerTiles({ setCode, exclude, take }) : [];
-  if (own.length >= take) return own;
-  const more = await tcgplayerTiles({ exclude, take: take * 2 });
-  return [...own, ...more.filter((t) => !own.some((o) => o.slug === t.slug))].slice(0, take);
+  const sealed = own.length >= take ? own : [...own, ...(await tcgplayerTiles({ exclude, take: take * 2 })).filter((t) => !own.some((o) => o.slug === t.slug))].slice(0, take);
+  // One in three a single (owner, 2026-12-19): this set's chase cards first, then the hottest sets'.
+  const slug = setCode ? SET_BY_CODE.get(setCode)?.slug ?? null : null;
+  const pop = slug ? [{ setSlug: slug } as TcgplayerTile] : [];
+  return withSingles(sealed, hotSingleTiles(pop, Math.ceil(take / 2)), slug);
 }
 
 /**

@@ -15,9 +15,14 @@ import { GuideCard, Toc, TocDisclosure, typeHref } from "@/content/guides/kit";
 import { GUIDE_MODULES } from "@/content/guides/modules";
 import { TOOL_BY_SLUG, toolHref } from "@/content/tools";
 import { timeAgo } from "@/lib/format";
+import { GuideSetBox } from "@/components/GuideSetBox";
+import { tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
+import { orderSealed } from "@/lib/sealed-rank";
+import { SETS } from "@/lib/sets";
 import { regionOrNotFound } from "@/lib/regions";
 import { formatRelease } from "@/lib/release";
 import { TYPE_BY_KEY } from "@/lib/sealed-title";
+import { photoOg } from "@/content/guides/photos";
 import { articleJsonLd, jsonLd, ogCardImage, pageMeta, regionAlternates } from "@/lib/seo";
 
 // A guide: evergreen prose from src/content/guides/<slug>.tsx and live blocks rendered from the region's prices at render time. Never
@@ -43,7 +48,7 @@ export function generateMetadata({ params }: { params: { region: string; slug: s
   return {
     ...meta,
     title: guideMetaTitle(g.title),
-    openGraph: { ...meta.openGraph, type: "article", publishedTime: g.published, modifiedTime: g.updated, images: [ogCardImage(g.thumb?.src ?? `/og/guides/${g.slug}`, g.thumb?.alt ?? g.title)] },
+    openGraph: { ...meta.openGraph, type: "article", publishedTime: g.published, modifiedTime: g.updated, images: [photoOg(g.slug, g.title) ?? ogCardImage(g.thumb?.src ?? `/og/guides/${g.slug}`, g.thumb?.alt ?? g.title)] },
   };
 }
 
@@ -52,7 +57,17 @@ export default async function GuidePage({ params }: { params: { region: string; 
   const g = guideFor(params.slug, r.region);
   if (!g) notFound();
   const mod = GUIDE_MODULES[g.slug];
-  const data = await loadGuideData(g.slug, r);
+  // Boxes and cases W6: the guide's first set, its case then box on TCGplayer (lib/sealed-rank.ts); a failed read draws no box.
+  const boxSet = g.topic.sets?.[0] ? SETS.find((s) => s.slug === g.topic.sets![0]) ?? null : null;
+  const [data, setTiles] = await Promise.all([
+    loadGuideData(g.slug, r),
+    boxSet ? tcgplayerTiles({ setCode: boxSet.code, take: 40 }).catch((): TcgplayerTile[] => []) : Promise.resolve([] as TcgplayerTile[]),
+  ]);
+  const boxTiles = orderSealed(setTiles, (t) => ({ set: boxSet?.code ?? null, type: `${t.type ?? ""} ${t.name}`, pop: 0, live: true }), {
+    limit: 2,
+    tiers: [0, 1],
+    boxAlso: ["elite trainer box", "etb"],
+  });
   const toc = mod.outline(r, data).sections.map(({ id, title }) => ({ id, title }));
   const path = `/${r.region}/guides/${g.slug}`;
   const more = guidesFor(r.region).filter((x) => x.slug !== g.slug);
@@ -96,6 +111,7 @@ export default async function GuidePage({ params }: { params: { region: string; 
             </p>
           </header>
           <TocDisclosure sections={toc} />
+          {boxSet ? <GuideSetBox region={r.region} setName={boxSet.name} tiles={boxTiles} /> : null}
           <mod.Body r={r} data={data} />
         </article>
         <aside className="hidden lg:block">
@@ -166,7 +182,7 @@ export default async function GuidePage({ params }: { params: { region: string; 
       </section>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(articleJsonLd({ title: g.title, description: g.description, path, published: g.published, updated: g.updated, authors: guideAuthors(g) })) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(articleJsonLd({ title: g.title, description: g.description, path, published: g.published, updated: g.updated, image: photoOg(g.slug, g.title)?.url, authors: guideAuthors(g) })) }}
       />
     </div>
   );

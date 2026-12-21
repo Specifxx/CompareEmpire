@@ -1,0 +1,352 @@
+[
+ {
+  "name": "1UP",
+  "base": "https://1uprm.com",
+  "market": "EU"
+ },
+ {
+  "name": "Arcane Forge",
+  "base": "https://arcaneforge.nl",
+  "market": "EU"
+ },
+ {
+  "name": "AZ Card & Games",
+  "base": "https://azcardtrading.it",
+  "market": "EU"
+ },
+ {
+  "name": "BaronCollections",
+  "base": "https://baroncollections.fr",
+  "market": "EU"
+ },
+ {
+  "name": "BSA Carte Collezionabili",
+  "base": "https://bsastore.it",
+  "market": "EU"
+ },
+ {
+  "name": "Card Collector",
+  "base": "https://card-collector.net",
+  "market": "EU"
+ },
+ {
+  "name": "Card Club",
+  "base": "https://cardclub.de",
+  "market": "EU"
+ },
+ {
+  "name": "Cards Beyond",
+  "base": "https://cardsbeyond.com",
+  "market": "EU"
+ },
+ {
+  "name": "CARDWORLD",
+  "base": "https://cardworld.be",
+  "market": "EU"
+ },
+ {
+  "name": "CCN Cards",
+  "base": "https://ccncards.de",
+  "market": "EU"
+ },
+ {
+  "name": "Collect Avenue",
+  "base": "https://collect-avenue.com",
+  "market": "EU"
+ },
+ {
+  "name": "Dadi e Mattoncini",
+  "base": "https://dadiemattoncini.it",
+  "market": "EU"
+ },
+ {
+  "name": "Derive Geek",
+  "base": "https://derivegeek.fr",
+  "market": "EU"
+ },
+ {
+  "name": "DrawPhase",
+  "base": "https://drawphase.pt",
+  "market": "EU"
+ },
+ {
+  "name": "Dungeon Street",
+  "base": "https://dungeonstreet.com",
+  "market": "EU"
+ },
+ {
+  "name": "DutchTCGCompany",
+  "base": "https://dutchtcgcompany.com",
+  "market": "EU"
+ },
+ {
+  "name": "Eclipse TCG",
+  "base": "https://eclipsetcg.be",
+  "market": "EU"
+ },
+ {
+  "name": "EL TURNO EXTRA",
+  "base": "https://elturnoextra.es",
+  "market": "EU"
+ },
+ {
+  "name": "End Turn",
+  "base": "https://endturn.pt",
+  "market": "EU"
+ },
+ {
+  "name": "EngelFu\u1e9e Verlag & Atelier",
+  "base": "https://engelfuss.com",
+  "market": "EU"
+ },
+ {
+  "name": "Fire & Dice",
+  "base": "https://fireanddice.it",
+  "market": "EU"
+ },
+ {
+  "name": "FREAKSHOW STORE GIRONA, SL",
+  "base": "https://freakshowstore.com",
+  "market": "EU"
+ },
+ {
+  "name": "Fuhrious Tradingcards",
+  "base": "https://fuhrious-tc.shop",
+  "market": "EU"
+ },
+ {
+  "name": "Fumetteria Geco",
+  "base": "https://fumetteriageco.it",
+  "market": "EU"
+ },
+ {
+  "name": "Glitchless Game Store",
+  "base": "https://glitchless.de",
+  "market": "EU"
+ },
+ {
+  "name": "Grand Line Cards",
+  "base": "https://grandlinecards.shop",
+  "market": "EU"
+ },
+ {
+  "name": "Heartforcards",
+  "base": "https://heartforcards.com",
+  "market": "EU"
+ },
+ {
+  "name": "KaibaCards e.U.",
+  "base": "https://kaibacards.at",
+  "market": "EU"
+ },
+ {
+  "name": "Kai of Cards",
+  "base": "https://kaiofcards.com",
+  "market": "EU"
+ },
+ {
+  "name": "KARDS Greifswald",
+  "base": "https://kardsgreifswald.de",
+  "market": "EU"
+ },
+ {
+  "name": "Kartenbasis",
+  "base": "https://kartenbasis.de",
+  "market": "EU"
+ },
+ {
+  "name": "La Contea Cards and Games",
+  "base": "https://laconteacardsandgames.it",
+  "market": "EU"
+ },
+ {
+  "name": "La Gilda di Busto",
+  "base": "https://lagildastore.it",
+  "market": "EU"
+ },
+ {
+  "name": "L'ALIANE",
+  "base": "https://laliane.com",
+  "market": "EU"
+ },
+ {
+  "name": "La Rocca Del Wargaming",
+  "base": "https://laroccadelwargaming.it",
+  "market": "EU"
+ },
+ {
+  "name": "Legacy of Legends",
+  "base": "https://legacy-tcg.com",
+  "market": "EU"
+ },
+ {
+  "name": "Leman TCG",
+  "base": "https://lemantcg.fr",
+  "market": "EU"
+ },
+ {
+  "name": "LeSpatioport",
+  "base": "https://lespatioportboutique.com",
+  "market": "EU"
+ },
+ {
+  "name": "Lucky Dice",
+  "base": "https://luckydice.it",
+  "market": "EU"
+ },
+ {
+  "name": "Ludisphere",
+  "base": "https://ludisphere.fr",
+  "market": "EU"
+ },
+ {
+  "name": "Ludus Belli",
+  "base": "https://ludusbelli.com",
+  "market": "EU"
+ },
+ {
+  "name": "ManaTrust",
+  "base": "https://manatrust.com",
+  "market": "EU"
+ },
+ {
+  "name": "McGillicuddy's Toy Shop",
+  "base": "https://mcgillicuddystoyshop.com",
+  "market": "EU"
+ },
+ {
+  "name": "Mental Vault",
+  "base": "https://mentalvaultgames.com",
+  "market": "EU"
+ },
+ {
+  "name": "MoCards",
+  "base": "https://mocards.de",
+  "market": "EU"
+ },
+ {
+  "name": "Moon-Shadow Store",
+  "base": "https://moon-shadow.de",
+  "market": "EU"
+ },
+ {
+  "name": "Mulligan TCG Shop",
+  "base": "https://mulligantcg.com",
+  "market": "EU"
+ },
+ {
+  "name": "Spielewelt",
+  "base": "https://nerdbank.de",
+  "market": "EU"
+ },
+ {
+  "name": "NextGen TCG",
+  "base": "https://nextgen-tcg.de",
+  "market": "EU"
+ },
+ {
+  "name": "Ninpo Store",
+  "base": "https://ninpostore.com",
+  "market": "EU"
+ },
+ {
+  "name": "olli-baba sammelkarten",
+  "base": "https://olli-baba.de",
+  "market": "EU"
+ },
+ {
+  "name": "Boutique Carte One Piece (onepiece-cards.com)",
+  "base": "https://onepiece-cards.com",
+  "market": "EU"
+ },
+ {
+  "name": "Pocketcards.at",
+  "base": "https://pocketcards.at",
+  "market": "EU"
+ },
+ {
+  "name": "Pr\u00fcckis Cards",
+  "base": "https://pruckis.de",
+  "market": "EU"
+ },
+ {
+  "name": "ReCollectibles",
+  "base": "https://recollectibles.de",
+  "market": "EU"
+ },
+ {
+  "name": "Ronin il Covo dei Samurai",
+  "base": "https://ronintcg.it",
+  "market": "EU"
+ },
+ {
+  "name": "SephiGames",
+  "base": "https://sephigames.com",
+  "market": "EU"
+ },
+ {
+  "name": "Shopponi Store",
+  "base": "https://shopponistore.com",
+  "market": "EU"
+ },
+ {
+  "name": "s'Kartahus",
+  "base": "https://skartahus.at",
+  "market": "EU"
+ },
+ {
+  "name": "Speldorado",
+  "base": "https://speldorado.com",
+  "market": "EU"
+ },
+ {
+  "name": "SpellNexus",
+  "base": "https://spellnexus.com",
+  "market": "EU"
+ },
+ {
+  "name": "spiel-es.de",
+  "base": "https://spiel-es.de",
+  "market": "EU"
+ },
+ {
+  "name": "T-REX TCG",
+  "base": "https://t-rextcg.com",
+  "market": "EU"
+ },
+ {
+  "name": "TCG Garden",
+  "base": "https://tcg-garden.myshopify.com",
+  "market": "EU"
+ },
+ {
+  "name": "TCGFAMILY",
+  "base": "https://tcgfamily.nl",
+  "market": "EU"
+ },
+ {
+  "name": "House of Games",
+  "base": "https://thehouseofgames.eu",
+  "market": "EU"
+ },
+ {
+  "name": "Three Stones Games",
+  "base": "https://threestonesgames.com",
+  "market": "EU"
+ },
+ {
+  "name": "Tierra616",
+  "base": "https://tierra616.es",
+  "market": "EU"
+ },
+ {
+  "name": "Vault of Delights",
+  "base": "https://vaultofdelights.com",
+  "market": "EU"
+ },
+ {
+  "name": "Ventura Games",
+  "base": "https://venturacardgames.com",
+  "market": "EU"
+ }
+]

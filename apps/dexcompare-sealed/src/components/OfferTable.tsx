@@ -12,6 +12,7 @@ import { addressCount, shippingCell } from "@/lib/shipping";
 import { SHIP_UNKNOWN } from "@/lib/shipping-quote";
 import { offerIsStale, offerStock } from "@/lib/sealed-offers";
 import { OfferRowsWithEbay } from "./EbayStrip";
+import type { CaseLineData } from "@/lib/case-line";
 import { cheapestDelivered, rankRows } from "@/lib/shipping-rank";
 import { pctOf } from "@/lib/format";
 import { usd, type TcgplayerMatch } from "./Marketplaces";
@@ -60,6 +61,7 @@ export function OfferTable({
   pinned = null,
   medianCents = null,
   medianStores = 0,
+  caseLine = null,
 }: {
   offers: OfferView[];
   region: Region;
@@ -71,6 +73,8 @@ export function OfferTable({
   ebay?: { slug: string; query: string; floor: PriceFloor | null; packs: number | null } | null;
   /** The page's own explanations (shipping, TCGplayer, per pack, MSRP), first in "How these prices work". */
   notes?: string[];
+  /** cm1 (lib/case-line.ts): this box's case at TCGplayer, drawn under the paid rows for the test's "line" arm. */
+  caseLine?: CaseLineData | null;
   /** Whose buttons these are, for the affiliate sub-id and buy_click: the product page's table unless a page says otherwise (the pre-order page: "preorders"). */
   placement?: Placement;
   /** Rows pinned at the top of the card, above the ranked rows (the pre-order page's marketplace rows and its "Stores" label). */
@@ -123,7 +127,7 @@ export function OfferTable({
       <div className="card overflow-hidden">
         {top}
         {ebay ? (
-          <OfferRowsWithEbay rows={rows} tcg={tcg} amazon={amazon} region={region} slug={ebay.slug} query={ebay.query} floor={ebay.floor} packs={ebay.packs} allowBest={!preorder} preorder={preorder} />
+          <OfferRowsWithEbay rows={rows} tcg={tcg} amazon={amazon} region={region} slug={ebay.slug} query={ebay.query} floor={ebay.floor} packs={ebay.packs} allowBest={!preorder} preorder={preorder} caseLine={caseLine} />
         ) : (
           <StoreRows rows={rows} preorder={preorder} />
         )}

@@ -8,7 +8,7 @@ import { SoftInlineAds } from "@/components/InlineAds";
 import { SoftGutterAds } from "@/components/GutterAds";
 import { AD_HEAVY } from "@/lib/ad-heavy";
 import { FEATURE_MIN_USD_CENTS } from "@/lib/feature-floor";
-import { railTcgplayerTiles, tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
+import { boxFirstTiles, hotSingleTiles, railTcgplayerTiles, tcgplayerTiles, withSingles, type TcgplayerTile } from "@/lib/data";
 import { HomeRegionGrid } from "@/components/HomeRegionGrid";
 import { RegionChips } from "@/components/RegionChips";
 import { regionPicks } from "@/lib/picks";
@@ -21,6 +21,7 @@ import { ChristmasGifts } from "@/components/season/ChristmasGifts";
 import { FlagshipSisters } from "@/components/FlagshipSisters";
 import { Hero, riseAt, type Way } from "@/components/home/Hero";
 import { SoftWaysIn } from "@/components/home/SoftWaysIn";
+import { MsrpLink } from "@/components/home/MsrpLink";
 import { PopularPages } from "@/components/home/PopularPages";
 import { HubFaqSection, HubSummaryText } from "@/components/HubSummary";
 import { RegionsCompared } from "@/components/MarketReport";
@@ -68,9 +69,10 @@ const HERO_LINKS: Way[] = [
 
 export default async function Landing() {
   // The phone dock's TCGplayer tiles, as on the region pages (this page is force-dynamic: read per request, never at build).
+  // One tile in three a hot single card (owner, 2026-12-19; lib/ad-singles.ts).
   const [railTiles, gutterTiles] = await Promise.all([
-    tcgplayerTiles({ minCents: FEATURE_MIN_USD_CENTS }).catch((): TcgplayerTile[] => []),
-    railTcgplayerTiles().catch((): TcgplayerTile[] => []),
+    tcgplayerTiles({ minCents: FEATURE_MIN_USD_CENTS }).then((t) => withSingles(t, hotSingleTiles([]))).catch((): TcgplayerTile[] => []),
+    railTcgplayerTiles(30).then((t) => withSingles(boxFirstTiles(t, 20), hotSingleTiles(t))).catch((): TcgplayerTile[] => []),
   ]);
   // The default region's ten, from the public data files: the server HTML is already filled. A failed read renders the page without them.
   const picks = await regionPicks(X_DEFAULT_REGION).catch((e) => {
@@ -136,6 +138,8 @@ export default async function Landing() {
         {/* The region row, with flags (owner, 2026-11-02): picks in place, like the header's switcher. */}
         <RegionChips className="hero-regions rise mt-6 justify-center" style={riseAt(3)} />
         <SoftWaysIn formId="landing-search" links={HERO_LINKS} />
+        {/* In stock at MSRP (owner, 2026-12-19; lib/near-retail.ts): one line, US visitors only. */}
+        <MsrpLink />
       </Hero>
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/FlagshipSisters.tsx). */}
       <FlagshipSisters className="mt-4" />

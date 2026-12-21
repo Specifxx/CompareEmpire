@@ -14,7 +14,7 @@ import { GA4_ID, ga4BootScript, ga4ScriptSrc } from "@/lib/ga4";
 import { BOTTOM_NAV, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import { jsonLd, siteJsonLd } from "@/lib/seo";
 import { CHRISTMAS_FESTIVE_LAYER, SEASON_BOOT_SCRIPT } from "@/lib/season";
-import { THEME_BOOT_SCRIPT, THEME_COLOR } from "@/lib/theme";
+import { THEME_BOOT_SCRIPT, THEME_COLOR, TH1_IN } from "@/lib/theme";
 import { REGION_BOOT_SCRIPT } from "@/lib/regions";
 import "./globals.css";
 // The cart list's styles (components/cart): imported here, never from a component, so node tests can load them.
@@ -27,6 +27,8 @@ import { ReturnBeacon } from "@/components/ReturnBeacon";
 import { AiReferralTracker } from "@/components/AiReferralTracker";
 import { XpRoot, XpSeen } from "@/components/Xp";
 import { XP_BOOT_SCRIPT } from "@/lib/xp";
+import { BX_BOOT_SCRIPT } from "@/lib/bx-boot";
+import { BxTracker } from "@/components/BxTracker";
 import { InviteCapture } from "@/components/InviteCapture";
 import { EbayPopArm } from "@/components/EbayPopArm";
 import { TcgTakeover } from "@/components/TcgTakeover";
@@ -68,12 +70,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Seasonal theme (Halloween, 16–31 October): data-season on <html> from the visitor's own date, before first paint, so the
             CDN's one copy needs no cookie or header. lib/season.ts. */}
         <script dangerouslySetInnerHTML={{ __html: SEASON_BOOT_SCRIPT }} />
-        {/* Theme: dark unless this browser saved "light" (lib/theme.ts), applied before first paint; no cookie, so one CDN copy. */}
-        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         {/* The visitor's own region (owner, 2026-11-01): a person, never a crawler, on another region's page goes to theirs. lib/region-boot.ts. */}
         <script dangerouslySetInnerHTML={{ __html: REGION_BOOT_SCRIPT }} />
         {/* The test kit (lib/xp.ts): each live test's coin, and the CSS that draws the visitor's arm, before first paint. */}
         <script dangerouslySetInnerHTML={{ __html: XP_BOOT_SCRIPT }} />
+        {/* Theme: dark unless this browser saved "light", or th1 drew it light (lib/theme.ts), before first paint; no cookie, so one
+            CDN copy. After the kit's script, which marks data-xp-th1. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+        {/* Boxes and cases programme holdout (lib/bx-boot.ts): 80% on, 20% hold, from 22 Dec; `bx-only` blocks hide for the hold. */}
+        <script dangerouslySetInnerHTML={{ __html: BX_BOOT_SCRIPT }} />
         {/* Product photos: 96% are on Shopify's CDN, most of the rest on TCGplayer's.
             Warming those two connections is the cheapest LCP win there is. TCGplayer's is a full preconnect since 2026-11-22: a
             TCGplayer photo was the measured LCP element on every page Lighthouse read (/us, a product page, /us/sealed, /us/hot-100,
@@ -125,9 +130,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Vercel Speed Insights: real visitors' Core Web Vitals, per page (Speed Insights must be enabled on the project). */}
         <SpeedInsights />
         <ReturnBeacon />
+        <BxTracker />
         <AiReferralTracker />
         <XpRoot />
         <XpSeen id="wt1" deep />
+        {/* th1, the default theme: only browsers that met it with no saved theme (lib/theme.ts). */}
+        <XpSeen id="th1" deep gate={TH1_IN} />
         {/* Member invites (lib/invite.ts): keeps a ?ref= code and sends it once after sign-in. Renders nothing. */}
         <InviteCapture />
         {/* The eBay stand-out A/B (lib/ebay-pop.ts, 2026-11-19): sets <html data-ebaypop> in the browser. */}
