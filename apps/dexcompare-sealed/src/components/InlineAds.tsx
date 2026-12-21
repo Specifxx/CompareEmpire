@@ -247,6 +247,9 @@ export function phoneTcgTiles(tiles: TcgplayerTile[], region: Region, placement:
 // The top one is the compact strip (PhoneTopStrip), phones only (md:hidden), placement phone-tcg-top so its clicks read on their own; the
 // bottom one then shows only from md to the rails' width (max-md:hidden), so no width ever draws two.
 export const PHONE_TOP_H = 162;
+/** OFF for good (owner, 2026-12-21: "The top banner ad … adds nothing … we probably should just get rid of it completely"; a visitor's
+ *  phone showed a search bar and 21 things to tap before any product). Not moved: `at="top"` draws nothing, the bottom mount keeps md+. */
+export const PHONE_TOP_ON = false;
 const PHONE_TOP: Placement = "phone-tcg-top";
 
 function PhoneTcgAds({ region, tiles, className = "", at }: { region: Region; tiles: TcgplayerTile[]; className?: string; at?: AdSpot }) {
@@ -254,7 +257,7 @@ function PhoneTcgAds({ region, tiles, className = "", at }: { region: Region; ti
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   // Core update quiet mode (lib/core-quiet.ts): no top strip; the bottom mount covers phones again (the 2026-12-08 placement).
-  if (at === "top" && CORE_QUIET) return null;
+  if (at === "top" && (CORE_QUIET || !PHONE_TOP_ON)) return null;
   if (at === "top") return <PhoneTopStrip region={region} tiles={rail && rail.length >= 2 ? rail : tiles} mounted={mounted} className={className} />;
   if (at === "bottom" && !CORE_QUIET) className = `${className} max-md:hidden`;
   const items = phoneTcgTiles(rail && rail.length >= 2 ? rail : tiles, region);

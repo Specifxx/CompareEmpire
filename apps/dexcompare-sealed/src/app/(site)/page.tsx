@@ -4,7 +4,7 @@ import { RailTilesProvider } from "@/components/RailTiles";
 import { GiveawayHomeBanner } from "@/components/giveaway/GiveawayHomeBanner";
 import { Icon } from "@/components/Icon";
 import { SoftSideAds } from "@/components/SideAds";
-import { SoftInlineAds } from "@/components/InlineAds";
+import { PHONE_TOP_ON, SoftInlineAds } from "@/components/InlineAds";
 import { SoftGutterAds } from "@/components/GutterAds";
 import { AD_HEAVY } from "@/lib/ad-heavy";
 import { FEATURE_MIN_USD_CENTS } from "@/lib/feature-floor";
@@ -108,7 +108,7 @@ export default async function Landing() {
           no stat chips, no product. The Christmas gift guide is its one small line, in season. */}
       {/* Phones only: the compact TCGplayer strip at the very top, above the hero (owner, 2026-12-10: "It needs to be at the top"; under
           the hero it sat 650px down, behind the bottom menu). */}
-      {!CORE_QUIET && (
+      {PHONE_TOP_ON && !CORE_QUIET && (
         <div className="page mt-3 md:hidden">
           <RailTilesProvider tiles={gutterTiles}>
             <SoftInlineAds tiles={railTiles} at="top" />
@@ -116,7 +116,9 @@ export default async function Landing() {
         </div>
       )}
       <Hero>
-        <ChristmasGifts />
+        <div className="max-md:hidden">
+          <ChristmasGifts />
+        </div>
         <h1 className="hero-h1 rise-solid">
           Pokémon sealed, in stock, <span className="text-brand">cheapest first.</span>
         </h1>
@@ -134,15 +136,19 @@ export default async function Landing() {
           </form>
         </div>
         {/* Penny suggests a first search (owner, 2026-11-27: "a little mascot saying, hey, search this term here"). */}
-        <MascotGuide examples={["Prismatic Evolutions", "Destined Rivals", "Elite Trainer Box"]} submit compact />
-        {/* The region row, with flags (owner, 2026-11-02): picks in place, like the header's switcher. */}
-        <RegionChips className="hero-regions rise mt-6 justify-center" style={riseAt(3)} />
+        {/* The region row, with flags (owner, 2026-11-02): picks in place, like the header's switcher. Phones get the title, the search
+            and the ways in only (owner, 2026-12-21: "a search bar and 21 things I could click" before any product): Penny and the flags
+            are md and up; the header keeps the region switcher. */}
+        <div className="max-md:hidden">
+          <MascotGuide examples={["Prismatic Evolutions", "Destined Rivals", "Elite Trainer Box"]} submit compact />
+          <RegionChips className="hero-regions rise mt-6 justify-center" style={riseAt(3)} />
+        </div>
         <SoftWaysIn formId="landing-search" links={HERO_LINKS} />
         {/* In stock at MSRP (owner, 2026-12-19; lib/near-retail.ts): one line, US visitors only. */}
         <MsrpLink />
       </Hero>
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/FlagshipSisters.tsx). */}
-      <FlagshipSisters className="mt-4" />
+      <FlagshipSisters className="mt-4 max-md:hidden" />
       {/* The giveaway, while it is open (owner, 2026-11-22: "feature it on our homepage"). */}
       <div className="home-give page">
         <SignInSlides surface="home" variant="banner" fallback={<GiveawayHomeBanner />} />
