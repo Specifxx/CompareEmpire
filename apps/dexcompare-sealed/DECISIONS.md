@@ -3168,3 +3168,28 @@ the Product markup were clean. The faults were all links to pages that 404:
 Not changed, on purpose: no title, URL or template change during the core-update freeze (to 25 Dec). The region home and
 `/compare-pokemon-card-prices` share one title in every region; that and the other findings are in the audit report
 (`/mnt/project-files/seo/dex-technical-audit-2026-12-21/`).
+## 2026-12-21: Launch fortnight: a launch alert and launch board on the pre-order page (owner)
+
+Owner, 21 Dec: "Yes let's do that" (launch fortnight: Flowing Fists on 6 Feb, with Rift Legacy, Gundam GD07, MTG Nauctis and Lorcana
+Inkdark). The pre-order page (`/[region]/preorders/[set]`) gets `LaunchAlert`: pick the Elite Trainer Box or the Booster Box and leave
+an email on RiftCompare's shared alert service (site key `dex`). The watched item is `launch:<code>:<etb|box>` (`lib/launch.ts`),
+which `/alert-feed.json` publishes ONLY from the street date for 45 days (cheapest price among stores with stock, per region), so a
+pre-order can never fire it. In the US, where `lib/rrp.ts` holds TPCi's MSRP, the alert is a price alert at that MSRP ("in stock at or
+under MSRP"); elsewhere it is a first-in-stock watch and the form says no MSRP is published there. Never an invented MSRP. Inside the
+same window `LaunchBoard` shows each product's stores in stock, sold out, the cheapest and its gap to MSRP; marketplaces are never
+counted as stores. Counting: the shared alert service's own signup counts, event `launch_alert_submit`. `tests/launch.test.ts`.
+
+## 2026-12-21: Losing A/B arms cut early (owner, 2026-12-20)
+
+Owner, 20 Dec: "if they're significantly underperforming, we need to cut them early ... the one that fucked everything up is not
+the answer." Under the cut rule (a variant 20%+ under the control on paid or buy clicks at p < 0.01, TCGEmpire experiments.ts
+`harmOf`), two tests end now and everyone gets the control: wt1, the winter look (buy clicks per visitor 48% lower pooled, 64% on
+Dex, a second page 37% lower) and tt1, the "or TCGplayer $…" tile line (buy clicks 49% lower, paid 38% lower; Dex and MTG only).
+Their `end` in `lib/xp.ts` is 2026-12-21T02:00Z; past it no boot draws an arm.
+
+## 2026-12-18: Address-bar search (OpenSearch)
+
+Bill asked how to get people to check us instead of Google. `/opensearch.xml` (lib/opensearch.ts, one static file) and a
+`<link rel="search">` in the root layout let Chrome, Edge and Firefox add the site as a search engine (type the address,
+press Tab, search). The template is the page the site's own search box opens, tagged `utm_source=browser-search` so these
+searches are counted (Vercel query params). No suggestions endpoint: it would be a function per keystroke.
