@@ -3157,3 +3157,11 @@ pre-order can never fire it. In the US, where `lib/rrp.ts` holds TPCi's MSRP, th
 under MSRP"); elsewhere it is a first-in-stock watch and the form says no MSRP is published there. Never an invented MSRP. Inside the
 same window `LaunchBoard` shows each product's stores in stock, sold out, the cheapest and its gap to MSRP; marketplaces are never
 counted as stores. Counting: the shared alert service's own signup counts, event `launch_alert_submit`. `tests/launch.test.ts`.
+
+## 2026-12-21: Losing A/B arms cut early (owner, 2026-12-20)
+
+Owner, 20 Dec: "if they're significantly underperforming, we need to cut them early ... the one that fucked everything up is not
+the answer." Under the cut rule (a variant 20%+ under the control on paid or buy clicks at p < 0.01, TCGEmpire experiments.ts
+`harmOf`), two tests end now and everyone gets the control: wt1, the winter look (buy clicks per visitor 48% lower pooled, 64% on
+Dex, a second page 37% lower) and tt1, the "or TCGplayer $…" tile line (buy clicks 49% lower, paid 38% lower; Dex and MTG only).
+Their `end` in `lib/xp.ts` is 2026-12-21T02:00Z; past it no boot draws an arm.
