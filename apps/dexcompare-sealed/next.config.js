@@ -40,7 +40,7 @@ const securityHeaders = [
 // cache tag (src/lib/public-data/live.ts, 2026-12-03). Safe because no page reads a cookie, a header or
 // the session: one copy is right for every visitor (tests/cache-ttl.test.ts walks them).
 const CDN_CACHE = "public, s-maxage=86400, stale-while-revalidate=86400";
-const CDN_PAGES = ["/", "/:region(au|us|uk|ca|nz|eu|sg)", "/:region(au|us|uk|ca|nz|eu|sg)/:path*", "/guides/:slug", "/forum", "/forum/:path*", "/widgets", "/widgets/:path*"];
+const CDN_PAGES = ["/", "/:region(au|us|uk|ca|nz|eu|sg)", "/:region(au|us|uk|ca|nz|eu|sg)/:path*", "/guides/:slug", "/forum", "/forum/:path*", "/widgets", "/widgets/:path*", "/push-feed.json"];
 
 const nextConfig = {
   reactStrictMode: true,

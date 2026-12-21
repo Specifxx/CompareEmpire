@@ -7,6 +7,7 @@ import { cardSelect, productPage, toCard, type ProductCardData } from "@/lib/dat
 import { prisma } from "@/lib/db";
 import { rankCards } from "@/lib/home-demand";
 import { msrpOf, NEAR_RETAIL_PLACEMENT, NEAR_RETAIL_TYPES, nearRetailCeiling, pickNearRetail, pickWatch, type NearRetailGroup } from "@/lib/near-retail";
+import { openPreorderGuides } from "@/lib/preorder-guides";
 import { isPreorderSet } from "@/lib/release";
 import { usMsrpForCard } from "@/lib/rrp";
 import { headlineOffer } from "@/lib/sealed-offers";
@@ -73,4 +74,30 @@ export async function nearRetailData(now: number = Date.now()): Promise<NearReta
     return { card: card as ProductCardData & { id: string }, msrpCents: m, ceilingCents: nearRetailCeiling(m) };
   });
   return { groups, total: groups.reduce((n, g) => n + g.rows.length, 0), watch };
+}
+
+// ---- Web push (owner, 2026-12-21; DECISIONS.md "Web push alerts") ----
+// The feed RiftCompare's push sender reads (src/app/push-feed.json/route.ts): the products near retail right now and the sets with open
+// US pre-orders, by stable id. One capped stat read, no product reads, no cookie; held by the CDN and purged by every import like the page.
+export interface PushFeed {
+  v: 1;
+  site: "dex";
+  generatedAt: string;
+  /** Near-retail US products: id (slug), name, path, today's cheapest price and MSRP in cents. */
+  msrp: { id: string; n: string; u: string; p: number; m: number }[];
+  /** Sets with open US pre-orders: id (set code), name, path, release date. */
+  preorders: { id: string; n: string; u: string; d: string }[];
+}
+
+export async function pushFeedData(now: number = Date.now()): Promise<PushFeed> {
+  const stats = MSRP_SETS.length
+    ? await prisma.productStat.findMany({ where: { market: "US", product: { setCode: { in: MSRP_SETS }, productType: { in: NEAR_RETAIL_TYPES } } }, take: READ_CAP, select: cardSelect })
+    : [];
+  const msrp = pickNearRetail(stats.map(toCard))
+    .flatMap((g) => g.items)
+    .slice(0, 60)
+    .map((c) => ({ id: c.slug, n: c.name, u: `/us/p/${c.slug}`, p: c.lowestPriceCents!, m: msrpOf(c)! }));
+  const today = new Date(now).toISOString().slice(0, 10);
+  const preorders = openPreorderGuides(today, "us").map(({ set }) => ({ id: set.code, n: set.name, u: `/us/preorders/${set.slug}`, d: set.releaseDate }));
+  return { v: 1, site: "dex", generatedAt: new Date(now).toISOString(), msrp, preorders };
 }

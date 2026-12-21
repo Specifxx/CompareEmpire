@@ -1,6 +1,7 @@
 import { WeeklyDropsBox } from "@/components/WeeklyDropsBox";
 import { weeklyBoxLive } from "@/lib/weekly-box";
 import { ALERT_SITE_KEY } from "@/lib/alert-feed";
+import { WebPushButton } from "@/components/WebPushButton";
 import { PriceAlertForm } from "@/components/PriceAlertForm";
 import { setAlertLabel, setAlertPick } from "@/lib/set-alert";
 import Link from "next/link";
@@ -214,6 +215,12 @@ export default async function PreorderPage({ params }: Params) {
       )}
 
       {pre && <SummaryStrip r={r} s={summary} reach={reachText} />}
+
+      {r.region === "us" && pre && (
+        <div className="mt-5">
+          <WebPushButton topic="preorders" />
+        </div>
+      )}
 
       {watch && watchId && (
         // A button in the server HTML; the form opens in place on a tap, never by itself (as on the set and product pages).

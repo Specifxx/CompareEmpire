@@ -5,6 +5,7 @@ import { cache } from "react";
 import { Ago } from "@/components/Ago";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { NearRetailAlert } from "@/components/NearRetailAlert";
+import { WebPushButton } from "@/components/WebPushButton";
 import { OutboundLink } from "@/components/OutboundLink";
 import { Empty, Section } from "@/components/Section";
 import { StockPill } from "@/components/StockPill";
@@ -92,6 +93,10 @@ export default async function InStockAtMsrpPage({ params }: { params: { region: 
             </li>
           )}
         </ul>
+      </div>
+
+      <div className="mt-4 max-w-3xl">
+        <WebPushButton topic="msrp" />
       </div>
 
       {groups.map(({ group, rows }) =>

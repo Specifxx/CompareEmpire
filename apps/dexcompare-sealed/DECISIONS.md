@@ -3135,3 +3135,14 @@ The first is `will-30th-celebration-etb-triple`: every Scarlet & Violet and Mega
 is about US$120 by December 2028 (range US$90 to US$141), against US$98.95 today. The numbers are fixed in the module (`COHORT`,
 `ETB_WEEKS`, `ANCHORS`) as a dated record; the live block shows today's prices. The charts are plain server-drawn SVG (no script).
 Offered in every region, indexed in the US only (`indexRegions`), where its numbers are. Revisit the numbers about every three months.
+
+## 2026-12-21: Web push on the MSRP and pre-order pages (a two-week trial)
+
+Bill, 21 Dec: a no-account "notify me" button with browser push, only here, calm and opt-in. This site stores nothing: `WebPushButton`
+(`lib/web-push.ts`) asks the browser for permission only on a click, registers `/sw.js` and posts the subscription to RiftCompare's shared
+service (`/api/sister-push`, TCGEmpire DECISIONS.md 2026-12-21), which keeps it and sends from a GitHub Actions job twice a day. The
+sender reads `/push-feed.json` (`pushFeedData`: near-retail US products and open US pre-order sets; force-dynamic, held by the CDN,
+purged by each import). Topics `msrp` (on `/us/in-stock-at-msrp`) and `preorders` (on US pre-order pages); no Premium-hidden thing is
+pushed. The button draws only when `NEXT_PUBLIC_VAPID_PUBLIC_KEY` is set, the browser supports push and before 18 Jan 2027; the same button
+turns it off. Counting: `push_optin` / `push_optout` {topic}; notification links carry `utm_source=push&utm_campaign=push-msrp|push-preorders`,
+so the existing SiteAnalytics page views and `campaign_buy` events count the visits and buy clicks. Privacy page updated.
