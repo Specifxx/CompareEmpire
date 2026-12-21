@@ -52,7 +52,7 @@ test("on phones the strip is on the first screen: compact, phones only, its own 
   assert.match(s, /if \(at === "bottom" && !CORE_QUIET\) className = `\$\{className\} max-md:hidden`/); // core-quiet (2026-12-11): phones get the lower block while the top strip is off
   assert.match(read("src/lib/affiliate.ts"), /"phone-tcg-top"/);
   // Core update quiet mode: the two home pages drop the strip's wrapper too, so no empty 12px box sits above the hero (review, 2026-12-11).
-  for (const f of ["src/app/[region]/page.tsx", "src/app/(site)/page.tsx"]) assert.match(read(f), /\{!CORE_QUIET && \(\s*<div className="page mt-3 md:hidden">/, `${f}: no wrapper in quiet mode`);
+  for (const f of ["src/app/[region]/page.tsx", "src/app/(site)/page.tsx"]) assert.match(read(f), /\{PHONE_TOP_ON && !CORE_QUIET && \(\s*<div className="page mt-3 md:hidden">/, `${f}: no wrapper in quiet mode`);
   for (const f of ["src/app/[region]/page.tsx", "src/app/[region]/p/[slug]/page.tsx", "src/app/[region]/sets/[set]/page.tsx", "src/app/(site)/page.tsx", "src/app/[region]/sealed/Browse.tsx"])
     assert.match(read(f), /at="top"/, `${f} has the phone's top strip`);
 });
@@ -72,4 +72,9 @@ test("the product page's phone strip sits under the price table, not above the t
   assert.ok(strip > page.indexOf('<Section id="prices"'), "below the price table");
   assert.ok(strip < page.indexOf('id="history"'), "above the price history");
   assert.equal(page.split('at="top"').length - 1, 1, "once");
+});
+
+test("the top banner ad is gone for good (owner, 2026-12-21)", async () => {
+  const { PHONE_TOP_ON } = await import("../src/components/InlineAds");
+  assert.equal(PHONE_TOP_ON, false);
 });
