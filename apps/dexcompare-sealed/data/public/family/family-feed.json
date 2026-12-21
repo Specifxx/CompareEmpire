@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-21T19:07:23.641Z",
+ "generatedAt": "2026-12-21T22:59:17.644Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -58,20 +58,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "AU",
-   "title": "30th Celebration Sylveon/Greninja ex Box (Random)",
-   "url": "https://dexcompare.io/au/p/30th-celebration-sylveon-greninja-ex-box-random",
-   "cents": 7499,
-   "currency": "AUD",
-   "store": "Irresistible Force",
-   "image": "https://cdn.shopify.com/s/files/1/0660/4603/4152/files/704155.jpg?v=1783262993",
-   "refCents": 11495,
-   "refLabel": "median store price",
-   "savingPct": 35
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
    "title": "Snow Hazard Japanese Booster Pack (SV2P)",
    "url": "https://dexcompare.io/au/p/snow-hazard-sv2p-japanese-booster-pack",
    "cents": 399,
@@ -107,6 +93,20 @@
    "store": "Hightide Tabletop Gaming",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/636736_in_1000x1000.jpg",
    "refCents": 1500,
+   "refLabel": "median store price",
+   "savingPct": 33
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
+   "title": "Pokemon Day 2026 Collection",
+   "url": "https://dexcompare.io/au/p/pokemon-day-2026-collection",
+   "cents": 8000,
+   "currency": "AUD",
+   "store": "Troll Aus Melbourne",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/668590_in_1000x1000.jpg",
+   "refCents": 11998,
    "refLabel": "median store price",
    "savingPct": 33
   },
