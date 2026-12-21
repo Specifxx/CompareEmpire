@@ -66,6 +66,7 @@ import * as upcDayNight from "./30th-celebration-ultra-premium-collection-day-vs
 import * as upcCompared from "./pokemon-ultra-premium-collections-compared";
 import * as chaosRisingBox from "./chaos-rising-booster-box-price";
 import * as perfectOrderBox from "./perfect-order-booster-box-price";
+import * as cel30Triple from "./will-30th-celebration-etb-triple";
 
 export const GUIDE_MODULES: Record<GuideSlug, GuideModule> = {
   "how-many-packs-in-pokemon-products": howManyPacks,
@@ -132,4 +133,5 @@ export const GUIDE_MODULES: Record<GuideSlug, GuideModule> = {
   "pokemon-legendary-stadium-cards": g_pokemon_legendary_stadium_cards,
   "every-mega-evolution-pokemon-ex": g_every_mega_evolution_pokemon_ex,
   "jensen-huang-nvidia-pokemon-card-prices": jensenHuang,
+  "will-30th-celebration-etb-triple": cel30Triple,
 };

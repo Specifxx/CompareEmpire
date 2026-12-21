@@ -1,6 +1,6 @@
 import { SponsorAds } from "@/components/advertise/SponsorAds";
 import { LayoutInlineAds } from "@/components/InlineAds";
-import { boxFirstTiles, listedSetCodes, railTcgplayerTiles, tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
+import { boxFirstTiles, hotSingleTiles, listedSetCodes, railTcgplayerTiles, tcgplayerTiles, withSingles, type TcgplayerTile } from "@/lib/data";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { HolidayStrip } from "@/components/HolidayStrip";
@@ -32,11 +32,15 @@ export default async function RegionLayout({ children, params }: { children: Rea
   // The pre-footer TCGplayer strip's products: read at request time (pages are force-dynamic), never at build; a failure shows none.
   // The sets with a product here, so the menus and footer never link a set page that would 404 (lib/release.ts menuSets); a
   // failed read links every set, as before.
-  const [tcg, rail, listed] = await Promise.all([
+  const [sealedStrip, pool, listed] = await Promise.all([
     tcgplayerTiles().catch((): TcgplayerTile[] => []),
-    railTcgplayerTiles(30).then((t) => boxFirstTiles(t, 20)).catch((): TcgplayerTile[] => []),
+    railTcgplayerTiles(30).catch((): TcgplayerTile[] => []),
     listedSetCodes(r.market).catch(() => null),
   ]);
+  // One tile in three is a hot single card (owner, 2026-12-19; lib/ad-singles.ts): the chase cards of the sets people view most.
+  const singles = hotSingleTiles(pool);
+  const rail = withSingles(boxFirstTiles(pool, 20), singles);
+  const tcg = withSingles(sealedStrip, singles);
   return (
     <>
       <Header region={r.region} listed={listed} />

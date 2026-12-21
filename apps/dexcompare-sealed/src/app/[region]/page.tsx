@@ -21,9 +21,10 @@ import { Hero, HeroPill, riseAt, WaysIn, type Way } from "@/components/home/Hero
 import { FlagshipSisters } from "@/components/FlagshipSisters";
 import { RegionChips } from "@/components/RegionChips";
 import { Empty, Section, type EmptyAction } from "@/components/Section";
+import { NEAR_RETAIL_PATH } from "@/lib/near-retail";
 import { Tabs, type Tab } from "@/components/Tabs";
 import { Fold, Folds } from "@/components/Fold";
-import { homeRails, regionOverview, tcgplayerTiles, type ProductCardData } from "@/lib/data";
+import { homeRails, hotSingleTiles, regionOverview, tcgplayerTiles, withSingles, type ProductCardData } from "@/lib/data";
 import { InlineAds } from "@/components/InlineAds";
 import { dealsCopy, dealsInMarket, fitTitle, homeCopy, nearestRegion } from "@/lib/deals";
 import { cardOpen } from "@/lib/compact";
@@ -47,6 +48,9 @@ import { SetIndex } from "@/components/SetIndex";
 import { setCountsGrouped, typeLabelsInMarket } from "@/lib/hub-data";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FeaturedAds } from "@/components/FeaturedAds";
+import { HomeGuides } from "@/components/home/HomeGuides";
+import { homeGuides } from "@/content/guides/home";
+import { guideThumbs } from "@/content/guides/thumbs";
 import { MascotGuide } from "@/components/MascotGuide";
 import { MoversBox } from "@/components/MoversBox";
 import { todaysMoversData } from "@/lib/stock-data";
@@ -92,14 +96,17 @@ export async function generateMetadata({ params }: { params: { region: string } 
  */
 export default async function RegionHome({ params }: { params: { region: string } }) {
   const r = regionOrNotFound(params.region);
-  const [{ boxes, etbs, packs, bundles, upcs, preorders, latestSets: bySet }, overview, allDeals, report, setCounts, listedTypes, tcgTiles, movers] = await Promise.all([
+  // The guides shelf (2026-12-20): four guides and one scoped read for their product photos (thumbs.ts).
+  const guides = homeGuides(r.region);
+  const [{ boxes, etbs, packs, bundles, upcs, preorders, latestSets: bySet }, overview, allDeals, report, setCounts, listedTypes, tcgTiles, guidePhotos, movers] = await Promise.all([
     homeRails(r.market),
     getOverview(r.market),
     dealsInMarket(r.market, { take: 24 }),
     loadMarketReport(r.market),
     setCountsGrouped(r.market),
     typeLabelsInMarket(r.market),
-    tcgplayerTiles({ take: 12, minCents: FEATURE_MIN_USD_CENTS }).catch(() => []),
+    tcgplayerTiles({ take: 12, minCents: FEATURE_MIN_USD_CENTS }).then((t) => withSingles(t, hotSingleTiles([]))).catch(() => []),
+    guideThumbs(r, guides, new Date().toISOString().slice(0, 10)),
     // Today's biggest movers (owner, 2026-12-19; lib/winners.ts): from the price-history file, never a reason to fail the page.
     todaysMoversData(r.market).catch(() => null),
   ]);
@@ -355,7 +362,8 @@ export default async function RegionHome({ params }: { params: { region: string 
             <Empty actions={[{ href: `/${other.region}`, label: `DexCompare ${other.name}` }]}>We&rsquo;re still reading {r.adjective} stores for the first time. Check back shortly.</Empty>
           </div>
         ) : (
-          <Section title="In stock today" className="home-shelf reveal mt-8 sm:mt-12">
+          // US: the shelf's link goes to what is in stock at MSRP (lib/near-retail.ts, owner 2026-12-19).
+          <Section title="In stock today" {...(r.region === "us" ? { href: NEAR_RETAIL_PATH, linkLabel: "In stock at MSRP" } : {})} className="home-shelf reveal mt-8 sm:mt-12">
             <Tabs tabs={shelf} label={`In stock in ${r.inName} today`} />
           </Section>
         )}
@@ -363,11 +371,15 @@ export default async function RegionHome({ params }: { params: { region: string 
         {/* The ads sit under the in-stock shelf, never above the page's own content (2026-11-19, core-update quality pass). */}
         <InlineAds region={r.region} tiles={tcgTiles} className="mt-10" at="bottom" />
 
-        {/* Today's biggest movers, three up and three down, and the way to this week's winners & losers (owner, 2026-12-19: the
-            MTGStocks habit loop; components/MoversBox.tsx). Under the shelf and its ad block, so the products still lead. */}
-        {movers && <MoversBox data={movers} r={r} className="reveal mt-16 sm:mt-24" />}
         {/* Paid featured listings (lib/featured-ads.ts): drawn in the browser from RiftCompare's feed, nothing when there are none. */}
         <FeaturedAds region={r.market} className="mt-2" />
+
+        {/* Guides and price analysis, the second block (owner, 2026-12-20: guides "very easily accessible" on the home page). */}
+        <HomeGuides r={r} guides={guides} thumbs={guidePhotos} />
+
+        {/* Today's biggest movers, three up and three down, and the way to this week's winners & losers (owner, 2026-12-19: the
+            MTGStocks habit loop; components/MoversBox.tsx). After the products and the guides. */}
+        {movers && <MoversBox data={movers} r={r} className="reveal mt-16 sm:mt-24" />}
 
         {latestSets.length > 0 && (
           <Section title="Latest sets" href={`/${r.region}/sets`} linkLabel="All sets" className="reveal mt-16 sm:mt-24">

@@ -35,6 +35,8 @@ export function navGroups(region: Region, today: string = new Date().toISOString
         type("booster-packs", "Booster packs"),
         s("japanese", "Japanese boxes"),
         s("pokemon", "Shop by Pokémon"),
+        // Single cards (owner, 2026-12-19: singles back): the newest sets' chase cards, on paid links (no card pages of our own).
+        { href: `/${region}/chase-cards`, label: "Chase cards (singles)" },
         s("sealed", "All sealed"),
         s("merch", "Merch, games & LEGO"),
       ],

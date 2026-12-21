@@ -3061,6 +3061,102 @@ websites ... make sure like it's pretty beautiful."
   (Rift, own coin `pb1-arm`, event `rift_pb1`). Bubble events: `bubble` {k: shown|open|close|click|dismiss|empty, v}.
 - **Ship rule.** Bubble wins if paid clicks per exposed visitor hold or rise and buy, deep and back do not fall: then the bubble
   replaces the pop-up on phones. Otherwise the pop-up stays and the bubble is removed.
+## 2026-12-19: In stock at MSRP (owner)
+
+Owner, 19 Dec (growth ventures card, picked "Pokemon push + Warhammer relaunch"): a US "buyable today at or near retail" page with
+restock email alerts and a weekly Reddit post from it. `/us/in-stock-at-msrp` (`src/app/[region]/in-stock-at-msrp/page.tsx`).
+
+- **What counts.** A product rrp.ts prices (Scarlet & Violet and Mega Evolution boxes, ETBs, PC ETBs, bundles, Build & Battle boxes,
+  packs) that is open today at no more than 10% over MSRP (`NEAR_RETAIL_MAX_OVER`, `lib/near-retail.ts`), with 2+ independent
+  stores in stock or TCGplayer (one shop's lone listing under MSRP is too often a misread title), at least half MSRP and its type's
+  floor, and never a booster box of a `noBoosterBox` set. TCGplayer counts: it is buyable and pays. On day one: 15 products (7 boxes
+  and ETBs, 7 bundles and Build & Battle boxes, 1 pack). Most current ETBs sit at $59.99 (20% over), so they are on the alert list.
+- **The list.** One capped read of the US ProductStat rows (`lib/near-retail-data.ts`), then up to 40 product reads for each row's
+  cheapest open offer, drawn as "Buy at <store> · $X" through /go with placement `near-retail` (the drawing page's direct-button
+  pattern). Rendered per request, held by the CDN and purged by every import, so it follows each import. US only (MSRP is TPCi's US
+  list price): every other region 404s, no alternates. No Amazon on the page.
+- **The alerts.** "Not near retail yet": the boxes, ETBs and bundles 2+ stores list that are not near retail, most likely to earn
+  first (`rankCards`), each with `NearRetailAlert`: ONE price alert on RiftCompare's shared service at the near-retail ceiling,
+  sent with `restock: true` (lib/follow.ts), so it fires at that price or when it is back after selling out. No service change.
+- **Links.** The landing hero's one line (`MsrpLink`, US visitors only), "Popular right now", the US home's "In stock today" shelf
+  link, every US sold-out product page (`data-near-retail`), the sitemap.
+- **Measured by.** Buy clickers with placement `near-retail` (empire report, dex-us-near-retail), and alert sign-ups: events
+  `near_retail_alert` {product} and `alert_created` {from: "near-retail"}. Target (estimate): +300-600 buy clickers a week by mid Feb
+  with the weekly Reddit post. `tests/near-retail.test.ts`.
+
+## 2026-12-19: Singles back: PSA 10 copies on every chase table, and a hottest-cards page (owner)
+
+Owner, 19 Dec: "If CCG individual cards is number 1 in search on eBay shouldn't we put some focus on those? Especially for Pokemon
+… bring back some of the singles features". The 2026-12-07 verdict (no card pages of our own) stands: a second copy of TCGplayer's
+card prices on a young host is the network duplicate the November update punished, and the December update is still pending. What
+changes is how hard the singles we already show work for eBay, where the money in singles is: the network's biggest eBay
+commissions in the 30 days to 18 Dec were slabs and high-value singles bought after a visit (Gaea's Cradle CGC 9 A$69, a Lorcana promo
+A$77), while a tagged box order earns about A$3.
+
+- **"PSA 10 (Ad)" on every chase table** (set pages, product pages, the merch hub): for a card worth US$20 or more, the card's tagged
+  eBay search with "PSA 10" (`ebayGradedCardUrl`); on eBay US it is held to CCG Individual Cards (183454) with eBay's own Graded = Yes
+  filter, elsewhere the search alone (other eBay sites number their categories differently). Placements `set-chase-graded`,
+  `product-chase-graded`, `merch-chase-graded`. We claim no graded price.
+- **`/[region]/chase-cards`, "The Pokémon cards worth pulling right now"**: the chase cards of the six newest RELEASED sets with three
+  or more fresh cards (`hotCardSets`), newest first (hype first: the newest sets are what people open), each row with TCGplayer, eBay
+  and PSA 10 links (`hot-cards-*`). Linked from the phone menu ("Chase cards (singles)") and the Deals mega menu's "Singles" column.
+  **noindex,follow** on every region until the core update settles: putting it in front of Google is the owner's call then.
+- Not changed: no card page, no sitemap entry, the old `/card/*` URLs stay 410.
+
+Read on 2 Jan 2027: clicks on the `*-chase-graded` and `hot-cards-*` placements and `/chase-cards` visits (Vercel), and EPN sales
+on `dex-*-*-chase-graded` / `hot-cards-*` custom ids.
+
+## 2026-12-19: Singles back in the TCGplayer ads, one tile in three (owner)
+
+Owner, 19 Dec: "we need some popular single cards in the ad listings for dex/mtgcompare. It should be a 1:2 split between
+singles:sealed on the ads." This replaces the sealed-only rule of 2026-12-08 for every TCGplayer ad that lists products: the side
+rails, the phone top strip and phone strip, the heavy banners and pop-up, the takeover, the deals bubble, the dock and the in-page
+strips. `lib/ad-singles.ts` (the same file as MTG Compare's) deals the cards in at positions 2, 5, 8 …, so any three tiles hold two
+sealed products and one card and the lead tile stays the most popular sealed product. The cards are the chase cards
+(data/cards/chase.json) of the RELEASED sets whose sealed product is most viewed, round-robin across those sets, US$10-500 at
+TCGplayer's market price, one printing per name, each linking to its TCGplayer product page through Impact; never a presale price.
+A set page puts its own cards first; the boxes-first pin and the takeover's per-visitor ranking reorder each kind on its own, then
+the split is dealt again. Every card tile reads under the "-single" twin of its surface's placement (`gutter-tcg-single`,
+`tcg-takeover-single` …), so card earnings stay attributable. Still no card pages and nothing new in the sitemap (2026-11-30 stands).
+The eBay strips stay sealed: the eBay feeds hold no single-card listings. Tests: `tests/ad-singles.test.ts`.
+
+## 2026-12-20: Analysis guides may carry a labelled estimate (owner)
+
+Owner, 20 Dec: blogs and guides are "our biggest lever to get visitors" and must be "insightful … some very unique ideas. Like, for
+example, our prediction, the Pokemon 30th edition is going to be worth 3 times the amount in 2 years, with a graphical analysis".
+The guides registry's old line "no forecast" gives way for analysis guides only: a guide may state OUR estimate of a future price when
+(1) it is labelled as our estimate, not a promise, (2) the method and the data behind it are on the page, from our own price records
+and sourced list prices, (3) a table carries the same numbers as each chart, and (4) it never says buy, keep or sell. Every other copy
+rule stands (BANNED_COPY, and no pull rates, EV or the word "invest" anywhere in a guide).
+
+The first is `will-30th-celebration-etb-triple`: every Scarlet & Violet and Mega Evolution ETB's cheapest US store price on 19 Dec
+2026 as a multiple of its US$49.99 shelf price, against its age. The nine ETBs 1.4 to 2.6 years old sit between 1.8x and 2.83x
+(median 2.4x), none at 3x; the four at 3x or more are 2.9 to 3.5 years old. Applied to the 30th Celebration at about 2.26 years, that
+is about US$120 by December 2028 (range US$90 to US$141), against US$98.95 today. The numbers are fixed in the module (`COHORT`,
+`ETB_WEEKS`, `ANCHORS`) as a dated record; the live block shows today's prices. The charts are plain server-drawn SVG (no script).
+Offered in every region, indexed in the US only (`indexRegions`), where its numbers are. Revisit the numbers about every three months.
+
+## 2026-12-21: Web push on the MSRP and pre-order pages (a two-week trial)
+
+Bill, 21 Dec: a no-account "notify me" button with browser push, only here, calm and opt-in. This site stores nothing: `WebPushButton`
+(`lib/web-push.ts`) asks the browser for permission only on a click, registers `/sw.js` and posts the subscription to RiftCompare's shared
+service (`/api/sister-push`, TCGEmpire DECISIONS.md 2026-12-21), which keeps it and sends from a GitHub Actions job twice a day. The
+sender reads `/push-feed.json` (`pushFeedData`: near-retail US products and open US pre-order sets; force-dynamic, held by the CDN,
+purged by each import). Topics `msrp` (on `/us/in-stock-at-msrp`) and `preorders` (on US pre-order pages); no Premium-hidden thing is
+pushed. The button draws only when `NEXT_PUBLIC_VAPID_PUBLIC_KEY` is set, the browser supports push and before 18 Jan 2027; the same button
+turns it off. Counting: `push_optin` / `push_optout` {topic}; notification links carry `utm_source=push&utm_campaign=push-msrp|push-preorders`,
+so the existing SiteAnalytics page views and `campaign_buy` events count the visits and buy clicks. Privacy page updated.
+
+## 2026-12-21: Launch fortnight: a launch alert and launch board on the pre-order page (owner)
+
+Owner, 21 Dec: "Yes let's do that" (launch fortnight: Flowing Fists on 6 Feb, with Rift Legacy, Gundam GD07, MTG Nauctis and Lorcana
+Inkdark). The pre-order page (`/[region]/preorders/[set]`) gets `LaunchAlert`: pick the Elite Trainer Box or the Booster Box and leave
+an email on RiftCompare's shared alert service (site key `dex`). The watched item is `launch:<code>:<etb|box>` (`lib/launch.ts`),
+which `/alert-feed.json` publishes ONLY from the street date for 45 days (cheapest price among stores with stock, per region), so a
+pre-order can never fire it. In the US, where `lib/rrp.ts` holds TPCi's MSRP, the alert is a price alert at that MSRP ("in stock at or
+under MSRP"); elsewhere it is a first-in-stock watch and the form says no MSRP is published there. Never an invented MSRP. Inside the
+same window `LaunchBoard` shows each product's stores in stock, sold out, the cheapest and its gap to MSRP; marketplaces are never
+counted as stores. Counting: the shared alert service's own signup counts, event `launch_alert_submit`. `tests/launch.test.ts`.
 
 ## 2026-12-19 — Today's biggest movers and a weekly winners & losers post
 

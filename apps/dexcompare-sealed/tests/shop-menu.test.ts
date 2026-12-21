@@ -97,7 +97,8 @@ test("Deals and Guides open mega menus of real links in the HTML (owner, 2026-11
   assert.match(nav, /data-menu="guides"/);
   assert.match(nav, /data-menu="pokemon"/);
   assert.equal((nav.match(/data-nav-trigger/g) ?? []).length, 5, "Deals, All sealed, Sets, Pokémon and Guides carry a menu");
-  assert.ok(dealsMenuColumns("au", "2026-11-09").length === 1 && dealsMenuColumns("au", "2026-11-09")[0].links.length <= 5 && guidesMenuColumns("au").length === 2);
+  // Singles joined the Deals menu as its second column on 2026-12-19 (owner: singles back).
+  assert.ok(dealsMenuColumns("au", "2026-11-09").length === 2 && dealsMenuColumns("au", "2026-11-09")[0].links.length <= 5 && guidesMenuColumns("au").length === 2);
   assert.deepEqual(guidesMenuColumns("au").map((c) => c.title), ["Learn & play", "The data"]);
 });
 

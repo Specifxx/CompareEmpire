@@ -37,6 +37,12 @@ export const PLACEMENTS = [
   "set-chase-ebay", // set page: the chase cards table's eBay search link (components/ChaseCards.tsx, owner 2026-11-30)
   "product-chase-tcgplayer", // product page: "The cards worth pulling from <set>" table's TCGplayer link (components/ChaseCards.tsx on="product", 2026-12-07)
   "product-chase-ebay", // product page: the same table's eBay search link
+  "set-chase-graded", // set page: the chase table's "PSA 10 (Ad)" eBay search, cards worth US$20+ (owner 2026-12-19: singles back)
+  "product-chase-graded", // product page: the same graded search
+  "merch-chase-graded", // the merch hub's table: the same graded search
+  "hot-cards-tcgplayer", // /[region]/chase-cards, the hottest Pokémon cards page (2026-12-19): TCGplayer link
+  "hot-cards-ebay", // the same page: eBay search link
+  "hot-cards-graded", // the same page: PSA 10 eBay search, cards worth US$20+
   "set-tcgplayer", // set page, US only: the labelled "Shop <set> on TCGplayer" search link in the hero card
   "guide-tcgplayer", // a guide, US only: the labelled TCGplayer search link in its closing "Where to buy" section
   // TCGplayer PRODUCT STRIPS (components/TcgplayerStrip.tsx, 2026-10-28): real sealed products with their photo and
@@ -123,6 +129,7 @@ export const PLACEMENTS = [
   "tcgplayer-offer-bar", // the offer calendar bar's TCGplayer link, after the sale (components/BfModeBar.tsx, lib/offer-calendar.ts, owner 2026-11-28)
   "tcgplayer-gift-popup", // the Christmas gift ideas in the TCGplayer card (components/TcgSalePopup.tsx, owner 2026-12-01)
   "product-tcg-also", // the test kit's r1 (lib/xp.ts, 5-19 Dec 2026): "Also on TCGplayer" under the best-price card
+  "goes-with", // gw1 (lib/xp.ts, owner 2026-12-21): "Goes with this" under the price table, this set's case, box or bundle on TCGplayer
   "guide-box", // boxes and cases W6 (owner, 2026-12-18): a set guide's "Open the set" box, the set's case and box on TCGplayer
   "case-line", // cm1 (boxes and cases W2, 2 Jan 2027): a box price list's "Case of N at TCGplayer" line under the paid rows
   "tile-tcg", // the test kit's tt1 (lib/xp.ts, 18 Dec 2026 - 1 Jan 2027): "or TCGplayer US$…" under a product tile's View deals button
@@ -130,6 +137,7 @@ export const PLACEMENTS = [
   "ebay-takeover", // the takeover test swapped to eBay (owner, 2026-12-15; lib/takeover.ts TAKEOVER_STORE)
   "tcg-bubble", // pb1 (lib/deals-bubble.ts, owner 2026-12-19): the phone deals bubble's sheet, tested against the takeover
   "tcg-takeover", // the TCGplayer takeover test (components/TcgTakeover.tsx, lib/takeover.ts, owner 2026-12-11, 11-25 Dec 2026)
+  "near-retail", // /us/in-stock-at-msrp (lib/near-retail.ts, owner 2026-12-19): each near-MSRP product's cheapest in-stock offer
   "missed-drawing", // /us/missed-the-drawing (lib/drawings.ts, 2026-12-14): each drawing product's cheapest in-stock offer
   "product-sold", // "See recent eBay sales" under the product page's price history: eBay's own sold listings (owner, 2026-12-07)
   // The Pokémon merch, games and LEGO hub (/[region]/merch, owner 2026-12-17; lib/merch.ts). Named "merch-…" so the empire report's
@@ -141,8 +149,27 @@ export const PLACEMENTS = [
   "merch-chase-ebay", // the same table: eBay search link
   "preorder-reveal-tcgplayer", // an upcoming set's pre-order page: its revealed cards (components/RevealedCards.tsx, 2026-12-19)
   "preorder-reveal-chase-tcgplayer", // the same block: the dearest revealed cards picked out
+  // SINGLES IN THE ADS (owner, 2026-12-19; lib/ad-singles.ts): a single card's tile in a TCGplayer ad reads apart from the sealed
+  // tiles beside it, so its earnings are attributable. Each is the "-single" twin of the surface's own placement (tilePlacement).
+  "gutter-tcg-single",
+  "phone-tcg-top-single",
+  "phone-tcg-single",
+  "tcgplayer-strip-inline-single",
+  "tcgplayer-strip-dock-single",
+  "tcgplayer-strip-quickview-single",
+  "heavy-top-tcg-single",
+  "heavy-popup-single",
+  "tcg-takeover-single",
+  "tcg-bubble-single",
 ] as const;
 export type Placement = (typeof PLACEMENTS)[number];
+
+/** A tile's placement: the surface's own for a sealed product, its "-single" twin for a single card (lib/ad-singles.ts). */
+export function tilePlacement(placement: Placement, tile: { kind?: string } | null | undefined): Placement {
+  if (tile?.kind !== "single") return placement;
+  const twin = `${placement}-single`;
+  return (PLACEMENTS as readonly string[]).includes(twin) ? (twin as Placement) : placement;
+}
 
 // Both networks give us one free-text field per click, and it is the only way
 // to learn WHERE revenue comes from. Format: dex-<region>-<placement>, e.g.
@@ -240,6 +267,21 @@ export function ebaySearchUrl(name: string, region: Region, placement: Placement
 export function ebayCardSearchUrl(query: string, region: Region, placement: Placement): string {
   const terms = searchTerms(query);
   return epnSearch(/\bpokemon\b/i.test(terms) ? terms : `Pokemon ${terms}`, region, placement);
+}
+
+/**
+ * "PSA 10 on eBay" for a chase card (owner, 2026-12-19: singles back; eBay's biggest commissions are slabs and high-value singles,
+ * MTG Compare's "Graded copies" 2026-12-17): the card's tagged Buy It Now search with "PSA 10" added. On eBay US it is also held to
+ * CCG Individual Cards (183454) with eBay's own Graded = Yes filter; other eBay sites number their categories differently, so there
+ * it is the search alone. We claim no price: eBay shows its own.
+ */
+export function ebayGradedCardUrl(query: string, region: Region, placement: Placement): string {
+  const u = new URL(ebayCardSearchUrl(`${query} PSA 10`, region, placement));
+  if (EBAY_FOR_REGION[region] === "www.ebay.com") {
+    u.searchParams.set("_sacat", "183454");
+    u.searchParams.set("Graded", "Yes");
+  }
+  return u.toString();
 }
 
 /**

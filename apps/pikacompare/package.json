@@ -1,0 +1,29 @@
+{
+  "name": "pikacompare",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PikaCompare: kid and gift friendly Pokémon TCG gift finder, priced from DexCompare's daily store read. Static export.",
+  "scripts": {
+    "dev": "next dev -p 3007",
+    "build": "next build",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^1.5.0",
+    "next": "14.2.35",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "14.2.35",
+    "tsx": "^4.16.2",
+    "typescript": "^5.9.3"
+  },
+  "engines": { "node": ">=20" }
+}

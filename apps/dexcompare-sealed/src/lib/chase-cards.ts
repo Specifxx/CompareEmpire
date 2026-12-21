@@ -7,6 +7,7 @@
 // The price is TCGplayer's market price (recent sales, US$), never a seller's ask, and never converted.
 import fs from "node:fs";
 import path from "node:path";
+import { SETS } from "./sets";
 
 export const CHASE_FILE = path.join("data", "cards", "chase.json");
 /** Cards kept per set, and the sets kept (newest first): about 300 cards in all. */
@@ -145,3 +146,18 @@ export function chaseFor(slug: string, file: ChaseFile | null = readChase(), now
 export const tcgplayerCardUrl = (id: number) => `https://www.tcgplayer.com/product/${Number(id)}`;
 export const chaseImage = (id: number) => `https://tcgplayer-cdn.tcgplayer.com/product/${Number(id)}_200w.jpg`;
 export const chaseUsd = (cents: number) => `US$${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+/**
+ * The hottest cards page (/[region]/chase-cards, owner 2026-12-19): the newest RELEASED sets (lib/sets.ts is newest first) with at
+ * least three fresh chase cards, at most `n`. An upcoming set's presale prices are the reveal hub's, not this page's.
+ */
+export function hotCardSets(n: number, file: ChaseFile | null = readChase(), today = new Date().toISOString().slice(0, 10), now = Date.now()): { set: (typeof SETS)[number]; cards: ChaseCard[] }[] {
+  const out: { set: (typeof SETS)[number]; cards: ChaseCard[] }[] = [];
+  for (const set of SETS) {
+    if (out.length >= n) break;
+    if (set.releaseDate > today) continue;
+    const cards = chaseFor(set.slug, file, now);
+    if (cards.length >= 3) out.push({ set, cards });
+  }
+  return out;
+}

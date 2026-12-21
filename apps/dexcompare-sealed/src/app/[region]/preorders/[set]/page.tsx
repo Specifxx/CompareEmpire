@@ -1,6 +1,7 @@
 import { WeeklyDropsBox } from "@/components/WeeklyDropsBox";
 import { weeklyBoxLive } from "@/lib/weekly-box";
 import { ALERT_SITE_KEY } from "@/lib/alert-feed";
+import { WebPushButton } from "@/components/WebPushButton";
 import { PriceAlertForm } from "@/components/PriceAlertForm";
 import { setAlertLabel, setAlertPick } from "@/lib/set-alert";
 import Link from "next/link";
@@ -13,6 +14,9 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PreorderMarketplaces } from "@/components/Marketplaces";
 import { OfferTable } from "@/components/OfferTable";
 import { RevealedCards } from "@/components/RevealedCards";
+import { LaunchAlert } from "@/components/LaunchAlert";
+import { LaunchBoard, launchRows } from "@/components/LaunchBoard";
+import { inLaunchWindow, launchSignupOpen } from "@/lib/launch";
 import { revealsFor } from "@/lib/chase-cards";
 import { Empty, Section } from "@/components/Section";
 import { lastCheckedAt, productIdBySlug, setMarketplaceOffers, setOfferGroups, setStoreReach, type SetOfferGroup, type UsMarketplaceOffer } from "@/lib/data";
@@ -41,7 +45,7 @@ import { guideShowsMsrp, preorderGuideBySlug, type PreorderGuide } from "@/lib/p
 import { formatRelease, isPreorderSet } from "@/lib/release";
 import { REGION_LIST, regionOrNotFound, type RegionInfo } from "@/lib/regions";
 import { setPricedIn } from "@/lib/priced-sets";
-import { RRP_NOTE, usMsrpCents } from "@/lib/rrp";
+import { RRP_NOTE, usMsrpCents, usMsrpForCard } from "@/lib/rrp";
 import { offerStock } from "@/lib/sealed-offers";
 import { storesInMarket } from "@/lib/stores";
 import { jsonLd, pageMeta, regionAlternates } from "@/lib/seo";
@@ -115,14 +119,21 @@ export default async function PreorderPage({ params }: Params) {
   const us = r.market === "US";
   // Three scoped reads while the set is upcoming: the market's price lists (setOfferGroups), outside the US the set's TCGplayer offers
   // in US$ for the marketplace rows (≤ 30 rows), and the set's reach across every market (one GROUP BY by store).
-  const [groups, checked, tcgOffers, reach] = await Promise.all([
-    pre ? getGroups(r.market, set.code) : Promise.resolve([]),
+  const [fetched, checked, tcgOffers, reach] = await Promise.all([
+    // The launch board (lib/launch.ts) reads the same price lists for LAUNCH_WINDOW_DAYS after release.
+    pre || inLaunchWindow(set) ? getGroups(r.market, set.code) : Promise.resolve([]),
     lastCheckedAt(r.market),
     pre && !us ? setMarketplaceOffers(set.code) : Promise.resolve(new Map<string, UsMarketplaceOffer>()),
     pre ? setStoreReach(set.code) : Promise.resolve(null),
   ]);
+  // Everything below reads the pre-order price lists only while the set is upcoming; after release only the launch board does.
+  const groups = pre ? fetched : [];
   const now = Date.now();
   const today = new Date(now).toISOString().slice(0, 10);
+  const launchMsrp = (label: string) => {
+    const c = usMsrpForCard(r.market, label, set.code);
+    return c != null ? { cents: c, text: money(c, r.market) } : null;
+  };
   // The set-launch reveal hub (DECISIONS.md 2026-12-19): every card TCGplayer lists for the set so far, while it is on pre-order.
   const reveals = pre ? revealsFor(set.slug) : [];
   const listed = groups.filter((g) => g.offers.length > 0);
@@ -213,7 +224,36 @@ export default async function PreorderPage({ params }: Params) {
         </p>
       )}
 
+      {/* Launch fortnight (owner, 2026-12-21; lib/launch.ts): the launch alert until LAUNCH_WINDOW_DAYS after release, and the
+          launch board once the set is out. */}
+      {launchSignupOpen(set.code) && (
+        <LaunchAlert
+          setCode={set.code}
+          setName={set.name}
+          region={r.market}
+          regionName={r.name}
+          msrp={{ etb: launchMsrp("Elite Trainer Box"), box: launchMsrp("Booster Box") }}
+          released={!pre}
+        />
+      )}
+      {!pre && inLaunchWindow(set) && (
+        <LaunchBoard
+          setName={set.name}
+          rows={launchRows(fetched, (type) => usMsrpForCard(r.market, type, set.code))}
+          region={r.region}
+          regionName={r.name}
+          market={r.market}
+          checked={checked ? timeAgo(checked) : null}
+        />
+      )}
+
       {pre && <SummaryStrip r={r} s={summary} reach={reachText} />}
+
+      {r.region === "us" && pre && (
+        <div className="mt-5">
+          <WebPushButton topic="preorders" />
+        </div>
+      )}
 
       {watch && watchId && (
         // A button in the server HTML; the form opens in place on a tap, never by itself (as on the set and product pages).

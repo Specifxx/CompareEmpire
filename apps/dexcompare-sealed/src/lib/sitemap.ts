@@ -118,6 +118,8 @@ export function staticSitemap(
     out.push(url(`/${r.region}/out-of-print`, m, "daily", 0.6));
     // The missed-drawing page (lib/drawings.ts, 2026-12-14): US only, both chains' drawings are US sales.
     if (r.region === "us") out.push(url("/us/missed-the-drawing", m, "daily", 0.6));
+    // In stock at MSRP (lib/near-retail.ts, 2026-12-19): US only, MSRP is TPCi's US list price.
+    if (r.region === "us") out.push(url("/us/in-stock-at-msrp", m, "daily", 0.7));
     // The Price Duel (lib/daily.ts): a new puzzle a day.
     out.push(url(`/${r.region}/daily`, m, "daily", 0.5));
     out.push(url(`/${r.region}/guides`, null, "weekly", 0.5));
