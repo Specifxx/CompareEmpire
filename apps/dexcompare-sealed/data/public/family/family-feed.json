@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-21T00:36:05.134Z",
+ "generatedAt": "2026-12-21T10:33:21.027Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -114,15 +114,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
-   "title": "30th Celebration Elite Trainer Box",
-   "url": "https://dexcompare.io/nz/p/30th-celebration-elite-trainer-box",
-   "cents": 26000,
+   "title": "Unova Heavy Hitters Premium Collection",
+   "url": "https://dexcompare.io/nz/p/unova-heavy-hitters-premium-collection",
+   "cents": 19999,
    "currency": "NZD",
-   "store": "TCG Mana Vault",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704143_in_1000x1000.jpg",
-   "refCents": 34999,
+   "store": "OCARE",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/668632_in_1000x1000.jpg",
+   "refCents": 24999,
    "refLabel": "median store price",
-   "savingPct": 26
+   "savingPct": 20
   },
   {
    "kind": "deal",
@@ -590,13 +590,13 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
-   "title": "First Partner Illustration Collection (Series 2)",
-   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
-   "cents": 3250,
+   "title": "Ninja Spinner Japanese Booster Box (M4)",
+   "url": "https://dexcompare.io/sg/p/ninja-spinner-m4-japanese-booster-box",
+   "cents": 7900,
    "currency": "SGD",
-   "store": "TEFUDA",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 4500,
+   "store": "Jiggle TCG",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/683774_in_1000x1000.jpg",
+   "refCents": 10900,
    "refLabel": "median store price",
    "savingPct": 28
   },
@@ -604,15 +604,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
-   "title": "Inferno X Japanese Booster Box (M2)",
-   "url": "https://dexcompare.io/sg/p/inferno-x-m2-japanese-booster-box",
-   "cents": 16000,
+   "title": "First Partner Illustration Collection (Series 2)",
+   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
+   "cents": 3300,
    "currency": "SGD",
-   "store": "Cardboard Collectible",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/655968_in_1000x1000.jpg",
-   "refCents": 22200,
+   "store": "TEFUDA",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
+   "refCents": 4500,
    "refLabel": "median store price",
-   "savingPct": 28
+   "savingPct": 27
   }
  ]
 }
