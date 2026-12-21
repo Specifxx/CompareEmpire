@@ -134,7 +134,7 @@ export default async function Landing() {
           </form>
         </div>
         {/* Penny suggests a first search (owner, 2026-11-27: "a little mascot saying, hey, search this term here"). */}
-        <MascotGuide examples={["Prismatic Evolutions", "Destined Rivals", "Elite Trainer Box"]} submit />
+        <MascotGuide examples={["Prismatic Evolutions", "Destined Rivals", "Elite Trainer Box"]} submit compact />
         {/* The region row, with flags (owner, 2026-11-02): picks in place, like the header's switcher. */}
         <RegionChips className="hero-regions rise mt-6 justify-center" style={riseAt(3)} />
         <SoftWaysIn formId="landing-search" links={HERO_LINKS} />
