@@ -3146,3 +3146,14 @@ purged by each import). Topics `msrp` (on `/us/in-stock-at-msrp`) and `preorders
 pushed. The button draws only when `NEXT_PUBLIC_VAPID_PUBLIC_KEY` is set, the browser supports push and before 18 Jan 2027; the same button
 turns it off. Counting: `push_optin` / `push_optout` {topic}; notification links carry `utm_source=push&utm_campaign=push-msrp|push-preorders`,
 so the existing SiteAnalytics page views and `campaign_buy` events count the visits and buy clicks. Privacy page updated.
+
+## 2026-12-21: Launch fortnight: a launch alert and launch board on the pre-order page (owner)
+
+Owner, 21 Dec: "Yes let's do that" (launch fortnight: Flowing Fists on 6 Feb, with Rift Legacy, Gundam GD07, MTG Nauctis and Lorcana
+Inkdark). The pre-order page (`/[region]/preorders/[set]`) gets `LaunchAlert`: pick the Elite Trainer Box or the Booster Box and leave
+an email on RiftCompare's shared alert service (site key `dex`). The watched item is `launch:<code>:<etb|box>` (`lib/launch.ts`),
+which `/alert-feed.json` publishes ONLY from the street date for 45 days (cheapest price among stores with stock, per region), so a
+pre-order can never fire it. In the US, where `lib/rrp.ts` holds TPCi's MSRP, the alert is a price alert at that MSRP ("in stock at or
+under MSRP"); elsewhere it is a first-in-stock watch and the form says no MSRP is published there. Never an invented MSRP. Inside the
+same window `LaunchBoard` shows each product's stores in stock, sold out, the cheapest and its gap to MSRP; marketplaces are never
+counted as stores. Counting: the shared alert service's own signup counts, event `launch_alert_submit`. `tests/launch.test.ts`.

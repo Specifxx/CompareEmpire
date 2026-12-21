@@ -17,6 +17,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { floorCents, TYPE_BY_LABEL } from "./sealed-title";
 import { CASE_OF } from "./case-link";
+import { SETS, type PokemonSet } from "./sets";
+import { inLaunchWindow, launchAlertId, LAUNCH_PRODUCTS } from "./launch";
 
 export const ALERT_SITE_KEY = "dex";
 
@@ -43,7 +45,7 @@ export function feedIsDeal(s: Pick<StatRow, "lowestPriceCents" | "medianOpenCent
 
 const read = <T,>(dir: string, file: string): T => JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")) as T;
 
-export function buildAlertFeed(dir = path.join(process.cwd(), "data", "public"), now = new Date()): AlertFeed {
+export function buildAlertFeed(dir = path.join(process.cwd(), "data", "public"), now = new Date(), sets: readonly PokemonSet[] = SETS): AlertFeed {
   const products = new Map(read<ProductRow[]>(dir, "products.json").map((p) => [p.id, p]));
   const stats = read<StatRow[]>(dir, "product-stats.json");
   const items: AlertFeed["items"] = {};
@@ -69,6 +71,20 @@ export function buildAlertFeed(dir = path.join(process.cwd(), "data", "public"),
     const low = (c: ProductRow) => Math.min(...Object.values(items[c.id].p));
     const best = cases.sort((a, b) => low(a) - low(b))[0];
     if (best) it.c = best.id;
+  }
+  // Launch alerts (lib/launch.ts): after the street date only, the cheapest in-stock price of each launching set's Elite Trainer
+  // Box and Booster Box, per region. Absent before release, so a pre-order can never fire a launch alert.
+  for (const set of sets) {
+    if (!inLaunchWindow(set, now)) continue;
+    for (const lp of LAUNCH_PRODUCTS) {
+      const p: Record<string, number> = {};
+      for (const s of stats) {
+        const prod = products.get(s.productId);
+        if (prod?.setCode !== set.code || prod.productType !== lp.label || !s.lowestPriceCents || s.lowestPriceCents <= 0 || s.inStockStores < 1) continue;
+        if (!p[s.market] || s.lowestPriceCents < p[s.market]) p[s.market] = s.lowestPriceCents;
+      }
+      if (Object.keys(p).length) items[launchAlertId(set.code, lp.key)] = { n: `${set.name} ${lp.label} (in stock after release)`, u: `/{r}/preorders/${set.slug}`, p };
+    }
   }
   const deals: AlertFeed["deals"] = [];
   for (const list of dealsByMarket.values()) {
