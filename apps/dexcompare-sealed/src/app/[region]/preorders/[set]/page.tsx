@@ -21,7 +21,7 @@ import { revealsFor } from "@/lib/chase-cards";
 import { Empty, Section } from "@/components/Section";
 import { lastCheckedAt, productIdBySlug, setMarketplaceOffers, setOfferGroups, setStoreReach, type SetOfferGroup, type UsMarketplaceOffer } from "@/lib/data";
 import { cardOpen } from "@/lib/compact";
-import { money, plural, relativeDay, timeAgo } from "@/lib/format";
+import { dayMonthYear, money, plural, relativeDay, timeAgo } from "@/lib/format";
 import { packsForLabel, perPackCents } from "@/lib/packs";
 import { COUNTRY_GUIDE } from "@/content/guides/country-prices";
 import { titleText } from "@/lib/hub-copy";
@@ -210,7 +210,7 @@ export default async function PreorderPage({ params }: Params) {
           {checked && (
             <>
               {" "}
-              Prices checked <Ago iso={checked.toISOString()} initial={timeAgo(checked)} />.
+              Prices checked <Ago iso={checked.toISOString()} initial={timeAgo(checked)} /> (<span data-checked-date="">{dayMonthYear(checked)}</span>).
             </>
           )}
         </p>

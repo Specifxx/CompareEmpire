@@ -20,7 +20,7 @@ import { lastCheckedAt, productIdBySlug } from "@/lib/data";
 import { rankCards } from "@/lib/home-demand";
 import { typeAlertLabel, typeAlertPick } from "@/lib/type-alert";
 import { gridPageHasRoomForFooter } from "@/lib/ebay-ads";
-import { money, plural, timeAgo } from "@/lib/format";
+import { dayMonthYear, money, plural, timeAgo } from "@/lib/format";
 import { dealsAnchor, shortDate, titleText, typeDescription, typeMsrpFact, typeName, typePacksFact, typePerPackRows, typeTitle } from "@/lib/hub-copy";
 import { hubSummary } from "@/lib/hub-summary";
 import { storesInMarket } from "@/lib/stores";
@@ -153,7 +153,7 @@ export default async function TypePage({ params }: { params: { region: string; t
         {checked && (
           <>
             {" "}
-            · prices checked <Ago iso={checked.toISOString()} initial={timeAgo(checked)} />
+            · prices checked <Ago iso={checked.toISOString()} initial={timeAgo(checked)} /> (<span data-checked-date="">{dayMonthYear(checked)}</span>)
           </>
         )}
       </p>
