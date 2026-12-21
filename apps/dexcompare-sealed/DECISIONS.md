@@ -3193,3 +3193,11 @@ Bill asked how to get people to check us instead of Google. `/opensearch.xml` (l
 `<link rel="search">` in the root layout let Chrome, Edge and Firefox add the site as a search engine (type the address,
 press Tab, search). The template is the page the site's own search box opens, tagged `utm_source=browser-search` so these
 searches are counted (Vercel query params). No suggestions endpoint: it would be a function per keystroke.
+
+
+## 2026-12-21: Amazon card-care picks switched off (owner: get rid of what performs badly, it "repels people")
+
+The accessory picks (strip above the price table, quick-view row, the older card under the rows) drew about 0 recorded clicks
+in the 6-20 Dec non-row ads read, while every pick took space beside the prices. `AMAZON_PICKS_ON = false` in
+`lib/amazon-accessories.ts` turns every one off through `showsAccessories`; `accessoryEligible` keeps the old market rule and
+the render tests skip while it is off. Set it true to restore. Amazon rows in the price table are unchanged.
