@@ -129,6 +129,7 @@ export const PLACEMENTS = [
   "tcgplayer-offer-bar", // the offer calendar bar's TCGplayer link, after the sale (components/BfModeBar.tsx, lib/offer-calendar.ts, owner 2026-11-28)
   "tcgplayer-gift-popup", // the Christmas gift ideas in the TCGplayer card (components/TcgSalePopup.tsx, owner 2026-12-01)
   "product-tcg-also", // the test kit's r1 (lib/xp.ts, 5-19 Dec 2026): "Also on TCGplayer" under the best-price card
+  "goes-with", // gw1 (lib/xp.ts, owner 2026-12-21): "Goes with this" under the price table, this set's case, box or bundle on TCGplayer
   "guide-box", // boxes and cases W6 (owner, 2026-12-18): a set guide's "Open the set" box, the set's case and box on TCGplayer
   "case-line", // cm1 (boxes and cases W2, 2 Jan 2027): a box price list's "Case of N at TCGplayer" line under the paid rows
   "tile-tcg", // the test kit's tt1 (lib/xp.ts, 18 Dec 2026 - 1 Jan 2027): "or TCGplayer US$…" under a product tile's View deals button
