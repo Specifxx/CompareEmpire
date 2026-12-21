@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-21T10:33:21.027Z",
+ "generatedAt": "2026-12-21T19:07:23.641Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -142,20 +142,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
-   "title": "Ascended Heroes - Focused Fighters Premium Collection",
-   "url": "https://dexcompare.io/nz/p/ascended-heroes-focused-fighters-premium-collection",
-   "cents": 22500,
-   "currency": "NZD",
-   "store": "Animal Kingdoms",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/706959_in_1000x1000.jpg",
-   "refCents": 26999,
-   "refLabel": "median store price",
-   "savingPct": 17
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "NZ",
    "title": "Perfect Order Booster Box",
    "url": "https://dexcompare.io/nz/p/perfect-order-booster-box",
    "cents": 30000,
@@ -193,6 +179,20 @@
    "refCents": 35999,
    "refLabel": "median store price",
    "savingPct": 14
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "NZ",
+   "title": "Pitch Black Booster Pack",
+   "url": "https://dexcompare.io/nz/p/pitch-black-booster-pack",
+   "cents": 950,
+   "currency": "NZD",
+   "store": "Card Collective NZ",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692944_in_1000x1000.jpg",
+   "refCents": 1079,
+   "refLabel": "median store price",
+   "savingPct": 12
   },
   {
    "kind": "deal",
@@ -394,20 +394,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "League Battle Deck [Mega Greninja ex]",
-   "url": "https://dexcompare.io/ca/p/league-battle-deck-mega-greninja-ex",
-   "cents": 1621,
-   "currency": "CAD",
-   "store": "Geek & Co.",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718643_in_1000x1000.jpg",
-   "refCents": 3195,
-   "refLabel": "median store price",
-   "savingPct": 49
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
    "title": "Temporal Forces 3-Pack Blister (Random Promo)",
    "url": "https://dexcompare.io/ca/p/temporal-forces-3-pack-blister-random-promo",
    "cents": 1499,
@@ -422,29 +408,43 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Chaos Rising Sleeved Booster",
-   "url": "https://dexcompare.io/ca/p/chaos-rising-sleeved-booster",
-   "cents": 545,
+   "title": "Terastal Festival ex Japanese Booster Pack (SV8a)",
+   "url": "https://dexcompare.io/ca/p/terastal-festival-ex-sv8a-japanese-booster-pack",
+   "cents": 1599,
    "currency": "CAD",
-   "store": "Taps Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684448_in_1000x1000.jpg",
-   "refCents": 995,
+   "store": "Adventurebox",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/603429_in_1000x1000.jpg",
+   "refCents": 2849,
    "refLabel": "median store price",
-   "savingPct": 45
+   "savingPct": 44
   },
   {
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Valentine’s Collection Box",
-   "url": "https://dexcompare.io/ca/p/valentine-s-collection-box",
-   "cents": 3295,
+   "title": "First Partner Illustration Collection (Series 2)",
+   "url": "https://dexcompare.io/ca/p/first-partner-illustration-collection-series-2-2",
+   "cents": 2295,
    "currency": "CAD",
-   "store": "Vulcan Collectibles",
-   "image": "https://cdn.shopify.com/s/files/1/0620/7658/4128/files/DISOUNT_InstagramPost_-2026-10-29T134616.163.webp?v=1793406775",
-   "refCents": 5995,
+   "store": "Banana Games & Hobby",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
+   "refCents": 4000,
    "refLabel": "median store price",
-   "savingPct": 45
+   "savingPct": 43
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "Destined Rivals - 3 Pack Blister - Kangaskhan",
+   "url": "https://dexcompare.io/ca/p/destined-rivals-3-pack-blister-kangaskhan",
+   "cents": 4000,
+   "currency": "CAD",
+   "store": "Poke Gems MTL",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/625683_in_1000x1000.jpg",
+   "refCents": 6995,
+   "refLabel": "median store price",
+   "savingPct": 43
   },
   {
    "kind": "deal",
@@ -470,21 +470,7 @@
    "currency": "EUR",
    "store": "Universe TCG",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/624683_in_1000x1000.jpg",
-   "refCents": 1299,
-   "refLabel": "median store price",
-   "savingPct": 46
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
-   "title": "Shiny Treasure ex Japanese Booster Pack (SV4a)",
-   "url": "https://dexcompare.io/eu/p/shiny-treasure-ex-sv4a-japanese-booster-pack",
-   "cents": 999,
-   "currency": "EUR",
-   "store": "Side7",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565233_in_1000x1000.jpg",
-   "refCents": 1849,
+   "refCents": 1297,
    "refLabel": "median store price",
    "savingPct": 46
   },
@@ -529,6 +515,20 @@
    "refCents": 3500,
    "refLabel": "median store price",
    "savingPct": 43
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "Brilliant Stars Booster Pack",
+   "url": "https://dexcompare.io/eu/p/brilliant-stars-booster-pack",
+   "cents": 890,
+   "currency": "EUR",
+   "store": "Spielewelt Amberg",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/256124_in_1000x1000.jpg",
+   "refCents": 1547,
+   "refLabel": "median store price",
+   "savingPct": 42
   },
   {
    "kind": "deal",
