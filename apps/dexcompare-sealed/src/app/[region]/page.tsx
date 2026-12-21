@@ -28,7 +28,7 @@ import { homeRails, hotSingleTiles, regionOverview, tcgplayerTiles, withSingles,
 import { InlineAds } from "@/components/InlineAds";
 import { dealsCopy, dealsInMarket, fitTitle, homeCopy, nearestRegion } from "@/lib/deals";
 import { cardOpen } from "@/lib/compact";
-import { money, plural, timeAgo } from "@/lib/format";
+import { dayMonthYear, money, plural, timeAgo } from "@/lib/format";
 import { thumb } from "@/lib/images";
 import { FEATURE_MIN_USD_CENTS, featured as featuredByPrice, featureWorthy, priciestFirst } from "@/lib/feature-floor";
 import { COUNTRY_GUIDE } from "@/content/guides/country-prices";
@@ -310,7 +310,7 @@ export default async function RegionHome({ params }: { params: { region: string 
           </span>
           <span aria-hidden="true">·</span>
           <span>
-            checked {overview.lastChecked ? <Ago iso={overview.lastChecked.toISOString()} initial={timeAgo(overview.lastChecked)} /> : "twice a day"}
+            checked {overview.lastChecked ? <><Ago iso={overview.lastChecked.toISOString()} initial={timeAgo(overview.lastChecked)} /> (<span data-checked-date="">{dayMonthYear(overview.lastChecked)}</span>)</> : "twice a day"}
           </span>
           <span aria-hidden="true">·</span>
           <Link href={`/${r.region}/compare-pokemon-card-prices`} prefetch={false} className="font-semibold text-brand hover:underline">
