@@ -3649,3 +3649,50 @@ assistant's index keeps about 200 characters from the heading on.
   about 5 January with the entries above: `ai-reads.json` (TCGEmpire, branch `ai-reads`) counts the opens a day.
 - **Found on the way: at 1280 to 1336px wide every page slid sideways** and the header's cart sat off the screen, since the clean look
   gave the search 15rem from 1280px up: the row then needs 1337px. The 15rem now starts at 1344px.
+
+## 2026-12-22: One product, one page
+
+30th Celebration has about 35 products and had 237 pages, 173 of them with one or two shops. "ex Tin [Greninja ex]", "Tin - Night",
+"Greninja ex Collector's Tin" and "Tin Greninja (1 Foil Promo Card, 4 Booster Packs)" were four pages of one tin, each missing the
+others' prices, and Google saw four thin pages instead of one full one. A collection, tin, deck or blister is keyed by the words left in
+its title, which only works while shops use the same words.
+
+- **A line whose maker prints a list is read by that list** (`lib/product-lines.ts`): 30th Celebration's tins, decks, blisters and
+  collections, the Black Bolt & White Flare products sold for both sets at once, the Lumiose City mini tins and the World Championships
+  Decks. A title that names one of its products is that product, whatever else it says. One that names none is the line's own page only
+  when it says nothing else, so a product we don't know yet still gets a page of its own.
+- **Two names of one product elsewhere are a list, never a rule** (`SAME_PRODUCT`): the word that is noise in one place is another
+  product in the next ("Special" and "Premium" Charizard ex Collections). Every title of each pair was read and the prices compared.
+- **30th Anniversary, "30th Ann." and a bare "30th" are 30th Celebration** (`SAYS_30TH` in `lib/sets.ts`) unless the title names another set
+  or the 30th is a date. Some forty shops write only that, so their Elite Trainer Boxes and bundles were on no page of the set.
+- **Shops' spelling** ("Geninja", "Spirtzee", "Celebeations"): `lib/title-spelling.ts`, only words that mean nothing else in any language.
+- **Refused now:** a box its shop calls damaged ("(schade)", "DAÑADA", "B-Ware", "*Cosmetic Damage*"), 70 listings that counted as new; a French,
+  German or Spanish edition that names no language; China's own First Partner boxes (A$28 beside the English collection's A$60); a
+  single card of a World Championships Deck; several tins at once ("Mini Tin (10pcs)", "10 ETB").
+- **Its own page now:** Costco's and Sam's Club's packs of mini tins (US$250 on the page of a US$45 tin); two decks in one box; and "Mega
+  Charizard Tin" naming neither X nor Y, or both: whichever of the two the shop sends. That replaces the October rule that refused an
+  "assorted" ex Box or Mega Charizard: each has its line's own page.
+- **The bigger page keeps the product.** `planMoves` used to leave the key with the page that already held it, however small. A page with
+  no listing left on its own key now takes the key of a smaller one, which ends.
+- **A page shows its own photo** (`isBorrowedPhoto`). A TCGplayer photo is kept for good, so the page of one mini tin kept the four-pack's from the
+  days both were one page. A photo whose product TCGplayer's row now puts on another page is replaced by the page's own best one: 4 pages.
+- `/us/missed-the-drawing` named Target's First Partner Series 2 by the page of listings that say no series, which ends; it names Series 2's own page.
+- **An address that ended leads to the page that stays, for good.** `data/public/culled.json` was said to do that and did not: the exporter only
+  looked at products still in the database, and the import had already deleted the ended ones. `mergedPages` (`lib/focus.ts`) reads the snapshot it is
+  about to replace, by key, name and address, and writes `"p:<slug>:<old id>"`; the page 301s there, now from the newest snapshot instead of
+  the build's. An address it cannot place still goes to the nearest page by its words (307).
+- **Google's demand for an old address counts for the page it leads to**, so a merge cannot make the low-traction cull drop a page people search
+  for. That demand file had been read from dexcompare.app, the address the site left on 17 November, so the cull was working from 9 pages
+  instead of 1,007 (TCGEmpire 1222). The harm was small: one product with searches had been taken down.
+- **Price alerts follow.** `/alert-feed.json` carries `moved`, old product id to today's; RiftCompare's service reads it.
+
+**Measured** by an import on a full copy of the database, as if every shop still sold what it sold at 04:38 UTC. No import had run yet with
+"Listings filed as the wrong product" or the option rules above, so their effect is in these numbers too. Of 110,751 listings 1,017 are
+refused. 334 products move to another key, 28 of them over a smaller page. 9,345 products become 7,456, listed pages 1,873 become 1,531,
+and 30th Celebration's 237 become 52, 10 of them with one or two shops. Of the 362 listed pages that end, 300 redirect to the page that
+has their listings. The cheapest shop price stays on 4,350 region pages, falls on 105 and rises on 51 (each read: the low one was damaged,
+foreign or another product), and 123 get their first. A second export wrote the same files.
+
+**How it was checked:** all 77,920 titles in the database were run through the old and the new code and every one whose key changed was read;
+then each moved listing far from its new page's middle price was looked at, which found what reading had missed (the Chinese boxes). Do both
+again for the next rule. `tests/product-lines.test.ts`, `tests/sealed-title.test.ts`, `tests/focus.test.ts`, `tests/importer.test.ts`.

@@ -82,7 +82,7 @@ test("opened, unwrapped or damaged is not the sealed product", () => {
     ["Pokemon Silver Tempest - Pokémon Center Elite Trainer Box", { Good: null, "Tear/Rip/Imperfections": "damaged" }],
     ["Pokémon Sun & Moon Unbroken Bonds Booster Box | SM10", { "No Damage": null, "Slight Damage (small hole in plastic)": "damaged" }],
     ["Chilling Reign - Ice Rider Calyrex Elite Trainer Box (ENG)", { "B-Ware": "damaged", Normal: null }],
-    ["30th Celebration Elite Trainer Box - Minor Defect | Pokemon TCG", { "Minor Defect / Box / Anime": "damaged" }],
+    ["Scarlet & Violet: Stellar Crown Pokemon Center Elite Trainer Box (Exclusive)", { Good: null, Dented: "damaged" }],
   ]);
 });
 
@@ -97,7 +97,7 @@ test("a single card named after its box or deck is no sealed product, whatever t
   check([
     ["Mewtwo GX - Battle Academy 2020 (Fixed) [BA20-MWT]", { "English / Good / Normal": "card" }],
     ["Pikachu (4) (Movie) [Pikachu World Collection Promos]", { "Near Mint": "card", "Lightly Played": "card" }],
-    ["Kyogre (Cracked Ice Holo) - Deck Exclusives #53 - Pokémon Single", { Holofoil: "card" }],
+    ["Mewtwo - Cracked Ice Holo (51) Deck Exclusives", { "Holofoil / Near Mint": "card" }],
     ["Celebi - Mythical & Legendary Dream Shine Collection (Fixed) [CP5-002]", { "Coreano / Near Mint / Regolare": "card" }],
   ]);
 });

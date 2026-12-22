@@ -157,6 +157,12 @@ const ALIASES: Record<string, string[]> = {
 };
 for (const s of HAND_SETS) if (ALIASES[s.code]) s.aliases = ALIASES[s.code];
 
+// 30th Celebration as some forty shops shorten it: "Pokemon TCG: 30th Anniversary - Elite Trainer Box", "Pok 30th Ann. Battle Deck",
+// "30th Cel Ex Box", "Celebraciones 30th Booster Bundle - INGLES", "Pokemon 30th Poster Collection", "30 Celebration Ditto …". It is the
+// anniversary's only set, so that is enough where a title names no other one (detectSet): a date is not ("Jan 30th", "December 30th").
+export const MONTH = "(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
+export const SAYS_30TH = new RegExp(`\\b30\\s*(?:celebration|anniversary|jahre)\\b|(?<!\\b${MONTH}\\.?\\s*)\\b30th\\b(?!\\s*(?:of\\s+)?${MONTH}\\b)`, "i");
+
 // Sets found by the sealed import in TCGplayer's set list (lib/set-discovery.ts, data/sets/discovered.json), so a newly announced
 // set's pre-orders are filed, and its pages appear, without anyone editing this file. A hand-written set with the same code or slug wins.
 const HAND_CODES = new Set(HAND_SETS.map((s) => s.code));

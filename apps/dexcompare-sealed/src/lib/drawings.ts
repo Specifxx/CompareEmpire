@@ -42,7 +42,7 @@ export const DRAWINGS: readonly Drawing[] = [
       { slug: "30th-celebration-greninja-ex-box" },
       { slug: "30th-celebration-knock-out-collection" },
       { slug: "mega-charizard-x-ex-ultra-premium-collection-2" },
-      { slug: "first-partner-illustration-collection-series-2" },
+      { slug: "first-partner-illustration-collection-series-2-2" },
       { slug: "charizard-ex-special-collection-2" },
     ],
   },
