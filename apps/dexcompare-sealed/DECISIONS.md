@@ -3877,3 +3877,17 @@ A free ChatGPT answer has a page's title and about 200 characters from its headi
   sentence leaves the name to the heading right above. None is left.
 - The pre-order pages read store pre-orders only, so their line says "in US stores" as well.
 - `productAnswer` in `lib/answer-lines.ts`. Titles, headings and descriptions are unchanged. `tests/answer-lines.test.ts`.
+
+## 2026-12-22: The tags of a WooCommerce shop's products are read like a Shopify shop's
+
+The most looked-at product, the 30th Celebration Elite Trainer Box in the US, led with $54.99 at Northeast Games & Hobbies when the cheapest of the other
+57 shops asked $98.95. Its page has a working "Add to cart" button and no word about posting: the shop says it in a product tag, "In Store". The reader of
+Shopify shops has always read tags; the reader of WooCommerce shops (59 on this site and MTG Compare) never did.
+
+- `wooProduct` in `lib/feeds.ts` puts a product's tags with its name and its words, for the pick-up rule and the raffle rule, as on Shopify.
+- **"In Store" alone counts at that one shop only** (`COUNTER_TAGS` in `lib/pickup-only.ts`): elsewhere it can mean "in stock". There it marks the counter's
+  price list: single packs, a "Magic Fat Pack" at $2.00 and the newest releases at list price. What the shop posts does not carry it.
+- "Retrait boutique uniquement" (La règle du jeu, France, 91 products) is "collected in store only" too.
+- Read against the shops' listings of the evening: 14 are refused, all at that shop (8 in stock: the 30th Celebration box, its Poster and Knock Out
+  Collections, five packs), and none at the other 58.
+- `tests/pickup-only.test.ts`. The file is the same on MTG Compare.
