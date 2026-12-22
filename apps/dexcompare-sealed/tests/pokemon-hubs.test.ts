@@ -1,6 +1,7 @@
 // Pokémon hubs (lib/pokemon-hubs.ts, DECISIONS.md 2026-11-08): whole names only, indexed at 3+.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { POKEMON, POKEMON_BY_SLUG, POKEMON_INDEX_MIN, namesPokemon, pokemonOfName, pokemonPath, pokemonSqlPattern } from "../src/lib/pokemon-hubs";
 
 const of = (n: string) => pokemonOfName(n).map((p) => p.slug);
@@ -68,4 +69,10 @@ test("a Pokémon hub carries today's numbers in words, a FAQ with its markup, an
   const index = readFileSync("src/app/[region]/pokemon/page.tsx", "utf8");
   // One line of intro since 2026-11-23 (owner's UX review, P1 14); the counts sit beside each name.
   assert.match(index, /counts\.get\(p\.slug\)/, "each Pokémon shows its count");
+});
+
+test("a market with none of a Pokémon's products goes to its sealed list, never a 404", () => {
+  const page = readFileSync("src/app/[region]/pokemon/[name]/page.tsx", "utf8");
+  assert.equal((page.match(/\) redirect\(`\/\$\{r\.region\}\/sealed`\);/g) ?? []).length, 2, "the page and its metadata");
+  assert.equal((page.match(/notFound\(\);/g) ?? []).length, 1, "only a name we have no page for is a 404");
 });
