@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-21T22:59:17.644Z",
+ "generatedAt": "2026-12-22T03:10:03.697Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -156,20 +156,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
-   "title": "Delta Reign Booster Box",
-   "url": "https://dexcompare.io/nz/p/delta-reign-booster-box",
-   "cents": 31500,
-   "currency": "NZD",
-   "store": "Game Corner",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/712094_in_1000x1000.jpg",
-   "refCents": 36944,
-   "refLabel": "median store price",
-   "savingPct": 15
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "NZ",
    "title": "Pitch Black Booster Box",
    "url": "https://dexcompare.io/nz/p/pitch-black-booster-box",
    "cents": 31000,
@@ -193,6 +179,20 @@
    "refCents": 1079,
    "refLabel": "median store price",
    "savingPct": 12
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "NZ",
+   "title": "Astral Radiance Booster Box",
+   "url": "https://dexcompare.io/nz/p/astral-radiance-booster-box",
+   "cents": 68999,
+   "currency": "NZD",
+   "store": "Poke Stash",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/265519_in_1000x1000.jpg",
+   "refCents": 77888,
+   "refLabel": "median store price",
+   "savingPct": 11
   },
   {
    "kind": "deal",
