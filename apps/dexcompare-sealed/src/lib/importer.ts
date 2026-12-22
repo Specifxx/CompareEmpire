@@ -192,10 +192,11 @@ export function priceOf(p: FeedProduct, floor: number, product: OptionProduct, l
   return { priceCents: pick.priceCents, inStock, ...(inStock && pick.id != null ? { variantId: pick.id } : {}) };
 }
 
-/** Is `a` a better listing of the same product than `b`? In stock beats sold out, then cheaper wins. */
+/** Is `a` a better listing of the same product than `b`? In stock beats sold out, then cheaper wins, then a listing of its own, which has a photo. */
 function better(a: ImportRow, b: ImportRow): boolean {
   if (a.inStock !== b.inStock) return a.inStock;
-  return a.priceCents < b.priceCents;
+  if (a.priceCents !== b.priceCents) return a.priceCents < b.priceCents;
+  return !a.option && !!b.option;
 }
 
 /**

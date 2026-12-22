@@ -69,6 +69,9 @@ test("a listing that sells the pack and the box is a row on both pages, each ope
   assert.deepEqual(tally, { other: 3, placed: 2 }); // nobody else sells 144 sleeved packs as one product
   // The shop's own listing of the box is cheaper: one row a product.
   assert.deepEqual(seen([listing, prod("vv-box", "Pokemon Vivid Voltage Booster Box", [[38999, true]])]).map((r) => [r[0], r[2]]), [["swsh4|booster-pack", 1299], ["swsh4|booster-box", 38999], ["swsh4|sleeved-booster", 1299]]);
+  // At the same price the shop's own listing of it wins: that one has its photo.
+  const own = { ...prod("vv-box", "Pokemon Vivid Voltage Booster Box", [[39999, true]]), imageUrl: "https://cdn.shopify.com/vv-box.jpg" };
+  for (const products of [[listing, own], [own, listing]]) assert.deepEqual(seen(products).find((r) => r[0] === "swsh4|booster-box"), ["swsh4|booster-box", "Pokemon Vivid Voltage Booster Box", 39999, true, "vv-box", "photo"]);
   // Nobody can order from it: no page.
   assert.deepEqual(read([{ ...listing, pickupOnly: true }]), []);
 });
