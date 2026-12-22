@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { Ago } from "@/components/Ago";
+import { AnswerLead } from "@/components/AnswerLine";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { NearRetailAlert } from "@/components/NearRetailAlert";
 import { WebPushButton } from "@/components/WebPushButton";
@@ -10,9 +11,11 @@ import { OutboundLink } from "@/components/OutboundLink";
 import { Empty, Section } from "@/components/Section";
 import { StockPill } from "@/components/StockPill";
 import { ALERT_SITE_KEY } from "@/lib/alert-feed";
+import { msrpAnswer } from "@/lib/answer-lines";
 import { lastCheckedAt } from "@/lib/data";
 import { fitTitle } from "@/lib/deals";
 import { money, timeAgo } from "@/lib/format";
+import { rankCards } from "@/lib/home-demand";
 import { thumb } from "@/lib/images";
 import { msrpGapText, NEAR_RETAIL_PATH, NEAR_RETAIL_PCT, NEAR_RETAIL_PLACEMENT } from "@/lib/near-retail";
 import { nearRetailData, type NearRetailRow, type WatchRow } from "@/lib/near-retail-data";
@@ -56,6 +59,16 @@ export default async function InStockAtMsrpPage({ params }: { params: { region: 
   const all = groups.flatMap((g) => g.rows);
   const under = all.filter((x) => x.card.lowestPriceCents! <= x.msrpCents).length;
   const ld = all.length ? itemListJsonLd({ name: "Pokémon sealed in stock at or near MSRP in the US", path: NEAR_RETAIL_PATH, items: all.map((x) => ({ path: `/us/p/${x.card.slug}`, name: x.card.name, image: x.card.imageUrl })) }) : null;
+  // The heading's own question, answered in the first line: the most wanted box and ETB in stock at MSRP or less, and where.
+  const bestOf = new Map(all.map((x) => [x.card.slug, x]));
+  const line = msrpAnswer(
+    r,
+    rankCards(all.filter((x) => x.best && !x.preorder).map((x) => x.card)).map((card) => {
+      const { best, msrpCents } = bestOf.get(card.slug)!;
+      return { productType: card.productType, name: card.name, cents: best!.cents, msrp: msrpCents, store: best!.marketplace ? null : best!.storeName };
+    }),
+    checked,
+  );
   let position = 0;
 
   return (
@@ -64,9 +77,10 @@ export default async function InStockAtMsrpPage({ params }: { params: { region: 
       <header className="max-w-3xl">
         <div className="eyebrow">Buy at retail · {r.name}</div>
         <h1 className="mt-2 ph-h1">Pokémon in stock at MSRP today</h1>
-        <p className="ph-lede">
-          Every Pokémon booster box, Elite Trainer Box, bundle and pack a US store has in stock right now for MSRP or no more than {NEAR_RETAIL_PCT}% over it, with a button to the
-          cheapest one. Sold out or marked up? Leave your email and we&rsquo;ll tell you when it&rsquo;s back near retail. Prices checked{" "}
+        <p className="ph-lede" data-answer="">
+          <AnswerLead parts={line} />
+          Below: every box, bundle and pack in stock for no more than {NEAR_RETAIL_PCT}% over MSRP. Sold out or marked up? Leave your email and we&rsquo;ll tell you when it&rsquo;s
+          back near retail. Prices checked{" "}
           {checked ? <Ago iso={checked.toISOString()} initial={timeAgo(checked)} /> : "twice a day"}.
         </p>
       </header>

@@ -77,6 +77,10 @@ test("singles, slabs, accessories, lots and store-made products are refused", ()
   assert.equal(key("Surging Sparks Card Sleeves (65ct)"), "REJECT:accessory");
   assert.equal(key("Pokemon Card Game Official Card Long Card Box 30th Celebration"), "REJECT:accessory"); // S$15, the first line of Singapore's collections page
   assert.equal(key("Ultra Pro Pokémon Elite Trainer Box Acrylic Case"), "REJECT:accessory");
+  // Three folders for a deck, not three booster packs (mantisgamestudio, saltcitygames, gamersathart; 2026-12-22)
+  assert.equal(key("Pokemon Tournament Folio 3 Pack Series 1 Charizard, Blastoise, Venusaur - Pokemon"), "REJECT:accessory");
+  assert.equal(key("Pokemon Series 1 Tournament Folio 3-Pack (Charizard, Blastoise, and Venusaur)"), "REJECT:accessory");
+  assert.equal(key("Pokemon Tournament Folios 3-Pack – Charizard, Blastoise, Venusaur (Series 1)"), "REJECT:accessory");
   assert.equal(key("Pokemon TCG - Sword & Shield - Vivid Voltage - Collectors Album"), "REJECT:accessory");
   assert.equal(key("3x Surging Sparks Elite Trainer Box"), "REJECT:multiple");
   assert.equal(key("Surging Sparks Booster Pack x5"), "REJECT:multiple");

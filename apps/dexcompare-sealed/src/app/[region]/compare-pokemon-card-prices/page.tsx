@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { AnswerLead } from "@/components/AnswerLine";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HubFaqSection } from "@/components/HubSummary";
 import { ProductGrid } from "@/components/ProductGrid";
@@ -7,6 +8,7 @@ import { Section } from "@/components/Section";
 import { Ago } from "@/components/Ago";
 import { comparePageDescription, comparePageTitle, loadComparePage } from "@/lib/compare-prices-page";
 import { money, plural, timeAgo } from "@/lib/format";
+import { homeLine } from "@/lib/home-line";
 import { faqJsonLd, type HubFaq } from "@/lib/hub-summary";
 import { regionOrNotFound } from "@/lib/regions";
 import { breadcrumbJsonLd, itemListJsonLd, jsonLd, pageMeta, regionAlternates } from "@/lib/seo";
@@ -39,6 +41,8 @@ export async function generateMetadata({ params }: { params: { region: string } 
 export default async function ComparePokemonCardPricesPage({ params }: { params: { region: string } }) {
   const r = regionOrNotFound(params.region);
   const data = await loadComparePage(r.market);
+  // Today's answer first: the box most shoppers here want, at the cheapest store that has it (lib/home-line.ts).
+  const line = await homeLine(r).catch(() => []);
   const { overview } = data;
   const topPopular = data.popular[0] ?? null;
   const faq: HubFaq[] = [
@@ -83,7 +87,8 @@ export default async function ComparePokemonCardPricesPage({ params }: { params:
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd(faq)) }} />
       <Breadcrumbs items={[{ href: `/${r.region}`, label: r.name }, { label: "Compare Pokémon card prices" }]} />
       <h1 className="ph-h1">Compare Pokémon card prices in {r.inName}</h1>
-      <p className="ph-lede">
+      <p className="ph-lede" data-answer="">
+        <AnswerLead parts={line} />
         Today&rsquo;s sealed prices from {plural(data.storeCount, `${r.adjective} store`)}
         {r.market === "US" && " and TCGplayer"}: {overview.inStock.toLocaleString("en")} in stock, cheapest first, in {r.currency}.{" "}
         {overview.lastChecked && (

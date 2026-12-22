@@ -4006,3 +4006,23 @@ are things we do not list ("Chinese", "graded") or not words. 250 everyday searc
 - **Outside the US**, after a miss the page looks in the US list as well and links to it when a product matches there ("30th Celebration UPC" from Singapore, weeks
   before a store there had it). It never guesses at shipping.
 - The privacy page now says that the words of a search that found nothing are counted.
+
+## 2026-12-22: The list pages an assistant's index reads every day open with their answer
+
+OpenAI's index reads `/us/compare-pokemon-card-prices`, `/us/cheapest-packs` and the other list pages daily (its own reader, 21 December: up to 58 reads a page). Free ChatGPT answers from its own index, which keeps a page's title and about 200 characters from the heading on. On these pages those characters described the
+page ("Every sealed product that holds a fixed number of booster packs, ranked by ..."). Each now opens with what its heading asks, from the figures the page already shows (`lib/answer-lines.ts`):
+
+- `compare-pokemon-card-prices`: the booster box most shoppers want, at the cheapest store that has it (the home pages' own line).
+- `cheapest-packs`: the price of one pack today and what buying it that way costs.
+- `in-stock-at-msrp`: the most wanted booster box and Elite Trainer Box in stock at MSRP or less, and who has them. Over MSRP is not "at MSRP".
+- `japanese`: the Japanese box most shoppers want, at its cheapest store.
+- `releases`: the next set, its day and its cheapest pre-orders. `out-of-print`: two older products most stores still have.
+- `chase-cards`: the newest set's three dearest cards at TCGplayer's market price, with the day it was read.
+
+A pre-order is never the pack price's answer, because it is not in stock. The sentences that followed are shorter, so no page grew. Titles, headings and
+descriptions are unchanged (Google's title freeze runs to 25 December). `/us/chase-cards` now tells only
+Googlebot not to list it, like the other pages held back for Google's sake; the other regions repeat its US-dollar cards, so they stay out of every index. `tests/answer-lines.test.ts`. Undo: take `<AnswerLead parts={line} />` off a page.
+
+Reading those first lines found one wrong answer: `/us/cheapest-packs` and `/uk/cheapest-packs` were led by "Tournament Folio 3 Pack" at $2.83 a pack, which is three
+Ultra PRO folders for a deck. A folio is an accessory now (`ACCESSORY` in `lib/sealed-title.ts`) and never has a pack count (`lib/packs.ts`). No other product of the
+1,501 has the word.
