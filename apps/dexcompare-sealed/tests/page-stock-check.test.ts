@@ -135,6 +135,7 @@ test("words that are not about the item, or that the shop hides, do not refuse i
     ["Gootzy Gaming, a rule about other items", itemPage('<p>I acknowledge that in-store only items cannot be shipped and any online orders for these items will not be refunded.</p><p>Products labeled "In-Store Only" will not be shipped in any circumstance.</p>')],
     ["Total Cards, a closed dialog", itemPage('<div class="modal fade" id="invite"><p>This release is by invitation only.</p></div>')],
     ["From the Deep Games, a wish list named after the box's first address", itemPage('<div class="default-wishbutton-delta-reign-booster-box-in-store-only"></div>')],
+    ["a promo and a returns rule", itemPage("<p>Comes with a promo only available in-store.</p><p>Retours en magasin seulement</p>")],
     ["Spell Roo, what is in the kit", itemPage("<p>The Prerelease Kit is everything you need to play in a Prerelease sealed event and get an early look at the set.</p>")],
   ])
     assert.deepEqual(pageStockVerdict(html, ITEM, "US"), { ok: true }, who);
@@ -145,6 +146,8 @@ test("the same words about the item itself refuse it", () => {
     ["Cardfather TCG", itemPage("<p>IN STORE ONLY While Supplies Last</p>")],
     ["Eclipse Cards and Hobby", itemPage("<p>Purchase in-store only</p>", "", "")],
     ["Impact Gaming Center", itemPage("<p>In-Store Purchase Only</p>")],
+    ["Mega Games Penrith", itemPage("<p>Please contact us for more information on this product. Only available in-store.</p>")],
+    ["Remi Card Trader", itemPage("<span>En magasin seulement</span> <span>$47.95</span>")],
     ["Spell Roo", itemPage('<div class="pickup-modal"><p>In store only · Eastwood</p><p>Pickup only. This item is at our Eastwood store.</p></div>')],
     ["Guelph Dragon", itemPage("", "", '<button type="button" disabled>In-store only</button>')],
     ["Trove of Collectibles", itemPage("", "", '<button type="submit" disabled>Requires 10 promotional points each</button>')],

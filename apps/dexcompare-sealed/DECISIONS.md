@@ -3898,3 +3898,22 @@ They stay up all year, and ChatGPT opens MTG Compare's 13 times a day. Their fir
 price from them. They now open as the deals pages do: the two deals most shoppers want, each with its price, and the day. The two come from the page's own
 list, in stock and never a pre-order, at the price and the discount the list shows, so the first line cannot disagree with it. A country with no deal under its
 stores' median keeps the count. `HolidaySalePage.tsx`, `topDeals` in `lib/deals.ts`, `tests/black-friday.test.ts`.
+
+## 2026-12-22: Offers most visitors cannot take, in the shops' own words
+
+The pages of the two cheapest shops of every product were read for what they say about who may buy and how it arrives (7,724 pages here, 6,259 on
+MTG Compare). Fifteen listings in stock here were not a box anyone could order and have posted. The wordings are rules now, each with the shop's text in the tests:
+
+- **"Pre orders are limited to Pokemon league attendees only"** (Dice Cup Cafe, UK): its Flowing Fists box at £160 and Elite Trainer Box at £50 led, the next
+  shop asking £200 and £75. `lib/invite-only.ts`.
+- **"LIVESTREAM ONLY", "(LIVE RIP ONLY)", "(Cassius Marsh Stream Only)"** on the title is a box the shop opens on its stream, never sent sealed (Roboskillz:
+  "Product purchases are to be opened during livestream"), and **"(local only)", "… IN STORE PICKUP"** one it does not post: `isTitledNotPosted` in
+  `lib/pickup-only.ts`. It reads the title alone, because a description says such things about tournaments and about pick-up in general. The listing still
+  names its product; it is only never a price. "Blue Sky Stream" is a Japanese set.
+- "(IN STORE, NO SHIP)" (Cellys Sports) and "LOCAL PICK UP/DELIVERY ONLY." (LVLUP Games) in the text a shop's feed gives, the same file.
+- "En magasin seulement" beside the price (Remi Card Trader) and "Only available in-store." as a sentence of its own, on the listing's own page:
+  `lib/page-stock-check.ts`.
+- Left alone, because anyone can buy: "(IN STOCK IN STORE)", "£5 cheaper in store", limits per customer, deposits, a shop that opens packs on its stream unless
+  the buyer asks for them sealed.
+- Read against every sentence and all 94,077 titles of the day: only these listings change. `tests/pickup-only.test.ts`, `tests/invite-only.test.ts`,
+  `tests/page-stock-check.test.ts`. The rules are the same on MTG Compare.
