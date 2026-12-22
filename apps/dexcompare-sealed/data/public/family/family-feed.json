@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-22T17:07:49.308Z",
+ "generatedAt": "2026-12-22T17:43:08.612Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -254,15 +254,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "30th Celebration - Knock Out Collection",
-   "url": "https://dexcompare.io/us/p/30th-celebration-knock-out-collection",
-   "cents": 1299,
+   "title": "Journey Together - 3 Pack Blister - Yanmega",
+   "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-yanmega",
+   "cents": 1500,
    "currency": "USD",
-   "store": "Northeast Games & Hobbies",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704152_in_1000x1000.jpg",
-   "refCents": 2400,
+   "store": "Devastation Store Miami",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610940_in_1000x1000.jpg",
+   "refCents": 2747,
    "refLabel": "median store price",
-   "savingPct": 46
+   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -456,7 +456,7 @@
    "currency": "EUR",
    "store": "Lake Cards",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/565220_in_1000x1000.jpg",
-   "refCents": 490,
+   "refCents": 495,
    "refLabel": "median store price",
    "savingPct": 49
   },
