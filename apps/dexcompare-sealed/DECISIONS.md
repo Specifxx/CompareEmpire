@@ -3224,3 +3224,12 @@ stays compared with the item price; the deals page and JSON-LD keep the item med
 Seen and left for the owner: under "Price + shipping" TCGplayer is compared by its item price (`pickBestPrice`, 2026-12-02), so it
 can wear "Best price" against a store's known delivered total while its own shipping is unknown. The Reddit feedback asks that unknown
 shipping stay out of cheapest-delivered claims; changing it moves the badge off a paid row, so it is the owner's call.
+
+## The eBay strips and in-feed eBay tiles are off (2026-12-22)
+
+Bill, 22 Dec: "focus on maximising new users and retention - so people might find ads annoying so we want to eliminate [them]". The
+page-level eBay strip (`EbayStrip`: browse, set, type, product, deals, packs, releases, stores, guides, 404) and the eBay tile dropped
+between products in long grids (`EbayFeedTile`) are off by one switch, `EBAY_STRIPS_ON` in `lib/ebay-ads.ts`. The 20 Dec placement read
+found no tagged order from eBay strips and in-content blocks in 14 days. Paid rows in price tables, the quick view and the sold-out
+box are the comparison and stay. The boxes around a strip are `empty:hidden`, so no gap is left. Watch: pages per phone visit and buy
+clickers per phone visitor, two weeks before against two weeks after.
