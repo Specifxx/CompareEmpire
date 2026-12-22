@@ -6,7 +6,7 @@ import type { TypeKey } from "../src/lib/sealed-title";
 // Real titles from the live price rows (2026-10-11): the product's eBay listings sit at the TOP of its price list, lowest price
 // first, so a part, a promo card or the wrong variant would lead the page. Each must be refused for that product, and the
 // ordinary sealed listings beside them kept.
-const refused = (t: string, type: TypeKey) => refusedListing(t) || refusedForType(t, type);
+const refused = (t: string, type: TypeKey) => refusedListing(t, type) || refusedForType(t, type);
 
 test("refused: a product's contents, a single card or promo, parts-only, a non-Pokémon-Center ETB on a Pokémon Center page, one item 'w/ case' on a case page", () => {
   for (const [t, type] of [
@@ -118,4 +118,93 @@ test("cases: a stated quantity that is not the case's is another product", () =>
   assert.equal(refusedForType("Pokémon Scarlet & Violet Elite Trainer Box Sealed Case (5x Koraidon, 5x Miraidon)", "etb-case"), false);
   assert.equal(refused("Pokemon TCG ME2.5 Ascended Heroes Elite Trainer Boxes Case (EN)", "etb-case"), false);
   assert.equal(refused("Pokemon SV8.5 Prismatic Evolutions Elite Trainer Box [x10] Sealed Case", "etb-case"), false);
+});
+
+// 2026-12-22: all 14,943 titles stored for the eBay row read again. These stood on a product's page, some as its cheapest eBay price.
+test("refused: fakes, parts, another language's edition, half boxes, and one box in a protector on a case page", () => {
+  for (const [t, type] of [
+    ["FAN MADE* 151 Sealed Booster Pack 1 Pack 10 Cards English", "booster-pack"],
+    ["Fake* Scarlet & Violet 151 Pokémon TCG Sealed Booster Pack *Fake", "booster-pack"],
+    ["Homemade Candle in a Pokemon Ascended Heroes Mini Tin w/ a Pokemon Pack!", "tin"],
+    ["10 BAGS English Pokémon TCG: Sword Shield Evolving Skies Booster Box", "booster-box"],
+    ["(2×) Pokémon New/Sealed ETB's - Miraidon & Ascended Heroes w/ Protective Cases", "etb-case"],
+    ["Pokemon Perfect Order Mega Evolution Store Display", "booster-box"],
+    ["Pokemon TCG Booster Bundle 151 / Prismatic / 30th / Ascended / WF / CR / PB / DR", "booster-bundle"],
+    ["N (Supporter) 30th Celebration Classic Collection 101 Classic Collection Holo", "booster-pack"],
+    ["Glaceon #0471 Prismatic Evolutions Exclusive Mini Tin Card Pokemon", "tin"],
+    ["First Partners Deluxe Pin - Pokemon Ascended Heroes Collection Exclusive", "collection"],
+    ["Pokemon Mad Party Pin Collection Bunnelby Pin", "collection"],
+    ["Pokémon CENTER TCG Cards SWSH EVOLVING SKIES ELITE TRAINER BOX ETB COIN", "pc-etb"],
+    ["Pokemon TCG Mega Battle Deck (Mega Gengar ex) Chips, Booklet", "deck"],
+    ["Pokemon TCG Sealed Promos - Mega Evolution & Phantasmal Flames Elite Trainer Box", "etb"],
+    ["Pokemon TCG Professor Juniper Premium Tournament Collection Accessories & Promos", "collection"],
+    ["Ogerpon ex Premium Collection Promos & Accessories", "collection"],
+    ["Charizard ex Special Collection Promos - Pokémon TCG", "collection"],
+    ["Delta Reign Build And Battle Promos", "build-battle"],
+    ["Pokemon Silver Tempest Sunflora Build And Battle Box Promo", "build-battle"],
+    ["Pokemon Chaos Rising 100% Master Set promos build n battle promos free postage", "build-battle"],
+    ["Pokemon Mini Tin And 50 Cards From Prismatic Evolutions", "tin"],
+    ["RIP LIVE ONLY Pokemon TCG Sword & Shield Lost Origin Giratina ETB English", "etb"],
+    ["LIVE ONLY! - Pokémon TCG: Prismatic Evolutions Booster Pack", "booster-pack"],
+    ["Pokémon Scarlet & Violet Paradox Rift Elite Trainer Box in different language", "etb"],
+    ["Pokémon TCG: Scarlet & Violet – Paldea Evolved Booster Box (36 Packs) (ES", "booster-box"],
+    ["Pokemon 151 Collection Alakazam-ex Französiche Ausgabe", "collection"],
+    ["Pokémon 30th Celebration Booster Bundle OVP Deustch 2026", "booster-bundle"],
+    ["Pokémon TCG Paldeas Schicksale Paldean Fates Trainer Box DE Mimigma", "etb"],
+    ["Pokémon Center DE Elite Trainer Box ME2 Fatale Flammen ETB Phantasmal Flames TCG", "pc-etb"],
+    ["Pokemon Cronoforze TEMPORAL FORCES CHECKLANE BLISTER Carvanha Promo Cosmo Holo", "blister"],
+    ["151C: Collect 151 Surprises Booster Pack", "booster-pack"],
+    ["Pokémon TCG 151 Hope Suprise Pikachu Family Art Booster Pack 2025", "booster-pack"],
+    ["Pokemon Inferno X Booster Pack Factory Sealed (Phantasmal Flames)", "booster-pack"],
+    ["Pokemon Card, Booster, Ninja Spinner M4 (Chaos Rising). FREE SHIPPING ON 4+ PACK", "booster-pack"],
+    ["Pokemon Card Game Mega Expansion Pack Phantasmal Flames Booster Box", "booster-box"],
+    ["Pokemon Phantasmal Flames Booster Box Half", "booster-box"],
+    ["Pokemon Sword & Shield Lost Origin Half ( 18 Packets )Booster Box Brand New", "booster-box"],
+    ["Pokémon SWSH Evolving Skies Build & Battle Booster Box Pokemon **New & Sealed", "booster-box"],
+    ["Pokemon TCG: Sword & Shield Lost Origin 36 Booster Packs No Box NEW UNWEIGHED!", "booster-box"],
+    ["36 Pokémon TCG Lost Origin Booster Packs W0 Display Box (Sealed)", "booster-box"],
+    ["Pokemon TCG Pitch Black Elite Trainer Box NO BOX/ ALL SEALED", "etb"],
+    ["Pokemon XY Breakpoint 3 Card Booster Gyarados Pack Art", "booster-pack"],
+    ["Pokémon TCG Scarlet & Violet Destined Rivals 1 Booster Pack Coin + 3 Promos", "booster-pack"],
+    ["Mint Sealed Pokemon TCG Ascended Heroes Booster Bundle - with Free Acylic Case", "booster-bundle-case"],
+    ["Prismatic Evolutions Booster Bundle Sealed + Perspex Display Case Pokemon TCG", "booster-bundle-case"],
+    ["Pokemon TCG Phantasmal Flames Booster Box New & Sealed + free case", "booster-box-case"],
+    ["Destined Rivals Booster Box Scarlet & Violet - Pokemon Team Rocket in Acryl Case", "booster-box-case"],
+    ["Pokemon - Scarlet & Violet 151 Elite Trainer Box ETB - Sealed- CASE INCLUDED", "etb-case"],
+    ["Pokemon - Hidden Fates Elite Trainer Box ETB NEW Sealed From Fresh Case", "etb-case"],
+    ["Pokémon TCG: Prismatic Evolutions Booster Bundle x1 (6packs)(Buy 10=Sealed Case)", "booster-bundle-case"],
+    ["10 Pokemon Abyss Eye Booster Packs Japanese Pitch Black.", "jp-booster-pack"],
+    ["Pokémon TCG 5 Mega Dream, Japanese Ascended Heroes Booster Packs", "jp-booster-pack"],
+    ["Japanese Pokemon Card Booter Box (of 30 Packs)-Unopened-Cyber Judge-Last one!", "jp-booster-pack"],
+    ["Pokemon Card Inferno X Box Booster M2 SEALED w/shrink Japanese", "jp-booster-pack"],
+    ["【USA SELLER】SHRINK SEALED Pokemon Sv8 Super Electric Breaker Booster Bx Japanese", "jp-booster-pack"],
+  ] as [string, TypeKey][])
+    assert.ok(refused(t, type), `${type}: ${t}`);
+});
+
+test("kept: the right listings those rules came close to", () => {
+  for (const [t, type] of [
+    ["Pokemon Scarlet & Voilet / Violet EX / SV1V / Booster Box / SEALED / Japanese /", "jp-booster-box"],
+    ["Pokémon 25th Anniversary Collection S8a Japanische Booster Box originalversiegelt", "jp-booster-box"],
+    ["Pokemon Wild Force Booster box sv5k Display Sealed Japanese Raikou Cronoforze", "jp-booster-box"],
+    ["2025 POKEMON SCARLET & VIOLET - HEAT WAVE ARENA SV9a (JAPANESE) - BOOSTER PACKS", "jp-booster-pack"],
+    ["Pokemon Inferno X 2025 Booster Pack Japanese M2 1x", "jp-booster-pack"],
+    ["Pokemon Card Game Scarlet & Violet High Class Pack Shiny Treasure ex Booster Box (Japanese)", "jp-booster-box"],
+    ["Pokemon Card Game Scarlet & Violet Expansion Pack Stellar Miracle Booster Box Japanese", "jp-booster-box"],
+    ["Pokemon Card 151 Booster Pack Japanese sv2a Box Fresh", "jp-booster-pack"],
+    ["Pokémon - Booster Box de Paradigm Trigger (JPN)", "jp-booster-box"],
+    ["Pokémon TCG Pokémon GO Pin Collection Box Squirtle Promo, Booster, Pin", "collection"],
+    ["Crown Zenith Deluxe Pin Collection Sealed Pokemon", "collection"],
+    ["Pokemon TCG 30th Celebration Poster Collection 3 Promos 3 Packs New Sealed", "collection"],
+    ["Pokemon Scarlet & Violet Archaludon EX Box 4 Booster Packs & 3 Promos NEW SEALED", "collection"],
+    ["Pokemon Go TCG Tins SNORLAX Promos Factory Sealed 2022", "tin"],
+    ["Pokemon TCG Forbidden Light Build & Battle Box Sealed 4 Booster Packs + Promo", "build-battle"],
+    ["Pokemon - Scarlet and Violet - Journey Together - Booster Box NO BOX TOPPER", "booster-box"],
+    ["Pokemon Perfect Order (Nihil Zero) Booster Box 36 Packs English Sealed", "booster-box"],
+    ["Pokemon Surging Sparks Booster Box Half Price Sealed", "booster-box"],
+    ["Prismatic Evolutions 10 x Booster Bundle in Display Case - Sealed", "booster-bundle-case"],
+    ["Pokemon Destined Rivals Booster Box Sealed Display Case, 6 Displays", "booster-box-case"],
+    ["Pokémon Mega Evolution - Base Set Booster Box (36 Boosters) ONE PER PERSON ONLY", "booster-box"],
+  ] as [string, TypeKey][])
+    assert.ok(!refused(t, type), `${type}: ${t}`);
 });

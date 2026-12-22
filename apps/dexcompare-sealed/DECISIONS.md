@@ -3709,3 +3709,29 @@ one without a photo; with nothing at MSRP the page keeps the general card.
 - `/advertise` had no picture at all: a page's `openGraph` replaces the site's whole one. It names the general card now. We opened 86 pages of
   this site, and no other kind was missing one.
 - `tests/msrp-og.test.ts`.
+
+## 2026-12-22: What the eBay row is: every stored title read again (Dex)
+
+The eBay row stands at the top of a product's price list with the cheapest delivered listing, so one wrong title is the first price a visitor
+sees. All 14,943 titles stored for the products were placed again by today's rules and the odd ones read: a fan-made pack led the page of
+Stellar Crown packs (A$11.10), half a Lost Origin box the page of the box (£389 beside £650), "10 BAGS" an Evolving Skies box (£97).
+
+- **Refused now** (`lib/ebay-rules.ts`): fakes and fan-made packs; one thing out of a box (a pin, a coin, the promos, the booklet, a mini tin's
+  card); "(2×)", "10 BAGS", a page of eight bundles to choose from; opened on a stream ("RIP LIVE ONLY"); half a booster box, and its packs with
+  no box; three-card packs on the ten-card pack's page; another language's edition in more spellings; China's own 151; on a case page, one
+  box in a protector ("with Free Acylic Case", "CASE INCLUDED").
+- **Japan's name for a set is the Japanese product** ("Inferno X Booster Pack … (Phantasmal Flames)", "Ninja Spinner M4 (Chaos Rising)"), unless
+  the listing says English. A Japanese single-pack page takes one pack: no box, no "10 Booster Packs". A bare "Booster Packs" stays:
+  sellers there write it for the one they sell.
+- **Japan's own wording is right on a Japanese page.** "Pokemon Card Game Scarlet & Violet High Class Pack …", "Expansion Pack", "Pokemon Card
+  151" and "Japanisch" were refused everywhere, so the Japanese pages lost listings for carrying their ordinary name. `refusedListing` takes
+  the type the title is read as and refuses them for the other types only. Measured on our shops' 7,111 titles on Japanese pages: 219 were
+  refused by the eBay rules, now 76.
+- **"Celebrations" is 2021's set, unless the title says the 30th and never the 25th** (`the30ths`, `lib/sealed-title.ts`): "Celebrations Elite
+  Trainer Box 30th Anniversary" (£84) stood on 2021's box (£320).
+- **Two shop titles** go with it: Singapore's collections page opened with a card storage box (S$15, "Long Card Box 30th Celebration"), and a
+  "Mew Ultra Premium Collection Box China". Nothing else among our 62,401 shop titles changes page.
+
+The website applies the refusals to stored rows too (`lib/ebay-read.ts`), so they work from the release; what a title is read as follows at the
+next eBay import. 126 stored titles leave or move, each one read; the eBay row changes on 46 pages, 24 of which show our labelled estimate
+until a right listing is found. Titles that came close and stay are in `tests/ebay-rules.test.ts`.
