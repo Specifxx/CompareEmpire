@@ -82,7 +82,16 @@ export interface BestPriceCardProps {
   tcg?: BestStore | null;
   /** The best price + cheapest measured shipping (the price table's "Price + shipping" ranking, lib/shipping-rank.ts): shown when the
    *  visitor picks that ranking. Null when no in-stock store has measured shipping. */
-  total?: { store: BestStore; shipCents: number; shipText: string; shipTitle: string } | null;
+  total?: {
+    store: BestStore;
+    shipCents: number;
+    shipText: string;
+    shipTitle: string;
+    /** The median delivered total of the in-stock stores with measured shipping (lib/shipping-rank.ts medianDelivered): the median
+     *  on the same basis as this headline. Null under 3 such stores. */
+    median?: number | null;
+    medianStores?: number;
+  } | null;
   /** The cheapest store's measured shipping for one item (lib/shipping.ts): the card's own shipping line, so the stacked tops
    *  (StoreTop, EbayTop, WithTotal) all carry the same lines and the cell keeps no blank space (BUG-06). Null when unmeasured.
    *  Named storeShip, not ship: EbayTop takes its own ship: string (eBay's shipping label). */
@@ -173,7 +182,10 @@ function TotalStoreTop({ total, ...props }: BestPriceCardProps & { total: NonNul
   // line, a "checked …" line and a badges line; without the same lines here the cell kept their height as blank space under
   // this top's button. Every line below mirrors StoreTop's, so the two tops are the same height.
   const perPack = packs ? Math.round((store.cents + total.shipCents) / packs) : null;
-  const { saving, msrpVs } = badgesFor(store.cents, props);
+  // The saving badge compares like with like (Reddit feedback, 2026-12-21): this delivered headline against the delivered median of
+  // the stores with measured shipping; MSRP stays against the item price (an MSRP is an item price).
+  const saving = medianSaving(store.cents + total.shipCents, total.median ?? null, total.medianStores ?? 0, "delivered");
+  const { msrpVs } = badgesFor(store.cents, props);
   return (
     <div>
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
@@ -216,6 +228,25 @@ function TotalStoreTop({ total, ...props }: BestPriceCardProps & { total: NonNul
   );
 }
 
+
+/** The median line on the basis the visitor ranks by: delivered (stores with measured shipping) under "Price + shipping", else item price. */
+function MedianFact({ market, median, medianStores, total }: { market: string; median: number | null; medianStores: number; total: BestPriceCardProps["total"] | null }) {
+  const delivered = useShipMode() === "total" && total?.median != null;
+  const cents = delivered ? total!.median! : median;
+  if (cents == null) return null;
+  return (
+    <div data-median-basis={delivered ? "delivered" : "item"}>
+      <dt className="inline">{delivered ? "Median delivered price " : "Median in-stock price "}</dt>
+      <dd className="tabular inline font-semibold text-ink">
+        {money(cents, market)}{" "}
+        <span className="font-normal text-muted">
+          across {plural(delivered ? total!.medianStores ?? 0 : medianStores, "store")}
+          {delivered ? " with measured shipping" : ""}
+        </span>
+      </dd>
+    </div>
+  );
+}
 
 /** The median and MSRP badges of a price: present for the store when they are, and then for eBay (a cheaper price only adds to them). */
 function badgesFor(cents: number, { median, medianStores, msrp }: BestPriceCardProps): { saving: string | null; msrpVs: MsrpBadge | null } {
@@ -474,14 +505,7 @@ function Card({ top, ...p }: BestPriceCardProps & { top: ReactNode }) {
               </dd>
             </div>
           )}
-          {median != null && (
-            <div>
-              <dt className="inline">Median in-stock price </dt>
-              <dd className="tabular inline font-semibold text-ink">
-                {money(median, market)} <span className="font-normal text-muted">across {plural(medianStores, "store")}</span>
-              </dd>
-            </div>
-          )}
+          <MedianFact market={market} median={median} medianStores={medianStores} total={p.total ?? null} />
           {msrp != null && (
             <div>
               <dt className="inline">US MSRP </dt>
