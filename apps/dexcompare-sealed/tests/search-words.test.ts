@@ -82,6 +82,9 @@ test("words that name no product are left out only when nothing has them", () =>
   assert.deepEqual(names("factory sealed vivid voltage booster box"), ["Vivid Voltage Booster Box"]);
   assert.deepEqual(names("cheap perfect order etb"), ["Perfect Order Elite Trainer Box"], '"order" is a word of the set');
   assert.equal(suggestQuery(MARKET, "cheap booster box"), null, "nothing was corrected");
+  assert.deepEqual(names("chilling reign booster box 36 packs"), ["Chilling Reign Booster Box"]);
+  assert.deepEqual(names("surging sparks booster pack"), [], "a box is not a pack: it is only the closest");
+  assert.equal(findProducts(MARKET, "surging sparks booster pack").closest[0].name, "Surging Sparks Booster Box");
   const every = names("pokemon cards");
   assert.equal(every.length, MARKET.length, "a search that names no product is every product");
   assert.equal(names("cheap").length, 0, "…but a price word alone is not");

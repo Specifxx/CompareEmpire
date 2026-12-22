@@ -3989,7 +3989,7 @@ its price was missing from the product's page. Read against all 76,990 store tit
 ## 2026-12-23: The search box finds a product by what people call it, and says what is close when nothing is
 
 About two hundred visitors in a month searched and got nothing (`search_zero` events, 23 November to 22 December), though we list most of what they asked for. The
-old search wanted every word typed to be in the product's name, type or set. Of 133 such searches 39 now find the product and 42 show the closest ones; the rest
+old search wanted every word typed to be in the product's name, type or set. Of 133 such searches 39 now find the product and 44 show the closest ones; the rest
 are things we do not list ("Chinese", "graded") or not words. 250 everyday searches were read before and after: the first results are the same or better.
 
 - **The dictionary is one file**, `lib/search-words.ts`: the series before the set ("sword shield vivid voltage"), other names ("30th anniversary", "advent

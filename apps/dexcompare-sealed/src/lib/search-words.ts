@@ -31,6 +31,7 @@ export const QUERY_PHRASES: [RegExp, string][] = [
   [/\bs\s*(?:&|and)\s*v\b/g, " sv "],
   [/\bpc\s*-?\s*etb/g, " pc etb "],
   [/\bpre\s*-?\s*orders?\b/g, " preorder "],
+  [/\b36\s*-?\s*(?:packs?|boosters?)\b/g, " 36 "], // a booster box's packs (TYPE_WORDS)
   [/\bsv\s*-?\s*151\b/g, " 151 "],
   [/\bdelta region\b/g, " delta reign "],
   // The first set of a series has the series' own name: "scarlet and violet base set" is SV1.
@@ -58,7 +59,7 @@ export const FILLER = new Set(
     "a an at by for from in is it my of on or to with near online shop store stores available stock " +
     "authentic brand exclusive factory genuine new official original real unopened " +
     "best buy cheap cheapest cost deal deals discount low lowest msrp order orders preorder price prices rrp sale sales value " +
-    "count ct date edition gift gifts pack packs release series set " +
+    "count ct date edition gift gifts release series set " +
     "australia canada europe uk usa"
   ).split(" "),
 );
