@@ -3307,3 +3307,10 @@ immediately and deploy urgently".
 - **Vercel's Bot Protection stays on "log", not "challenge"** (TCGEmpire DECISIONS.md, same day). In ten hours of challenge on 21 Dec it
   stopped no phone visitor's page here, but it did stop Meta's AI helper, link previews, site icons and 422 of our own server-side
   `go_click` events.
+
+## 2026-12-22: The release-age alarm reads Vercel's new status name
+
+- DexCompare's freshness check went red on every run from 21 Dec 15:42 UTC ("live build is 41 hours old") while the site had been
+  released five times since. PikaCompare's Vercel project was attached to this repository on 20 Dec, and with two projects Vercel names
+  the commit status after the project ("Vercel – dexcompare" instead of "Vercel"), so `scripts/last-build.sh` stopped at the last release
+  under the old name. It now reads either name and never the other project's. `tests/last-build.test.ts`.
