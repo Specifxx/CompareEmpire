@@ -1,5 +1,6 @@
 // The front door: "what should I buy a Pokémon fan today?" Not a price-comparison grid: today's gift picks, budgets, ages, and
 // eBay finds, each in the visitor's own region and currency.
+import type { Metadata } from "next";
 import EbayFinds from "@/components/EbayFinds";
 import PerRegion from "@/components/PerRegion";
 import { TileGrid } from "@/components/ProductTile";
@@ -9,6 +10,8 @@ import { money, REGION_LIST, type Region } from "@/lib/regions";
 import { ARTICLES } from "@/lib/articles";
 import GuidePhoto, { guidePhotos } from "@/components/GuidePhoto";
 import ArticleThumb from "@/components/ArticleThumb";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const NOW = Date.now();
 
