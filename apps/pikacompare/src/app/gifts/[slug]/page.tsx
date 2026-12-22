@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import GuidePhoto from "@/components/GuidePhoto";
 import EbayFinds from "@/components/EbayFinds";
 import PerRegion from "@/components/PerRegion";
 import { TileGrid } from "@/components/ProductTile";
@@ -35,7 +36,6 @@ export default function GiftGuide({ params }: { params: { slug: string } }) {
         <a href="/">Home</a> › <span>{g.title}</span>
       </nav>
       <section className="guide-head">
-        <span className="emoji big">{g.emoji}</span>
         <div>
           <h1>{g.title}</h1>
           {g.tier ? (
@@ -76,10 +76,10 @@ export default function GiftGuide({ params }: { params: { slug: string } }) {
       </section>
       <section>
         <h2>{g.kind === "budget" ? "Other budgets" : "Other ages"}</h2>
-        <div className="cards">
+        <div className="cards four">
           {others.map((o) => (
             <a key={o.slug} className="card" href={`/gifts/${o.slug}`}>
-              <span className="emoji">{o.emoji}</span>
+              <GuidePhoto slug={o.slug} />
               <b>{o.title}</b>
             </a>
           ))}

@@ -8,7 +8,8 @@ export interface RegionInfo {
   region: Region;
   market: Market;
   name: string;
-  flag: string;
+  /** The name after "in" ("in the United States"). */
+  inName: string;
   currency: string;
   locale: string;
   ebayHost: string;
@@ -16,11 +17,11 @@ export interface RegionInfo {
 }
 
 export const REGIONS: Record<Region, RegionInfo> = {
-  us: { region: "us", market: "US", name: "United States", flag: "🇺🇸", currency: "USD", locale: "en-US", ebayHost: "www.ebay.com", ebayFeed: "EBAY_US" },
-  uk: { region: "uk", market: "UK", name: "United Kingdom", flag: "🇬🇧", currency: "GBP", locale: "en-GB", ebayHost: "www.ebay.co.uk", ebayFeed: "EBAY_GB" },
-  ca: { region: "ca", market: "CA", name: "Canada", flag: "🇨🇦", currency: "CAD", locale: "en-CA", ebayHost: "www.ebay.ca", ebayFeed: "EBAY_CA" },
-  au: { region: "au", market: "AU", name: "Australia", flag: "🇦🇺", currency: "AUD", locale: "en-AU", ebayHost: "www.ebay.com.au", ebayFeed: "EBAY_AU" },
-  eu: { region: "eu", market: "EU", name: "Europe", flag: "🇪🇺", currency: "EUR", locale: "en-IE", ebayHost: "www.ebay.de", ebayFeed: "EBAY_DE" },
+  us: { region: "us", market: "US", name: "United States", inName: "the United States", currency: "USD", locale: "en-US", ebayHost: "www.ebay.com", ebayFeed: "EBAY_US" },
+  uk: { region: "uk", market: "UK", name: "United Kingdom", inName: "the United Kingdom", currency: "GBP", locale: "en-GB", ebayHost: "www.ebay.co.uk", ebayFeed: "EBAY_GB" },
+  ca: { region: "ca", market: "CA", name: "Canada", inName: "Canada", currency: "CAD", locale: "en-CA", ebayHost: "www.ebay.ca", ebayFeed: "EBAY_CA" },
+  au: { region: "au", market: "AU", name: "Australia", inName: "Australia", currency: "AUD", locale: "en-AU", ebayHost: "www.ebay.com.au", ebayFeed: "EBAY_AU" },
+  eu: { region: "eu", market: "EU", name: "Europe", inName: "Europe", currency: "EUR", locale: "en-IE", ebayHost: "www.ebay.de", ebayFeed: "EBAY_DE" },
 };
 
 export const REGION_LIST: Region[] = ["us", "uk", "ca", "au", "eu"];

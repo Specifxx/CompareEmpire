@@ -32,8 +32,9 @@ test("Google: own writing indexed and in the sitemap; product pages and the find
   assert.match(src("src/app/layout.tsx"), /index: true, follow: true/);
   assert.match(src("src/app/p/[slug]/page.tsx"), /PRODUCT_PAGES_IN_GOOGLE \? undefined : \{ index: false, follow: true \}/);
   assert.match(src("src/app/find/page.tsx"), /index: false, follow: true/);
+  assert.match(src("src/app/list/page.tsx"), /index: false, follow: true/);
   const sm = src("src/app/sitemap.ts");
-  assert.doesNotMatch(sm, /\/p\/|\/find/, "no product or finder URL in the sitemap");
+  assert.doesNotMatch(sm, /\/p\/|\/find|\/list/, "no product or finder URL in the sitemap");
   assert.match(src("public/robots.txt"), /Sitemap: https:\/\/pikacompare\.com\/sitemap\.xml/);
   assert.doesNotMatch(src("public/robots.txt"), /Disallow: \//);
 });

@@ -3,6 +3,7 @@ import { PRODUCT_PAGES_IN_GOOGLE } from "@/lib/site";
 import { notFound } from "next/navigation";
 import PerRegion from "@/components/PerRegion";
 import PriceTable from "@/components/PriceTable";
+import SaveGift from "@/components/SaveGift";
 import EbayStrip from "@/components/EbayStrip";
 import { TileBody } from "@/components/ProductTile";
 import { catalogue, KIND_LABEL } from "@/lib/data";
@@ -65,6 +66,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               );
             }}
           </PerRegion>
+          <SaveGift slug={p.slug} />
           <h2 className="h3">What is it?</h2>
           <p>{KIND_ABOUT[p.kind]} The exact contents are printed on the box and the store&apos;s page.</p>
           <PerRegion>
@@ -75,7 +77,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                   <span className="muted">Good for:</span>{" "}
                   {g.map((x) => (
                     <a key={x.slug} className="chip" href={`/gifts/${x.slug}`}>
-                      {x.emoji} {x.title}
+                      {x.title}
                     </a>
                   ))}
                 </p>
