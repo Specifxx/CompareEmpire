@@ -12,7 +12,7 @@
 // link). Styling is inherited (currentColor and
 // translucent borders) so the same file sits on light and dark sites; a site
 // passes its own button class. The same file is copied into every site.
-import { useState, type CSSProperties, type FormEvent } from "react";
+import { useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { track } from "@vercel/analytics";
 import { xpSignup } from "@/components/Xp";
 import { followsRestock } from "@/lib/follow";
@@ -64,7 +64,7 @@ export function PriceAlertForm({
   priceCents: number | null;
   className?: string;
   buttonClassName?: string;
-  summary?: string;
+  summary?: ReactNode;
   /** a real button (the site's `buttonClassName`) with a bell, for the spot beside the best price; the quiet link otherwise */
   prominent?: boolean;
   /** called once an alert is saved (the after-buy offer counts it) */
