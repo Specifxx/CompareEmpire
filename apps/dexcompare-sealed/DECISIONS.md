@@ -3223,6 +3223,18 @@ email address or a long number. No id, no URL, nothing kept past the tab, no vis
 the Monday report's "What the data says, what we change" list. Never add a step or page class without keeping every key under 100
 (Vercel answers 100 groups a query; `tests/visit-signals.test.ts`).
 
+## 2026-12-22 — Statically prerendered pages never answer HTTP 500 on refresh; regional copies name their country
+
+Bill: a full SEO and AEO audit, shipped now; page visitors are the first priority.
+
+- **HTTP 500 on refresh.** `ensureLiveData()` read the live manifest with `fetch(..., { cache: "no-store" })`. When a sitemap or
+  another statically prerendered route regenerated, Next threw "Page changed from static to dynamic at runtime": the first request
+  (Bingbot on the sitemaps) got a 500. It now uses node's own http client, which Next does not patch
+  (`tests/live-data-static.test.ts`).
+- **One title for four to seven copies.** Guides, tools and hubs offered in several regions shared one `<title>` and one meta
+  description. Outside the US they now name the country (`lib/regional-copy.ts`, `tests/regional-copy.test.ts`); the US copies, the
+  visible headings and the URLs are unchanged.
+
 ## 2026-12-22: No "View deal at <store>" button in the quick view; test k1 ended
 
 Bill, 22 Dec, with a screenshot of Dex's Chaos Rising quick view: "we should get rid of the 'view deal at' on all the quickview opens as

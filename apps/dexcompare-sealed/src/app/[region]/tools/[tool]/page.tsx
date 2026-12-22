@@ -1,3 +1,4 @@
+import { descriptionIn, titleIn } from "@/lib/regional-copy";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -35,15 +36,15 @@ export function generateMetadata({ params }: { params: { region: string; tool: s
   const t = TOOL_BY_SLUG.get(params.tool);
   if (!t) return {};
   const meta = pageMeta({
-    title: toolTitleIn(t, r.region),
-    description: t.description,
+    title: titleIn(toolTitleIn(t, r.region), r),
+    description: descriptionIn(t.description, r),
     path: toolHref(r.region, t.slug),
     // Indexed only in the tool's TOOL_INDEX_REGIONS (2026-11-24; US, plus AU for the two tools that read the region): elsewhere
     // noindex, its own canonical and no hreflang.
     alternates: toolIndexed(r.region, t) ? regionAlternates(r.region, `/tools/${t.slug}`, toolRegions(t).filter((x) => toolIndexed(x, t))) : undefined,
     noindex: !toolIndexed(r.region, t),
   });
-  return { ...meta, title: toolMetaTitle(toolTitleIn(t, r.region)) };
+  return { ...meta, title: toolMetaTitle(titleIn(toolTitleIn(t, r.region), r)) };
 }
 
 export default function ToolPage({ params }: { params: { region: string; tool: string } }) {
