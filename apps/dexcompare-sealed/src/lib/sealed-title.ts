@@ -223,9 +223,10 @@ const FOREIGN = new RegExp(
 // English box's page), "Booster de 10 Cartes EV03.5", "Ultra-Premium Dracaufeu", "30 Jahre Ultra-Premium-Kollekt Tag". Read unless
 // the title says English: a Spanish shop's "Noviembre Ultra Premium Collection (Inglés)" and "Box Méga-Latias ex - EN" are English.
 // "Celebraciones 30 Aniversario | Celebrations 30th" is a Spanish shop's name for both and proves neither, so it needs the rest.
+// The accent is the French name of a set English spells the same: "Méga-Évolution", "Booster Détective Pikachu" (konobacards, €50).
 const FOREIGN_EDITION =
   /\bde\s+\d{1,2}\s+(?:boosters?|cartes)\b|\bev\s*-?\s*\d{2}(?:[.,]\d)?\b|\bset\s*de\s*base\b|\b(?:dracaufeu|amphinobi|noctali|mentali|miaouss|tortank|florizarre|originel(?:le)?|anniversaire|journee|soiree|jahre|kollekt)\b/i;
-const FRENCH_MEGA = /\bm[éÉ]ga\b/i;
+const FRENCH_ACCENT = /\b(?:m[éÉ]ga|d[éÉ]tective)\b/i;
 // China's own First Partner boxes (one promo card, a frame and a Chinese pack: EUR 15 and A$28, next to the English collection's A$60).
 // The English product is the "Illustration Collection", "Vol. 1" at some shops; China's is a "Gift Box" or a "Vol. 3 Box", and its
 // title needn't say Chinese ("30th Anniversary First Partners Gift Box Vol.3", "First Partner Gift Box - Squirtle").
@@ -1163,7 +1164,7 @@ export function identify(title: string, opts: { strict?: boolean } = {}): Sealed
   );
   if (!t) return "unclassified";
   if (FOREIGN.test(t) || LANG_NAMES_RE.test(normalizeTitle(title)) || LAST_CODE.test(decodeEntities(title).trim())) return "foreign";
-  if ((FOREIGN_EDITION.test(t) || FRENCH_MEGA.test(title) || CHINESE_FIRST_PARTNER.test(t)) && !SAYS_ENGLISH.test(title)) return "foreign";
+  if ((FOREIGN_EDITION.test(t) || FRENCH_ACCENT.test(title) || CHINESE_FIRST_PARTNER.test(t)) && !SAYS_ENGLISH.test(title)) return "foreign";
   if (NOT_SEALED.test(t) || DAMAGED.test(normalizeTitle(title)) || GRADED.test(normalizeTitle(title)) || WORLDS_CARD.test(normalizeTitle(title))) return "not-sealed";
   if (ACCESSORY.test(t)) return "accessory";
   if (BINDER.test(t) && !/binder\s*collection/i.test(t)) return "accessory";
