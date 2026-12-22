@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { demotePlaceholderPrices, demoteSuspectStores, distrustRead, dormantStores, dropHighOutliers, dropLowOutliers, dropUnlistedOptions, offerRef, pickName, planMoves, priceOf, rankImages, rowsFromReads, sourcesFor, type StoreRead } from "../src/lib/importer";
+import { demotePlaceholderPrices, demoteSuspectStores, distrustRead, dormantStores, dropHighOutliers, dropLowOutliers, dropUnlistedOptions, isBorrowedPhoto, offerRef, pickName, planMoves, priceOf, rankImages, rowsFromReads, sourcesFor, tcgPhotoKeys, type StoreRead } from "../src/lib/importer";
 import { readShopifyCollection } from "../src/lib/feeds";
 import { headlineOffer, offerStock, openStoreCount, rankOffers, OFFER_STALE_MS } from "../src/lib/sealed-offers";
 import type { FeedProduct } from "../src/lib/feeds";
@@ -236,6 +236,34 @@ test("images: TCGplayer's photo first, then a store photo named for the product,
   const tcg = { url: "https://tcgplayer-cdn.tcgplayer.com/product/1_in_1000x1000.jpg", marketplace: true, area: 0, words };
   assert.deepEqual(rankImages([unknown, small, generic, named, tcg]), [tcg.url, named.url, generic.url, small.url, unknown.url]);
   assert.deepEqual(rankImages([small, small, generic]), [generic.url, small.url]);
+});
+
+test("images: a page doesn't keep TCGplayer's photo of a product that stands on another page", () => {
+  const photo = (id: number) => `https://tcgplayer-cdn.tcgplayer.com/product/${id}_in_1000x1000.jpg`;
+  const of = (title: string) => {
+    const id = identify(title);
+    assert.ok(isIdentity(id), title);
+    return id;
+  };
+  const four = of("Pokémon 30th Celebration Mini Tin 4-Pack (Sam's Club)");
+  const one = of("Pokemon 30th Celebration Mini Tin");
+  const box = of("Pokemon Delta Reign Booster Box");
+  assert.notEqual(four.groupKey, one.groupKey);
+  const row = (identity: SealedIdentity, imageUrl: string) => ({ identity, title: identity.name, url: "https://x.example/p", priceCents: 5291, inStock: true, imageUrl });
+  const read = (s: StoreConfig, rows: StoreRead["rows"], photos?: StoreRead["photos"]): StoreRead => ({ store: s, ok: true, error: null, rows, products: rows.length, rediscovered: false, ms: 0, photos });
+  const keys = tcgPhotoKeys([
+    // A shop that hotlinks TCGplayer's photo doesn't say whose it is.
+    read(store, [row(one, photo(735958)), row(one, "https://cdn.shopify.com/s/files/1/mini-tin.jpg")]),
+    read(TCGPLAYER, [row(four, photo(735958))], [{ identity: box, imageUrl: photo(712094) }, { identity: box, imageUrl: photo(735958) }]),
+  ]);
+  assert.deepEqual([...keys], [[photo(735958), four.groupKey], [photo(712094), box.groupKey]]);
+
+  assert.equal(isBorrowedPhoto({ groupKey: one.groupKey, imageUrl: photo(735958) }, keys), true); // the four-pack's, on the page of one tin
+  assert.equal(isBorrowedPhoto({ groupKey: four.groupKey, imageUrl: photo(735958) }, keys), false);
+  // A photo this run knows nothing of (TCGplayer's row was not read), a shop's, or none: the page keeps what it has.
+  assert.equal(isBorrowedPhoto({ groupKey: one.groupKey, imageUrl: photo(1) }, keys), false);
+  assert.equal(isBorrowedPhoto({ groupKey: one.groupKey, imageUrl: "https://cdn.shopify.com/s/files/1/mini-tin.jpg" }, keys), false);
+  assert.equal(isBorrowedPhoto({ groupKey: one.groupKey, imageUrl: null }, keys), false);
 });
 
 test("stock states: stale rows are unknown and never the headline", () => {

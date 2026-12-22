@@ -1044,6 +1044,26 @@ async function pickImage(cands: ImageCandidate[]): Promise<string | null> {
   return null;
 }
 
+/** TCGplayer's photos of this run (its listings', then its catalogue's), each with the key of the product it is of. */
+export function tcgPhotoKeys(reads: StoreRead[]): Map<string, string> {
+  const keys = new Map<string, string>();
+  for (const r of reads) {
+    if (!isMarketplace(r.store)) continue;
+    for (const row of r.rows) if (isTcgImage(row.imageUrl)) keys.set(row.imageUrl!, row.identity.groupKey);
+    for (const ph of r.photos ?? []) if (!keys.has(ph.imageUrl)) keys.set(ph.imageUrl, ph.identity.groupKey);
+  }
+  return keys;
+}
+
+/**
+ * Is this page's photo TCGplayer's photo of a product that stands on another page? A page keeps a TCGplayer photo for good, so the
+ * page of one 30th Celebration mini tin kept the Sam's Club four-pack's, from the day the four-pack was read as a mini tin.
+ */
+export function isBorrowedPhoto(page: { groupKey: string; imageUrl: string | null }, photoKeys: ReadonlyMap<string, string>): boolean {
+  const of = page.imageUrl ? photoKeys.get(page.imageUrl) : undefined;
+  return of !== undefined && of !== page.groupKey;
+}
+
 /**
  * A sold-out option is a row on a page we have, never the start of one: a 2017 case, at the one shop whose box listing still names it.
  * Takes out the sold-out options of products that no shop lists on their own or has in stock, and that no stored offer is of (`listed`,
@@ -1076,8 +1096,10 @@ export function dropUnlistedOptions(reads: StoreRead[], listed: ReadonlySet<stri
  *   - every other name is re-run through cleanName, which learns new store
  *     noise between runs ("[CRI - 3]", "(anglais)", "MAX 1 PER CUSTOMER");
  *   - a product with a store photo takes TCGplayer's instead when TCGplayer
- *     lists it (pickImage), and every photo set this run is HEAD-checked
- *     (sweepImages), so a 404 is cleared and refilled next run.
+ *     lists it (pickImage), a product with TCGplayer's photo of another
+ *     page's product takes one of its own (isBorrowedPhoto), and every photo
+ *     set this run is HEAD-checked (sweepImages), so a 404 is cleared and
+ *     refilled next run.
  * Not on a partial (--only) run, which sees only some of the listings to
  * choose from. A product with no photo gets one on any run.
  */
@@ -1156,10 +1178,13 @@ async function upsertProducts(reads: StoreRead[], full: boolean): Promise<{ ids:
     ]);
   }
   // Photos: a product with none gets the best on offer; on a full run one with
-  // a store photo moves to TCGplayer's when TCGplayer lists it.
+  // a store photo moves to TCGplayer's when TCGplayer lists it, and one with
+  // the photo of another page's product (isBorrowedPhoto) gets its own.
   const image = new Map<string, string>();
+  const photoKeys = tcgPhotoKeys(reads);
   await mapLimit([...images], 4, async ([id, cands]) => {
-    const current = byId.get(id)!.imageUrl;
+    const page = byId.get(id)!;
+    const current = full && isBorrowedPhoto(page, photoKeys) ? null : page.imageUrl;
     if (current && (!full || isTcgImage(current) || !cands.some((c) => c.marketplace))) return;
     const url = await pickImage(current ? cands.filter((c) => c.marketplace) : cands);
     if (url && url !== current) image.set(id, url);
