@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pageStockVerdict } from "../src/lib/page-stock-check";
-import { verifyCheapestPages, type ImportRow, type StoreRead } from "../src/lib/importer";
+import { pageStockVerdict, policyPostsNothing } from "../src/lib/page-stock-check";
+import { demoteShopsThatPostNothing, verifyCheapestPages, type ImportRow, type StoreRead } from "../src/lib/importer";
 
 // Real wordings from the Delta Reign Elite Trainer Box pages, 2026-11-09.
 const DYNAMIC = `<main><div><span class="dcc-instore__title">In Store Only</span><span class="dcc-instore__sub">This item is available to buy in person at our store.</span></div><button>Add to cart</button></main>`;
@@ -68,4 +68,94 @@ test("a gated release page is not a buyable price", () => {
 test("Thistle Tavern and Obsidia gate wording", () => {
   for (const h of ["Please sign in with your Thistle Tavern customer account to buy this restricted product", "This product is allocated via the Lottery System"])
     assert.equal(gateVerdict(`<html><body><p>${h}</p></body></html>`).ok, false, h);
+});
+
+// Read on the shops' own pages on 2026-12-22. A visitor who cannot walk in cannot buy from any of them.
+test("a shop that takes no orders, or posts none, loses every row", () => {
+  for (const h of [
+    "Our online store is not currently accepting orders until we can ensure the shop is adequately stocked!", // Columbus Card Shop
+    "We are currently doing in-store pickup only. We are not shipping any orders.", // Larry's Game Store
+    "WE ARE CURRENTLY NOT SHIPPING ORDERS. LOCAL PICKUP ONLY.",
+    "All online orders are for in-store pickup at Cedar Falls or Cedar Rapids.", // Dark Vassal Gaming
+    "📍 In-store pickup only — we do not ship. Collect at our Chicago shop.", // Collection House Cafe
+    "Shipping Methods: We do not ship Hold Time: Orders not picked up after 14 days will be cancelled", // Common Ground Games
+    "How To Get: All items are in-store pick up only.", // Game Realm
+    "Due to limited stock, we only offer store pick up", // Twin Moons TCG
+  ]) {
+    const v = pageStockVerdict(`<header>${h}</header><main><h1>Delta Reign Booster Box</h1><button>Add to cart</button></main>`);
+    assert.equal(v.ok === false && v.shopWide, true, h);
+  }
+  const item = pageStockVerdict("<main><p>Pickup only — Strathfield</p><p>This item cannot be shipped.</p><button>Add to cart</button></main>"); // Top Deck Gaming
+  assert.deepEqual(item, { ok: false, reason: "collected from the shop, never posted", shopWide: false });
+});
+
+test("a shop that posts is believed, whatever else it says about pickup and shipping", () => {
+  for (const h of [
+    "(Local Pick-Up Only) Pokemon Scarlet & Violet: 151 Ultra Premium Collection", // another product's title (AC Games)
+    "Warehouse - Shipping Only In stock Flagstaff - In Store Pickup Only Out of stock", // Geekery
+    "Mystery Blind Box Figures (Pickup Only)", // a menu
+    "We do not ship internationally.",
+    "We don't ship on weekends or holidays.",
+    "We do not ship tracked packages to PO BOXES.",
+    "We do not ship to P.O. Boxes.",
+    "No shipping on Saturdays.",
+    "Sorry! We don't ship here.",
+    "We don't ship directly to the US.",
+    "We don't currently ship overseas.",
+    "Order online, pick up at Cedar Falls or Cedar Rapids", // Dark Vassal's other line, which on its own proves nothing
+    "Shipping is currently on pause until December 30th. Orders placed now go out then.", // WP Games: an order still arrives
+    "We are not shipping orders until January 2nd.",
+    "We are not shipping orders this week.",
+    "All online orders are for store pickup or delivery.",
+    "We are offering local pickup only on booster cases.",
+    "Our website is not accepting orders from outside Canada.",
+    "This item cannot be shipped to Alaska or Hawaii.",
+  ])
+    assert.deepEqual(pageStockVerdict(`<header>${h}</header><main><button>Add to cart</button></main>`), { ok: true }, h);
+});
+
+const policy = (text: string) => `<nav>Home Pokémon Contact</nav><h1>Shipping policy</h1><div class="rte"><p>${text}</p></div>`;
+const POSTS_NOTHING = [
+  "Shipping is not available at this time.", // Cosmic Games
+  "We are currently only offering in-store pickup", // Gamer's Gauntlet
+  "We currently do not ship orders. All orders placed online are for pick-up only.", // Balance Gaming
+  "Currently Common Ground Games does not ship and our website orders are for in-store pickup only.",
+];
+test("a shipping policy that says nothing is posted is read as that, and no other is", () => {
+  for (const t of POSTS_NOTHING) assert.equal(policyPostsNothing(policy(t)), true, t);
+  for (const t of [
+    "We only ship to within Australia.", // Raptor Games: its cart quoted nothing on 21 December, and it ships
+    "We proudly ship collectibles worldwide. Rates are calculated automatically at checkout.", // Ultima Supply, the same
+    "FREE Shipping Over $200. FREE In-Store Pick Up.", // PVP Shoppe, the same
+    "International shipping is not available at this time.",
+    "We do not ship orders over $1,000 without a signature.",
+    "Case orders are for pickup only.",
+    "Free in store pickup is available. Orders ship in 2 days.",
+  ])
+    assert.equal(policyPostsNothing(policy(t)), false, t);
+});
+
+test("only a shop whose cart quoted no delivery is asked, and only its own words write it off", async () => {
+  const reads = [
+    read("gauntlet", [["https://gauntlet.example/products/a", 7500], ["https://gauntlet.example/products/b", 9500]]),
+    read("silentcart", [["https://silentcart.example/products/a", 7600]]),
+    read("quoted", [["https://quoted.example/products/a", 7700]]),
+    read("nopolicy", [["https://nopolicy.example/products/a", 7800]]),
+  ];
+  const asked: string[] = [];
+  const pages: Record<string, string> = {
+    "https://gauntlet.example/policies/shipping-policy": policy(POSTS_NOTHING[1]),
+    "https://silentcart.example/policies/shipping-policy": policy("We only ship to within Australia."),
+  };
+  const out = await demoteShopsThatPostNothing(
+    reads,
+    async (u) => {
+      asked.push(u);
+      return pages[u] ?? null;
+    },
+    (key) => key === "quoted",
+  );
+  assert.deepEqual(out, ["gauntlet"]);
+  assert.deepEqual(reads.map((r) => r.rows.map((x) => x.inStock)), [[false, false], [true], [true], [true]]);
+  assert.equal(asked.some((u) => u.includes("quoted.example")), false);
 });

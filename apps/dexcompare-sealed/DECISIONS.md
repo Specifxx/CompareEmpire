@@ -3293,7 +3293,8 @@ cost: a false price at the top of the table hurts more than a missed one. Owner 
 Bill, 22 Dec: "the biggest issue is dexcompare and mtg visitors dropped sharply within the past couple days … diagnose and fix
 immediately and deploy urgently".
 
-- **Most of the fall was our own counting.** From the release of 19 Dec 00:39 UTC page views were kept for 1 visitor in 3 (PR 655, to
+- **Our own counting made a real fall look bigger.** (Corrected the same day; this first said it was most of the fall. Phone visitors
+  from Western countries, a figure that was never sampled, more than halved between 17 and 19 Dec.) From the release of 19 Dec 00:39 UTC page views were kept for 1 visitor in 3 (PR 655, to
   save on Web Analytics): the dashboard's Visitors read 991 on 18 Dec, then 251, 190 and 226. `stripQuery`
   (`components/SiteAnalytics.tsx`) sends every person's page views again; scripted browsers are still left out. For 19 to 22 Dec
   multiply Visitors and Page Views by 3. The saving was put at US$0.6 a day and was about US$0.05: page views are about 2,600 a day
@@ -3380,3 +3381,19 @@ could compare. No buyer complaint was found, so no page calls it a scam: it is s
 - Out of `src/data/stores.json` and into `BLOCKED_STORES`, so no import, probe or older data file can show a row of it.
 - Its store page redirects to `/us/stores` through `lib/retired-stores.ts` (URL freeze). It must never be probed back in.
 - `CASE_STORES_LEFT_OUT` in the case guide is gone: the block covers it.
+
+## 2026-12-22: A shop that posts nothing is not the cheapest shop
+
+`/us/in-stock-at-msrp` named Columbus Card Shop cheapest on five products and Larry's Game Store on one. Columbus's own banner says its
+store is "not currently accepting orders", Larry's says "We are not shipping any orders", and both leave the cart button working, so
+their feeds look normal. Ten US and Canadian shops were like this, cheapest on about 40 products.
+
+- `lib/page-stock-check.ts` now reads those sentences on the product pages the import already opens, and the shop's rows are written as
+  sold out until the words go. It wants a whole sentence about the shop's orders: "pickup available", one item's "local pick-up only",
+  "we do not ship to PO boxes" and "not shipping until 2 January" change nothing.
+- Some shops say it only on their shipping policy. A shop whose cart quoted no delivery in the last weekly check
+  (`shipping-rates.json`) has that page opened once per import (`demoteShopsThatPostNothing`), and only its own words count.
+- **A silent cart is not proof.** Asked again by hand, 40-odd shops' carts offered no delivery, and PVP Shoppe, Raptor Games and Ultima
+  Supply were among them: all three ship. Never drop a shop on that alone.
+- Tried on one real page of each of 848 shops before merging: the new rules refused the ten and no shop that posts.
+  `tests/page-stock-check.test.ts`.
