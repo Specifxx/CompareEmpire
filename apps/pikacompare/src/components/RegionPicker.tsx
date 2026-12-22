@@ -27,7 +27,7 @@ export default function RegionPicker() {
       >
         {REGION_LIST.map((k) => (
           <option key={k} value={k}>
-            {REGIONS[k].flag} {REGIONS[k].market}
+            {REGIONS[k].market}
           </option>
         ))}
       </select>

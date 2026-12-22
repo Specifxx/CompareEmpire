@@ -7,6 +7,7 @@ import { catalogue } from "@/lib/data";
 import { GUIDES, guidePicks, picksFor, tierRange, type Guide } from "@/lib/gifts";
 import { money, REGION_LIST, type Region } from "@/lib/regions";
 import { ARTICLES } from "@/lib/articles";
+import GuidePhoto, { guidePhotos } from "@/components/GuidePhoto";
 import ArticleThumb from "@/components/ArticleThumb";
 
 const NOW = Date.now();
@@ -26,6 +27,9 @@ export default function Home() {
   const budget = GUIDES.filter((g) => g.kind === "budget");
   const ages = GUIDES.filter((g) => g.kind === "age");
   const stockers = byRegion((r) => guidePicks(budget[0], products, r, NOW, 4));
+  // Three of today's picks at different sizes of gift.
+  const photos = guidePhotos();
+  const heroPhotos = ["small-gifts", "medium-gifts", "first-pokemon-cards"].flatMap((s) => photos.get(s) ?? []);
   const finds = products.slice(0, 120);
   return (
     <>
@@ -47,9 +51,9 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
-          <span>🎁</span>
-          <span>⚡</span>
-          <span>⭐</span>
+          {heroPhotos.map((src) => (
+            <img key={src} src={src} alt="" width={220} height={220} />
+          ))}
         </div>
       </section>
 
@@ -61,10 +65,10 @@ export default function Home() {
 
       <section id="budget">
         <h2>Shop by budget</h2>
-        <div className="cards">
+        <div className="cards five">
           {budget.map((g) => (
             <a key={g.slug} className="card" href={`/gifts/${g.slug}`}>
-              <span className="emoji">{g.emoji}</span>
+              <GuidePhoto slug={g.slug} />
               <b>
                 <PerRegion as="span">{(r) => tierLabel(g, r)}</PerRegion>
               </b>
@@ -76,10 +80,10 @@ export default function Home() {
 
       <section id="age">
         <h2>Shop by age</h2>
-        <div className="cards">
+        <div className="cards four">
           {ages.map((g) => (
             <a key={g.slug} className="card" href={`/gifts/${g.slug}`}>
-              <span className="emoji">{g.emoji}</span>
+              <GuidePhoto slug={g.slug} />
               <b>{g.title}</b>
               <span>{g.lede}</span>
             </a>
@@ -99,7 +103,7 @@ export default function Home() {
 
       <section>
         <h2>Guides for parents and gift-givers</h2>
-        <div className="cards">
+        <div className="cards five guides">
           {ARTICLES.map((a) => (
             <a key={a.slug} className="card article" href={`/guides/${a.slug}`}>
               <ArticleThumb slug={a.slug} />

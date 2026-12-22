@@ -49,7 +49,6 @@ export interface Guide {
   tier?: BudgetTier;
   age?: AgeGroup;
   title: string; // region-free title ("Pokémon stocking stuffers")
-  emoji: string;
   lede: string;
   tips: string[];
 }
@@ -60,7 +59,6 @@ export const GUIDES: Guide[] = [
     kind: "budget",
     tier: "stocking-stuffers",
     title: "Pokémon stocking stuffers",
-    emoji: "🧦",
     lede: "Small, cheap and fun to open: blisters, mini tins and single packs that fit in a stocking.",
     tips: [
       "A blister or a mini tin is a better stocking filler than a loose pack: there is usually a promo card or a tin to keep.",
@@ -73,7 +71,6 @@ export const GUIDES: Guide[] = [
     kind: "budget",
     tier: "small-gifts",
     title: "Pokémon gifts on a small budget",
-    emoji: "🎁",
     lede: "Tins, small collection boxes and booster bundles that look like a proper present without costing much.",
     tips: [
       "Tins and collection boxes come with something to keep (a tin, a promo card, sometimes a pin or a figure), not only packs.",
@@ -86,7 +83,6 @@ export const GUIDES: Guide[] = [
     kind: "budget",
     tier: "medium-gifts",
     title: "Pokémon gifts in the middle",
-    emoji: "⭐",
     lede: "The sweet spot for a birthday or Christmas: Elite Trainer Boxes, bigger collections and Build & Battle kits.",
     tips: [
       "An Elite Trainer Box is the classic gift: packs plus sleeves, dice and a storage box for the cards.",
@@ -99,7 +95,6 @@ export const GUIDES: Guide[] = [
     kind: "budget",
     tier: "big-gifts",
     title: "Big Pokémon gifts",
-    emoji: "🎉",
     lede: "The main present: premium collections, Pokémon Center Elite Trainer Boxes and big bundles.",
     tips: [
       "Premium collections are made to look impressive under a tree: big boxes with figures, pins and promos.",
@@ -112,7 +107,6 @@ export const GUIDES: Guide[] = [
     kind: "budget",
     tier: "wow-gifts",
     title: "The wow Pokémon gift",
-    emoji: "🏆",
     lede: "For the fan who has everything: booster boxes and Ultra-Premium Collections.",
     tips: [
       "A booster box is a lot of packs: perfect for a family opening session or a serious collector.",
@@ -125,7 +119,6 @@ export const GUIDES: Guide[] = [
     kind: "age",
     age: "first-cards",
     title: "First Pokémon cards (ages 6 to 8)",
-    emoji: "🌱",
     lede: "For a young fan just starting out: things that are easy to open, come with a keepsake and do not cost much.",
     tips: [
       "Pokémon cards are sold for ages 6 and up. Our picks for little ones are small and have something to keep.",
@@ -138,7 +131,6 @@ export const GUIDES: Guide[] = [
     kind: "age",
     age: "kids",
     title: "Pokémon gifts for kids (ages 9 to 12)",
-    emoji: "⚡",
     lede: "The age when trading, playing and opening all happen at once: Elite Trainer Boxes, bundles and Build & Battle kits.",
     tips: [
       "At this age most fans want the newest set: it is what their friends are opening.",
@@ -151,7 +143,6 @@ export const GUIDES: Guide[] = [
     kind: "age",
     age: "learn-to-play",
     title: "Gifts to learn to play Pokémon",
-    emoji: "🎲",
     lede: "Ready-to-play decks and kits for a fan who wants to battle, not only collect.",
     tips: [
       "A ready-made deck is the easiest start: open it and play.",
@@ -164,7 +155,6 @@ export const GUIDES: Guide[] = [
     kind: "age",
     age: "teens-collectors",
     title: "Pokémon gifts for teens and collectors",
-    emoji: "💎",
     lede: "For older fans and collectors: booster boxes, premium collections and the most wanted sets.",
     tips: [
       "Collectors care about the set: the newest sets and anniversary products are the most wanted right now.",
@@ -226,7 +216,7 @@ export function picksFor(products: Product[], region: Region, now: number, filte
 }
 
 /** A guide's picks in one region. */
-export function guidePicks(g: Guide, products: Product[], region: Region, now: number, n = 18): Product[] {
+export function guidePicks(g: Guide, products: Product[], region: Region, now: number, n = 16): Product[] {
   if (g.kind === "budget" && g.tier) return picksFor(products, region, now, (_, v) => inTier(v.cheapest!, g.tier!, region), n, Math.ceil(n / 3));
   const kinds = AGE_KINDS[g.age!];
   const capCents: Record<AgeGroup, number | null> = { "first-cards": 4000, kids: 9000, "learn-to-play": 6000, "teens-collectors": null };

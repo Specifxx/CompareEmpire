@@ -38,9 +38,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </a>
           <nav>
             <a href="/find">Gift finder</a>
-            <a href="/#budget">By budget</a>
-            <a href="/#age">By age</a>
-            <a href="/guides">Parent guides</a>
+            <a href="/#budget">Budgets</a>
+            <a href="/#age">Ages</a>
+            <a href="/guides">Guides</a>
+            <a href="/list">My list</a>
           </nav>
           <RegionPicker />
         </header>

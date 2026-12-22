@@ -916,3 +916,16 @@ sites competing for one query, or Google reading one as a copy, would cost Dex. 
 After the pop-ups (2026-12-20) and the top banner (2026-12-21), a live check of every site still found cards that open on their own
 over the page. Off here behind a hard `false`: the sign-in/giveaway slide in the corner (`SIGNIN_CORNER_ON`) and the deals bubble, db1 ended early (`DB1.end` 2026-12-22T01:00Z). What stays: ads inside the page (price-table rows, in-page rows and
 strips), the bottom nav, the product page's buy bar, and alerts or sign-in a visitor asks for. Turn any back on only with the owner.
+
+## 2026-12-22: PikaCompare: a gift list to send to family, real photos instead of emoji, two gifts a row on phones
+
+Owner, 22 Dec: "our new sites we need opus to show some love to as well"; "clean and easy to understand".
+
+- **My gift list** (`/list`, `lib/gift-list.ts`): "Add to my gift list" on a product page keeps the slug in this browser; "Share this list" makes
+  a link that carries the list itself (`/list#g=slug,slug`). Nothing is stored or sent by us (the part after # never reaches a server), so
+  the site stays a static export. The person who opens it sees today's prices in their own country. `noindex`, not in the sitemap. Event
+  `gift_list` {add, remove, share, copy}. It is the reason to come back and to pass the site on.
+- **No emoji as pictures**: budgets, ages and the hero show real product photos of today's picks (`GuidePhoto`), a different product each. The
+  region picker lost its flags, which Windows draws as the letters "US".
+- Phones showed one giant card per row because the two-column rule sat above the base rule; it now comes last. The home page is 6,900px tall,
+  was 13,000. Rows are 4 or 5 cards wide with no orphan at the end.
