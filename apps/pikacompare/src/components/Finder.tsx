@@ -1,17 +1,14 @@
 "use client";
 // The gift finder: every product's per-region price is in the page (static), filtered in the browser. No request is made.
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import GiftTile from "./GiftTile";
+import { useRegion } from "./useRegion";
 import { KIND_LABEL, type Kind } from "@/lib/kinds";
 import { AGE_KINDS, BUDGET_TIERS, GUIDE_BY_SLUG, inTier, tierRange, type AgeGroup, type BudgetTier } from "@/lib/gifts";
+import type { GiftItem } from "@/lib/gift-item";
 import { money, REGIONS, type Region } from "@/lib/regions";
 
-export interface FinderItem {
-  s: string;
-  n: string;
-  k: Kind;
-  i: string | null;
-  p: Partial<Record<Region, number>>;
-  c: Partial<Record<Region, number>>;
+export interface FinderItem extends GiftItem {
   g: Record<Region, number>;
 }
 
@@ -24,22 +21,12 @@ const AGES: [AgeGroup | "", string][] = [
 ];
 
 export default function Finder({ items }: { items: FinderItem[] }) {
-  const [r, setR] = useState<Region>("us");
+  const r = useRegion();
   const [tier, setTier] = useState<BudgetTier | "">("");
   const [age, setAge] = useState<AgeGroup | "">("");
   const [kind, setKind] = useState<Kind | "">("");
   const [q, setQ] = useState("");
   const [n, setN] = useState(24);
-  useEffect(() => {
-    const read = () => {
-      const v = document.documentElement.getAttribute("data-r") as Region | null;
-      if (v && REGIONS[v]) setR(v);
-    };
-    read();
-    const mo = new MutationObserver(read);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-r"] });
-    return () => mo.disconnect();
-  }, []);
   const list = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     return items
@@ -98,21 +85,11 @@ export default function Finder({ items }: { items: FinderItem[] }) {
         </label>
       </div>
       <p className="muted">
-        {list.length} gift{list.length === 1 ? "" : "s"} in stock in {REGIONS[r].name}
+        {list.length} gift{list.length === 1 ? "" : "s"} in stock in {REGIONS[r].inName}
       </p>
       <div className="grid">
         {list.slice(0, n).map((it) => (
-          <a key={it.s} className="tile" href={`/p/${it.s}`}>
-            <div className="tile-img">{it.i ? <img src={it.i} alt="" loading="lazy" width={300} height={300} /> : <span className="noimg">🎁</span>}</div>
-            <div className="tile-kind">{KIND_LABEL[it.k]}</div>
-            <div className="tile-name">{it.n}</div>
-            <div className="tile-price">
-              <span className="from">from</span> <b>{money(it.p[r]!, r)}</b>
-            </div>
-            <div className="tile-stores">
-              {it.c[r] ?? 0} store{it.c[r] === 1 ? "" : "s"} in stock
-            </div>
-          </a>
+          <GiftTile key={it.s} it={it} r={r} />
         ))}
       </div>
       {list.length > n ? (
