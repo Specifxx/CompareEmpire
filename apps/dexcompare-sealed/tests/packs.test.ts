@@ -29,6 +29,7 @@ test("ETB pack counts by set: the 10-pack special sets, and Celebrations refuses
 test("blisters: the name says whether it is a 1-, 2- or 3-pack", () => {
   assert.equal(packsFor("blister", "sv8", "Surging Sparks Single Pack Blister"), 1);
   assert.equal(packsFor("blister", "sv8", "Surging Sparks 1 Pack Blister"), 1);
+  assert.equal(packsFor("blister", null, "Tournament Folio 3 Pack Series 1 Charizard, Blastoise, Venusaur"), null, "three folders, not three packs");
   // A bare checklane blister holds one pack or two depending on the set: no per-pack price.
   assert.equal(packsFor("blister", "sv8", "Surging Sparks Checklane Blister"), null);
   assert.equal(packsFor("blister", "sv8", "Surging Sparks Premium Checklane Blister"), null);

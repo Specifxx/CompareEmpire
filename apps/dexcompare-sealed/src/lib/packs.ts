@@ -87,7 +87,10 @@ export function packsFor(type: TypeKey, setCode: string | null, name = ""): numb
       // anything else: "Checklane 2-Pack Blister" holds two packs. A bare
       // "Checklane Blister" / "Premium Checklane Blister" holds one pack in
       // some sets and two in others (stores print both), so it gets no
-      // per-pack price rather than a guess.
+      // per-pack price rather than a guess. A "Tournament Folio 3 Pack" is
+      // three folders: no packs at all, also in a row stored before the
+      // classifier refused it.
+      if (/\bfolios?\b/i.test(name)) return null;
       if (/\b2[\s-]*(?:packs?|booster)\b|\btwo[\s-]*packs?\b/i.test(name)) return 2;
       if (/\b3[\s-]*(?:packs?|pk|booster)\b|\bthree[\s-]*packs?\b|\btriple\b/i.test(name)) return 3;
       if (/\b(?:single|1)[\s-]*(?:packs?|booster)\b/i.test(name)) return 1;

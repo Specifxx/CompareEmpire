@@ -174,3 +174,60 @@ export function movesAnswer(r: R, down: { name: string; before: number; after: n
   const rise = up ? move("Biggest rise", up) : [];
   return [...week, ...(first === "up" ? rise : fall), ...(down && up ? [" "] : []), ...(first === "up" ? fall : rise)];
 }
+
+/** Where a card is open, in words: "3 stores and TCGplayer", since the lowest price may be the marketplace's. */
+const openAt = (p: AnswerCard): string => (p.inStockStores > 0 && p.marketplaceOpen ? `${who(p.inStockStores)} and TCGplayer` : who(p.inStockStores));
+
+/** /<region>/cheapest-packs: the lowest price of one pack in stock today, and what buying it that way costs. */
+export function packsAnswer(r: R, best: { card: AnswerCard; packs: number; perPack: number } | null, checked: Day): Part[] {
+  if (!best || !isOpen(best.card)) return [];
+  const whole = best.packs > 1 ? `${money(best.card.lowestPriceCents, r.market)} for ${plural(best.packs, "pack")}, ` : "";
+  return [`Cheapest per pack in stock in ${r.inName}`, ...onDay(checked), `: ${best.card.name}, `, { price: money(best.perPack, r.market) }, ` a pack (${whole}${openAt(best.card)}).`];
+}
+
+/** Something in stock at or under its MSRP, at the cheapest place that has it. */
+export interface MsrpFact {
+  productType: string;
+  name: string;
+  cents: number;
+  msrp: number;
+  /** null: a TCGplayer seller, which is no store. */
+  store: string | null;
+}
+
+/** /us/in-stock-at-msrp: what people ask for first (a booster box, then an Elite Trainer Box), the most wanted of each (`rows` comes in that order). */
+export function msrpAnswer(r: R, rows: readonly MsrpFact[], checked: Day): Part[] {
+  const first = new Map<string, MsrpFact>();
+  for (const x of rows) if (x.cents <= x.msrp && !first.has(x.productType)) first.set(x.productType, x);
+  const top = askedFirst([...first.values()]);
+  if (!top.length) return [];
+  return [
+    `At MSRP or less in ${r.inName}`,
+    ...onDay(checked),
+    ": ",
+    ...list(top.map((x) => [`${x.name} `, { price: money(x.cents, r.market) }, ` ${x.store ? `at ${x.store}` : "on TCGplayer"} (MSRP ${money(x.msrp, r.market)})`])),
+    ".",
+  ];
+}
+
+/** /<region>/releases: the next set, its day, and the cheapest open pre-orders of what people ask for first. */
+export function nextSetAnswer(r: R, next: { name: string; releaseDate: string } | null, products: readonly AnswerCard[], checked: Day): Part[] {
+  if (!next) return [];
+  const lead = `Next Pokémon set: ${next.name}, out ${dayMonthYear(next.releaseDate)}.`;
+  const top = askedFirst(products.filter(isOpen).map((p) => ({ productType: p.productType, cents: p.lowestPriceCents as number, stores: p.inStockStores })));
+  if (!top.length) return [lead];
+  return [`${lead} Cheapest pre-orders in ${r.inName}`, ...onDay(checked), ": ", ...list(top.map((x) => [`${x.productType} `, { price: money(x.cents, r.market) }, ` (${who(x.stores)})`])), "."];
+}
+
+/** /<region>/out-of-print: the older products most stores still have (`items` comes in that order). */
+export function olderAnswer(r: R, items: readonly AnswerCard[], checked: Day): Part[] {
+  const top = items.filter(isOpen).slice(0, 2);
+  if (!top.length) return [];
+  return [`Older sets most ${r.adjective} stores still have`, ...onDay(checked), ": ", ...list(top.map((x) => [`${x.name} `, { price: money(x.lowestPriceCents, r.market) }, ` (${openAt(x)})`])), "."];
+}
+
+/** /<region>/chase-cards: the newest set's dearest cards at TCGplayer's market price, in US dollars in every region. */
+export function chaseAnswer(setName: string, cards: readonly { name: string; price: string }[], read: Day): Part[] {
+  if (!cards.length) return [];
+  return [`Most valuable ${setName} cards`, ...onDay(read), " (TCGplayer market price): ", ...list(cards.slice(0, 3).map((c) => [`${c.name} `, { price: c.price }])), "."];
+}

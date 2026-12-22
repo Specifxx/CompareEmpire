@@ -5,8 +5,26 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AnswerLine } from "../src/components/AnswerLine";
-import { askedFirst, cheapestAnswer, dealsAnswer, movesAnswer, partsText, preorderAnswer, productAnswer, restockAnswer, setAnswer, wantedAnswer, type AnswerCard } from "../src/lib/answer-lines";
+import { AnswerLead, AnswerLine } from "../src/components/AnswerLine";
+import {
+  askedFirst,
+  chaseAnswer,
+  cheapestAnswer,
+  dealsAnswer,
+  movesAnswer,
+  msrpAnswer,
+  nextSetAnswer,
+  olderAnswer,
+  packsAnswer,
+  partsText,
+  preorderAnswer,
+  productAnswer,
+  restockAnswer,
+  setAnswer,
+  wantedAnswer,
+  type AnswerCard,
+  type MsrpFact,
+} from "../src/lib/answer-lines";
 import { REGIONS } from "../src/lib/regions";
 
 (globalThis as Record<string, unknown>).React = React; // the components' JSX, under tsx's classic runtime
@@ -106,6 +124,54 @@ test("price moves open with the biggest fall and the biggest rise, from and to",
   assert.match(partsText(movesAnswer(REGIONS.us, null, up, "2026-12-22", "up")), /^In the US, week to 22 Dec 2026\. Biggest rise: [^:]+\.$/);
 });
 
+test("the cheapest packs page opens with the price of one pack, and what buying it that way costs", () => {
+  const bundle = card("Booster Bundle", 2688, 3, true, "Chaos Rising Booster Bundle");
+  assert.equal(
+    partsText(packsAnswer(REGIONS.us, { card: bundle, packs: 6, perPack: 448 }, DAY)),
+    "Cheapest per pack in stock in the US on 22 Dec 2026: Chaos Rising Booster Bundle, $4.48 a pack ($26.88 for 6 packs, 3 stores and TCGplayer).",
+  );
+  assert.match(partsText(packsAnswer(REGIONS.uk, { card: card("Booster Pack", 399, 5, false, "Chaos Rising Booster Pack"), packs: 1, perPack: 399 }, DAY)), /: Chaos Rising Booster Pack, £3\.99 a pack \(5 stores\)\.$/);
+  assert.deepEqual(packsAnswer(REGIONS.sg, null, DAY), []);
+  assert.deepEqual(packsAnswer(REGIONS.sg, { card: card("Booster Bundle", 2688, 0), packs: 6, perPack: 448 }, DAY), [], "sold out is not an answer");
+});
+
+test("in stock at MSRP opens with the most wanted box and Elite Trainer Box at MSRP or less, each with who has it", () => {
+  const rows: MsrpFact[] = [
+    { productType: "Elite Trainer Box", name: "Ascended Heroes Elite Trainer Box", cents: 5499, msrp: 4999, store: "Dear Shop" },
+    { productType: "Elite Trainer Box", name: "Chaos Rising Elite Trainer Box", cents: 4999, msrp: 4999, store: "Flipside Gaming" },
+    { productType: "Elite Trainer Box", name: "Perfect Order Elite Trainer Box", cents: 4499, msrp: 4999, store: "Pack Shop" },
+    { productType: "Booster Box", name: "Chaos Rising Booster Box", cents: 15898, msrp: 16164, store: null },
+  ];
+  // The most wanted that is really at MSRP: over it is not "at MSRP", and a cheaper box fewer people want does not lead.
+  assert.equal(
+    partsText(msrpAnswer(REGIONS.us, rows, DAY)),
+    "At MSRP or less in the US on 22 Dec 2026: Chaos Rising Booster Box $158.98 on TCGplayer (MSRP $161.64), Chaos Rising Elite Trainer Box $49.99 at Flipside Gaming (MSRP $49.99).",
+  );
+  assert.deepEqual(msrpAnswer(REGIONS.us, rows.slice(0, 1), DAY), []);
+});
+
+test("the release calendar opens with the next set, its day and its cheapest pre-orders", () => {
+  const next = { name: "Flowing Fists", releaseDate: "2027-02-06" };
+  assert.equal(
+    partsText(nextSetAnswer(REGIONS.us, next, [card("Elite Trainer Box", 5524, 9), card("Booster Box", 14997, 1), card("Tin", 2499, 0)], DAY)),
+    "Next Pokémon set: Flowing Fists, out 6 Feb 2027. Cheapest pre-orders in the US on 22 Dec 2026: Booster Box $149.97 (1 store), Elite Trainer Box $55.24 (9 stores).",
+  );
+  assert.equal(partsText(nextSetAnswer(REGIONS.ae, next, [], DAY)), "Next Pokémon set: Flowing Fists, out 6 Feb 2027.");
+  assert.deepEqual(nextSetAnswer(REGIONS.us, null, [], DAY), []);
+});
+
+test("older sets open with two that most stores still have; chase cards with the newest set's dearest three", () => {
+  const items = [card("Booster Bundle", 4999, 5, true, "Surging Sparks Booster Bundle"), card("Elite Trainer Box", 9900, 4, false, "Prismatic Evolutions Elite Trainer Box"), card("Booster Box", 40000, 2)];
+  assert.equal(
+    partsText(olderAnswer(REGIONS.us, items, DAY)),
+    "Older sets most US stores still have on 22 Dec 2026: Surging Sparks Booster Bundle $49.99 (5 stores and TCGplayer), Prismatic Evolutions Elite Trainer Box $99.00 (4 stores).",
+  );
+  assert.deepEqual(olderAnswer(REGIONS.sg, [], DAY), []);
+  const cards = ["Mega Lucario ex", "Umbreon ex", "Pikachu ex", "Eevee"].map((name, i) => ({ name, price: `US$${400 - i * 100}.00` }));
+  assert.equal(partsText(chaseAnswer("Delta Reign", cards, "2026-12-21")), "Most valuable Delta Reign cards on 21 Dec 2026 (TCGplayer market price): Mega Lucario ex US$400.00, Umbreon ex US$300.00, Pikachu ex US$200.00.");
+  assert.deepEqual(chaseAnswer("Delta Reign", [], DAY), []);
+});
+
 test("what people ask for comes first, the cheapest of each type", () => {
   const rows = [{ productType: "Tin", cents: 100 }, { productType: "Booster Bundle", cents: 3000 }, { productType: "Elite Trainer Box", cents: 6000 }, { productType: "Elite Trainer Box", cents: 5000 }, { productType: "Booster Box", cents: 15000 }];
   assert.deepEqual(askedFirst(rows, 3).map((x) => [x.productType, x.cents]), [["Booster Box", 15000], ["Elite Trainer Box", 5000], ["Booster Bundle", 3000]]);
@@ -158,6 +224,15 @@ test("the pages ChatGPT opens most open with a price and a day too: both homes, 
     assert.ok(line > 0, `${p}: no answer`);
     assert.doesNotMatch(rest.slice(rest.indexOf("<p "), line), /<\/(p|h2|li)>/, `${p}: something is said before the answer`);
   }
+});
+
+test("the list pages an assistant's index reads daily open with their answer: compare, per pack, MSRP, Japanese, releases, older sets, chase cards (2026-12-22)", () => {
+  for (const p of ["compare-pokemon-card-prices", "cheapest-packs", "in-stock-at-msrp", "japanese", "releases", "out-of-print", "chase-cards"]) {
+    const src = readFileSync(new URL(`../src/app/[region]/${p}/page.tsx`, import.meta.url), "utf8");
+    assert.match(src.slice(src.indexOf("</h1>") + 5), /^\s*<p className="ph-lede" data-answer="">\s*<AnswerLead parts=\{line\} \/>/, `${p}: something is said before the answer`);
+  }
+  assert.equal(renderToStaticMarkup(React.createElement(AnswerLead, { parts: ["From ", { price: "$1.00" }, "."] })), 'From <strong class="font-semibold tabular-nums text-ink">$1.00</strong>. ');
+  assert.equal(renderToStaticMarkup(React.createElement(AnswerLead, { parts: [] })), "");
 });
 
 test("the landing page's line is a real store's price in every region, and none is made up where no store has a box", async () => {

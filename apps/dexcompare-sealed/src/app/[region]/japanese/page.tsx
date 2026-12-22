@@ -2,6 +2,7 @@ import Link from "next/link";
 import { cache } from "react";
 import type { Metadata } from "next";
 import { Ago } from "@/components/Ago";
+import { AnswerLead } from "@/components/AnswerLine";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { EbayStrip } from "@/components/EbayStrip";
 import { Icon } from "@/components/Icon";
@@ -12,6 +13,8 @@ import { AFFILIATE_NOTE_SHORT, REL_SPONSORED, TCGPLAYER_RETAILER, tcgplayerSearc
 import { cardOpen } from "@/lib/compact";
 import { japaneseProducts, lastCheckedAt, type ProductCardData } from "@/lib/data";
 import { money, plural, timeAgo } from "@/lib/format";
+import { rankCards } from "@/lib/home-demand";
+import { homeLine } from "@/lib/home-line";
 import { hubTitle, shortDate, titleText } from "@/lib/hub-copy";
 import { regionOrNotFound, type Market } from "@/lib/regions";
 import { JAPANESE_TYPES } from "@/lib/sealed-title";
@@ -23,6 +26,7 @@ import { displayCode, JA_SETS, jaSetCode, type JapaneseSet } from "@/lib/sets-ja
 export const dynamic = "force-dynamic";
 
 const getData = cache((market: Market) => japaneseProducts(market));
+const JAPANESE_BOX = JAPANESE_TYPES[0].label;
 
 /** The market's Japanese products by set, in JA_SETS order (newest first), each set's in-stock products first. */
 function bySet(products: ProductCardData[]): { set: JapaneseSet; products: ProductCardData[] }[] {
@@ -62,6 +66,8 @@ export default async function JapanesePage({ params }: { params: { region: strin
   const open = products.filter(cardOpen);
   const from = open.length ? open.reduce((m, p) => Math.min(m, p.lowestPriceCents ?? m), Infinity) : null;
   const us = r.market === "US";
+  // Today's answer first: the Japanese box most shoppers here want, at the cheapest store that has it.
+  const line = await homeLine(r, rankCards(open.filter((p) => p.productType === JAPANESE_BOX))).catch(() => []);
   // The Japanese box feed's listings (ebay-import.ts TYPE_FEEDS; cascade: generic sealed), on a row of its own after the newest set.
   const strip = (
     <EbayStrip
@@ -76,10 +82,10 @@ export default async function JapanesePage({ params }: { params: { region: strin
     <div className="page py-8">
       <Breadcrumbs items={[{ href: `/${r.region}`, label: r.name }, { label: "Japanese" }]} />
       <h1 className="ph-h1">Japanese Pokémon booster boxes in {r.inName}</h1>
-      <p className="ph-lede">
-        Japanese booster boxes and packs, compared across the {r.adjective} stores that sell them{us ? " and on TCGplayer" : ""}, in {r.currency}. Every
-        price is the store&rsquo;s own, for the Japanese edition only: an English box never shares a price with a Japanese one. Japanese boxes hold
-        fewer, smaller packs than English ones, and the count differs by set, so this page shows no price per pack.
+      <p className="ph-lede" data-answer="">
+        <AnswerLead parts={line} />
+        Every Japanese box and pack at the {r.adjective} stores that sell them{us ? " and on TCGplayer" : ""}, in {r.currency}, never mixed with the English edition. Japanese
+        boxes hold fewer, smaller packs, and the count differs by set, so there is no price per pack here.
       </p>
       <p className="mt-2 text-sm text-muted">
         <b className="text-ink">{open.length}</b> in stock
