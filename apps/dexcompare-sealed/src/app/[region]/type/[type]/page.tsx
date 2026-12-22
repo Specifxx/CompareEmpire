@@ -23,6 +23,7 @@ import { gridPageHasRoomForFooter } from "@/lib/ebay-ads";
 import { dayMonthYear, money, plural, timeAgo } from "@/lib/format";
 import { dealsAnchor, shortDate, titleText, typeDescription, typeMsrpFact, typeName, typePacksFact, typePerPackRows, typeTitle } from "@/lib/hub-copy";
 import { hubSummary } from "@/lib/hub-summary";
+import { SITE_NAME } from "@/lib/site";
 import { storesInMarket } from "@/lib/stores";
 import { typeIndexedMarkets, typeIndexRows, typePageData, typeLabelsInMarket } from "@/lib/hub-data";
 import { typeHubIndexed } from "@/lib/index-tiers";
@@ -142,7 +143,7 @@ export default async function TypePage({ params }: { params: { region: string; t
       <p className="mt-3 text-sm text-muted">
         {from != null && open[0] && (
           <>
-            The lowest {isPreorderSet(open[0].setCode) ? "pre-order" : "in-stock"} price in {r.inName} is{" "}
+            The lowest {isPreorderSet(open[0].setCode) ? "pre-order" : "in-stock"} price {SITE_NAME} found in {r.inName} is{" "}
             <Link href={`/${r.region}/p/${open[0].slug}`} prefetch={false} className="font-semibold text-ink underline underline-offset-2 hover:text-brand">
               {money(from, r.market)} {r.currency} for {open[0].name}
             </Link>.{" "}

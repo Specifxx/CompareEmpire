@@ -2,7 +2,7 @@ import { StoreSpotlight } from "@/components/advertise/StoreSpotlight";
 import { Flag } from "@/components/Flag";
 import { DiscordCta } from "@/components/DiscordCta";
 import { TcgplayerCyberBanner } from "@/components/TcgplayerCyberBanner";
-import { DISCORD_INVITE } from "@/lib/site";
+import { DISCORD_INVITE, SITE_NAME } from "@/lib/site";
 import { barcodeOf, tcgplayerIdOf } from "@/lib/barcodes";
 import { gtinLabel } from "@/lib/gtin";
 import Link from "next/link";
@@ -185,7 +185,8 @@ export async function generateMetadata({ params }: { params: { region: string; s
   // Thin pages stay reachable but out of the index: fewer than two listings to compare (lib/index-tiers.ts, the rule the sitemap
   // follows too, so the two agree). A noindex page carries no hreflang set either, and the set only names the regional copies that
   // are themselves indexable.
-  // NZ, SG and EU product pages are noindex whatever their stock (INDEXED_DETAIL_REGIONS, 2026-11-08).
+  // NZ, SG and EU product pages are noindex whatever their stock (INDEXED_DETAIL_REGIONS, 2026-11-08). That rule is Google's, so one
+  // with enough listings to compare stays open to every other engine (2026-12-22); a thin page is hidden from them all.
   const noindex = !detailIndexed(r.region) || productNoindex(loaded.here, p.productType);
   const path = `/${r.region}/p/${p.slug}`;
   const indexable = REGION_LIST.filter((x) => {
@@ -201,7 +202,7 @@ export async function generateMetadata({ params }: { params: { region: string; s
     path,
     alternates: noindex ? undefined : regionAlternates(r.region, `/p/${p.slug}`, indexable),
     image,
-    noindex,
+    noindex: noindex && !productNoindex(loaded.here, p.productType) ? "google" : noindex,
   });
   // The product's own tags through `other` (Next's openGraph union has no
   // product type): og:type and the price a crawler can quote. Next 14 writes
@@ -709,7 +710,7 @@ export default async function ProductPage({ params }: { params: { region: string
                   TCGplayer, never eBay or Amazon), the day it was read and how many of this region's stores have it. Visible, server-rendered. */}
               {best && (
                 <p className="mt-1 text-sm text-muted" data-answer="">
-                  {pre ? "Cheapest pre-order price" : "Cheapest in-stock price"} for {heading} in {r.inName} (checked {dayMonthYear(best.lastSeen ?? new Date(now))}):{" "}
+                  {pre ? "Cheapest pre-order price" : "Cheapest in-stock price"} for {heading} in {r.inName} (checked by {SITE_NAME} {dayMonthYear(best.lastSeen ?? new Date(now))}):{" "}
                   <strong className="text-ink">{money(best.priceCents, r.market)}</strong> {best.marketplace ? "on" : "at"} {best.storeName}
                   {stores.length ? `, ${openStores} of ${plural(stores.length, `${r.adjective} store`)} ${pre ? "taking pre-orders" : "in stock"}` : ""}.
                 </p>

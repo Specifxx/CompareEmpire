@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import type { Metadata } from "next";
-import { Ago } from "@/components/Ago";
+import { AnswerLine } from "@/components/AnswerLine";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { EbayStrip } from "@/components/EbayStrip";
 import { HubFaqSection } from "@/components/HubSummary";
@@ -12,9 +12,10 @@ import { ProductGrid } from "@/components/ProductGrid";
 import { Section } from "@/components/Section";
 import { whereToBuy } from "@/content/guides/kit";
 import { ALERT_SITE_KEY } from "@/lib/alert-feed";
+import { cheapestAnswer } from "@/lib/answer-lines";
 import { cardOpen } from "@/lib/compact";
 import { lastCheckedAt, productIdBySlug, type ProductCardData } from "@/lib/data";
-import { money, plural, timeAgo } from "@/lib/format";
+import { money, plural } from "@/lib/format";
 import { titleText } from "@/lib/hub-copy";
 import { typePageData } from "@/lib/hub-data";
 import { typeAlertLabel } from "@/lib/type-alert";
@@ -22,6 +23,7 @@ import { regionOrNotFound } from "@/lib/regions";
 import { UPC_NAMES } from "@/lib/sealed-title";
 import { itemListJsonLd, jsonLd, pageMeta, regionAlternates } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
+import { storesInMarket } from "@/lib/stores";
 import type { Market } from "@/lib/regions";
 import type { HubFaq } from "@/lib/hub-summary";
 
@@ -117,15 +119,7 @@ export default async function UpcHub({ params }: { params: { region: string } })
     <div className="page py-8">
       <Breadcrumbs items={[{ href: `/${r.region}`, label: r.name }, { label: "Ultra-Premium Collections" }]} />
       <h1 className="ph-h1">Pokémon Ultra-Premium Collection (UPC) prices in {r.inName}</h1>
-      <p className="ph-lede">
-        The top-end Pokémon collector boxes, every one compared across {r.adjective} stores{us ? " and TCGplayer" : ""}, cheapest first, in {r.currency} before shipping.
-        {checked && (
-          <>
-            {" "}
-            Prices checked <Ago iso={checked.toISOString()} initial={timeAgo(checked)} />.
-          </>
-        )}
-      </p>
+      <AnswerLine parts={cheapestAnswer("Ultra-Premium Collection", r, from, checked)} stores={storesInMarket(r.market).length} adjective={r.adjective} checked={checked} />
       <p className="mt-2 text-sm text-muted">
         <b className="text-ink">{open.length}</b> in stock{from && <> from {m(from.lowestPriceCents)}</>}
         {sold.length > 0 && <> · {plural(sold.length, "box", "boxes")} sold out everywhere</>}
