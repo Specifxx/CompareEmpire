@@ -3676,6 +3676,7 @@ its title, which only works while shops use the same words.
   no listing left on its own key now takes the key of a smaller one, which ends.
 - **A page shows its own photo** (`isBorrowedPhoto`). A TCGplayer photo is kept for good, so the page of one mini tin kept the four-pack's from the
   days both were one page. A photo whose product TCGplayer's row now puts on another page is replaced by the page's own best one: 4 pages.
+- `/us/missed-the-drawing` named Target's First Partner Series 2 by the page of listings that say no series, which ends; it names Series 2's own page.
 - **An address that ended leads to the page that stays, for good.** `data/public/culled.json` was said to do that and did not: the exporter only
   looked at products still in the database, and the import had already deleted the ended ones. `mergedPages` (`lib/focus.ts`) reads the snapshot it is
   about to replace, by key, name and address, and writes `"p:<slug>:<old id>"`; the page 301s there, now from the newest snapshot instead of
