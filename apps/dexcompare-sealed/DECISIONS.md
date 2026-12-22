@@ -3359,3 +3359,14 @@ opened 593 set pages, 161 back-in-stock pages, 102 pre-order pages and 97 collec
   nothing open says so. What stood there before was cut or moved under it, so no page got longer to read.
 - Not changed: titles, headings and links (the core-update freeze ends 25 Dec). Not done: a "biggest deal" line on `/deals`, which
   would put the likeliest wrong listing first. `tests/answer-lines.test.ts`. Read with the entry above, about 5 January.
+
+## 2026-12-22: Two buyer guides, and one store's cases left out of the case guide
+
+Bill: "two each for today". Both are in the shape that gets read (one thing against another, or a question a buyer asks).
+
+- `flowing-fists-vs-delta-reign` compares the next set with the one that is out. Its wording follows the release date, so it stops
+  talking about pre-orders on 6 February 2027 without an edit.
+- `pokemon-case-vs-booster-boxes` says what a case holds (6 boxes, 10 ETBs, 25 bundles) and does the sum with today's prices.
+- **Primepull TCG's cases are left out of that sum** (`CASE_STORES_LEFT_OUT` in `src/content/guides/data.ts`). It lists every case 14%
+  to 49% under the next cheapest seller, and its 64 products sit at a median of 71% of the US market. The guide would have said "the
+  case is cheaper" on that one store's word. Its rows on the product pages are unchanged until the store is checked.

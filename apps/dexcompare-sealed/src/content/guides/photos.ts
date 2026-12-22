@@ -53,6 +53,8 @@ export const GUIDE_PHOTOS: Record<string, readonly number[]> = {
   "pokemon-tcg-christmas-gift-guide": [712097, 712102, 735958],
   "pokemon-tcg-stocking-stuffers": [712099, 712093, 735958],
   "best-pokemon-tcg-product-for-beginners": [704187, 712101, 712097],
+  "flowing-fists-vs-delta-reign": [735045, 712094, 735050],
+  "pokemon-case-vs-booster-boxes": [712096, 712103, 712094],
   "flowing-fists-booster-box-vs-etb": [735045, 735050, 735066],
   "pokemon-day-2027-collection": [736404, 668590],
   "flowing-fists-mega-lucario-z": [735045, 735050, 735066],

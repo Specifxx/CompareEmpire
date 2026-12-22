@@ -188,7 +188,8 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
             <p>
               Usually, per pack, but not always, and not for every set. A booster bundle or a single sleeved pack can come out cheaper per pack than a box of the same set when a
               store discounts it. Compare them side by side in <Link href={guideHref(r, "cheapest-way-to-buy-pokemon-packs")}>the cheapest way to buy Pokémon packs</Link>, and see what
-              an Elite Trainer Box&rsquo;s extras cost over a box&rsquo;s packs in <Link href={guideHref(r, "pokemon-booster-box-vs-etb-value")}>booster box vs ETB value</Link>.
+              an Elite Trainer Box&rsquo;s extras cost over a box&rsquo;s packs in <Link href={guideHref(r, "pokemon-booster-box-vs-etb-value")}>booster box vs ETB value</Link>. Thinking of buying six? See whether{" "}
+              <Link href={guideHref(r, "pokemon-case-vs-booster-boxes")}>a case is cheaper than single boxes</Link>.
             </p>
             <p>
               Trading or selling a box instead? The <strong>value checker</strong> gives the cheapest in-stock price of any sealed product here, and the{" "}
