@@ -4,6 +4,11 @@
 // Gaming and CARDPOPUSA on the Delta Reign ETB). The importer opens the page of every row that would sit among the cheapest
 // in stock and writes the rows that fail as sold out. Rules here may only refuse more, never loosen; a page that cannot be read
 // is believed (fail open), so a slow store never empties the site.
+//
+// WHOSE WORDS (2026-12-22): a rule about the whole shop reads everything a visitor can read; a rule about the item reads only the item's own
+// part of the page (lib/shop-page.ts). Until that day the item rules read the whole page too, and Gameology, which posts nationwide, had 224
+// listings written as sold out for an "in store only" block it hides on every page.
+import { readShopPage } from "./shop-page";
 
 // Page text outside scripts, styles, svg and comments. The wording of a theme's script (Wulf's "Not sold online" sits in the
 // JS of every product page) must not count; only what the server rendered into the page does.
@@ -70,11 +75,24 @@ const POLICY_POSTS_NOTHING = new RegExp(
 // shipping policy.
 const ITEM_NOT_POSTED = new RegExp(String.raw`\bthis\s+(?:item|product)\s+(?:can\s*not|can['’]t|will\s+not|won['’]t)\s+be\s+(?:shipped|posted|mailed)\b${NO_BUT}(?!\s+(?:separately|together|prior)\b)`, "i");
 
-// This item is for the shop counter only.
-const ITEM_NOT_ONLINE = /\bin[- ]?store\s+only\b|\bnot\s+(?:sold|available(?:\s+to\s+buy)?)\s+online\b|\bavailable\s+(?:to\s+buy\s+)?in[- ]?(?:store|person)\s+only\b|\bin[- ]?(?:store|person)\s+purchase\s+only\b|\bnot\s+available\s+for\s+(?:online\s+)?(?:purchase|shipping|delivery)\b/i;
+// This item is for the shop counter only. "In-store only items cannot be shipped" and 'Products labeled "In-Store Only"' (Gootzy Gaming, on every
+// page) are the shop's terms, not this item.
+const ITEM_NOT_ONLINE =
+  /(?<!\b(?:labell?ed|marked|tagged)\s+["'“‘]?)\bin[- ]?store\s+only\b(?!["'”’]?\s+(?:items|products)\b)|\bnot\s+(?:sold|available(?:\s+to\s+buy)?)\s+online\b|\bavailable\s+(?:to\s+buy\s+)?in[- ]?(?:store|person)\s+only\b|\bin[- ]?(?:store|person)\s+purchase\s+only\b|\bnot\s+available\s+for\s+(?:online\s+)?(?:purchase|shipping|delivery)\b/i;
 
-// Markup a theme renders for a held-for-the-shop product (Wulf Gaming: `<form class="wsc-form ... is-instore">`).
-const ITEM_HELD_CLASS = /\bclass\s*=\s*["'][^"']*\b(?:is-instore|in-store-only|instore-only)\b[^"']*["']/i;
+// The one stock the shop posts from has none left (Geekery: "Warehouse - Shipping Only Out of stock Flagstaff - In Store Pickup Only In stock").
+const NONE_TO_POST = /\bshipping\s+only\s+out\s+of\s+stock\b/i;
+
+// Gator's Card Den, on every page: "Due to high demand, most English Pokemon sealed products are currently only available for purchase in-store
+// only". A banner, but about what this site lists; it says nothing about the shop's other games, so it does not close the shop.
+const SEALED_NOT_ONLINE = /\bpok[eé]mon\s+sealed\s+products\s+are\s+(?:currently\s+)?only\s+available\s+for\s+purchase\s+in[- ]?store\b/i;
+
+// Markup a theme renders for a held-for-the-shop product (Wulf Gaming: `<form class="wsc-form ... is-instore">`). A whole class name: a wish
+// list's `default-wishbutton-<address>-in-store-only` (From the Deep Games) is only the address the product had.
+const ITEM_HELD_CLASS = /^(?:is-instore|in-?store-only(?:[-_].*)?)$/i;
+
+// Its own page says it is sold out, in a sentence (Versus Gamecenter: "Este produto encontra-se Temporariamente Esgotado").
+const ITEM_SOLD_OUT = /\beste\s+produto\s+(?:em\s+pr[eé]-encomenda\s+)?encontra-se\s+(?:temporariamente\s+)?esgotado\b|\bthis\s+(?:item|product)\s+is\s+(?:currently\s+|temporarily\s+)?(?:sold\s+out|out\s+of\s+stock|unavailable|no\s+longer\s+available)\b/i;
 
 // The page gates the sale behind an account, a raffle or an invitation: a price a visitor cannot simply pay (2026-11-12, Reddit on the
 // Delta Reign ETB: "most of the cheapest prices are invite only", raffles, lotteries, "play at the shop's card events a few times" to
@@ -88,8 +106,11 @@ const SALE_GATED = new RegExp(
     String.raw`\baccount\s+(?:must\s+be\s+|needs\s+to\s+be\s+)?at\s+least\s+\d+\s+(?:days?|weeks?|months?)\s+old\b`,
     String.raw`\bat\s+least\s+\d+\s+prior\s+orders?\b|\bspent\s+at\s+least\s+[£$€]\s?\d`,
     String.raw`\binvit(?:e|ation)[- ]?only\b|\bby\s+invitation\b|\binvitation\s+(?:required|only)\b|\brequest\s+(?:an?\s+)?invit(?:e|ation)\b`,
-    String.raw`\b(?:must|need\s+to|required\s+to)\s+(?:have\s+)?(?:attend(?:ed)?|play(?:ed)?)\b[^.]{0,80}\bevents?\b`,
+    // Not "everything you need to play in a Prerelease sealed event", which only says what is in the box.
+    String.raw`(?<!\b(?:everything|all|what)\s+(?:that\s+)?you\s+)\b(?:must|need\s+to|required\s+to)\s+(?:have\s+)?(?:attend(?:ed)?|play(?:ed)?)\b[^.]{0,80}\bevents?\b`,
     String.raw`\bto\s+(?:qualify|be\s+eligible)\s+(?:to\s+(?:buy|purchase)|for\s+(?:purchase|this\s+release))\b`,
+    String.raw`\brequires\s+\d+\s+promotional\s+points\b`, // Trove of Collectibles
+    String.raw`\bthis\s+content\s+is\s+protected\b`, // Kollect Korner: the whole page asks for a customer account
   ].join("|"),
   "i",
 );
@@ -98,17 +119,22 @@ const GATE_MARKUP = /\bgate_keeper\b|\bgatekeeper\.[a-z0-9.-]+|data-verify-check
 
 export type PageVerdict = { ok: true } | { ok: false; reason: string; shopWide: boolean };
 
-/** What a product page's own text says about buying it online. Pure. */
-export function pageStockVerdict(html: string): PageVerdict {
-  const text = visiblePageText(html);
-  if (SHOP_CLOSED_ONLINE.test(text)) return { ok: false, reason: "online ordering unavailable", shopWide: true };
-  if (SHOP_PICKUP_ONLY.test(text)) return { ok: false, reason: "in-store pickup only, nothing is posted", shopWide: true };
-  if (ITEM_NOT_ONLINE.test(text)) return { ok: false, reason: "in store only", shopWide: false };
-  if (ITEM_NOT_POSTED.test(text)) return { ok: false, reason: "collected from the shop, never posted", shopWide: false };
-  // The class check runs on the raw page but only counts markup, never script text (scripts removed here).
-  const markup = html.replace(/<!--[\s\S]*?-->/g, " ").replace(/<(script|style|svg|noscript|template)\b[\s\S]*?<\/\1>/gi, " ");
-  if (ITEM_HELD_CLASS.test(markup)) return { ok: false, reason: "held for the shop", shopWide: false };
-  if (SALE_GATED.test(text) || GATE_MARKUP.test(html)) return { ok: false, reason: "sale gated (raffle, invite or account rules)", shopWide: false };
+const refuse = (reason: string, shopWide = false): PageVerdict => ({ ok: false, reason, shopWide });
+
+/**
+ * What a product page says about buying it online. Pure. `url` is the listing's own address (its product and its option), `country` the one the
+ * page was asked for: a Shopify shop tells a visitor from a country it does not sell to "Sold out" and one from home "Add to cart".
+ */
+export function pageStockVerdict(html: string, url = "", country = ""): PageVerdict {
+  const page = readShopPage(html, url);
+  if (SHOP_CLOSED_ONLINE.test(page.shop)) return refuse("online ordering unavailable", true);
+  if (SHOP_PICKUP_ONLY.test(page.shop)) return refuse("in-store pickup only, nothing is posted", true);
+  if (ITEM_NOT_ONLINE.test(page.item) || SEALED_NOT_ONLINE.test(page.shop)) return refuse("in store only");
+  if (ITEM_NOT_POSTED.test(page.item) || NONE_TO_POST.test(page.item)) return refuse("collected from the shop, never posted");
+  if (page.itemClasses.some((c) => ITEM_HELD_CLASS.test(c))) return refuse("held for the shop");
+  if (SALE_GATED.test(page.item) || GATE_MARKUP.test(html)) return refuse("sale gated (raffle, invite or account rules)");
+  if (page.button === "open" || (country && page.country && page.country !== country)) return { ok: true };
+  if (page.button === "sold out" || page.allOutOfStock || ITEM_SOLD_OUT.test(page.item)) return refuse("sold out on its own page");
   return { ok: true };
 }
 

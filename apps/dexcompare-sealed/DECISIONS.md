@@ -3831,3 +3831,29 @@ move or leave; 16 lowest prices change, each checked. Among them Europe's cheape
 - `data/public/closed-shops.json`, which the sister sites read, stays what our own reads found: a listed shop is still asked here.
 - "Local Pick-Up and Purchase Only" in a title is pickup only (`lib/pickup-only.ts`): 11 listings of one shop, none the cheapest.
 - `tests/page-stock-check.test.ts`, `tests/pickup-only.test.ts`. Undo: the `demoteListedShops` line in `runImport`.
+
+## 2026-12-22: The page check believes only what a page says about its own product, and asks as a local
+
+`verifyCheapestPages` opens the product pages of the cheapest shops, because a feed says "available" for boxes the shop will not post. Its rules read
+the whole page as one text. Gameology (Australia, posts nationwide) carries an "in store only" block on every page and hides it, so 224 of its
+listings were written as sold out; it would be Australia's cheapest on 105 products. "In store only" also stood in a menu (Goblin Games), a banner
+(Gamelandia), another product's card (Mana Market, Nova Games, 1 Collectibles) or the shop's terms (Gootzy Gaming), and "by invitation" in a closed
+dialog (Total Cards).
+
+- **`lib/shop-page.ts` reads a page with places**: what the shop hides, what belongs to the site (menu, header, footer, banner), what is about another
+  product (the nearest block that links to it) and what is about this one (the block with the title or the order form). A rule about the item reads
+  only the last; a rule about the whole shop still reads everything a visitor can see. No new dependency.
+- **An item sold out on its own page is written as sold out**: its own order button says so in the shop's language, or the page's product data knows
+  no other state. A button that carries every state at once, or is only disabled, proves nothing.
+- **Shopify pages are asked for the shop's own country** (`?country=`, `feedCountry`, as the feeds are). Our runner sits in the United States, and a
+  shop that doesn't post there answers "Sold out" for everything: 15 shops did. A sold-out sign counts only when the page answers for the country asked.
+- **More wordings, each read on the shop's page**: Geekery's "Warehouse - Shipping Only Out of stock", Trove of Collectibles' "Requires 10
+  promotional points each", Kollect Korner's "This content is protected", Versus Gamecenter's "Temporariamente Esgotado". "Everything you need to play
+  in a Prerelease sealed event" (Spell Roo) is no gate.
+- **The cheapest shop of every product is checked first**, 20 products at a time, one request at a time per shop. The last run used up its 25 minutes
+  with the shops at the end of the list unread; the same pages should take about 12 now. A shop that answers 429, or refuses three pages running, is left
+  alone.
+- **$9,999.00 and $99,999.00 are placeholder prices** like $9,999.99.
+- **Checked** by running the old and the new rules over every page of both sites' cheapest shops, 21,658 pages: 64 refusals here end, 104 stay and 39
+  are new (33 sold out since the last read, 5 behind an account or points, 1 in words). Every shop on the three lists was judged by its own pages.
+- `tests/page-stock-check.test.ts`, `tests/importer.test.ts`.
