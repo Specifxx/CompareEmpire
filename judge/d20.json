@@ -1,0 +1,132 @@
+[
+ {
+  "id": "d1",
+  "date": "2026-12-19T23:40:00Z",
+  "storage": {
+   "xp-r1": "off",
+   "xp-t1": "off",
+   "xp-s1": "on",
+   "xp-q1": "off",
+   "xp-p1": "off",
+   "xp-x1": "off",
+   "xp-k1": "off",
+   "xp-m1": "off",
+   "xp-wt1": "off",
+   "xp-f1": "off",
+   "xp-tt1": "off",
+   "xp-tg1": "off",
+   "xp-th1": "dark",
+   "xp-d1": "off",
+   "xp-w1": "compare",
+   "xp-pb1": "popup"
+  },
+  "views": [
+   {
+    "path": "/us",
+    "anchor": "[data-xps=\"d1-on\"]"
+   },
+   {
+    "path": "HAS:data-xps=\"d1-on\"",
+    "anchor": "[data-xps=\"d1-on\"]"
+   }
+  ],
+  "arms": [
+   {
+    "name": "off",
+    "storage": {
+     "xp-d1": "off"
+    }
+   },
+   {
+    "name": "on",
+    "storage": {
+     "xp-d1": "on"
+    }
+   }
+  ]
+ },
+ {
+  "id": "k1go",
+  "date": "2026-12-19T23:40:00Z",
+  "storage": {
+   "xp-r1": "off",
+   "xp-t1": "off",
+   "xp-s1": "on",
+   "xp-q1": "off",
+   "xp-p1": "off",
+   "xp-x1": "off",
+   "xp-k1": "off",
+   "xp-m1": "off",
+   "xp-wt1": "off",
+   "xp-f1": "off",
+   "xp-tt1": "off",
+   "xp-tg1": "off",
+   "xp-th1": "dark",
+   "xp-d1": "off",
+   "xp-w1": "compare",
+   "xp-pb1": "popup"
+  },
+  "views": [
+   {
+    "path": "/us/deals",
+    "open": "main a[href*=\"/us/p/\"]"
+   }
+  ],
+  "arms": [
+   {
+    "name": "off",
+    "storage": {
+     "xp-k1": "off"
+    }
+   },
+   {
+    "name": "go",
+    "storage": {
+     "xp-k1": "go"
+    }
+   }
+  ]
+ },
+ {
+  "id": "k1duo",
+  "date": "2026-12-19T23:40:00Z",
+  "storage": {
+   "xp-r1": "off",
+   "xp-t1": "off",
+   "xp-s1": "on",
+   "xp-q1": "off",
+   "xp-p1": "off",
+   "xp-x1": "off",
+   "xp-k1": "off",
+   "xp-m1": "off",
+   "xp-wt1": "off",
+   "xp-f1": "off",
+   "xp-tt1": "off",
+   "xp-tg1": "off",
+   "xp-th1": "dark",
+   "xp-d1": "off",
+   "xp-w1": "compare",
+   "xp-pb1": "popup"
+  },
+  "views": [
+   {
+    "path": "/us/deals",
+    "open": "main a[href*=\"/us/p/\"]"
+   }
+  ],
+  "arms": [
+   {
+    "name": "off",
+    "storage": {
+     "xp-k1": "off"
+    }
+   },
+   {
+    "name": "duo",
+    "storage": {
+     "xp-k1": "duo"
+    }
+   }
+  ]
+ }
+]
