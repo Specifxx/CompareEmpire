@@ -111,7 +111,8 @@ export const tabs = (r: Region): Tab[] => [
   { key: "collection", label: "Collection", href: "/collection", icon: <svg {...SVG}><rect x="7" y="3" width="13" height="17" rx="2" /><path d="M4 7v12a2 2 0 0 0 2 2h10" /></svg> },
 ];
 
-function readRegion(pathname: string): Region {
+/** The visitor's region in the browser (navRegion): the shortlist's own links use it too (cart/CartDrawer.tsx). */
+export function readRegion(pathname: string): Region {
   let saved: string | null = null;
   try {
     saved = localStorage.getItem("dex-region");

@@ -4033,3 +4033,10 @@ Googlebot not to list it, like the other pages held back for Google's sake; the 
 Reading those first lines found one wrong answer: `/us/cheapest-packs` and `/uk/cheapest-packs` were led by "Tournament Folio 3 Pack" at $2.83 a pack, which is three
 Ultra PRO folders for a deck. A folio is an accessory now (`ACCESSORY` in `lib/sealed-title.ts`) and never has a pack count (`lib/packs.ts`). No other product of the
 1,501 has the word.
+
+## 2026-12-23: The empty shortlist says what works
+
+The phone bar's "Shortlist" tab and the header's cart open a drawer that is empty for nearly everyone, and it told them to "Tap + Shortlist beside any store's price".
+The rows have had no such button since 12 December (`CART_ADD_ON` in `components/cart/CartAddButton.tsx`, the owner's cut). The drawer and /cart now say what helps with
+an order of several products, Best Basket, with a button to it in the visitor's own region (`regionPage`), then the deals. Prices saved before 12 December still show and
+still check out. If the save button comes back, `tests/shortlist-empty.test.ts` says so and the old words can too.
