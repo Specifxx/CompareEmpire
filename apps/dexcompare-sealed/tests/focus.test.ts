@@ -42,7 +42,7 @@ test("the exporter applies it and the product page 301s a culled slug", () => {
   assert.match(ex, /CULLED_FILE = "culled\.json"/);
   // The pages of the last snapshot and its culled.json are read before either is written over, and what people search an old address
   // for counts for the page it leads to before the cull is decided.
-  const order = ["products: readListed(dir), culled: readCulled(dir)", "if (demand.has(slug)) demand.add(to)", "focusCatalog(tables.Product", "files.set(CULLED_FILE"];
+  const order = ["products: readListed(dir), culled: readCulled(dir)", "if (demand.has(slug)) demand.add(to)", "focusCatalog(tables.Product", "movedAway(pages, keep", "files.set(CULLED_FILE"];
   assert.deepEqual(order.map((x) => ex.indexOf(x)), order.map((x) => ex.indexOf(x)).sort((a, b) => a - b));
   assert.ok(order.every((x) => ex.includes(x)));
   const page = fs.readFileSync("src/app/[region]/p/[slug]/page.tsx", "utf8");

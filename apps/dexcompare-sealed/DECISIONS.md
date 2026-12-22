@@ -3956,3 +3956,11 @@ price a visitor sees.
   the same run. If the rules refuse more than a fifth of what is stored, nothing is dropped and the log says so.
 - Measured on the day's 3,813 first rows: 32 show another listing and 102 become an eBay search, 38 of those on the one-pack blister pages that are about to join
   their checklane page. A few of the rest were right but very dear or very cheap (a UK 151 Booster Bundle at £85.98 against £139.95). 240 of 15,988 stored rows go.
+
+## 2026-12-22: A page left out while its listings are on another product's page leads there
+
+When two names turn out to be one product, one page gets every listing and the other ends, its address kept with the product (`mergedPages` in `lib/focus.ts`). A
+page only ends when its last row goes, and a store we could not read that day keeps its old row for up to three days. In between, the page had too few stores to be
+listed, so its address led to the list of every blister: 37 products tonight, among them "Destined Rivals Single Pack Blister [Eevee]", 14 of whose 15 stores had
+moved to the checklane page. `movedAway` sends such an address to the product its name reads as today, when that one is listed, with the product's id so that its
+price alerts follow. A page that is listed is never sent anywhere. All 37 read, all right. `tests/tcgplayer-join.test.ts`.
