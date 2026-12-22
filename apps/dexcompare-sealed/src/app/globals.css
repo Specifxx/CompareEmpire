@@ -2619,7 +2619,7 @@ table thead th {
   .ph-body > .ph-name { align-self: start; margin-top: 0.25rem; }
   .ph-body > [data-answer] { margin-top: 0.75rem; }
   .ph-facts { column-gap: 0.625rem; row-gap: 0; align-self: end; }
-  .ph-facts > * { padding: 0; border: 0; border-radius: 0; background: transparent; font-weight: 500; }
+  .ph-facts > * { padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; font-weight: 500; }
 }
 /* The old header rule above names every <header>, so each page's title block drew the site bar's line and solid colour. */
 main header:not([class*="border-b"]) { background: none !important; border-bottom: 0 !important; }

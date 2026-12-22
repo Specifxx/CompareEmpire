@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -31,7 +31,9 @@ export async function generateMetadata({ params }: { params: { region: string; n
   const hub = POKEMON_BY_SLUG.get(params.name);
   if (!hub) return {};
   const d = await getData(r.market, hub.slug);
-  if (!d.open.length && !d.sold.length) notFound();
+  // No store in this market has one: every sealed product here (a 307, as a type page: a store may list one again). It was a 404 for
+  // someone who changed country on a Pokémon's page until 2026-12-23.
+  if (!d.open.length && !d.sold.length) redirect(`/${r.region}/sealed`);
   const from = d.open[0]?.lowestPriceCents ?? null;
   const title = hubTitle(
     from != null ? `${hub.name} Pokémon TCG boxes & collections in ${r.inName} — from ${money(from, r.market)}` : `${hub.name} Pokémon TCG boxes & collections in ${r.inName}`,
@@ -54,7 +56,7 @@ export default async function PokemonPage({ params }: { params: { region: string
   const hub = POKEMON_BY_SLUG.get(params.name);
   if (!hub) notFound();
   const [{ open, sold, openCount, soldCount }, counts] = await Promise.all([getData(r.market, hub.slug), getCounts(r.market)]);
-  if (!open.length && !sold.length) notFound();
+  if (!open.length && !sold.length) redirect(`/${r.region}/sealed`);
   const more = openCount > open.length;
   // Today's numbers in words, and the questions they answer (lib/hub-summary.ts, as the type and set hubs since 2026-11-10): these
   // hubs were the thinnest pages in the sitemap (2026-11-14: a median of 171 characters of prose on 146 listed pages). Built only

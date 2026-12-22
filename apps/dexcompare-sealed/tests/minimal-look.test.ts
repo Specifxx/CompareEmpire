@@ -203,3 +203,7 @@ test("the shelf has a Booster packs tab, per pack, loose and sleeved packs takin
   const data = src("lib/data.ts");
   for (const t of ["Booster Pack", "Sleeved Booster"]) assert.ok(data.includes(`inStockOfType("${t}")`), t);
 });
+
+test("on a phone a product's kind, set and date are plain words: neither a border nor a ring is drawn round them", () => {
+  assert.match(css, /\.ph-facts > \* \{[^}]*\bborder: 0;[^}]*\bbox-shadow: none;/);
+});
