@@ -43,6 +43,13 @@ on:
         description: "Only these stores or markets, comma-separated (e.g. AU or pokebox,cherry). Blank = all."
         required: false
         default: ""
+      # The run a schedule would have made, started now: GitHub starts scheduled runs hours late, and a fix in how prices are read
+      # shows at the next one. Its prices go live ("Publish it live" below); the data commit carries no [deploy], so nothing builds.
+      prices_only:
+        description: "Prices only: put the new prices live without a release."
+        type: boolean
+        required: false
+        default: false
 
 # ONE group for both data jobs (this and dexcompare-ebay-import.yml): each loads the database snapshot and saves it back, so
 # two at once would lose one job's writes.
@@ -231,7 +238,7 @@ jobs:
         # most) stay current. The other three runs commit without the marker.
         env:
           PUBLISH_FEED_STATE: "1"
-          RELEASE: ${{ (github.event_name != 'schedule' || github.event.schedule == '47 20 * * *') && 'release' || '' }}
+          RELEASE: ${{ (github.event_name != 'schedule' || github.event.schedule == '47 20 * * *') && !inputs.prices_only && 'release' || '' }}
         run: bash apps/dexcompare-sealed/scripts/publish-public-data.sh "dexcompare-sealed-import.yml run ${{ github.run_id }}" $RELEASE
 
       # Live without a release (owner, 2026-12-03; src/lib/public-data/live.ts): the same files go to the dexcompare-live-data

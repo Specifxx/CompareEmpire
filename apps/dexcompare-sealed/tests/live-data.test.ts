@@ -120,7 +120,7 @@ test("every public read waits for the live check, and the CDN-held responses car
 test("both imports publish live, only one sealed run a day is a release, and freshness reads the live site", () => {
   const wf = (f: string) => fs.readFileSync(path.join(repo, ".github/workflows", f), "utf8");
   for (const f of ["dexcompare-sealed-import.yml", "dexcompare-ebay-import.yml"]) assert.match(wf(f), /bash apps\/dexcompare-sealed\/scripts\/publish-live-data\.sh/);
-  assert.match(wf("dexcompare-sealed-import.yml"), /github\.event\.schedule == '47 20 \* \* \*'\) && 'release' \|\| ''/);
+  assert.match(wf("dexcompare-sealed-import.yml"), /github\.event\.schedule == '47 20 \* \* \*'\) && !inputs\.prices_only && 'release' \|\| ''/);
   assert.match(wf("dexcompare-freshness.yml"), /\/api\/live-data"/);
 });
 
