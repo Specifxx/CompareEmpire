@@ -28,6 +28,7 @@ import { track } from "@vercel/analytics";
 import { ebayRetailer, ebayRetailerForHref, ebaySearchUrl, REL_SPONSORED } from "@/lib/affiliate";
 import { xpArm, xpSeen } from "@/lib/xp";
 import { OutboundLink } from "./OutboundLink";
+import { visitStep } from "@/lib/visit-signals";
 
 interface Head {
   api: string;
@@ -129,6 +130,7 @@ export function QuickView() {
       show(h);
       // The product's own link in the address bar while it is open (owner, 2026-11-03), so it can be copied, shared or bookmarked.
       openQuickViewUrl(t.href, h);
+      visitStep("qv");
     }
     function show(h: Head | null) {
       setHead(h);
