@@ -16,7 +16,7 @@ import { buildPublicFiles, type Tables } from "../src/lib/public-data/export";
 import { FILES, META_FILE, type PublicDataMeta } from "../src/lib/public-data/format";
 import { execFileSync } from "node:child_process";
 import { readCulled } from "../src/lib/culled";
-import { demandSlugs, focusCatalog, mergedPages, type FocusOffer, type FocusProduct, type ProductPage } from "../src/lib/focus";
+import { demandSlugs, focusCatalog, mergedPages, movedAway, type FocusOffer, type FocusProduct, type ProductPage } from "../src/lib/focus";
 import { readTcgTwins } from "../src/lib/tcg-twins";
 import { dayOf, HISTORY_FILE, isPriceHistory, updatePriceHistory, type PriceHistory } from "../src/lib/price-history";
 import { readTcgHistory, readTcgMarket, TCG_HISTORY_FILE, tcgRows } from "../src/lib/tcg-market";
@@ -88,10 +88,14 @@ async function main() {
   // A page that joined another product's (lib/focus.ts mergedPages) is known only from the files this run replaces. People who find the
   // old address on Google are looking for the page it leads to, so their searches count for that one.
   const demand = readDemand();
-  const moved = mergedPages(tables.Product as unknown as ProductPage[], readTcgTwins(dir), { products: readListed(dir), culled: readCulled(dir) });
+  const pages = tables.Product as unknown as ProductPage[];
+  const twins = readTcgTwins(dir);
+  const moved = mergedPages(pages, twins, { products: readListed(dir), culled: readCulled(dir) });
   for (const [slug, { to }] of moved) if (demand.has(slug)) demand.add(to);
   const { keep, culled } = focusCatalog(tables.Product as unknown as FocusProduct[], tables.Offer as unknown as FocusOffer[], demand);
-  for (const [slug, { to, id }] of moved) culled[slug] = `p:${to}${id ? `:${id}` : ""}`;
+  // One that has not ended, but whose listings are another product's now (lib/focus.ts movedAway), goes there too.
+  const away = movedAway(pages, keep, twins);
+  for (const [slug, { to, id }] of [...moved, ...away]) culled[slug] = `p:${away.get(to)?.to ?? to}${id ? `:${id}` : ""}`;
   const listed = { ...tables } as Tables;
   listed.Product = tables.Product.filter((r) => keep.has(String(r.id)));
   listed.Offer = tables.Offer.filter((r) => keep.has(String(r.productId)));
@@ -105,7 +109,7 @@ async function main() {
     const now = base[model].length;
     if (before && now < before / 2) throw new Error(`refusing to export: ${model} fell from ${before} to ${now} rows`);
   }
-  console.log(`[export] focus: ${listed.Product.length} of ${tables.Product.length} products listed, ${Object.keys(culled).length - moved.size} culled, ${moved.size} old addresses on the page they joined`);
+  console.log(`[export] focus: ${listed.Product.length} of ${tables.Product.length} products listed, ${Object.keys(culled).length - moved.size - away.size} culled, ${moved.size + away.size} old addresses on the page they joined`);
 
   const files = buildPublicFiles(listed, { generatedAt: new Date(), source: process.env.DB_SOURCE_NAME || "DC2" });
   fs.mkdirSync(dir, { recursive: true });

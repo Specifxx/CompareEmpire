@@ -6,7 +6,7 @@ import { identify, isIdentity, type SealedIdentity } from "../src/lib/sealed-tit
 import { tcgSetTwins, type TcgProduct } from "../src/lib/tcgplayer";
 import { foldSetTwins, type ImportRow, type StoreRead } from "../src/lib/importer";
 import { TCGPLAYER, type StoreConfig } from "../src/lib/stores";
-import { mergedPages, type ProductPage } from "../src/lib/focus";
+import { mergedPages, movedAway, type ProductPage } from "../src/lib/focus";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -180,6 +180,19 @@ test("an address that ended stays with its product for good, also when that one 
     "zapdos-by-words": { to: "zapdos-2" },
     "moltres-first": { to: "moltres-gone", id: "m0" },
   });
+});
+
+// 2026-12-22: the old address of 37 pages like these led to the list of every blister, tin or collection until their last old row was gone.
+test("a page left out while its listings are on another product's page leads there, and its alerts with it", () => {
+  const products: ProductPage[] = [
+    { id: "a", slug: "destined-rivals-checklane-blister-eevee", groupKey: "blister|sv10|checklane-eevee", name: "Destined Rivals Checklane Blister - Eevee" },
+    { id: "b", slug: "destined-rivals-single-pack-blister-eevee", groupKey: "blister|sv10|1pack-eevee", name: "Destined Rivals Single Pack Blister [Eevee]" },
+    { id: "c", slug: "tournament-collection", groupKey: "collection|-|tournament", name: "Tournament Collection" },
+  ];
+  // c is left out for want of stores: its own product still, so it keeps the list of its type.
+  assert.deepEqual(Object.fromEntries(movedAway(products, new Set(["a"]), new Map())), { "destined-rivals-single-pack-blister-eevee": { to: "destined-rivals-checklane-blister-eevee", id: "b" } });
+  assert.equal(movedAway(products, new Set(["a", "b", "c"]), new Map()).size, 0, "a page that is listed is never sent anywhere");
+  assert.equal(movedAway(products, new Set(["c"]), new Map()).size, 0, "nor to a page that is not listed itself");
 });
 
 test("a run without a TCGplayer read folds with the last map written, so rows never move back for a day", () => {
