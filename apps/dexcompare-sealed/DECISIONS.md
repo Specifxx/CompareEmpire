@@ -3278,3 +3278,12 @@ pushed the price table down on phones; the deal itself stays for everyone). Disc
 dots and arrows meet contrast and tap sizes. New on the region home: "What changed this week" (`HomeChanged`, after the guides):
 price drops and restocks, the same rows and data as /price-moves and /back-in-stock, hidden in a week with fewer than three. No ad,
 no new claim.
+
+## 2026-12-22: The eBay row refuses a price under 60% of the cheapest store
+
+A US$200 "Destined Rivals Booster Box" led a page where the cheapest of 62 stores asked US$359.99. The floor was 40% of the cheapest
+store price. It is now 60% when three or more stores have the product in stock (`EBAY_FLOOR_OF_LOWEST_FIRM`, `lib/ebay-offer-row.ts`),
+and still 40% with one or two, where a single dear store is a weak reference. The next listing up takes the row; with none, the row is
+an eBay search. The strip and the quick view use the same floor. On the 22 Dec data: 28 of 1,886 rows with three or more stores change:
+half boxes sold as boxes, cases at half price, "sale" listings, and some real UK bargains on Japanese boxes, which is the accepted
+cost: a false price at the top of the table hurts more than a missed one. Owner brief, 21 Dec: "Fix incorrect prices".
