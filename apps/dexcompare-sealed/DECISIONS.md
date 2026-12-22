@@ -3433,6 +3433,13 @@ on every product they led.
   smooth them.
 - When another shop is refused later, its old lows stay in the history until this is done again for it.
 
+## 2026-12-22: The phone's first buy button showed half a store name
+
+Live pass on a 390px phone: the button in the first-screen price block (`#best-phone`) read "o Galactic Toys & Collectib", cut at
+both ends with no arrow. `truncate` sat on the button, but a button is a centred flex row, so nothing was shortened: the words
+overflowed left and right. The words now truncate in their own span and the arrow always shows. Any button that can hold a
+store name does the same: the ellipsis belongs on a span inside the button, never on the button.
+
 ## 2026-12-22: No dead ends
 
 In one day (to 04:00 UTC) AI assistants opened 269 pages here that were 404s, and search engines' crawlers 147. Nearly all were our own
