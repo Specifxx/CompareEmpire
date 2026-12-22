@@ -33,7 +33,6 @@ import { hubSummary } from "@/lib/hub-summary";
 import { loadMarketReport } from "@/lib/market-report";
 import { REGIONS } from "@/lib/regions";
 import { storesInMarket } from "@/lib/stores";
-import { MascotGuide } from "@/components/MascotGuide";
 import { CORE_QUIET } from "@/lib/core-quiet";
 
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js CDN_PAGES), never at build: the page carries
@@ -139,12 +138,10 @@ export default async function Landing() {
             </button>
           </form>
         </div>
-        {/* Penny suggests a first search (owner, 2026-11-27: "a little mascot saying, hey, search this term here"). */}
         {/* The region row, with flags (owner, 2026-11-02): picks in place, like the header's switcher. Phones get the title, the search
             and the ways in only (owner, 2026-12-21: "a search bar and 21 things I could click" before any product): Penny and the flags
             are md and up; the header keeps the region switcher. */}
         <div className="max-md:hidden">
-          <MascotGuide examples={["Prismatic Evolutions", "Destined Rivals", "Elite Trainer Box"]} submit compact />
           <RegionChips className="hero-regions rise mt-6 justify-center" style={riseAt(3)} />
         </div>
         <SoftWaysIn formId="landing-search" links={HERO_LINKS} />
