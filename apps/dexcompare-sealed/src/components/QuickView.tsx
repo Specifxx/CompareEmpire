@@ -234,19 +234,24 @@ export function QuickView() {
           {/* The product page's small eBay + TCGplayer pair (owner, 2026-11-03: "a tiny visual … one TCGplayer side scrollable ad, and then
               one eBay side scrollable ad" with every quick view): the product's own eBay listings and the set's TCGplayer products.
               The same component as the page (EbayStrip.tsx MiniSealedAds); no Amazon link in a pop-up. */}
+          {/* On a phone the store rows come BEFORE this strip (2026-12-22; owner 20 Dec: a quick view must show other stores,
+              never only eBay and TCGplayer above a fold). It sat above them, so the sheet's first screen ended at the heading
+              "Every store's price" and no shop row or button was in view. From sm the order is the markup's. */}
           {got && (
-            <MiniSealedAds
-              region={head.region}
-              context={got.ebay.context ?? `item:${got.slug}`}
-              tcg={[]}
-              ebayPlacement="listings-quickview-mini"
-              tcgPlacement="tcgplayer-strip-quickview"
-              ebayQuery={got.ebay.query}
-              floor={got.ebay.floor}
-              tcgSearchHref={got.ads?.tcgSearch ?? ""}
-              // Above the rows on every screen, at the small size (owner, 2026-12-05: the `mini` test ended; paid rows lead).
-              className="mb-4 shrink-0"
-            />
+            <div className="shrink-0 max-sm:order-1 max-sm:mt-4">
+              <MiniSealedAds
+                region={head.region}
+                context={got.ebay.context ?? `item:${got.slug}`}
+                tcg={[]}
+                ebayPlacement="listings-quickview-mini"
+                tcgPlacement="tcgplayer-strip-quickview"
+                ebayQuery={got.ebay.query}
+                floor={got.ebay.floor}
+                tcgSearchHref={got.ads?.tcgSearch ?? ""}
+                // At the small size (owner, 2026-12-05). Above the rows from sm; under them on a phone, where the paid eBay and TCGplayer rows still lead the table.
+                className="mb-4 shrink-0"
+              />
+            </div>
           )}
           <h3 className="mb-3 text-base font-semibold">Every store&rsquo;s price</h3>
           {data === "loading" ? (
@@ -260,10 +265,10 @@ export function QuickView() {
           )}
           {/* Card-care picks on Amazon under the rows (owner, 2026-12-16: "more amazon links on ... quickviews"), as on the product
               page: never on a pre-order. Placement amazon-accessory-quickview. */}
-          {got && !got.preorder && data && data !== "loading" && <AmazonAccessories region={head.region} variant="quickview" className="mt-4 shrink-0" />}
+          {got && !got.preorder && data && data !== "loading" && <AmazonAccessories region={head.region} variant="quickview" className="mt-4 shrink-0 max-sm:order-2" />}
           {/* The price history sits below the rows (owner, 2026-11-17: moved from the top). */}
           {(got?.history || got?.tcgHistory) && (
-            <div className="mt-4 shrink-0 [min-height:13.5rem]">
+            <div className="mt-4 shrink-0 [min-height:13.5rem] max-sm:order-2">
               <PriceHistoryTwoLine
                 values={got.history ? expandPoints(got.history.pts, got.history.through, 400) : []}
                 tcg={got.tcgHistory ? expandPoints(got.tcgHistory.pts, got.tcgHistory.through, 400) : []}
@@ -274,7 +279,7 @@ export function QuickView() {
           )}
         </div>
         </div>
-        <div className="border-t border-line p-4 sm:px-5">
+        <div className="border-t border-line p-3 sm:p-4 sm:px-5">
           {/* The product page's price alert (2026-11-13): over half of all buy clicks start in this panel and most visitors never open
               the product page, where the only alert button was. A button; the form opens in place on a tap, never by itself. */}
           {got?.alert && (
@@ -284,13 +289,13 @@ export function QuickView() {
               productId={got.alert.id}
               region={got.alert.market}
               priceCents={got.alert.cents}
-              className="mb-3"
-              buttonClassName="btn-ghost flex w-full items-center justify-center px-5 py-3 text-base"
+              className="mb-2 sm:mb-3"
+              buttonClassName="btn-ghost flex w-full items-center justify-center px-5 py-2 text-sm sm:py-3 sm:text-base"
               prominent
               summary={got.alert.cents == null ? "Email me when a store has it at my price" : "Email me when the price drops"}
             />
           )}
-          <Link href={head.href} prefetch={false} onClick={hide} data-see-full-page="" className="btn-ghost flex min-h-12 w-full justify-center border-ink/40 px-5 py-3 text-base font-bold">
+          <Link href={head.href} prefetch={false} onClick={hide} data-see-full-page="" className="btn-ghost flex min-h-11 w-full justify-center border-ink/40 px-5 py-2 text-sm font-bold sm:min-h-12 sm:py-3 sm:text-base">
             See full page: price history and details <span aria-hidden>→</span>
           </Link>
         </div>
