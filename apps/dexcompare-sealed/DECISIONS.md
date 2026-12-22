@@ -3397,3 +3397,21 @@ their feeds look normal. Ten US and Canadian shops were like this, cheapest on a
   Supply were among them: all three ship. Never drop a shop on that alone.
 - Tried on one real page of each of 848 shops before merging: the new rules refused the ten and no shop that posts.
   `tests/page-stock-check.test.ts`.
+
+## 2026-12-22: Past low prices nobody could have paid came out of the price history
+
+The Delta Reign booster box page said "30 days: +67% dearer" and "low $89.99" on a box that had fallen from $176 to $150. Table TCG had
+titled an Elite Trainer Box "Delta Reign Elite Booster Box" on four days of November, so its $89.99 was recorded as the box's low. The
+shops refused earlier today (the two entries above) had set the recorded low too, so taking them out would have read as a price rise
+on every product they led.
+
+- `classify` refuses "Elite Booster Box". It is the only title like it in two months of daily records.
+- One-off, run as a workflow in the imports' own queue: each day since 15 October was read again from that day's last committed
+  `offers.json`. Where the recorded low was a refused shop's row, the day now holds the next cheapest row, or "nothing in stock" when
+  there was none. The same for a shop's row whose title today's rules read as another product AND whose price was under 70% of the
+  day's middle shop price. 2,435 product-days on 165 products. Those shops also came off the days' store counts, or the charts would
+  have shown a dozen shops leaving in one day.
+- A day changes only if it still says exactly what the correction was worked out from, so running it twice changes nothing.
+- **A low that is only odd stays.** TCGplayer's $110 Pitch Black box on 4 December was a real listing: we record prices, we do not
+  smooth them.
+- When another shop is refused later, its old lows stay in the history until this is done again for it.

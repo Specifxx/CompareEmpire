@@ -442,6 +442,12 @@ export function classify(title: string): TypeKey | null {
   // set's €132.99 booster box (2026-10-16).
   if (/booster\s*(?:box|display)|display\s*box|\bdisplay\b/.test(t) && /\b18(?:[\s-]*x?[\s-]*(?:booster\s*)?(?:packs?|boosters?)\b|er\b)|\(\s*18\s*\)/.test(t)) return null;
 
+  // "Elite Booster Box" is an Elite Trainer Box with a word wrong, and it says
+  // booster box: Table TCG's "Delta Reign Elite Booster Box" at $89.99 was the
+  // booster box's lowest price on four days of November, so a month later the
+  // page said "+67% dearer" (2026-12-22).
+  if (/\belite\s*booster\s*(?:box(?:es)?|displays?)\b/.test(t)) return null;
+
   // "Elite Trainer Box Plus" (more packs, a different price) and cases of
   // Pokémon Center ETBs are not the plain ETB or its case.
   const etbVariant = /\bplus\b/.test(t) ? "plus" : /pokemon\s*center|\bpc\b/.test(t) ? "pc" : null;

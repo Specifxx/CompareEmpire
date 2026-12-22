@@ -197,6 +197,12 @@ test("a series name followed by a set code is also dropped from names", () => {
 // ── TCGplayer's catalogue names (2026-09-27), and the store titles for the same
 // products. Each of these was filed on the wrong product before.
 
+test("an \"Elite Booster Box\" is a mistyped Elite Trainer Box, never the booster box", () => {
+  assert.equal(key("Pokémon TCG - Delta Reign Elite Booster Box"), "REJECT:unclassified");
+  assert.equal(key("Pokémon TCG - Delta Reign Elite Trainer Box"), "me6|etb");
+  assert.equal(key("Pokémon TCG - Delta Reign Booster Box"), "me6|booster-box");
+});
+
 test("ETB Plus and cases of Pokémon Center ETBs are not the plain ETB or its case", () => {
   assert.equal(key("Sword & Shield Elite Trainer Box Plus [Zamazenta]"), "REJECT:unclassified");
   assert.equal(key("Crown Zenith Pokemon Center Elite Trainer Box Plus"), "REJECT:unclassified");
