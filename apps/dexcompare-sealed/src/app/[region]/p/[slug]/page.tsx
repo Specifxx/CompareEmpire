@@ -674,7 +674,7 @@ export default async function ProductPage({ params }: { params: { region: string
         </div>
 
         <div className="min-w-0">
-          <div className="flex items-start gap-4">
+          <div className="ph-top flex items-start gap-4">
             {img && (
               <div className="plate flex h-24 w-24 shrink-0 items-center justify-center !rounded-2xl p-1.5 lg:hidden">
                 <picture>
@@ -683,8 +683,8 @@ export default async function ProductPage({ params }: { params: { region: string
                 </picture>
               </div>
             )}
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-1.5">
+            <div className="ph-body min-w-0 flex-1">
+              <div className="ph-facts flex flex-wrap items-center gap-1.5">
                 <span className={chip}>{p.productType}</span>
                 {set && (
                   <Link
@@ -705,7 +705,7 @@ export default async function ProductPage({ params }: { params: { region: string
                 )}
                 {packs != null && <span className={`${chip} hidden sm:inline`}>{plural(packs, "booster pack")}</span>}
               </div>
-              <div className="mt-2">
+              <div className="ph-name mt-2">
                 <ShareButton title={heading} path={`/${r.region}/p/${p.slug}`} kind="product" deal={`/${r.region}/deals`} text={shareText(heading, priceGap(open.filter((o) => !o.marketplace).map((o) => ({ priceCents: o.priceCents, storeName: o.storeName }))), (c) => money(c, r.market))} className="float-right -mt-1 ml-2" />
                 <h1 className="ph-h1-sm">{heading}</h1>
               </div>
@@ -718,8 +718,6 @@ export default async function ProductPage({ params }: { params: { region: string
                   {stores.length ? `, ${openStores} of ${plural(stores.length, `${r.adjective} store`)} ${pre ? "taking pre-orders" : "in stock"}` : ""}.
                 </p>
               )}
-              {/* My collection (lib/vault.ts): valued in this region from /prices.json, kept in the browser only. */}
-              <VaultAddButton id={p.id} name={heading} href={`/${r.region}/p/${p.slug}`} image={img?.small ?? null} market={r.market} currency={r.currency} addedCents={here?.lowestPriceCents ?? 0} className="mt-3" />
             </div>
           </div>
 
@@ -734,7 +732,7 @@ export default async function ProductPage({ params }: { params: { region: string
                   <div className="text-xs font-semibold text-muted">{pre ? "Best pre-order price" : "Best store price"}</div>
                   <div className="font-display text-xl font-bold text-ink">{money(best.priceCents, r.market)}</div>
                   <div className="truncate text-xs text-muted">
-                    {best.marketplace ? "on" : "at"} {best.storeName}
+                    {best.marketplace ? "on" : "at"} {best.storeName}, before shipping
                   </div>
                 </div>
                 <OutboundLink
@@ -744,8 +742,9 @@ export default async function ProductPage({ params }: { params: { region: string
                   placement="product-best"
                   item={{ product: p.slug, store: best.store, priceCents: best.priceCents, position: 1 }}
                   go={{ region: r.region, store: best.store }}
-                  className="btn-primary max-w-[55%] shrink-0 truncate px-4 py-2.5 text-sm">
-                  {best.marketplace ? `Buy on ${best.storeName}` : g1Label("Go to", best.storeName)} <span aria-hidden="true">↗</span>
+                  className="btn-primary min-h-11 shrink-0 px-5 text-sm">
+                  {/* The store is named beside the price; a long name ran off the button. */}
+                  {best.marketplace ? `Buy on ${best.storeName}` : <>Go to store<span className="sr-only"> ({best.storeName})</span></>} <span aria-hidden="true">↗</span>
                 </OutboundLink>
               </div>
               {/* The best price: the cheapest store's, or the product's eBay listing when that is cheaper (BestPriceCard, in the browser). */}
@@ -894,6 +893,9 @@ export default async function ProductPage({ params }: { params: { region: string
               summary={here?.lowestPriceCents == null ? "Email me when a store has it at my price" : "Email me when the price drops"}
             />
           </div>
+          {/* My collection (lib/vault.ts): valued in this region from /prices.json, kept in the browser only. Under the price and the alert
+              since 2026-12-22: on a phone it stood between the product's name and its price. */}
+          <VaultAddButton id={p.id} name={heading} href={`/${r.region}/p/${p.slug}`} image={img?.small ?? null} market={r.market} currency={r.currency} addedCents={here?.lowestPriceCents ?? 0} className="mt-3" />
         </div>
       </div>
 

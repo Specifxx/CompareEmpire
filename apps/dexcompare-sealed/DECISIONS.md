@@ -3382,6 +3382,23 @@ could compare. No buyer complaint was found, so no page calls it a scam: it is s
 - Its store page redirects to `/us/stores` through `lib/retired-stores.ts` (URL freeze). It must never be probed back in.
 - `CASE_STORES_LEFT_OUT` in the case guide is gone: the block covers it.
 
+## 2026-12-22: The clean look: one ink, no glow, a menu you can read (Bill: "very clean websites … less like AI slop")
+
+Bill, 22 Dec: "i want these websites to look less like AI slop and more like state of the art with no bugs", "visitor friendly first",
+"apple and google's selling point is that they are clean and easy to understand. We want to be the same". The rules, on DexCompare, MTG
+Compare, TCG Prices and RiftCompare:
+
+- The styles are one block at the end of `globals.css` (`clean-look:start … end`). To undo it, delete the block.
+- Headlines are one ink; labels are words, not small spaced capitals. No glows, rings, dot grids or colour washes behind a page, and no
+  card lifts under the pointer. The brand colour is for what you can press.
+- The phone menu is one list of groups; tap one to open it (the group of the page you are on is open). It was about 60 links in a row.
+- A phone's first screen on a product: photo beside the name, then the best price with one button ("before shipping" said beside it), the
+  price alert, then "I own this". A table row is name, price and stock with its button on the right.
+- Fixed on the way: a long shop name ran off the best-price button ("Go to store" now, the shop named beside the price); `header {}` put
+  a line under every page's title.
+- Nothing changed in the URLs, titles, headings, prices, ranking, ads or structured data, nor in the palette (test th1 runs to 2 Jan).
+- The approved slogan "Every price. One look." opens the home page's sentence.
+
 ## 2026-12-22: A shop that posts nothing is not the cheapest shop
 
 `/us/in-stock-at-msrp` named Columbus Card Shop cheapest on five products and Larry's Game Store on one. Columbus's own banner says its
