@@ -2,7 +2,7 @@
 // read, as it stood on 2026-12-22: title, then each option with what is wrong with it (null: it is the product). Add one per rule.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { optionFaults, type OptionFault } from "../src/lib/listing-options";
+import { optionFaults, otherProducts, type OptionFault } from "../src/lib/listing-options";
 import { identifyAny, isIdentity } from "../src/lib/sealed-title";
 
 type Case = [title: string, options: Record<string, OptionFault | null>];
@@ -116,4 +116,64 @@ test("one unnamed option is the product itself", () => {
   assert.deepEqual(optionFaults(["Default Title"], box), [null]);
   assert.deepEqual(optionFaults([undefined], box), [null]);
   assert.deepEqual(optionFaults([], box), []);
+});
+
+// ── the other products a listing sells ───────────────────────────────────────
+
+/** Each option, and the product (its key) it is priced as: null when it is the title's own, or no product of ours. */
+function placed(cases: [title: string, options: Record<string, string | null>][]) {
+  for (const [title, options] of cases) {
+    const id = identifyAny(title, { strict: false });
+    assert.ok(isIdentity(id), `${title}: not read as a product`);
+    const names = Object.keys(options);
+    const others = otherProducts(names, id);
+    assert.deepEqual(Object.fromEntries(names.map((n, i) => [n, others.find((o) => o.options.includes(i))?.identity.groupKey ?? null])), options, title);
+  }
+}
+
+test("the pack, the box and the case under one title are priced on their own pages", () => {
+  placed([
+    ["Pokemon Lost Origin Booster Pack/Box", { "Booster / Pack": null, "Booster / Box": "swsh11|booster-box", "Booster / Case (6 Boxes)": "swsh11|booster-box-case", "Sleeved Booster / Sleeved Booster": "swsh11|sleeved-booster" }],
+    ["Pokémon - Sun & Moon Unified Minds - Booster Box", { "Paquet de 10 cartes": "sm11|booster-pack", "Boîte de 36 paquets": null, "Caisse de 6 boîtes": "sm11|booster-box-case" }],
+    ["Pokémon - Mega Evolution Chaos Rising - Booster Bundle", { "Boîte de 6 paquets": null, "Caisse de 25 boîtes": "me4|booster-bundle-case" }],
+    ["Pokémon TCG - Mega Evolution - Delta Reign - Elite Trainer Box", { "1 unit": null, "1 case": "me6|etb-case" }],
+    ["Flowing Fists Elite Trainer Box", { "1 Elite Trainer Box": null, "Factory Sealed Case of 10 Elite Trainer Boxes (FREE Double Box Shipping)": "me7|etb-case" }],
+    ["Pokémon TCG: 30th Celebration Elite Trainer Box", { "Elite Trainer Box [1 Box]": null, "Elite Trainer Box Case [10 Boxes]": "cel30|etb-case" }],
+    ["Pokemon Journey Together Booster", { box: "sv9|booster-box", packs: null }],
+    ["Scarlet & Violet: 151 - Elite Trainer Box", { "151 Booster Pack": "sv3pt5|booster-pack" }],
+  ]);
+});
+
+test("a Japanese title's options are Japanese products", () => {
+  placed([
+    ["Pokémon Scarlet & Violet Black Bolt Booster Box (Japanese)", { "Paquets de 7 cartes": "ja-sv11b|jp-booster-pack", "Boîte de 20 paquets": null }],
+    // Thirty-five cards are the Deluxe box's pack, four of them its box.
+    ["Pokémon Scarlet & Violet Black Bolt Deluxe Booster Box (Japanese)", { "Paquet de 35 cartes": null }],
+    ["Pokemon TCG: Inferno X Booster Box - ME2 [JAPANESE VER]", { "Booster pack": "ja-m2|jp-booster-pack", "Booster Box (Unshrinked)": null }],
+    // Six boxes are six boxes: Japanese cases have no page.
+    ["Japanese Pokemon: M6 - Aura Seeker Booster Box (Flowing Fists)", { "1x Booster Box": null, "6x Booster Boxes": null }],
+  ]);
+});
+
+test("an option we have no page for, or cannot name, is priced nowhere", () => {
+  placed([
+    ["Pokemon - TCG - Delta Reign Booster Box", { "Booster Box": null, "Booster Box + Case": null }],
+    ["Mega Evolution Booster Box", { Enhanced: null, "Non-Enhanced": null }],
+    ["Pokémon TCG: Chaos Rising Booster Box", { "Booster Box": null, "Half Booster Box": null }],
+    // Our bundle case holds 10 or 25 bundles: sixty packs are ten of them, sixty boxes are another product.
+    ["Pokémon - Scarlet & Violet Paldean Fates - Booster Bundle", { "Boîte de 6 paquets": null, "Display de 10 boîtes": null, "Caisse de 60 boîtes": null }],
+    ["Pokémon - Mega Evolution Pitch Black - Sleeved Pack", { "Paquet de 10 cartes": null, "Caisse de 144 paquets": null }],
+    ["Pokemon Vivid Voltage Build & Battle", { Box: null, "Display (10 Boxes)": null }],
+    ["Pokemon - Obsidian Flames Pack", { "Single Sleeved Pack": "sv3|sleeved-booster", "24x Bundle Deal": null }],
+  ]);
+});
+
+test("the row is called what the product is called", () => {
+  const nameOf = (title: string, option: string) => {
+    const id = identifyAny(title, { strict: false });
+    assert.ok(isIdentity(id));
+    return otherProducts([option], id)[0]?.identity.name;
+  };
+  assert.equal(nameOf("Delta Reign Booster Box", "Factory Sealed Case of 6 Booster Boxes (FREE Double Box Shipping)"), "Delta Reign Booster Box Case");
+  assert.equal(nameOf("Pokemon TCG: Inferno X Booster Box - ME2 [JAPANESE VER]", "Booster pack"), "Inferno X Japanese Booster Pack (M2)");
 });

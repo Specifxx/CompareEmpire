@@ -10,7 +10,22 @@
 // options our shops had on 2026-12-22 (DECISIONS.md), and tests/listing-options.test.ts holds the real ones.
 //
 // Pure module (no DB, no fetch), like sealed-title.ts, whose words it shares.
-import { detectSet, LANG_WORDS, normalizeTitle, SAYS_ENGLISH, type SealedIdentity, type TypeKey } from "./sealed-title";
+import {
+  canonicalName,
+  CASE_PACKS,
+  CASE_UNITS,
+  detectSet,
+  identifyAny,
+  isIdentity,
+  JA_TYPE,
+  LANG_WORDS,
+  normalizeTitle,
+  SAYS_ENGLISH,
+  TYPE_BY_KEY,
+  type SealedIdentity,
+  type TypeKey,
+} from "./sealed-title";
+import { jaSetCode } from "./sets-ja";
 
 /** What the listing's title was read as (identifyAny). */
 export type OptionProduct = Pick<SealedIdentity, "type" | "groupKey" | "set" | "jaSet">;
@@ -175,7 +190,8 @@ const NOT_THIS = /\bhalf\b|(?<!\bnon\s?-?\s?)\benhanced\b|\bacryli\w*|\btop\s*-?
 
 // A pack count is what is inside, not how many are sold: "Boîte de 36 paquets", "2x 3-Pack Blisters".
 const PACKS_INSIDE = /\b(\d{1,3})\s*(?:x\s*|-\s*)?(?:(?:booster|sealed|sleeved|loose)\s+)*(?:packs?|pk|pc|paquets?|boosters?(?!\s*(?:box|display|bundle|pack))|sobres?|bustine)\b/g;
-const CARDS_INSIDE = /\b\d{1,3}\s*(?:cards?|cartes?|karten|cartas)\b/g;
+const CARDS_INSIDE = /\b(\d{1,3})\s*(?:cards?|cartes?|karten|cartas)\b/g;
+const CARDS_IN_A_PACK = 12; // at most, in any set of either language: "Paquet de 35 cartes" is the Japanese Deluxe box's
 const PACK_TYPES = new Set<TypeKey>(["booster-pack", "jp-booster-pack", "sleeved-booster"]);
 
 /** How many of the product one option sells: "Booster Pack x 5", "6x", "4 Tins", "3". 1 when it does not say. */
@@ -211,6 +227,7 @@ function isOther(full: string, options: string[], raw: string, product: OptionPr
 
   if (caseType) return !NAMES_CASE.test(t) && (UNIT_WORDS.test(t) || options.some((o) => NAMES_CASE.test(o)));
   if (PACK_TYPES.has(type)) {
+    if ([...t.matchAll(CARDS_INSIDE)].some((m) => Number(m[1]) > CARDS_IN_A_PACK)) return true;
     if (howMany(t.replace(CARDS_INSIDE, " "), rule.count) > 1) return true;
     return type === "sleeved-booster" && NAMES_PACK.test(t) && !NAMES_SLEEVED.test(t) && options.some((o) => NAMES_SLEEVED.test(o));
   }
@@ -247,4 +264,88 @@ export function optionFaults(titles: (string | null | undefined)[], product: Opt
     if (EVENT.test(t)) return "event";
     return isOther(t, options, titles[i]!, product) ? "other" : null;
   });
+}
+
+// ── another product under the same title ─────────────────────────────────────
+//
+// The box, the pack and the case of six are often one listing with an option for each. The option its title does not name belongs on its
+// own product's page (importer.ts rowsFromReads), but only an option that names that product and nothing else.
+
+export interface OtherProduct {
+  identity: SealedIdentity;
+  /** Which of the listing's options it is. */
+  options: number[];
+}
+
+// Titles beside which a bare "Box" or "Pack" is the set's booster box or pack. Beside a trainer box or a sleeved booster it is not.
+const BOOSTER_TITLES = new Set<TypeKey>(["booster-box", "booster-box-case", "booster-pack", "jp-booster-box", "jp-booster-pack"]);
+const CASE_OF: Partial<Record<TypeKey, TypeKey>> = { "booster-box": "booster-box-case", etb: "etb-case", "booster-bundle": "booster-bundle-case" };
+const NAMES_BOX = NAMES(`${BOX}|${DISPLAY}`);
+const NAMES_BOOSTER_BOX = NAMES(BOOSTER_BOX);
+const NAMES_BOOSTER_PACK = NAMES("booster\\s*packs?");
+const NAMES_BOOSTER_BUNDLE = NAMES("booster\\s*bundles?");
+// Words that add nothing to a product's own name: "1x Factory Sealed Case", "Normal / Box", "Caisse de 6 boîtes".
+const PLAIN_WORDS = /\b(?:x|ct|a|the|of|de|per|each|single|individual|loose|factory|sealed|unopened|scellee?|brand|new|normal|regular|standard|english|eng|en|pokemon|tcg|boosters?)\b/g;
+
+/** The kind of product an option names beside a title of this type, or null: "Pack", "Booster / Box", "Elite Trainer Box", "Case". */
+function kindNamed(t: string, title: TypeKey): TypeKey | null {
+  const ofBoosters = BOOSTER_TITLES.has(title);
+  let unit: TypeKey | null = null;
+  if (NAMES_ETB.test(t)) unit = POKEMON_CENTER.test(t) ? "pc-etb" : "etb";
+  else if (NAMES_BOOSTER_BUNDLE.test(t)) unit = "booster-bundle";
+  else if (NAMES_SLEEVED.test(t)) unit = "sleeved-booster";
+  else if ((ofBoosters ? NAMES_BOX : NAMES_BOOSTER_BOX).test(t)) unit = "booster-box";
+  else if ((ofBoosters ? NAMES_PACK : NAMES_BOOSTER_PACK).test(t)) unit = "booster-pack";
+  // A case that does not say of what is of the title's product. Of a loose pack there is none: boxes, or 144 sleeved packs.
+  return NAMES_CASE.test(t) ? (CASE_OF[unit ?? title] ?? null) : unit;
+}
+
+/** Do the numbers an option states fit one of these: "Case (6 Boxes)", "Booster Box (36 Packs)", "1 Booster Pack", "Paquet de 10 cartes"? */
+function countsFit(t: string, type: TypeKey): boolean {
+  const [fewest, most] = type === "booster-box" ? [36, 36] : (SHAPES[type].packs ?? [1, 1]);
+  const packs = CASE_PACKS[type] ?? [];
+  const units = CASE_UNITS[type] ?? [];
+  const inside = [...t.matchAll(PACKS_INSIDE)].map((m) => Number(m[1]));
+  const others = [...t.replace(PACKS_INSIDE, " ").replace(CARDS_INSIDE, " ").matchAll(/\d+/g)].map((m) => Number(m[0]));
+  const fits = (n: number, held: readonly number[]) => n === 1 || held.includes(n) || (n >= fewest && n <= most);
+  return inside.every((n) => fits(n, packs)) && others.every((n) => fits(n, units));
+}
+
+/** The product of the title's set that an option names, when it names nothing else. */
+function namedProduct(raw: string, product: OptionProduct): SealedIdentity | null {
+  const { set, jaSet } = product;
+  if ((!set && !jaSet) || TYPE_BY_KEY.get(product.type)?.kind !== "set") return null;
+  const full = fold(raw);
+  const t = withoutBrackets(full);
+  // "Booster / Sealed Case (6 Boxes)": some shops say what the case holds only in the brackets.
+  const kind = kindNamed(t, product.type) ?? kindNamed(full, product.type);
+  const type = kind && jaSet ? JA_TYPE[kind] : kind;
+  if (!type || type === product.type) return null;
+  if (!countsFit(full, type)) return null;
+
+  const names = set ? [set.name, set.series] : [jaSet!.name, jaSet!.era, "Japanese"];
+  const own = Object.entries(CASE_OF).find(([, c]) => c === type)?.[0] as TypeKey | undefined;
+  let rest = t.replace(CARDS_INSIDE, " ").replace(JAPANESE, jaSet ? " " : "$&");
+  for (const n of names) rest = rest.replaceAll(normalizeTitle(n).toLowerCase(), " ");
+  for (const k of own ? [type, own] : [type]) rest = rest.replace(new RegExp(RULES.get(k)!.own, "g"), " ");
+  if (/[a-z+&]/.test(rest.replace(PLAIN_WORDS, " "))) return null;
+
+  const key = `${jaSet ? jaSetCode(jaSet) : set!.code}|${type}`;
+  const id = identifyAny(jaSet ? canonicalName(key)! : `${set!.name} ${TYPE_BY_KEY.get(type)!.label}`);
+  return isIdentity(id) && id.groupKey === key ? id : null;
+}
+
+/** The other products a listing sells, by its options. Every one passes the rules above as the product it is. */
+export function otherProducts(titles: (string | null | undefined)[], product: OptionProduct): OtherProduct[] {
+  const faults = optionFaults(titles, product);
+  const found = new Map<string, OtherProduct>();
+  titles.forEach((raw, i) => {
+    if (!raw || !faults[i] || faults[i] === "card") return;
+    const identity = namedProduct(raw, product);
+    if (!identity || optionFaults([raw], identity)[0]) return;
+    const seen = found.get(identity.groupKey);
+    if (seen) seen.options.push(i);
+    else found.set(identity.groupKey, { identity, options: [i] });
+  });
+  return [...found.values()];
 }

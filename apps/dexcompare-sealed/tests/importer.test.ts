@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { demotePlaceholderPrices, demoteSuspectStores, distrustRead, dormantStores, dropHighOutliers, dropLowOutliers, offerRef, pickName, planMoves, priceOf, rankImages, rowsFromReads, sourcesFor, type StoreRead } from "../src/lib/importer";
+import { demotePlaceholderPrices, demoteSuspectStores, distrustRead, dormantStores, dropHighOutliers, dropLowOutliers, dropUnlistedOptions, offerRef, pickName, planMoves, priceOf, rankImages, rowsFromReads, sourcesFor, type StoreRead } from "../src/lib/importer";
 import { readShopifyCollection } from "../src/lib/feeds";
 import { headlineOffer, offerStock, openStoreCount, rankOffers, OFFER_STALE_MS } from "../src/lib/sealed-offers";
 import type { FeedProduct } from "../src/lib/feeds";
@@ -45,6 +45,60 @@ test("price: a damaged-box variant is never the product's price", () => {
   assert.deepEqual(priceOf(etb, 10500, { ...BOOSTER_BOX, type: "etb", groupKey: "sv10|etb" }), { priceCents: 24995, inStock: true });
   etb.variants = [{ priceCents: 21995, available: true, title: "Minor box damage" }, { priceCents: 22995, available: true, title: "Dented" }];
   assert.equal(priceOf(etb, 10500, { ...BOOSTER_BOX, type: "etb", groupKey: "sv10|etb" }), null);
+});
+
+test("a listing that sells the pack and the box is a row on both pages, each opening its own option", () => {
+  // pastimesports.ca, 2026-12-22.
+  const listing = prod("pokemon-sword-shield-vivid-voltage-booster-box", "Pokemon Vivid Voltage Booster Pack/Box", []);
+  listing.imageUrl = "https://cdn.shopify.com/vivid-voltage.jpg";
+  listing.variants = [
+    { id: 40000000011, priceCents: 39999, available: true, title: "Box" },
+    { id: 40000000012, priceCents: 1299, available: true, title: "Pack" },
+    { id: 40000000013, priceCents: 1299, available: false, title: "Sleeved Booster Pack" },
+    { id: 40000000014, priceCents: 139999, available: false, title: "Sleeved Booster Pack Case (144 packs)" },
+  ];
+  const tally = {};
+  const read = (products: FeedProduct[]) => rowsFromReads({ ...store, market: "CA", country: "CA" }, [{ handle: "pokemon", ok: true, products }], tally);
+  const seen = (products: FeedProduct[]) => read(products).map((r) => [r.identity.groupKey, r.title, r.priceCents, r.inStock, r.url.split("/products/")[1], r.imageUrl && "photo"]);
+  assert.deepEqual(seen([listing]), [
+    ["swsh4|booster-pack", "Pokemon Vivid Voltage Booster Pack/Box", 1299, true, "pokemon-sword-shield-vivid-voltage-booster-box?variant=40000000012", "photo"],
+    // One photo for both: it is only sure to show what the title says.
+    ["swsh4|booster-box", "Vivid Voltage Booster Box", 39999, true, "pokemon-sword-shield-vivid-voltage-booster-box?variant=40000000011", null],
+    ["swsh4|sleeved-booster", "Vivid Voltage Sleeved Booster", 1299, false, "pokemon-sword-shield-vivid-voltage-booster-box", null],
+  ]);
+  assert.deepEqual(tally, { other: 3, placed: 2 }); // nobody else sells 144 sleeved packs as one product
+  // The shop's own listing of the box is cheaper: one row a product.
+  assert.deepEqual(seen([listing, prod("vv-box", "Pokemon Vivid Voltage Booster Box", [[38999, true]])]).map((r) => [r[0], r[2]]), [["swsh4|booster-pack", 1299], ["swsh4|booster-box", 38999], ["swsh4|sleeved-booster", 1299]]);
+  // At the same price the shop's own listing of it wins: that one has its photo.
+  const own = { ...prod("vv-box", "Pokemon Vivid Voltage Booster Box", [[39999, true]]), imageUrl: "https://cdn.shopify.com/vv-box.jpg" };
+  for (const products of [[listing, own], [own, listing]]) assert.deepEqual(seen(products).find((r) => r[0] === "swsh4|booster-box"), ["swsh4|booster-box", "Pokemon Vivid Voltage Booster Box", 39999, true, "vv-box", "photo"]);
+  // Nobody can order from it: no page.
+  assert.deepEqual(read([{ ...listing, pickupOnly: true }]), []);
+});
+
+test("a sold-out option is a row on a page we have, never the start of one", () => {
+  // bananagames.ca sold its last Unified Minds case years ago; the box's listing still has the option.
+  const read = (key: string, title: string, options: [title: string, cents: number, available: boolean][]): StoreRead => {
+    const p = prod("p", title, []);
+    p.variants = options.map(([t, priceCents, available], i) => ({ id: 40000000021 + i, title: t, priceCents, available }));
+    const s: StoreConfig = { ...store, key, market: "CA", country: "CA" };
+    return { store: s, ok: true, error: null, products: 1, rediscovered: false, ms: 0, rows: rowsFromReads(s, [{ handle: "pokemon", ok: true, products: [p] }]) };
+  };
+  const box = "Pokemon Unified Minds Booster Box";
+  const soldOut = () => read("a", box, [["Unit", 576495, false], ["Case", 3458970, false]]);
+  const keys = (reads: StoreRead[]) => reads.map((r) => r.rows.map((row) => row.identity.groupKey));
+  const both = ["sm11|booster-box", "sm11|booster-box-case"];
+
+  let reads = [soldOut()];
+  assert.deepEqual(keys(reads), [both]);
+  assert.equal(dropUnlistedOptions(reads, new Set()), 1);
+  assert.deepEqual(keys(reads), [["sm11|booster-box"]]); // the box is the listing's own product, sold out or not
+  // Not when we list the case already, when another shop lists it on its own, or when a shop has it.
+  assert.equal(dropUnlistedOptions([soldOut()], new Set(["sm11|booster-box-case"])), 0);
+  reads = [soldOut(), read("b", "Pokemon Unified Minds Booster Box Case", [["Default Title", 2999970, false]])];
+  assert.equal(dropUnlistedOptions(reads, new Set()), 0);
+  assert.deepEqual(keys(reads), [both, ["sm11|booster-box-case"]]);
+  assert.equal(dropUnlistedOptions([soldOut(), read("b", box, [["Unit", 599999, true], ["Case", 2999970, true]])], new Set()), 0);
 });
 
 test("a store keeps its best listing per product: in stock beats cheaper-but-sold-out", () => {
@@ -217,11 +271,13 @@ function stored(offers: Record<string, string[]>) {
   return Object.entries(offers).flatMap(([productId, refs]) => refs.map((ref) => ({ productId, ref, store: ref.startsWith("unread") ? "down" : "up" })));
 }
 const READ = new Set(["up"]);
+/** What this run read: a listing's ref, and the key of each product it sells. */
+const sells = (listings: [ref: string, ...keys: string[]][]) => new Map(listings.map(([ref, ...keys]) => [ref, keys]));
 
 test("moves: a product follows most of its listings to a key no product holds", () => {
   const existing = [{ id: "P", groupKey: "blister|-|2pack-discovery-neo" }];
   const prev = stored({ P: ["a", "b", "c"] });
-  const now = new Map([["a", "blister|-|2pack-discovery-neo-unlimited"], ["b", "blister|-|2pack-discovery-neo-unlimited"], ["c", "blister|-|2pack-discovery-neo"]]);
+  const now = sells([["a", "blister|-|2pack-discovery-neo-unlimited"], ["b", "blister|-|2pack-discovery-neo-unlimited"], ["c", "blister|-|2pack-discovery-neo"]]);
   assert.deepEqual(planMoves(existing, prev, now, READ), [{ id: "P", from: "blister|-|2pack-discovery-neo", to: "blister|-|2pack-discovery-neo-unlimited" }]);
   // Half is not most; nor are listings of stores that weren't read this run.
   assert.deepEqual(planMoves(existing, stored({ P: ["a", "b", "c", "d"] }), now, READ), []);
@@ -231,7 +287,7 @@ test("moves: a product follows most of its listings to a key no product holds", 
 test("moves: a product whose listings all leave, split several ways, follows them instead of dying", () => {
   // The merged "First Partner Illustration Collection" splits into Series 1, 2 and 3.
   const existing = [{ id: "P", groupKey: "fpic", nameKey: "fpic-series3" }];
-  const now = new Map([["a", "fpic-series1"], ["b", "fpic-series1"], ["c", "fpic-series3"], ["d", "fpic-series2"]]);
+  const now = sells([["a", "fpic-series1"], ["b", "fpic-series1"], ["c", "fpic-series3"], ["d", "fpic-series2"]]);
   // To the series its own name says, though Series 1 got more of its listings.
   assert.deepEqual(planMoves(existing, stored({ P: ["a", "b", "c", "d"] }), now, READ), [{ id: "P", from: "fpic", to: "fpic-series3" }]);
   // A name that says none of them: where most went.
@@ -244,7 +300,7 @@ test("moves: a product whose listings all leave, split several ways, follows the
         { id: "T", groupKey: "blister|-|1pack-espathra" },
       ],
       stored({ P: ["s1", "s2", "s3", "d1", "d2"], T: ["t"] }),
-      new Map([["s1", "blister|-|1pack-espathra"], ["s2", "blister|-|1pack-espathra"], ["s3", "blister|-|1pack-espathra"], ["d1", "blister|-|2pack-espathra"], ["d2", "blister|-|2pack-espathra"], ["t", "blister|-|1pack-espathra"]]),
+      sells([["s1", "blister|-|1pack-espathra"], ["s2", "blister|-|1pack-espathra"], ["s3", "blister|-|1pack-espathra"], ["d1", "blister|-|2pack-espathra"], ["d2", "blister|-|2pack-espathra"], ["t", "blister|-|1pack-espathra"]]),
       READ,
     ),
     [{ id: "P", from: "blister|-|espathra", to: "blister|-|2pack-espathra" }],
@@ -252,7 +308,7 @@ test("moves: a product whose listings all leave, split several ways, follows the
   // Also when a listing vanished from a store that was read: it goes with the rest.
   assert.deepEqual(planMoves(existing, stored({ P: ["a", "b", "c", "d", "gone"] }), now, READ), [{ id: "P", from: "fpic", to: "fpic-series3" }]);
   // Not when a listing stays, or when a store that lists it wasn't read this run (it isn't dying).
-  assert.deepEqual(planMoves(existing, stored({ P: ["a", "b", "c", "d", "e"] }), new Map([...now, ["e", "fpic"]]), READ), []);
+  assert.deepEqual(planMoves(existing, stored({ P: ["a", "b", "c", "d", "e"] }), new Map([...now, ...sells([["e", "fpic"]])]), READ), []);
   assert.deepEqual(planMoves(existing, stored({ P: ["a", "b", "c", "d", "unread"] }), now, READ), []);
 });
 
@@ -261,7 +317,7 @@ test("moves: two products after the same free key — exactly one moves", () => 
     { id: "A", groupKey: "k-a" },
     { id: "B", groupKey: "k-b" },
   ];
-  const now = new Map([["a1", "K"], ["a2", "K"], ["b1", "K"]]);
+  const now = sells([["a1", "K"], ["a2", "K"], ["b1", "K"]]);
   const moves = planMoves(existing, stored({ A: ["a1", "a2"], B: ["b1"] }), now, READ);
   assert.deepEqual(moves, [{ id: "A", from: "k-a", to: "K" }]);
 });
@@ -273,7 +329,7 @@ test("moves: a swap blocks itself; a chain resolves whatever the order", () => {
       { id: "B", groupKey: "k2" },
     ],
     stored({ A: ["a"], B: ["b"] }),
-    new Map([["a", "k2"], ["b", "k1"]]), READ);
+    sells([["a", "k2"], ["b", "k1"]]), READ);
   assert.deepEqual(swap, []);
   // A wants B's key; B wants a free one. A is visited first but moves second.
   const chain = planMoves(
@@ -282,7 +338,7 @@ test("moves: a swap blocks itself; a chain resolves whatever the order", () => {
       { id: "B", groupKey: "k2" },
     ],
     stored({ A: ["a"], B: ["b"] }),
-    new Map([["a", "k2"], ["b", "k3"]]), READ);
+    sells([["a", "k2"], ["b", "k3"]]), READ);
   assert.deepEqual(chain, [
     { id: "B", from: "k2", to: "k3" },
     { id: "A", from: "k1", to: "k2" },
@@ -293,7 +349,23 @@ test("moves: a swap blocks itself; a chain resolves whatever the order", () => {
     { id: "A", groupKey: "k2" },
     { id: "B", groupKey: "k3" },
   ];
-  assert.deepEqual(planMoves(after, stored({ A: ["a"], B: ["b"] }), new Map([["a", "k2"], ["b", "k3"]]), READ), []);
+  assert.deepEqual(planMoves(after, stored({ A: ["a"], B: ["b"] }), sells([["a", "k2"], ["b", "k3"]]), READ), []);
+});
+
+test("moves: a listing that sells the box and the case holds both pages, and moves each to its own new key", () => {
+  const existing = [
+    { id: "BOX", groupKey: "me6|booster-box" },
+    { id: "CASE", groupKey: "me6|booster-box-case" },
+  ];
+  const prev = stored({ BOX: ["both"], CASE: ["both"] });
+  // Whichever is read first.
+  assert.deepEqual(planMoves(existing, prev, sells([["both", "me6|booster-box", "me6|booster-box-case"]]), READ), []);
+  assert.deepEqual(planMoves(existing, prev, sells([["both", "me6|booster-box-case", "me6|booster-box"]]), READ), []);
+  // The set's code changed: the case's page is the case's, not the box's.
+  assert.deepEqual(planMoves(existing, prev, sells([["both", "dlr|booster-box", "dlr|booster-box-case"]]), READ), [
+    { id: "BOX", from: "me6|booster-box", to: "dlr|booster-box" },
+    { id: "CASE", from: "me6|booster-box-case", to: "dlr|booster-box-case" },
+  ]);
 });
 
 test("offer refs: the same hash the database computes (md5 of 'store url', 16 hex)", () => {
