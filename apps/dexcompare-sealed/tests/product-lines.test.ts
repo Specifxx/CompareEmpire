@@ -151,6 +151,54 @@ test("one product under two wordings is one page", () => {
   assert.notEqual(key("Celebrations Prime Collection"), key("Celebrations Dragapult Prime Collection"));
 });
 
+test("Champion's Path's Pin Collections: one for each gym, with or without the word gym, the wave or the card", () => {
+  all("collection|swsh35|hammerlocke-pin", [
+    "Champion's Path Pin Collection [Hammerlocke Gym]",
+    "Champion's Path Pin Collection 2 - Hammerlocke",
+    "Pokemon Champions Path Pin Collection Hammerlocke Gym Duraludon Englisch",
+  ]);
+  all("collection|swsh35|hulbury-pin", [
+    "Pokémon TCG: Champion's Path Pin Collection #1 - Hulbury",
+    "Champion's Path Pin Collection #1 - Hulbury Gym Pin Collection",
+    "Champion's Path - Drednaw Hulbury Gym Pin Collection (ENG)",
+  ]);
+  all("collection|swsh35|pin-turffield", ["Pokemon - Pin Box Turfield Gym - Sword and Shield Champion's Path", "Pokemon TCG Champions Path TurfField Gym Pin Collection"]);
+  all("collection|swsh35|pin-side-stow", ["Special Pin Box Stow-On-Side Gym - Sword and Shield Champion's Path", "Champion's Path Special Pin Collection [Stow-on-Side]"]);
+  // Several gyms, or none: whichever the shop sends, which is no gym's page.
+  for (const title of [
+    "Pokemon TCG: Champions Path Pin Collection Turffield Gym And Nulbury Gym",
+    "Pokemon TCG Champion's Path: Pin Collection Box - Ballonlea/Spikemuth/Hammerlocke",
+    "Pokemon TCG: Champions Path Pin Collection",
+  ]) {
+    assert.doesNotMatch(key(title), /\|(?:(?:hulbury|ballonlea|hammerlocke|motostoke|circhester)-pin|pin-(?:turffield|spikemuth|side-stow))$/, title);
+  }
+});
+
+test("every tin is some shop's collector's tin; the Collector Chest is not a tin", () => {
+  all("tin|sm115|gx-raichu", ["Hidden Fates Tin [Raichu GX]", "Hidden Fates - Collector's Tin (Raichu GX)"]);
+  all("tin|-|kanto-mewtwo-mini-power", ["Kanto Power Mini Tin [Mewtwo]", "Kanto Power - Mini Collector's Tin (Mewtwo)"]);
+  all("tin|-|eevee-gx-snorlax-tag-team", ["TAG TEAM Tin [Eevee & Snorlax GX]", "Collector's Tag Team Tin (Eevee & Snorlax GX)"]);
+  all("tin|-|triple-whammy", ["Pokemon TCG: Triple Whammy Tin - Assorted", "Triple Whammy Collector Tin (Assorted) | Pokemon TCG"]);
+  all("collection|-|2025-chest-collector-fall", ["Collector Chest (Fall 2025)", "Pokémon TCG: Collector Tin Chest - Fall 2025"]);
+  all("collection|cel25|chest-collector", ["Celebrations - Collector Chest", "Pokemon TCG 2021 Celebrations Collectors Chest", "Celebrations - Collector Chest - Lunch Box"]);
+});
+
+test("the German \"und\" says nothing of which product it is", () => {
+  all("tin|swsh12pt5|charizard-leon-mini", ["Crown Zenith Mini Tin [Leon & Charizard]", "Pokémon Crown Zenith Mini-Tin Leon und Charizard EN"]);
+  all("tin|pgo|pikachu", ["Pokémon Pokemon GO Tin Pikachu Englisch NEU Und OVP"]);
+  all("tin|sv4pt5|ex-iron-treads", ["Pokémon Paldean-Fates Tin-Box 2024 Iron Treads ex Englisch Neu und OVP"]);
+});
+
+test("Shining Fates' Premium Collections and the Galarian birds' blister, by any of their names", () => {
+  all("collection|swsh45|crobat-shiny-vmax", ["Shining Fates Premium Collection [Shiny Crobat]", "Pokemon - Shining Fates - Premium Collection - Crobat V", "Pokemon Shining Fates Shiny Crobat VMAX Premium Collection Box"]);
+  all("collection|swsh45|dragapult-shiny-vmax", ["Shining Fates Premium Collection [Shiny Dragapult]", "Pokemon SWSH Shining Fates Premium Collection - Dragapult"]);
+  all("blister|-|2pack-articuno-enhanced-galarian-moltres-zapdos", [
+    "Enhanced 2-Pack Blister (Galarian Articuno, Galarian Zapdos, & Galarian Moltres)",
+    "Pokemon Galarian Birds - Enhanced 2-Pack Blister (Englisch)",
+    "Pokemon - Galarian Articuno/Zapdos/Moltres 2-Pack",
+  ]);
+});
+
 test("SAME_PRODUCT leads to a page that stays, of a type and a set we have", () => {
   for (const [from, to] of SAME_PRODUCT_PAIRS) {
     assert.ok(!SAME_PRODUCT_PAIRS.has(to), `${from} leads to ${to}, which leads on`);
@@ -169,6 +217,10 @@ test("shops' misspellings are put right, in the shop's own capitals", () => {
   assert.equal(fixSpelling("POKEMON 30TH CELEBRATION GENINJA EX BOX"), "POKEMON 30TH CELEBRATION GRENINJA EX BOX");
   assert.equal(fixSpelling("Pokemon 30th Celebration sylvion Ex Box"), "Pokemon 30th Celebration sylveon Ex Box");
   assert.equal(fixSpelling("Pokemon: Black Blot & White Flare - Poster Collection"), "Pokemon: Black Bolt & White Flare - Poster Collection");
+  all("tin|-|ex-gengar-mega-moonlit", ["Pokemon TCG Mega Moonlight Tin - Mega Gengar ex", "Pokemon - Mega Moonlite Tin - Mega Gengar ex"]);
+  all("collection|-|cynthia-ex-garchomp", ["Pokemon TCG: Cynthias Garchomp ex Premium Collection", "Pokémon Ex Box Premium Collection - Cyntia's Garchomp"]);
+  all("tin|me2pt5|cramorant-mini-zorua", ["Mega Evolution: Ascended Heroes - Mini Tin (Zorua & Chramorant)"]);
+  all("sv5|etb", ["Pokémon Scarlet & Violet Temporal Forces Elite Trainner Box Walking Wake ex"]);
   // Eevee in German and French is a word, not a mistake.
   assert.equal(fixSpelling("Pokémon - 30th Celebration 2-Pack Blister Evoli - EN"), "Pokémon - 30th Celebration 2-Pack Blister Evoli - EN");
 });

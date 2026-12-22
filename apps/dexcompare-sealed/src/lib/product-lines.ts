@@ -195,6 +195,19 @@ const LUMIOSE_MINI_TINS: Named[] = [
   { signature: "city-emboar-inkay-lumiose-mini", is: /\b(?:emboar|inkay)\b/ },
 ];
 
+// Champion's Path's Pin Collections, one for each gym's badge. Shops add "Gym", the number of the wave ("Pin Collection #1") or the
+// Pokemon on the promo card ("Hulbury Gym Drednaw"), which made two or three pages of each.
+const CHAMPIONS_PATH_PINS: Named[] = [
+  { signature: "pin-turffield", is: /\btur+f+ield\b/ },
+  { signature: "hulbury-pin", is: /\b[hn]ulbury\b/ },
+  { signature: "motostoke-pin", is: /\bmotostoke\b/ },
+  { signature: "pin-side-stow", is: /\bstow\b/ },
+  { signature: "circhester-pin", is: /\bcirchester\b/ },
+  { signature: "ballonlea-pin", is: /\bballonlea\b/ },
+  { signature: "hammerlocke-pin", is: /\bhammerlocke?\b/ },
+  { signature: "pin-spikemuth", is: /\bspikemuth\b/ },
+];
+
 // The World Championships Decks by year, four of each: a shop writes its player, its deck's name, its main Pokemon or all of them.
 // ("KSI's Gardevoir" was the first name of Riley McKay's Flutter Devo Gardevoir: Bulbapedia, "KSI's Gardevoir (TCG)". Five shops sell
 // a "Tord Reklev - Lost Box Kyogre", which is two of 2023's: it names both, so it is neither.)
@@ -252,6 +265,10 @@ export function lineProduct(title: string, type: TypeKey, set: string | null, wo
     const hits = LUMIOSE_MINI_TINS.filter((n) => n.is.test(s));
     return hits.length === 1 ? { type, set: null, signature: hits[0].signature } : null;
   }
+  if (type === "collection" && set === "swsh35" && words.includes("pin")) {
+    const hits = CHAMPIONS_PATH_PINS.filter((n) => n.is.test(s));
+    return hits.length === 1 ? { type, set, signature: hits[0].signature } : null;
+  }
   return type === "deck" && /\bchampionships?\b/.test(s) ? worldsDeck(s, words) : null;
 }
 
@@ -262,6 +279,9 @@ const SAME_PRODUCT = new Map<string, string>([
   // Celebrations and Pokemon GO have one of each.
   ["collection|cel25|deluxe-lv-pin-zacian", "collection|cel25|deluxe-pin"],
   ["collection|cel25|deluxe-pin-zacian", "collection|cel25|deluxe-pin"],
+  ["collection|cel25|2021-chest-collector", "collection|cel25|chest-collector"],
+  ["collection|cel25|chest-collector-lunch", "collection|cel25|chest-collector"],
+  ["collection|cel25|chest-collector-lunchbox", "collection|cel25|chest-collector"],
   ["collection|pgo|", "collection|pgo|eevee-radiant"],
   ["deck|pgo|battle-melmetal", "deck|-|battle-melmetal-v"],
   ["deck|pgo|battle-melmetal-theme-v", "deck|-|battle-melmetal-v"],
@@ -300,11 +320,22 @@ const SAME_PRODUCT = new Map<string, string>([
   ["collection|-|illustration-victini", "collection|-|illustration-unova-victini"],
   ["collection|sv8pt5|sticker", "collection|sv8pt5|sticker-tech"],
   ["collection|-|ex-masks-ogerpon", "collection|-|masks-ogerpon"],
+  // Shining Fates' two Premium Collections, each with its Pokemon's shiny VMAX: "[Shiny Crobat]", "Crobat V", "Crobat VMAX".
+  ["collection|swsh45|crobat", "collection|swsh45|crobat-shiny-vmax"],
+  ["collection|swsh45|crobat-shiny", "collection|swsh45|crobat-shiny-vmax"],
+  ["collection|swsh45|crobat-shiny-v", "collection|swsh45|crobat-shiny-vmax"],
+  ["collection|swsh45|crobat-v", "collection|swsh45|crobat-shiny-vmax"],
+  ["collection|swsh45|crobat-vmax", "collection|swsh45|crobat-shiny-vmax"],
+  ["collection|swsh45|dragapult", "collection|swsh45|dragapult-shiny-vmax"],
+  ["collection|swsh45|dragapult-ex", "collection|swsh45|dragapult-shiny-vmax"],
+  ["collection|swsh45|dragapult-shiny", "collection|swsh45|dragapult-shiny-vmax"],
+  ["collection|swsh45|dragapult-shiny-v", "collection|swsh45|dragapult-shiny-vmax"],
+  ["collection|swsh45|dragapult-v", "collection|swsh45|dragapult-shiny-vmax"],
+  ["collection|swsh45|dragapult-vmax", "collection|swsh45|dragapult-shiny-vmax"],
   // Tins named by one of the two Pokemon on the lid, or without the "ex".
   ["tin|-|persian-rocket-team", "tin|-|ex-persian-rocket-team"],
   ["tin|-|destinies-fire-gouging-paradox", "tin|-|destinies-ex-fire-gouging-paradox"],
   ["tin|-|kanto-mew-mini-power-psyduck", "tin|-|kanto-mew-mini-power"],
-  ["tin|-|collector-kanto-mini-pikachu-power-vulpix", "tin|-|kanto-mini-pikachu-power-vulpix"],
   ["tin|-|mini-sinnoh-star", "tin|-|mini-sinnoh-stars"],
   // The Mega Forces Tins of autumn 2026, whose three lids share one barcode (196214141667): "3D" in the Netherlands, for the raised lid, and
   // "Mega Zeraora ex Tin Box" in Germany.
@@ -318,6 +349,13 @@ const SAME_PRODUCT = new Map<string, string>([
   // 2026's Enhanced 2-Pack Blisters, with and without "Enhanced" and "Team Rocket's".
   ["blister|-|2pack-vileplume", "blister|-|2pack-enhanced-vileplume"],
   ["blister|-|2pack-enhanced-gengar-marshadow-mimikyu", "blister|-|2pack-enhanced-gengar-marshadow-mimikyu-rocket-team"],
+  // "Single Pack Blister Target Exclusive Xerneas Promo Card Pack Collector ...": the shop's own last words, not the collector's pin.
+  ["blister|me6|checklane-collector-xerneas", "blister|me6|checklane-xerneas"],
+  // "Galarian Birds", "Galarian Legendary Birds": Articuno, Zapdos and Moltres of Galar. (The blister of the three Kanto ones is another.)
+  ["blister|-|2pack-birds-galarian", "blister|-|2pack-articuno-enhanced-galarian-moltres-zapdos"],
+  ["blister|-|2pack-birds-enhanced-galarian", "blister|-|2pack-articuno-enhanced-galarian-moltres-zapdos"],
+  ["blister|-|2pack-birds-enhanced-galarian-legendary", "blister|-|2pack-articuno-enhanced-galarian-moltres-zapdos"],
+  ["blister|-|2pack-articuno-galarian-moltres-zapdos", "blister|-|2pack-articuno-enhanced-galarian-moltres-zapdos"],
   // "Premium-Blister Flygon", "Delta Reign Delphox Blister Pack" (EUR 8 to 10): the Premium Checklane Blister of that Pokemon. Each set's
   // three-pack blister has another one on the card.
   ["blister|me4|flygon", "blister|me4|checklane-flygon"],

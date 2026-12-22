@@ -657,7 +657,9 @@ const NOISE = new Set(
     // "PKM", "SPC" (Super-Premium Collection), "(Reprint)", a blister card's "(1-Tab)" or "(3-Tab)" hanger, the coin in a blister, a Spanish
     // shop's "Noviembre Ultra Premium Collection", TCGplayer's label for a product of no set, "Miscellaneous Cards & Products", and a
     // German shop's "Pin Box Bulbasaur - englisch trading cards, 3 Pokemon Boosterpacks".
-    "pkm spc reprint tab coin noviembre miscellaneous boosterpack boosterpacks"
+    "pkm spc reprint tab coin noviembre miscellaneous boosterpack boosterpacks " +
+    // The German "and": "Mini-Tin Leon und Charizard", "Tin Pikachu Englisch NEU und OVP".
+    "und"
   ).split(" "),
 );
 // Kept: they distinguish real products (mini tin ≠ tin, checklane ≠ 3-pack,
@@ -764,6 +766,9 @@ function signatureTokens(title: string, set: PokemonSet | null, type: TypeKey): 
     .replace(/\b(?:swsh|svp|sv|sm|xy|bw|mep)\s*-?\s*\d{3}\b/g, " ")
     .replace(/\bcollector'?s?\s*box\b/g, " box ")
     .replace(/\bcollect(?:or'?s?|ion)\s*(?:tin\s*)?chest\b/g, " collector chest ")
+    // "Hidden Fates - Collector's Tin (Raichu GX)" is TCGplayer's "Hidden Fates Tin [Raichu GX]", "Kanto Power Mini Collector's Tin" the
+    // mini tin: every tin is sold as a collector's tin by some shop.
+    .replace(/\bcollector'?s?\s*(?=(?:tag\s*team\s*|mini\s*)?tins?\b)/g, " ")
     .replace(/\bknockout\b/g, " knock out ")
     .replace(/\bpok[eé]\s*-?\s*balls?\b/g, " pokeball ")
     .replace(/\brocket'?s\b/g, " rocket ")
