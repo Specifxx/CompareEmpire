@@ -159,3 +159,19 @@ test("a priced Amazon row links Amazon's vended URL unchanged, so the sale count
   assert.equal(amazonVendedUrl("us", "B0199980K4", vended.replace("https:", "http:")), null);
   assert.equal(amazonVendedUrl("us", "B0199980K4", undefined), null);
 });
+
+test("the ASIN of a page that joined another goes to that page, when it has none", async () => {
+  const { carryAsins } = await import("../scripts/amazon-asins");
+  const to: Record<string, string> = { old: "page", old2: "has", old3: "gone" };
+  const known = {
+    old: { asin: "B0HK9VBDJW", checked: "2026-12-10" },
+    page: { asin: null, checked: "2026-12-16" },
+    old2: { asin: "B0AAAAAAAA", checked: "2026-12-10" },
+    has: { asin: "B0BBBBBBBB", checked: "2026-12-10" },
+    old3: { asin: "B0CCCCCCCC", checked: "2026-12-10" },
+  };
+  carryAsins(known, new Set(["page", "has"]), (s) => to[s] ?? null);
+  assert.equal(known.page.asin, "B0HK9VBDJW");
+  assert.equal(known.has.asin, "B0BBBBBBBB");
+  assert.ok(!("gone" in known));
+});

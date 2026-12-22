@@ -706,6 +706,9 @@ const DESCRIPTORS = new Set(
   ).split(" "),
 );
 
+// What a one-pack blister's title may say of its card and coin without naming the Pokémon: "Single Pack Blister with Metallic Coin", "Blister Hanger".
+const BLISTER_CARD = new Set("hanger hangers hanging hangtab peg metallic coin card foil holo rare giant random english 100x".split(" "));
+
 // SKU brackets stores append: "[CRI - 3]", "[MCAP - 0]", "[ASC]", "[30C]",
 // "(UPC)", "(SBC)". Upper-case codes only, read before the title is
 // lowercased: "[Day]", "(151)" and "(2025)" are part of the name, and so are
@@ -776,7 +779,8 @@ function signatureTokens(title: string, set: PokemonSet | null, type: TypeKey): 
   // 2-pack and a 3-pack blister of the same Pokémon are three products. Both
   // word orders: "Single Pack Blister [Wooper]" and "Blister Pack - Single
   // Booster - Wooper", "2 Pack Blister" and "Two-Booster Blister". A checklane
-  // is a single pack by definition and has its own token.
+  // is a single pack by definition and has its own token, which a single pack
+  // that names its Pokémon takes too (below).
   if (type === "blister") {
     // ("… BLISTER PACKS - 1 PACK", "(1 RANDOM PACK)" too, but never a title that also says 3.)
     if (
@@ -841,6 +845,9 @@ function signatureTokens(title: string, set: PokemonSet | null, type: TypeKey): 
   for (const [last, ...before] of FAMILIES) if (words.has(last)) before.forEach((w) => words.delete(w));
   // Every one of these Mega Evolutions is an "ex", so "Mega Charizard Tin" and "Mega Charizard ex Tin" are one tin.
   if (words.has("mega") && [...words].some((w) => MEGA_EX.has(w)) && (set || !NOT_EX.has(`${type}|${[...words].sort().join("-")}`))) words.add("ex");
+  // One pack and a Pokemon's promo: "Single Pack Blister [Slowpoke]" to TCGplayer and most US shops, "Checklane Blister - Slowpoke" to the
+  // rest. One product, so one key. With no Pokemon named the two stay apart: a "Checklane Blister" may be the premium one, of any Pokemon.
+  if (type === "blister" && markers.includes("1pack") && [...words].some((w) => !DESCRIPTORS.has(w) && !BLISTER_CARD.has(w))) markers[markers.indexOf("1pack")] = "checklane";
   return [...new Set([...words, ...markers])].sort();
 }
 
@@ -1239,7 +1246,7 @@ export function identify(title: string, opts: { strict?: boolean } = {}): Sealed
   if (typeof line === "string") return line;
   const why = line ? null : vagueTokens(t, set, type, tokens);
   if (why) return why;
-  const product = line ?? sameProduct({ type, set: set?.code ?? null, signature: tokens.join("-") });
+  const product = line ?? sameProduct({ type, set: set?.code ?? null, signature: tokens.join("-") }, SAYS_THREE_PACKS.test(t));
   const name = cleanName(title);
   return {
     groupKey: `${product.type}|${product.set ?? "-"}|${product.signature}`,

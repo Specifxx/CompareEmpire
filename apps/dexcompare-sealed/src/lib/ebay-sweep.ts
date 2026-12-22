@@ -350,6 +350,9 @@ export function matchListing(title: string, index: SweepIndex): { product: Sweep
   let best: SweepProduct | null = null;
   let bestScore = -1;
   let tie = false;
+  // "Single Pack Blister Toxell": the classifier reads a one-pack blister that names a Pokémon as the checklane one (sealed-title.ts). A name
+  // it does not know is still never the set's bare "Checklane Blister", which may be the premium one.
+  const onePack = id.type === "blister" && have.has("checklane") && !/check\s*-?\s*lane/i.test(title);
   for (const p of index.byType.get(id.type) ?? []) {
     // A listing that names a set is only that set's product. One that names none may take a product that has a set only when no other
     // set (and no unnamed product) shares the product's words.
@@ -357,6 +360,7 @@ export function matchListing(title: string, index: SweepIndex): { product: Sweep
     let score = -1;
     for (const sig of p.sigs) {
       if (!sig.every((w) => have.has(w))) continue;
+      if (onePack && sig.every((w) => w === "checklane")) continue;
       if (parts.set === "-" && p.set !== "-" && (index.sigSets.get(sigKey(id.type, sig))?.size ?? 1) > 1) continue;
       const own = new Set(sig);
       // Every other word of the listing must name nothing: a word that identifies another product of this type makes it that product.
