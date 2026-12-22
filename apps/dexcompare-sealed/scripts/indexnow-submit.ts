@@ -1,6 +1,8 @@
-// Submit every URL in the live sitemap to IndexNow (Bing, Yandex, Seznam, Naver)
-// so they recrawl now. Run daily by .github/workflows/indexnow-submit.yml (at
-// the repository root) after the evening import, and by hand from Actions.
+// Tell IndexNow (Bing, Yandex, Seznam, Naver) which pages are new or say something
+// new: the live sitemap's, and every product page open to these engines that the
+// sitemap leaves out for Google's sake (src/lib/indexnow.ts pingPages, pickPages).
+// Run daily by .github/workflows/indexnow-submit.yml (at the repository root)
+// after the evening import, and by hand from Actions.
 //
 //   SITE_URL   where to read the sitemap (default https://dexcompare.io)
 //
@@ -12,7 +14,7 @@
 // A first submission for a host is often answered 403 SiteVerificationNotCompleted
 // while the engine fetches the key file; the run waits and retries a few times.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { INDEXNOW_BATCH, isIndexNowKey, nextState, pickUrls, sitemapUrls, submissionPlan, type SentState } from "../src/lib/indexnow";
+import { INDEXNOW_BATCH, isIndexNowKey, nextState, openProductPages, pickPages, pingPages, sitemapUrls, submissionPlan, type PingPage, type SentState } from "../src/lib/indexnow";
 
 // Kept between runs by the workflow's Actions cache; a missing or unreadable file means "nothing sent yet".
 const STATE_FILE = process.env.INDEXNOW_STATE || ".indexnow-state.json";
@@ -24,6 +26,9 @@ async function get(url: string): Promise<string> {
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
   return r.text();
 }
+
+/** The checkout's own copy of the data the site serves (the evening import committed it). */
+const data = (file: string) => JSON.parse(readFileSync(`data/public/${file}.json`, "utf8"));
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -59,9 +64,10 @@ async function main() {
   } catch {
     state = {};
   }
-  const pick = pickUrls(plan.urls, state, today);
-  console.log(`IndexNow: ${plan.urls.length} sitemap URLs for ${plan.host}; sending ${pick.length} (new, then unsent for a week), ${INDEXNOW_BATCH} a request.`);
-  const done: string[] = [];
+  const pages = pingPages(plan.urls, openProductPages(plan.origin, data("product-stats"), data("products")));
+  const pick = pickPages(pages, state, today);
+  console.log(`IndexNow: ${plan.urls.length} sitemap URLs and ${pages.length - plan.urls.length} more product pages for ${plan.host}; sending ${pick.length} (new, reworded or repriced, then unsent for a week), ${INDEXNOW_BATCH} a request.`);
+  const done: PingPage[] = [];
   let sent = 0;
   for (let i = 0; i < pick.length; i += INDEXNOW_BATCH) {
     const batch = pick.slice(i, i + INDEXNOW_BATCH);
@@ -70,7 +76,7 @@ async function main() {
       const r = await fetch("https://api.indexnow.org/indexnow", {
         method: "POST",
         headers: { "Content-Type": "application/json; charset=utf-8", "User-Agent": UA },
-        body: JSON.stringify({ host: plan.host, key, keyLocation: plan.keyLocation, urlList: batch }),
+        body: JSON.stringify({ host: plan.host, key, keyLocation: plan.keyLocation, urlList: batch.map((p) => p.url) }),
       });
       const body = r.ok ? "" : (await r.text().catch(() => "")).replace(/\s+/g, " ").trim().slice(0, 500);
       console.log(`batch ${n}: ${batch.length} URLs → HTTP ${r.status}${body ? ` — ${body}` : ""}`);
@@ -88,7 +94,7 @@ async function main() {
     }
     if (i + INDEXNOW_BATCH < pick.length) await sleep(2_000);
   }
-  writeFileSync(STATE_FILE, JSON.stringify(nextState(plan.urls, state, done, today)));
+  writeFileSync(STATE_FILE, JSON.stringify(nextState(pages, state, done, today)));
   console.log(`IndexNow: ${sent} of ${pick.length} URLs submitted for ${plan.host}.`);
   if (sent < pick.length) {
     console.error("IndexNow refused part of the submission (above): failing the run.");

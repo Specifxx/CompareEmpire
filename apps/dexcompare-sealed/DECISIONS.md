@@ -3550,3 +3550,18 @@ product, as before ("Default Title", "Sylveon ex Tin", "Riley McKay").
 - A refusal can only take a price away. The import prints how many options it left out, by reason.
 
 `tests/listing-options.test.ts` holds real listings, one per rule; add the shop's own words there before changing a rule.
+
+## 2026-12-22: Bing hears about every product page open to it, and again when one says something new
+
+Copilot, Yahoo and most of DuckDuckGo answer from Bing's index, and IndexNow is how we tell Bing that a page changed. The daily job read
+the live sitemap, and the sitemap names only 850 product pages, a cap that is there for Google's crawl (SITEMAP_PRODUCTS, 7 November).
+5,253 product pages are open to Bing, so it had never been told of 4,403 of them; it holds 3,195 of our pages of every kind (21 Dec).
+
+- `openProductPages` (`src/lib/indexnow.ts`) adds them from the checkout's own data: every product page with enough listings to compare
+  (`productNoindex`), most stores in stock first, EU, NZ and SG included, whose `noindex` names Googlebot only. The sitemap is unchanged.
+- **A product goes again when its cheapest price moved 5% or more** since it was sent, not every week. The other pages still go about
+  weekly, now 150 a run. `INDEXNOW_REWORDED` makes everything sent before that day due once: the first lines of our pages changed on the
+  22nd. Set it to the day after a release that rewords most pages.
+- At most 1,000 a run (it was 300), still 100 a request: the first round of 6,250 pages takes a week, then a normal day is a few hundred.
+  If Bing Webmaster shows its "batch mode" note again (8 November), lower `INDEXNOW_RUN_MAX`.
+- The job still needs no install and fails loudly. `tests/indexnow.test.ts`.
