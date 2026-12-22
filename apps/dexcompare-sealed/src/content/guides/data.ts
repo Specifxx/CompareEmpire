@@ -137,17 +137,10 @@ async function packTypesOfSets(market: Market, setCodes: string[], types: string
 
 const CASE_TYPES = ["Booster Box Case", "Elite Trainer Box Case", "Booster Bundle Case"];
 
-/**
- * Stores whose cases the case guide leaves out. Primepull TCG (22 December 2026) lists every case 14% to 49% under the next cheapest
- * seller, and a 10-bundle carton beside everyone else's 25: a "case is cheaper" answer resting on that one store would mislead.
- * Its rows stay on the product pages; take it off this list once it has been checked.
- */
-export const CASE_STORES_LEFT_OUT = ["primepulltcg"];
-
-/** The case guide's prices: per case product slug, its cheapest open offer in one market, CASE_STORES_LEFT_OUT aside. */
+/** The case guide's prices: per case product slug, its cheapest open offer in one market. */
 async function casePrices(market: Market, setCodes: string[]): Promise<Map<string, number>> {
   const rows = await prisma.offer.findMany({
-    where: { market, inStock: true, store: { notIn: CASE_STORES_LEFT_OUT }, product: { setCode: { in: setCodes }, productType: { in: CASE_TYPES } } },
+    where: { market, inStock: true, product: { setCode: { in: setCodes }, productType: { in: CASE_TYPES } } },
     orderBy: { priceCents: "asc" },
     take: 250,
     select: { priceCents: true, product: { select: { slug: true } } },
@@ -401,7 +394,7 @@ export async function loadGuideData(slug: GuideSlug, r: RegionInfo, now: Date = 
     }
     case "pokemon-case-vs-booster-boxes": {
       // Cases and the single product each holds, for the seven newest Mega Evolution sets (upcoming included): at most 42 stat rows,
-      // and the open case offers, so a case's price here is the cheapest one outside CASE_STORES_LEFT_OUT.
+      // and the open case offers, so a case's price here is the cheapest open one.
       const codes = SETS.filter((s) => s.series === "Mega Evolution")
         .map((s) => s.code)
         .slice(0, 7);

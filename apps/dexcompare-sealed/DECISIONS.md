@@ -3369,4 +3369,14 @@ Bill: "two each for today". Both are in the shape that gets read (one thing agai
 - `pokemon-case-vs-booster-boxes` says what a case holds (6 boxes, 10 ETBs, 25 bundles) and does the sum with today's prices.
 - **Primepull TCG's cases are left out of that sum** (`CASE_STORES_LEFT_OUT` in `src/content/guides/data.ts`). It lists every case 14%
   to 49% under the next cheapest seller, and its 64 products sit at a median of 71% of the US market. The guide would have said "the
-  case is cheaper" on that one store's word. Its rows on the product pages are unchanged until the store is checked.
+  case is cheaper" on that one store's word. Its rows on the product pages are unchanged until the store is checked. (Same day: the store was blocked everywhere, next entry, and the list went.)
+
+## 2026-12-22: Primepull TCG removed and blocked
+
+Owner, on the decision card: "Remove and block it". It takes only Zelle, Chime, Revolut, Apple Pay, Wise, bank transfer or crypto, with payment instructions sent after the order; it names no address or
+owner; it has a US$350 minimum order our rows never showed; and it sat at a median 70% of the other US stores on the 59 products we
+could compare. No buyer complaint was found, so no page calls it a scam: it is simply absent.
+
+- Out of `src/data/stores.json` and into `BLOCKED_STORES`, so no import, probe or older data file can show a row of it.
+- Its store page redirects to `/us/stores` through `lib/retired-stores.ts` (URL freeze). It must never be probed back in.
+- `CASE_STORES_LEFT_OUT` in the case guide is gone: the block covers it.
