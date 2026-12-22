@@ -3857,3 +3857,10 @@ dialog (Total Cards).
 - **Checked** by running the old and the new rules over every page of both sites' cheapest shops, 21,658 pages: 64 refusals here end, 104 stay and 39
   are new (33 sold out since the last read, 5 behind an account or points, 1 in words). Every shop on the three lists was judged by its own pages.
 - `tests/page-stock-check.test.ts`, `tests/importer.test.ts`.
+
+## 2026-12-22: A price import can be started by hand without a release
+
+A fix in how prices are read shows at the next import, and GitHub starts the scheduled ones one to nine hours late. Started by hand, the import was
+always a release, so a wrong price stayed up until the schedule got round to it. `dexcompare-sealed-import.yml` now takes `prices_only`: the run a schedule
+would have made, started now. Its prices go live the usual way (`publish-live-data.sh`); its data commit carries no `[deploy]`, so nothing builds. Left
+unticked, a run by hand is a release as before, and so are the runs the freshness check starts. `tests/vercel-ignore-build.test.ts`.
