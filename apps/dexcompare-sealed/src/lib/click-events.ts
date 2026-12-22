@@ -11,6 +11,7 @@
 // Values are ids, slugs, codes and numbers only: no visitor data, nothing typed, no URL (a URL could carry a query string).
 import type { Placement } from "./affiliate";
 import { isRegion, type Region } from "./regions";
+import { missWords } from "./visit-signals";
 
 /** The property count Vercel keeps per event on this project's plan (2 on Pro, 8 with Web Analytics Plus). */
 export const ANALYTICS_PROPS = process.env.NEXT_PUBLIC_ANALYTICS_PROPS === "8" ? 8 : 2;
@@ -148,7 +149,7 @@ export function amazonGa4Params(o: { product: string; pathname: string }): Recor
 
 /** A search's words, for the zero-result report: lower case, letters, digits and spaces only, 40 characters at most. */
 export function searchWords(q: string): string {
-  return q.toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim().slice(0, 40);
+  return missWords(q);
 }
 
 /**

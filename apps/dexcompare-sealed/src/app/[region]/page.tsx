@@ -48,7 +48,9 @@ import { SetIndex } from "@/components/SetIndex";
 import { setCountsGrouped, typeLabelsInMarket } from "@/lib/hub-data";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FeaturedAds } from "@/components/FeaturedAds";
+import { HomeChanged } from "@/components/home/HomeChanged";
 import { HomeGuides } from "@/components/home/HomeGuides";
+import { backInStockData, priceMovesData } from "@/lib/stock-data";
 import { homeGuides } from "@/content/guides/home";
 import { guideThumbs } from "@/content/guides/thumbs";
 import { MascotGuide } from "@/components/MascotGuide";
@@ -96,7 +98,7 @@ export default async function RegionHome({ params }: { params: { region: string 
   const r = regionOrNotFound(params.region);
   // The guides shelf (2026-12-20): four guides and one scoped read for their product photos (thumbs.ts).
   const guides = homeGuides(r.region);
-  const [{ boxes, etbs, packs, bundles, upcs, preorders, latestSets: bySet }, overview, allDeals, report, setCounts, listedTypes, tcgTiles, guidePhotos] = await Promise.all([
+  const [{ boxes, etbs, packs, bundles, upcs, preorders, latestSets: bySet }, overview, allDeals, report, setCounts, listedTypes, tcgTiles, guidePhotos, moves, back] = await Promise.all([
     homeRails(r.market),
     getOverview(r.market),
     dealsInMarket(r.market, { take: 24 }),
@@ -105,6 +107,9 @@ export default async function RegionHome({ params }: { params: { region: string 
     typeLabelsInMarket(r.market),
     tcgplayerTiles({ take: 12, minCents: FEATURE_MIN_USD_CENTS }).then((t) => withSingles(t, hotSingleTiles([]))).catch(() => []),
     guideThumbs(r, guides, new Date().toISOString().slice(0, 10)),
+    // What changed this week (components/home/HomeChanged.tsx, 2026-12-22): the same reads as /price-moves and /back-in-stock.
+    priceMovesData(r.market).catch(() => null),
+    backInStockData(r.market, 12).catch(() => null),
   ]);
   // The test kit's d1 (lib/xp.ts): today's Price Duel pair, for half of the visitors (components/DuelTeaser.tsx).
   const duel = teaserPairs(upcomingPuzzles(await dailyPool(r.market).catch(() => []), dayKey(new Date())));
@@ -375,6 +380,9 @@ export default async function RegionHome({ params }: { params: { region: string 
 
         {/* Guides and price analysis, the second block (owner, 2026-12-20: guides "very easily accessible" on the home page). */}
         <HomeGuides r={r} guides={guides} thumbs={guidePhotos} />
+
+        {/* What a returning visitor missed: price drops and restocks (owner, 2026-12-22). */}
+        <HomeChanged r={r} drops={moves?.enough ? moves.down : []} backs={back?.enough ? back.items : []} />
 
         {latestSets.length > 0 && (
           <Section title="Latest sets" href={`/${r.region}/sets`} linkLabel="All sets" className="reveal mt-16 sm:mt-24">

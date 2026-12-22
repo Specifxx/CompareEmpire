@@ -24,6 +24,7 @@ import { ShareButton } from "./ShareButton";
 import { CompareButton } from "./CompareTwo";
 import { closeQuickViewUrl, onQuickViewHistory, openQuickViewUrl } from "@/lib/quick-view-url";
 import { AbContext, abSeen, abVisit } from "@/lib/ab-client";
+import { visitStep } from "@/lib/visit-signals";
 
 interface Head {
   api: string;
@@ -125,6 +126,7 @@ export function QuickView() {
       show(h);
       // The product's own link in the address bar while it is open (owner, 2026-11-03), so it can be copied, shared or bookmarked.
       openQuickViewUrl(t.href, h);
+      visitStep("qv");
     }
     function show(h: Head | null) {
       setHead(h);

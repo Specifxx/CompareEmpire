@@ -100,7 +100,7 @@ test("Fold: reading matter stays in the HTML as a closed <details>, its heading 
 
 test("the region home in order: hero, the shelf, the two ad banners below it, the sets, the folds, the questions; nothing the owner cut", () => {
   const page = src("app/[region]/page.tsx");
-  const order = ["<Hero>", "</Hero>", "<Tabs tabs={shelf}", 'at="bottom"', "<FeaturedAds", "<HomeGuides", 'title="Latest sets"', "<WeeklyDropsBox", "<Folds", "<RegionReport", "<RegionsCompared", "<SetIndex", "<HubSummaryText", "<HubFaqSection", "<CompareOtherTcgs", "<RecentlyViewed"];
+  const order = ["<Hero>", "</Hero>", "<Tabs tabs={shelf}", 'at="bottom"', "<FeaturedAds", "<HomeGuides", "<HomeChanged", 'title="Latest sets"', "<WeeklyDropsBox", "<Folds", "<RegionReport", "<RegionsCompared", "<SetIndex", "<HubSummaryText", "<HubFaqSection", "<CompareOtherTcgs", "<RecentlyViewed"];
   let at = -1;
   for (const k of order) {
     const i = page.indexOf(k, at + 1);
@@ -146,7 +146,8 @@ test("the region home as a crawler reads it: one h1, every shelf list and every 
       assert.ok((p.slice(0, until).match(new RegExp(`href="/${region}/p/`, "g")) ?? []).length >= 1, `${region}: the "${tabs[i]}" list is in the HTML`);
     }
     // The outline: the shelf, the guides (owner, 2026-12-20), the sets, then the reading matter (folded) and the questions.
-    const h2 = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => text(m[1]).trim());
+    // "What changed this week" (owner, 2026-12-22) sits between the guides and the sets, only in a week with three changes or more.
+    const h2 = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => text(m[1]).trim()).filter((t) => t !== "What changed this week");
     assert.deepEqual(h2.slice(0, 3), ["In stock today", "Guides & price analysis", "Latest sets"], region);
     assert.ok((html.match(new RegExp(`data-home-guides[\\s\\S]*?href="/${region}/guides/`)) ?? []).length === 1, `${region}: the guides shelf links guides`);
     assert.equal(h2.at(-1), "Questions about these prices");
@@ -162,7 +163,11 @@ test("the region home as a crawler reads it: one h1, every shelf list and every 
     for (const d of docs) assert.deepEqual(validateJsonLd(d), []);
     const types = docs.flatMap((d) => (Array.isArray(d) ? d : [d])).map((d) => (d as { "@type"?: string })["@type"]);
     for (const t of ["BreadcrumbList", "FAQPage"]) assert.ok(types.includes(t), `${region}: ${t} JSON-LD`);
-    assert.equal(findBannedCopy(text(html)), null, `${region}: "${findBannedCopy(text(html))}"`);
+    // "What changed this week" is built from the daily price history, so it may say what the history backs (copy-rules.ts); the rest may not.
+    const changed = /<section[^>]*>(?:(?!<\/section>)[\s\S])*data-home-changed(?:(?!<\/section>)[\s\S])*<\/section>/.exec(html)?.[0] ?? "";
+    const rest = changed ? html.replace(changed.slice(changed.lastIndexOf("<section")), " ") : html;
+    assert.equal(findBannedCopy(text(changed.slice(changed.lastIndexOf("<section"))), { history: true }), null, `${region}: what changed`);
+    assert.equal(findBannedCopy(text(rest)), null, `${region}: "${findBannedCopy(text(rest))}"`);
     // Ads: none in the server HTML (the one block is drawn in the browser into a box of its height), never in the hero or the header.
     assert.doesNotMatch(html, /data-ad="listings|ebay\.[a-z.]+\//i, `${region}: no eBay unit in the server HTML`);
   }

@@ -3212,6 +3212,17 @@ quick views. Where the home hero had extra rows on phones (the season line, Penn
 the sister-sites row), they now show from md (768px) up only, so a phone shows the title, the search, one row of ways in and then the
 products. The header keeps the market switcher and the search.
 
+## 2026-12-22: Visit signals: steps to a buy click, real page speed, searches that find nothing (owner: "collect more data and keep improving")
+
+We counted buy clicks and page views but not where a visit stops, and robots that only load a page hid it. One visit in three now
+sends (`lib/visit-signals.ts`, `components/VisitSignals.tsx`, the same files on DexCompare, MTG Compare, TCG Prices, OP Compare and
+RiftCompare): `visit_step` {k: "<phone|desk>:<landing page>:<step>", w: 3}, each step once a visit (`act` is the first real tap, key,
+scroll or mouse move, so rates are out of people), and `page_speed` {lcp, inp, cls}, bucketed, once a visit for the page it landed on.
+Searches that find nothing reach Vercel on every one of the five, through `missWords`, which sends nothing when the words hold an
+email address or a long number. No id, no URL, nothing kept past the tab, no visible change. RiftCompare reads them once a day into
+the Monday report's "What the data says, what we change" list. Never add a step or page class without keeping every key under 100
+(Vercel answers 100 groups a query; `tests/visit-signals.test.ts`).
+
 ## 2026-12-22 — Statically prerendered pages never answer HTTP 500 on refresh; regional copies name their country
 
 Bill: a full SEO and AEO audit, shipped now; page visitors are the first priority.
@@ -3256,6 +3267,17 @@ between products in long grids (`EbayFeedTile`) are off by one switch, `EBAY_STR
 found no tagged order from eBay strips and in-content blocks in 14 days. Paid rows in price tables, the quick view and the sold-out
 box are the comparison and stay. The boxes around a strip are `empty:hidden`, so no gap is left. Watch: pages per phone visit and buy
 clickers per phone visitor, two weeks before against two weeks after.
+
+## 2026-12-22: Pages that hold still, lighter pictures, more life
+
+Owner: "surely opus 5.6 can further help improve other areas of the website", then "easier to use and more inviting and more
+dynamic", with page visitors as the first goal. An audit of Rift, Dex, MTG, TCG Prices and OP (Playwright in Actions, phone at 4x
+CPU slowdown and desktop, axe) set the list. The page body and the pages drawn in the browser keep their height while they load, so
+the footer no longer jumps. The share button says "Share" from the first paint (its "get a deal" label test ended: the longer label
+pushed the price table down on phones; the deal itself stays for everyone). Discord and Telegram buttons, the vote buttons and small
+dots and arrows meet contrast and tap sizes. New on the region home: "What changed this week" (`HomeChanged`, after the guides):
+price drops and restocks, the same rows and data as /price-moves and /back-in-stock, hidden in a week with fewer than three. No ad,
+no new claim.
 
 ## Every visitor is counted again: the 1-in-3 page view sample is gone (2026-12-22)
 
