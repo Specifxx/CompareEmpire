@@ -158,6 +158,13 @@ export function OfferTable({
           {storeOffers.some((o) => o.marketplace) && " TCGplayer is a marketplace of many sellers; it ranks by price and stock like any store, and its link is an affiliate link."}
         </p>
         {ebay && <p>{ebayRowNote(region).trim()}</p>}
+        <p data-seller-note="">
+          {SELLER_NOTE}{" "}
+          <Link href="/how-we-pick-stores" prefetch={false} className="underline underline-offset-2 hover:text-ink">
+            How we pick stores
+          </Link>
+          .
+        </p>
       </HowPricesWork>
     </>
   );
@@ -402,6 +409,13 @@ function amazonRow(productName: string, region: Region, now: number, product?: s
     ...(region === "nz" ? { note: "delivers to NZ for many items" } : {}),
   };
 }
+
+/**
+ * Who sells (Reddit feedback, 2026-12-21: readers asked about shops' reviews and sealed reliability). Shops are vetted before they are
+ * listed; a marketplace's or eBay's price is one individual seller's, whom we do not vet, so nothing here is an endorsement of them.
+ */
+export const SELLER_NOTE =
+  "Who sells: every shop in the table is an independent store we checked before listing it. TCGplayer and eBay are marketplaces: their price is one individual seller's listing, and we do not vet those sellers, so check the seller's rating and return terms there before you buy. Listing a shop or a seller is not an endorsement.";
 
 /** The long explanations, collapsed under the table: one tap away, all in the HTML. */
 function HowPricesWork({ children }: { children: ReactNode }) {

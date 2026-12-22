@@ -3212,6 +3212,19 @@ quick views. Where the home hero had extra rows on phones (the season line, Penn
 the sister-sites row), they now show from md (768px) up only, so a phone shows the title, the search, one row of ways in and then the
 products. The header keeps the market switcher and the search.
 
+## 2026-12-21: The median on the delivered basis under "Price + shipping"
+
+Reddit feedback (owner's reddit-feedback.md, item 3: "show the median alongside the low on the same cost basis"; MTG Compare the same
+day). Under "Price + shipping" (the default) the best-price card's store headline is a delivered total, but its "X% below the median"
+badge and its "Median in-stock price" line were item prices. In that ranking both now use the median DELIVERED total of the in-stock
+stores whose shipping is measured (`medianDelivered`, lib/shipping-rank.ts; 3 or more, else no figure), worded "median delivered
+price … with measured shipping". Stores with unknown shipping are left out, never counted as free. Under "Price" nothing changes; MSRP
+stays compared with the item price; the deals page and JSON-LD keep the item median. `tests/median-delivered.test.ts`.
+
+Seen and left for the owner: under "Price + shipping" TCGplayer is compared by its item price (`pickBestPrice`, 2026-12-02), so it
+can wear "Best price" against a store's known delivered total while its own shipping is unknown. The Reddit feedback asks that unknown
+shipping stay out of cheapest-delivered claims; changing it moves the badge off a paid row, so it is the owner's call.
+
 ## The eBay strips and in-feed eBay tiles are off (2026-12-22)
 
 Bill, 22 Dec: "focus on maximising new users and retention - so people might find ads annoying so we want to eliminate [them]". The
