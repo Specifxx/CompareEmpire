@@ -3587,7 +3587,7 @@ without the listing's photo. The row opens the shop at that option, and the pric
   Enhanced and half boxes, a display of ten, a case of 60 bundles, 144 sleeved packs and Japanese cases name no product of ours.
 - **Measured** on the day's 24,016 listings with named options: 538 more rows from 46 shops, 162 of them in stock, none lost and none
   changed. 138 pages gain a shop that has it in stock; 23 get a new cheapest price and 14 their first. Every wording placed and every
-  in-stock wording left out was read, and eight listings were checked at the shops.
+  in-stock wording left out was read, and nine listings were checked at the shops.
 - **A sold-out option never starts a page** (`dropUnlistedOptions`). 29 old cases would have had one with nothing on it but a price
   nobody can pay (a 2017 case, at the one shop whose box listing still names it). An option in stock does start one, as a listing does.
 - **One listing now holds rows of several products**, all with the same address but for `?variant=`. `planMoves` takes every product a
