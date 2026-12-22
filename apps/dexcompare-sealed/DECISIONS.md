@@ -3593,3 +3593,9 @@ without the listing's photo. The row opens the shop at that option, and the pric
 - **One listing now holds rows of several products**, all with the same address but for `?variant=`. `planMoves` takes every product a
   listing sells, and a stored row votes for its own (`keyOfOffer`): otherwise a case's page could follow its shops to the box.
 - The import's line on options left out also says how many of them were priced as the product they are.
+
+## 2026-12-21: a public changelog
+
+From the owner's Reddit feedback brief ("a feedback system and a public changelog"). `/changelog` (noindex, follow; a new URL,
+nothing else moved) lists every visible change, newest first, with who asked when visitors did (`src/lib/changelog.ts`); /feedback's
+"You asked, we built it" is the same list filtered to `from`. Add a line with every visible change; never invent one.
