@@ -3267,3 +3267,14 @@ between products in long grids (`EbayFeedTile`) are off by one switch, `EBAY_STR
 found no tagged order from eBay strips and in-content blocks in 14 days. Paid rows in price tables, the quick view and the sold-out
 box are the comparison and stay. The boxes around a strip are `empty:hidden`, so no gap is left. Watch: pages per phone visit and buy
 clickers per phone visitor, two weeks before against two weeks after.
+
+## 2026-12-22: Pages that hold still, lighter pictures, more life
+
+Owner: "surely opus 5.6 can further help improve other areas of the website", then "easier to use and more inviting and more
+dynamic", with page visitors as the first goal. An audit of Rift, Dex, MTG, TCG Prices and OP (Playwright in Actions, phone at 4x
+CPU slowdown and desktop, axe) set the list. The page body and the pages drawn in the browser keep their height while they load, so
+the footer no longer jumps. The share button says "Share" from the first paint (its "get a deal" label test ended: the longer label
+pushed the price table down on phones; the deal itself stays for everyone). Discord and Telegram buttons, the vote buttons and small
+dots and arrows meet contrast and tap sizes. New on the region home: "What changed this week" (`HomeChanged`, after the guides):
+price drops and restocks, the same rows and data as /price-moves and /back-in-stock, hidden in a week with fewer than three. No ad,
+no new claim.
