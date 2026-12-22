@@ -3468,3 +3468,11 @@ chart. `tests/hot100.test.ts`.
 New visitors were even (1,079 off, 1,037 on), but buy clicks fell from 351 to 240 (-32%, p < 0.0001) and paid clicks from 149 to
 108, and coming back was no better (87 vs 75). d1 ends 22 Dec 05:00 UTC in `lib/xp.ts`, so everyone sees today's pages without the
 card from the next release. The card code stays behind `<XpShow id="d1" arm="on">`, which no one draws now; `/daily` is unchanged.
+
+## 2026-12-22: The shops that post nothing are shared with TCG Prices
+
+`data/public/closed-shops.json` (`nextClosedShops`, `src/lib/page-stock-check.ts`, written by `scripts/import.ts`): the shops the import
+refuses because they take no orders online or post none, each with the time its own pages last said so. TCG Prices reads it with our
+prices and writes those shops as sold out for every game: Columbus Card Shop, Game Realm and Larry's Game Store were still its cheapest
+shop on Lorcana, One Piece, Digimon and Weiss Schwarz products after our Pokémon rows were right. A shop stays listed for three days
+after it last said so, because one run may fail to open it. MTG Compare publishes the same file.
