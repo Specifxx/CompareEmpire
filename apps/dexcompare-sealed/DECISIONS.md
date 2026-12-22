@@ -3211,3 +3211,12 @@ other ad switches; set it back only with the owner). It is not moved anywhere el
 quick views. Where the home hero had extra rows on phones (the season line, Penny's "Try" chips, the market flags, the rating line and
 the sister-sites row), they now show from md (768px) up only, so a phone shows the title, the search, one row of ways in and then the
 products. The header keeps the market switcher and the search.
+
+## The eBay strips and in-feed eBay tiles are off (2026-12-22)
+
+Bill, 22 Dec: "focus on maximising new users and retention - so people might find ads annoying so we want to eliminate [them]". The
+page-level eBay strip (`EbayStrip`: browse, set, type, product, deals, packs, releases, stores, guides, 404) and the eBay tile dropped
+between products in long grids (`EbayFeedTile`) are off by one switch, `EBAY_STRIPS_ON` in `lib/ebay-ads.ts`. The 20 Dec placement read
+found no tagged order from eBay strips and in-content blocks in 14 days. Paid rows in price tables, the quick view and the sold-out
+box are the comparison and stay. The boxes around a strip are `empty:hidden`, so no gap is left. Watch: pages per phone visit and buy
+clickers per phone visitor, two weeks before against two weeks after.

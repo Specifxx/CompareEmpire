@@ -176,7 +176,7 @@ export default async function UpcHub({ params }: { params: { region: string } })
         )}
       </Section>
 
-      <div className="mt-10">
+      <div className="mt-10 empty:hidden">
         <EbayStrip
           region={r.region}
           context="type:ultra-premium-collections"
