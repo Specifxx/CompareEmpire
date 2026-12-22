@@ -12,9 +12,9 @@
 //   • no derived statistics: nothing here computes an average, median or "% below" of eBay prices.
 import { epnTagUrl, EBAY_CAMPAIGN_ID, isItemListingUrl } from "./affiliate";
 import { cleanImageUrl, cleanPrice, cleanText, cleanTitle, feedReference, localSeller, MARKETPLACES, type FeedItem, type FeedKind, type MarketplaceId } from "./ebay-context";
-import { detectSet, floorCents, fromRoughUsdCents, identifyAny, isIdentity, TYPE_BY_KEY, type TypeKey } from "./sealed-title";
-import { refusedForType, refusedListing } from "./ebay-rules";
-export { refusedForType, refusedListing } from "./ebay-rules";
+import { detectSet, floorCents, fromRoughUsdCents, identifyAny, isIdentity, SPECIAL_AND_PREMIUM, TYPE_BY_KEY, type TypeKey } from "./sealed-title";
+import { notNewCondition, refusedForType, refusedListing } from "./ebay-rules";
+export { notNewCondition, refusedForType, refusedListing } from "./ebay-rules";
 import type { Region } from "./regions";
 import { regionsOfMarketplace } from "./ebay-context";
 
@@ -254,7 +254,7 @@ export function sealedIdentity(title: string, strict: boolean) {
 /** A listing for the generic sealed feed: the classifier accepts it, the type is one of SEALED_FEED_TYPES, and its price clears that type's floor. */
 export function normaliseSealed(raw: unknown, marketplace: MarketplaceId, now: number): FeedItem | null {
   const it = baseItem(raw, marketplace, now, "sealed");
-  if (!it) return null;
+  if (!it || notNewCondition(it.condition)) return null;
   const id = sealedIdentity(it.title, true);
   if (!id || !SEALED_FEED_TYPES.has(id.type)) return null;
   if (Number(it.price.value) < typeFloor(id.type, marketplace)) return null;
@@ -264,7 +264,7 @@ export function normaliseSealed(raw: unknown, marketplace: MarketplaceId, now: n
 /** A listing for a type's feed: the classifier says exactly that type, at or over its floor. */
 export function normaliseType(raw: unknown, marketplace: MarketplaceId, now: number, type: TypeKey): FeedItem | null {
   const it = baseItem(raw, marketplace, now, "type");
-  if (!it) return null;
+  if (!it || notNewCondition(it.condition)) return null;
   const id = sealedIdentity(it.title, true);
   if (!id || id.type !== type) return null;
   if (Number(it.price.value) < typeFloor(type, marketplace)) return null;
@@ -290,6 +290,19 @@ export function groupParts(key: string): { type: string; set: string; tokens: st
 }
 
 /**
+ * A listing's identifying words, as read against one product. The Pokémon sold as BOTH a Special and a Premium Collection
+ * (sealed-title.ts SPECIAL_AND_PREMIUM): the classifier takes "Special" for a word of the name only when the title says nothing else, so
+ * one extra word ("… Special Collection Box Promo Booster Oversized Cards", "… - BNIB - Sealed") made the cheaper Special Collection read
+ * as the Premium one. Against either of the two, "Special Collection" always counts.
+ */
+export function wordsAgainst(title: string, tokens: readonly string[], groupKey: string): Set<string> {
+  const words = new Set(tokens);
+  const own = groupParts(groupKey)?.tokens.filter((t) => t !== "special").sort().join("-");
+  if (own && SPECIAL_AND_PREMIUM.has(own) && /\bspecial\s+collection\b/i.test(title)) words.add("special");
+  return words;
+}
+
+/**
  * Is this listing title the product? The repo's classifier must accept it, and:
  *   • a SET product (booster box, ETB…): the same set and the same type (the group key is exactly that);
  *   • any other: the same group key, or the same type and set whose identifying words the listing contains,
@@ -306,16 +319,16 @@ export function relevantToProduct(title: string, p: ItemTarget): boolean {
   const a = groupParts(id.groupKey);
   const b = groupParts(p.groupKey);
   if (!a || !b || a.type !== b.type || a.set !== b.set) return false;
-  const have = new Set(a.tokens);
+  const have = wordsAgainst(title, a.tokens, p.groupKey);
   if (!b.tokens.every((t) => have.has(t))) return false;
   const want = new Set(b.tokens);
-  return a.tokens.filter((t) => !want.has(t)).every((t) => EBAY_NOISE.has(t));
+  return [...have].filter((t) => !want.has(t)).every((t) => EBAY_NOISE.has(t));
 }
 
 /** A listing for one product's item feed. `floor` is the type's floor in the marketplace's currency. */
 export function normaliseItemFeed(raw: unknown, marketplace: MarketplaceId, now: number, target: ItemTarget): FeedItem | null {
   const it = baseItem(raw, marketplace, now, "item");
-  if (!it || refusedListing(it.title, target.type) || refusedForType(it.title, target.type) || !relevantToProduct(it.title, target)) return null;
+  if (!it || notNewCondition(it.condition) || refusedListing(it.title, target.type) || refusedForType(it.title, target.type) || !relevantToProduct(it.title, target)) return null;
   if (Number(it.price.value) < typeFloor(target.type, marketplace)) return null;
   return it;
 }

@@ -1,4 +1,4 @@
-// Which eBay listings are NOT one unit of a sealed product: shared by the importer (ebay-normalise.ts, ebay-sweep.ts) and the
+// Which eBay listings are NOT one new unit of a sealed product: shared by the importer (ebay-normalise.ts, ebay-sweep.ts) and the
 // website's read path (ebay-read.ts drops a stored row that today's rules refuse). Pure; imports only the title normaliser, so the
 // route's chain stays free of the importer's modules (tests/ebay-api.test.ts).
 import { normalizeTitle, wrongCaseQuantity, type TypeKey } from "./sealed-title";
@@ -6,6 +6,16 @@ import { SETS } from "./sets";
 import { JA_SETS } from "./sets-ja";
 
 const CASE_TYPES = new Set<TypeKey>(["booster-box-case", "etb-case", "booster-bundle-case"]);
+
+// eBay's own condition of a listing, in the words of every site we read. Not new, or a graded card: one card in a slab, whatever its title
+// says ("2020 Pokemon Champion's Path Collection", Graded). "Ungraded" ("Nicht bewertet"), "Unspecified" and "New without tags" stay:
+// sellers of sealed packs pick them because eBay's card category offers little else.
+const NOT_NEW = /\b(?:used|pre-?owned|open(?:ed)?\s*box|new\s*other|like\s*new|very\s*good|good|acceptable|refurb\w*|neuwertig|sonstige|gebraucht|occasion|usato|usado|gebruikt|tweedehands|for\s*parts)\b|^(?:graded|bewertet|gradee?|valutata|gradata|gecategoriseerd)\b/;
+
+/** Does eBay's condition say the listing is not new, or a graded card? (The sweep, the per-product searches and the read path all ask.) */
+export function notNewCondition(condition: string | null | undefined): boolean {
+  return !!condition && NOT_NEW.test(foldTitle(condition));
+}
 
 /**
  * Listings never handed to a product (the catalogue sweep AND the per-product searches), on top of what identify() and SEALED_NOISE refuse (tested on the accent-folded
@@ -32,7 +42,7 @@ const LISTING_REJECT = new RegExp(
     // another language's edition: its own words (German, Italian, French set and product names), a language code, China
     "\\b(?:deu|ita|fra|esp|china|chinese|korean|gcc|vorbestellung|deutsch|deutsche|jahre)\\b|\\((?:de|fr|it|es)\\)|[|\\-]\\s*(?:de|fr|it|es)\\s*(?:$|[|(])|\\b(?:de|fr|it)\\s+sealed\\b",
     // the German, Italian and French names of sets, products and Pokémon, unless the listing says it is the English product
-    "^(?!.*\\b(?:englisch|englische|english|eng|en|japanese|japan|japanisch\\w*|giapponese)\\b).*\\b(?:scharlach|lila|erhabene|helden|top\\s+trainer\\s+box|ttb|umschlage|tuten|erweiterungs\\w*|geisterflammen|paradoxrift|buio|pesto|megaentwicklung|amphinobi|florizarre|bisaflor|dracaufeu|glurak|optimale|ordnung|ewige|rivalen|zweier|beutel|wachsendes|umschl\\w*|fatale\\s+flammen|schicksale|nebel\\s+der\\s+sagen|silbersturm|verlorener\\s+ursprung|cronoforze|tempesta\\s+argentata)\\b",
+    "^(?!.*\\b(?:englisch|englische|english|eng|en|japanese|japan|japanisch\\w*|giapponese)\\b).*\\b(?:scharlach|lila|erhabene|helden|top\\s+trainer\\s+box|ttb|umschlage|tuten|erweiterungs\\w*|geisterflammen|paradoxrift|buio|pesto|megaentwicklung|amphinobi|florizarre|bisaflor|dracaufeu|glurak|optimale|ordnung|ewige|rivalen|zweier|beutel|wachsendes|umschl\\w*|fatale\\s+flammen|schicksale|nebel\\s+der\\s+sagen|silbersturm|verlorener\\s+ursprung|cronoforze|tempesta\\s+argentata|hyperball)\\b",
     // 2026-12-22, every stored title read again (14,943). A counterfeit that says so ("FAN MADE* 151 Sealed Booster Pack", "*Fake"), a
     // candle in a mini tin, ten "BAGS", "(2×)", an empty shop display, a page of several boxes to choose from ("151 / Prismatic / 30th / …")
     "\\bfan\\s*-?\\s*made\\b|\\bfake\\b|\\breplica\\b|\\b(?:home|hand)\\s*-?\\s*made\\b|\\bnot\\s+(?:authentic|genuine|official|real)\\b|\\b\\d+\\s+bags?\\b|\\b[2-9]\\s*×|\\bstore\\s+display\\b|(?:[^/]+\\s/\\s){6}",
@@ -41,6 +51,11 @@ const LISTING_REJECT = new RegExp(
     // opened on a stream, never posted sealed ("RIP LIVE ONLY … ETB")
     "\\blive\\s+only\\b|\\brip\\s+live\\b|\\brip\\s*(?:and|n|&)\\s*ship\\b",
     // another language's edition, in words the lists above miss, and China's own 151 ("151C: Collect 151 Surprises", "Hope Surprise")
+    // 2026-12-22, the wrong listings that opened a price table: opened, torn or split ("Geöffnet!", "Bilder/Riss beachten", "Rip Underneath",
+    // "split seal"), loose packs sold as a box ("Equivalent To A Full Booster Box", "36 Booster Packs Same As Booster Box"), several units
+    // ("| 4 Packs | 2 Sets"), a shop's mixed display ("2-fach sortiert"), a printed-to-order lot ("Booster Cards Set 50-360 PCS") and one
+    // promo out of the box ("Series 1 Promo GEN 4 Sinnoh")
+    "\\bgeoffnet\\b|\\briss\\b|\\brip\\s+underneath\\b|\\bsplit\\s+seal\\b|\\b(?:equivalent\\s+to|same\\s+as)\\b|\\b[2-9]\\s+sets\\b|\\b[2-9]\\s*-?\\s*fach\\s+sortiert\\b|\\b\\d{2,3}\\s*-\\s*\\d{2,3}\\s*pcs\\b|\\bpromo\\s+gen\\s*\\d\\b",
     "\\bdifferent\\s+languages?\\b|\\(\\s*(?:es|spain)\\b|\\bfranzos\\w*|\\bitalien\\w*|\\bspanisch\\w*|\\bdeu(?:st|t)ch\\w*|\\b151\\s*c\\b|\\bhope\\s+su\\w*ise\\b|\\bcollect\\s+151\\b",
   ].join("|"),
   "i",
@@ -52,6 +67,8 @@ const foldTitle = (t: string) => normalizeTitle(t).toLowerCase();
 // Japanese one ("Pokemon Card Game Scarlet & Violet High Class Pack Shiny Treasure ex Booster Box"), and so is "Booster Box de" (French).
 const JAPANESE_WORDING =
   /\bexpansion\s+pack\b|\bhigh\s+class\s+pack\b|\bpokemon\s+card(?:\s+game)?\s*[:-]?\s*(?:mega|scarlet|sword|sun|xy|151)\b|\bjapanisch|\b(?:box|etb|bundle|display|pack|deck)\s+(?:de|ger)\b/;
+// The Japanese flag says it too: "🇯🇵 Pokémon Booster Box Double Blaze Display SM10 … Sun & Moon" sat on the English Sun & Moon box's page.
+const JAPAN_FLAG = /\u{1F1EF}\u{1F1F5}/u;
 
 // A listing that names two DIFFERENT sets is a mixed lot or another set's product ("Pitch Black & Chaos Rising Booster Bundle",
 // "Silver Tempest Elite Trainer Box ETB 151 Go"). Black Bolt and White Flare are sold together, so they count as one.
@@ -75,7 +92,7 @@ function namesTwoSets(t: string): boolean {
  *  is read as, when known: Japan's wording is refused everywhere but on a Japanese product. */
 export function refusedListing(title: string, type?: TypeKey): boolean {
   const t = foldTitle(title);
-  return LISTING_REJECT.test(t) || namesTwoSets(t) || (!type?.startsWith("jp-") && JAPANESE_WORDING.test(t));
+  return LISTING_REJECT.test(t) || namesTwoSets(t) || (!type?.startsWith("jp-") && (JAPANESE_WORDING.test(t) || JAPAN_FLAG.test(title)));
 }
 
 // A card number ("Snorlax 051", "#139", "MEP 085", "SWSH139") on a box, ETB, bundle, pack, B&B box, UPC or case listing is that ONE card
@@ -92,7 +109,7 @@ const SEVERAL_JP_PACKS =
 // Display Case", "ETB, Case Included": one item in a protector, not the case of six or ten.
 const PROTECTOR = "(?:acr[yi]l\\w*|acylic|arcylic|perspex|plexi\\w*|pet|protective|magnetic|plastic|hard|clear)";
 const WITH_A_CASE = new RegExp(
-  `(?:\\bw\\/?|\\bwith\\b|\\bin\\b|\\+|&|\\band\\b|\\bplus\\b|\\bincl?\\w*\\.?|\\binkl\\w*\\.?)\\s*(?:an?\\s+)?(?:free\\s+)?(?:${PROTECTOR}\\s*)?(?:cases?|protector)\\b|(?:\\bw\\/?|\\bwith\\b|\\+)\\s*(?:an?\\s+)?(?:${PROTECTOR}\\s+)?display\\s+case\\b|\\b${PROTECTOR}\\s*(?:display\\s+)?case\\b|\\bcase\\s+included\\b|\\bincluded\\s+case\\b`,
+  `(?:\\bw\\/?|\\bwith\\b|\\bin\\b|\\+|&|\\band\\b|\\bplus\\b|\\bincl?\\w*\\.?|\\binkl\\w*\\.?)\\s*(?:an?\\s+)?(?:free\\s+)?(?:${PROTECTOR}[\\s-]*)?(?:cases?|protector)\\b|(?:\\bw\\/?|\\bwith\\b|\\+)\\s*(?:an?\\s+)?(?:${PROTECTOR}\\s+)?display\\s+case\\b|\\b${PROTECTOR}[\\s-]*(?:display\\s+)?case\\b|\\bcase\\s+included\\b|\\bincluded\\s+case\\b`,
   "i",
 );
 const NOT_PC = /\bnon[\s-]*(?:pokemon[\s-]*cent(?:er|re)|pc)\b|\bnot\s+(?:a\s+|the\s+)?(?:pokemon[\s-]*cent(?:er|re)|pc)\b/i;
@@ -139,10 +156,20 @@ export function refusedForType(title: string, type: TypeKey): boolean {
   if ((type === "booster-pack" || type === "sleeved-booster") && /\b(?:3|three)\s*-?\s*cards?\b/.test(t)) return true;
   // An ETB or a booster box is not "ETB / 2 Pack Blister"; a 36-pack box is not an 18-pack display.
   if ((type === "etb" || type === "pc-etb" || type === "booster-box") && /\bblister\b/.test(t)) return true;
+  // One blister, of one to three packs: "Checklane Blister sealed box 12packs", "Bundle - 9 Premium Checklane Promo's".
+  if (type === "blister" && (/\b(?:[4-9]|[1-9]\d)\s*-?\s*(?:booster\s+)?packs?\b/.test(t) || /\b[2-9]\s+(?:premium\s+)?checklane\b/.test(t))) return true;
   // A blister's promo on its own: "Slowpoke Promo MEP 086 Pitch Black Checklane" (a card number, and no blister, pack or booster).
   if (type === "blister" && CARD_NUMBER.test(t) && !/\b(?:blister|pack|packs|booster|boosters|sealed)\b/.test(t)) return true;
   // A tin is one tin: "5 Pack Mini Tin Box" is five.
   if (type === "tin" && /\b[5-9]\s*(?:pack|pk)\s+(?:of\s+)?(?:mini\s+)?tins?\b/.test(t)) return true; // ("2 Pack Mini Tin": a tin holding two packs)
+  // "Mini Tin 8er Pack": a shop display of eight.
+  if (type === "tin" && /\b(?:[3-9]|[1-9]\d)er\b/.test(t)) return true;
+  // The 30th's Classic Collection is sold by the pack: with no pack named, the listing is one of its cards ("Gengar (Prime) - 30th Classic Collection").
+  if (type === "collection" && /\bclassic\s+collection\b/.test(t) && /\b30th\b/.test(t) && !/\b(?:packs?|boosters?|box|display)\b/.test(t)) return true;
+  // The promo out of an Elite Trainer Box, in its own wrap: "Perfect Order: Tyrunt ETB Promo - Sealed".
+  if (type === "etb" && /\betb\s+promos?\b/.test(t)) return true;
+  // Both of a set's Elite Trainer Boxes in one listing: "Pokémon Center Elite Trainer Box (Lucario + Gardevoir)".
+  if ((type === "etb" || type === "pc-etb") && /\(\s*[a-z]+\s*\+\s*[a-z]+\s*\)/.test(t)) return true;
   // A collection's promo set is its cards without the box ("Poster Collection Promo Card Set").
   if (type === "collection" && /\bpromo\s+(?:cards?\s+)?set\b/.test(t)) return true;
   // A booster pack is one pack: never a display, a bundle or a box of them ("box fresh" is a pack).

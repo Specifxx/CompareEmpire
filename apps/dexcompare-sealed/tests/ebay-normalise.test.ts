@@ -467,6 +467,32 @@ test("normaliseItemFeed: relevance, the type's floor, currency, shipping and the
   assert.equal(normaliseItemFeed(summary("81", "Pokemon TCG Surging Sparks Elite Trainer Box Sealed", 80, "EBAY_US", { image: { imageUrl: "https://evil.example/x.jpg" }, thumbnailImages: [] }), "EBAY_US", NOW, ETB), null, "an image that is not eBay's");
 });
 
+// 2026-12-22: Special Collection listings, the cheaper box, opened the Premium Collection's price table in four markets.
+test("a Pokémon sold as both a Special and a Premium Collection: 'Special Collection' counts, whatever else the title says", () => {
+  const premium = target("Charizard ex Premium Collection");
+  const special = target("Charizard ex Special Collection");
+  assert.notEqual(premium.groupKey, special.groupKey);
+  for (const t of [
+    "Pokemon TCG Charizard EX Special Collection Box - BNIB - Sealed",
+    "Pokémon TCG Charizard ex Special Collection Box Promo Booster Oversized Cards",
+    "Sealed Charizard ex Special Collection Pokemon -Kid Icarus",
+  ])
+    assert.equal(relevantToProduct(t, premium), false, t);
+  assert.equal(relevantToProduct("Pokemon TCG: Charizard ex Special Collection Box - New Factory Sealed Ships Fast", special), true);
+  assert.equal(relevantToProduct("Pokemon TCG Charizard Ex Premium Collection, Sealed.", premium), true);
+  assert.equal(relevantToProduct("Pokemon TCG Charizard Ex Premium Collection, Sealed.", special), false);
+});
+
+test("a listing eBay files as graded, used or opened is refused by every sealed search", () => {
+  const at = (condition: string) => normaliseItemFeed(summary("77", "Pokemon TCG Surging Sparks Elite Trainer Box Sealed NEW", 79, "EBAY_US", { condition }), "EBAY_US", NOW, ETB);
+  assert.ok(at("New/Factory Sealed") && at("Ungraded") && at("Unspecified"));
+  for (const c of ["Graded", "Open Box/Used", "Used"]) {
+    assert.equal(at(c), null, c);
+    assert.equal(normaliseSealed(summary("78", "Pokemon Surging Sparks Booster Box Sealed", 250, "EBAY_US", { condition: c }), "EBAY_US", NOW), null, c);
+    assert.equal(normaliseType(summary("79", "Pokemon Surging Sparks Booster Box Sealed", 250, "EBAY_US", { condition: c }), "EBAY_US", NOW, "booster-box"), null, c);
+  }
+});
+
 test("a booster pack's own search refuses multi-pack lots and other non-units, as the sweep does", () => {
   const target: ItemTarget = { groupKey: "cel30|booster-pack", type: "booster-pack", setCode: "cel30" };
   const ok = (t: string) => normaliseItemFeed(summary("1", t, 20), "EBAY_US", NOW, target);

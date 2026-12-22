@@ -669,7 +669,7 @@ const KEEP_SHORT = new Set(["ex", "v", "gx", "mega", "mini", "super"]);
 // these Pokémon were sold as BOTH a Special and a Premium Collection, at
 // different prices (TCGplayer lists both of each), so for them "Special
 // Collection" is part of the identity. Keys are the rest of the signature.
-const SPECIAL_AND_PREMIUM = new Set(["charizard-ex", "kleavor-vstar", "lucario-vstar", "pikachu-vmax"]);
+export const SPECIAL_AND_PREMIUM: ReadonlySet<string> = new Set(["charizard-ex", "kleavor-vstar", "lucario-vstar", "pikachu-vmax"]);
 
 // Set-less titles that name a Pokémon but no product, as `<type>|<signature>`:
 // refused, never given a page of their own (Beaches TCG, 2026-10-19). "Pokemon

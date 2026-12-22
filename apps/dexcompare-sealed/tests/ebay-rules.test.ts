@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { refusedForType, refusedListing } from "../src/lib/ebay-rules";
+import { notNewCondition, refusedForType, refusedListing } from "../src/lib/ebay-rules";
 import type { TypeKey } from "../src/lib/sealed-title";
 
 // Real titles from the live price rows (2026-10-11): the product's eBay listings sit at the TOP of its price list, lowest price
@@ -205,6 +205,73 @@ test("kept: the right listings those rules came close to", () => {
     ["Prismatic Evolutions 10 x Booster Bundle in Display Case - Sealed", "booster-bundle-case"],
     ["Pokemon Destined Rivals Booster Box Sealed Display Case, 6 Displays", "booster-box-case"],
     ["Pokémon Mega Evolution - Base Set Booster Box (36 Boosters) ONE PER PERSON ONLY", "booster-box"],
+  ] as [string, TypeKey][])
+    assert.ok(!refused(t, type), `${type}: ${t}`);
+});
+
+// 2026-12-22: about 100 price tables on Dex and MTG opened with a listing that was not the product (the peak study read every first eBay row).
+test("eBay's own condition: used, opened or graded is never a sealed product, in any language; ungraded and unspecified stay", () => {
+  for (const c of ["Graded", "Bewertet", "Valutata", "Gradée", "Gecategoriseerd", "Used", "Gebraucht", "Usato", "Tweedehands", "Open Box/Used", "Geöffnete Box/Gebraucht"]) assert.ok(notNewCondition(c), c);
+  for (const c of [
+    "New/Factory Sealed",
+    "Neu/Fabrikversiegelt",
+    "Sigillato/Nuovo",
+    "Neuf/scellé en usine",
+    "Nieuw/Verzegeld in fabriek",
+    "Nuevo/Precintado de fábrica",
+    "New without tags",
+    "Unspecified",
+    "Ungraded",
+    "Nicht bewertet",
+    "Non gradée",
+    "Non gradata",
+    "Niet gecategoriseerd",
+    "Sin clasificar",
+    "",
+    null,
+    undefined,
+  ])
+    assert.ok(!notNewCondition(c), String(c));
+});
+
+test("refused: opened or torn, loose packs sold as a box, several units, a shop display, a promo out of its box", () => {
+  for (const [t, type] of [
+    ["Pokemon 30th Celebration Knockout Collection Box Geöffnet!", "collection"],
+    ["Pokémon TCG XY—Fates Collide Elite Trainer Box Englisch - Bilder/Riss beachten", "etb"],
+    ["Pokemon Center Elite Trainer Box TCG 30th Anniversary Etb mit Riss", "pc-etb"],
+    ["Sealed Scarlet & Violet Base Elite Trainer Box (Miraidon) ETB - Rip Underneath", "etb"],
+    ["Pokémon Center Mega Evolution Pitch Black Elite Trainer Box (unopened/split seal", "pc-etb"],
+    ["20 Pokemon Japanese 30th Celebration Packs M6a Equivalent To A Full Booster Box", "jp-booster-box"],
+    ["Pokemon Destined Rivals 36 Booster Packs Same As Booster Box", "booster-box"],
+    ["Pokemon TCG Evolving Skies Checklane Blister Set | 4 Packs | 2 Sets NEW & SEALED", "blister"],
+    ["Pokemon Lucario ex Battle Deck, 2-fach sortiert", "deck"],
+    ["Pokemon Kanto Friends Mini Tin, 5-fach sortiert", "tin"],
+    ["Pokémon TCG Scarlet & Violet Booster Cards Set 50-360 PCS English Astral Radianc", "booster-pack"],
+    ["Pokemon 2026 First Partner Illustration Collection Series 1 Promo GEN 4 Sinnoh", "collection"],
+    ["Pokémon Hyperball Tin - Pokeball", "tin"],
+    ["🇯🇵 Pokémon Booster Box Double Blaze Display SM10 Tag Team GX Sun & Moon", "booster-box"],
+    ["Pokemon Destined Rivals Display Booster Box ENGLISCH SEALED in Acryl-Case OVP", "booster-box-case"],
+    ["Pokémon Mega Evolution– Delta Reign Premium Checklane Blister sealed box 12packs", "blister"],
+    ["Pokemon 3-Pack Blister + 1 Checklane Pack (4 Packs)- New Sealed-Chaos Rising TCG", "blister"],
+    ["Pokémon Tcg Bundle - 9 Premium Checklane Promo’s. SWSH & S&V", "blister"],
+    ["Pokémon TCG Scarlet & Violet Prismatic Evolutions Mini Tin 8er Pack EN", "tin"],
+    ["Gengar (Prime) - 30th Classic Collection", "collection"],
+    ["Pokemon 30th Celebration Rayquaza Classic Collection", "collection"],
+    ["Pokemon Perfect Order: Tyrunt ETB Promo - Sealed", "etb"],
+    ["Mega Evolution Pokémon Center Elite Trainer Box (Lucario + Gardevoir) Sealed", "pc-etb"],
+  ] as [string, TypeKey][])
+    assert.ok(refused(t, type), `${type}: ${t}`);
+});
+
+test("kept: what those rules came close to (the TCG Classic box, a checklane blister, a tin's packs, a Japanese box with its flag)", () => {
+  for (const [t, type] of [
+    ["Pokemon Trading Card Game Classic Collection", "collection"],
+    ["Pokémon TCG Mega Evolution Pitch Black Blister Pack 1 Booster, 3 Promos, Coin", "blister"],
+    ["Pokemon Surging Sparks 3 Pack Blister Quagsire Sealed", "blister"],
+    ["Pokemon 151 Mini Tin Meowth Sealed 2 Booster Pack Pokemon", "tin"],
+    ["🇯🇵 Pokémon Booster Box Double Blaze Display SM10 Tag Team GX Sun & Moon", "jp-booster-box"],
+    ["30th anniversary pokemon center etb english", "pc-etb"],
+    ["Pokémon TCG Mega Evolution Perfect Order Elite Trainer Box Unopened", "etb"],
   ] as [string, TypeKey][])
     assert.ok(!refused(t, type), `${type}: ${t}`);
 });

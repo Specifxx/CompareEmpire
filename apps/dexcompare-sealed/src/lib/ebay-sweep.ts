@@ -24,10 +24,10 @@
 //   • the listing is ONE unit (no lots, no "x2"), not pre-sale / dented / opened (SEALED_NOISE), not used, and at or over the
 //     type's price floor.
 import { MAX_SEARCH_DEPTH, type SearchSpec } from "./ebay-api";
-import { feedReference, type FeedItem, type MarketplaceId } from "./ebay-context";
-import { baseItem, EBAY_NOISE, groupParts, lowestPriceFirst, sealedIdentity, typeFloor } from "./ebay-normalise";
-import { refusedForType, refusedListing } from "./ebay-rules";
-import type { PlanRow } from "./ebay-store";
+import { feedReference, parseFeedKey, type FeedItem, type MarketplaceId } from "./ebay-context";
+import { baseItem, EBAY_NOISE, groupParts, lowestPriceFirst, relevantToProduct, sealedIdentity, typeFloor, wordsAgainst } from "./ebay-normalise";
+import { notNewCondition, refusedForType, refusedListing } from "./ebay-rules";
+import type { PlanRow, StoredItem } from "./ebay-store";
 import { HOT_SET_QUERY, HOT_SETS } from "./popular";
 import { identifyAny, isIdentity, normalizeTitle, PRODUCT_TYPES, TYPE_BY_KEY, TYPE_BY_LABEL, type TypeKey } from "./sealed-title";
 import { MARKETPLACE_OF_REGION } from "./ebay-context";
@@ -354,17 +354,18 @@ export function matchListing(title: string, index: SweepIndex): { product: Sweep
   // it does not know is still never the set's bare "Checklane Blister", which may be the premium one.
   const onePack = id.type === "blister" && have.has("checklane") && !/check\s*-?\s*lane/i.test(title);
   for (const p of index.byType.get(id.type) ?? []) {
+    const words = wordsAgainst(title, parts.tokens, p.groupKey);
     // A listing that names a set is only that set's product. One that names none may take a product that has a set only when no other
     // set (and no unnamed product) shares the product's words.
     if (parts.set !== "-" && p.set !== parts.set) continue;
     let score = -1;
     for (const sig of p.sigs) {
-      if (!sig.every((w) => have.has(w))) continue;
+      if (!sig.every((w) => words.has(w))) continue;
       if (onePack && sig.every((w) => w === "checklane")) continue;
       if (parts.set === "-" && p.set !== "-" && (index.sigSets.get(sigKey(id.type, sig))?.size ?? 1) > 1) continue;
       const own = new Set(sig);
       // Every other word of the listing must name nothing: a word that identifies another product of this type makes it that product.
-      if ([...have].some((w) => !own.has(w) && vocab.has(w) && !isFiller(w, setWords))) continue;
+      if ([...words].some((w) => !own.has(w) && vocab.has(w) && !isFiller(w, setWords))) continue;
       score = Math.max(score, sig.length);
     }
     if (score < 0) continue;
@@ -379,8 +380,30 @@ export function matchListing(title: string, index: SweepIndex): { product: Sweep
   return { product: best };
 }
 
-/** eBay conditions that are not a sealed product in its wrapper. */
-const NOT_NEW = /\b(?:used|pre-?owned|open(?:ed)?\s*box|new\s*other|like\s*new|very\s*good|good|acceptable|refurb\w*|neuwertig|sonstige|gebraucht|occasion|usato|usado|gebruikt|for\s*parts)\b/i;
+/**
+ * The stored product rows today's rules would not store again: eBay's condition is not new, or neither the sweep nor the product's own search
+ * takes the title for that product. A row lives up to three days, so without this a rule written today left the wrong listing at the top of
+ * its price table until that feed was next replaced (2026-12-22: 180 of 13,811 rows, 60 of them the first row of a page). A row whose product
+ * has left the catalogue is the purge's.
+ */
+export function refusedToday(stored: readonly StoredItem[], rows: readonly PlanRow[]): StoredItem[] {
+  const vocab = sweepVocabulary(rows);
+  const sigSets = sweepSignatureSets(rows);
+  const products = new Map(rows.map((r) => [r.productId, r]));
+  const indexes = new Map<MarketplaceId, SweepIndex>();
+  return stored.filter((s) => {
+    const key = parseFeedKey(s.feed);
+    const p = key?.kind === "item" && key.arg ? products.get(key.arg) : undefined;
+    const type = p && typeOfLabel(p.typeLabel);
+    if (!key || !p || !type) return false;
+    if (notNewCondition(s.condition)) return true;
+    let index = indexes.get(key.marketplace);
+    if (!index) indexes.set(key.marketplace, (index = buildSweepIndex(rows, key.marketplace, vocab, sigSets)));
+    const match = matchListing(s.title, index);
+    if ("product" in match && match.product.productId === p.productId) return false;
+    return refusedListing(s.title, type) || refusedForType(s.title, type) || !relevantToProduct(s.title, { groupKey: p.groupKey, type, setCode: p.setCode });
+  });
+}
 
 // ─── The collector ─────────────────────────────────────────────────────────────
 
@@ -421,7 +444,7 @@ export class SweepCollector {
         this.onListing?.(it.title, m);
         continue;
       }
-      if (it.condition && NOT_NEW.test(it.condition)) {
+      if (notNewCondition(it.condition)) {
         this.stats.miss.condition++;
         this.onListing?.(it.title, { miss: "condition" });
         continue;

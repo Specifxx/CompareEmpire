@@ -16,7 +16,7 @@ import { priceGap, shareText } from "@/lib/share-link";
 import { money } from "@/lib/format";
 import { TYPE_BY_LABEL } from "@/lib/sealed-title";
 import { daysOfHistory, MIN_DAYS, readPriceHistory } from "@/lib/price-history";
-import { convertUsd, readTcgHistory, readTcgMarket, TCG_SERIES } from "@/lib/tcg-market";
+import { convertUsd, readTcgHistory, readTcgMarket, TCG_SERIES, tcgMarketCents } from "@/lib/tcg-market";
 import { ALERT_SITE_KEY } from "@/lib/alert-feed";
 import { caseLineFor } from "@/lib/case-line";
 import { relatedWithFormats } from "@/lib/product-data";
@@ -45,7 +45,7 @@ export async function GET(_req: Request, { params }: { params: { region: string;
   const cheapestCents = best?.priceCents ?? p.offers.reduce<number | null>((m, o) => (m == null || o.priceCents < m ? o.priceCents : m), null);
   const ebayComparable = marketplaceOf(region).currency === r.currency;
   const here = p.stats.find((s) => s.market === r.market) ?? null;
-  const floor = ebayComparable ? ebayFloorFor(cheapestCents, r.currency, here?.medianOpenCents, here?.inStockStores ?? 0) : null;
+  const floor = ebayComparable ? ebayFloorFor(cheapestCents, r.currency, here?.medianOpenCents, here?.inStockStores ?? 0, tcgMarketCents(p.slug, r.currency)) : null;
   // The small eBay + TCGplayer pair the pop-up shows above the rows (owner, 2026-11-03), the product page's MiniSealedAds: the set's
   // TCGplayer products (topped up with the newest sets'), affiliate-tagged here under the quick view's own placement.
   const tiles = await setTcgplayerTiles(p.setCode, p.slug).catch(() => []);
