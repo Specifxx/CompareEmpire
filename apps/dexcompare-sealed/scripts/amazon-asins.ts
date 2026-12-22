@@ -14,6 +14,7 @@ import { amazonFor, amazonQuery } from "../src/lib/amazon";
 import { AmazonRefused, credentialsFor, creatorsClient, MARKETS } from "../src/lib/amazon-creators";
 import type { AsinFile } from "../src/lib/amazon-live";
 
+import { mergedTarget } from "../src/lib/culled";
 import type { Region } from "../src/lib/regions";
 import { identifyAny } from "../src/lib/sealed-title";
 import { regionProducts, type PubProduct } from "./amazon-shared";
@@ -43,6 +44,18 @@ export function amazonTitleMatches(p: Pick<PubProduct, "groupKey">, title: strin
   return typeof id === "object" && id.groupKey === p.groupKey;
 }
 
+/**
+ * The ASIN of a page that joined another product's goes to that product's page, when it has none: a title was read as the same product, and
+ * a recorded miss is not searched again for up to COLD_RECHECK_DAYS. `target`: where an ended page's address goes (lib/culled.ts mergedTarget).
+ */
+export function carryAsins(known: AsinFile, live: ReadonlySet<string>, target: (slug: string) => string | null): void {
+  for (const [slug, e] of Object.entries(known)) {
+    if (!e.asin || live.has(slug)) continue;
+    const to = target(slug);
+    if (to && live.has(to) && !known[to]?.asin) known[to] = { ...e };
+  }
+}
+
 async function region(r: Region): Promise<number | void> {
   const store = amazonFor(r);
   if (!store || !MARKETS[r]) return;
@@ -59,6 +72,7 @@ async function region(r: Region): Promise<number | void> {
   const known: AsinFile = existsSync(FILE) ? JSON.parse(readFileSync(FILE, "utf8")) : {};
   const products = regionProducts(r);
   const live = new Set(products.map((x) => x.p.slug));
+  carryAsins(known, live, mergedTarget);
   // Never searched first, then due misses; each group most-clicked first (regionProducts' order).
   const due = products.filter(({ p, clicks }) => {
     const k = known[p.slug];

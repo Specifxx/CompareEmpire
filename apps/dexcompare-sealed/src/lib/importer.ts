@@ -52,6 +52,7 @@ import { optionFaults, otherProducts, type OptionFault, type OptionProduct } fro
 import { headlineOffer, offerStock } from "./sealed-offers";
 import { closedHosts } from "./closed-shops";
 import { hostOf, loadDenylist } from "./denylist";
+import { packsForLabel } from "./packs";
 import { feedCountry, SOURCES, STORE_BY_KEY, isMarketplace, storeCurrency, type StoreConfig } from "./stores";
 import { isTcgImage, JAPANESE_LINE, readTcgplayerCatalogue, tcgFeedProducts, tcgImageExists, tcgPhotoProducts, tcgSetTwins, type TcgSetTwin } from "./tcgplayer";
 import { SHIPPING } from "./shipping";
@@ -1044,6 +1045,16 @@ export function planMoves(
 }
 
 /**
+ * The name of a page that takes over another's product: its own, unless only the other one says how many packs the product holds. A card's
+ * pack count and price per pack are read from the name (lib/packs.ts), and "Checklane Blister - Zarude" has none where "Single Pack Blister
+ * [Zarude]" had one.
+ */
+export function joinedName(page: { name: string; productType: string; setCode: string | null }, ended: { name: string }): string {
+  const packs = (name: string) => packsForLabel(page.productType, page.setCode, name);
+  return packs(page.name) === null && packs(ended.name) !== null ? ended.name : page.name;
+}
+
+/**
  * The name a misfiled product takes: TCGplayer's (one clean catalogue name)
  * when it has a matching listing, else the name most of its listings give,
  * the earliest read on a tie.
@@ -1176,7 +1187,7 @@ export function dropUnlistedOptions(reads: StoreRead[], listed: ReadonlySet<stri
  * choose from. A product with no photo gets one on any run.
  */
 async function upsertProducts(reads: StoreRead[], full: boolean): Promise<{ ids: Map<string, string>; renamed: number; imaged: number }> {
-  const existing = await prisma.product.findMany({ select: { id: true, groupKey: true, slug: true, name: true, imageUrl: true } });
+  const existing = await prisma.product.findMany({ select: { id: true, groupKey: true, slug: true, name: true, imageUrl: true, productType: true, setCode: true } });
   const byKey = new Map(existing.map((p) => [p.groupKey, p]));
   const byId = new Map(existing.map((p) => [p.id, p]));
   const slugs = new Set(existing.map((p) => p.slug));
@@ -1198,6 +1209,7 @@ async function upsertProducts(reads: StoreRead[], full: boolean): Promise<{ ids:
   const moved = planMoves(nameKeys, previous, now, new Set(reads.map((r) => r.store.key)));
   for (const m of moved) {
     const p = byId.get(m.id)!;
+    if (m.over) p.name = joinedName(p, byId.get(m.over)!);
     byKey.delete(m.from);
     p.groupKey = m.to;
     byKey.set(m.to, p);
@@ -1234,7 +1246,7 @@ async function upsertProducts(reads: StoreRead[], full: boolean): Promise<{ ids:
     const identity = identityOf.get(m.to)!;
     const move = prisma.product.update({
       where: { id: m.id },
-      data: { groupKey: m.to, productType: identity.typeLabel, setCode: identity.setCode },
+      data: { groupKey: m.to, productType: identity.typeLabel, setCode: identity.setCode, ...(m.over ? { name: byId.get(m.id)!.name } : {}) },
     });
     if (!m.over) {
       await move;

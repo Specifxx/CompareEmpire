@@ -3930,4 +3930,7 @@ other, and the cheapest of all, $5.99, stood on the smaller while the bigger sai
 - "Delta Reign Spritzee Blister Pack", with no size, is the same one (`SAME_PRODUCT` in `lib/product-lines.ts`): the three-pack's Pokémon is Seel.
 - Read against every shop and eBay title of the day (78,119): 573 change key, every one a one-pack blister. The bigger page of each pair stays and the other
   301s to it at the next price import (`planMoves`).
-- `tests/sealed-title.test.ts`.
+- The page that stays takes the other's name when only that one says how many packs it holds (`joinedName` in `lib/importer.ts`): the pack count and the price per
+  pack are read from the name. Its address does not change. It also takes the other's ASIN when it has none (`carryAsins` in `scripts/amazon-asins.ts`).
+- On eBay a one-pack blister of a Pokémon we do not know is still never the set's bare "Checklane Blister" (`matchListing`).
+- `tests/sealed-title.test.ts`, `importer`, `ebay-sweep` and `amazon-api`.

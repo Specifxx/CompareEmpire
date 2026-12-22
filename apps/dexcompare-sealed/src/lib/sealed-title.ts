@@ -706,6 +706,9 @@ const DESCRIPTORS = new Set(
   ).split(" "),
 );
 
+// What a one-pack blister's title may say of its card and coin without naming the Pokémon: "Single Pack Blister with Metallic Coin", "Blister Hanger".
+const BLISTER_CARD = new Set("hanger hangers hanging hangtab peg metallic coin card foil holo rare giant random english 100x".split(" "));
+
 // SKU brackets stores append: "[CRI - 3]", "[MCAP - 0]", "[ASC]", "[30C]",
 // "(UPC)", "(SBC)". Upper-case codes only, read before the title is
 // lowercased: "[Day]", "(151)" and "(2025)" are part of the name, and so are
@@ -844,7 +847,7 @@ function signatureTokens(title: string, set: PokemonSet | null, type: TypeKey): 
   if (words.has("mega") && [...words].some((w) => MEGA_EX.has(w)) && (set || !NOT_EX.has(`${type}|${[...words].sort().join("-")}`))) words.add("ex");
   // One pack and a Pokemon's promo: "Single Pack Blister [Slowpoke]" to TCGplayer and most US shops, "Checklane Blister - Slowpoke" to the
   // rest. One product, so one key. With no Pokemon named the two stay apart: a "Checklane Blister" may be the premium one, of any Pokemon.
-  if (type === "blister" && markers.includes("1pack") && [...words].some((w) => !DESCRIPTORS.has(w))) markers[markers.indexOf("1pack")] = "checklane";
+  if (type === "blister" && markers.includes("1pack") && [...words].some((w) => !DESCRIPTORS.has(w) && !BLISTER_CARD.has(w))) markers[markers.indexOf("1pack")] = "checklane";
   return [...new Set([...words, ...markers])].sort();
 }
 
@@ -1243,7 +1246,7 @@ export function identify(title: string, opts: { strict?: boolean } = {}): Sealed
   if (typeof line === "string") return line;
   const why = line ? null : vagueTokens(t, set, type, tokens);
   if (why) return why;
-  const product = line ?? sameProduct({ type, set: set?.code ?? null, signature: tokens.join("-") });
+  const product = line ?? sameProduct({ type, set: set?.code ?? null, signature: tokens.join("-") }, SAYS_THREE_PACKS.test(t));
   const name = cleanName(title);
   return {
     groupKey: `${product.type}|${product.set ?? "-"}|${product.signature}`,

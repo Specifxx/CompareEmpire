@@ -403,3 +403,18 @@ test("run: a 429 during the sweep stops the run, keeps what the sweep already fo
   assert.ok(db.feeds.has("EBAY_US|item:etb"), "the page that came back is written");
   assert.equal(s.buckets.items.planned, 0);
 });
+
+test("sweep matching: a one-pack blister of a Pokémon we do not know is never the set's bare checklane blister", () => {
+  const rows = [
+    planRow("blister", "US", 900, { name: "Chaos Rising Premium Checklane Blister", productId: "bare" }),
+    planRow("blister", "US", 700, { name: "Chaos Rising Checklane - Toxel", productId: "toxel" }),
+  ];
+  const ix = buildSweepIndex(rows, "EBAY_US", sweepVocabulary(rows));
+  const at = (t: string) => {
+    const m = matchListing(t, ix);
+    return "product" in m ? m.product.productId : m.miss;
+  };
+  assert.equal(at("Pokemon Chaos Rising Single Pack Blister Toxel Sealed"), "toxel");
+  assert.equal(at("Pokemon Chaos Rising Single Pack Blister Toxell"), "no-product");
+  assert.equal(at("Pokemon Chaos Rising Premium Checklane Blister Sealed"), "bare");
+});

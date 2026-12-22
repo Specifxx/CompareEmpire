@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { demotePlaceholderPrices, demoteSuspectStores, distrustRead, dormantStores, dropHighOutliers, dropLowOutliers, dropUnlistedOptions, isBorrowedPhoto, offerRef, pickName, planMoves, priceOf, rankImages, refuseOtherCurrency, rowsFromReads, sourcesFor, tcgPhotoKeys, type StoreRead } from "../src/lib/importer";
+import { demotePlaceholderPrices, demoteSuspectStores, distrustRead, dormantStores, dropHighOutliers, dropLowOutliers, dropUnlistedOptions, isBorrowedPhoto, joinedName, offerRef, pickName, planMoves, priceOf, rankImages, refuseOtherCurrency, rowsFromReads, sourcesFor, tcgPhotoKeys, type StoreRead } from "../src/lib/importer";
 import { readShopifyCollection } from "../src/lib/feeds";
 import { headlineOffer, offerStock, openStoreCount, rankOffers, OFFER_STALE_MS } from "../src/lib/sealed-offers";
 import type { FeedProduct } from "../src/lib/feeds";
@@ -666,4 +666,13 @@ test("an in-stock all-nines placeholder price is written as sold out; a real ask
   assert.ok(!reads[6].rows[0].inStock);
   assert.ok(!reads[7].rows[0].inStock);
   assert.ok(reads[0].rows.every((r) => r.inStock));
+});
+
+test("a page that takes over another's product keeps its name, unless only the other one says how many packs it holds", () => {
+  const page = (name: string) => ({ name, productType: "Blister", setCode: "sv10" });
+  const checklane = "Destined Rivals - Checklane Blister - Zarude";
+  const single = "Destined Rivals Single Pack Blister [Zarude]";
+  assert.equal(joinedName(page(checklane), { name: single }), single);
+  assert.equal(joinedName(page(single), { name: checklane }), single);
+  assert.equal(joinedName(page(checklane), { name: "Destined Rivals Checklane Zarude" }), checklane);
 });

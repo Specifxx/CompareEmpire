@@ -281,7 +281,9 @@ test("a single pack blister and a checklane blister of one Pokémon are one prod
   // Another Pokémon is another product.
   assert.notEqual(key("Pokemon TCG: Flowing Fists - Premium Checklane Blister - Bastiodon"), key("Flowing Fists Single Pack Blister [Tynamo]"));
   assert.notEqual(key("Pokémon Delta Reign Checklane Blister - Spritzee"), key("Delta Reign 3 Pack Blister [Seel]"));
+  assert.ok(!key("Delta Reign 3 Pack Blister [Spritzee]").includes("checklane"), "three packs");
   // With no Pokémon named, a checklane blister may be the premium one.
+  assert.notEqual(key("Chaos Rising Single Pack Blister with Metallic Coin"), key("Chaos Rising Checklane Blister with Metallic Coin"));
   assert.equal(key("[Pre-Order] Pokémon ME07 Flowing Fists Single Pack Blister"), "blister|me7|1pack");
   assert.equal(key("Flowing Fists Checklane Blister Pack"), "blister|me7|checklane");
 });

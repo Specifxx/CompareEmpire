@@ -329,10 +329,10 @@ const SAME_PRODUCT = new Map<string, string>([
   ["blister|me6|spritzee", "blister|me6|checklane-spritzee"],
 ]);
 
-/** The product a title's own words name, or the one it is another wording of. */
-export function sameProduct(p: LineProduct): LineProduct {
+/** The product a title's own words name, or the one it is another wording of. A title that says three packs is never a checklane blister. */
+export function sameProduct(p: LineProduct, saysThreePacks = false): LineProduct {
   const to = SAME_PRODUCT.get(`${p.type}|${p.set ?? "-"}|${p.signature}`);
-  if (!to) return p;
+  if (!to || (saysThreePacks && /^blister\|.*\bchecklane\b/.test(to))) return p;
   const [type, set, signature] = to.split("|");
   return { type: type as TypeKey, set: set === "-" ? null : set, signature };
 }
