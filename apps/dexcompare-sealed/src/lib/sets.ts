@@ -142,6 +142,9 @@ const ALIASES: Record<string, string[]> = {
     "\\b30th[\\s:\\-]*celebrations\\b",
     // "30th Celebration (Anniversary) Mini Tins[Mew]".
     "\\b30th\\s*celebration\\s*\\(\\s*anniversary\\s*\\)",
+    // A Spanish shop's "Celebraciones 30 Aniversario | Elite Celebrations 30th": filed as 2021's Celebrations.
+    "\\bcelebrations?\\s*30th\\b",
+    "\\b30\\s*aniversario\\b",
   ],
   // "Prismatic Evolution - Mini Tin", "Prismatic Evolution Super Premium Collection" (2026-11-26): no page of its own, no set.
   sv8pt5: ["\\bprismatic\\s*evolution\\b"],

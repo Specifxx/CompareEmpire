@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pageStockVerdict, policyPostsNothing } from "../src/lib/page-stock-check";
+import { nextClosedShops, pageStockVerdict, policyPostsNothing } from "../src/lib/page-stock-check";
 import { demoteShopsThatPostNothing, verifyCheapestPages, type ImportRow, type StoreRead } from "../src/lib/importer";
 
 // Real wordings from the Delta Reign Elite Trainer Box pages, 2026-11-09.
@@ -158,4 +158,15 @@ test("only a shop whose cart quoted no delivery is asked, and only its own words
   assert.deepEqual(out, ["gauntlet"]);
   assert.deepEqual(reads.map((r) => r.rows.map((x) => x.inStock)), [[false, false], [true], [true], [true]]);
   assert.equal(asked.some((u) => u.includes("quoted.example")), false);
+});
+
+test("the list TCG Prices reads keeps a shop for three days after its own pages last said it takes no orders", () => {
+  const now = new Date("2026-12-22T09:00:00Z");
+  const before = { larrys: "2026-12-22T03:00:00.000Z", unread: "2026-12-20T09:00:00.000Z", reopened: "2026-12-19T08:59:00.000Z", broken: "?" };
+  assert.deepEqual(nextClosedShops(before, ["larrys", "columbus"], now), {
+    columbus: "2026-12-22T09:00:00.000Z",
+    larrys: "2026-12-22T09:00:00.000Z",
+    unread: "2026-12-20T09:00:00.000Z",
+  });
+  assert.deepEqual(nextClosedShops({}, [], now), {});
 });

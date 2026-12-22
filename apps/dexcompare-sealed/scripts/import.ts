@@ -9,8 +9,9 @@
 // (refresh the live pages).
 process.env.DEXCOMPARE_SCRIPT = "1";
 
-import { appendFileSync } from "node:fs";
+import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { runImport } from "../src/lib/importer";
+import { nextClosedShops } from "../src/lib/page-stock-check";
 import { prisma } from "../src/lib/db";
 import { purgeCutoff } from "../src/lib/ebay-context";
 import { SITE_URL } from "../src/lib/site";
@@ -95,11 +96,24 @@ async function purgeEbayListings(): Promise<string> {
   }
 }
 
+/** The shops a visitor cannot order from, for TCG Prices (lib/page-stock-check.ts nextClosedShops). It rides the data commit. */
+function writeClosedShops(closed: string[]) {
+  const file = "data/public/closed-shops.json";
+  let before: Record<string, string> = {};
+  try {
+    before = JSON.parse(readFileSync(file, "utf8"));
+  } catch {
+    /* the first run */
+  }
+  writeFileSync(file, JSON.stringify(nextClosedShops(before, closed), null, 2) + "\n");
+}
+
 async function main() {
   const only = opt("only")?.split(",").map((s) => (s.length === 2 ? s.toUpperCase() : s));
   const summary = await runImport({ only, concurrency: Number(opt("concurrency") ?? 3) });
   const purged = await purgeEbayListings();
   console.log(purged);
+  writeClosedShops(summary.pageCheck?.closedShops ?? []);
   const reval = await revalidate();
   const sitemapProblem = (reval === "ok" || reval === FILES_RELEASE) && !only ? await checkLiveSitemap() : null;
 

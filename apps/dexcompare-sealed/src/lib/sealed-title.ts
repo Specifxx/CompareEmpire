@@ -164,9 +164,10 @@ const LANG_NAMES =
   "|chinese|chn|chs|cht|chinois|chinoise|chinesisch|chinesische[nrs]?|cinese|chino|chinees|vereinfacht\\w*|simplified|traditional|traditionnel|mandarin|cantonese" +
   "|thai|indonesian|indonesisch" +
   "|german|deutsch\\w*|allemand|tedesco|aleman|duits" +
-  "|french|francais|francaise|franzosisch\\w*|francese|frances|frans|vf" +
+  "|french|francais|francaise|francias|franzosisch\\w*|francese|frances|frans|vf" +
   "|italian|italiano|italiana|italienisch\\w*|italien|italiaans" +
   "|spanish|espanol|castellano|spanisch\\w*|espagnol|spagnolo|spaans" +
+  "|russian|russisch\\w*|russe|russo|ruso" +
   "|portuguese|portugues|dutch|nederlands|niederlandisch\\w*|polish|polski|asia|asian|jp|kr|cn)\\b";
 const LANG_NAMES_RE = new RegExp(LANG_NAMES, "i");
 
@@ -182,8 +183,15 @@ const FOREIGN = new RegExp(
     "\\b(?:chinesisch|japanisch|koreanisch|deutsch|franz[oö]sisch|spanisch|italienisch|japonais)\\w*",
     LANG_NAMES,
     // A language code in brackets, or after a dash at the end: "(JAP)", "[DE]", "- FR".
-    "[(\\[]\\s*(?:jp|jpn|jap|kr|kor|cn|sc|tc|th|id|de|ger|dt|fr|fra|it|ita|es|spa|pt|nl|pl)\\s*[)\\]]",
-    "\\s-\\s*(?:jp|jpn|jap|kr|cn|de|fr|it|es|pt|nl|pl)\\s*$",
+    // ("[POR]" is Perfect Order's own code, never Portuguese.)
+    "[(\\[]\\s*(?:jp|jpn|jap|kr|kor|cn|ch|sc|tc|th|id|de|deu|ger|dt|fr|fra|it|ita|es|esp|spa|pt|nl|pl)\\s*[)\\]]",
+    "\\s-\\s*(?:jp|jpn|jap|kr|cn|de|deu|fr|it|ita|es|esp|pt|nl|pl)\\s*$",
+    // Simplified and Traditional Chinese: "Greninja Card Box S-CH", "(Edicion china simplificada)", and the mainland's own set
+    // codes ("White Flare CSV10.6C Jumbo Booster Box", EUR 80 on the English box's page).
+    "\\b[st]\\s*-\\s*ch\\b|\\bedicion\\s*china\\b|\\bsimplificad[ao]\\b|\\bcsv\\s*\\d",
+    // Two French set names hold an English one of another year: "Evolutions Prismatiques" and "Evolutions a Paldea" were filed as
+    // XY Evolutions, a 2016 set. "Etincelles Deferlantes" (Surging Sparks) had a page of its own.
+    "\\bevolutions?\\s*(?:prismatiques?|a\\s*paldea)\\b|\\betincelles?\\s*deferlantes?\\b",
     // "ES" after a product word at the very end is the Spanish edition ("Stellar Crown - Booster Box ES"): a bare ES alone is a word.
     "\\b(?:box|boxes|bundle|display|deck|collection|tin|blister|pack|packs|etb)\\s+es\\s*$",
     // A bare code at the very end ("Mew's Revenge FR"); not IT or ES, which are words.
@@ -218,12 +226,23 @@ const FOREIGN = new RegExp(
 // (those have two digits) — but "3 Pack Blister with Regigigas SWSH247" names
 // the blister's promo, not a single; "20 x Basic Fire Energy" is an energy lot;
 // "Arceus Figure (from Arceus V Figure Collection)" is a part of one.
+// ("Dinged Corner", "(Rip in Wrapping)", German "ohne Folie" and Italian "senza pellicola" (no shrink wrap), Slovak "male nedostatky"
+// (small faults) are shops' own notes on a box that is cheaper for a reason.)
 // (Last alternative: a single card of a Classic Collection, "N (101) - ME: 30th Celebration Classic Collection (30C)", "_____'s
 // Pikachu (24) [Celebrations: 25th Anniversary - Classic Collection]", "Palkia LV.X - ME: 30th Celebration Classic Collection":
 // its number in brackets, or TCGplayer's card-set label "ME: … Classic Collection" after a card's name: a title with no product
 // or game word ("Pokemon TCG - ME: 30th Celebration Classic Collection" is the product).)
 const NOT_SEALED =
-  /\bholofoil\b|\(\s*from\b|\bblack\s*star\s*promos?\b|\b\d{3}\s*-\s*(?:holo|rare|common|uncommon)\b|\bunshrink(?:ed)?\b|\bno\s*shrink\b|\bloose\s*wrap\b|\bbox\s*wear\b|\bimperfections?\b|\bminor\s*damage\b|\bcode\s*cards?\b|\b\d+\s*x\s*basic\s*\w+\s*energy\b|(?<!\bwith\s+[a-z'.-]+\s+|\bwith\s+)\b(?:swsh|svp|sv|sm|xy|bw)\s*-?\s*(?!151\b)\d{3}\b|\b\d{1,3}[a-z]?\s*\/\s*\d{2,3}\b|\b[a-z]{1,4}\d{1,3}\s*\/\s*[a-z]{0,4}\d{2,3}\b|\b(?:ultra|secret|holo|illustration|hyper|double|shiny|amazing|radiant)\s*rare\b|\breverse\s*holo\b|\bfull\s*art\b|\b(psa|cgc|bgs|beckett|ace\s*grading|tag\s*grading|graded|slab|slabbed)\b|\bgem\s*mint\b|\bsingles\b|\bsingle\s*cards?\b|\bnear\s*mint\b|\blightly\s*played\b|\b(nm|lp|mp|hp)\b(?!\s*-?\s*\d)|\bopened\b|\bempty\b|\bbox\s*only\b|\bcase\s*only\b|\bwrappers?\b|\bdamaged\b|\bdented\b|\bcrushed\b|\b(?:torn|creased|ripped|rips)\b|\bdent\b|\bseal\s+(?:has\s+)?cut\b|\b(?:box|seal|wrap|corner|plastic|packaging|cardboard)\s+(?:tears?|rips?|dents?|creases?|cuts?|damage)\b|\b(?:tears?|rips?|dents?|creases?|cuts?)\s+(?:in|on|to|of)\s+(?:the\s+)?(?:wrap|plastic|seal|box|cardboard|shrink|packaging)\b|\b(?:small|slight|slightly|minor|major|mild|tiny|light)\s+(?:\d+\s*cm\s+)?(?:(?:box|seal|corner|packaging)\s+)?(?:tears?|rips?|dents?|creases?|damage|cuts?)\b|\bimperfect\b|\bresealed\b|\brepack(?:ed|s)?\b|\bmystery\b|\blucky\s*(?:dip|bag|box)\b|\bgrab\s*bag\b|\bcustom\b|\bproxy\b|\blive\s*break\b|\bbreaks?\b|\brip\s*(?:&|and)\s*ship\b|\b\d+\s*-?\s*cards?\s*(?:box|lot|hit|pack|bundle)\b|\bvalue\s*(?:lot|box|pack)\b|\bhit\s*pack\b|\bpound\s*of\b|\bmoonshot\b|\bgod\s*pack\b|\bcodes?\b|\bptcgl\b|\bptcgo\b|\bonline\b|\bdigital\b|\(\s*\d{1,3}\s*\)\s*[-–[(]\s*[^|]*\bclassic\s*collection\b|^(?![^|]*\b(?:pok[eé]mon|tcg|pack|box|booster|sealed)\b)[^|]*\S\s*-\s*(?:me|swsh)\s*:\s*[^|]*\bclassic\s*collection\b/i;
+  /\bholofoil\b|\(\s*from\b|\bblack\s*star\s*promos?\b|\b\d{3}\s*-\s*(?:holo|rare|common|uncommon)\b|\bunshrink(?:ed)?\b|\bno\s*shrink\b|\bloose\s*wrap\b|\bbox\s*wear\b|\bimperfections?\b|\bminor\s*damage\b|\bcode\s*cards?\b|\b\d+\s*x\s*basic\s*\w+\s*energy\b|(?<!\bwith\s+[a-z'.-]+\s+|\bwith\s+)\b(?:swsh|svp|sv|sm|xy|bw)\s*-?\s*(?!151\b)\d{3}\b|\b\d{1,3}[a-z]?\s*\/\s*\d{2,3}\b|\b[a-z]{1,4}\d{1,3}\s*\/\s*[a-z]{0,4}\d{2,3}\b|\b(?:ultra|secret|holo|illustration|hyper|double|shiny|amazing|radiant)\s*rare\b|\breverse\s*holo\b|\bfull\s*art\b|\b(psa|cgc|bgs|beckett|ace\s*grading|tag\s*grading|graded|slab|slabbed)\b|\bgem\s*mint\b|\bsingles\b|\bsingle\s*cards?\b|\bnear\s*mint\b|\blightly\s*played\b|\b(nm|lp|mp|hp)\b(?!\s*-?\s*\d)|\bopened\b|\bempty\b|\bbox\s*only\b|\bcase\s*only\b|\bwrappers?\b|\bdamaged\b|\bdented\b|\bdinged\b|\bcrushed\b|\brip\s*in\s*(?:the\s*)?wrapping\b|\bohne\s*folie\b|\bsenza\s*pellicola\b|\bnedostatk\w*|\b(?:torn|creased|ripped|rips)\b|\bdent\b|\bseal\s+(?:has\s+)?cut\b|\b(?:box|seal|wrap|corner|plastic|packaging|cardboard)\s+(?:tears?|rips?|dents?|creases?|cuts?|damage)\b|\b(?:tears?|rips?|dents?|creases?|cuts?)\s+(?:in|on|to|of)\s+(?:the\s+)?(?:wrap|plastic|seal|box|cardboard|shrink|packaging)\b|\b(?:small|slight|slightly|minor|major|mild|tiny|light)\s+(?:\d+\s*cm\s+)?(?:(?:box|seal|corner|packaging)\s+)?(?:tears?|rips?|dents?|creases?|damage|cuts?)\b|\bimperfect\b|\bresealed\b|\brepack(?:ed|s)?\b|\bmystery\b|\blucky\s*(?:dip|bag|box)\b|\bgrab\s*bag\b|\bcustom\b|\bproxy\b|\blive\s*break\b|\bbreaks?\b|\brip\s*(?:&|and)\s*ship\b|\b\d+\s*-?\s*cards?\s*(?:box|lot|hit|pack|bundle)\b|\bvalue\s*(?:lot|box|pack)\b|\bhit\s*pack\b|\bpound\s*of\b|\bmoonshot\b|\bgod\s*pack\b|\bcodes?\b|\bptcgl\b|\bptcgo\b|\bonline\b|\bdigital\b|\(\s*\d{1,3}\s*\)\s*[-–[(]\s*[^|]*\bclassic\s*collection\b|^(?![^|]*\b(?:pok[eé]mon|tcg|pack|box|booster|sealed)\b)[^|]*\S\s*-\s*(?:me|swsh)\s*:\s*[^|]*\bclassic\s*collection\b/i;
+
+// A graded card titled after the box it came from: "PIKACHU | 2021 POKEMON CELEBRATIONS ULTRA-PREMIUM COLLECTION 58 | … | PSA MINT 9"
+// ($310 on the collection's page), "2021 POKEMON CELEBRATIONS ULTRA-PREMIUM COLLECTION #4 CHARIZARD". Read on the whole title: the
+// grade is in a last segment that stripFiller drops.
+const GRADED = /\b(?:psa|cgc|bgs|sgc|beckett|ace|tag)\s*(?:gem\s*)?(?:mint|mt|nm-mt|10|[1-9](?:\.5)?)\b|\b(?:19|20)\d{2}\s+pokemon\b.*#\s*\d{1,3}\b/i;
+
+// A language in capitals at the very end, where stripFiller drops it or a bare word would hide it: "Elite Trainer Box | ITA",
+// "Oscuridad Absoluta | Pitch Black ES". Read on the title as written: "es" and "it" are words.
+const LAST_CODE = /\|\s*(?:ITA|IT|ESP|ES|FRA|FR|DEU|DE)\s*$|\s(?:ESP|ES|ITA|DEU)\s*$/;
 
 // Accessories and merchandise. Hard exclusions: a title naming one of these is
 // never the sealed product itself ("Elite Trainer Box Sleeves" is sleeves).
@@ -232,7 +251,7 @@ const NOT_SEALED =
 // pencils and erasers are judged by merch(): the TCG's own Figure Collections,
 // Pencil Tins and Eraser Blisters (boosters inside) stay.
 const ACCESSORY =
-  /\bmoncolle\b|\btakara\s*tomy\b|\btomy\b|\bsanei\b|\bfunism\b|\bre-?ment\b|\bgashapon\b|\bblind\s*box\b|\bbath\s*bomb\b|\bwith\s*(?:sweets|candy|candies|gum|chewing\s*gum|snacks?)\b|\bpokepla\b|\bmodel\s*kit\b|\bquick\s*model\b|\bbandai\b|\bmetallic\s*figure\b|\bvinyl\b|\bbuilding\s*toy\b|\bmega\s*bloks\b|\bbox\s*sign\b|\bplastic\s*model\b|\bplamo\b|\bsleeves\b|\bdeck\s*shields?\b|\bdeck\s*(?:box|case|protectors?)\b|\bd-?\s*box\b|\bultra\s*pro\b|\balcove\b|\bflip\s*box\b|\bcard\s*(?:case|holder|protectors?|saver)\b|\btop\s*-?\s*loaders?\b|\bplay\s*-?\s*mats?\b|\bportfolio\b|\balbums?\b|\bstorage\b|\bacrylic\b|\bprotectors?\b|\bmagnetic\b|\buv\s*(?:case|protection|resistant)\b|\bdisplay\s*(?:stand|frame)\b|\bcarry(?:ing)?\s*case\b|\bdice\b|\bdamage\s*counters?\b|\bplush(?:ie)?s?\b|\bfunko\b|\blego\b|\bmega\s*construx\b|\bkeychains?\b|\blanyards?\b|\bbackpacks?\b|\bt-?\s*shirts?\b|\bhoodie\b|\bmug\b|\bpuzzle\b|\bnintendo\b|\bswitch\b|\bvideo\s*game\b|\bstickers?\s*(?:book|sheet|pack)\b|\bbooster\s*box\s*protector\b/i;
+  /\bmoncolle\b|\btakara\s*tomy\b|\btomy\b|\bsanei\b|\bfunism\b|\bre-?ment\b|\bgashapon\b|\bblind\s*box\b|\bbath\s*bomb\b|\bwith\s*(?:sweets|candy|candies|gum|chewing\s*gum|snacks?)\b|\bpokepla\b|\bmodel\s*kit\b|\bquick\s*model\b|\bbandai\b|\bmetallic\s*figure\b|\bvinyl\b|\bbuilding\s*toy\b|\bmega\s*bloks\b|\bbox\s*sign\b|\bplastic\s*model\b|\bplamo\b|\bsleeves\b|\bfundas?\b|\bdeck\s*shields?\b|\bdeck\s*(?:box|case|protectors?)\b|\bd-?\s*box\b|\bultra\s*pro\b|\balcove\b|\bflip\s*box\b|\bcard\s*(?:case|holder|protectors?|saver)\b|\btop\s*-?\s*loaders?\b|\bplay\s*-?\s*mats?\b|\bportfolio\b|\balbums?\b|\bstorage\b|\bacrylic\b|\bprotectors?\b|\bmagnetic\b|\buv\s*(?:case|protection|resistant)\b|\bdisplay\s*(?:stand|frame)\b|\bcarry(?:ing)?\s*case\b|\bdice\b|\bdamage\s*counters?\b|\bplush(?:ie)?s?\b|\bfunko\b|\blego\b|\bmega\s*construx\b|\bkeychains?\b|\blanyards?\b|\bbackpacks?\b|\bt-?\s*shirts?\b|\bhoodie\b|\bmug\b|\bpuzzle\b|\bnintendo\b|\bswitch\b|\bvideo\s*game\b|\bstickers?\s*(?:book|sheet|pack)\b|\bbooster\s*box\s*protector\b/i;
 // "Binder" is an accessory unless it's the sealed Binder Collection.
 const BINDER = /\bbinder\b/i;
 
@@ -282,6 +301,10 @@ function countedUnits(t: string): boolean {
   if (m[1].startsWith("box") || m[1].startsWith("bundle")) return !/\bcase\b/.test(s);
   return true;
 }
+
+// "Storm Emeralda Booster Pack (10packs)": ten packs at the price of ten, on the page of one. Only a booster pack's title is read
+// for it: a box, a tin or a blister says how many packs it holds.
+const PACKS_IN_BRACKETS = /[([]\s*(?:[2-9]|[1-9]\d)\s*(?:booster\s*)?packs?\s*[)\]]/i;
 
 // ─── A case's quantity (visitor feedback 2026-11-07, an eBay seller) ──────────────
 // On MTG Compare a 120-pack sleeved case was a six-box case's cheapest offer, "26% below the median". A Pokémon case is a fixed
@@ -401,19 +424,34 @@ export function detectSet(title: string): PokemonSet | null {
   return null;
 }
 
+/**
+ * How many sets a title names, series names aside. The longest name first and each one taken out, so "Prismatic Evolutions" is not
+ * also "Evolutions".
+ */
+function setsNamed(title: string): number {
+  let rest = normalizeTitle(title);
+  let n = 0;
+  for (const s of matchers().specific) {
+    if (!s.re.test(rest)) continue;
+    n++;
+    rest = rest.replace(new RegExp(s.re.source, "gi"), " ");
+  }
+  return n;
+}
+
 // ── classification ───────────────────────────────────────────────────────────
 
 /** The product type a title describes, or null when it isn't one we compare. */
 export function classify(title: string): TypeKey | null {
   const t = normalizeTitle(title).toLowerCase();
-  const etb = /elite\s*trainer\s*box(?:es)?|\betbs?\b|\btrainer\s*box\b/.test(t);
+  const etb = /elite[\s-]*trainer[\s-]*box(?:es)?|\betbs?\b|\btrainer[\s-]*box\b/.test(t);
   const bundle = /booster\s*bundle/.test(t);
   const box = /booster\s*(?:box|display)|display\s*box|\b36\s*(?:booster\s*)?packs?\b/.test(t);
   const caseWord = /\bcase\b|\bcases\b/.test(t);
 
   // Wholesale displays of small products (10 tins, 24 sleeved packs, …). Real
   // products, but priced per display, and rarely stocked by more than one store.
-  if (/\b(?:sleeved|blister|tin|tins|build\s*(?:&|and|n)?\s*battle|collection|checklane|decks?|pre-?release)\b[^|]*\b(?:display|case)\b/.test(t) && !etb && !bundle && !/booster\s*box/.test(t)) {
+  if (/\b(?:sleeved|blister|tin|tins|build\s*(?:&|and|n|\/)?\s*battle|collection|checklane|decks?|pre-?release)\b[^|]*\b(?:display|case)\b/.test(t) && !etb && !bundle && !/booster\s*box/.test(t)) {
     return null;
   }
   // A display of booster bundles, a case of those displays, a distributor's
@@ -427,9 +465,16 @@ export function classify(title: string): TypeKey | null {
 
   // Promotional and miniature packs (Fun Packs, Mini Packs, McDonald's and
   // cereal-box packs, POP Series): a few cards each, not the set's booster pack.
-  if (/\bfun\s*packs?\b|\bmini\s*(?:booster\s*)?packs?\b|\bpromo\s*(?:booster\s*)?packs?\b|\bpop\s*series\b|\bmcdonald'?s\b|\bgeneral\s*mills\b/.test(t)) {
+  // "3-Card Booster Pack" (the dollar-store pack, 2 or 3 cards) and "Fun Booster Pack" are the same thing under other names.
+  if (
+    /\bfun\s*(?:booster\s*)?packs?\b|\bmini\s*(?:booster\s*)?packs?\b|\bpromo\s*(?:booster\s*)?packs?\b|\b(?:[23]|two|three)\s*-?\s*cards?\s*(?:booster\s*)?packs?\b|\bpop\s*series\b|\bmcdonald'?s\b|\bgeneral\s*mills\b/.test(
+      t,
+    )
+  ) {
     return null;
   }
+  // "Booster Box/Case": one listing with a box and a case to choose from. The price read is the box's, and it was the case's cheapest.
+  if (/\bbox\s*\/\s*case\b|\bcase\s*\/\s*box\b/.test(t)) return null;
 
   // Half boxes and "enhanced" displays are different pack counts from the
   // set's real booster box, so they can't share its price.
@@ -457,12 +502,12 @@ export function classify(title: string): TypeKey | null {
   }
   // A title naming both an ETB and a booster box is whichever it names first:
   // "Booster Box 151 Pokemon Center Elite Trainer Box (Exclusive)" sells the box.
-  if (etb && box && t.search(/booster\s*(?:box|display)|display\s*box|\b36\s*(?:booster\s*)?packs?\b/) < t.search(/elite\s*trainer\s*box|\betbs?\b|\btrainer\s*box\b/)) return "booster-box";
+  if (etb && box && t.search(/booster\s*(?:box|display)|display\s*box|\b36\s*(?:booster\s*)?packs?\b/) < t.search(/elite[\s-]*trainer[\s-]*box|\betbs?\b|\btrainer[\s-]*box\b/)) return "booster-box";
   if (etb) return etbVariant === "plus" ? null : etbVariant === "pc" ? "pc-etb" : "etb";
   if (box) return "booster-box";
   if (bundle) return "booster-bundle";
-  if (/build\s*(?:&|and|n)?\s*battle\s*stadium/.test(t)) return "build-battle-stadium";
-  if (/build\s*(?:&|and|n)?\s*battle|pre-?release\s*(?:kit|box|pack)/.test(t)) return "build-battle";
+  if (/build\s*(?:&|and|n|\/)?\s*battle\s*stadium/.test(t)) return "build-battle-stadium";
+  if (/build\s*(?:&|and|n|\/)?\s*battle|pre-?release\s*(?:kit|box|pack)/.test(t)) return "build-battle";
   if (/ultra\s*-?\s*premium/.test(t)) return "upc";
   // A Collector Chest is one product whether a store (or TCGplayer) calls it a tin or not: "Collector Chest Tin - Fall 2024" and
   // "Collector Chest (Fall 2024)" were two pages, only one with TCGplayer's id (2026-11-26).
@@ -471,8 +516,8 @@ export function classify(title: string): TypeKey | null {
   // "Tech Sticker Blister Collection" is the Tech Sticker Collection, sold in a
   // blister: the product's own name wins over its packaging.
   if (/\bcollections?\b/.test(t)) return "collection";
-  // "Sleeved Blister" is a sleeved booster on a blister card, not a 3-pack.
-  if (/\bsleeved\b/.test(t)) return "sleeved-booster";
+  // "Sleeved Blister" is a sleeved booster on a blister card, not a 3-pack. ("Perfect Order Sleeve Pack" is one too.)
+  if (/\bsleeved\b|\bsleeve\s*(?:booster\s*)?packs?\b/.test(t)) return "sleeved-booster";
   // ("Base Set 2 Booster Pack" is a pack of the set Base Set 2.)
   if (/\bblisters?\b|\bcheck\s*-?\s*lane\b|(?<!\b(?:set|series)\s)\b[23]\s*-?\s*(?:booster\s*)?packs?\b|\b(?:two|three)\s*-?\s*(?:booster\s*)?packs?\b/.test(t)) return "blister";
   if (/battle\s*deck|league\s*battle|theme\s*deck|starter\s*deck|trainer\s*kit|battle\s*academy|world\s*championships?\s*deck|\bdecks?\b/.test(t)) return "deck";
@@ -637,6 +682,8 @@ function signatureTokens(title: string, set: PokemonSet | null, type: TypeKey): 
     .replace(/\bcollect(?:or'?s?|ion)\s*chest\b/g, " collector chest ")
     .replace(/\bpok[eé]\s*-?\s*balls?\b/g, " pokeball ")
     .replace(/\brocket'?s\b/g, " rocket ")
+    // Ascended Heroes' "First Partner Deluxe Pin Collection" and "First Partners Deluxe Pin Collection" are one product.
+    .replace(/\bfirst\s+partner\s+(?=deluxe\s+pin\b)/g, " first partners ")
     .replace(/\bs\s*(?:&|and)\s*v\b/g, " scarlet & violet ")
     // "(Styles May Vary)": the assorted listing, as "Assorted" is.
     .replace(/\bmay\s*vary\b/g, " ")
@@ -649,13 +696,20 @@ function signatureTokens(title: string, set: PokemonSet | null, type: TypeKey): 
   // Booster - Wooper", "2 Pack Blister" and "Two-Booster Blister". A checklane
   // is a single pack by definition and has its own token.
   if (type === "blister") {
-    if (!/check\s*-?\s*lane/.test(t) && /\bsingle\b|\b(?:one|1)\s*-?\s*(?:booster\s*)?(?:pack\s*)?blister|\b(?:1|one)\s*-?\s*booster\b/.test(t)) {
+    // ("… BLISTER PACKS - 1 PACK", "(1 RANDOM PACK)" too, but never a title that also says 3.)
+    if (
+      !/check\s*-?\s*lane/.test(t) &&
+      (/\bsingle\b|\b(?:one|1)\s*-?\s*(?:booster\s*)?(?:pack\s*)?blister|\b(?:1|one)\s*-?\s*booster\b/.test(t) || (/\b(?:1|one)\s*(?:random\s*)?pack\b/.test(t) && !/\b[23]\s*-?\s*(?:x\s*)?(?:booster\s*)?packs?\b/.test(t)))
+    ) {
       markers.push("1pack");
     } else if (/\b(?:two|2)\s*-?\s*(?:booster\s*)?packs?\b|\b(?:two|2)\s*-?\s*boosters?\b/.test(t)) {
       markers.push("2pack");
     }
   }
   if (megaY(t)) markers.push("y");
+  // "Mega Lucario Z" is another Pokemon than Mega Lucario, with products of its own (its first, March 2027, sat on an older box's
+  // page). All of them are "ex", so a title that leaves the "ex" out is the same product.
+  if (/\bmega\s+[a-z]+\s+z\b/.test(t)) markers.push("ex", "z");
   const special = /\bspecial\s+collection\b/.test(t);
   if (set) {
     const m = matchers();
@@ -732,9 +786,36 @@ function canonicalUpc(t: string, set: PokemonSet | null): (typeof UPC_CANON)[num
   return null;
 }
 
-/** The fixed name of a curated product key (a UPC, or a Japanese section product), or null. The importer applies it on full runs. */
+// The First Partner Illustration Collection (2026): three series, each sold as the collection and, by shops that open it, as the promo
+// pack inside it ("Series 3 Booster Pack": 3 of its 9 promo cards, $14.95, on the page of a $26 collection). Shops word it a dozen ways
+// ("First Partners …", "Serie 2", "S3", "First Partner Collection 2026", "30th Anniversary - First Partner …"), which made ten pages of
+// three products, so it is read by its series and not by its other words.
+const FIRST_PARTNER_KEY = /^collection\|-\|first-(illustration-)?partner-series([1-9])$/;
+
+/** That collection's key, "vague" when the title names no series or more than one, or null when it is another product. */
+function firstPartner(title: string): string | null {
+  // The whole title: a shop's "| (Series 3)" is a last segment that stripFiller drops.
+  const s = normalizeTitle(title).toLowerCase();
+  if (!/\bfirst\s*partners?\b/.test(s) || /\bpin\b/.test(s)) return null;
+  const SERIES = /\bser(?:ies|ie)\s*-?\s*([1-9])\b|\bs([1-9])\b/g;
+  const series = new Set([...s.matchAll(SERIES)].map((m) => m[1] ?? m[2]));
+  if (!series.size) return /\billustration/.test(s) ? "vague" : null;
+  if (series.size > 1) return "vague";
+  const rest = s.replace(SERIES, " ");
+  // One pack, not "(2 Packs)": the collection's own two boosters. A year is no count ("Collection 2026 Series 2 Booster Pack").
+  const pack = /\bpack\b/.test(rest) && !/\b(?:\d{1,2}|two|three)\s*x?\s*-?\s*(?:booster\s*)?packs?\b/.test(rest);
+  return `collection|-|first-${pack ? "" : "illustration-"}partner-series${[...series][0]}`;
+}
+
+function firstPartnerName(groupKey: string): string | null {
+  const m = FIRST_PARTNER_KEY.exec(groupKey);
+  if (!m) return null;
+  return m[1] ? `First Partner Illustration Collection (Series ${m[2]})` : `First Partner Illustration Collection Series ${m[2]} Booster Pack`;
+}
+
+/** The fixed name of a curated product key (a UPC, a First Partner collection, or a Japanese section product), or null. The importer applies it on full runs. */
 export function canonicalName(groupKey: string): string | null {
-  return UPC_CANON.find((c) => `upc|${c.key}` === groupKey)?.name ?? jaCanonicalName(groupKey);
+  return UPC_CANON.find((c) => `upc|${c.key}` === groupKey)?.name ?? firstPartnerName(groupKey) ?? jaCanonicalName(groupKey);
 }
 
 export interface SealedIdentity {
@@ -939,15 +1020,18 @@ export function cleanName(title: string): string {
 // identification so the groupKey agrees too.
 const STORE_PREFIX = /^\s*(?:poke|english\s*tcg)\s*[:\-–—|]\s*/i;
 
+// A blister that says it holds three packs, in any of the ways shops do.
+const SAYS_THREE_PACKS = /\b3\s*-?\s*(?:x\b|er\b|pk\b|packs?\b|boosters?\b|blisters?\b)|\bthree\b|\btriple\b|\btri\s*-?\s*pack\b|\bx\s*3\b/i;
+
 export function identify(title: string, opts: { strict?: boolean } = {}): SealedIdentity | Rejection {
   title = title.replace(STORE_PREFIX, "");
   // "S&V" is Scarlet & Violet; a trailing " | Pokemon TCG" / " | <store>" is
   // filler (stripFiller) that would otherwise read as the title's words.
   // ("Mega Evolutions Mini Tin" is the Mega Evolution series, not XY Evolutions.)
-  const t = stripFiller(normalizeTitle(title).replace(/\bS\s*(?:&|and)\s*V\b/gi, "Scarlet & Violet").replace(/\bMega\s*Evolutions\b/gi, "Mega Evolution"));
+  const t = stripFiller(normalizeTitle(title).replace(/\bS\s*(?:&|and)\s*V\b/gi, "Scarlet & Violet").replace(/\bMega[\s-]*Evolutions\b/gi, "Mega Evolution"));
   if (!t) return "unclassified";
-  if (FOREIGN.test(t) || LANG_NAMES_RE.test(normalizeTitle(title))) return "foreign";
-  if (NOT_SEALED.test(t)) return "not-sealed";
+  if (FOREIGN.test(t) || LANG_NAMES_RE.test(normalizeTitle(title)) || LAST_CODE.test(decodeEntities(title).trim())) return "foreign";
+  if (NOT_SEALED.test(t) || GRADED.test(normalizeTitle(title))) return "not-sealed";
   if (ACCESSORY.test(t)) return "accessory";
   if (BINDER.test(t) && !/binder\s*collection/i.test(t)) return "accessory";
   if (merch(t)) return "accessory";
@@ -960,8 +1044,13 @@ export function identify(title: string, opts: { strict?: boolean } = {}): Sealed
   if (opts.strict && !POKEMON_WORD.test(t)) return "not-pokemon";
   let set = detectSet(t);
 
+  // "Top Trainer Box" is a German shop's Elite Trainer Box, "Paradoxrift" the German Paradox Rift: the German edition, unless the
+  // title says English ("Pitch Black - Top Trainer Box - englisch").
+  if (/\btop[\s-]*trainer[\s-]*box\b|\bparadoxrift\b/i.test(t) && !SAYS_ENGLISH.test(title)) return "foreign";
+
   const type = classify(t);
   if (!type) return "unclassified";
+  if (type === "booster-pack" && PACKS_IN_BRACKETS.test(t)) return "multiple";
   const info = TYPE_BY_KEY.get(type)!;
 
   if (info.kind === "set") {
@@ -970,6 +1059,9 @@ export function identify(title: string, opts: { strict?: boolean } = {}): Sealed
     // "Prismatic Evolutions Booster Box (36 Packs)": the set has no booster
     // box, so this is a store's bundle of loose packs.
     if ((type === "booster-box" || type === "booster-box-case") && set.noBoosterBox) return "multiple";
+    // "Booster Bundle - Temporal Forces, Twilight Masquerade & Stellar Crown", "Pitch Black + Chaos Rising Booster Box Duo", "Black
+    // Bolt / White Flare Booster Bundle": several boxes, or a choice of one. It was filed under whichever name came first in our list.
+    if (setsNamed(t) > 1) return "multiple";
     return {
       groupKey: `${set.code}|${type}`,
       type,
@@ -998,7 +1090,21 @@ export function identify(title: string, opts: { strict?: boolean } = {}): Sealed
       return { groupKey: `upc|${canon.key}`, type, typeLabel: info.label, set, setCode: set?.code ?? null, name: canon.name, slugBase: slugify(canon.name) };
     }
   }
+  if (type === "collection") {
+    const key = firstPartner(title);
+    if (key === "vague") return "vague";
+    if (key) {
+      const name = firstPartnerName(key)!;
+      return { groupKey: key, type, typeLabel: info.label, set: null, setCode: null, name, slugBase: slugify(name) };
+    }
+  }
   const tokens = signatureTokens(t, set, type);
+  // A set's blister that says neither how many packs nor which card. Shops that leave both out mean the one-pack hanger: 24 of the 25
+  // in stock on 22 December cost half the 3-pack or less, and one was the "cheapest" on a page of 68 shops (C$7 against C$24.99).
+  if (type === "blister" && set && !tokens.length && !SAYS_THREE_PACKS.test(t)) return "vague";
+  // Pokemon GO's Special Collections are Team Instinct's, Mystic's and Valor's; its Premium Collection is Radiant Eevee's, at twice
+  // the price. A "Pokemon GO Special Collection" that names no team is one of three.
+  if (type === "collection" && set?.code === "pgo" && !tokens.length && !/\bpremium\b/i.test(t)) return "vague";
   // "Mega Evolution Ultra Premium Collection" names a series, not which UPC.
   if ((!set || (type === "upc" && set.generic)) && !tokens.some((w) => !DESCRIPTORS.has(w))) return "vague";
   if (assortedOfDistinct(t, type, tokens)) return "vague";
@@ -1125,7 +1231,7 @@ export function identifyJapanese(title: string, opts: { strict?: boolean } = {})
   const t = stripFiller(normalizeTitle(title));
   if (!t) return "unclassified";
   if (!isJapaneseTitle(t) || !isJapaneseTitle(title)) return "foreign";
-  if (NOT_SEALED.test(t)) return "not-sealed";
+  if (NOT_SEALED.test(t) || GRADED.test(normalizeTitle(title))) return "not-sealed";
   if (ACCESSORY.test(t) || (BINDER.test(t) && !/binder\s*collection/i.test(t)) || merch(t)) return "accessory";
   if (MULTIPLE.test(t) || twoProducts(t) || countedUnits(t) || JA_LOT.test(t)) return "multiple";
   if (OTHER_GAME.test(t)) return "not-pokemon";
@@ -1136,6 +1242,7 @@ export function identifyJapanese(title: string, opts: { strict?: boolean } = {})
   const english = classify(t.replace(new RegExp(JA_MARKER.source, "gi"), " "));
   const type = english ? JA_TYPE[english] : undefined;
   if (!type) return "unclassified";
+  if (type === "jp-booster-pack" && PACKS_IN_BRACKETS.test(t)) return "multiple";
   const set = detectJaSet(t);
   if (set === "conflict") return "vague";
   if (!set) return "no-set";
