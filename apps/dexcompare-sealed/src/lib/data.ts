@@ -146,30 +146,37 @@ export async function cheapestInStock(market: Market, typeLabels: string[], take
 // The product types a buyer prices a set by, and the home page's "latest sets" cards show.
 export const HEADLINE_TYPES = ["Booster Box", "Elite Trainer Box", "Booster Bundle", "Pokémon Center Elite Trainer Box"];
 
+/** The sets not out yet: a pre-order is never "in stock". */
+const upcomingCodes = (today: string) => SETS.filter((s) => s.releaseDate > today).map((s) => s.code);
+
+/** The market's in-stock products of one type, the most wanted eight: a rail of the region home, and the box its first line prices (home-line.ts). */
+export async function wantedOfType(market: Market, type: string, today = new Date().toISOString().slice(0, 10)): Promise<ProductCardData[]> {
+  const newestFirst = (a: ProductCardData, b: ProductCardData) =>
+    (b.releaseDate ?? "").localeCompare(a.releaseDate ?? "") || (a.lowestPriceCents ?? 0) - (b.lowestPriceCents ?? 0);
+  return rankCards(
+    (
+      await prisma.productStat.findMany({
+        where: { market, ...OPEN, product: { productType: type, OR: [{ setCode: null }, { setCode: { notIn: upcomingCodes(today) } }] } },
+        take: 150,
+        select: cardSelect,
+      })
+    )
+      .map(toCard)
+      .sort(newestFirst),
+    // Most likely to earn first (owner, 2026-11-18; lib/home-rank.ts): demand × value, newest first among equals.
+    { today },
+  ).slice(0, 8);
+}
+
 /**
  * The region home page's rails, from small targeted reads: in-stock booster
  * boxes and ETBs (newest sets first), open pre-orders, and the headline
  * products of the newest sets the region stocks.
  */
 export async function homeRails(market: Market, today = new Date().toISOString().slice(0, 10)) {
-  const upcoming = SETS.filter((s) => s.releaseDate > today).map((s) => s.code);
+  const upcoming = upcomingCodes(today);
   const recentCodes = SETS.slice(0, 12).map((s) => s.code);
-  const newestFirst = (a: ProductCardData, b: ProductCardData) =>
-    (b.releaseDate ?? "").localeCompare(a.releaseDate ?? "") || (a.lowestPriceCents ?? 0) - (b.lowestPriceCents ?? 0);
-  const inStockOfType = async (type: string) =>
-    rankCards(
-      (
-        await prisma.productStat.findMany({
-        where: { market, ...OPEN, product: { productType: type, OR: [{ setCode: null }, { setCode: { notIn: upcoming } }] } },
-        take: 150,
-        select: cardSelect,
-      })
-    )
-        .map(toCard)
-        .sort(newestFirst),
-      // Most likely to earn first (owner, 2026-11-18; lib/home-rank.ts): demand × value, newest first among equals.
-      { today },
-    ).slice(0, 8);
+  const inStockOfType = (type: string) => wantedOfType(market, type, today);
   const [boxes, etbs, loosePacks, sleevedPacks, bundles, upcs, preorders, latest] = await Promise.all([
     inStockOfType("Booster Box"),
     inStockOfType("Elite Trainer Box"),

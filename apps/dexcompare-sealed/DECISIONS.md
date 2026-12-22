@@ -3607,3 +3607,29 @@ The owner chose to build it so eBay Partner Network can test it (case 00460170).
 when RiftCompare sends it, and `src/lib/ebay-bonus-tag.ts` (the same file as RiftCompare's) adds the entrant's random code to `customid` on
 eBay links while they are signed in. Never on Amazon, TCGplayer or a store, and no extra request. When eBay says yes, add the rule to this
 site's official rules and privacy page in the same release that turns it on.
+
+## 2026-12-22: The home pages open with a price, a store and a day
+
+We counted which pages ChatGPT opens for its users (Vercel's own request counts, 24 hours to 07:00 UTC, 5,217 on this site). The page
+it opened most was `/`, 102 times, then the lists: All sealed in Singapore 52 and the UK 48, the US and Canadian deals pages 53,
+Elite Trainer Box cases 29. The first-line change above had not reached any of them: they opened with how many stores we read, and an
+assistant's index keeps about 200 characters from the heading on.
+
+- **`/`, `/<region>` and page 1 of `/<region>/sealed`** open with "Cheapest Delta Reign Booster Box in US stores on 22 Dec 2026:
+  $149.99 at Black Vault Gaming." (`lib/home-line.ts`, `wantedAnswer`). It is the first of the region's three most wanted in-stock
+  booster boxes (the shelf's own ranking) that a store has, never "the cheapest booster box": that is often a listing filed as the
+  wrong product. The day is the day that price was read. "in US stores", not "in the US": a TCGplayer seller may ask less, and is no
+  store. The owner's "Every price. One look." stays first on a region home. A region where no store has a box (the UAE) keeps its
+  old sentence.
+- **`/` is one page for the world**, so its server HTML says the US line, and `components/home/HomeLine.tsx` moves it to the
+  visitor's region with the product grid, on the same `/api/picks/<region>` request. Two lines are held from 640px up, so nothing
+  moves; a phone does not show the hero's line (since 26 Nov).
+- **`/<region>/deals` and the sale pages** (Boxing Day, the January sales, Lunar New Year) open with the two deals most people want,
+  of two types, each with its price and how far under the store median it is (`topDeals`). Never the widest gap: that is the likeliest
+  wrong listing, the reason `/deals` was left out above. A sale page then says when the sale is; what the day is and how the page
+  ranks moved under its products, so the top is shorter than it was.
+- **Type pages** name the day beside the price instead of at the end of the line.
+- Titles, headings, descriptions and links are unchanged (the core-update freeze ends 25 Dec). `tests/answer-lines.test.ts`. Read
+  about 5 January with the entries above: `ai-reads.json` (TCGEmpire, branch `ai-reads`) counts the opens a day.
+- **Found on the way: at 1280 to 1336px wide every page slid sideways** and the header's cart sat off the screen, since the clean look
+  gave the search 15rem from 1280px up: the row then needs 1337px. The 15rem now starts at 1344px.
