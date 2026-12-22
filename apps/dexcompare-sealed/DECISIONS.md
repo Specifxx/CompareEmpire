@@ -3223,6 +3223,17 @@ email address or a long number. No id, no URL, nothing kept past the tab, no vis
 the Monday report's "What the data says, what we change" list. Never add a step or page class without keeping every key under 100
 (Vercel answers 100 groups a query; `tests/visit-signals.test.ts`).
 
+## 2026-12-22: No "View deal at <store>" button in the quick view; test k1 ended
+
+Bill, 22 Dec, with a screenshot of Dex's Chaos Rising quick view: "we should get rid of the 'view deal at' on all the quickview opens as
+that takes up too much space and diverts away from ebay / tcgplayer price rows. Same for all the other sites mtgcompare included".
+
+- The cheapest-price box is text again: price, store, shipping and the total. The large button and the "Also on TCGplayer / eBay"
+  buttons under it (test k1's "go" and "duo" arms) are deleted, not switched off. The live eBay listings and every price row stay.
+- k1 ended on his decision, not by a rule: on 21 Dec "go" led on buy clicks (53% vs 38% of visits, p about 0.008, not yet a call) and
+  "duo" was flat on paid clicks (16% vs 19%). The reader (RiftCompare `lib/earnings/experiments.ts`) prints it as ended by the owner.
+  Watch buy clicks per quick view in the weekly read. `tests/quickview-no-hero-button.test.ts`.
+
 ## 2026-12-21: The median on the delivered basis under "Price + shipping"
 
 Reddit feedback (owner's reddit-feedback.md, item 3: "show the median alongside the low on the same cost basis"; MTG Compare the same

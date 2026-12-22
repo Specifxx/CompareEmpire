@@ -24,10 +24,6 @@ import { ShareButton } from "./ShareButton";
 import { CompareButton } from "./CompareTwo";
 import { closeQuickViewUrl, onQuickViewHistory, openQuickViewUrl } from "@/lib/quick-view-url";
 import { AbContext, abSeen, abVisit } from "@/lib/ab-client";
-import { track } from "@vercel/analytics";
-import { ebayRetailer, ebayRetailerForHref, ebaySearchUrl, REL_SPONSORED } from "@/lib/affiliate";
-import { xpArm, xpSeen } from "@/lib/xp";
-import { OutboundLink } from "./OutboundLink";
 import { visitStep } from "@/lib/visit-signals";
 
 interface Head {
@@ -322,25 +318,8 @@ function CheapestBox({ got, region }: { got: Data; region: Region }) {
     tcg: tcg && (tcg.open || tcg.stale) && !tcg.search && tcg.comparable !== false ? { cents: tcg.cents, totalCents: null } : null,
     ebay: EBAY_CAN_BE_BEST && bestable && cents != null && item ? { cents, totalCents: ebayDeliveredCents(cents, ebayShipCents(item.ship, item.price.currency)) } : null,
   });
-  // k1 (lib/xp.ts, 18-31 Dec 2026), the A/B/C test of this box: "off" as it was, "go" with a button to the cheapest offer, "duo" with
-  // that button and the two paid alternatives under it. The panel exists only in the browser, so the arm is read at render; the
-  // exposure is a quick view that drew the box.
-  const has = top != null;
-  useEffect(() => {
-    if (has) xpSeen("k1");
-  }, [has, got.slug]);
+  // No buy button here (owner, 2026-12-22; test k1 ended): it took too much space and pulled buyers past the eBay and TCGplayer rows.
   if (!top) return null;
-  const arm = xpArm("k1") ?? "off";
-  const hero = (which: "main" | "tcg" | "ebay") => () => {
-    try {
-      track("qv_hero", { k: `${arm}:${which}` });
-    } catch {
-      /* analytics never gets in the way */
-    }
-  };
-  const main = top === "store" ? store : top === "tcg" ? tcg : null;
-  const q = got.ebay.query.trim();
-  const ebayHref = item ? item.href : q ? ebaySearchUrl(q, region, "listings-best-price") : null;
   const market = REGIONS[region].market;
   const price = top === "ebay" ? money(cents!, market) : top === "tcg" ? tcg!.price : store!.price;
   const name = top === "ebay" ? "eBay" : top === "tcg" ? "TCGplayer" : store!.name;
@@ -365,52 +344,6 @@ function CheapestBox({ got, region }: { got: Data; region: Region }) {
         </p>
       )}
       {top === "tcg" && <p className="mt-0.5 text-xs text-muted">Shipping at checkout</p>}
-      {arm !== "off" && main && (
-        <span className="mt-3 block" onClickCapture={hero("main")} onAuxClickCapture={hero("main")}>
-          <OutboundLink
-            href={main.href}
-            rel={main.rel}
-            retailer={main.retailer}
-            placement="quickview-table"
-            item={{ product: main.product, store: main.key, priceCents: main.cents, position: main.position }}
-            go={main.region ? { region: main.region, store: main.key } : undefined}
-            className="btn-primary flex min-h-12 w-full justify-center px-5 py-3 text-base"
-          >
-            <span className="truncate">View deal at {name}</span> <span aria-hidden="true">↗</span>
-            {top === "tcg" && <span className="sr-only"> (ad)</span>}
-          </OutboundLink>
-        </span>
-      )}
-      {arm === "duo" && main && ((tcg && top !== "tcg") || ebayHref) && (
-        <div className="mt-2 flex flex-wrap items-center gap-2 text-sm" data-ad="quickview-hero">
-          <span className="text-xs text-muted">Also on</span>
-          <span className="ad-pill">Ad</span>
-          {tcg && top !== "tcg" && (
-            <span onClickCapture={hero("tcg")} onAuxClickCapture={hero("tcg")}>
-              <OutboundLink
-                href={tcg.href}
-                rel={tcg.rel}
-                retailer={tcg.retailer}
-                placement="quickview-table"
-                item={{ product: tcg.product, store: tcg.key, priceCents: tcg.cents, position: tcg.position }}
-                go={tcg.region ? { region: tcg.region, store: tcg.key } : undefined}
-                className="btn-soft min-h-10 px-3 py-1.5"
-              >
-                TCGplayer{tcg.search ? "" : <b className="tabular ml-1 font-bold">{tcg.price}</b>} <span aria-hidden="true">↗</span>
-                <span className="sr-only"> (ad)</span>
-              </OutboundLink>
-            </span>
-          )}
-          {ebayHref && (
-            <span onClickCapture={hero("ebay")} onAuxClickCapture={hero("ebay")}>
-              <OutboundLink href={ebayHref} rel={REL_SPONSORED} retailer={item ? ebayRetailerForHref(item.href, region) : ebayRetailer(region)} placement="listings-best-price" className="btn-soft min-h-10 px-3 py-1.5">
-                eBay{item && cents != null ? <b className="tabular ml-1 font-bold">{money(cents, market)}</b> : ""} <span aria-hidden="true">↗</span>
-                <span className="sr-only"> (ad)</span>
-              </OutboundLink>
-            </span>
-          )}
-        </div>
-      )}
     </div>
   );
 }
