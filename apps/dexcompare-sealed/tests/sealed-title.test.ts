@@ -1016,6 +1016,8 @@ test("the French, German and Chinese editions, in titles that name no language",
     "Deck Pokémon Tortank Vmax",
     "POKEMON TIN 30 E ANNIVERSAIRE",
     "Pokémon - Display de 36 boosters ME01 : Méga-Évolution",
+    "Booster Détective Pikachu",
+    "Booster Pokémon Détective Pikachu",
     "First Partner Illustration Collection Series 3 SPA",
     // China's own First Partner boxes: one card, a frame and a Chinese pack, at half the price of the English collection.
     "30th Anniversary First Partners Gift Box Vol.3",
