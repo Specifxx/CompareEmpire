@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { nextClosedShops, pageStockVerdict, policyPostsNothing } from "../src/lib/page-stock-check";
 import { closedHosts } from "../src/lib/closed-shops";
 import { demoteListedShops, demoteShopsThatPostNothing, verifyCheapestPages, type ImportRow, type StoreRead } from "../src/lib/importer";
+import { RateLimitedError } from "../src/lib/scrape-http";
 
 // Real wordings from the Delta Reign Elite Trainer Box pages, 2026-11-09.
 const DYNAMIC = `<main><div><span class="dcc-instore__title">In Store Only</span><span class="dcc-instore__sub">This item is available to buy in person at our store.</span></div><button>Add to cart</button></main>`;
@@ -32,7 +33,7 @@ test("pages that can be bought are believed, and theme script text does not coun
 function read(key: string, rows: [string, number][]): StoreRead {
   const mk = ([url, priceCents]: [string, number]): ImportRow =>
     ({ identity: { groupKey: "me6|etb" } as never, title: "Delta Reign Elite Trainer Box", url, priceCents, inStock: true, imageUrl: null });
-  return { store: { key, name: key, base: `https://${key}.example`, market: "US", platform: "shopify" } as never, ok: true, error: null, rows: rows.map(mk), products: rows.length, rediscovered: false, ms: 0 };
+  return { store: { key, name: key, base: `https://${key}.example`, market: "US", country: "US", platform: "shopify" } as never, ok: true, error: null, rows: rows.map(mk), products: rows.length, rediscovered: false, ms: 0 };
 }
 
 test("a failing row is written as sold out, the next cheapest is opened, a closed shop loses every row", async () => {
@@ -48,7 +49,7 @@ test("a failing row is written as sold out, the next cheapest is opened, a close
     "https://fine.example/products/a": FINE[0],
     "https://down.example/products/a": null, // unreadable: believed
   };
-  const out = await verifyCheapestPages(reads, async (u) => pages[u] ?? null, 60_000);
+  const out = await verifyCheapestPages(reads, async (u) => pages[u.replace("?country=US", "")] ?? null, 60_000);
   assert.deepEqual(reads.map((r) => r.rows.map((x) => x.inStock)), [[false], [false, false], [true], [true]]);
   assert.deepEqual(out.closedShops, ["closed"]);
   assert.equal(out.demoted.length, 2);
@@ -113,6 +114,101 @@ test("a shop that posts is believed, whatever else it says about pickup and ship
     "This item cannot be shipped to Alaska or Hawaii.",
   ])
     assert.deepEqual(pageStockVerdict(`<header>${h}</header><main><button>Add to cart</button></main>`), { ok: true }, h);
+});
+
+// The listing's own page with its title and its order form; `said` stands below them, `above` before the page's own part.
+const ITEM = "https://shop.example/products/delta-reign-booster-box?variant=11";
+const ORDER = '<button type="submit" name="add">Add to cart</button>';
+const itemPage = (said: string, above = "", order = ORDER) =>
+  `<html class="no-js"><body>${above}<main><h1>Delta Reign Booster Box</h1><form action="/cart/add"><input type="hidden" name="id" value="11">${order}</form>${said}</main></body></html>`;
+
+// Each stood on the page of a box the shop posts, read on 2026-12-22, and had the box written as sold out.
+test("words that are not about the item, or that the shop hides, do not refuse it", () => {
+  for (const [who, html] of [
+    ["Gameology, on every page", itemPage('<div class="delivery-pickup-tab__content-bottom inStockPickupOnly hidden"><p>CLICK &amp; COLLECT / BUY IN STORE ONLY</p><p>Currently, this item is only available for Click &amp; Collect or Buy In Store.</p></div>')],
+    ["Goblin Games, a menu", itemPage("", '<nav><ul><li><a href="/collections/spray">Citadel Colour - Spray Primer (In Store Only)</a></li></ul></nav>')],
+    ["Mana Market, a product shown in the menu", itemPage("", '<header><a href="/products/magic-reality-fracture-play-booster-box-preorder" class="mega-menu-featured-product"><div class="instore-only-notice instore-only-notice--overlay" role="alert"><strong class="instore-only-notice__title">In-Store Pickup Only</strong></div></a></header>')],
+    ["Gamelandia, a banner", itemPage("", '<div class="announcement-bar__message"><a class="announce-btn" href="/collections/30th">Pokemon 30th UPCs Are Here! AVAILABLE IN-STORE ONLY</a></div>')],
+    ["Nova Games, another product", itemPage('<div class="grid__item"><div class="grid-view-item"><a href="/collections/best-selling-collection/products/origins-booster-pack"><p>Origins - Booster Pack +++IN-STORE ONLY - LIMIT THREE+++</p></a></div></div>')],
+    ["1 Collectibles, another product", itemPage('<div class="product-item"><a href="/products/weiss-schwarz-vol-3-booster-box">Re:ZERO Vol.3 Booster Box</a><a class="btn-instore" href="/products/weiss-schwarz-vol-3-booster-box">In-store only · See outlets</a></div>')],
+    ["The Hall of Heroes, another product", itemPage('<div class="productitem"><a href="/products/combat-patrol">Combat Patrol</a><span class="productitem__badge productitem__badge--in-store-only">Available In Store Only*</span></div>')],
+    ["Gootzy Gaming, a rule about other items", itemPage('<p>I acknowledge that in-store only items cannot be shipped and any online orders for these items will not be refunded.</p><p>Products labeled "In-Store Only" will not be shipped in any circumstance.</p>')],
+    ["Total Cards, a closed dialog", itemPage('<div class="modal fade" id="invite"><p>This release is by invitation only.</p></div>')],
+    ["From the Deep Games, a wish list named after the box's first address", itemPage('<div class="default-wishbutton-delta-reign-booster-box-in-store-only"></div>')],
+    ["Spell Roo, what is in the kit", itemPage("<p>The Prerelease Kit is everything you need to play in a Prerelease sealed event and get an early look at the set.</p>")],
+  ])
+    assert.deepEqual(pageStockVerdict(html, ITEM, "US"), { ok: true }, who);
+});
+
+test("the same words about the item itself refuse it", () => {
+  for (const [who, html] of [
+    ["Cardfather TCG", itemPage("<p>IN STORE ONLY While Supplies Last</p>")],
+    ["Eclipse Cards and Hobby", itemPage("<p>Purchase in-store only</p>", "", "")],
+    ["Impact Gaming Center", itemPage("<p>In-Store Purchase Only</p>")],
+    ["Spell Roo", itemPage('<div class="pickup-modal"><p>In store only · Eastwood</p><p>Pickup only. This item is at our Eastwood store.</p></div>')],
+    ["Guelph Dragon", itemPage("", "", '<button type="button" disabled>In-store only</button>')],
+    ["Trove of Collectibles", itemPage("", "", '<button type="submit" disabled>Requires 10 promotional points each</button>')],
+    ["Kollect Korner", "<main><p>This content is protected. Please log in with your customer account to continue.</p></main>"],
+    ["Geekery", itemPage("<p>Availability by location</p><p>Warehouse - Shipping Only</p><p>Out of stock</p><p>Flagstaff - In Store Pickup Only</p><p>In stock</p>")],
+  ]) {
+    const v = pageStockVerdict(html, ITEM, "US");
+    assert.equal(v.ok === false && !v.shopWide, true, who);
+  }
+});
+
+test("Gator's Card Den sells no sealed Pokémon online, and its other games are not our business", () => {
+  const v = pageStockVerdict(itemPage("", "<div class=\"announcement-bar\">Pokemon sealed products are currently only available for purchase in-store.</div>"), ITEM, "US");
+  assert.deepEqual(v, { ok: false, reason: "in store only", shopWide: false });
+});
+
+test("an item sold out on its own page is not a price anyone can pay", () => {
+  const soldOut = '<button type="submit" name="add" disabled>Sold out</button>';
+  const country = (iso: string) => `<script>Shopify.country = "${iso}";</script>`;
+  assert.deepEqual(pageStockVerdict(itemPage("", country("US"), soldOut), ITEM, "US"), { ok: false, reason: "sold out on its own page", shopWide: false });
+  // The Side Deck, asked from the United States: "Sold out" for everything it posts in Canada.
+  assert.deepEqual(pageStockVerdict(itemPage("", country("US"), soldOut), ITEM, "CA"), { ok: true });
+  for (const [who, html, ok] of [
+    ["Zuka Cards", itemPage("", "", '<button type="submit" disabled>Esgotado</button>'), false],
+    ["Gameology, sold out", itemPage("", "", '<button type="submit">Out of Stock - Notify Me</button>'), false],
+    ["Versus Gamecenter, no order form at all", "<main><h1>Mega Lucario EX Figure Collection</h1><p>Este produto encontra-se Temporariamente Esgotado</p></main>", false],
+    ["Konoba Cards, WooCommerce", '<script type="application/ld+json">{"offers":{"availability":"https://schema.org/OutOfStock"}}</script><main><h1>Lost Abyss</h1></main>', false],
+    ["1 Collectibles, every state in one button", itemPage("", "", '<button type="submit"><span>Add To Cart</span><span>Added</span><span>Sold Out</span><span>Pre-Order</span></button>'), true],
+    ["Hobbyco, not yet ready", itemPage("", "", '<button type="submit" disabled>Add to Cart</button>'), true],
+    ["another box is sold out", itemPage('<div><a href="/products/other-box">Other box</a><form action="/cart/add"><button type="submit" disabled>Sold out</button></form></div>'), true],
+    ["another option is sold out", itemPage(`<form action="/cart/add"><input type="hidden" name="id" value="12"><button type="submit" disabled>Sold out</button></form>`), true],
+    ["Hoard It All, a theme that prints both", itemPage("<p>&#xE5CA; In Stock &#xE14B; SOLD OUT</p>", "", '<button type="submit"></button>'), true],
+  ] as [string, string, boolean][])
+    assert.equal(pageStockVerdict(html, ITEM, "").ok, ok, who);
+});
+
+test("each shop is asked as a shopper of its own country, the cheapest of every product first, and no more after a 429", async () => {
+  const row = (groupKey: string, url: string, priceCents: number): ImportRow => ({ identity: { groupKey } as never, title: groupKey, url, priceCents, inStock: true, imageUrl: null });
+  const shop = (key: string, market: string, country: string, platform: string, rows: ImportRow[]): StoreRead =>
+    ({ store: { key, name: key, base: `https://${key}.example`, market, country, platform } as never, ok: true, error: null, rows, products: rows.length, rediscovered: false, ms: 0 });
+  const reads = [
+    shop("dear", "EU", "PL", "shopify", [row("box", "https://dear.example/products/box?variant=1", 200), row("etb", "https://dear.example/products/etb", 90)]),
+    shop("woo", "EU", "FR", "woocommerce", [row("box", "https://woo.example/produit/box/", 100)]),
+    shop("busy", "EU", "DE", "shopify", [row("box", "https://busy.example/products/box", 300), row("etb", "https://busy.example/products/etb", 50), row("tin", "https://busy.example/products/tin", 10)]),
+  ];
+  const asked: string[] = [];
+  const out = await verifyCheapestPages(
+    reads,
+    async (u) => {
+      asked.push(u);
+      if (u.includes("busy.example")) throw new RateLimitedError("busy.example");
+      return FINE[0];
+    },
+    60_000,
+  );
+  assert.deepEqual(asked.slice(0, 2).sort(), ["https://busy.example/products/etb?country=DE", "https://woo.example/produit/box/"]);
+  assert.deepEqual(asked.slice(2).sort(), ["https://dear.example/products/box?variant=1&country=DE", "https://dear.example/products/etb?country=DE"]);
+  assert.equal(out.checked, 4);
+  assert.equal(reads.every((r) => r.rows.every((x) => x.inStock)), true);
+
+  // Poké Stadium Cards answers its feed and refuses every page: three are asked for, not all forty.
+  const refuses = shop("refuses", "US", "US", "shopify", ["a", "b", "c", "d", "e"].map((k) => row(k, `https://refuses.example/products/${k}`, 100)));
+  assert.equal((await verifyCheapestPages([refuses], async () => null, 60_000)).checked, 3);
+  assert.equal(refuses.rows.every((x) => x.inStock), true);
 });
 
 const policy = (text: string) => `<nav>Home Pokémon Contact</nav><h1>Shipping policy</h1><div class="rte"><p>${text}</p></div>`;

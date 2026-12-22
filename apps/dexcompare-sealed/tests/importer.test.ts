@@ -658,10 +658,12 @@ test("an in-stock all-nines placeholder price is written as sold out; a real ask
     readOf("e", [{ title: "Pitch Black Booster Box", cents: 99999, inStock: false }]), // already sold out: untouched
     readOf("alone", [{ title: "Surging Sparks Booster Box", cents: 99999 }]), // no market to judge $999.99 by: kept
     readOf("big", [{ title: "Surging Sparks Booster Box", cents: 999999 }]), // US$9,999.99 no sealed product asks: demoted
+    readOf("round", [{ title: "Stellar Crown Booster Box", cents: 999900 }]), // the same written $9,999.00: demoted
   ];
-  assert.equal(demotePlaceholderPrices(reads), 3);
+  assert.equal(demotePlaceholderPrices(reads), 4);
   assert.ok(reads[3].rows.every((r) => !r.inStock), "its rows stay, as sold out");
   assert.ok(reads[5].rows[0].inStock);
   assert.ok(!reads[6].rows[0].inStock);
+  assert.ok(!reads[7].rows[0].inStock);
   assert.ok(reads[0].rows.every((r) => r.inStock));
 });
