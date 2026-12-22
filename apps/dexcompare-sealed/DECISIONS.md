@@ -3344,3 +3344,18 @@ not proof.
 - A thin page (`productNoindex`: under three listings) is still `noindex` for every engine, in every region.
 - Not changed: the sitemap, hreflang, titles, Google's rule, the guide and tool pages, and what people see.
 - To undo it, pass plain `noindex` in `p/[slug]/page.tsx`. `tests/index-tiers.test.ts`.
+
+## 2026-12-22: The first line under a heading is the answer
+
+Free ChatGPT answers from its own index, which keeps a page's address, its whole title and about 200 characters from the heading on,
+and opens no page at all in most of those answers (RESONEO and Peec's studies, December 2026). On our pre-order, set, restock,
+collection and price-move pages those 200 characters were chatter or chips ("every store is picking its own opening price"). ChatGPT
+opened 593 set pages, 161 back-in-stock pages, 102 pre-order pages and 97 collection pages here in one day.
+
+- `lib/answer-lines.ts` writes the sentence, `components/AnswerLine.tsx` draws it straight after the h1: what is cheapest, the price,
+  the store or how many stores have it, the day, then "DexCompare checked 295 US stores". Our name is in it because these pages' titles
+  do not carry it, and an answer can only credit a name it was given. The product and type pages' own lines now name the site too.
+- Every number is one the page already shows. TCGplayer is "on TCGplayer", never a store; eBay and Amazon are never in it; a page with
+  nothing open says so. What stood there before was cut or moved under it, so no page got longer to read.
+- Not changed: titles, headings and links (the core-update freeze ends 25 Dec). Not done: a "biggest deal" line on `/deals`, which
+  would put the likeliest wrong listing first. `tests/answer-lines.test.ts`. Read with the entry above, about 5 January.
