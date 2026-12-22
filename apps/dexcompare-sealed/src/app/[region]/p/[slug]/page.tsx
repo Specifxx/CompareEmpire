@@ -113,12 +113,11 @@ const getRelated = cache((market: Market, setCode: string, slug: string) => rela
 async function load(slug: string, r: RegionInfo) {
   const p = await getPage(slug, r.market);
   if (!p) {
-    // Its listings moved to another product's page (lib/focus.ts mergedInto): there, when that page is listed in this region.
+    // Its page joined another product's (lib/focus.ts mergedPages): that one, for good, or its set's while nothing here lists it.
     const merged = mergedTarget(slug);
-    if (merged) {
-      const q = await getPage(merged, r.market);
-      if (q && (q.stats.some((s) => s.market === r.market) || q.offers.length)) permanentRedirect(`/${r.region}/p/${merged}`);
-    }
+    const q = merged ? await getPage(merged, r.market) : null;
+    if (q && (q.stats.some((s) => s.market === r.market) || q.offers.length)) permanentRedirect(`/${r.region}/p/${merged}`);
+    if (q) redirect(nearestPage(r.region, q, await pagesHere(r.market)));
     // Culled by the low-traction rule (lib/focus.ts): its type page lists what is left.
     const to = culledTarget(slug, r.region);
     if (to) permanentRedirect(to);

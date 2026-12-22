@@ -79,34 +79,63 @@ export function focusCatalog(products: readonly FocusProduct[], offers: readonly
   return { keep, culled };
 }
 
+/** A product's page: as the database has it now, or as the last snapshot listed it. */
+export interface ProductPage {
+  id: string;
+  slug: string;
+  groupKey: string;
+  name: string;
+}
+/** Where an ended page's address goes: the product it is now, and the product id it had, when the last snapshot knew it. */
+export interface MovedPage {
+  to: string;
+  id?: string;
+}
+
 /**
- * Culled products that are now another listed product's page, product slug → that product's slug (2026-11-26). When the title
- * rules learn a store's noise ("30th Celebration Mini Tin [Zapdos] [30C]") or a store's listing joins TCGplayer's key
- * (importer.ts foldSetTwins), the old page loses its listings and is culled; its URL then goes to the page those listings went
- * to, not to the type page. Only a product with no offer left at all, and only one of two ways: its own name now identifies to a
- * listed product's key, or it is the set-named twin of a listed set-less product that TCGplayer files under that very set
- * (`twins`: the importer's last tcgSetTwins map, tcg-twins.ts). Pure.
+ * Product addresses that are another product's page now, old slug → that product. When the title rules learn that two names are one
+ * product (sealed-title.ts, product-lines.ts), or a store's listing joins TCGplayer's key (importer.ts foldSetTwins), one page gets
+ * every listing and the import deletes the other. What the other one was is then only in the snapshot this export replaces: the
+ * pages it listed, by key and name, and the ones it left out, by the words of their address, which are read as nearest-page.ts
+ * reads an address it does not know.
+ *
+ * A page that ended goes to the product that has its key or its name's, else to the set-less product that TCGplayer files under its set
+ * (`twins`: the importer's last tcgSetTwins map, tcg-twins.ts). One that names no product of ours is left out: a store may list it again
+ * tomorrow, and nearest-page.ts finds it a place until then. An address once moved stays moved, and follows when its product joins
+ * yet another. Pure.
  */
-export function mergedInto(
-  products: readonly { id: string; slug: string; groupKey: string; name: string }[],
-  offers: readonly { productId: string }[],
-  keep: ReadonlySet<string>,
+export function mergedPages(
+  products: readonly ProductPage[],
   twins: ReadonlyMap<string, { set: string }>,
-): Record<string, string> {
-  const byKey = new Map<string, { id: string; slug: string }>();
-  for (const p of products) if (keep.has(p.id)) byKey.set(p.groupKey, p);
-  const offered = new Set(offers.map((o) => o.productId));
-  const out: Record<string, string> = {};
-  for (const p of products) {
-    if (keep.has(p.id) || offered.has(p.id)) continue;
-    const id = identifyAny(p.name, { strict: false });
-    let to = isIdentity(id) && id.groupKey !== p.groupKey ? byKey.get(id.groupKey) : undefined;
-    if (!to) {
-      const [type, set, sig] = p.groupKey.split("|");
-      const twin = `${type}|-|${sig}`;
-      if (set && set !== "-" && sig && twins.get(twin)?.set === set) to = byKey.get(twin);
-    }
-    if (to && to.id !== p.id) out[p.slug] = to.slug;
+  last: { products: readonly ProductPage[]; culled: Readonly<Record<string, string>> },
+): Map<string, MovedPage> {
+  const byKey = new Map(products.map((p) => [p.groupKey, p.slug]));
+  const here = new Set(products.map((p) => p.slug));
+  const twinOf = (key: string): string => {
+    const [type, set, sig] = key.split("|");
+    const twin = `${type}|-|${sig}`;
+    return set && set !== "-" && sig && twins.get(twin)?.set === set ? twin : "";
+  };
+  const place = (name: string, own = ""): string | undefined => {
+    const id = identifyAny(name, { strict: false });
+    const named = isIdentity(id) ? id.groupKey : "";
+    return byKey.get(own) ?? byKey.get(named) ?? byKey.get(twinOf(own)) ?? byKey.get(twinOf(named));
+  };
+  const out = new Map<string, MovedPage>();
+  for (const p of last.products) {
+    const to = here.has(p.slug) ? undefined : place(p.name, p.groupKey);
+    if (to) out.set(p.slug, { to, id: p.id });
+  }
+  const gone = Object.entries(last.culled).filter(([slug]) => !here.has(slug));
+  for (const [slug, v] of gone) {
+    const to = v.startsWith("p:") ? undefined : place(slug.replace(/-/g, " "));
+    if (to) out.set(slug, { to });
+  }
+  // Last, so that a page an earlier one moved to can itself have moved above.
+  for (const [slug, v] of gone) {
+    if (!v.startsWith("p:")) continue;
+    const [, to, id] = v.split(":");
+    out.set(slug, { to: here.has(to) ? to : (out.get(to)?.to ?? to), ...(id ? { id } : {}) });
   }
   return out;
 }

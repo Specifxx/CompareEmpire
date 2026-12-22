@@ -330,20 +330,17 @@ test("the Mega Y marker: only a Charizard or Mewtwo title that names no X", () =
   assert.equal(key("Cyrus y Klara Premium Tournament Collection"), key("Klara & Cyrus Premium Tournament Collection"));
 });
 
-test("an 'assorted' ex Box naming no Pokémon, or an assorted Mega Charizard X/Y product, is none of the line's products", () => {
-  // Beaches TCG (2026-10-19) and the listings the same rule caught elsewhere.
-  for (const t of [
-    "Pokemon 30th anniversary ex box assorted",
-    "Pokémon TCG: Mega Evolution - Ascended Heroes Mega Ex Box (Assorted)",
-    "Mega Charizard Tin - Assorted",
-    "Pokémon TCG: Mega Charizard ex Tin (X & Y Assorted)",
-  ]) {
-    assert.equal(key(t), "REJECT:vague", t);
-  }
+test("an 'assorted' ex Box naming no Pokémon, or an assorted Mega Charizard X/Y product, is whichever the shop sends: a page of its own", () => {
+  // Beaches TCG (2026-10-19) and the listings the same rule caught elsewhere. Refused until 22 December 2026, when the listings that
+  // name none got a page together, as the "either" blisters have.
+  assert.equal(key("Pokemon 30th anniversary ex box assorted"), "collection|cel30|ex");
+  assert.equal(key("Pokémon TCG: Mega Evolution - Ascended Heroes Mega Ex Box (Assorted)"), "collection|me2pt5|ex-mega");
+  assert.equal(key("Mega Charizard Tin - Assorted"), "tin|-|charizard-ex-mega");
+  assert.equal(key("Pokémon TCG: Mega Charizard ex Tin (X & Y Assorted)"), "tin|-|charizard-ex-mega");
   // Each box or tin of the line is its own product.
   assert.equal(key("Pokemon TCG 30th Celebration Greninja ex Box"), "collection|cel30|ex-greninja");
-  assert.equal(key("Mega Charizard Tin (Mega Charizard Y)"), "tin|-|charizard-mega-y");
-  // A set's assorted mini tins and tech sticker collections still file as the set's product, as the "either" blisters do.
+  assert.equal(key("Mega Charizard Tin (Mega Charizard Y)"), "tin|-|charizard-ex-mega-y");
+  // A set's assorted mini tins and tech sticker collections file as the set's product too.
   assert.equal(key("Pokémon TCG: 30th Celebration Mini Tin (Assorted)"), "tin|cel30|mini");
   assert.equal(key("Pokémon TCG: 30th Celebration Tech Sticker Collection (Assorted)"), "collection|cel30|sticker-tech");
 });
@@ -359,7 +356,7 @@ test("a title naming a Pokémon but no product is refused, never a page of its o
   assert.equal(key("EX Tin [Kyurem]"), "tin|-|ex-kyurem");
   assert.equal(key("Pokemon Mega Moonlit Tin - Mega Gengar ex"), "tin|-|ex-gengar-mega-moonlit");
   assert.equal(key("Mega Gengar ex Tin"), "tin|-|ex-gengar-mega");
-  assert.equal(key("Pokémon TCG: Mega Charizard Tin"), "tin|-|charizard-mega");
+  assert.equal(key("Pokémon TCG: Mega Charizard Tin"), "tin|-|charizard-ex-mega"); // its Mega is a Pokémon ex, said or not
 });
 
 test("pack counts in either word order: 'Blister Pack - Single Booster', 'Two-Booster Blister'", () => {
@@ -969,4 +966,189 @@ test("the 30th Celebration in the words of other shops, and sleeves in Spanish (
   assert.equal(key("ETB Celebraciones 30 Aniversario | Élite Celebrations 30th"), "cel30|etb");
   assert.equal(key("POKEMON CELEBRATIONS 30TH BOOSTER BUNDLE (1 PER CUSTOMER)"), "cel30|booster-bundle");
   assert.equal(key("Pokemon Fundas Elite Trainer Box Mega Evolution"), "REJECT:accessory");
+});
+
+// ── One product, one page: the words of 77,920 listings (22 December 2026) ─────────────────────
+
+/** Every title is that product, or refused for that reason. */
+function all(expected: string, titles: readonly string[]) {
+  for (const t of titles) assert.equal(key(t), expected, t);
+}
+
+test("a damaged box is not the product, in any of the shops' languages", () => {
+  all("REJECT:not-sealed", [
+    "Jirachi V Box (Cosmetic Damage)",
+    "Pokémon Mimikyu ex Box (schade)",
+    "[DAÑADA] ETB Perfect Order - Inglés",
+    "Hop’s Zacian ex Box (Embalagem danificada)",
+    "Pokémon Fusion Strike Display (ENG) (B-Ware)",
+    "Fusion Strike Booster Box (with transit damage)",
+    "(BOX DMG) Premium Collection (Eevee Evolutions)",
+    "Pokemon Mega Evolution Booster Box (Damage seal)",
+    "Pokemon Premium Powers Collection Hidden Fates - SUNBLEACHED",
+    "30th Celebration Elite Trainer Box - Minor Defect | Pokemon TCG",
+  ]);
+  // Single cards filed among the sealed products, by the name of what they came in.
+  all("REJECT:not-sealed", ["Pikachu - 30th Classic Collection #14 - Pokémon Single", "Kyogre (Cracked Ice Holo) - Deck Exclusives #53 - Pokémon Single"]);
+  assert.equal(key("Pokemon Single Strike Urshifu VMAX Premium Collection"), "collection|-|strike-urshifu-vmax"); // no single card
+});
+
+test("the French, German and Chinese editions, in titles that name no language", () => {
+  all("REJECT:foreign", [
+    "Ultra-Premium Dracaufeu",
+    "Pokémon 30 Jahre Tin Tag",
+    "Deck Pokémon Tortank Vmax",
+    "POKEMON TIN 30 E ANNIVERSAIRE",
+    "Pokémon - Display de 36 boosters ME01 : Méga-Évolution",
+    "First Partner Illustration Collection Series 3 SPA",
+    // China's own First Partner boxes: one card, a frame and a Chinese pack, at half the price of the English collection.
+    "30th Anniversary First Partners Gift Box Vol.3",
+    "30th Anniversary First Partner Vol. 3 Box",
+    "First Partner Gift Box - Squirtle",
+  ]);
+  all("collection|-|first-illustration-partner-series3", ["First Partner Illustration Collection Volume 3"]);
+  assert.equal(key("Phoenix Shield - Protection acrylique display Mini Tin Pokémon : 10 Mini Tin Box"), "REJECT:accessory");
+  // Riftbound's decks, on a shop's Pokémon shelf.
+  all("REJECT:not-pokemon", ["Radiance Showdown Decks Evelynn vs Seraphine", "Vendetta Showdown Decks Zed vs Shen"]);
+});
+
+test("several tins, blisters or boxes in one listing are not one, however they are counted", () => {
+  all("REJECT:multiple", [
+    "Mega Forces Tin (3-Count)",
+    "Pokemon GO Tin Set of Three",
+    "Pokemon Tag Team Tin Bundle",
+    "Paldean Fates EX Tin 3-Pack",
+    "Pokéball & Greatball Tin Set",
+    "Pokémon GO Gift Tin: Set van 3",
+    "Pokémon TCG: Mega Moonlit Tin Set",
+    "Mega Forces Tin (Assorted 3-Pack)",
+    "Pokemon Team Rocket Tin (1 of each)",
+    "Pokemon Paldean Fates - 3 Tin Bundle",
+    "Paradox Rift Three Pack Blister Set of Two",
+    "Paldean Fates Tech Sticker Collection Set of Three",
+    "Mega Charizard ex X and Y Tin (1 each) - Pokemon TCG",
+    "Pokémon - Lot de 2 Decks Combat Rivalité : Rosemary et Pierre",
+    "Pokemon TCG Mega Evolution Delta Reign (ME06) Checklane Blister (16Ct)",
+    "Pok 30th Ann. 10 ETB SEALED MAX 1 PER KLANT",
+  ]);
+  // A shop's limit is not a count, and ten in a case are the case.
+  assert.equal(key("*limit 1 of each* Mega Forces Tin"), "tin|-|forces-mega");
+  assert.equal(key("Pokemon Stellar Crown Elite Trainer Box ENG - CASE 10 ETB"), "sv7|etb-case");
+});
+
+test("a title that says what kind of thing it is but not which is none of them", () => {
+  all("REJECT:vague", [
+    "Pitch Black Coin Blister",
+    "Destined Rivals Coin Blister [Eevee]",
+    "Pokemon TCG: Mega Evolution - Blister & Coin - Chaos Rising",
+    "POKEMON TCG - NOVIEMBRE FIGURE BOX",
+    "POKEMON STACKING TINS (ART AT RANDOM)",
+    "Holiday Calendar - Miscellaneous Cards & Products",
+    "Pokémon ME02 Phantasmal Flames Blister Pack - Random Art",
+    // Three Chinese packs and two coins.
+    "Pokemon TCG: 30th Anniversary Coin Collection",
+  ]);
+});
+
+test("Mega Pokémon's tins, decks and collections: X, Y, or whichever comes", () => {
+  all("tin|-|charizard-ex-mega", ["Mega Charizard Tin", "Pokémon TCG: Mega Charizard Tin (X or Y)"]);
+  assert.equal(key("Mega Charizard X TIN"), "tin|-|charizard-ex-mega-x");
+  assert.equal(key("Mega Charizard Y TIN"), "tin|-|charizard-ex-mega-y");
+  assert.equal(key("Mega Gengar Battle Deck"), "deck|-|battle-ex-gengar-mega");
+  assert.equal(key("Mega Gengar Stacking Tin"), "tin|-|ex-gengar-mega-stacking");
+  assert.equal(key("Mega Rayquaza Collection"), "collection|-|ex-mega-rayquaza");
+  assert.equal(key("Mega Charizard X Collection"), "collection|-|charizard-mega-x");
+  // The series is called Mega Evolution, and shops shorten it.
+  assert.equal(key("Mega: Phantasmal Flames - 3-Pack Blister"), "blister|me2|");
+  assert.equal(key("[English] Pokemon Mega Delta Reign Checklane Blister"), "blister|me6|checklane");
+  assert.equal(key("POKEMON MEGA ASCENDED HEROES MINI TINS (LIMIT 1 PER PERSON)"), "tin|me2pt5|mini");
+});
+
+test("a deck sold with its rival is not the deck alone", () => {
+  assert.equal(key("V Battle Deck Bundle [Deoxys V / Zeraora V]"), "deck|-|battle-deoxys-v-vs-zeraora");
+  assert.equal(key("Pokemon - Vivid Voltage - Theme Deck Bundle"), "deck|swsh4|theme-vs");
+});
+
+test("pack counts: 1bs, 3er, Blister de 3, Three Booster, and the retailers' own packs of mini tins", () => {
+  assert.equal(key("ME 06 - Delta Reign - blister 1bs"), "blister|me6|1pack");
+  assert.equal(key("Pokemon Twilight Masquerade 3er Blister"), "blister|sv6|");
+  assert.equal(key("Blister de 3 Chaos Rising | Inglés | POKÉMON"), "blister|me4|");
+  assert.equal(key("Pokémon TCG: Paldea Evolved Three Booster Blister [ONE BLISTER AT RANDOM]"), "blister|sv2|");
+  assert.equal(key("5-Pack Kanto Power Mini Tins"), "tin|-|5pack-kanto-mini-power");
+  assert.equal(key("151 Mini Tin 5-pack (Meowth)"), "tin|sv3pt5|5pack-meowth-mini");
+  assert.equal(key("Obsidian Flames: Paldean Wooper 1-Pack Blister"), "blister|sv3|1pack-wooper");
+  assert.equal(key("Pokémon TCG: Scarlet & Violet—151 2-Pack Blister [Oddish, Gloom & Vileplume]"), "blister|sv3pt5|2pack-vileplume");
+});
+
+test("what a shop adds to a product's name says nothing of which product it is", () => {
+  for (const [title, product] of [
+    ["2025 Trainers Toolkit", "collection|-|2025-toolkit-trainer"],
+    ["Pokémon deck crafters collection", "collection|-|crafter"],
+    ["Pokemon 151: Mini Tin (Random Art)", "tin|sv3pt5|mini"],
+    ["Pokemon SV Prismatic Evolutions Mini Tin - Espeon (No Sealed Displays)", "tin|sv8pt5|espeon-mini"],
+    ["[ENGLISH] Prismatic Evolutions: Mini Tin - RANDOMIZED", "tin|sv8pt5|mini"],
+    ["Pokemon: Paldean Fates Charizard ex Tin (Vertical)", "tin|sv4pt5|charizard-ex"],
+    ["Pokémon Astral Radiance 3 Pack Blister - Eevee LIM 6", "blister|swsh10|eevee"],
+    ["Pokemon Team Rocket's Tin - Nidoking      No Limit", "tin|-|nidoking-rocket-team"],
+    ["Pokemon TCG: Ascended Heroes Collection - Erika (Packaging Type Varies)", "collection|me2pt5|erika"],
+    ["S/V 8.5 Prismatic Evolutions Poster Collection", "collection|sv8pt5|poster"],
+    ["White Flare Binder Collection - SV: White Flare (RSV10.5)", "collection|rsv10pt5|binder"],
+    ["Pokémon M2.5 Ascended Heroes Poster Collection", "collection|me2pt5|poster"],
+    ["SS10 Astral Radiance Checklane Blister", "blister|swsh10|checklane"],
+    ["Pokemon - MEG04 Chaos Rising - 3er Blister Charmeleon [EN]", "blister|me4|charmeleon"],
+    ["Mega Forces Tin [Mega Darkrai ex] Dec 4th", "tin|-|darkrai-ex-forces-mega"],
+    ["POKEMON ex LEAGUE BATTLE DK MEGA GRENINJA ex", "deck|-|battle-ex-greninja-league-mega"],
+    ["Greninja League Battle Deck", "deck|-|battle-ex-greninja-league-mega"],
+    ["Pokemon TCG – Prismatic Evolutions Super-Premium Collection Shrinked", "collection|sv8pt5|super"],
+    ["D25 Pokémon Pokéball Tin", "tin|-|pokeball"],
+    ["Pokemon Single Strike Urshifu V Collection Box (Pack Lineup May Differ)", "collection|-|strike-urshifu-v"],
+    // A keyboard's accents, lost on the way to the shop's page.
+    ["POK?MON TCG Pok mon GO Mini Tin", "tin|pgo|mini"],
+  ])
+    assert.equal(key(title), product, title);
+});
+
+test("products sold under a name that sounds like another's", () => {
+  // "Eevee Evolutions" is a line of its own, not the set XY Evolutions.
+  assert.equal(key("Eevee Evolutions Tin [Jolteon V]"), "tin|-|eevee-evolution-jolteon-v");
+  assert.equal(key("Eevee Evolutions Premium Collection"), "collection|-|eevee-evolution");
+  // A chest and a deck holder are collections, whatever the shop's shelf says.
+  assert.equal(key("Pokemon TCG - Fall 2025 Collector Tin Chest"), "collection|-|2025-chest-collector-fall");
+  assert.equal(key("Paldea Adventure Chest - Miscellaneous Cards & Products"), "collection|-|adventure-chest-paldea");
+  assert.equal(key("Pokemon TCG: Pokemon GO Premier Deck Holder"), "collection|pgo|holder-premier");
+  assert.equal(key("Knockout Tin (Snorlax)"), "tin|-|knock-out-snorlax");
+  // Tins sold again years later, with other packs in them.
+  assert.equal(key("Poké Ball Tin 2024 Reprint"), "tin|-|2024-pokeball");
+  assert.equal(key("EX Power Trio Tin (Venusaur EX) 2016 Reprint"), "tin|-|ex-power-reprint2016-trio-venusaur");
+});
+
+test("the 30th Celebration under the anniversary's name, which many shops use alone", () => {
+  // Elite Trainer Boxes and Booster Bundles of a set nobody named were refused, so these shops were missing from their pages.
+  all("cel30|etb", ["Pokemon TCG: 30th Anniversary - Elite Trainer Box", "POKEMON TCG 30th Elite Trainer Box Inglés"]);
+  assert.equal(key("Celebraciones 30th Booster Bundle - INGLÉS"), "cel30|booster-bundle");
+  assert.equal(key("Celebraciones 30th Booster Bundle - ESPAÑOL"), "REJECT:foreign");
+  assert.equal(key("Pokemon TCG: 30th Anniversary - Booster Pack Korean"), "REJECT:foreign");
+  all("tin|cel30|mini", ["Pokemon: 30th Anniversary - MiniTin", "Pokémon 30th – Minitin (Portada al azar) – 🇬🇧"]);
+  assert.equal(key("Pok 30th Ann. Greninja EX Tin MAX 1 PER KLANT"), "tin|cel30|ex-greninja");
+  assert.equal(key("Pok 30th Ann. Battle Deck Victini MAX 2 PER KLANT"), "deck|cel30|battle-espeon-ex");
+  assert.equal(key("Pokemon TCG 30th Greninja Celebration EX Box - Pokemon"), "collection|cel30|ex-greninja");
+  assert.equal(key("Pokémon 30 Jahre Ditto Premium Collection (EN)"), "collection|cel30|ditto");
+  // The line's only three-pack blisters are its Tech Sticker Collections.
+  assert.equal(key("Pokemon - 30th Anniversary - 3 Pack Blister - Randomly Selected Type"), "collection|cel30|sticker-tech");
+});
+
+test("…but a date is no anniversary, and the year's other products belong to no set", () => {
+  assert.equal(detectSet("Pokemon - Unova Heavy Hitters Premium Collection (Wave 2) (Estimated Release Date December 30th)"), null);
+  assert.equal(key("Pokemon - Unova Heavy Hitters Premium Collection (Wave 2) (Estimated Release Date December 30th)"), "collection|-|heavy-hitters-unova");
+  assert.equal(key("Pokemon - Mega Evolution - Ascended Heroes - Tech Sticker Collection - Ghastly (Pre-Order) (Jan 30th)"), "collection|me2pt5|gastly-sticker-tech");
+  assert.equal(detectSet("30th Anniversary Battle Deck")?.code, "cel30");
+  assert.equal(detectSet("Battle Deck 30th")?.code, "cel30"); // "deck 30th" is not "dec 30th"
+  all("collection|-|2026-day", [
+    "Pokemon Day 2026 Collection Box - 30th Anniversary",
+    "Pokémon Day 2026 Collection (30th Anniversary) – Pikachu Promo",
+    "POKEMON TCG: POKEMON DAY 2026 COLLECTION - JAN 30TH, 2026 [LIMIT 6]",
+  ]);
+  all("collection|-|crafter", ["Pokemon - 30th Anniversary - Deck Crafter's Collection", "POKEMON DECK CRAFTER’S COLLECTION Q4 2026"]);
+  // "UPC" is the box when the title is the anniversary's; the metal cards from inside it are not.
+  assert.equal(key("Pok 30th Ann. Umbreon UPC MAX 1 PER KLANT"), "upc|30th-night");
 });
