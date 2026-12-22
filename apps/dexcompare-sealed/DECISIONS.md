@@ -3818,3 +3818,16 @@ move or leave; 16 lowest prices change, each checked. Among them Europe's cheape
 - **The Mega Forces Tins** under their Dutch ("3D Mega Forces Tin") and German ("Mega Zeraora ex Tin Box") names join their pages: the barcode is the
   same. So does Celebrations' Ultra-Premium Collection in Spanish.
 - `tests/sealed-title.test.ts`, `tests/japanese.test.ts`, `tests/product-lines.test.ts`, `tests/importer.test.ts`.
+
+## 2026-12-22: Closed shops, from one daily list of every shop
+
+- Our own check opens one product page a shop and knows a few wordings. Dragon Egg Games ("We do not offer shipping") says it in another one and was the
+  cheapest US store on 9 products here, such as the Lost Thunder Elite Trainer Box at $900 (the next shop asks $1,999.99).
+- **RiftCompare now asks every card and wargame shop once a day,** on its home page and shipping policy (1,658 today, 34 closed), and publishes one
+  list on the `closed-shops` branch of TCGEmpire. `lib/closed-shops.ts` reads it after the shipping policies and before `verifyCheapestPages`, so
+  that pass opens the next cheapest shop's page instead. Same terms: only the shop's own words, 72 hours, and a list that cannot be read closes
+  nobody. A shop that posts only single cards is closed here, because we sell sealed product.
+- **What it changes:** 110 in-stock rows, the lowest price on 10 products and the only one on one.
+- `data/public/closed-shops.json`, which the sister sites read, stays what our own reads found: a listed shop is still asked here.
+- "Local Pick-Up and Purchase Only" in a title is pickup only (`lib/pickup-only.ts`): 11 listings of one shop, none the cheapest.
+- `tests/page-stock-check.test.ts`, `tests/pickup-only.test.ts`. Undo: the `demoteListedShops` line in `runImport`.

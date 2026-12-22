@@ -50,6 +50,7 @@ import { usMsrpCents } from "./rrp";
 import { canonicalName, cleanName, damagedByHandle, floorCents, foreignByHandle, identifyAny, isIdentity, roughUsdCents, slugify, type SealedIdentity, type TypeKey } from "./sealed-title";
 import { optionFaults, otherProducts, type OptionFault, type OptionProduct } from "./listing-options";
 import { headlineOffer, offerStock } from "./sealed-offers";
+import { closedHosts } from "./closed-shops";
 import { hostOf, loadDenylist } from "./denylist";
 import { feedCountry, SOURCES, STORE_BY_KEY, isMarketplace, storeCurrency, type StoreConfig } from "./stores";
 import { isTcgImage, JAPANESE_LINE, readTcgplayerCatalogue, tcgFeedProducts, tcgImageExists, tcgPhotoProducts, tcgSetTwins, type TcgSetTwin } from "./tcgplayer";
@@ -729,6 +730,22 @@ export async function demoteShopsThatPostNothing(
     console.warn(`  shipping policy says nothing is posted: ${r.store.key}; every row written as sold out`);
   });
   return out.sort();
+}
+
+/**
+ * Write every row of a shop on RiftCompare's daily list of closed shops as sold out too (lib/closed-shops.ts). After our own check, which goes on
+ * asking these shops itself: data/public/closed-shops.json stays what OUR reads of their pages found.
+ */
+export function demoteListedShops(reads: StoreRead[], closed: ReadonlyMap<string, string>): string[] {
+  const out: string[] = [];
+  for (const r of reads) {
+    const says = closed.get(hostOf(r.store.base));
+    if (says == null || isMarketplace(r.store) || !r.rows.some((x) => x.inStock)) continue;
+    for (const x of r.rows) x.inStock = false;
+    out.push(r.store.key);
+    console.warn(`  on the daily list of closed shops: ${r.store.key} ("${says}"); its rows are written as sold out`);
+  }
+  return out;
 }
 
 /**
@@ -1489,6 +1506,7 @@ export async function runImport(opts: { only?: string[]; concurrency?: number } 
   const suspectStores = demoteSuspectStores(reads);
   const placeholderPrices = demotePlaceholderPrices(reads);
   const postsNothing = process.env.SKIP_PAGE_CHECK === "1" ? [] : await demoteShopsThatPostNothing(reads);
+  demoteListedShops(reads, await closedHosts());
   const pageCheck = process.env.SKIP_PAGE_CHECK === "1" ? null : await verifyCheapestPages(reads);
   if (pageCheck) console.log(`page check: ${pageCheck.checked} product pages opened, ${pageCheck.demoted.length} written as sold out${pageCheck.closedShops.length ? `, shops closed online or pickup only: ${pageCheck.closedShops.join(", ")}` : ""}`);
   if (pageCheck && postsNothing.length) pageCheck.closedShops = [...new Set([...pageCheck.closedShops, ...postsNothing])].sort();
