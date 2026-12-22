@@ -3526,3 +3526,27 @@ shop's row leaves the page; nothing was loosened. Every rule has a real shop tit
 
 Pages keep their addresses: `planMoves` moves a product to its new key when most of its listings go there, and anything left behind
 redirects to the nearest page.
+
+## 2026-12-22: A listing's option is read like a title before it is a price
+
+A shop sells several things under one title and tells them apart in the option. The import took the cheapest option that was in stock,
+so a Japanese booster box page led with €39.90 at a shop whose €39.90 option is "15 Boosters (origine Pokémon Center sans quotas)".
+`src/lib/listing-options.ts` (`optionFaults`) now says which options are the product the title names; `priceOf` prices only those. It
+replaces `MULTI_VARIANT` and `DAMAGED_VARIANT`, which knew a case and a dented box, in English, and only beside another option.
+
+Refused, by what the shop itself writes: a case, a display, several of it, a set of them or one loose pack; another language ("German /
+Normal"); opened, "no shrink", "contents only"; dented, ripped, B-Ware; a deposit; an event's ticket; "In-Store Pick Up"; and every
+option of a single card named after its box ("Lightly Played", "English / Good / Normal"). An option that says none of this is the
+product, as before ("Default Title", "Sylveon ex Tin", "Riley McKay").
+
+- **Measured** on all 24,016 listings with named options in the day's feeds, old pick against new: 1,060 change. 539 leave, 332 cost
+  more, 76 are now sold out in English while another language is not, 106 come in (their product was one option of several), 7 other. Every
+  one of the 1,060 was read. On the site: 56 product pages get another cheapest shop price, 18 of them none in stock, and 5 pages lose
+  their only listing (four are single cards). The 5,911 in-stock picks that 4 or more shops can be compared on were then held against
+  their middle price, and the 71 far from it read as well.
+- **A lone option is judged too.** "German / Normal" alone on an English title is the German one; "Sealed Case of 4" alone is a case.
+- **Pack counts are what is inside, not how many are sold**: "Boîte de 36 paquets" is the box, "15 boosters" is fifteen packs.
+- **Only Shopify's feed names its options.** Other platforms' listings read as one unnamed option, as before.
+- A refusal can only take a price away. The import prints how many options it left out, by reason.
+
+`tests/listing-options.test.ts` holds real listings, one per rule; add the shop's own words there before changing a rule.

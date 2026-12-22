@@ -42,12 +42,13 @@ test("inviteText strips HTML", () => {
 
 test("priceOf never prices an invite-only product", () => {
   const p: FeedProduct = { id: "x", title: "x", url: "https://s/x", imageUrl: null, currency: null, variants: [{ priceCents: 5000, available: true }], inviteOnly: true };
-  assert.equal(priceOf(p, 0), null);
-  assert.notEqual(priceOf({ ...p, inviteOnly: false }, 0), null);
+  const box = identify("Pokemon Surging Sparks Booster Box") as SealedIdentity;
+  assert.equal(priceOf(p, 0, box), null);
+  assert.notEqual(priceOf({ ...p, inviteOnly: false }, 0, box), null);
 });
 
 import { gatedRelease, gatedStoreRow } from "../src/lib/invite-only";
-import { identify } from "../src/lib/sealed-title";
+import { identify, type SealedIdentity } from "../src/lib/sealed-title";
 
 test("GameOn's tagged releases are gated; other stores' pre-orders are not", () => {
   assert.equal(gatedRelease("https://www.gameon.games", ["Pre-order"]), true);
