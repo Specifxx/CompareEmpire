@@ -306,6 +306,15 @@ const SAME_PRODUCT = new Map<string, string>([
   ["tin|-|kanto-mew-mini-power-psyduck", "tin|-|kanto-mew-mini-power"],
   ["tin|-|collector-kanto-mini-pikachu-power-vulpix", "tin|-|kanto-mini-pikachu-power-vulpix"],
   ["tin|-|mini-sinnoh-star", "tin|-|mini-sinnoh-stars"],
+  // The Mega Forces Tins of autumn 2026, whose three lids share one barcode (196214141667): "3D" in the Netherlands, for the raised lid, and
+  // "Mega Zeraora ex Tin Box" in Germany.
+  ["tin|-|3d-forces-mega", "tin|-|forces-mega"],
+  ["tin|-|3d-darkrai-ex-forces-mega", "tin|-|darkrai-ex-forces-mega"],
+  ["tin|-|3d-dragonite-ex-forces-mega", "tin|-|dragonite-ex-forces-mega"],
+  ["tin|-|3d-ex-forces-mega-zeraora", "tin|-|ex-forces-mega-zeraora"],
+  ["tin|-|darkrai-ex-mega", "tin|-|darkrai-ex-forces-mega"],
+  ["tin|-|dragonite-ex-mega", "tin|-|dragonite-ex-forces-mega"],
+  ["tin|-|ex-mega-zeraora", "tin|-|ex-forces-mega-zeraora"],
   // 2026's Enhanced 2-Pack Blisters, with and without "Enhanced" and "Team Rocket's".
   ["blister|-|2pack-vileplume", "blister|-|2pack-enhanced-vileplume"],
   ["blister|-|2pack-enhanced-gengar-marshadow-mimikyu", "blister|-|2pack-enhanced-gengar-marshadow-mimikyu-rocket-team"],
