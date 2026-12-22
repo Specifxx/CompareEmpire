@@ -3314,3 +3314,33 @@ immediately and deploy urgently".
   released five times since. PikaCompare's Vercel project was attached to this repository on 20 Dec, and with two projects Vercel names
   the commit status after the project ("Vercel – dexcompare" instead of "Vercel"), so `scripts/last-build.sh` stopped at the last release
   under the old name. It now reads either name and never the other project's. `tests/last-build.test.ts`.
+
+## 2026-12-22: An AI assistant that opens a buy link lands on our product page
+
+Owner: "we need ai agents to come to our websites first before going directly to the merchant". In the 24 hours to 02:00 UTC on 22 Dec
+ChatGPT's page reader opened 721 of this site's `/go` buy links. Each one handed it the shop's page, and a reader that ends on the shop's page names
+and links the shop, not us.
+
+- `lib/ai-reader.ts` names the READERS: they fetch a page to write an answer or build an index (ChatGPT-User, OAI-SearchBot, GPTBot,
+  Claude-User, PerplexityBot…). `/go` sends one to the product page in that link's market. A browser an assistant drives for one person
+  (Google-Agent, Claude-Agent, ChatGPT's own, which looks like Chrome) is not a reader and goes to the shop exactly as before.
+- **The redirect picks by visitor, and the owner chose that** (his card, 22 Dec: "Yes, send AI readers to our page", which said the
+  link picks by visitor type, that some call this cloaking, and that it holds even when the assistant's user asked for the store).
+  The page itself is the same for everyone, with every store, price and link on it. `/go` is disallowed in robots.txt and noindex, so
+  no search result changes. A person's click is unchanged. To undo it, delete the `isAiReader` line in `app/go/route.ts`.
+- MTG Compare links straight to its stores and is left as the comparison. Read about 5 January: ChatGPT visitors for each page it
+  opened (before: DexCompare 2.9%, MTG Compare 2.9%, TCG Prices 3.7%). `tests/ai-reader.test.ts`.
+
+## 2026-12-22: Held back from Google is not held back from everyone
+
+The EU, New Zealand and Singapore product pages have carried `noindex` since 8 November to spare Google seven near-identical copies of
+each product (INDEXED_DETAIL_REGIONS). `robots: noindex` names every engine, though, so ChatGPT's own index, Bing (which Copilot reads),
+Brave and Perplexity were told to leave those pages out as well. From 14 to 17 Dec none of the 51 visitors ChatGPT sent to these three
+regions landed on a product page, against 164 of 440 (37%) in the four regions that are open; from 18 to 21 Dec it was 7 of 35. A sign,
+not proof.
+
+- A page with enough listings to compare in its own region (1,148 today: 759 EU, 254 NZ, 135 SG) now says `robots: index, follow` and
+  `googlebot: noindex, follow` (`pageMeta` with `noindex: "google"`, `lib/seo.ts`). Google reads the same answer as before.
+- A thin page (`productNoindex`: under three listings) is still `noindex` for every engine, in every region.
+- Not changed: the sitemap, hreflang, titles, Google's rule, the guide and tool pages, and what people see.
+- To undo it, pass plain `noindex` in `p/[slug]/page.tsx`. `tests/index-tiers.test.ts`.

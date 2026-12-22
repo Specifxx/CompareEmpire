@@ -50,6 +50,9 @@ export function parseGo(search: URLSearchParams): GoParams | null {
   };
 }
 
+/** Our own page a /go link sits on: the product's in its region, else the region's home. Where an AI reader is sent (lib/ai-reader.ts). */
+export const goPage = (p: Pick<GoParams, "region" | "product">): string => (p.product ? `/${p.region}/p/${p.product}` : `/${p.region}`);
+
 /** The server-side event a /go click records: "go_click", with the same two-or-eight rule as the browser's. */
 export function goEvent(p: GoParams, props = ANALYTICS_PROPS): AnalyticsEvent {
   if (props >= 8) {

@@ -47,6 +47,18 @@ test("the product page's robots tag and hreflang set follow productNoindex and t
   assert.match(page, /return detailIndexed\(x\.region\) && !productNoindex\(p\.stats\.find\(\(st\) => st\.market === x\.market\), p\.productType\);/);
 });
 
+test("a page held back for Google's sake tells Googlebot alone; a thin page tells every engine (2026-12-22)", async () => {
+  const { pageMeta } = await import("../src/lib/seo");
+  const page = { title: "t", description: "d", path: "/eu/p/x" };
+  const hidden = { index: false, follow: true };
+  assert.deepEqual(pageMeta({ ...page, noindex: "google" }).robots, { index: true, follow: true, googleBot: hidden });
+  assert.deepEqual(pageMeta({ ...page, noindex: true }).robots, hidden);
+  // No key at all when the page is open: `robots: undefined` would drop the layout's large-image tag.
+  assert.equal("robots" in pageMeta({ ...page, noindex: false }), false);
+  assert.equal("robots" in pageMeta(page), false);
+  assert.match(src("app/[region]/p/[slug]/page.tsx"), /noindex: noindex && !productNoindex\(loaded\.here, p\.productType\) \? "google" : noindex,/);
+});
+
 test("NZ, SG and EU: product, guide and tool pages noindex and out of the sitemap; their hubs stay (2026-11-08)", () => {
   assert.deepEqual([...INDEXED_DETAIL_REGIONS], ["us", "au", "uk", "ca"]);
   for (const r of ["nz", "sg", "eu"]) assert.equal(detailIndexed(r), false, r);

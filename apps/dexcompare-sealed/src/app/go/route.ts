@@ -1,6 +1,7 @@
 import { track } from "@vercel/analytics/server";
+import { isAiReader } from "@/lib/ai-reader";
 import { looksLikeBot, suspectClick, untaggedDest } from "@/lib/bot-click";
-import { goEvent, parseGo, withVisitMark } from "@/lib/go";
+import { goEvent, goPage, parseGo, withVisitMark } from "@/lib/go";
 
 // The first-party click redirect (lib/click-events.ts goHref, lib/go.ts): a store or TCGplayer offer's button is /go?u=…&s=…, which
 // records the click server-side (a go_click Web Analytics event, and one structured log line) and answers 302 to the store's own URL
@@ -30,6 +31,10 @@ export function GET(req: Request): Response {
     });
   }
   const [name, props] = goEvent(p);
+  // An AI assistant's reader (ChatGPT-User and the rest, lib/ai-reader.ts) goes to the product page this button sits on, not to the
+  // shop: ChatGPT opened ~720 of these links a day, and a reader that ends on the shop's page can only cite the shop
+  // (DECISIONS.md, 2026-12-22).
+  if (isAiReader(req.headers)) return new Response(null, { status: 302, headers: { ...HEADERS, Location: new URL(goPage(p), url).toString() } });
   // Bots and link previewers follow links too: count only what a browser asked for (lib/bot-click.ts). A bot is still
   // sent on, but unrecorded, and to TCGplayer's own page rather than through our affiliate link.
   if (looksLikeBot(req.headers)) return new Response(null, { status: 302, headers: { ...HEADERS, Location: untaggedDest(p.dest) } });
