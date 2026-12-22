@@ -2,6 +2,7 @@
 // prints must be packs.ts's and rrp.ts's, its copy must never match BANNED_COPY or talk about pull rates, EV or investing, and it
 // carries exactly one eBay unit plus, in the US only, one labelled TCGplayer link), and the old site's guide and blog redirects.
 import { test } from "node:test";
+import { EBAY_STRIPS_ON } from "../src/lib/ebay-ads";
 import { TOOLS } from "../src/content/tools";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -540,11 +541,11 @@ test("every guide, in every region it is offered in: no banned copy, no pull rat
   }
 });
 
-test("every guide has exactly one eBay unit (the listings-guide strip) and, in the US only, one labelled TCGplayer link", () => {
+test("no guide draws an eBay strip (off since 22 Dec 2026, EBAY_STRIPS_ON) and, in the US only, one labelled TCGplayer link", () => {
   for (const { g, region } of PAIRS) {
     const html = render(g.slug, region);
     const units = html.match(/data-ad="[^"]+"/g) ?? [];
-    assert.deepEqual(units, ['data-ad="listings-guide"'], `${g.slug}/${region}: one unit`);
+    assert.deepEqual(units, EBAY_STRIPS_ON ? ['data-ad="listings-guide"'] : [], `${g.slug}/${region}`);
     const tcg = [...html.matchAll(/<a [^>]*href="(https:\/\/partner\.tcgplayer\.com[^"]*)"[^>]*>/g)];
     if (region === "us") {
       assert.equal(tcg.length, 1, `${g.slug}: one TCGplayer link`);
@@ -574,7 +575,8 @@ test("the strip sits after the first live block, and the table of contents is th
     assert.equal(new Set(h2).size, h2.length, "unique anchors");
     assert.ok(outline.sections.some((s) => s.live), `${g.slug}: has a live block`);
     const at = stripIndex(outline.sections);
-    const strip = html.indexOf('data-ad="listings-guide"');
+    // Off, the strip leaves only its empty, hidden box; it still marks the place.
+    const strip = html.indexOf(EBAY_STRIPS_ON ? 'data-ad="listings-guide"' : '<div class="my-10 empty:hidden"></div>');
     assert.ok(strip > html.indexOf(`<h2 id="${outline.sections[at].id}"`), `${g.slug}: after the live section's heading`);
     if (outline.sections[at + 1]) assert.ok(strip < html.indexOf(`<h2 id="${outline.sections[at + 1].id}"`), `${g.slug}: before the next section`);
     assert.equal(outline.sections.at(-1)!.id, "where-to-buy", `${g.slug}: closes with Where to buy`);
@@ -725,7 +727,7 @@ test("pre-orders: upcoming sets with their dates and open counts; a checklist of
   // nothing upcoming: an empty state that points at the calendar, and the strip still has its place
   const none = render("how-to-preorder-pokemon-tcg", "au", emptyGuideData(TODAY, CHECKED));
   assert.match(text(none), /No announced set is waiting for release right now/);
-  assert.equal((none.match(/data-ad=/g) ?? []).length, 1);
+  assert.equal((none.match(/data-ad=/g) ?? []).length, EBAY_STRIPS_ON ? 1 : 0);
 });
 
 test("live blocks with nothing in stock say so plainly, and the page still renders whole", () => {
@@ -733,7 +735,7 @@ test("live blocks with nothing in stock say so plainly, and the page still rende
     const data = { ...fixture(g.slug), bySet: {}, openCount: {}, types: [], cards: [], stores: [], deals: [], fresh: [] };
     const html = render(g.slug, region, data);
     assert.equal(findBannedCopy(text(html)), null);
-    assert.equal((html.match(/data-ad=/g) ?? []).length, 1, `${g.slug}/${region}`);
+    assert.equal((html.match(/data-ad=/g) ?? []).length, EBAY_STRIPS_ON ? 1 : 0, `${g.slug}/${region}`);
   }
   assert.match(text(render("are-pokemon-booster-boxes-worth-it", "nz", { ...fixture("are-pokemon-booster-boxes-worth-it"), bySet: {} })), /No .* booster box is in stock in New Zealand right now/);
 });

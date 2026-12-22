@@ -3222,3 +3222,25 @@ Searches that find nothing reach Vercel on every one of the five, through `missW
 email address or a long number. No id, no URL, nothing kept past the tab, no visible change. RiftCompare reads them once a day into
 the Monday report's "What the data says, what we change" list. Never add a step or page class without keeping every key under 100
 (Vercel answers 100 groups a query; `tests/visit-signals.test.ts`).
+
+## 2026-12-21: The median on the delivered basis under "Price + shipping"
+
+Reddit feedback (owner's reddit-feedback.md, item 3: "show the median alongside the low on the same cost basis"; MTG Compare the same
+day). Under "Price + shipping" (the default) the best-price card's store headline is a delivered total, but its "X% below the median"
+badge and its "Median in-stock price" line were item prices. In that ranking both now use the median DELIVERED total of the in-stock
+stores whose shipping is measured (`medianDelivered`, lib/shipping-rank.ts; 3 or more, else no figure), worded "median delivered
+price … with measured shipping". Stores with unknown shipping are left out, never counted as free. Under "Price" nothing changes; MSRP
+stays compared with the item price; the deals page and JSON-LD keep the item median. `tests/median-delivered.test.ts`.
+
+Seen and left for the owner: under "Price + shipping" TCGplayer is compared by its item price (`pickBestPrice`, 2026-12-02), so it
+can wear "Best price" against a store's known delivered total while its own shipping is unknown. The Reddit feedback asks that unknown
+shipping stay out of cheapest-delivered claims; changing it moves the badge off a paid row, so it is the owner's call.
+
+## The eBay strips and in-feed eBay tiles are off (2026-12-22)
+
+Bill, 22 Dec: "focus on maximising new users and retention - so people might find ads annoying so we want to eliminate [them]". The
+page-level eBay strip (`EbayStrip`: browse, set, type, product, deals, packs, releases, stores, guides, 404) and the eBay tile dropped
+between products in long grids (`EbayFeedTile`) are off by one switch, `EBAY_STRIPS_ON` in `lib/ebay-ads.ts`. The 20 Dec placement read
+found no tagged order from eBay strips and in-content blocks in 14 days. Paid rows in price tables, the quick view and the sold-out
+box are the comparison and stay. The boxes around a strip are `empty:hidden`, so no gap is left. Watch: pages per phone visit and buy
+clickers per phone visitor, two weeks before against two weeks after.
