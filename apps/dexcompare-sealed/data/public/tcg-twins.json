@@ -353,7 +353,7 @@
    "set": "sm3",
    "title": "Charizard GX Premium Collection"
   },
-  "collection|-|charizard-mega": {
+  "collection|-|charizard-mega-x": {
    "set": "xy3",
    "title": "Mega Charizard X Collection"
   },
@@ -505,6 +505,10 @@
    "set": "xy4",
    "title": "Mega Metagross EX Premium Collection"
   },
+  "collection|-|ex-mega-rayquaza": {
+   "set": "xy6",
+   "title": "Mega Rayquaza Collection"
+  },
   "collection|-|ex-mega-salamence": {
    "set": "xy12",
    "title": "Mega Salamence EX Premium Collection"
@@ -592,10 +596,6 @@
   "collection|-|galarian-sirfetch-v": {
    "set": "swsh3",
    "title": "Galarian Sirfetch'd V Box"
-  },
-  "collection|-|gardevoir-mega-poster": {
-   "set": "me2pt5",
-   "title": "Premium Poster Collection: Mega Gardevoir"
   },
   "collection|-|genesect-mythical": {
    "set": "g1",
@@ -781,10 +781,6 @@
    "set": "xy3",
    "title": "Mega Lucario Collection"
   },
-  "collection|-|lucario-mega-poster": {
-   "set": "me2pt5",
-   "title": "Premium Poster Collection: Mega Lucario"
-  },
   "collection|-|magearna-mythical": {
    "set": "xy12",
    "title": "Mythical Collection [Magearna]"
@@ -793,7 +789,7 @@
    "set": "g1",
    "title": "Mythical Pokemon Collection Box [Manaphy]"
   },
-  "collection|-|mega-mewtwo": {
+  "collection|-|mega-mewtwo-x": {
    "set": "xy8",
    "title": "Mega Mewtwo Collection [Mega Mewtwo X]"
   },
@@ -804,10 +800,6 @@
   "collection|-|mega-powers": {
    "set": "sm2",
    "title": "Mega Powers Collection"
-  },
-  "collection|-|mega-rayquaza": {
-   "set": "xy6",
-   "title": "Mega Rayquaza Collection"
   },
   "collection|-|meloetta-mythical": {
    "set": "g1",
@@ -933,7 +925,7 @@
    "set": "sm2",
    "title": "Battle Arena Decks: Black Kyurem EX vs White Kyurem EX"
   },
-  "deck|-|arena-battle-blastoise-charizard-mega": {
+  "deck|-|arena-battle-blastoise-charizard-ex-mega-x": {
    "set": "sm7",
    "title": "Battle Arena Deck [Mega Blastoise & Mega Charizard X]"
   },
@@ -941,7 +933,7 @@
    "set": "sm7",
    "title": "Battle Arena Deck [Mega Blastoise]"
   },
-  "deck|-|arena-battle-charizard-mega": {
+  "deck|-|arena-battle-charizard-ex-mega-x": {
    "set": "sm7",
    "title": "Battle Arena Deck [Mega Charizard X]"
   },
@@ -1125,6 +1117,10 @@
    "set": "sm5",
    "title": "Necrozma Prism Tin [Dusk Mane Necrozma GX]"
   },
+  "tin|-|eelektross-galvantula-mini-unova": {
+   "set": "zsv10pt5",
+   "title": "Unova Mini Tin [Elektross & Galvantula]"
+  },
   "tin|-|eevee-gx-snorlax-tag-team": {
    "set": "sm9",
    "title": "TAG TEAM Tin [Eevee & Snorlax GX]"
@@ -1141,10 +1137,6 @@
    "set": "sm2",
    "title": "Triple Effect Tin [Vaporeon]"
   },
-  "tin|-|elektross-galvantula-mini-unova": {
-   "set": "zsv10pt5",
-   "title": "Unova Mini Tin [Elektross & Galvantula]"
-  },
   "tin|-|emolga-mini-unova-volcarona": {
    "set": "zsv10pt5",
    "title": "Unova Mini Tin [Volcarona & Emolga]"
@@ -1157,6 +1149,10 @@
    "set": "swsh5",
    "title": "V Strikers Tin [Empoleon V]"
   },
+  "tin|-|ex-gardevoir-heroes-mega-mini": {
+   "set": "me1",
+   "title": "Mega Heroes Mini Tin [Mega Gardevoir]"
+  },
   "tin|-|ex-groudon-hoenn-legend": {
    "set": "xy5",
    "title": "Legend of Hoenn Tin [Groudon EX]"
@@ -1164,6 +1160,22 @@
   "tin|-|ex-gyarados-power-shiny-triple": {
    "set": "xy9",
    "title": "Triple Power Tin [Shiny Gyarados EX]"
+  },
+  "tin|-|ex-heroes-kangaskhan-mega-mini": {
+   "set": "me1",
+   "title": "Mega Heroes Mini Tin [Mega Kangaskhan]"
+  },
+  "tin|-|ex-heroes-latias-mega-mini": {
+   "set": "me1",
+   "title": "Mega Heroes Mini Tin [Mega Latias]"
+  },
+  "tin|-|ex-heroes-lucario-mega-mini": {
+   "set": "me1",
+   "title": "Mega Heroes Mini Tin [Mega Lucario]"
+  },
+  "tin|-|ex-heroes-mega-mini-venusaur": {
+   "set": "me1",
+   "title": "Mega Heroes Mini Tin [Mega Venusaur]"
   },
   "tin|-|ex-hoenn-kyogre-legend": {
    "set": "xy5",
@@ -1249,10 +1261,6 @@
    "set": "sm11",
    "title": "Power Partnership Tin [Garchomp & Giratina GX]"
   },
-  "tin|-|gardevoir-heroes-mega-mini": {
-   "set": "me1",
-   "title": "Mega Heroes Mini Tin [Mega Gardevoir]"
-  },
   "tin|-|greninja-kalos-power": {
    "set": "xy2",
    "title": "Kalos Power Tin [Greninja]"
@@ -1285,22 +1293,6 @@
    "set": "sm9",
    "title": "TAG TEAM Tin [Pikachu & Zekrom GX]"
   },
-  "tin|-|heroes-kangaskhan-mega-mini": {
-   "set": "me1",
-   "title": "Mega Heroes Mini Tin [Mega Kangaskhan]"
-  },
-  "tin|-|heroes-latias-mega-mini": {
-   "set": "me1",
-   "title": "Mega Heroes Mini Tin [Mega Latias]"
-  },
-  "tin|-|heroes-lucario-mega-mini": {
-   "set": "me1",
-   "title": "Mega Heroes Mini Tin [Mega Lucario]"
-  },
-  "tin|-|heroes-mega-mini-venusaur": {
-   "set": "me1",
-   "title": "Mega Heroes Mini Tin [Mega Venusaur]"
-  },
   "tin|-|hoenn-power-sceptile": {
    "set": "xy6",
    "title": "Hoenn Power Tin [Sceptile]"
@@ -1317,7 +1309,7 @@
    "set": "zsv10pt5",
    "title": "Unova Mini Tin [Mienshao & Klinklang]"
   },
-  "tin|-|lilligant-mini-unova-whimsicot": {
+  "tin|-|lilligant-mini-unova-whimsicott": {
    "set": "zsv10pt5",
    "title": "Unova Mini Tin [Lilligant & Whimsicot]"
   },
