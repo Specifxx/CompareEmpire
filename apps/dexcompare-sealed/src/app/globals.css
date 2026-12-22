@@ -2530,6 +2530,9 @@ table thead th {
 }
 @media (min-width: 1280px) {
   .hdr .page { max-width: 90rem; }
+}
+/* The row needs 1337px with a 15rem search: from 1280px to there the search gives way, or the whole page slides sideways. */
+@media (min-width: 1344px) {
   .hdr .hdr-search { min-width: 15rem; }
 }
 

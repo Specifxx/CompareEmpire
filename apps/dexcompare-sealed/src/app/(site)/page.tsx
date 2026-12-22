@@ -20,6 +20,7 @@ import { STORES } from "@/lib/stores";
 import { ChristmasGifts } from "@/components/season/ChristmasGifts";
 import { FlagshipSisters } from "@/components/FlagshipSisters";
 import { Hero, riseAt, type Way } from "@/components/home/Hero";
+import { HomeLine } from "@/components/home/HomeLine";
 import { SoftWaysIn } from "@/components/home/SoftWaysIn";
 import { MsrpLink } from "@/components/home/MsrpLink";
 import { PopularPages } from "@/components/home/PopularPages";
@@ -27,6 +28,7 @@ import { HubFaqSection, HubSummaryText } from "@/components/HubSummary";
 import { RegionsCompared } from "@/components/MarketReport";
 import { Fold, Folds } from "@/components/Fold";
 import { homeRails, regionOverview } from "@/lib/data";
+import { homeLine } from "@/lib/home-line";
 import { hubSummary } from "@/lib/hub-summary";
 import { loadMarketReport } from "@/lib/market-report";
 import { REGIONS } from "@/lib/regions";
@@ -83,7 +85,8 @@ export default async function Landing() {
   // (review of 19 Nov 2026: "/" was thin beside /au/): the US summary and FAQ (with its structured data) and the seven regions side
   // by side. Each read failing on its own leaves its block out, never the page.
   const us = REGIONS[X_DEFAULT_REGION];
-  const [rails, overview, reports] = await Promise.all([
+  const [line, rails, overview, reports] = await Promise.all([
+    homeLine(us).catch(() => []),
     homeRails(us.market).catch(() => null),
     regionOverview(us.market).catch(() => null),
     Promise.all(REGION_LIST.map((x) => loadMarketReport(x.market))).catch(() => []),
@@ -122,9 +125,10 @@ export default async function Landing() {
         <h1 className="hero-h1 rise-solid">
           Pokémon sealed, in stock, <span className="text-brand">cheapest first.</span>
         </h1>
-        <p className="hero-sub rise" style={riseAt(1)}>
-          {STORES.length} independent stores in {REGION_LIST.length} regions, read about twice a day. Free, no sign-up.
-        </p>
+        {/* Today's price first (lib/home-line.ts, 2026-12-22): the page an assistant opens most said how many stores, never a price. */}
+        <HomeLine initial={line}>
+          {SITE_NAME} reads {STORES.length} stores in {REGION_LIST.length} regions. Free, no sign-up.
+        </HomeLine>
         {/* The 404's search markup: a plain GET form, so it works without script. SoftWaysIn points it at the visitor's region. */}
         <div className="hero-search rise" style={riseAt(2)}>
           <form id="landing-search" action={`/${X_DEFAULT_REGION}/sealed`} method="get" role="search" className="flex items-center gap-2 border p-1.5">
