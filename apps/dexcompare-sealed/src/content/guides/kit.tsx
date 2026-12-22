@@ -404,12 +404,15 @@ export function PriceTable({ r, caption, lines, whereHead = "In stock at" }: { r
   );
 }
 
-/** The cheapest open product of each label among a set's products (already cheapest first), with a reason where there is none. */
+/**
+ * The cheapest open product of each label among a set's products (already cheapest first), with a reason where there is none. A set sold
+ * without a booster box (sets.ts noBoosterBox) never shows one, whatever a store calls its listing.
+ */
 export function linesFor(products: readonly ProductCardData[] | undefined, labels: readonly string[], set: PokemonSet | null | undefined, preorder = false): PriceLine[] {
   return labels.map((label) => {
+    if (label === "Booster Box" && set?.noBoosterBox) return { label, p: null, missing: "Sold without a booster box" };
     const p = (products ?? []).find((x) => x.productType === label) ?? null;
-    const missing = label === "Booster Box" && set?.noBoosterBox ? "Sold without a booster box" : preorder ? "No pre-orders right now" : "None in stock right now";
-    return { label, p, missing: p ? undefined : missing };
+    return { label, p, missing: p ? undefined : preorder ? "No pre-orders right now" : "None in stock right now" };
   });
 }
 

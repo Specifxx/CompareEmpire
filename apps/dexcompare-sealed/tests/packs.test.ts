@@ -83,6 +83,9 @@ test("US MSRP: two tiers, US only, nothing for older series", () => {
   assert.equal(usMsrpCents("etb", "swsh12"), null);
   assert.equal(usMsrpCents("tin", "sv8"), null);
   assert.equal(usMsrpCents("etb", null), null);
+  // Black Bolt was sold in Elite Trainer Boxes and bundles, never in a booster box.
+  assert.equal(usMsrpCents("booster-box", "zsv10pt5"), null);
+  assert.equal(usMsrpCents("booster-bundle", "zsv10pt5"), 2694);
   assert.equal(usMsrpForCard("US", "Elite Trainer Box", "sv8"), 4999);
   assert.equal(usMsrpForCard("AU", "Elite Trainer Box", "sv8"), null);
 });

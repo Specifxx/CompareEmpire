@@ -9,7 +9,7 @@ import { popularLinks } from "../src/components/home/PopularPages";
 import { SETS } from "../src/lib/sets";
 
 const read = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
-const sv = SETS.find((s) => s.series === "Scarlet & Violet")!.code;
+const sv = SETS.find((s) => s.series === "Scarlet & Violet" && !s.noBoosterBox)!.code; // one that had every product below
 const old = SETS.find((s) => s.series !== "Scarlet & Violet" && s.series !== "Mega Evolution")?.code ?? null;
 
 const card = (o: Partial<ProductCardData>): ProductCardData => ({

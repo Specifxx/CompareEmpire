@@ -22,6 +22,10 @@ export const fromVisitors = (list: readonly Change[]) => list.filter((c) => c.fr
 export const CHANGES: readonly Change[] = [
   {
     date: "2026-12-22",
+    what: "No more \"Black Bolt Booster Box\" or \"White Flare Booster Box\". English never had either: the box some stores sell under those names is the Japanese one, so the old pages now lead to it.",
+  },
+  {
+    date: "2026-12-22",
     what: "One page for each product. Stores name the same tin or collection in many ways, so its prices were spread over several pages (30th Celebration had 237). They are together now, and old links lead to the page that stays.",
   },
   { date: "2026-12-22", what: "The home pages, All sealed, the deals pages and the Boxing Day page open with a price: the product most people want, the store or the saving, and the day we checked." },

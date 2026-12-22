@@ -129,6 +129,7 @@ test("a page that ended goes to the page its product has now", () => {
     { id: "f", slug: "pikachu-v", groupKey: "collection|-|pikachu-v", name: "Pikachu V Box" },
     { id: "h", slug: "classic-2023", groupKey: "collection|-|classic", name: "Classic Collection" },
     { id: "k", slug: "delta-reign-booster-box", groupKey: "me6|booster-box", name: "Delta Reign Booster Box" },
+    { id: "n", slug: "black-bolt-sv11b-japanese-booster-box", groupKey: "ja-sv11b|jp-booster-box", name: "Black Bolt Japanese Booster Box (SV11B)" },
   ];
   const listed: ProductPage[] = [
     ...products,
@@ -138,15 +139,19 @@ test("a page that ended goes to the page its product has now", () => {
     { id: "g", slug: "classic-30th", groupKey: "collection|cel30|classic", name: "30th Celebration Classic Collection Pack" },
     // The key it had is a product's still, under another address: the words of its name don't matter.
     { id: "m", slug: "delta-box-old", groupKey: "me6|booster-box", name: "Me6 Box" },
+    // English Black Bolt had no booster box, so this one was Japan's. Hidden Fates had none either, and Japan has no set of that name.
+    { id: "o", slug: "black-bolt-booster-box", groupKey: "zsv10pt5|booster-box", name: "Black Bolt Booster Box" },
+    { id: "p", slug: "hidden-fates-booster-box", groupKey: "sm115|booster-box", name: "Hidden Fates Booster Box" },
   ];
   const twins = new Map([["collection|-|illustration-kingambit", { set: "sv6pt5" }]]);
   const merged = mergedPages(products, twins, { products: listed, culled: {} });
   // e and g: TCGplayer files no such product under that set, so nothing says that Shining Fates' Pikachu V box is the other Pikachu V
-  // box, or the anniversary's Classic Collection the one of 2023. A page still there (a, c, f, h, k) is never sent anywhere.
+  // box, or the anniversary's Classic Collection the one of 2023. A page still there (a, c, f, h, k, n) is never sent anywhere.
   assert.deepEqual(Object.fromEntries(merged), {
     "zapdos-30c": { to: "zapdos", id: "b" },
     "sf-kingambit": { to: "kingambit", id: "d" },
     "delta-box-old": { to: "delta-reign-booster-box", id: "m" },
+    "black-bolt-booster-box": { to: "black-bolt-sv11b-japanese-booster-box", id: "o" },
   });
 });
 

@@ -3735,3 +3735,24 @@ Stellar Crown packs (A$11.10), half a Lost Origin box the page of the box (£389
 The website applies the refusals to stored rows too (`lib/ebay-read.ts`), so they work from the release; what a title is read as follows at the
 next eBay import. 126 stored titles leave or move, each one read; the eBay row changes on 46 pages, 24 of which show our labelled estimate
 until a right listing is found. Titles that came close and stay are in `tests/ebay-rules.test.ts`.
+
+## 2026-12-22: English Black Bolt and White Flare never had a booster box
+
+`/us/type/booster-boxes` opened with "The lowest in-stock price … is $133.75 USD for Black Bolt Booster Box", and the set's page gave that box 36
+packs, $3.72 a pack and a list price of $161.64. There is no such box. TCGplayer lists a bundle, a pack, the Elite Trainer Boxes and their cases
+for both English sets, and its only "Black Bolt Booster Box" is Japan's (SV11B); the sets' announcement named no box either. The 17 listings on
+the two pages have titles that say nothing of it; the shops' own pages do: Japan's box (20 packs of 7 cards) at the two cheapest in the US and
+Australia and at a French shop, Japan's Deluxe box (four packs) at a Dutch one, and China's Jumbo box at a Finnish one.
+
+- **Both sets are in `NO_BOOSTER_BOX`** (`lib/sets.ts`). They were missing from the hand-written list, though sets like them (".5", or sold as
+  Elite Trainer Boxes only) are on it; for a new set `scripts/discover-sets.ts` asks TCGplayer. The title rules then refuse such a listing. One
+  that says it is Japanese keeps its page in the Japanese section.
+- **The old pages lead to Japan's box** (`japansBox`, `lib/focus.ts`): it is the box people meant, and price alerts follow. Other sets with no
+  booster box work the same way where Japan has a set of that name.
+- **A box never sold has no list price** (`usMsrpCents`), so the type page's "$161.64 for … Scarlet & Violet sets" now reads the newest set that
+  had one, and a guide's table never shows a store's "booster box" of such a set (`linesFor`).
+- **The guide answers the question people ask** ("Black Bolt booster box price"): the box is Japan's, its price today, and what English Black Bolt
+  comes in. `SetBoxSpec.japan` names the two Japanese sets.
+- The two set pages' titles go from "cheapest booster box & ETB" to "cheapest ETB & bundle". Titles are otherwise frozen until 25 December; this
+  one named a product that does not exist.
+- `tests/sealed-title.test.ts`, `tests/tcgplayer-join.test.ts`, `tests/guides.test.ts`, `tests/packs.test.ts`, `tests/hubs.test.ts`.

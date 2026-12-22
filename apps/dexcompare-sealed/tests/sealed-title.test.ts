@@ -549,9 +549,23 @@ test("sets sold without a booster box refuse a 'booster box' or '36 pack bundle'
     "Hidden Fates Booster Box",
     "Pokemon 151 Booster Box by BaruZcard ENG",
     "30th Celebration Booster Box Case",
+    // Black Bolt and White Flare: the box these shops sell is Japan's or China's, or a bundle of loose English packs. The first was the
+    // cheapest "booster box" we named in the US ($133.75).
+    "Black Bolt Booster Box",
+    "Black Bolt Booster Box - Pokemon TCG",
+    "Pokémon TCG: Scarlet & Violet: Black Bolt - Booster Box (J)",
+    "Pokémon Black Bolt Deluxe Booster Box",
+    "Black Bolt CSV10.5C Jumbo Booster Box",
+    "Display Box Pokémon White Flare",
+    "Pokemon Bundle Booster Box Black Bolt White Flare ENG",
   ]) {
-    assert.equal(key(t), "REJECT:multiple", t);
+    assert.match(key(t), /^REJECT:(?:multiple|foreign)$/, t);
   }
+  // A title that says it is Japanese keeps its page in the Japanese section.
+  const japanese = identifyAny("Pokemon Black Bolt SV11B Booster Box Japanese", { strict: false });
+  assert.equal(isIdentity(japanese) && japanese.groupKey, "ja-sv11b|jp-booster-box");
+  assert.equal(key("Pokemon TCG: Black Bolt Booster Bundle"), "zsv10pt5|booster-bundle");
+  assert.equal(key("Black Bolt Elite Trainer Box"), "zsv10pt5|etb");
   assert.equal(key("Prismatic Evolutions Booster Bundle"), "sv8pt5|booster-bundle");
   assert.equal(key("Pokemon Shining Fates Elite Trainer Box"), "swsh45|etb");
   assert.equal(key("Pokemon Shinning Fates Elite Trainer Box"), "swsh45|etb");

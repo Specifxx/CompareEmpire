@@ -41,10 +41,10 @@ const TIERS: Record<string, Partial<Record<TypeKey, number>>> = {
 
 /** US MSRP in cents for a set product, or null when TPCi publishes none we trust. */
 export function usMsrpCents(type: TypeKey, setCode: string | null): number | null {
-  if (!setCode) return null;
-  const series = SET_BY_CODE.get(setCode)?.series;
-  if (!series) return null;
-  return TIERS[series]?.[type] ?? null;
+  const set = setCode ? SET_BY_CODE.get(setCode) : undefined;
+  if (!set) return null;
+  if (type === "booster-box" && set.noBoosterBox) return null; // never sold, so it has no list price
+  return TIERS[set.series]?.[type] ?? null;
 }
 
 /** usMsrpCents() by the product type LABEL a Product row carries; null outside the US. */

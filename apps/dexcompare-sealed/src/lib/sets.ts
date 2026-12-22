@@ -33,6 +33,8 @@ export interface PokemonSet {
   // ETBs, bundles and collections only). A "Booster Box" or "36 Pack Bundle" of
   // it is a store-made lot, refused by identify(). Checked against TCGplayer's
   // catalogue on 2026-09-28: it lists no booster box (or case) for any of them.
+  // Black Bolt and White Flare joined on 2026-12-22 by the same check: the only
+  // "Black Bolt Booster Box" it lists is Japan's (sets-ja.ts sv11b, sv11w).
   noBoosterBox?: boolean;
 }
 
@@ -116,7 +118,7 @@ export const HAND_SETS: PokemonSet[] = [
 ];
 
 // Sets sold without a booster box (see PokemonSet.noBoosterBox).
-const NO_BOOSTER_BOX = ["cel30", "me2pt5", "sv8pt5", "sv6pt5", "sv4pt5", "sv3pt5", "swsh12pt5", "pgo", "cel25", "swsh45", "swsh35", "sm115", "sm75", "sm35", "det1", "g1"];
+const NO_BOOSTER_BOX = ["cel30", "me2pt5", "zsv10pt5", "rsv10pt5", "sv8pt5", "sv6pt5", "sv4pt5", "sv3pt5", "swsh12pt5", "pgo", "cel25", "swsh45", "swsh35", "sm115", "sm75", "sm35", "det1", "g1"];
 for (const s of HAND_SETS) if (NO_BOOSTER_BOX.includes(s.code)) s.noBoosterBox = true;
 
 // Title spellings the plain set name doesn't cover.
