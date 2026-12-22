@@ -281,12 +281,12 @@ export default async function ProductPage({ params }: { params: { region: string
   // best-price card's "Price + shipping" top compares it by its price, its shipping being at checkout (lib/best-price.ts).
   const tcgOffer = r.market === "US" ? open.find((o) => o.marketplace) ?? null : null;
   const tcgLink = tcgOffer ? offerLink(TCGPLAYER_KEY, tcgOffer.url, r.region, "product-best") : null;
-  // The buy bar's "Price + shipping" top: the cheapest delivered store, unless TCGplayer's price beats it (compared by its
-  // price, shipping at checkout) — the same winner the card shows in that ranking. Null when no store has measured shipping:
+  // The buy bar's "Price + shipping" top: the cheapest delivered store, unless TCGplayer's price beats it and every
+  // store's own price (its shipping is at checkout) — the same winner the card shows in that ranking. Null when no store has measured shipping:
   // the bar then repeats the price top, as the card does.
   const totalDelivered = totalBest ? totalBest.o.priceCents + totalBest.ship!.min : null;
   const totalStore =
-    tcgOffer && tcgLink && (totalDelivered == null || tcgOffer.priceCents < totalDelivered)
+    tcgOffer && tcgLink && best?.marketplace && (totalDelivered == null || tcgOffer.priceCents < totalDelivered)
       ? { cents: tcgOffer.priceCents, storeName: tcgOffer.storeName, href: tcgLink.href, rel: tcgLink.rel, retailer: offerRetailer(tcgOffer.store, tcgOffer.storeName, r.market), marketplace: true, storeKey: tcgOffer.store, product: p.slug }
       : totalBest && totalLink
         ? { cents: totalBest.o.priceCents, totalCents: totalDelivered!, storeName: totalBest.o.storeName, href: totalLink.href, rel: totalLink.rel, retailer: offerRetailer(totalBest.o.store, totalBest.o.storeName, r.market), marketplace: false, storeKey: totalBest.o.store, product: p.slug }
