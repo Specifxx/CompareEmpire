@@ -3917,3 +3917,17 @@ MTG Compare). Fifteen listings in stock here were not a box anyone could order a
   the buyer asks for them sealed.
 - Read against every sentence and all 94,077 titles of the day: only these listings change. `tests/pickup-only.test.ts`, `tests/invite-only.test.ts`,
   `tests/page-stock-check.test.ts`. The rules are the same on MTG Compare.
+
+## 2026-12-22: A single pack blister and a checklane blister of one Pokémon are one page
+
+One pack, one promo card, two names: TCGplayer and most US shops say "Single Pack Blister [Slowpoke]", most Canadian and British ones "Checklane Blister -
+Slowpoke". Each name had a page, 35 pairs in all, from Vivid Voltage to Flowing Fists (6 February). Pitch Black's had 28 US shops on one page and 8 on the
+other, and the cheapest of all, $5.99, stood on the smaller while the bigger said $6.95.
+
+- `signatureTokens` in `lib/sealed-title.ts` files a one-pack blister that names its Pokémon under the "checklane" key. It is a rule and not a list, so the next
+  set is right from its first pre-order. TCGplayer lists no pair of the two for any Pokémon, and the two halves of each pair cost the same.
+- **With no Pokémon named they stay apart.** A bare "Checklane Blister" may be the premium one (three evolution cards, no coin), so it says less than "Single Pack".
+- "Delta Reign Spritzee Blister Pack", with no size, is the same one (`SAME_PRODUCT` in `lib/product-lines.ts`): the three-pack's Pokémon is Seel.
+- Read against every shop and eBay title of the day (78,119): 573 change key, every one a one-pack blister. The bigger page of each pair stays and the other
+  301s to it at the next price import (`planMoves`).
+- `tests/sealed-title.test.ts`.

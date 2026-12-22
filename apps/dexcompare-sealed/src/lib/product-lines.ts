@@ -325,6 +325,8 @@ const SAME_PRODUCT = new Map<string, string>([
   ["blister|me5|luxray", "blister|me5|checklane-luxray"],
   ["blister|me6|ampharos", "blister|me6|ampharos-checklane"],
   ["blister|me6|delphox", "blister|me6|checklane-delphox"],
+  // The same of the plain one: "Delta Reign Spritzee Blister Pack" (EUR 7.50 to $11). The three-pack blister's Pokemon is Seel.
+  ["blister|me6|spritzee", "blister|me6|checklane-spritzee"],
 ]);
 
 /** The product a title's own words name, or the one it is another wording of. */

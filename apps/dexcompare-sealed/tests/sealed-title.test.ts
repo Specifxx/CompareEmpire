@@ -263,6 +263,29 @@ test("a retailer's edition or bundle of a set product is not the product", () =>
   assert.ok(!key("Pitch Black Premium Checklane Blister [Tyrunt, Tyrantrum] (Target Exclusive)").startsWith("REJECT"));
 });
 
+// 22 December 2026: 28 US shops on one page and 8 on the other, the cheapest of them ($5.99) on the smaller page.
+test("a single pack blister and a checklane blister of one Pokémon are one product", () => {
+  const same = (k: string, titles: string[]) => titles.forEach((t) => assert.equal(key(t), k, t));
+  same("blister|me5|checklane-slowpoke", [
+    "Pitch Black Single Pack Blister [Slowpoke] - ME05: Pitch Black (ME05)",
+    "Pokemon Mega Evolution - Pitch Black Checklane Blister Pack [Slowpoke]",
+    "Pokémon TCG: Pitch Black - Checklane Blister - Slowpoke",
+  ]);
+  same("blister|me7|checklane-tynamo", [
+    "Flowing Fists Single Pack Blister [Tynamo]",
+    "Pokémon TCG: Flowing Fists - Blister Pack - Single Booster - Tynamo Promo Card",
+    "Pokemon Flowing Fists ME07  [Tynamo] Checklane Blister",
+    "Mega Evolution Flowing Fists - Checklane Blister Pack (Tynamo) (Pre-Order)",
+  ]);
+  same("blister|me6|checklane-spritzee", ["Mega Evolution: Delta Reign - Single Pack Blister [Spitzee]", "Delta Reign Spritzee Blister Pack", "Pokemon Delta Reign Blister Pack Spritzee"]);
+  // Another Pokémon is another product.
+  assert.notEqual(key("Pokemon TCG: Flowing Fists - Premium Checklane Blister - Bastiodon"), key("Flowing Fists Single Pack Blister [Tynamo]"));
+  assert.notEqual(key("Pokémon Delta Reign Checklane Blister - Spritzee"), key("Delta Reign 3 Pack Blister [Seel]"));
+  // With no Pokémon named, a checklane blister may be the premium one.
+  assert.equal(key("[Pre-Order] Pokémon ME07 Flowing Fists Single Pack Blister"), "blister|me7|1pack");
+  assert.equal(key("Flowing Fists Checklane Blister Pack"), "blister|me7|checklane");
+});
+
 test("single-pack, 2-pack and 3-pack blisters of one Pokémon are three products", () => {
   const three = key("Obsidian Flames 3 Pack Blister [Houndstone]");
   const single = key("Obsidian Flames Single Blister Pack [Houndstone]");
@@ -1094,7 +1117,7 @@ test("pack counts: 1bs, 3er, Blister de 3, Three Booster, and the retailers' own
   assert.equal(key("Pokémon TCG: Paldea Evolved Three Booster Blister [ONE BLISTER AT RANDOM]"), "blister|sv2|");
   assert.equal(key("5-Pack Kanto Power Mini Tins"), "tin|-|5pack-kanto-mini-power");
   assert.equal(key("151 Mini Tin 5-pack (Meowth)"), "tin|sv3pt5|5pack-meowth-mini");
-  assert.equal(key("Obsidian Flames: Paldean Wooper 1-Pack Blister"), "blister|sv3|1pack-wooper");
+  assert.equal(key("Obsidian Flames: Paldean Wooper 1-Pack Blister"), "blister|sv3|checklane-wooper");
   assert.equal(key("Pokémon TCG: Scarlet & Violet—151 2-Pack Blister [Oddish, Gloom & Vileplume]"), "blister|sv3pt5|2pack-vileplume");
 });
 
