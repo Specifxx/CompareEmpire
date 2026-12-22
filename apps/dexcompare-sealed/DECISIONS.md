@@ -3970,3 +3970,18 @@ page only ends when its last row goes, and a store we could not read that day ke
 listed, so its address led to the list of every blister: 37 products tonight, among them "Destined Rivals Single Pack Blister [Eevee]", 14 of whose 15 stores had
 moved to the checklane page. `movedAway` sends such an address to the product its name reads as today, when that one is listed, with the product's id so that its
 price alerts follow. A page that is listed is never sent anywhere. All 37 read, all right. `tests/tcgplayer-join.test.ts`.
+
+## 2026-12-22: Small words and misspelt names no longer give a listing a page of its own
+
+A product's key keeps every word of a title that could tell two products apart, so one small or misspelt word made a second page, too few stores for a list, and
+its price was missing from the product's page. Read against all 76,990 store titles and 20,000 eBay titles we hold; every title whose key changes was read.
+
+- **"und"** ("Mini-Tin Leon und Charizard", "Englisch NEU und OVP") says nothing. Two right eBay listings had been cleared out for it.
+- **"Collector's Tin"** is a tin: every tin is sold under that name by some store ("Hidden Fates - Collector's Tin (Raichu GX)"). The Collector Chest is not.
+- **Champion's Path's Pin Collections** are read by the gym (`CHAMPIONS_PATH_PINS` in `lib/product-lines.ts`), whatever the wave, the word "gym" or the promo card
+  beside it. A title with several gyms, or none, is no gym's.
+- **`SAME_PRODUCT`** gains Shining Fates' two Premium Collections (split over 13 pages, so neither was listed), the Celebrations Collector Chest, and the
+  2-pack blister of the three Galarian birds.
+- **130 misspellings** (`lib/title-spelling.ts`), each a name that is nothing else in any language our stores write in: "Mega Moonlight Tin" (Moonlit), "Cynthias
+  Garchomp", "Ninetails", "Mega Diance". "Lilie" and "Evoli" are names in French and German, so they are not there.
+- Left apart on purpose: "Mabosstiff ex Showcase" and "Mabosstiff ex Box" (two products at TCGplayer), the "International" Galarian tins, "Battle Academy" by year.

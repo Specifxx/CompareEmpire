@@ -443,6 +443,11 @@ test("multiUnit: quantity wording per type; N-pack is fine for a blister, bundle
   assert.equal(multiUnit("Pokemon SV3.5 151 Ultra-Premium Collection", "upc"), false, "3.5 is the set");
   assert.equal(multiUnit("Pokemon Double Crisis Booster Box", "booster-box"), false, "Double Crisis is a set");
 });
+test("a German listing's \"neu und OVP\" is new in its box, not another product", () => {
+  assert.equal(relevantToProduct("Pokémon Pokemon GO Tin Pikachu Englisch NEU Und OVP", target("Pokemon GO Tin [Pikachu]")), true);
+  assert.equal(relevantToProduct("Pokémon Paldean-Fates Tin-Box 2024 Iron Treads ex Englisch Neu und OVP", target("Paldean Fates Tin [Iron Treads ex]")), true);
+});
+
 test("a multi-unit Costco mini tin is not the single Prismatic Evolutions Mini Tin", () => {
   const PRISM_TIN = target("Prismatic Evolutions Mini Tin");
   assert.equal(relevantToProduct("Prismatic Evolutions Costco 8-Pack Mini Tin Box", PRISM_TIN), false);
