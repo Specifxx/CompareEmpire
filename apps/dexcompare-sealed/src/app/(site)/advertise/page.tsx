@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AdvertiseKit } from "@/components/advertise/AdvertiseKit";
 import { SpotlightSignup } from "@/components/advertise/SpotlightSignup";
 import { adSite } from "@/lib/advertise/packages";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
 import { FeatureListingForm } from "@/components/FeatureListingForm";
 import { MAX_WEEKS, WEEK_PRICE_USD } from "@/lib/featured-ads";
@@ -15,7 +16,8 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/advertise` },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/advertise` },
+  // A page's openGraph replaces the site's whole one, so it names the site's picture itself.
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/advertise`, images: [DEFAULT_OG_IMAGE] },
 };
 
 export default function AdvertisePage() {

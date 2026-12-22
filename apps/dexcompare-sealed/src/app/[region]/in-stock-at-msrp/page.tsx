@@ -16,6 +16,7 @@ import { money, timeAgo } from "@/lib/format";
 import { thumb } from "@/lib/images";
 import { msrpGapText, NEAR_RETAIL_PATH, NEAR_RETAIL_PCT, NEAR_RETAIL_PLACEMENT } from "@/lib/near-retail";
 import { nearRetailData, type NearRetailRow, type WatchRow } from "@/lib/near-retail-data";
+import { msrpPicks } from "@/lib/og/msrp-card";
 import { regionOrNotFound, type RegionInfo } from "@/lib/regions";
 import { RRP_NOTE } from "@/lib/rrp";
 import { SET_BY_CODE } from "@/lib/sets";
@@ -39,12 +40,14 @@ function usOnly(region: string): RegionInfo {
 }
 
 export async function generateMetadata({ params }: { params: { region: string } }): Promise<Metadata> {
-  usOnly(params.region);
-  const { total } = await getData();
+  const r = usOnly(params.region);
+  const [{ groups, total }, checked] = await Promise.all([getData(), lastCheckedAt(r.market)]);
   const description = total
     ? `${total} Pokémon booster boxes, ETBs, bundles and packs are in stock at a US store today at MSRP or no more than ${NEAR_RETAIL_PCT}% over it. The cheapest store for each, checked twice a day, and an email when the rest are back near retail.`
     : `Which Pokémon booster boxes, ETBs and bundles are in stock at a US store at or near MSRP today, checked twice a day, and an email when one is.`;
-  return { ...pageMeta({ title: TITLE, description, path: NEAR_RETAIL_PATH }), title: fitTitle(TITLE) };
+  // The link's picture: four of today's rows with their photos and prices (app/og/msrp). The day keeps an old copy off a new post.
+  const image = msrpPicks(groups.flatMap((g) => g.rows)).length ? `/og/msrp${checked ? `?d=${checked.toISOString().slice(0, 10)}` : ""}` : null;
+  return { ...pageMeta({ title: TITLE, description, path: NEAR_RETAIL_PATH, image }), title: fitTitle(TITLE) };
 }
 
 export default async function InStockAtMsrpPage({ params }: { params: { region: string } }) {

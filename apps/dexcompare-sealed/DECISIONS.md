@@ -3696,3 +3696,16 @@ foreign or another product), and 123 get their first. A second export wrote the 
 **How it was checked:** all 77,920 titles in the database were run through the old and the new code and every one whose key changed was read;
 then each moved listing far from its new page's middle price was looked at, which found what reading had missed (the Chinese boxes). Do both
 again for the next rule. `tests/product-lines.test.ts`, `tests/sealed-title.test.ts`, `tests/focus.test.ts`, `tests/importer.test.ts`.
+
+## 2026-12-22: "In stock at MSRP" shows its products when the link is posted
+
+A Reddit link post shows its title and one picture, and this is the page we post most weeks. Its picture was the site's general card. It is
+now `/og/msrp` (`src/lib/og/msrp-card.tsx`): up to four of the day's rows, one of each type (box, ETB, bundle, pack; the newest set's first),
+each with its photo, its price and TPCi's MSRP. Only what the page itself lists with a buy button: never a pre-order, a product no store has, or
+one without a photo; with nothing at MSRP the page keeps the general card.
+
+- Drawn on its first request and kept by the CDN for a day, like `/og/p`. The page's og:image carries the day its prices were read (`?d=`), so
+  a link posted after an import never shows an older day's prices, and it is one picture a day at most.
+- `/advertise` had no picture at all: a page's `openGraph` replaces the site's whole one. It names the general card now. We opened 86 pages of
+  this site, and no other kind was missing one.
+- `tests/msrp-og.test.ts`.
