@@ -14,7 +14,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { set: d20, sha: 2b5f345c3d9e574693d6ac44eb3807e15f3cf2bf, day: '2026-12-19 23:40:00' }
+          - { set: now-dex, sha: 97ce80e4420645bf465624a52b7547312ad65197, day: '2026-12-22 05:00:00', arm: 'before', data: '6af72228eb0bd8f39cd34b2fadf117fb4ca44ef0' }
+          - { set: now-dex, sha: 6af72228eb0bd8f39cd34b2fadf117fb4ca44ef0, day: '2026-12-22 05:00:00', arm: 'after', data: '' }
     steps:
       - uses: actions/checkout@v4
         with: { path: tool, sparse-checkout: judge }
@@ -29,8 +30,10 @@ jobs:
         env:
           FAKETIME_DONT_FAKE_MONOTONIC: "1"
           PUBLIC_DATA_MODE: files
+          ARM: "${{ matrix.arm }}"
         run: |
           cd site/apps/dexcompare-sealed
+          if [ -n "${{ matrix.data }}" ]; then git fetch -q --depth 1 origin ${{ matrix.data }} && git checkout FETCH_HEAD -- data; fi
           npm ci --no-audit --no-fund >/dev/null
           npx prisma generate >/dev/null
           cp next.config.js next.real.js
@@ -44,4 +47,4 @@ jobs:
           tail -5 site/apps/dexcompare-sealed/server.log
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "shots-${{ matrix.set }}", path: shots, retention-days: 7 }
+        with: { name: "shots-${{ matrix.set }}${{ matrix.arm }}", path: shots, retention-days: 7 }
