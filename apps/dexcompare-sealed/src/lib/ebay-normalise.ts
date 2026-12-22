@@ -315,7 +315,7 @@ export function relevantToProduct(title: string, p: ItemTarget): boolean {
 /** A listing for one product's item feed. `floor` is the type's floor in the marketplace's currency. */
 export function normaliseItemFeed(raw: unknown, marketplace: MarketplaceId, now: number, target: ItemTarget): FeedItem | null {
   const it = baseItem(raw, marketplace, now, "item");
-  if (!it || refusedListing(it.title) || refusedForType(it.title, target.type) || !relevantToProduct(it.title, target)) return null;
+  if (!it || refusedListing(it.title, target.type) || refusedForType(it.title, target.type) || !relevantToProduct(it.title, target)) return null;
   if (Number(it.price.value) < typeFloor(target.type, marketplace)) return null;
   return it;
 }

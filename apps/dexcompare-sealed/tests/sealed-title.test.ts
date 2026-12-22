@@ -75,6 +75,7 @@ test("singles, slabs, accessories, lots and store-made products are refused", ()
   assert.equal(key("Pokemon TCG Random Assorted 50-Card Value Lot - Bonus Holos"), "REJECT:not-sealed");
   assert.equal(key("ULTRA Pack - Pokemon 5-Card Hit Pack"), "REJECT:not-sealed");
   assert.equal(key("Surging Sparks Card Sleeves (65ct)"), "REJECT:accessory");
+  assert.equal(key("Pokemon Card Game Official Card Long Card Box 30th Celebration"), "REJECT:accessory"); // S$15, the first line of Singapore's collections page
   assert.equal(key("Ultra Pro Pokémon Elite Trainer Box Acrylic Case"), "REJECT:accessory");
   assert.equal(key("Pokemon TCG - Sword & Shield - Vivid Voltage - Collectors Album"), "REJECT:accessory");
   assert.equal(key("3x Surging Sparks Elite Trainer Box"), "REJECT:multiple");
@@ -1128,6 +1129,7 @@ test("the 30th Celebration under the anniversary's name, which many shops use al
   assert.equal(key("Celebraciones 30th Booster Bundle - INGLÉS"), "cel30|booster-bundle");
   assert.equal(key("Celebraciones 30th Booster Bundle - ESPAÑOL"), "REJECT:foreign");
   assert.equal(key("Pokemon TCG: 30th Anniversary - Booster Pack Korean"), "REJECT:foreign");
+  assert.equal(key("Pokemon Mew Ultra Premium Collection Box China"), "REJECT:foreign");
   all("tin|cel30|mini", ["Pokemon: 30th Anniversary - MiniTin", "Pokémon 30th – Minitin (Portada al azar) – 🇬🇧"]);
   assert.equal(key("Pok 30th Ann. Greninja EX Tin MAX 1 PER KLANT"), "tin|cel30|ex-greninja");
   assert.equal(key("Pok 30th Ann. Battle Deck Victini MAX 2 PER KLANT"), "deck|cel30|battle-espeon-ex");
@@ -1151,4 +1153,14 @@ test("…but a date is no anniversary, and the year's other products belong to n
   all("collection|-|crafter", ["Pokemon - 30th Anniversary - Deck Crafter's Collection", "POKEMON DECK CRAFTER’S COLLECTION Q4 2026"]);
   // "UPC" is the box when the title is the anniversary's; the metal cards from inside it are not.
   assert.equal(key("Pok 30th Ann. Umbreon UPC MAX 1 PER KLANT"), "upc|30th-night");
+  // "Celebrations" is 2021's set, unless the title says the 30th and never the 25th (2026-12-22, eBay rows that stood on 2021's pages)
+  all("cel30|etb", [
+    "Pokemon 30th Anniversary Celebrations Elite Trainer Box",
+    "Pokémon TCG Celebrations Elite Trainer Box 30th Anniversary",
+    "Pokémon TCG Elite Trainer Box Celebrations 30 Celebration ENGLISCH",
+  ]);
+  assert.equal(key("Pokémon TCG Celebrations Mini Tin Sealed 30th Anniversary English Booster"), "tin|cel30|mini");
+  assert.equal(key("Pokémon TCG Celebrations Ultra-Premium Collection Box Day Version"), "upc|30th-day");
+  all("cel25|etb", ["Pokemon Celebrations Elite Trainer Box 25th Anniversary", "Pokemon TCG: Celebrations Elite Trainer Box", "Celebrations 25th Anniversary Elite Trainer Box"]);
+  assert.equal(detectSet("25th Anniversary Celebrations Prime Collection Sealed NEU - Pokemon 30th Hype")?.code, "cel25");
 });

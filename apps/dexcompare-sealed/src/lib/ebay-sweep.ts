@@ -336,10 +336,8 @@ export type MatchMiss = "rejected" | "no-product" | "ambiguous";
 
 /** The product a listing title IS, in this marketplace's index, or why not. */
 export function matchListing(title: string, index: SweepIndex): { product: SweepProduct } | { miss: MatchMiss } {
-  if (refusedListing(title)) return { miss: "rejected" };
   const id = sealedIdentity(title, false);
-  if (!id) return { miss: "rejected" };
-  if (refusedForType(title, id.type)) return { miss: "rejected" };
+  if (!id || refusedListing(title, id.type) || refusedForType(title, id.type)) return { miss: "rejected" };
   const exact = index.byKey.get(id.groupKey);
   if (exact) return { product: exact };
   const kind = TYPE_BY_KEY.get(id.type)?.kind;

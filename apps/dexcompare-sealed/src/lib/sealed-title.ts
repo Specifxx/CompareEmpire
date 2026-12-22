@@ -191,7 +191,7 @@ const FOREIGN = new RegExp(
     "\\s-\\s*(?:jp|jpn|jap|kr|cn|de|deu|fr|it|ita|es|esp|pt|nl|pl)\\s*$",
     // Simplified and Traditional Chinese: "Greninja Card Box S-CH", "(Edicion china simplificada)", and the mainland's own set
     // codes ("White Flare CSV10.6C Jumbo Booster Box", EUR 80 on the English box's page).
-    "\\b[st]\\s*-\\s*ch\\b|\\bedicion\\s*china\\b|\\bsimplificad[ao]\\b|\\bcsv\\s*\\d",
+    "\\b[st]\\s*-\\s*ch\\b|\\bedicion\\s*china\\b|\\bbox\\s*china\\s*$|\\bsimplificad[ao]\\b|\\bcsv\\s*\\d",
     // Two French set names hold an English one of another year: "Evolutions Prismatiques" and "Evolutions a Paldea" were filed as
     // XY Evolutions, a 2016 set. "Etincelles Deferlantes" (Surging Sparks) had a page of its own.
     "\\bevolutions?\\s*(?:prismatiques?|a\\s*paldea)\\b|\\betincelles?\\s*deferlantes?\\b",
@@ -280,7 +280,7 @@ const LAST_CODE = /\|\s*(?:ITA|IT|ESP|ES|FRA|FR|DEU|DE)\s*$|\s(?:ESP|ES|ITA|DEU)
 // pencils and erasers are judged by merch(): the TCG's own Figure Collections,
 // Pencil Tins and Eraser Blisters (boosters inside) stay.
 const ACCESSORY =
-  /\bmoncolle\b|\btakara\s*tomy\b|\btomy\b|\bsanei\b|\bfunism\b|\bre-?ment\b|\bgashapon\b|\bblind\s*box\b|\bbath\s*bomb\b|\bwith\s*(?:sweets|candy|candies|gum|chewing\s*gum|snacks?)\b|\bpokepla\b|\bmodel\s*kit\b|\bquick\s*model\b|\bbandai\b|\bmetallic\s*figure\b|\bvinyl\b|\bbuilding\s*toy\b|\bmega\s*bloks\b|\bbox\s*sign\b|\bplastic\s*model\b|\bplamo\b|\bsleeves\b|\bfundas?\b|\bdeck\s*shields?\b|\bdeck\s*(?:box|case|protectors?)\b|\bd-?\s*box\b|\bultra\s*pro\b|\balcove\b|\bflip\s*box\b|\bcard\s*(?:case|holder|protectors?|saver)\b|\btop\s*-?\s*loaders?\b|\bplay\s*-?\s*mats?\b|\bportfolio\b|\balbums?\b|\bstorage\b|\bacryli(?:c|que)\b|\bprotectors?\b|\bmagnetic\b|\buv\s*(?:case|protection|resistant)\b|\bdisplay\s*(?:stand|frame)\b|\bcarry(?:ing)?\s*case\b|\bdice\b|\bdamage\s*counters?\b|\bplush(?:ie)?s?\b|\bfunko\b|\blego\b|\bmega\s*construx\b|\bkeychains?\b|\blanyards?\b|\bbackpacks?\b|\bt-?\s*shirts?\b|\bhoodie\b|\bmug\b|\bpuzzle\b|\bnintendo\b|\bswitch\b|\bvideo\s*game\b|\bstickers?\s*(?:book|sheet|pack)\b|\bbooster\s*box\s*protector\b/i;
+  /\blong\s*card\s*box\b|\bcard\s*storage\s*box\b|\bmoncolle\b|\btakara\s*tomy\b|\btomy\b|\bsanei\b|\bfunism\b|\bre-?ment\b|\bgashapon\b|\bblind\s*box\b|\bbath\s*bomb\b|\bwith\s*(?:sweets|candy|candies|gum|chewing\s*gum|snacks?)\b|\bpokepla\b|\bmodel\s*kit\b|\bquick\s*model\b|\bbandai\b|\bmetallic\s*figure\b|\bvinyl\b|\bbuilding\s*toy\b|\bmega\s*bloks\b|\bbox\s*sign\b|\bplastic\s*model\b|\bplamo\b|\bsleeves\b|\bfundas?\b|\bdeck\s*shields?\b|\bdeck\s*(?:box|case|protectors?)\b|\bd-?\s*box\b|\bultra\s*pro\b|\balcove\b|\bflip\s*box\b|\bcard\s*(?:case|holder|protectors?|saver)\b|\btop\s*-?\s*loaders?\b|\bplay\s*-?\s*mats?\b|\bportfolio\b|\balbums?\b|\bstorage\b|\bacryli(?:c|que)\b|\bprotectors?\b|\bmagnetic\b|\buv\s*(?:case|protection|resistant)\b|\bdisplay\s*(?:stand|frame)\b|\bcarry(?:ing)?\s*case\b|\bdice\b|\bdamage\s*counters?\b|\bplush(?:ie)?s?\b|\bfunko\b|\blego\b|\bmega\s*construx\b|\bkeychains?\b|\blanyards?\b|\bbackpacks?\b|\bt-?\s*shirts?\b|\bhoodie\b|\bmug\b|\bpuzzle\b|\bnintendo\b|\bswitch\b|\bvideo\s*game\b|\bstickers?\s*(?:book|sheet|pack)\b|\bbooster\s*box\s*protector\b/i;
 // "Binder" is an accessory unless it's the sealed Binder Collection.
 const BINDER = /\bbinder\b/i;
 
@@ -459,6 +459,14 @@ function matchers() {
 }
 
 /**
+ * "Celebrations" is 2021's set, but shops and eBay sellers write it for 2026's 30th Celebration too ("Celebrations Elite Trainer Box 30th
+ * Anniversary", "Celebrations Ultra-Premium Collection Box Day Version"). It is the 30th's when the title says so and never names the 25th.
+ */
+function the30ths(t: string): boolean {
+  return (SAYS_30TH.test(t) || /\b(?:day|night)\s*version\b/i.test(t)) && !/\b25\s*(?:th|\.)?\s*(?:anniversary|celebrations?)\b|\b25th\b|\b2021\b/i.test(t);
+}
+
+/**
  * The set a title names, or null. Series-named sets ("Scarlet & Violet") are
  * only returned when no other set matches, because every set in a series is
  * sold as "Scarlet & Violet—<set>".
@@ -466,7 +474,7 @@ function matchers() {
 export function detectSet(title: string): PokemonSet | null {
   const t = normalizeTitle(title);
   const m = matchers();
-  for (const s of m.specific) if (s.re.test(t)) return s.set;
+  for (const s of m.specific) if (s.re.test(t)) return s.set.code === "cel25" && the30ths(t) ? SET_BY_CODE.get("cel30")! : s.set;
   if (SAYS_30TH.test(t)) return SET_BY_CODE.get("cel30")!;
   for (const s of m.generic) if (s.re.test(t)) return s.set;
   return null;
@@ -480,7 +488,7 @@ function setsNamed(title: string): number {
   let rest = normalizeTitle(title);
   let n = 0;
   for (const s of matchers().specific) {
-    if (!s.re.test(rest)) continue;
+    if (!s.re.test(rest) || (s.set.code === "cel25" && the30ths(title))) continue;
     n++;
     rest = rest.replace(new RegExp(s.re.source, "gi"), " ");
   }

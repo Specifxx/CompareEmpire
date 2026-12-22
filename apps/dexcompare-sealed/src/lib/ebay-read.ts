@@ -100,7 +100,7 @@ export function rowIsSafe(r: ListingRow, type?: TypeKey): boolean {
  */
 function refusedAtRead(r: ListingRow, type?: TypeKey): boolean {
   if (/\|(?:chase|set:)/.test(r.feed)) return false;
-  return refusedListing(r.title) || (type !== undefined && refusedForType(r.title, type));
+  return refusedListing(r.title, type) || (type !== undefined && refusedForType(r.title, type));
 }
 
 /** The product type a sealed feed is FOR (an item feed: the product's; a type feed: its slug's), so the per-type rules apply too. */
