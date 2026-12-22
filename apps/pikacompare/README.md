@@ -15,3 +15,6 @@ npm test
 
 Vercel: project root `apps/pikacompare`, framework Next.js, output `out`. Production builds only on DexCompare's daily
 `[deploy]` data commit. Enable Web Analytics in the Vercel dashboard before launch.
+
+Released 2026-12-22 on the owner's yes, with DexCompare. (The build gate builds PikaCompare only when a release commit touches this folder or
+DexCompare's public data.)

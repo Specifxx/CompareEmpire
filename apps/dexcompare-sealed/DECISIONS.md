@@ -3565,3 +3565,8 @@ the live sitemap, and the sitemap names only 850 product pages, a cap that is th
 - At most 1,000 a run (it was 300), still 100 a request: the first round of 6,250 pages takes a week, then a normal day is a few hundred.
   If Bing Webmaster shows its "batch mode" note again (8 November), lower `INDEXNOW_RUN_MAX`.
 - The job still needs no install and fails loudly. `tests/indexnow.test.ts`.
+
+## 2026-12-22: Released the same day, on the owner's yes
+
+The owner asked for one urgent release of everything merged on 22 December ("When all pending tasks are done do an urgent deploys of all
+these changes"), rather than waiting for the next scheduled build. This entry is that release; no code changes with it.
