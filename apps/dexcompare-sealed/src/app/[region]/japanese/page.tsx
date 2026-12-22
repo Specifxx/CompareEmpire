@@ -139,7 +139,7 @@ export default async function JapanesePage({ params }: { params: { region: strin
           <Empty actions={[{ href: `/${r.region}/sealed?stock=in`, label: "Everything in stock" }]}>
             No {r.adjective} store we track lists a Japanese booster box or pack right now.
           </Empty>
-          <div className="mt-4">{strip}</div>
+          <div className="mt-4 empty:hidden">{strip}</div>
         </Section>
       ) : (
         groups.map(({ set, products: ps }, i) => {

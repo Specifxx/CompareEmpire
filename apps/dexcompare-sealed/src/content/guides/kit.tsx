@@ -473,7 +473,7 @@ export function GuideStrip({ guide, r }: { guide: Guide; r: RegionInfo }) {
   const t = ctx.startsWith("type:") ? TYPE_BY_SLUG.get(ctx.slice(5)) ?? null : null;
   const name = t ? (t.plural.startsWith("Pokémon") ? t.plural : `Pokémon ${t.plural}`) : "Pokémon sealed";
   return (
-    <div className="my-10">
+    <div className="my-10 empty:hidden">
       <EbayStrip
         region={r.region}
         context={ctx}
