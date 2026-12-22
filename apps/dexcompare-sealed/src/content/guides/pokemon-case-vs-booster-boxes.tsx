@@ -1,7 +1,7 @@
 // Guide: is a sealed Pokémon case cheaper than the same number of single boxes? (2026-12-22). What a case of each product holds, then
 // the sum with today's prices: the cheapest open case against its count of the cheapest open single, set by set. Case counts are the
 // ones stores print on their own listings (DA Card World, Blackwolf Collectibles, Burbank Cards, read 22 December 2026) and the ones
-// sealed-title.ts holds a case listing to. One store's cases are left out: see CASE_STORES_LEFT_OUT in data.ts.
+// sealed-title.ts holds a case listing to.
 import Link from "next/link";
 import type { ProductCardData } from "@/lib/data";
 import { money, plural } from "@/lib/format";

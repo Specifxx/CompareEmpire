@@ -10157,17 +10157,6 @@
     ]
   },
   {
-    "key": "primepulltcg",
-    "name": "Primepull TCG",
-    "base": "https://primepulltcg.com",
-    "market": "US",
-    "platform": "woocommerce",
-    "country": "US",
-    "collections": [
-      "pokemon"
-    ]
-  },
-  {
     "key": "prodigygames",
     "name": "Prodigy Games",
     "base": "https://prodigy-games.myshopify.com",

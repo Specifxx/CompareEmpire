@@ -5,11 +5,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { isBlockedStore } from "../src/lib/blocked-stores";
 
 process.env.PUBLIC_DATA_MODE = "files";
 
 interface Offer { productId: string; market: string; store: string; priceCents: number; inStock: boolean }
-const offers = JSON.parse(readFileSync("data/public/offers.json", "utf8")) as Offer[];
+// A banned store's rows never reach a page, though a data file from before the ban still holds them (public-data/store.ts).
+const offers = (JSON.parse(readFileSync("data/public/offers.json", "utf8")) as Offer[]).filter((o) => !isBlockedStore(o.store));
 const products = JSON.parse(readFileSync("data/public/products.json", "utf8")) as { id: string; slug: string }[];
 const slugOf = new Map(products.map((p) => [p.id, p.slug]));
 const groups = new Map<string, Offer[]>();

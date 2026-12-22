@@ -16,11 +16,11 @@ const card = (productType: string, cents: number | null, stores: number, marketp
 test("a pre-order page opens with the cheapest booster box and Elite Trainer Box, each with its store", () => {
   const open = [
     { productType: "Booster Pack", cents: 499, store: "Pack Shop" },
-    { productType: "Elite Trainer Box", cents: 5524, store: "Primepull TCG" },
+    { productType: "Elite Trainer Box", cents: 5524, store: "Pack Shop" },
     { productType: "Booster Box", cents: 15999, store: "Dearer Shop" },
     { productType: "Booster Box", cents: 14997, store: "Larry's Game Store" },
   ];
-  assert.equal(partsText(preorderAnswer("Flowing Fists", REGIONS.us, open, DAY)), "Cheapest Flowing Fists pre-orders in the US on 22 Dec 2026: Booster Box $149.97 at Larry's Game Store, Elite Trainer Box $55.24 at Primepull TCG.");
+  assert.equal(partsText(preorderAnswer("Flowing Fists", REGIONS.us, open, DAY)), "Cheapest Flowing Fists pre-orders in the US on 22 Dec 2026: Booster Box $149.97 at Larry's Game Store, Elite Trainer Box $55.24 at Pack Shop.");
   // One type open: one price. Nothing open: it says so, never a price.
   assert.equal(partsText(preorderAnswer("Flowing Fists", REGIONS.sg, [{ productType: "Booster Box", cents: 30000, store: "TEFUDA" }], DAY)), "Cheapest Flowing Fists pre-orders in Singapore on 22 Dec 2026: Booster Box S$300 at TEFUDA.");
   assert.equal(partsText(preorderAnswer("Flowing Fists", REGIONS.nz, [], DAY)), "No New Zealand store we check was taking Flowing Fists pre-orders on 22 Dec 2026.");

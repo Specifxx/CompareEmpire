@@ -35,6 +35,8 @@
 // - legendsandcollectables (AU, Shopify): last good read 23 Nov.
 // - geekfactorydeauville (EU, WooCommerce): last good read 26 Nov.
 // Add any back once the probe reads it live again.
+//
+// Banned 2026-12-22 (owner; lib/blocked-stores.ts): primepulltcg (US). Here only so its old store page redirects; never add it back.
 export const RETIRED_STORES: Readonly<Record<string, "US" | "UK" | "CA" | "AU" | "EU">> = {
   industria61: "EU",
   tradingcardgamestore: "EU",
@@ -50,6 +52,7 @@ export const RETIRED_STORES: Readonly<Record<string, "US" | "UK" | "CA" | "AU" |
   fuhrioustc: "EU",
   legendsandcollectables: "AU",
   geekfactorydeauville: "EU",
+  primepulltcg: "US",
 };
 
 /** Where a retired store's old page goes: its own region's store directory, or null for a key that was never retired. */

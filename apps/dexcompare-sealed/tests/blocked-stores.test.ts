@@ -14,6 +14,8 @@ test("a banned store is matched by key, name, base URL or a custom domain", () =
   assert.ok(isBlockedStore("TCG Synergy"));
   assert.ok(isBlockedStore("https://tcgsynergy.myshopify.com"));
   assert.ok(isBlockedStore("https://www.tcg-synergy.ca"));
+  assert.ok(isBlockedStore("primepulltcg"));
+  assert.ok(isBlockedStore("Prime Pull TCG", "https://www.primepulltcg.com"));
   assert.ok(!isBlockedStore("thesidedeck", "The Side Deck", "https://thesidedeck.ca"));
   assert.ok(!isBlockedStore(undefined, null));
 });
