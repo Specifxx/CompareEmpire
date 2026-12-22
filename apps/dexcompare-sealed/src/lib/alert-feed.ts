@@ -17,6 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { floorCents, TYPE_BY_LABEL } from "./sealed-title";
 import { CASE_OF } from "./case-link";
+import { movedIds } from "./culled";
 import { SETS, type PokemonSet } from "./sets";
 import { inLaunchWindow, launchAlertId, LAUNCH_PRODUCTS } from "./launch";
 
@@ -30,6 +31,8 @@ export interface AlertFeed {
   site: string;
   generatedAt: string;
   items: Record<string, { n: string; u: string; p: Record<string, number>; c?: string }>;
+  /** Old product id → today's, for a page that joined another product's (lib/culled.ts): alerts set on it carry the old id. */
+  moved?: Record<string, string>;
   deals: { n: string; u: string; r: string; p: number; ref?: number; refLabel?: string }[];
 }
 
@@ -90,5 +93,6 @@ export function buildAlertFeed(dir = path.join(process.cwd(), "data", "public"),
   for (const list of dealsByMarket.values()) {
     for (const d of list.sort((a, b) => a.ratio - b.ratio).slice(0, 3)) deals.push({ n: d.n, u: d.u, r: d.r, p: d.p, ref: d.ref, refLabel: "store median" });
   }
-  return { v: 1, site: ALERT_SITE_KEY, generatedAt: now.toISOString(), items, deals };
+  const moved = movedIds(products.values(), dir);
+  return { v: 1, site: ALERT_SITE_KEY, generatedAt: now.toISOString(), items, ...(Object.keys(moved).length ? { moved } : {}), deals };
 }

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { demotePlaceholderPrices, demoteSuspectStores, distrustRead, dormantStores, dropHighOutliers, dropLowOutliers, dropUnlistedOptions, offerRef, pickName, planMoves, priceOf, rankImages, rowsFromReads, sourcesFor, type StoreRead } from "../src/lib/importer";
+import { demotePlaceholderPrices, demoteSuspectStores, distrustRead, dormantStores, dropHighOutliers, dropLowOutliers, dropUnlistedOptions, isBorrowedPhoto, offerRef, pickName, planMoves, priceOf, rankImages, rowsFromReads, sourcesFor, tcgPhotoKeys, type StoreRead } from "../src/lib/importer";
 import { readShopifyCollection } from "../src/lib/feeds";
 import { headlineOffer, offerStock, openStoreCount, rankOffers, OFFER_STALE_MS } from "../src/lib/sealed-offers";
 import type { FeedProduct } from "../src/lib/feeds";
@@ -238,6 +238,34 @@ test("images: TCGplayer's photo first, then a store photo named for the product,
   assert.deepEqual(rankImages([small, small, generic]), [generic.url, small.url]);
 });
 
+test("images: a page doesn't keep TCGplayer's photo of a product that stands on another page", () => {
+  const photo = (id: number) => `https://tcgplayer-cdn.tcgplayer.com/product/${id}_in_1000x1000.jpg`;
+  const of = (title: string) => {
+    const id = identify(title);
+    assert.ok(isIdentity(id), title);
+    return id;
+  };
+  const four = of("Pokémon 30th Celebration Mini Tin 4-Pack (Sam's Club)");
+  const one = of("Pokemon 30th Celebration Mini Tin");
+  const box = of("Pokemon Delta Reign Booster Box");
+  assert.notEqual(four.groupKey, one.groupKey);
+  const row = (identity: SealedIdentity, imageUrl: string) => ({ identity, title: identity.name, url: "https://x.example/p", priceCents: 5291, inStock: true, imageUrl });
+  const read = (s: StoreConfig, rows: StoreRead["rows"], photos?: StoreRead["photos"]): StoreRead => ({ store: s, ok: true, error: null, rows, products: rows.length, rediscovered: false, ms: 0, photos });
+  const keys = tcgPhotoKeys([
+    // A shop that hotlinks TCGplayer's photo doesn't say whose it is.
+    read(store, [row(one, photo(735958)), row(one, "https://cdn.shopify.com/s/files/1/mini-tin.jpg")]),
+    read(TCGPLAYER, [row(four, photo(735958))], [{ identity: box, imageUrl: photo(712094) }, { identity: box, imageUrl: photo(735958) }]),
+  ]);
+  assert.deepEqual([...keys], [[photo(735958), four.groupKey], [photo(712094), box.groupKey]]);
+
+  assert.equal(isBorrowedPhoto({ groupKey: one.groupKey, imageUrl: photo(735958) }, keys), true); // the four-pack's, on the page of one tin
+  assert.equal(isBorrowedPhoto({ groupKey: four.groupKey, imageUrl: photo(735958) }, keys), false);
+  // A photo this run knows nothing of (TCGplayer's row was not read), a shop's, or none: the page keeps what it has.
+  assert.equal(isBorrowedPhoto({ groupKey: one.groupKey, imageUrl: photo(1) }, keys), false);
+  assert.equal(isBorrowedPhoto({ groupKey: one.groupKey, imageUrl: "https://cdn.shopify.com/s/files/1/mini-tin.jpg" }, keys), false);
+  assert.equal(isBorrowedPhoto({ groupKey: one.groupKey, imageUrl: null }, keys), false);
+});
+
 test("stock states: stale rows are unknown and never the headline", () => {
   const now = Date.parse("2026-09-25T12:00:00Z");
   const fresh = new Date(now - 3600_000).toISOString();
@@ -352,6 +380,46 @@ test("moves: a swap blocks itself; a chain resolves whatever the order", () => {
   assert.deepEqual(planMoves(after, stored({ A: ["a"], B: ["b"] }), sells([["a", "k2"], ["b", "k3"]]), READ), []);
 });
 
+test("moves: two pages that turn out to be one product are the bigger one's, whichever wording was right", () => {
+  const X = "tin|-|charizard-ex-mega"; // 69 listings on 22 December 2026
+  const Y = "tin|-|charizard-mega"; // 118, and the page Google knew
+  const existing = [
+    { id: "small", groupKey: X },
+    { id: "big", groupKey: Y },
+  ];
+  const now = sells([["s1", X], ["s2", X], ["b1", X], ["b2", X], ["b3", X]]);
+  assert.deepEqual(planMoves(existing, stored({ small: ["s1", "s2"], big: ["b1", "b2", "b3"] }), now, READ), [{ id: "big", from: Y, to: X, over: "small" }]);
+  // The bigger page has the key already, or they are the same size: it stays, and the other's listings join it.
+  assert.deepEqual(planMoves(existing, stored({ small: ["s1", "s2"], big: ["b1"] }), now, READ), []);
+  assert.deepEqual(planMoves(existing, stored({ small: ["s1", "s2"], big: ["b1", "b2"] }), now, READ), []);
+  // Offers of a store that wasn't read this run may still be on the old key's side: only what is known to have left counts.
+  assert.deepEqual(planMoves(existing, stored({ small: ["s1", "s2"], big: ["b1", "unread1", "unread2"] }), now, READ), []);
+  // A bigger page with a listing left on its own key is still a product.
+  assert.deepEqual(planMoves(existing, stored({ small: ["s1"], big: ["b1", "b2", "b3"] }), sells([["s1", X], ["b1", X], ["b2", X], ["b3", Y]]), READ), []);
+});
+
+test("moves: a page takes a free key before another page's, and never one whose holder is leaving it", () => {
+  // SMALL leaves the key BIG is after for a free one, so nobody's page ends, whatever the order.
+  const existing = [
+    { id: "BIG", groupKey: "k1" },
+    { id: "SMALL", groupKey: "k2" },
+  ];
+  assert.deepEqual(planMoves(existing, stored({ BIG: ["a", "b", "c"], SMALL: ["d"] }), sells([["a", "k2"], ["b", "k2"], ["c", "k2"], ["d", "k3"]]), READ), [
+    { id: "SMALL", from: "k2", to: "k3" },
+    { id: "BIG", from: "k1", to: "k2" },
+  ]);
+  // Three wordings of one product: the biggest takes it, once.
+  const three = [
+    { id: "A", groupKey: "a" },
+    { id: "B", groupKey: "b" },
+    { id: "C", groupKey: "c" },
+  ];
+  const prev = stored({ A: ["a1"], B: ["b1", "b2"], C: ["c1", "c2", "c3"] });
+  assert.deepEqual(planMoves(three, prev, sells([["a1", "a"], ["b1", "a"], ["b2", "a"], ["c1", "a"], ["c2", "a"], ["c3", "a"]]), READ), [{ id: "C", from: "c", to: "a", over: "A" }]);
+  // A swap of two pages of different sizes is still a swap.
+  assert.deepEqual(planMoves(existing, stored({ BIG: ["a", "b"], SMALL: ["c"] }), sells([["a", "k2"], ["b", "k2"], ["c", "k1"]]), READ), []);
+});
+
 test("moves: a listing that sells the box and the case holds both pages, and moves each to its own new key", () => {
   const existing = [
     { id: "BOX", groupKey: "me6|booster-box" },
@@ -464,6 +532,9 @@ test("a new store's live feed: Beaches TCG lists its English and Japanese sealed
     "Pokemon 30th Anniversary Binder Collection": "collection|cel30|binder",
     "Pokemon 30th Anniversary Poster Collection": "collection|cel30|poster",
     "Pokemon 30th Anniversary Knock Out Collection": "collection|cel30|knock-out",
+    // Whichever of the two the shop sends: the page of the unnamed box and tin, not Greninja's or X's.
+    "Pokemon 30th anniversary ex box assorted": "collection|cel30|ex",
+    "Mega Charizard Tin - Assorted": "tin|-|charizard-ex-mega",
     "Pokemon 30th anniversary ETB": "cel30|etb",
     "Pokémon TCG: First Partner Illustration Collection—Series 2- 2 PER PERSON LIMIT": "collection|-|first-illustration-partner-series2",
     "journey together 3 pk blister": "blister|sv9|",
@@ -486,7 +557,8 @@ test("a new store's live feed: Beaches TCG lists its English and Japanese sealed
     "Phantasmal Flames - Booster Pack": "me2|booster-pack",
     "Ascended Heroes - Elite Trainer Box": "me2pt5|etb",
     "Raikou - 2 Pack Blister": "blister|-|2pack-raikou",
-    "Ascended Heroes - 2 pack blisters": "blister|me2pt5|2pack",
+    // Erika's and Larry's Collections: two packs on a card.
+    "Ascended Heroes - 2 pack blisters": "collection|me2pt5|erika-larry",
     "Perfect Order - Elite Trainer Box": "me3|etb",
     "Perfect Order - Three Booster Blister": "blister|me3|",
     "Perfect Order - Booster Box": "me3|booster-box",
@@ -523,8 +595,6 @@ test("a new store's live feed: Beaches TCG lists its English and Japanese sealed
     // "Booste box": no product word, so not even the Japanese section guesses.
     "nahil zero Booste box Japanese": "foreign",
     "Ultra Pro Playmat Mega Charizard X & Mega Charizard Y": "accessory",
-    // Greninja ex or Sylveon ex Box: one of two products.
-    "Pokemon 30th anniversary ex box assorted": "vague",
     "Pokemon 30th anniversary Tech Sticker Pack": "accessory",
     // The Charizard ex Special Collection by its photo, which the title alone would file as the Premium Collection.
     "Pokemon - Charizard Ex Box": "vague",
@@ -534,8 +604,6 @@ test("a new store's live feed: Beaches TCG lists its English and Japanese sealed
     "Mega Gengar tin": "vague",
     // Japanese too (its description says so), but the title never says it: no English set has the name, and the Japanese section needs the word.
     "Pokemon Ninja Spinner booster pack": "no-set",
-    // Mega Charizard X or Y: one of two products.
-    "Mega Charizard Tin - Assorted": "vague",
   });
 });
 

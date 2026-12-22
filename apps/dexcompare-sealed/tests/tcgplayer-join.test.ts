@@ -6,7 +6,7 @@ import { identify, isIdentity, type SealedIdentity } from "../src/lib/sealed-tit
 import { tcgSetTwins, type TcgProduct } from "../src/lib/tcgplayer";
 import { foldSetTwins, type ImportRow, type StoreRead } from "../src/lib/importer";
 import { TCGPLAYER, type StoreConfig } from "../src/lib/stores";
-import { mergedInto } from "../src/lib/focus";
+import { mergedPages, type ProductPage } from "../src/lib/focus";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -45,8 +45,8 @@ test("store noise no longer splits a 30th Celebration product from TCGplayer's p
 test("an assorted listing stays the assorted listing: 'may vary' is the same as no art named, never one art", () => {
   assert.equal(key("151 Mini Tin (Styles May Vary)"), key("151 Mini Tin"));
   assert.notEqual(key("151 Mini Tin (Styles May Vary)"), key("151 Mini Tin [Gengar & Poliwag]"));
-  // A count in brackets is not a set code: "[3PK]" and "(16Ct)" stay.
-  assert.equal(key("Delta Reign Checklane Blister (16Ct)"), "blister|me6|16ct-checklane");
+  // A count in brackets is not a set code: sixteen blisters are not one.
+  assert.equal(key("Delta Reign Checklane Blister (16Ct)"), "REJECT:multiple");
 });
 
 test("a Classic Collection card is a single card, never the Classic Collection pack or box", () => {
@@ -122,22 +122,59 @@ test("foldSetTwins files the stores' rows on TCGplayer's key, and only where TCG
   assert.equal(alone.rows[0].identity.groupKey, "collection|sv6pt5|illustration-kingambit");
 });
 
-test("a culled page whose listings moved goes to the page they moved to", () => {
-  const products = [
+test("a page that ended goes to the page its product has now", () => {
+  const products: ProductPage[] = [
     { id: "a", slug: "zapdos", groupKey: "tin|cel30|mini-zapdos", name: "30th Celebration Mini Tin [Zapdos]" },
-    { id: "b", slug: "zapdos-30c", groupKey: "tin|cel30|30c-mini-zapdos", name: "30th Celebration Mini Tin [Zapdos] [30C]" },
     { id: "c", slug: "kingambit", groupKey: "collection|-|illustration-kingambit", name: "Kingambit Illustration Collection" },
+    { id: "f", slug: "pikachu-v", groupKey: "collection|-|pikachu-v", name: "Pikachu V Box" },
+    { id: "h", slug: "classic-2023", groupKey: "collection|-|classic", name: "Classic Collection" },
+    { id: "k", slug: "delta-reign-booster-box", groupKey: "me6|booster-box", name: "Delta Reign Booster Box" },
+  ];
+  const listed: ProductPage[] = [
+    ...products,
+    { id: "b", slug: "zapdos-30c", groupKey: "tin|cel30|30c-mini-zapdos", name: "30th Celebration Mini Tin [Zapdos] [30C]" },
     { id: "d", slug: "sf-kingambit", groupKey: "collection|sv6pt5|illustration-kingambit", name: "Shrouded Fable - Illustration Collection - Kingambit" },
     { id: "e", slug: "pikachu-v-sf", groupKey: "collection|swsh45|pikachu-v", name: "Shining Fates Pikachu V Box" },
-    { id: "f", slug: "pikachu-v", groupKey: "collection|-|pikachu-v", name: "Pikachu V Box" },
     { id: "g", slug: "classic-30th", groupKey: "collection|cel30|classic", name: "30th Celebration Classic Collection Pack" },
-    { id: "h", slug: "classic-2023", groupKey: "collection|-|classic", name: "Classic Collection" },
+    // The key it had is a product's still, under another address: the words of its name don't matter.
+    { id: "m", slug: "delta-box-old", groupKey: "me6|booster-box", name: "Me6 Box" },
   ];
-  const keep = new Set(["a", "c", "f", "h"]);
   const twins = new Map([["collection|-|illustration-kingambit", { set: "sv6pt5" }]]);
-  // e still has a listing: never redirected. g is sold out everywhere, but TCGplayer vouches for no twin: never sent to the 2023 box.
-  const merged = mergedInto(products, [{ productId: "a" }, { productId: "c" }, { productId: "e" }, { productId: "f" }, { productId: "h" }], keep, twins);
-  assert.deepEqual(merged, { "zapdos-30c": "zapdos", "sf-kingambit": "kingambit" });
+  const merged = mergedPages(products, twins, { products: listed, culled: {} });
+  // e and g: TCGplayer files no such product under that set, so nothing says that Shining Fates' Pikachu V box is the other Pikachu V
+  // box, or the anniversary's Classic Collection the one of 2023. A page still there (a, c, f, h, k) is never sent anywhere.
+  assert.deepEqual(Object.fromEntries(merged), {
+    "zapdos-30c": { to: "zapdos", id: "b" },
+    "sf-kingambit": { to: "kingambit", id: "d" },
+    "delta-box-old": { to: "delta-reign-booster-box", id: "m" },
+  });
+});
+
+test("an address that ended stays with its product for good, also when that one joins another", () => {
+  const zapdos: ProductPage = { id: "z2", slug: "zapdos-2", groupKey: "tin|cel30|mini-zapdos", name: "30th Celebration Mini Tin [Zapdos]" };
+  const culled = {
+    // Left out for want of shops, and still in the database: a type page, as ever.
+    "zapdos-2": "tins",
+    // Left out and then deleted, so only the words of its address say what it was.
+    "30th-celebration-mini-tin-zapdos-30c": "tins",
+    "a-tin-nobody-knows": "tins",
+    // Moved on earlier days: once to a page that is still there, once to one that has moved since.
+    "zapdos-first": "p:zapdos-2:z0",
+    "zapdos-second": "p:zapdos-old:z1",
+    "zapdos-by-words": "p:zapdos-old",
+    // To a product that is gone altogether: kept, for the day it comes back.
+    "moltres-first": "p:moltres-gone:m0",
+  };
+  const old: ProductPage = { id: "zo", slug: "zapdos-old", groupKey: "tin|cel30|mini-zapdos-old", name: "30th Celebration Mini Tin [Zapdos]" };
+  const merged = mergedPages([zapdos], new Map(), { products: [old], culled });
+  assert.deepEqual(Object.fromEntries(merged), {
+    "zapdos-old": { to: "zapdos-2", id: "zo" },
+    "30th-celebration-mini-tin-zapdos-30c": { to: "zapdos-2" },
+    "zapdos-first": { to: "zapdos-2", id: "z0" },
+    "zapdos-second": { to: "zapdos-2", id: "z1" },
+    "zapdos-by-words": { to: "zapdos-2" },
+    "moltres-first": { to: "moltres-gone", id: "m0" },
+  });
 });
 
 test("a run without a TCGplayer read folds with the last map written, so rows never move back for a day", () => {
