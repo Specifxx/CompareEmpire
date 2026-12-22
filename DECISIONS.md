@@ -910,3 +910,9 @@ now 10 parent guides, About) is indexable and in the sitemap; the six new guides
 where to buy, deals today, keeping cards safe, a pack-opening party) with live price blocks. Product pages and the gift finder stay
 `noindex, follow` (`PRODUCT_PAGES_IN_GOOGLE`): they list the same products and prices DexCompare already ranks for, and two of our
 sites competing for one query, or Google reading one as a copy, would cost Dex. Revisit once Search Console shows the guides indexed.
+
+## 2026-12-22: Nothing uninvited floats over the page any more (owner: "I want all the intrusive stuff removed")
+
+After the pop-ups (2026-12-20) and the top banner (2026-12-21), a live check of every site still found cards that open on their own
+over the page. Off here behind a hard `false`: the sign-in/giveaway slide in the corner (`SIGNIN_CORNER_ON`) and the deals bubble, db1 ended early (`DB1.end` 2026-12-22T01:00Z). What stays: ads inside the page (price-table rows, in-page rows and
+strips), the bottom nav, the product page's buy bar, and alerts or sign-in a visitor asks for. Turn any back on only with the owner.
