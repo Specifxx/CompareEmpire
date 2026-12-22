@@ -744,8 +744,10 @@ export default async function ProductPage({ params }: { params: { region: string
                   placement="product-best"
                   item={{ product: p.slug, store: best.store, priceCents: best.priceCents, position: 1 }}
                   go={{ region: r.region, store: best.store }}
-                  className="btn-primary max-w-[55%] shrink-0 truncate px-4 py-2.5 text-sm">
-                  {best.marketplace ? `Buy on ${best.storeName}` : g1Label("Go to", best.storeName)} <span aria-hidden="true">↗</span>
+                  className="btn-primary min-w-0 max-w-[55%] shrink-0 gap-1 px-4 py-2.5 text-sm">
+                  {/* The words truncate in their own span (2026-12-22): `truncate` on the button itself did nothing, a button is a
+                      centred flex row, so a long store name was cut at BOTH ends ("o Galactic Toys & Collectib") and lost its arrow. */}
+                  <span className="min-w-0 truncate">{best.marketplace ? `Buy on ${best.storeName}` : g1Label("Go to", best.storeName)}</span> <span aria-hidden="true">↗</span>
                 </OutboundLink>
               </div>
               {/* The best price: the cheapest store's, or the product's eBay listing when that is cheaper (BestPriceCard, in the browser). */}
