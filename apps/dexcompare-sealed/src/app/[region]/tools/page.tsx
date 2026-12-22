@@ -1,3 +1,4 @@
+import { titleIn } from "@/lib/regional-copy";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -13,7 +14,7 @@ export const dynamic = "force-dynamic";
 export function generateMetadata({ params }: { params: { region: string } }): Metadata {
   const r = regionOrNotFound(params.region);
   return pageMeta({
-    title: "Pokémon TCG tools: value, trades, fees, grading, decks",
+    title: titleIn("Pokémon TCG tools: value, trades, fees, grading, decks", r),
     description: `Free Pokémon TCG tools for ${r.inName}: a sealed value checker, trade calculator, selling-fee calculator, grading calculator and deck builder.`,
     path: `/${r.region}/tools`,
     // Indexed where at least one tool is (US, AU; 2026-11-24): elsewhere noindex, its own canonical and no hreflang.

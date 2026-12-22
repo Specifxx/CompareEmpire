@@ -3212,6 +3212,29 @@ quick views. Where the home hero had extra rows on phones (the season line, Penn
 the sister-sites row), they now show from md (768px) up only, so a phone shows the title, the search, one row of ways in and then the
 products. The header keeps the market switcher and the search.
 
+## 2026-12-22 — Statically prerendered pages never answer HTTP 500 on refresh; regional copies name their country
+
+Bill: a full SEO and AEO audit, shipped now; page visitors are the first priority.
+
+- **HTTP 500 on refresh.** `ensureLiveData()` read the live manifest with `fetch(..., { cache: "no-store" })`. When a sitemap or
+  another statically prerendered route regenerated, Next threw "Page changed from static to dynamic at runtime": the first request
+  (Bingbot on the sitemaps) got a 500. It now uses node's own http client, which Next does not patch
+  (`tests/live-data-static.test.ts`).
+- **One title for four to seven copies.** Guides, tools and hubs offered in several regions shared one `<title>` and one meta
+  description. Outside the US they now name the country (`lib/regional-copy.ts`, `tests/regional-copy.test.ts`); the US copies, the
+  visible headings and the URLs are unchanged.
+
+## 2026-12-22: No "View deal at <store>" button in the quick view; test k1 ended
+
+Bill, 22 Dec, with a screenshot of Dex's Chaos Rising quick view: "we should get rid of the 'view deal at' on all the quickview opens as
+that takes up too much space and diverts away from ebay / tcgplayer price rows. Same for all the other sites mtgcompare included".
+
+- The cheapest-price box is text again: price, store, shipping and the total. The large button and the "Also on TCGplayer / eBay"
+  buttons under it (test k1's "go" and "duo" arms) are deleted, not switched off. The live eBay listings and every price row stay.
+- k1 ended on his decision, not by a rule: on 21 Dec "go" led on buy clicks (53% vs 38% of visits, p about 0.008, not yet a call) and
+  "duo" was flat on paid clicks (16% vs 19%). The reader (RiftCompare `lib/earnings/experiments.ts`) prints it as ended by the owner.
+  Watch buy clicks per quick view in the weekly read. `tests/quickview-no-hero-button.test.ts`.
+
 ## 2026-12-21: The median on the delivered basis under "Price + shipping"
 
 Reddit feedback (owner's reddit-feedback.md, item 3: "show the median alongside the low on the same cost basis"; MTG Compare the same
@@ -3224,6 +3247,15 @@ stays compared with the item price; the deals page and JSON-LD keep the item med
 Seen and left for the owner: under "Price + shipping" TCGplayer is compared by its item price (`pickBestPrice`, 2026-12-02), so it
 can wear "Best price" against a store's known delivered total while its own shipping is unknown. The Reddit feedback asks that unknown
 shipping stay out of cheapest-delivered claims; changing it moves the badge off a paid row, so it is the owner's call.
+
+## The eBay strips and in-feed eBay tiles are off (2026-12-22)
+
+Bill, 22 Dec: "focus on maximising new users and retention - so people might find ads annoying so we want to eliminate [them]". The
+page-level eBay strip (`EbayStrip`: browse, set, type, product, deals, packs, releases, stores, guides, 404) and the eBay tile dropped
+between products in long grids (`EbayFeedTile`) are off by one switch, `EBAY_STRIPS_ON` in `lib/ebay-ads.ts`. The 20 Dec placement read
+found no tagged order from eBay strips and in-content blocks in 14 days. Paid rows in price tables, the quick view and the sold-out
+box are the comparison and stay. The boxes around a strip are `empty:hidden`, so no gap is left. Watch: pages per phone visit and buy
+clickers per phone visitor, two weeks before against two weeks after.
 
 ## 2026-12-22: Pages that hold still, lighter pictures, more life
 
