@@ -20,6 +20,7 @@ export function changeDate(iso: string): string {
 export const fromVisitors = (list: readonly Change[]) => list.filter((c) => c.from);
 
 export const CHANGES: readonly Change[] = [
+  { date: "2026-12-22", what: "Shops that only hand orders over at the counter, or that have stopped taking orders, show as sold out and no longer count as the cheapest." },
   {
     date: "2026-12-22",
     what: "No more \"Black Bolt Booster Box\" or \"White Flare Booster Box\". English never had either: the box some stores sell under those names is the Japanese one, so the old pages now lead to it.",
