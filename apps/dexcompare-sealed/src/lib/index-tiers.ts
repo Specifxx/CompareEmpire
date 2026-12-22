@@ -54,7 +54,7 @@ export function productTier(s: TierStat, productType: string): IndexTier {
  * a new site with no outside links offering seven near-identical regional copies of every product and guide gets cautious
  * treatment). NZ, SG and EU keep every page for visitors, but their product, guide and tool pages are `noindex`, out of the
  * sitemap and out of every hreflang set. Their home, sealed, set and type hubs stay indexable. Add a region back once the core
- * is indexed (recheck ~2026-11-25).
+ * is indexed (recheck ~2026-11-25). Google only for a product page with enough to compare (2026-12-22): lib/seo.ts `noindex: "google"`.
  */
 export const INDEXED_DETAIL_REGIONS: readonly string[] = ["us", "au", "uk", "ca"];
 export const detailIndexed = (region: string): boolean => INDEXED_DETAIL_REGIONS.includes(region);
