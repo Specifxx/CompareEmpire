@@ -401,7 +401,7 @@ export default async function RegionHome({ params }: { params: { region: string 
 
         {latestSets.length > 0 && (
           <Section title="Latest sets" href={`/${r.region}/sets`} linkLabel="All sets" className="reveal mt-16 sm:mt-24">
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {latestSets.map((s) => (
                 <li key={s.code} className="flex">
                   <SetTile r={r} s={s} items={bySet.get(s.code) ?? []} />

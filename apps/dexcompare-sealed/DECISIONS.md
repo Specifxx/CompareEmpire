@@ -3600,6 +3600,22 @@ From the owner's Reddit feedback brief ("a feedback system and a public changelo
 nothing else moved) lists every visible change, newest first, with who asked when visitors did (`src/lib/changelog.ts`); /feedback's
 "You asked, we built it" is the same list filtered to `from`. Add a line with every visible change; never invent one.
 
+## 2026-12-22: Every page fits its window
+
+After the day's release every kind of live page was opened at 13 widths, from a 320px phone to a 1440px computer. The header, the sale
+pages, long set names and a few others were 2 to 60 px wider than the window, so the page slid sideways and a price or a button could sit
+outside the screen.
+
+- **A bare `grid` or `1fr` is as wide as its longest word.** The sale list was as wide as the email box inside it, and the landing page's
+  "best prices" as wide as its longest product name. Lists drawn on a phone say `grid-cols-1`, and a row's word column
+  `minmax(0,1fr)`: both shrink.
+- **A section's link** ("See all …" with a long set name) may wrap now. It is still 40px tall.
+- **The header.** Between 1280 and 1500px its controls needed more than the page column. The header's own column is 90rem wide from 1280px,
+  and the search box keeps 15rem from 1400px only.
+- **Set tiles** (`.set-tile`) may shrink below their longest word, and the privacy page's long links break.
+- The compare page said "38 in stocks"; it says "38 in stock".
+- `tests/fits-the-window.test.ts` holds the two causes and the places fixed. No words, links or addresses changed.
+
 ## 2026-12-22: The eBay purchase bonus is built, and off until eBay approves it
 
 The owner chose to build it so eBay Partner Network can test it (case 00460170). RiftCompare decides who it is on for

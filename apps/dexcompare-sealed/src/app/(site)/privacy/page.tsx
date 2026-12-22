@@ -55,7 +55,7 @@ export default function Privacy() {
               We also use Google Analytics 4 to count page views (by path, without what you typed into search) and clicks on Amazon AU links (which product, which
               region, which kind of page). Google Analytics sets cookies to tell visits apart. In the UK, the EEA and Switzerland it stores nothing until you
               agree in the consent message. Google&rsquo;s use of this data is described at{" "}
-              <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">policies.google.com/technologies/partner-sites</a>, and you can
+              <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" className="break-words">policies.google.com/technologies/partner-sites</a>, and you can
               opt out with Google&rsquo;s <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener noreferrer">browser add-on</a>.
             </p>
           </>
@@ -86,7 +86,7 @@ export default function Privacy() {
               lets it and its partners serve ads based on those visits. You can opt out of personalised advertising in{" "}
               <a href="https://adssettings.google.com" rel="noopener noreferrer">Google&rsquo;s Ads Settings</a>, or opt out of some third-party vendors&rsquo; cookies at{" "}
               <a href="https://www.aboutads.info/choices" rel="noopener noreferrer">aboutads.info</a>. How Google uses data from sites that use its services is explained at{" "}
-              <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">policies.google.com/technologies/partner-sites</a>. In the UK,
+              <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" className="break-words">policies.google.com/technologies/partner-sites</a>. In the UK,
               the EEA and Switzerland you are asked for consent before personalised ads are shown. DexCompare itself receives no personal data from these ads.
             </p>
           </>
