@@ -3864,3 +3864,16 @@ A fix in how prices are read shows at the next import, and GitHub starts the sch
 always a release, so a wrong price stayed up until the schedule got round to it. `dexcompare-sealed-import.yml` now takes `prices_only`: the run a schedule
 would have made, started now. Its prices go live the usual way (`publish-live-data.sh`); its data commit carries no `[deploy]`, so nothing builds. Left
 unticked, a run by hand is a release as before, and so are the runs the freshness check starts. `tests/vercel-ignore-build.test.ts`.
+
+## 2026-12-22: A product page's first line names the cheapest store, with TCGplayer's lower price beside it
+
+A free ChatGPT answer has a page's title and about 200 characters from its heading on. Read against the day's 1,379 US products with something open:
+
+- **No store was named on 562 of the 1,232 products a US store has:** a TCGplayer seller asks less, so the sentence gave that price alone. It now gives
+  both, as MTG Compare's does (one function on both sites): "Cheapest in-stock price for Pokémon Stellar Crown Booster Box in US stores (checked by
+  DexCompare 22 Dec 2026): $306.75 at Common Lands ($302 on TCGplayer), 7 of 8 US stores in stock." TCGplayer stays "on TCGplayer", never a store. The 147
+  products only TCGplayer has say so.
+- **A long name pushed the price out of the 200 characters** on 98 products, because the heading and the sentence both say it. When both don't fit, the
+  sentence leaves the name to the heading right above. None is left.
+- The pre-order pages read store pre-orders only, so their line says "in US stores" as well.
+- `productAnswer` in `lib/answer-lines.ts`. Titles, headings and descriptions are unchanged. `tests/answer-lines.test.ts`.
