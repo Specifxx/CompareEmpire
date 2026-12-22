@@ -3287,3 +3287,23 @@ and still 40% with one or two, where a single dear store is a weak reference. Th
 an eBay search. The strip and the quick view use the same floor. On the 22 Dec data: 28 of 1,886 rows with three or more stores change:
 half boxes sold as boxes, cases at half price, "sale" listings, and some real UK bargains on Japanese boxes, which is the accepted
 cost: a false price at the top of the table hurts more than a missed one. Owner brief, 21 Dec: "Fix incorrect prices".
+
+## Every visitor is counted again: the 1-in-3 page view sample is gone (2026-12-22)
+
+Bill, 22 Dec: "the biggest issue is dexcompare and mtg visitors dropped sharply within the past couple days … diagnose and fix
+immediately and deploy urgently".
+
+- **Most of the fall was our own counting.** From the release of 19 Dec 00:39 UTC page views were kept for 1 visitor in 3 (PR 655, to
+  save on Web Analytics): the dashboard's Visitors read 991 on 18 Dec, then 251, 190 and 226. `stripQuery`
+  (`components/SiteAnalytics.tsx`) sends every person's page views again; scripted browsers are still left out. For 19 to 22 Dec
+  multiply Visitors and Page Views by 3. The saving was put at US$0.6 a day and was about US$0.05: page views are about 2,600 a day
+  here, custom events 12,000 to 25,000, at the same price each. To spend less, cut custom events, never people.
+  `tests/page-views-complete.test.ts`.
+- **What really fell: the visitors ChatGPT sends**, from 160 to 220 a day (`ai_referral`, 14 to 17 Dec) to about 50, from about
+  22:00 UTC on 17 Dec. It fell in the same hour on every site of ours, three of them with no release and no firewall change that week
+  (ScentCompare, BrickCompare, WargameCompare), so the change is ChatGPT's. Its fetcher still reads this site freely (5,100 requests in
+  24 hours on 21 to 22 Dec, none stopped), 16 pages open normally for it, for Google, for Bing and on an iPhone, and OpenAI has
+  announced nothing that explains it. Watch `ai_referral` visitors.
+- **Vercel's Bot Protection stays on "log", not "challenge"** (TCGEmpire DECISIONS.md, same day). In ten hours of challenge on 21 Dec it
+  stopped no phone visitor's page here, but it did stop Meta's AI helper, link previews, site icons and 422 of our own server-side
+  `go_click` events.
