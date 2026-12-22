@@ -128,7 +128,7 @@ export async function readShopifyCollection(
         inviteOnly:
           isInviteOnly(inviteText([p.title, Array.isArray(p.tags) ? p.tags.join(", ") : p.tags, p.body_html, ...(p.variants ?? []).map((v) => v.title)])) ||
           inviteOnlyUrl(productUrl(base, p)) ||
-          gatedRelease(base, p.tags),
+          gatedRelease(base, p.tags, p.title),
       });
     }
     if (data.products.length < SHOPIFY_PAGE) break;
