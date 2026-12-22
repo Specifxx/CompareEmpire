@@ -3756,3 +3756,35 @@ Australia and at a French shop, Japan's Deluxe box (four packs) at a Dutch one, 
 - The two set pages' titles go from "cheapest booster box & ETB" to "cheapest ETB & bundle". Titles are otherwise frozen until 25 December; this
   one named a product that does not exist.
 - `tests/sealed-title.test.ts`, `tests/tcgplayer-join.test.ts`, `tests/guides.test.ts`, `tests/packs.test.ts`, `tests/hubs.test.ts`.
+
+## 2026-12-22: The quick view's first screen shows the shops
+
+Owner, 20 Dec: a quick view must show other stores, never only eBay and TCGplayer above a fold. Without the "View deal at" button above the
+rows (gone this morning, his ask, and it stays gone) no store had a button on the first screen: the rows began too low. Most buy clicks start in
+this panel. The rows moved up; eBay, TCGplayer and Amazon still lead the list.
+
+Buttons in full view when the quick view opens (the Delta Reign Elite Trainer Box, US):
+
+| Screen | Before | Now |
+| --- | --- | --- |
+| iPhone 13, 390×664 | none | eBay, TCGplayer, Amazon, the cheapest store |
+| iPhone SE, 375×553 | none | eBay, TCGplayer, Amazon |
+| Pixel 7, 412×839 | eBay | the three and two stores |
+| iPad upright, 768×1024 | none whole: each was cut off at the edge | the three and five stores |
+| Laptop, 1366×768 | eBay | the three and three stores |
+
+- **eBay's small strip stands under the photo on a computer**, two by two in a column that was empty below the name; it was above the rows. On a
+  phone it follows the rows, as since this morning.
+- **A phone's rows are the product page's compact ones**, the button beside the price: the quick view had been left out of that change.
+- **A tablet gets the phone's order with a computer's rows.** From 640 to 1023px the rows stood beside a 300px photo and were wider than their
+  list, so "View deal" was cut off: by 102px on an iPad, wholly at 700px.
+- **"Ad" beside the name of every paid row**, on a phone and in the quick view: TCGplayer and Amazon said "affiliate link" on a line of its own
+  there, and a shop that pays us had lost its label on phones with the compact rows. A row whose line says more ("US$, ships from the US")
+  keeps it. Wide product pages are unchanged.
+- **Amazon's row without a price is one line**: it said "Check on Amazon", "Search" and "Check Amazon".
+- **A phone's sheet is measured against the visible screen** (`100%`), not `vh`: in Safari `vh` counts the space behind its own bars, so 92vh could
+  start above the top of the screen, Close with it.
+- **The cheapest-price box is two columns**, the two buttons at the foot share a row, the share button sits under Close, and a phone keeps the
+  heading "Every store's price" for screen readers only. The Compare button (half of visitors, test m1) follows the rows below 1024px, where it had
+  taken 50px above them; on a computer it stays under the photo.
+- `tests/quickview-first-screen.test.ts`.

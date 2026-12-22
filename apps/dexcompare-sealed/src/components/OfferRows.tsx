@@ -239,7 +239,7 @@ export function StoreRow({ d, preorder, top, bestStore, hint }: { d: StoreRowDat
   const mode = useShipMode();
   if (d.lean && !highlight) return <LeanRow d={d} preorder={preorder} />;
   return (
-    <li data-offer-row="" data-row={d.kind} data-search={d.search ? "" : undefined} className={highlight && !plain && !paid ? "or-row or-hl" : d.kind === "amazon" ? "or-row or-amz" : "or-row"}>
+    <li data-offer-row="" data-row={d.kind} data-search={d.search ? "" : undefined} data-live={d.live ? "" : undefined} data-note={d.note ? "" : undefined} className={highlight && !plain && !paid ? "or-row or-hl" : d.kind === "amazon" ? "or-row or-amz" : "or-row"}>
       <div className="or-top">
         {d.rank != null && (
           <span className="tabular -mr-0.5 shrink-0 text-sm font-bold text-muted" aria-label={`Number ${d.rank} by price`}>
@@ -247,10 +247,12 @@ export function StoreRow({ d, preorder, top, bestStore, hint }: { d: StoreRowDat
           </span>
         )}
         <span className="or-name">{d.name}</span>
+        {/* On a phone and in the quick view this tag says it is an affiliate link; on a wide page the host line does. */}
+        {d.sponsored && <span className="or-ad ad-pill sm:hidden">Ad</span>}
         {d.from && <FromTag from={d.from} />}
         {tcg && <TcgSaleChip />}
         {d.marketplace && (
-          <span className="hidden shrink-0 rounded-full border border-line bg-raised px-2 py-0.5 sm:inline text-xs font-bold uppercase leading-4 tracking-wide text-muted">Marketplace</span>
+          <span className="or-mp hidden shrink-0 rounded-full border border-line bg-raised px-2 py-0.5 sm:inline text-xs font-bold uppercase leading-4 tracking-wide text-muted">Marketplace</span>
         )}
         {d.stale && <span className="shrink-0 rounded-full border border-line bg-raised px-2 py-0.5 text-xs font-bold uppercase leading-4 tracking-wide text-muted">Stale price</span>}
         {pinned ? (
