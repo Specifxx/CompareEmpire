@@ -1,3 +1,4 @@
+import { titleIn } from "@/lib/regional-copy";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: { params: { region: string } 
   const open = curated(d.open);
   if (!open.length && !curated(d.sold).length) notFound();
   const from = open[0]?.lowestPriceCents ?? null;
-  const title = "Pokémon Ultra-Premium Collection (UPC) prices";
+  const title = titleIn("Pokémon Ultra-Premium Collection (UPC) prices", r);
   return {
     ...pageMeta({
       title: titleText(title),

@@ -1,3 +1,4 @@
+import { descriptionIn, titleIn } from "@/lib/regional-copy";
 import { WeeklyDropsBox } from "@/components/WeeklyDropsBox";
 import { weeklyBoxLive } from "@/lib/weekly-box";
 import { ALERT_SITE_KEY } from "@/lib/alert-feed";
@@ -35,9 +36,10 @@ export function generateMetadata({ params }: { params: { region: string; slug: s
   const r = regionOrNotFound(params.region);
   const g = guideFor(params.slug, r.region);
   if (!g) return {};
+  const title = titleIn(g.title, r);
   const meta = pageMeta({
-    title: g.title,
-    description: g.description,
+    title,
+    description: descriptionIn(g.description, r),
     path: `/${r.region}/guides/${g.slug}`,
     // hreflang lists only the regions the guide is offered in (the MSRP guide: the US alone).
     // Indexed in INDEXED_DETAIL_REGIONS only (2026-11-08): elsewhere noindex, its own canonical and no hreflang.
@@ -47,7 +49,7 @@ export function generateMetadata({ params }: { params: { region: string; slug: s
   });
   return {
     ...meta,
-    title: guideMetaTitle(g.title),
+    title: guideMetaTitle(title),
     openGraph: { ...meta.openGraph, type: "article", publishedTime: g.published, modifiedTime: g.updated, images: [photoOg(g.slug, g.title) ?? ogCardImage(g.thumb?.src ?? `/og/guides/${g.slug}`, g.thumb?.alt ?? g.title)] },
   };
 }
