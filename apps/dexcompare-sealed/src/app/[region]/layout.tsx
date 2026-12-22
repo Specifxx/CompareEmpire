@@ -47,7 +47,7 @@ export default async function RegionLayout({ children, params }: { children: Rea
       <HolidayStrip region={r.region} />
       {/* ONE navigation since 2026-11-13 (owner: "we're making things too complicated"): the header. The sidebar that repeated its
           menus down the left of every desktop page is gone; the page is one centred column. */}
-      <main id="main" className="relative min-w-0 flex-1">
+      <main id="main" className="relative min-h-[100svh] min-w-0 flex-1">
         {/* The rails' tiles reach the phone TCGplayer strip that InlineAds draws under 1440px (owner, 2026-12-08). */}
         <RailTilesProvider tiles={rail}>
         {/* The heavy test's banner pair at the TOP of every page is gone (owner, 2026-11-23 UX review, P0 6: about 200px of header
