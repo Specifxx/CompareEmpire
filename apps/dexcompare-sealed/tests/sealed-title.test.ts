@@ -3,7 +3,7 @@
 // assert that two different products do NOT share a groupKey.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { canonicalName, classify, cleanName, detectSet, foreignByHandle, identify, identifyAny, isIdentity, floorCents, titleCase } from "../src/lib/sealed-title";
+import { canonicalName, classify, cleanName, damagedByHandle, detectSet, foreignByHandle, identify, identifyAny, isIdentity, floorCents, titleCase } from "../src/lib/sealed-title";
 
 function key(title: string, strict = false): string {
   const id = identify(title, { strict });
@@ -554,7 +554,6 @@ test("sets sold without a booster box refuse a 'booster box' or '36 pack bundle'
     "Black Bolt Booster Box",
     "Black Bolt Booster Box - Pokemon TCG",
     "Pokémon TCG: Scarlet & Violet: Black Bolt - Booster Box (J)",
-    "Pokémon Black Bolt Deluxe Booster Box",
     "Black Bolt CSV10.5C Jumbo Booster Box",
     "Display Box Pokémon White Flare",
     "Pokemon Bundle Booster Box Black Bolt White Flare ENG",
@@ -981,6 +980,8 @@ test("the 30th Celebration in the words of other shops, and sleeves in Spanish (
   assert.equal(key("ETB Celebraciones 30 Aniversario | Élite Celebrations 30th"), "cel30|etb");
   assert.equal(key("POKEMON CELEBRATIONS 30TH BOOSTER BUNDLE (1 PER CUSTOMER)"), "cel30|booster-bundle");
   assert.equal(key("Pokemon Fundas Elite Trainer Box Mega Evolution"), "REJECT:accessory");
+  // The 25th's own box from 2021 had a page to itself, €1,500, beside the page of its other shops.
+  assert.equal(key("Ultra-Premium Collection de Celebraciones 25 Aniversario (Inglés)"), "upc|celebrations");
 });
 
 // ── One product, one page: the words of 77,920 listings (22 December 2026) ─────────────────────
@@ -1177,4 +1178,81 @@ test("…but a date is no anniversary, and the year's other products belong to n
   assert.equal(key("Pokémon TCG Celebrations Ultra-Premium Collection Box Day Version"), "upc|30th-day");
   all("cel25|etb", ["Pokemon Celebrations Elite Trainer Box 25th Anniversary", "Pokemon TCG: Celebrations Elite Trainer Box", "Celebrations 25th Anniversary Elite Trainer Box"]);
   assert.equal(detectSet("25th Anniversary Celebrations Prime Collection Sealed NEU - Pokemon 30th Hype")?.code, "cel25");
+});
+
+// ── The last listings on the wrong page (22 December 2026, evening) ────────────────────────────
+
+test("several packs in one listing are not a pack, whichever side the shop writes the count", () => {
+  all("REJECT:multiple", ["Pokémon - TCG - 10x Paldean Fates Booster Pack", "Twilight Masquerade Sleeved Pack X 10"]);
+  for (const title of [
+    "MEGA Dream ex Booster Pack x 5 - Japanese Pokemon TCG",
+    "10x Abyss Eye  Booster Pack - Japanese Pokemon TCG",
+    "Pokemon Card Game MEGA: Ninja Spinner M4 Japanese Booster Pack x10",
+    "Pokemon Card Game MEGA: Storm Emeralda M6 Japanese Booster Pack PCJ x10",
+  ]) {
+    assert.equal(anyKey(title), "REJECT:multiple", title);
+  }
+  // Costco's box of mini tins; "Mini Tin Box" and a shop's limit are one.
+  all("REJECT:multiple", ["Pokémon: Ascended Heroes Costco Mini Tins Box"]);
+  assert.equal(key("Pokemon 151 Mini Tin Box [Gengar and Poliwag]"), "tin|sv3pt5|gengar-mini-poliwag");
+  assert.equal(key("Pokemon TCG: Destined Rivals Booster Pack (10X Per Customer)"), "sv10|booster-pack");
+});
+
+test("a box of 36 boosters is the box; a display of sleeved boosters is nobody's page", () => {
+  assert.equal(key("Pokemon TCG Sword & Shield Brilliant Stars Booster Sealed Box (36 Boosters)"), "swsh9|booster-box");
+  assert.equal(key("Pokemon Paradox Rift Box da 36 Booster ENG"), "sv4|booster-box");
+  assert.equal(key("Pokemon Chilling Reign Box 36 booster EN"), "swsh6|booster-box");
+  assert.equal(key("Pokemon Mega Evolution Chaos Rising Display 24 Sleeved Booster ENG"), "REJECT:unclassified");
+});
+
+test("one Elite Trainer Box with a protective case is not a case of ten", () => {
+  assert.equal(key("Pokémon TCG: Celebrations Elite Trainer Box (Free ETB Case)"), "cel25|etb");
+  assert.equal(key("Pokemon TCG: Lost Origin Elite Trainer Box (ETB) with Soft Case"), "swsh11|etb");
+  assert.equal(key("Pokemon Stellar Crown Elite Trainer Box Case"), "sv7|etb-case");
+});
+
+test("a pack of another size, or cards out of a box, is not the set's pack or the box", () => {
+  for (const title of [
+    // Black Bolt and White Flare's Japanese Deluxe packs: 35 cards, four to a box
+    "Black Bolt Deluxe Booster Pack",
+    "Booster Pack Black Bolt (35 Cartes) Deluxe Premium",
+    "Pokémon Black Bolt Deluxe Booster Box",
+    "Pokemon TCG Japanese Black Bolt Deluxe (SV11B) Booster Pack",
+    "Pokémon White Flare SV11W Japanese Deluxe Booster Box (4 Packs)",
+    "Pokémon Scarlet & Violet Black Bolt Deluxe Booster Box (Japanese)",
+    "Display Deluxe Black Bolt - SV11B - Japonais",
+    // three cards, giant cards, China's jumbo packs, a Japanese film's own packs
+    "Guardians Rising Booster - Pokémon TCG - Sun & Moon Sample Pack",
+    "Pokémon Kyodai Pack Set: Amazing Volt Tackle (Japans)",
+    "Azure Shadows “Zhu” (Lost Origin) Jumbo Pack Box",
+    'Collect 151 Vol.1 "Journey": Jumbo Booster Pack',
+    "Pokemon Card Game Sun & Moon Movie Special Pack Detective Pikachu Box",
+    // the promo cards of an Ultra-Premium Collection, without the collection
+    "Pokémon TCG: 151 Ultra-Premium Collection Mew & Mewtwo Promos - English",
+    "151 Ultra Premium Collection PROMOS",
+    "Pokemon Ultra Premium 151 Promo Mew Mewtwo Mew Gold ENG",
+  ]) {
+    assert.equal(anyKey(title), "REJECT:unclassified", title);
+  }
+  // Products with those words in their names.
+  assert.equal(key("Pokemon TCG: Zapdos ex Deluxe Battle Deck"), "deck|-|battle-deluxe-ex-zapdos");
+  assert.equal(key("Pokémon TCG: Celebrations Deluxe Pin Collection (5 Packs)"), "collection|cel25|deluxe-pin");
+  assert.equal(key("Pokemon Sword & Shield Promo Sword & Shield Ultra Premium Collection Charizard"), "upc|charizard");
+  // A price in a shop's loyalty points.
+  assert.equal(key("Paradox Rift Booster Pack (Meowth Club)"), "REJECT:not-sealed");
+});
+
+test("a pin box is the pin collection, however many packs its title counts", () => {
+  const pin = "collection|pgo|bulbasaur-pin";
+  all(pin, ["Pokémon GO Pin Collection - Bulbasaur", "Pokémon TCG - Sword & Shield - Pokemon Go Pin Box (Bulbasaur)", "Pokémon GO: Pin Box Bulbasaur - englisch trading cards, 3 Pokemon Boosterpacks"]);
+});
+
+test("damagedByHandle: the fault the shop names only in the page's address", () => {
+  assert.equal(damagedByHandle("https://davidptcg.nl/product/pokemon-tcg-charizard-ex-super-premium-collection-damaged/"), true);
+  const u = (h: string) => `https://shop.example/collections/pokemon/products/${h}?variant=1`;
+  assert.equal(damagedByHandle(u("abyss-eye-japanese-booster-box-no-shrink")), true);
+  assert.equal(damagedByHandle(u("prismatic-evolutions-elite-trainer-box-small-seal-tear-scratch")), true);
+  assert.equal(damagedByHandle(u("destined-rivals-booster-box")), false);
+  assert.equal(damagedByHandle(u("surging-sparks-booster-pack-opened-live-or-sent-sealed")), false);
+  assert.equal(damagedByHandle("https://damaged-goods.example/products/pitch-black-booster-box"), false);
 });

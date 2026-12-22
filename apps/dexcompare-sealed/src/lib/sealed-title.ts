@@ -247,8 +247,9 @@ const CHINESE_FIRST_PARTNER = /^(?!.*\billustration\b).*\bfirst\s*partners?\b.*\
 // Pikachu (24) [Celebrations: 25th Anniversary - Classic Collection]", "Palkia LV.X - ME: 30th Celebration Classic Collection":
 // its number in brackets, or TCGplayer's card-set label "ME: … Classic Collection" after a card's name: a title with no product
 // or game word ("Pokemon TCG - ME: 30th Celebration Classic Collection" is the product).)
+// ("(Meowth Club)" is a New Zealand shop's rewards, priced in its members' points: "Paradox Rift Booster Pack (Meowth Club)", 1698.)
 const NOT_SEALED =
-  /\bholofoil\b|\(\s*from\b|\bblack\s*star\s*promos?\b|\b\d{3}\s*-\s*(?:holo|rare|common|uncommon)\b|\bunshrink(?:ed)?\b|\bno\s*shrink\b|\bloose\s*wrap\b|\bbox\s*wear\b|\bimperfections?\b|\bminor\s*damage\b|\bcode\s*cards?\b|\b\d+\s*x\s*basic\s*\w+\s*energy\b|(?<!\bwith\s+[a-z'.-]+\s+|\bwith\s+)\b(?:swsh|svp|sv|sm|xy|bw|mep)\s*-?\s*(?!151\b)\d{3}\b|\b\d{1,3}[a-z]?\s*\/\s*\d{2,3}\b|\b[a-z]{1,4}\d{1,3}\s*\/\s*[a-z]{0,4}\d{2,3}\b|\b(?:ultra|secret|holo|illustration|hyper|double|shiny|amazing|radiant)\s*rare\b|\breverse\s*holo\b|\bfull\s*art\b|\b(psa|cgc|bgs|beckett|ace\s*grading|tag\s*grading|graded|slab|slabbed)\b|\bgem\s*mint\b|\bsingles\b|\bsingle\s*cards?\b|\bpokemon\s*single\s*$|\bnear\s*mint\b|\blightly\s*played\b|\b(nm|lp|mp|hp)\b(?!\s*-?\s*\d)|\bopened\b|\bempty\b|\bbox\s*only\b|\bcase\s*only\b|\bwrappers?\b|\bdamaged\b|\bdented\b|\bdinged\b|\bcrushed\b|\brip\s*in\s*(?:the\s*)?wrapping\b|\bohne\s*folie\b|\bsenza\s*pellicola\b|\bnedostatk\w*|\b(?:torn|creased|ripped|rips)\b|\bdent\b|\bseal\s+(?:has\s+)?cut\b|\b(?:box|seal|wrap|corner|plastic|packaging|cardboard)\s+(?:tears?|rips?|dents?|creases?|cuts?|damage)\b|\b(?:tears?|rips?|dents?|creases?|cuts?)\s+(?:in|on|to|of)\s+(?:the\s+)?(?:wrap|plastic|seal|box|cardboard|shrink|packaging)\b|\b(?:small|slight|slightly|minor|major|mild|tiny|light)\s+(?:\d+\s*cm\s+)?(?:(?:box|seal|corner|packaging)\s+)?(?:tears?|rips?|dents?|creases?|damage|cuts?)\b|\bimperfect\b|\bresealed\b|\brepack(?:ed|s)?\b|\bmystery\b|\blucky\s*(?:dip|bag|box)\b|\bgrab\s*bag\b|\bcustom\b|\bproxy\b|\blive\s*break\b|\bbreaks?\b|\brip\s*(?:&|and)\s*ship\b|\b\d+\s*-?\s*cards?\s*(?:box|lot|hit|pack|bundle)\b|\bvalue\s*(?:lot|box|pack)\b|\bhit\s*pack\b|\bpound\s*of\b|\bmoonshot\b|\bgod\s*pack\b|\bcodes?\b|\bptcgl\b|\bptcgo\b|\bonline\b|\bdigital\b|\(\s*\d{1,3}\s*\)\s*[-–[(]\s*[^|]*\bclassic\s*collection\b|^(?![^|]*\b(?:pok[eé]mon|tcg|pack|box|booster|sealed)\b)[^|]*\S\s*-\s*(?:me|swsh)\s*:\s*[^|]*\bclassic\s*collection\b/i;
+  /\bmeowth\s*club\b|\bholofoil\b|\(\s*from\b|\bblack\s*star\s*promos?\b|\b\d{3}\s*-\s*(?:holo|rare|common|uncommon)\b|\bunshrink(?:ed)?\b|\bno\s*shrink\b|\bloose\s*wrap\b|\bbox\s*wear\b|\bimperfections?\b|\bminor\s*damage\b|\bcode\s*cards?\b|\b\d+\s*x\s*basic\s*\w+\s*energy\b|(?<!\bwith\s+[a-z'.-]+\s+|\bwith\s+)\b(?:swsh|svp|sv|sm|xy|bw|mep)\s*-?\s*(?!151\b)\d{3}\b|\b\d{1,3}[a-z]?\s*\/\s*\d{2,3}\b|\b[a-z]{1,4}\d{1,3}\s*\/\s*[a-z]{0,4}\d{2,3}\b|\b(?:ultra|secret|holo|illustration|hyper|double|shiny|amazing|radiant)\s*rare\b|\breverse\s*holo\b|\bfull\s*art\b|\b(psa|cgc|bgs|beckett|ace\s*grading|tag\s*grading|graded|slab|slabbed)\b|\bgem\s*mint\b|\bsingles\b|\bsingle\s*cards?\b|\bpokemon\s*single\s*$|\bnear\s*mint\b|\blightly\s*played\b|\b(nm|lp|mp|hp)\b(?!\s*-?\s*\d)|\bopened\b|\bempty\b|\bbox\s*only\b|\bcase\s*only\b|\bwrappers?\b|\bdamaged\b|\bdented\b|\bdinged\b|\bcrushed\b|\brip\s*in\s*(?:the\s*)?wrapping\b|\bohne\s*folie\b|\bsenza\s*pellicola\b|\bnedostatk\w*|\b(?:torn|creased|ripped|rips)\b|\bdent\b|\bseal\s+(?:has\s+)?cut\b|\b(?:box|seal|wrap|corner|plastic|packaging|cardboard)\s+(?:tears?|rips?|dents?|creases?|cuts?|damage)\b|\b(?:tears?|rips?|dents?|creases?|cuts?)\s+(?:in|on|to|of)\s+(?:the\s+)?(?:wrap|plastic|seal|box|cardboard|shrink|packaging)\b|\b(?:small|slight|slightly|minor|major|mild|tiny|light)\s+(?:\d+\s*cm\s+)?(?:(?:box|seal|corner|packaging)\s+)?(?:tears?|rips?|dents?|creases?|damage|cuts?)\b|\bimperfect\b|\bresealed\b|\brepack(?:ed|s)?\b|\bmystery\b|\blucky\s*(?:dip|bag|box)\b|\bgrab\s*bag\b|\bcustom\b|\bproxy\b|\blive\s*break\b|\bbreaks?\b|\brip\s*(?:&|and)\s*ship\b|\b\d+\s*-?\s*cards?\s*(?:box|lot|hit|pack|bundle)\b|\bvalue\s*(?:lot|box|pack)\b|\bhit\s*pack\b|\bpound\s*of\b|\bmoonshot\b|\bgod\s*pack\b|\bcodes?\b|\bptcgl\b|\bptcgo\b|\bonline\b|\bdigital\b|\(\s*\d{1,3}\s*\)\s*[-–[(]\s*[^|]*\bclassic\s*collection\b|^(?![^|]*\b(?:pok[eé]mon|tcg|pack|box|booster|sealed)\b)[^|]*\S\s*-\s*(?:me|swsh)\s*:\s*[^|]*\bclassic\s*collection\b/i;
 
 // A box the shop itself says is not as new, in the words NOT_SEALED doesn't know: Dutch "(schade)" and "(KLEINE DAMAGE)", Portuguese
 // "(Embalagem danificada)", Spanish "[ DAÑADA ]" and "con pequeña rotura", German "B-Ware" (seconds), and English "*Cosmetic Damage*",
@@ -337,12 +338,18 @@ function countedUnits(t: string): boolean {
 // "Storm Emeralda Booster Pack (10packs)": ten packs at the price of ten, on the page of one. Only a booster pack's title is read
 // for it: a box, a tin or a blister says how many packs it holds.
 const PACKS_IN_BRACKETS = /[([]\s*(?:[2-9]|[1-9]\d)\s*(?:booster\s*)?packs?\s*[)\]]/i;
+// The same lot counted with an x, where countedUnits doesn't look: "MEGA Dream ex Booster Pack x 5" (A$84.95), "10x Abyss Eye Booster
+// Pack", "Storm Emeralda M6 Japanese Booster Pack PCJ x10" (S$70), "Sleeved Pack X 10". Never "(10X Per Customer)", the shop's limit.
+const PACK_LOT = /^\W*(?:pokemon\W+)?(?:tcg\W+)?(?:[2-9]|[1-9]\d)\s*x\s|\bpacks?\s*x\s*(?:[2-9]|[1-9]\d)\b|\bx\s*(?:[2-9]|[1-9]\d)\s*$/i;
+/** Is this title, read as one pack, really several of them? */
+const packsTogether = (t: string): boolean => PACKS_IN_BRACKETS.test(t) || PACK_LOT.test(t);
 
 // Several tins in one listing, read in a tin's title only: "Display Mini Tin 151" (EUR 254), "Mini Tin (10pcs)", "Mini Tin CDU",
 // "Paradox Destinies Tin - Bundle", "Paldea Friends Mini Tins Set", "Galar Pals Mini Tin - Full Set", "Tins - Gallade V/Giratina V/Rotom
-// V (3-set)", "Mega Forces Tin (Assorted 3-Pack)". A tin's own packs are "(4 Packs)" or "5-Pack Tin".
+// V (3-set)", "Mega Forces Tin (Assorted 3-Pack)", "Ascended Heroes Costco Mini Tins Box" (EUR 180). A tin's own packs are "(4 Packs)"
+// or "5-Pack Tin", and "151 Mini Tin Box [Gengar and Poliwag]" is one tin.
 const TINS_TOGETHER =
-  /\bcdu\b|\bdisplayer\b|\bsealed\s*display\b|\bdisplay\b[\s:|-]*mini\b|\btins?\b[\s:|-]*display\b|\b(?:[2-9]|[1-9]\d)\s*-?\s*(?:pcs?|ct|count)\b|(?<!\bgift\s)\bbundle\b|\bfull\s*set\b|\bset\s*(?:(?:of|van)\b|\d)|\b[2-9]\s*-\s*set\b|\btins?\b[\s:|(-]*(?:sealed\s*|complete\s*)?sets?\b|\btins?\b[^+]*\b3-pack\b/i;
+  /\bcdu\b|\bdisplayer\b|\bsealed\s*display\b|\bdisplay\b[\s:|-]*mini\b|\btins?\b[\s:|-]*display\b|\b(?:[2-9]|[1-9]\d)\s*-?\s*(?:pcs?|ct|count)\b|(?<!\bgift\s)\bbundle\b|\bfull\s*set\b|\bset\s*(?:(?:of|van)\b|\d)|\b[2-9]\s*-\s*set\b|\btins?\b[\s:|(-]*(?:sealed\s*|complete\s*)?sets?\b|\btins?\b[^+]*\b3-pack\b|\bmini\s*tins\s*box\b/i;
 // Costco's and Sam's Club's own packs of mini tins are products with shops of their own ("151 Mini Tin 5-pack (Meowth)", US$250 on the
 // page of a US$45 tin). A mini tin holds two packs, so three or more are tins; ten are a display.
 const MINI_TIN_PACK = /\b([3-8])\s*-?\s*packs?\b|\b([3-8])\s*mini\s*-?\s*tins?\s*bundle\b/i;
@@ -502,12 +509,13 @@ export function classify(title: string): TypeKey | null {
   const t = normalizeTitle(title).toLowerCase();
   const etb = /elite[\s-]*trainer[\s-]*box(?:es)?|\betbs?\b|\btrainer[\s-]*box\b/.test(t);
   const bundle = /booster\s*bundle/.test(t);
-  const box = /booster\s*(?:box|display)|display\s*box|\b36\s*(?:booster\s*)?packs?\b/.test(t);
+  const box = /booster\s*(?:box|display)|display\s*box|\b36\s*(?:booster\s*)?packs?\b|\bbox\b.*\b36\s*boosters?\b/.test(t);
   const caseWord = /\bcase\b|\bcases\b/.test(t);
 
   // Wholesale displays of small products (10 tins, 24 sleeved packs, …). Real
   // products, but priced per display, and rarely stocked by more than one store.
-  if (/\b(?:sleeved|blister|tin|tins|build\s*(?:&|and|n|\/)?\s*battle|collection|checklane|decks?|pre-?release)\b[^|]*\b(?:display|case)\b/.test(t) && !etb && !bundle && !/booster\s*box/.test(t)) {
+  // ("Chaos Rising Display 24 Sleeved Booster ENG" says it the other way round.)
+  if (/\b(?:sleeved|blister|tin|tins|build\s*(?:&|and|n|\/)?\s*battle|collection|checklane|decks?|pre-?release)\b[^|]*\b(?:display|case)\b|\bdisplay\b[^|]*\bsleeved\b/.test(t) && !etb && !bundle && !/booster\s*box/.test(t)) {
     return null;
   }
   // A display of booster bundles, a case of those displays, a distributor's
@@ -521,14 +529,20 @@ export function classify(title: string): TypeKey | null {
 
   // Promotional and miniature packs (Fun Packs, Mini Packs, McDonald's and
   // cereal-box packs, POP Series): a few cards each, not the set's booster pack.
-  // "3-Card Booster Pack" (the dollar-store pack, 2 or 3 cards) and "Fun Booster Pack" are the same thing under other names.
+  // "3-Card Booster Pack" (the dollar-store pack, 2 or 3 cards) and "Fun Booster Pack" are the same thing under other names, and so is
+  // "Guardians Rising Booster - … - Sun & Moon Sample Pack" (three cards). Chinese "Jumbo" packs ("Collect 151 Vol.1 "Journey": Jumbo
+  // Booster Pack", "Azure Shadows "Zhu" (Lost Origin) Jumbo Pack Box") and the "Kyodai Pack Set" of giant cards are no set's pack either, nor is
+  // Japan's "Movie Special Pack Detective Pikachu Box" the English set's.
   if (
-    /\bfun\s*(?:booster\s*)?packs?\b|\bmini\s*(?:booster\s*)?packs?\b|\bpromo\s*(?:booster\s*)?packs?\b|\b(?:[23]|two|three)\s*-?\s*cards?\s*(?:booster\s*)?packs?\b|\bpop\s*series\b|\bmcdonald'?s\b|\bgeneral\s*mills\b/.test(
+    /\bfun\s*(?:booster\s*)?packs?\b|\bmini\s*(?:booster\s*)?packs?\b|\bpromo\s*(?:booster\s*)?packs?\b|\b(?:[23]|two|three)\s*-?\s*cards?\s*(?:booster\s*)?packs?\b|\bpop\s*series\b|\bmcdonald'?s\b|\bgeneral\s*mills\b|\bsample\s*(?:booster\s*)?packs?\b|\bjumbo\s*(?:booster|packs?)\b|\bkyodai\s*packs?\b|\bmovie\s*special\s*packs?\b/.test(
       t,
     )
   ) {
     return null;
   }
+  // Black Bolt and White Flare's Japanese "Deluxe" packs hold 35 cards and come four to a box: A$101.99 a pack beside A$15 ones, and a box
+  // of its own. ("Deluxe Battle Deck" and "Deluxe Pin Collection" are products named so.)
+  if (/\bdeluxe\b|\b35\s*-?\s*(?:cards?|cartes?|karten)\b/.test(t) && /\bboosters?\b|\bpacks?\b|\bdisplay\b/.test(t) && !/\bdecks?\b|\bpins?\b|\bcollections?\b/.test(t)) return null;
   // "Booster Box/Case": one listing with a box and a case to choose from. The price read is the box's, and it was the case's cheapest.
   if (/\bbox\s*\/\s*case\b|\bcase\s*\/\s*box\b/.test(t)) return null;
 
@@ -564,6 +578,9 @@ export function classify(title: string): TypeKey | null {
   if (bundle) return "booster-bundle";
   if (/build\s*(?:&|and|n|\/)?\s*battle\s*stadium/.test(t)) return "build-battle-stadium";
   if (/build\s*(?:&|and|n|\/)?\s*battle|pre-?release\s*(?:kit|box|pack)/.test(t)) return "build-battle";
+  // The promo cards out of an Ultra-Premium Collection, sold without it: "151 Ultra-Premium Collection Mew & Mewtwo Promos" (EUR 222.50,
+  // Europe's cheapest "collection"), "Pokemon Ultra Premium 151 Promo Mew Mewtwo Mew Gold ENG".
+  if (/ultra\s*-?\s*premium/.test(t) && !/\bpacks?\b|\bbox\b/.test(t) && (/\bpromos\b/.test(t) || (/\bpromo\b/.test(t) && !/\bcollection\b/.test(t)))) return null;
   // ("30th Ann. Umbreon UPC". On any other title "UPC" may be a barcode, or the box a single card came from.)
   if (/ultra\s*-?\s*premium/.test(t) || (/\bupc\b/.test(t) && UPC_30TH.test(t) && !/\b(?:metal|promo|card)\b/.test(t))) return "upc";
   // A Collector Chest is one product whether a store (or TCGplayer) calls it a tin or not: "Collector Chest Tin - Fall 2024" and
@@ -581,7 +598,7 @@ export function classify(title: string): TypeKey | null {
   if (/\bblisters?\b|\bcheck\s*-?\s*lane\b|(?<!\b(?:set|series)\s)\b[23]\s*-?\s*(?:booster\s*)?packs?\b|\b(?:two|three)\s*-?\s*(?:booster\s*)?packs?\b/.test(t)) return "blister";
   if (/battle\s*deck|league\s*battle|theme\s*deck|starter\s*deck|trainer\s*kit|battle\s*academy|world\s*championships?\s*deck|\bdecks?\b/.test(t)) return "deck";
   if (
-    /\bcollections?\b|\bshowcase\b|\bex\s*box\b|\bv\s*box\b|\bvmax\s*box\b|\bvstar\s*box\b|\bgx\s*box\b|premium\s*box|special\s*box|surprise\s*box|\bcalendar\b|trainer'?s\s*toolkit|gift\s*box|\bchest\b/.test(
+    /\bcollections?\b|\bshowcase\b|\bpin\s*box\b|\bex\s*box\b|\bv\s*box\b|\bvmax\s*box\b|\bvstar\s*box\b|\bgx\s*box\b|premium\s*box|special\s*box|surprise\s*box|\bcalendar\b|trainer'?s\s*toolkit|gift\s*box|\bchest\b/.test(
       t,
     )
   ) {
@@ -637,8 +654,9 @@ const NOISE = new Set(
     "apply cancellation fees paquet paquets vs versus randomized picked any varios vertical estimated mid till expansion sammelkarten " +
     "themen a24 d25 l25 h24 portada pok " +
     // "PKM", "SPC" (Super-Premium Collection), "(Reprint)", a blister card's "(1-Tab)" or "(3-Tab)" hanger, the coin in a blister, a Spanish
-    // shop's "Noviembre Ultra Premium Collection", and TCGplayer's label for a product of no set, "Miscellaneous Cards & Products".
-    "pkm spc reprint tab coin noviembre miscellaneous"
+    // shop's "Noviembre Ultra Premium Collection", TCGplayer's label for a product of no set, "Miscellaneous Cards & Products", and a
+    // German shop's "Pin Box Bulbasaur - englisch trading cards, 3 Pokemon Boosterpacks".
+    "pkm spc reprint tab coin noviembre miscellaneous boosterpack boosterpacks"
   ).split(" "),
 );
 // Kept: they distinguish real products (mini tin ≠ tin, checklane ≠ 3-pack,
@@ -1138,7 +1156,10 @@ export function identify(title: string, opts: { strict?: boolean } = {}): Sealed
       .replace(/\bMega[\s-]*Evolutions\b/gi, "Mega Evolution")
       .replace(/\bEevee\s+Evolutions\b/gi, "Eevee Evolution")
       // A Canadian shop's note on single mini tins: "Mini Tin - Espeon (No Sealed Displays)".
-      .replace(/\(?\s*\bno\s+sealed\s+displays?\b\s*\)?/gi, " "),
+      .replace(/\(?\s*\bno\s+sealed\s+displays?\b\s*\)?/gi, " ")
+      // A protective case thrown in with ONE box, which read as a case of ten: "Celebrations Elite Trainer Box (Free ETB Case)", "Lost
+      // Origin Elite Trainer Box (ETB) with Soft Case".
+      .replace(/\(\s*free\s+(?:etb\s+)?case\s*\)|\bwith\s+soft\s+case\b/gi, " "),
   );
   if (!t) return "unclassified";
   if (FOREIGN.test(t) || LANG_NAMES_RE.test(normalizeTitle(title)) || LAST_CODE.test(decodeEntities(title).trim())) return "foreign";
@@ -1162,7 +1183,7 @@ export function identify(title: string, opts: { strict?: boolean } = {}): Sealed
 
   const type = classify(t);
   if (!type) return "unclassified";
-  if (type === "booster-pack" && PACKS_IN_BRACKETS.test(t)) return "multiple";
+  if ((type === "booster-pack" || type === "sleeved-booster") && packsTogether(t)) return "multiple";
   if (type === "tin" && !miniTinPack(t) && TINS_TOGETHER.test(t)) return "multiple";
   const info = TYPE_BY_KEY.get(type)!;
 
@@ -1296,8 +1317,13 @@ const JA_OTHER_LANGUAGE = new RegExp(
 );
 // A Pokémon Center Japan regional or exclusive box, a special box or set, a deck: not a set's booster box.
 const JA_NOT_A_BOX = /\bpokemon\s*cent(?:er|re)\b|\bspecial\s*(?:box|set)\b|\bpremium\s*(?:trainer\s*)?box\b|\bdeck\s*build\b|\bstart(?:er)?\s*(?:deck|set)\b|\bgift\s*box\b|\bcollection\s*box\b/i;
-// Lots ("Booster Box 8x Lot", "2 box lot"): several units at one price.
-const JA_LOT = /\blots?\b/i;
+// Lots ("Booster Box 8x Lot", "2 box lot", a Spanish shop's "Pack 5 Sobres Pokemon Abyss Eye - Japones"): several units at one price.
+const JA_LOT = /\blots?\b|\bpack\s*(?:de\s*)?\d+\s*sobres\b/i;
+// A French shop's box: "Boîte de 10 boosters japonais – Mega Dream" (€150 on the page of a pack).
+const JA_FRENCH_BOX = /\bboite\s*de\s*\d+\s*boosters?\b/gi;
+// A box named by its packs: "High Class Pack VSTAR Universe Box S12a" (C$499.99 on the pack's page), "Expansion Pack Ninja Spinner Box",
+// "151 sv2a - Booster Pack Box JAP 20 bustine". Not "Booster Pack/Box", a choice, nor "Japanese Box Single Packs".
+const JA_PACK_BOX = /\b(?:high\s*class|expansion|booster)\s*packs?\b(?!\s*\/)[^/]*\bbox\b/i;
 
 interface JaMatcher {
   set: JapaneseSet;
@@ -1365,10 +1391,10 @@ export function identifyJapanese(title: string, opts: { strict?: boolean } = {})
   if (RETAIL_EDITION.test(t)) return "retail-edition";
   if (JA_NOT_A_BOX.test(t)) return "unclassified";
   // The type words, read without the language words: "Booster Box (Japans)" is a booster box.
-  const english = classify(t.replace(new RegExp(JA_MARKER.source, "gi"), " "));
-  const type = english ? JA_TYPE[english] : undefined;
+  const english = classify(t.replace(JA_FRENCH_BOX, "booster box").replace(new RegExp(JA_MARKER.source, "gi"), " "));
+  const type = english ? JA_TYPE[english === "booster-pack" && JA_PACK_BOX.test(t) ? "booster-box" : english] : undefined;
   if (!type) return "unclassified";
-  if (type === "jp-booster-pack" && PACKS_IN_BRACKETS.test(t)) return "multiple";
+  if (type === "jp-booster-pack" && packsTogether(t)) return "multiple";
   const set = detectJaSet(t);
   if (set === "conflict") return "vague";
   if (!set) return "no-set";
@@ -1426,4 +1452,16 @@ export function foreignByHandle(url: string, title: string): boolean {
   if (SAYS_ENGLISH.test(title)) return false;
   const words = h.replace(/[-_+.]+/g, " ").toLowerCase();
   return LANG_NAMES_RE.test(words) || /(?<!\b(?:the|of|and|a|to))\s(?:jp|jpn|jap|kr|cn|de|fr|pt|nl|pl|vf)\s*$/.test(words);
+}
+
+// The words for a damaged box in an address, where the hyphens are spaces.
+const DAMAGED_HANDLE = /\b(?:damaged?|dented|unsealed|cosmetic|no shrink|seal tear|has a tear|imperfect (?:box|wrap))\b/;
+
+/**
+ * The store's address says the box is not as new where its title doesn't: "Pokémon TCG: Charizard EX Super Premium Collection" at
+ * …-super-premium-collection-damaged (EUR 89.99), "Abyss Eye Japanese Booster Box" at …-booster-box-no-shrink. Only refuses.
+ */
+export function damagedByHandle(url: string): boolean {
+  const handle = /^https?:\/\/[^/]+\/(?:[^?#]*\/)?([^/?#]+)\/?(?:[?#]|$)/.exec(url)?.[1] ?? "";
+  return DAMAGED_HANDLE.test(handle.replace(/[-_+.]+/g, " ").toLowerCase());
 }

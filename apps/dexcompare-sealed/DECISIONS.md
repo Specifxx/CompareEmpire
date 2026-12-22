@@ -3788,3 +3788,33 @@ Buttons in full view when the quick view opens (the Delta Reign Elite Trainer Bo
   heading "Every store's price" for screen readers only. The Compare button (half of visitors, test m1) follows the rows below 1024px, where it had
   taken 50px above them; on a computer it stays under the photo.
 - `tests/quickview-first-screen.test.ts`.
+
+## 2026-12-22: Three European shops' prices were not in euros
+
+Card Horizon's €79.99 bundle stood at €299 and Card Collective's prices at ten times everyone else's. We ask a Shopify shop for the prices of its
+home country (`?country=`), because without it a shop with several currencies answers in the runner's dollars. A shop on Shopify Markets then
+answers in that country's money: złoty for Card Horizon (Poland), crowns for Card Collective (Denmark). Magic Traders' country was written "EU",
+which is no country, so it answered in US dollars. `/meta.json` says EUR for all three, so the currency guard let them through.
+
+- **`feedCountry` (`lib/stores.ts`)**: a shop of our EU market whose home doesn't pay in euros is asked for Germany's prices, the same shop in the
+  currency it charges euro customers. Its own country stays in `stores.json`: the pages show it. Both probe scripts ask the same way. A test holds
+  every Shopify shop to a country that pays in its market's currency.
+- **`refuseOtherCurrency` (`lib/importer.ts`)**: a read whose in-stock prices are three times the other shops' median or more, on five products and
+  on half of those compared, is refused; the shop's last rows stay. The two stood at 3.7 and 9.7 times. The dearest real shop of the two sites is at
+  2.1 times, and a few old boxes at a collector's price don't trip it. It runs before the other price checks, whose medians such prices lift.
+
+## 2026-12-22: The last listings on the wrong page
+
+Every listing priced far from its page's others was read (comparing prices over the whole database finds what reading titles misses). 104 listings
+move or leave; 16 lowest prices change, each checked. Among them Europe's cheapest "151 Ultra-Premium Collection", €222.50, was its two promo cards
+(the box is €749.99), and New Zealand's cheapest Black Bolt box was the four-pack Deluxe one.
+
+- **Several packs sold as one**: "Booster Pack x 5", "10x … Booster Pack", "Pack 5 Sobres", counted with an x or in Spanish.
+- **A box on its pack's page**: "High Class Pack VSTAR Universe Box", "Booster Pack Clay Burst Box", "Box 36 booster", French "Boîte de 10 boosters".
+- **Another product under the set's name**: Japan's Deluxe packs of Black Bolt and White Flare (35 cards, four to a box), sample and jumbo packs, a
+  Japanese film's own packs, an Ultra-Premium Collection's promo cards without it, prices in a shop's loyalty points.
+- **One box with a protective case** is a box, not a case of ten.
+- **A fault named only in the page's address** (`damagedByHandle`): "…-collection-damaged", "…-booster-box-no-shrink".
+- **The Mega Forces Tins** under their Dutch ("3D Mega Forces Tin") and German ("Mega Zeraora ex Tin Box") names join their pages: the barcode is the
+  same. So does Celebrations' Ultra-Premium Collection in Spanish.
+- `tests/sealed-title.test.ts`, `tests/japanese.test.ts`, `tests/product-lines.test.ts`, `tests/importer.test.ts`.

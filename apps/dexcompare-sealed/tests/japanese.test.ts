@@ -41,6 +41,16 @@ test("Japanese titles: the set by its English name or its code, a box or a pack,
     ["Pokemon Japanese VMAX Climax Booster Box s8b", "ja-s8b|jp-booster-box"],
     ["Pokemon Japanese Night Wanderer Booster Box SV6a", "ja-sv6a|jp-booster-box"],
     ["Pokemon Japanese Super Electric Breaker Booster Box", "ja-sv8|jp-booster-box"],
+    // A French shop's box: a box, not a pack at €150.
+    ["Pokémon – Boîte de 10 boosters japonais – Mega Dream", "ja-m2a|jp-booster-box"],
+    ["Pokémon – Boîte de 30 boosters – SV7A Paradise Dragona JP", "ja-sv7a|jp-booster-box"],
+    // A box named by its packs, C$499.99 on the page of a pack.
+    ["Pokémon Sword & Shield High Class Pack VSTAR Universe Box S12a (Japanese)", "ja-s12a|jp-booster-box"],
+    ["Pokemon Card Game MEGA Expansion Pack Ninja Spinner Box [JP-M4]", "ja-m4|jp-booster-box"],
+    ["[Japanese] Pokémon Card Game Scarlet & Violet Booster Pack Clay Burst Box SV2D", "ja-sv2d|jp-booster-box"],
+    ["Pokemon 151 sv2a - Booster Pack Box JAP 20 bustine", "ja-sv2a|jp-booster-box"],
+    // …but a pack out of the box is a pack.
+    ["Pokemon Glory of Team Rocket Japanese Box Single Packs", "ja-sv10|jp-booster-pack"],
   ];
   for (const [title, want] of cases) assert.equal(key(title), want, title);
   // The English classifier never files a Japanese title: identifyAny tries the Japanese section only after identify() said "foreign".
@@ -62,6 +72,7 @@ test("Japanese titles: refused rather than guessed", () => {
     ["Pokemon Japanese Black Bolt & White Flare Booster Box", "REJECT:vague"],
     // lots, cases, opened boxes and the Pokémon Center's own boxes are not one Japanese booster box
     ["Pokemon Japanese MEGA Dream ex M2a Booster Box 8x Lot", "REJECT:multiple"],
+    ["Pack 5 Sobres Pokemon Abyss Eye - Japones", "REJECT:multiple"],
     ["Pokemon Japanese Terastal Festival ex Booster Box Case (12 boxes)", "REJECT:unclassified"],
     ["Pokemon Japanese Battle Partners Booster Box Pokemon Center Exclusive", "REJECT:unclassified"],
     ["Pokemon Center Tokyo special box Japanese", "REJECT:unclassified"],

@@ -135,7 +135,8 @@ const ALIASES: Record<string, string[]> = {
   // Stellar Miracle, and a Japanese listing is refused as foreign before the set is read.
   sv7: ["\\bstella\\s*crown\\b"],
   pgo: ["pok[eé]mon\\s*go\\b"],
-  cel25: ["25th\\s*anniversary"],
+  // ("Ultra-Premium Collection de Celebraciones 25 Aniversario (Inglés)", a Spanish shop's.)
+  cel25: ["25th\\s*anniversary", "\\b25\\s*aniversario\\b"],
   // Stores also write it "30th Celebrations", which must not read as
   // Celebrations (cel25, 2021). Longer names are tried first, so this wins.
   cel30: [

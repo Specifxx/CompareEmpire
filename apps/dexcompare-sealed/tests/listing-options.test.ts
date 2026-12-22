@@ -38,7 +38,6 @@ test("a Japanese box holds 10, 16, 20 or 30 packs; fifteen loose boosters are no
   check([
     ["Japanese Pokémon - sv10 - Glory of Team Rocket (Destined Rivals) - Booster Box", { "1 Booster Pack": "other", "Sealed Box of 30 Packs": null, "12 Booster Boxes": "other" }],
     ["Display Storm Emeralda - M6 - Japonais", { "NO Peri*": "unsealed", "SCELLE (avec film)": null, "15 Boosters (origine Pokémon Center sans quotas)": "other" }],
-    ["Pokémon Scarlet & Violet Black Bolt Deluxe Booster Box (Japanese)", { "Paquet de 35 cartes": "other", "Boite de 4 paquets": "other" }],
   ]);
 });
 
@@ -147,8 +146,6 @@ test("the pack, the box and the case under one title are priced on their own pag
 test("a Japanese title's options are Japanese products", () => {
   placed([
     ["Pokémon Scarlet & Violet Black Bolt Booster Box (Japanese)", { "Paquets de 7 cartes": "ja-sv11b|jp-booster-pack", "Boîte de 20 paquets": null }],
-    // Thirty-five cards are the Deluxe box's pack, four of them its box.
-    ["Pokémon Scarlet & Violet Black Bolt Deluxe Booster Box (Japanese)", { "Paquet de 35 cartes": null }],
     ["Pokemon TCG: Inferno X Booster Box - ME2 [JAPANESE VER]", { "Booster pack": "ja-m2|jp-booster-pack", "Booster Box (Unshrinked)": null }],
     // Six boxes are six boxes: Japanese cases have no page.
     ["Japanese Pokemon: M6 - Aura Seeker Booster Box (Flowing Fists)", { "1x Booster Box": null, "6x Booster Boxes": null }],

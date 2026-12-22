@@ -139,6 +139,9 @@ test("one product under two wordings is one page", () => {
     ["POKEMON TEAM ROCKET TIN - PERSIAN", "Pokémon Team Rocket's Persian ex Tin"],
     ["Delta Reign Delphox Blister Pack", "Delta Reign Premium Checklane Blister Delphox"],
     ["2 Pack Blister (oddish, Gloom & Vileplume)", "Enhanced 2 Pack Blister - Oddish, Gloom e Vileplume"],
+    ["Pokémon Mega Zeraora ex Tin Box Englisch", "Pokémon TCG: Mega Forces Tin - Mega Zeraora ex"],
+    ["3d Mega Forces Tin ( Mega Dragonite ex )", "Mega Forces Mega Dragonite ex Tin"],
+    ["Pokémon 3D Mega Forces Tin", "Pokémon Mega Forces Tin"],
   ];
   for (const [a, b] of same) {
     assert.match(key(a), /^(?!REJECT)/, a);
