@@ -822,6 +822,7 @@ const RELEASE_ROUTES = new Set(["deals", "cheapest-packs"]);
 /** Does a destination path land on a page this app serves? */
 function served(path: string): boolean {
   if (path === "/about") return existsSync(new URL("(site)/about/page.tsx", APP));
+  if (path === "/llms.txt") return existsSync(new URL("llms.txt/route.ts", APP));
   const [region, section, slug, ...rest] = path.split("/").filter(Boolean);
   if (!REGIONS[region as Region] || rest.length) return false;
   if (!section) return existsSync(new URL("[region]/page.tsx", APP));

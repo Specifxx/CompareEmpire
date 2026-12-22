@@ -3415,3 +3415,22 @@ on every product they led.
 - **A low that is only odd stays.** TCGplayer's $110 Pitch Black box on 4 December was a real listing: we record prices, we do not
   smooth them.
 - When another shop is refused later, its old lows stay in the history until this is done again for it.
+
+## 2026-12-22: No dead ends
+
+In one day (to 04:00 UTC) AI assistants opened 269 pages here that were 404s, and search engines' crawlers 147. Nearly all were our own
+addresses: a product no shop in that country lists today (1,773 addresses), one since renamed, merged or dropped by the import (270), a
+shop's page under another country (1,827), a set or type with nothing in it, a list page past its end. The country switcher made many of
+them by keeping the whole path, so people landed on them too. An assistant that opens a dead page answers from another site.
+
+- `lib/nearest-page.ts` picks the nearest page here that has prices: the product's set, else its type, else every sealed product. The
+  product, set, type, UPC, guide and list pages redirect there.
+- An address the catalogue does not know is read by the rules that read a shop's title, which refuse rather than guess:
+  `/us/p/151-elite-trainer-box` goes to Scarlet & Violet 151's box. Over that day's 2,065 dead product addresses it found a page for all
+  but a handful. Words that name nothing, and another game's product, are still a 404.
+- **A 307, never a 301**, except a shop's page (a shop belongs to one country for good): a shop may list the product here again tomorrow,
+  and a browser keeps a 301.
+- The switcher sends a shop's page to the other country's list of shops, a US-only page to the other country's home, and page 7 of a
+  list to page 1.
+- Unchanged: a pre-order page with no price here is still a 404 (2026-11-26), and nothing here is a new link or a new page, so the
+  sitemap, titles and hreflang are as they were. `tests/nearest-page.test.ts`.

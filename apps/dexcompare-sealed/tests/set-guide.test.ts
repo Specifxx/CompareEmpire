@@ -105,7 +105,7 @@ test("relatedSets: three of the same series, nearest in release date, never the 
   assert.equal(relatedSets(s, (c) => c === "sv9", 3).length, 1);
 });
 
-test("the set page wires the guide, the FAQ, the related sets and the no-price 404", () => {
+test("the set page wires the guide, the FAQ, the related sets and the no-price rule", () => {
   const page = readFileSync(new URL("../src/app/[region]/sets/[set]/page.tsx", import.meta.url), "utf8");
   assert.match(page, /setGuide\(s, r, products\)/);
   assert.match(page, /setFaq\(s, r, products\)/);

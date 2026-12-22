@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 import { cache } from "react";
 import { Ago } from "@/components/Ago";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -24,7 +24,7 @@ import { itemListJsonLd, jsonLd, pageMeta } from "@/lib/seo";
 // /us/in-stock-at-msrp (owner, 2026-12-19: growth ventures pick "Pokémon push"; DECISIONS.md "In stock at MSRP"): every US Pokémon
 // sealed product a shopper can order today at no more than 10% over TPCi's MSRP (lib/near-retail.ts), each with a button straight to
 // the cheapest store that has it (placement near-retail), and the popular boxes and ETBs that are not there yet, each with a one-field
-// email alert at the near-retail price. US only: MSRP is TPCi's US list price (lib/rrp.ts), so every other region is a 404 and the page
+// email alert at the near-retail price. US only: MSRP is TPCi's US list price (lib/rrp.ts), so every other region's URL goes to this one and the page
 // has no regional alternates. Rendered per request, kept by Vercel's CDN and purged by every import (next.config.js CDN_PAGES), never
 // ISR; reads no cookie.
 export const dynamic = "force-dynamic";
@@ -34,7 +34,7 @@ const getData = cache(() => nearRetailData());
 
 function usOnly(region: string): RegionInfo {
   const r = regionOrNotFound(region);
-  if (r.region !== "us") notFound();
+  if (r.region !== "us") redirect(NEAR_RETAIL_PATH);
   return r;
 }
 

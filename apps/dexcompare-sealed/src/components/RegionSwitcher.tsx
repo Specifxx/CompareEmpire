@@ -19,25 +19,33 @@ export function pathAfterRegion(pathname: string): string {
 /**
  * The same page in another region. On a region page (`current` set) that is the same path with the first segment swapped;
  * on a page with no region of its own (About, the legal pages, a 404 even under /au/…) it is the region's home.
+ * Two pages have no copy to go to, and their URL under another region leads back here (2026-12-22): a store (it sells in one region:
+ * that region's store list instead) and a US-only section (that region's home). Page 7 of a list is page 1 of the other region's.
  */
 export function regionSwitchHref(pathname: string, to: Region, current: Region | null): string {
   const first = pathname.split("/").filter(Boolean)[0];
-  return current && isRegion(first) ? `/${to}${pathAfterRegion(pathname)}` : `/${to}`;
+  if (!current || !isRegion(first)) return `/${to}`;
+  if (to === first) return pathname;
+  const rest = pathAfterRegion(pathname).replace(/\/page\/\d+$/, "");
+  const [section, deeper] = rest.split("/").filter(Boolean);
+  if (section === "stores" && deeper) return `/${to}/stores`;
+  if (US_ONLY_SECTIONS.includes(section) && to !== "us") return `/${to}`;
+  return `/${to}${rest}`;
 }
 
 /**
  * Follow the switch link only to a page every region has (its home, a section like /deals). A deeper page (a product, a set, a type,
- * a store) exists only where something is listed: elsewhere it is a 404, and the switcher would hand crawlers six of those per page.
+ * a store) exists only where something is listed: elsewhere it redirects, and the switcher would hand crawlers six of those per page.
  * Those links are nofollow; the page's own hreflang set (lib/seo.ts regionAlternates) names the regional copies that do exist.
  */
 export function regionSwitchFollow(pathname: string, current: Region | null, to?: Region): boolean {
   const rest = pathAfterRegion(pathname).split("/").filter(Boolean);
-  // A US-only section (its other regional copies are 404s) is followed only to the US (technical SEO audit, 2026-12-21).
+  // A US-only section (it has no other regional copy) is followed only to the US (technical SEO audit, 2026-12-21).
   if (current && to && to !== "us" && rest.length === 1 && US_ONLY_SECTIONS.includes(rest[0])) return false;
   return !current || rest.length < 2;
 }
 
-/** Sections that exist only under /us: every other region's copy is a 404 (their pages call notFound() outside the US). */
+/** Sections that exist only under /us: every other region's URL redirects to the US page. */
 export const US_ONLY_SECTIONS: readonly string[] = ["missed-the-drawing", "in-stock-at-msrp"];
 
 // Plain links, not a redirect: each region is its own set of pages.

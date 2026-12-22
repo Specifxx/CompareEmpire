@@ -1,6 +1,6 @@
 import { titleIn } from "@/lib/regional-copy";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 import { cache } from "react";
 import type { Metadata } from "next";
 import { AnswerLine } from "@/components/AnswerLine";
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: { params: { region: string } 
   const r = regionOrNotFound(params.region);
   const d = await getData(r.market);
   const open = curated(d.open);
-  if (!open.length && !curated(d.sold).length) notFound();
+  if (!open.length && !curated(d.sold).length) redirect(`/${r.region}/sealed`); // no store here lists one (it was a 404 until 2026-12-22)
   const from = open[0]?.lowestPriceCents ?? null;
   const title = titleIn("Pokémon Ultra-Premium Collection (UPC) prices", r);
   return {
@@ -66,7 +66,7 @@ export default async function UpcHub({ params }: { params: { region: string } })
   const [d, checked] = await Promise.all([getData(r.market), lastCheckedAt(r.market)]);
   const open = curated(d.open);
   const sold = curated(d.sold);
-  if (!open.length && !sold.length) notFound();
+  if (!open.length && !sold.length) redirect(`/${r.region}/sealed`);
   const day = [...open, ...sold].find((p) => p.name === DAY) ?? null;
   const night = [...open, ...sold].find((p) => p.name === NIGHT) ?? null;
   const m = (c: number | null | undefined) => money(c ?? null, r.market);

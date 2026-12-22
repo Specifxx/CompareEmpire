@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 import { cache } from "react";
 import { Ago } from "@/components/Ago";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -21,7 +21,7 @@ import { itemListJsonLd, jsonLd, pageMeta } from "@/lib/seo";
 // /us/missed-the-drawing (owner, 2026-12-14: untapped-demand research item 6; DECISIONS.md "Missed the drawing"): every product a
 // recent Walmart or Target Pokémon drawing offered (lib/drawings.ts, each by its own catalogue slug), with the cheapest US store that
 // has it in stock today and, where the source printed it, the drawing's own price beside it. US only: both chains' drawings are US
-// sales, so every other region is a 404 and the page has no regional alternates. Rendered per request and kept by Vercel's CDN
+// sales, so every other region's URL goes to this one and the page has no regional alternates. Rendered per request and kept by Vercel's CDN
 // (next.config.js CDN_PAGES), never ISR; reads no cookie. The test kit's w1 (lib/xp.ts) draws each row two ways.
 export const dynamic = "force-dynamic";
 
@@ -31,7 +31,7 @@ const getData = cache(() => drawingsData());
 
 function usOnly(region: string): RegionInfo {
   const r = regionOrNotFound(region);
-  if (r.region !== "us") notFound();
+  if (r.region !== "us") redirect(PATH);
   return r;
 }
 
