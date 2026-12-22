@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-22T18:39:18.584Z",
+ "generatedAt": "2026-12-22T21:12:19.789Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -282,6 +282,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
+   "title": "Storm Emeralda Japanese Booster Box (M6)",
+   "url": "https://dexcompare.io/uk/p/storm-emeralda-m6-japanese-booster-box",
+   "cents": 4795,
+   "currency": "GBP",
+   "store": "Collectors Kingdom",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/709110_in_1000x1000.jpg",
+   "refCents": 9495,
+   "refLabel": "median store price",
+   "savingPct": 49
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
    "title": "30th Celebration Japanese Booster Pack (M6a)",
    "url": "https://dexcompare.io/uk/p/30th-celebration-m6a-japanese-booster-pack",
    "cents": 525,
@@ -291,20 +305,6 @@
    "refCents": 995,
    "refLabel": "median store price",
    "savingPct": 47
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
-   "title": "Storm Emeralda Japanese Booster Box (M6)",
-   "url": "https://dexcompare.io/uk/p/storm-emeralda-m6-japanese-booster-box",
-   "cents": 4795,
-   "currency": "GBP",
-   "store": "Collectors Kingdom",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/709110_in_1000x1000.jpg",
-   "refCents": 8747,
-   "refLabel": "median store price",
-   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -422,6 +422,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "Mega Evolution Premium Checklane Blister",
+   "url": "https://dexcompare.io/ca/p/mega-evolution-premium-checklane-blister",
+   "cents": 1100,
+   "currency": "CAD",
+   "store": "L'Atelier TCG",
+   "image": "https://cdn.shopify.com/s/files/1/0562/6072/2884/files/IMG-2656.webp?v=1752484422",
+   "refCents": 1899,
+   "refLabel": "median store price",
+   "savingPct": 42
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Pokémon GO Booster Pack",
    "url": "https://dexcompare.io/ca/p/pokemon-go-booster-pack",
    "cents": 1305,
@@ -431,20 +445,6 @@
    "refCents": 2200,
    "refLabel": "median store price",
    "savingPct": 41
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "V Battle Deck (Mewtwo V)",
-   "url": "https://dexcompare.io/ca/p/v-battle-deck-mewtwo-v",
-   "cents": 1500,
-   "currency": "CAD",
-   "store": "Enter the Battlefield",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/270710_in_1000x1000.jpg",
-   "refCents": 2500,
-   "refLabel": "median store price",
-   "savingPct": 40
   },
   {
    "kind": "deal",
@@ -550,13 +550,13 @@
    "region": "SG",
    "title": "First Partner Illustration Collection (Series 2)",
    "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
-   "cents": 3300,
+   "cents": 3250,
    "currency": "SGD",
    "store": "TEFUDA",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
    "refCents": 6145,
    "refLabel": "median store price",
-   "savingPct": 46
+   "savingPct": 47
   },
   {
    "kind": "deal",
