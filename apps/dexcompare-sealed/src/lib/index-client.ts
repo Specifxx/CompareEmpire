@@ -98,17 +98,25 @@ export function searchHref(region: Region, q: string): string {
 
 export type SearchOption =
   | { kind: "product"; key: string; href: string; card: ProductCardData }
+  | { kind: "abroad"; key: string; href: string; total: number }
   | { kind: "all"; key: string; href: string; label: string; total: number };
 
 /**
- * The typeahead's options: the ranked products (lib/search-index.ts rankSearch; none yet while it loads), then always "See all
- * results for “q”" (the browse page, filtered). Empty for an empty query.
+ * The typeahead's options: the ranked products (lib/search-index.ts rankSearch; none yet while it loads), then, when nothing here
+ * matches and `abroad` says another region has some (lib/use-abroad.ts), that region's list, then always "See all results for “q”"
+ * (the browse page, filtered; `more`: it has more of the closest products than the list). Empty for an empty query.
  */
-export function searchOptions(region: Region, q: string, ranked: { products: ProductCardData[]; total: number }): SearchOption[] {
+export function searchOptions(
+  region: Region,
+  q: string,
+  ranked: { products: ProductCardData[]; total: number; more?: boolean },
+  abroad?: { region: Region; total: number | null },
+): SearchOption[] {
   const term = q.trim();
   if (!term) return [];
   return [
     ...ranked.products.map((card): SearchOption => ({ kind: "product", key: card.slug, href: `/${region}/p/${card.slug}`, card })),
-    { kind: "all", key: "all", href: searchHref(region, term), label: `See all results for “${term}”`, total: ranked.total },
+    ...(abroad?.total ? [{ kind: "abroad" as const, key: "abroad", href: searchHref(abroad.region, term), total: abroad.total }] : []),
+    { kind: "all", key: "all", href: searchHref(region, term), label: ranked.more ? "See more of the closest" : `See all results for “${term}”`, total: ranked.total },
   ];
 }

@@ -14,6 +14,7 @@ import { money, plural } from "@/lib/format";
 import { thumb } from "@/lib/images";
 import { BROWSE_QUERY_EVENT, isBrowsePath, loadIndex, peekIndex, searchHref, searchOptions, type LoadedIndex, type SearchOption } from "@/lib/index-client";
 import { REGIONS, type Region } from "@/lib/regions";
+import { ABROAD, useAbroad } from "@/lib/use-abroad";
 import { Icon } from "./Icon";
 import { StockPill } from "./StockPill";
 
@@ -23,7 +24,8 @@ import { StockPill } from "./StockPill";
 // Typeahead. On the first focus or keystroke the box loads the region's browse index (lib/index-client.ts: one CDN-cached JSON per
 // region, once per page session) and the ranking code (lib/search-index.ts, a chunk of its own, so a page that is never searched
 // never parses it); from then on every keystroke is ranked in the browser (rankSearch): the database never sees a query. Up to 8
-// products (photo, name, price, stock) and, last, "See all results for “…”", the browse page filtered by the same words.
+// products (photo, name, price, stock) and, last, "See all results for “…”", the browse page filtered by the same words. When none has
+// every word, the closest ones under a line that says so, and how many match in the United States.
 //
 // An ARIA 1.2 combobox: the input keeps focus (role=combobox, aria-activedescendant); ↑ ↓ move through the options, Home and End
 // jump to the first and last once one is chosen, Enter opens the chosen one (or, with none chosen, the full results), Esc closes the
@@ -32,14 +34,17 @@ import { StockPill } from "./StockPill";
 // No layout shift: the list is a fixed-position layer in a portal. Below lg the header's box opens it as a sheet across the screen
 // just under the header (top: var(--hdr)); anywhere else it hangs under the box, as wide as the box (the header's, at least 420px).
 //
-// Analytics: one search_select { kind: "product" | "all" } per choice. The words typed are never sent anywhere.
+// Analytics: one search_select { kind } per choice, and the words of a search that found nothing or only with a typo put right, once
+// they have stood still (search_zero, search_fixed; /privacy says so). Nothing else that is typed leaves the browser.
 
 const LIMIT = 8;
+/** How many of the closest products a search without a match lists. */
+const CLOSEST = 5;
 /** Fewest product rows the list drops to so that it fits the screen without scrolling (a scrolling list inside a page is a trap). */
 const MIN_FIT = 3;
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-function trackSelect(kind: "product" | "all") {
+function trackSelect(kind: SearchOption["kind"]) {
   try {
     track("search_select", { kind });
   } catch {
@@ -141,20 +146,28 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
 
   const term = q.trim();
   const ranked = useMemo(() => {
-    if (!(engine && ix && term)) return { products: [], total: 0 };
+    if (!(engine && ix && term)) return { products: [], total: 0, closest: [] };
     const r = engine.rankSearch(ix.cards, term, LIMIT);
     // Boxes and cases (lib/search-box-first.ts): a search about one set leads with its case and box; not for the holdout.
     if (!r.total || bxArmNow() !== "on") return r;
     return { ...r, products: boxFirstProducts(r.products, ix.cards, term, LIMIT).products };
   }, [engine, ix, term]);
-  // No match: the most widely stocked products instead of a dead end (owner, 2026-11-23 UX review, P0 5 and P2 18).
+  const closest = ranked.closest.length > 0;
+  // No match and nothing close: the most widely stocked products instead of a dead end (owner, 2026-11-23 UX review, P0 5 and P2 18).
   const popular = useMemo(
-    () => (ix && term && ranked.total === 0 ? [...ix.cards].filter((c) => c.inStockStores > 0).sort((a, b) => b.inStockStores - a.inStockStores).slice(0, 4) : []),
-    [ix, term, ranked.total],
+    () => (ix && term && ranked.total === 0 && !closest ? [...ix.cards].filter((c) => c.inStockStores > 0).sort((a, b) => b.inStockStores - a.inStockStores).slice(0, 4) : []),
+    [ix, term, ranked.total, closest],
   );
+  const abroad = useAbroad(region, term, !!ix && !!term && ranked.total === 0);
   const options = useMemo(
-    () => searchOptions(region, term, { products: (ranked.total ? ranked.products : popular).slice(0, fit), total: ranked.total }),
-    [region, term, ranked, popular, fit],
+    () =>
+      searchOptions(
+        region,
+        term,
+        { products: (ranked.total ? ranked.products : closest ? ranked.closest.slice(0, CLOSEST) : popular).slice(0, fit), total: ranked.total, more: ranked.closest.length > CLOSEST },
+        { region: ABROAD, total: abroad },
+      ),
+    [region, term, ranked, closest, popular, fit, abroad],
   );
   // "Did you mean" (owner, 2026-11-23 UX review, P0 5): the typo-tolerant search already ranked the corrected words; say so.
   const fixed = useMemo(() => (engine && ix && term ? engine.suggestQuery(ix.cards, term) : null), [engine, ix, term]);
@@ -328,7 +341,9 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
         ? "Loading suggestions…"
         : ranked.total
           ? `${plural(ranked.total, "product")} found`
-          : "No products found";
+          : closest
+            ? "No exact match. The closest products are listed."
+            : "No products found";
   const market = REGIONS[region].market;
   const today = new Date().toISOString().slice(0, 10);
 
@@ -357,14 +372,41 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
             Showing results for &ldquo;<b className="text-ink">{fixed}</b>&rdquo;
           </p>
         )}
-        {load === "ready" && ranked.total === 0 && (
-          <p className="px-4 pt-3 text-sm text-muted">
+        {load === "ready" && closest && (
+          <p className="break-words px-4 pt-3 text-sm text-muted">
+            No exact match for &ldquo;<b className="text-ink">{term}</b>&rdquo; in {REGIONS[region].inName}. The closest:
+          </p>
+        )}
+        {load === "ready" && ranked.total === 0 && !closest && (
+          <p className="break-words px-4 pt-3 text-sm text-muted">
             No product names match &ldquo;{term}&rdquo; in {REGIONS[region].inName}. Try a set name, or a type like &ldquo;ETB&rdquo;, or one of the popular products below.
           </p>
         )}
         <div role="listbox" id={listId} aria-label="Search suggestions" className="py-1.5">
           {options.map((o, i) => {
             const selected = i === act;
+            if (o.kind === "abroad") {
+              return (
+                <Link
+                  key={o.key}
+                  href={o.href}
+                  prefetch={false}
+                  role="option"
+                  id={optionId(i)}
+                  aria-selected={selected}
+                  tabIndex={-1}
+                  data-option="abroad"
+                  onClick={(e) => choose(o, "click", e)}
+                  onMouseMove={() => setActive(i)}
+                  className={`mt-1 flex min-h-12 items-center justify-between gap-3 border-t border-line px-4 py-2.5 text-sm font-semibold text-brand-strong ${selected ? "bg-raised" : ""}`}
+                >
+                  <span className="min-w-0">
+                    {o.total === 1 ? "1 product matches" : `${o.total.toLocaleString("en")} products match`} in {REGIONS[ABROAD].inName}
+                  </span>
+                  <Icon name="arrow-right" size={16} className="shrink-0 text-muted" />
+                </Link>
+              );
+            }
             if (o.kind === "all") {
               return (
                 <Link

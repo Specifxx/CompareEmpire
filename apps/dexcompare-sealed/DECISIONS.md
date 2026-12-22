@@ -3985,3 +3985,24 @@ its price was missing from the product's page. Read against all 76,990 store tit
 - **130 misspellings** (`lib/title-spelling.ts`), each a name that is nothing else in any language our stores write in: "Mega Moonlight Tin" (Moonlit), "Cynthias
   Garchomp", "Ninetails", "Mega Diance". "Lilie" and "Evoli" are names in French and German, so they are not there.
 - Left apart on purpose: "Mabosstiff ex Showcase" and "Mabosstiff ex Box" (two products at TCGplayer), the "International" Galarian tins, "Battle Academy" by year.
+
+## 2026-12-23: The search box finds a product by what people call it, and says what is close when nothing is
+
+About two hundred visitors in a month searched and got nothing (`search_zero` events, 23 November to 22 December), though we list most of what they asked for. The
+old search wanted every word typed to be in the product's name, type or set. Of 133 such searches 39 now find the product and 44 show the closest ones; the rest
+are things we do not list ("Chinese", "graded") or not words. 250 everyday searches were read before and after: the first results are the same or better.
+
+- **The dictionary is one file**, `lib/search-words.ts`: the series before the set ("sword shield vivid voltage"), other names ("30th anniversary", "advent
+  calendar", "single pack blister" for a checklane, "spc"), set codes however written ("SV08", "sv8.5"), and words that name no product ("cheap", "factory
+  sealed"), left out only when nothing has them. A new name goes there with a test in `tests/search-words.test.ts`. A year is such a word too ("etb 2026"), but a
+  product that names another year is never shown as found ("world championship deck 2024" where only the 2025 one is sold).
+- **A product found by its series comes after those that say the words themselves**, and a whole word counts for more than the start or the inside of one, so
+  "celebrations" opens with that set and "3 pack" not with "30th".
+- **Typos**: a missing space ("boosterbox"), the start of a word still being typed, and of the three-letter words only box, etb, tin and upc. A figure is never a
+  typo, and a word the catalogue knows is never changed.
+- **Nothing has every word**: "No exact match for “…”. The closest:" and up to 24 products (five in the box), a rare word counting for more than a common one, the
+  set and kind the visitor named first ("prismatic evolutions booster box", which does not exist, shows that set's bundle and packs). They are never counted as
+  found: the event still goes out as `search_zero`.
+- **Outside the US**, after a miss the page looks in the US list as well and links to it when a product matches there ("30th Celebration UPC" from Singapore, weeks
+  before a store there had it). It never guesses at shipping.
+- The privacy page now says that the words of a search that found nothing are counted.

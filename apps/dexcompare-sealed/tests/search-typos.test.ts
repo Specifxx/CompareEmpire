@@ -29,8 +29,11 @@ test("did you mean names the corrected words, and only when a word matched nothi
   assert.equal(suggestQuery(cards, "zzzzzzzz"), null);
 });
 
-test("short words are never fuzzed (a 3-letter word means what it says)", () => {
-  assert.equal(searchCards(cards, "etx").length, 0);
+test("a three-letter word means what it says, unless one letter makes it box, etb, tin or upc", () => {
+  assert.equal(searchCards(cards, "mex").length, 0);
+  assert.equal(searchCards(cards, "exx").length, 0);
+  assert.equal(suggestQuery(cards, "etx"), "etb");
+  assert.equal(suggestQuery(cards, "surging sparks bix"), "surging sparks box");
 });
 
 test("collector shorthand: ETB and BB", () => {
