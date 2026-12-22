@@ -3,7 +3,7 @@
 // assert that two different products do NOT share a groupKey.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { canonicalName, classify, cleanName, detectSet, foreignByHandle, identify, isIdentity, floorCents, titleCase } from "../src/lib/sealed-title";
+import { canonicalName, classify, cleanName, detectSet, foreignByHandle, identify, identifyAny, isIdentity, floorCents, titleCase } from "../src/lib/sealed-title";
 
 function key(title: string, strict = false): string {
   const id = identify(title, { strict });
@@ -854,4 +854,119 @@ test("classify: a display named beside its boosters is the box, never one pack (
   assert.equal(classify("Mega Evolution 05 Pitch Black - Booster Packs/ Display(36ct)"), null);
   // a plain pack is still a pack
   assert.equal(classify("Pokémon TCG: Mask of Change Japanese Booster"), "booster-pack");
+});
+
+// ── The wrong-product check of 22 December 2026: every title below is a real shop's, read from that day's 62,398 listings. ──
+
+function anyKey(title: string): string {
+  const id = identifyAny(title);
+  return isIdentity(id) ? id.groupKey : `REJECT:${id}`;
+}
+
+test("another language's edition is refused however the shop writes it (22 Dec)", () => {
+  for (const title of [
+    // a language code after the last bar or at the very end
+    "Pokémon TCG - Delta Reign - Elite Trainer Box | ITA",
+    "Booster Box Oscuridad Absoluta | Pitch Black ES",
+    "ETB Pokemon Prismatic Evolutions – ESP",
+    "Pokemon GO - Top Trainer Box (DEU)",
+    // Chinese
+    "White Flare CSV10.6C Jumbo Booster Box",
+    "30th Celebration Greninja Card Box S-CH",
+    "Pokémon TCG: 30th Celebration – Espeon ex Deluxe Deck (Edición china simplificada)",
+    // a French set's name holds an English set's
+    "Evolutions à Paldea - Booster - Pokémon",
+    "ETB POKEMON EVOLUTIONS PRISMATIQUES",
+    "Blister - Étincelles Déferlantes / EV08",
+    // the language in front, or misspelt
+    "[RUSSIAN] Pokemon Cards - Ancient Origins - Booster Box (36 Packs) - New Factory Sealed",
+    "POKEMON 30TH CELEBRATION MEW FIGURE COLLECTION *FRANCIAS*",
+    // German words for the product and the set
+    "Pokémon: Paradoxrift Top Trainer Box",
+  ]) {
+    assert.equal(key(title), "REJECT:foreign", title);
+  }
+  // A German shop's English box, and Perfect Order's own code in brackets, are English products.
+  assert.equal(key("Pokémon - Mega Evolution: Pitch Black - Top Trainer Box - englisch"), "me5|etb");
+  assert.equal(key("[EN] Pokémon - Pitch Black - Top Trainer Box"), "me5|etb");
+  assert.equal(key("Pokémon 30th Celebration – Top-Trainer-Box (Englisch)"), "cel30|etb");
+  assert.equal(key("Pokemon TCG: Perfect Order [POR] Booster Bundle"), "me3|booster-bundle");
+});
+
+test("a box with a fault, no shrink wrap or a graded card named after its box is not the product (22 Dec)", () => {
+  for (const title of [
+    "Stellar Crown Booster Box - Dinged Corner | Pokemon TCG",
+    "Sale! Pokemon GO - Elite Trainer Box (Rip in Wrapping)",
+    "Pokémon TCG - Destined Rivals - Elite Trainer Box - Pozor box môže mať malé nedostatky!",
+    "CHARIZARD | 2021 POKEMON CELEBRATIONS ULTRA-PREMIUM COLLECTION 4 | ULTRA-PREMIUM COLLECTION | PSA MINT 9",
+    "2021 POKEMON CELEBRATIONS ULTRA-PREMIUM COLLECTION #4 CHARIZARD ULTRA-PREMIUM COLLECTION",
+  ]) {
+    assert.equal(key(title), "REJECT:not-sealed", title);
+  }
+  assert.equal(anyKey("Pokemon Ninja Spinner (M4) Display (JP) ohne Folie"), "REJECT:not-sealed");
+  assert.equal(anyKey("Mega Symphonia Display 30 Buste (JAP) Senza Pellicola"), "REJECT:not-sealed");
+});
+
+test("a pack's page takes one full pack of its own set, a box's page one box (22 Dec)", () => {
+  assert.equal(key("Pokémon SM7 Celestial Storm Build/Battle Display"), "REJECT:unclassified");
+  assert.equal(key("Pokemon TCG: Sword & Shield - Astral Radiance Fun Booster Pack"), "REJECT:unclassified");
+  assert.equal(key("Forbidden Light 3-Card Booster Pack"), "REJECT:unclassified");
+  assert.equal(key("Pokemon Obsidian Flames Booster Box/Case"), "REJECT:unclassified");
+  assert.equal(anyKey("Pokemon Storm Emeralda Booster Pack (10packs) – Japanese"), "REJECT:multiple");
+  // …but a tin says how many packs it holds
+  assert.equal(key("Pokemon TCG: Mega Forces Tin | Mega Darkrai ex (4 Packs) - New"), "tin|-|darkrai-ex-forces-mega");
+  assert.equal(key("Mega Evolution - Perfect Order Sleeve Pack"), "me3|sleeved-booster");
+});
+
+test("a listing of several sets is none of them (22 Dec)", () => {
+  assert.equal(key("Pokémon SV10.5 Black Bolt / White Flare Booster Bundle"), "REJECT:multiple");
+  assert.equal(key("Pokemon - Booster Bundle - Temporal Forces, Twilight Masquerade & Stellar Crown [ENG]"), "REJECT:multiple");
+  assert.equal(key("Pokémon TCG: Pitch Black + Chaos Rising Booster Box Duo"), "REJECT:multiple");
+  // a series is not a second set
+  assert.equal(key("Pokémon Mega-Evolutions ME5 Pitch Black Sleeved Booster (EN)"), "me5|sleeved-booster");
+  assert.equal(key("Prismatic Evolutions Booster Bundle"), "sv8pt5|booster-bundle");
+});
+
+test("a set's blister that names neither its size nor its card is not the 3-pack (22 Dec)", () => {
+  assert.equal(key("Pokemon TCG: Mega Evolution - Blister Pack - Delta Reign"), "REJECT:vague");
+  assert.equal(key("POKEMON ME 06 DELTA REIGN BLISTER PACKS - 1 PACK"), "blister|me6|1pack");
+  assert.equal(key("Pokemon Scarlet & Violet Paradox Rift 3-Pack Blister (1 Random Pack)"), "blister|sv4|");
+  assert.equal(key("ME04 Chaos Rising 3-Booster Blister"), "blister|me4|");
+});
+
+test("Mega Lucario Z's collection is not Mega Lucario's (22 Dec)", () => {
+  const z = "collection|-|ex-lucario-mega-z";
+  assert.equal(key("Pokemon Mega Lucario Z EX Premium Collection (Ships March 2027)"), z);
+  assert.equal(key("Pokemon TCG: Mega Lucario Z Premium Collection PREORDER LIMIT 2"), z);
+  assert.notEqual(key("Pokemon TCG: Mega Lucario ex Premium Collection"), z);
+});
+
+test("First Partner Illustration Collection: the three-pack box, its single pack and each series are separate (22 Dec)", () => {
+  const box = (n: number) => `collection|-|first-illustration-partner-series${n}`;
+  const pack = (n: number) => `collection|-|first-partner-series${n}`;
+  assert.equal(key("Pokemon TCG: First Partner Collection 2026 Series 2"), box(2));
+  assert.equal(key("Pokémon First Partner: Serie 2 Illustration-Collection (EN)"), box(2));
+  assert.equal(key("Pokemon First Partners Illustration Collection Series 3"), box(3));
+  assert.equal(key("First Partner - Illustration Collection S3"), box(3));
+  assert.equal(key("Pokemon TCG: First Partner- Illustration Collection | (Series 3)"), box(3));
+  assert.equal(key("First Partner Illustration Collection (Series 3) - 30th Anniversary Celebration"), box(3));
+  assert.equal(key("First Partner Collection 2026 Series 2 Booster Pack"), pack(2));
+  assert.equal(key("Pokemon - First Partner Illustration Collection - Series 2 - Pack"), pack(2));
+  assert.equal(key("Pokemon First Partner Illustration Collection Series 3 Booster Pack"), pack(3));
+  // no series: one of three
+  assert.equal(key("Pokemon First Partner Illustration Collection"), "REJECT:vague");
+  assert.equal(canonicalName(box(3)), "First Partner Illustration Collection (Series 3)");
+  assert.equal(canonicalName(pack(3)), "First Partner Illustration Collection Series 3 Booster Pack");
+  // the 25th-anniversary packs of 2021 keep their own pages
+  assert.equal(key("Pokemon First Partner Pack (Kanto)"), "collection|-|first-kanto-partner");
+});
+
+test("Pokémon GO's Special Collections are three products (22 Dec)", () => {
+  assert.equal(key("Pokemon TCG Pokemon GO Special Collection"), "REJECT:vague");
+});
+
+test("the 30th Celebration in the words of other shops, and sleeves in Spanish (22 Dec)", () => {
+  assert.equal(key("ETB Celebraciones 30 Aniversario | Élite Celebrations 30th"), "cel30|etb");
+  assert.equal(key("POKEMON CELEBRATIONS 30TH BOOSTER BUNDLE (1 PER CUSTOMER)"), "cel30|booster-bundle");
+  assert.equal(key("Pokemon Fundas Elite Trainer Box Mega Evolution"), "REJECT:accessory");
 });

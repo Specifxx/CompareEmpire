@@ -3476,3 +3476,24 @@ refuses because they take no orders online or post none, each with the time its 
 prices and writes those shops as sold out for every game: Columbus Card Shop, Game Realm and Larry's Game Store were still its cheapest
 shop on Lorcana, One Piece, Digimon and Weiss Schwarz products after our Pokémon rows were right. A shop stays listed for three days
 after it last said so, because one run may fail to open it. MTG Compare publishes the same file.
+
+## 2026-12-22: Listings filed as the wrong product
+
+The owner's visitors come for the cheapest price, so a wrong cheapest is the worst thing a page can show. All 62,398 shop titles in the
+day's data were read again by hand-checked rules; 410 are now filed elsewhere or refused, and each of the 410 was read. Refused means the
+shop's row leaves the page; nothing was loosened. Every rule has a real shop title in `tests/sealed-title.test.ts`.
+
+- **Other languages, however a shop writes them:** a code after the last bar or at the end ("| DE", "(DEU)", "S-CH"), a list of codes,
+  the set's name in French or German ("Étincelles Déferlantes", "Evolutions à Paldea", "Paradoxrift"), "[RUSSIAN]", "*FRANCIAS*".
+  "[POR]" is Perfect Order's own code, not Portuguese.
+- **Not sealed, or faulty:** "Dinged Corner", "Rip in Wrapping", "ohne Folie", "senza pellicola", "nedostatky".
+- **Not one of the product:** a build and battle display, "(10packs)" on a pack, "Booster Box/Case", "3-Card Booster Pack" (a promo
+  pack), a graded card named after its box, a sleeve ("fundas").
+- **A set's blister that names neither its size nor its card** is no product: a C$7 one-pack blister stood as the cheapest price of a
+  3-pack blister that 68 shops sell from C$24.99.
+- **Kept apart:** Mega Lucario Z ex and Mega Lucario ex; the First Partner Illustration Collection's box and its single pack, by series
+  (a title with no series is no product); a sleeved booster and a loose one; Pokémon GO's Special Collection by team.
+- A title that names several sets is a choice of products, not one.
+
+Pages keep their addresses: `planMoves` moves a product to its new key when most of its listings go there, and anything left behind
+redirects to the nearest page.
