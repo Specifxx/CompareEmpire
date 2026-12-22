@@ -3570,3 +3570,26 @@ the live sitemap, and the sitemap names only 850 product pages, a cap that is th
 
 The owner asked for one urgent release of everything merged on 22 December ("When all pending tasks are done do an urgent deploys of all
 these changes"), rather than waiting for the next scheduled build. This entry is that release; no code changes with it.
+
+## 2026-12-22: One listing, a row for each product its options are
+
+"A listing's option is read like a title before it is a price", above, leaves an option out of the price when it is not the product the
+title names. Often it is another product we list: the case beside the box, the loose pack beside both. remicardtrader.ca's Delta Reign
+case at C$1,199.95 is the second option of its "Booster Box", so the case's page led with C$1,350.99 at another shop. Ported from MTG
+Compare (mtgcompare 606).
+
+`otherProducts` (`src/lib/listing-options.ts`) says which product such an option is, and `rowsFromReads` gives it a row on that page,
+without the listing's photo. The row opens the shop at that option, and the price floor and the outlier rules judge it like any other.
+
+- **Only an option that names the product and nothing else.** A box, pack, sleeved pack, bundle, trainer box or case of the title's set;
+  of a Japanese title, its Japanese box or pack. Every number it states has to be the product's own ("Caisse de 6 boîtes", "Booster Box
+  (36 Packs)", "Paquet de 10 cartes"), and then it must pass every rule of `optionFaults` as that product. "Booster Box + Case",
+  Enhanced and half boxes, a display of ten, a case of 60 bundles, 144 sleeved packs and Japanese cases name no product of ours.
+- **Measured** on the day's 24,016 listings with named options: 538 more rows from 46 shops, 162 of them in stock, none lost and none
+  changed. 138 pages gain a shop that has it in stock; 23 get a new cheapest price and 14 their first. Every wording placed and every
+  in-stock wording left out was read, and eight listings were checked at the shops.
+- **A sold-out option never starts a page** (`dropUnlistedOptions`). 29 old cases would have had one with nothing on it but a price
+  nobody can pay (a 2017 case, at the one shop whose box listing still names it). An option in stock does start one, as a listing does.
+- **One listing now holds rows of several products**, all with the same address but for `?variant=`. `planMoves` takes every product a
+  listing sells, and a stored row votes for its own (`keyOfOffer`): otherwise a case's page could follow its shops to the box.
+- The import's line on options left out also says how many of them were priced as the product they are.

@@ -314,8 +314,8 @@ const PACKS_IN_BRACKETS = /[([]\s*(?:[2-9]|[1-9]\d)\s*(?:booster\s*)?packs?\s*[)
 // none of them the case's ("Booster Case x2", "Master Case (60 bundles)", "Sleeved Booster Box Case - 144 packs"), is another
 // product. Only stated counts are read ("6x", "x6", "[x10]", "case of 10", "6 Boxes", "25 Bundles", "10-Box", "216 Packs");
 // several "Nx" that add up to the case ("5x Koraidon, 5x Miraidon") are the case. Silence passes.
-const CASE_UNITS: Partial<Record<TypeKey, readonly number[]>> = { "booster-box-case": [6], "etb-case": [10], "booster-bundle-case": [10, 25] };
-const CASE_PACKS: Partial<Record<TypeKey, readonly number[]>> = { "booster-box-case": [216], "etb-case": [90], "booster-bundle-case": [60, 150] };
+export const CASE_UNITS: Partial<Record<TypeKey, readonly number[]>> = { "booster-box-case": [6], "etb-case": [10], "booster-bundle-case": [10, 25] };
+export const CASE_PACKS: Partial<Record<TypeKey, readonly number[]>> = { "booster-box-case": [216], "etb-case": [90], "booster-bundle-case": [60, 150] };
 const CASE_X = /(?<![\d.])\b(\d{1,2})\s*x\b(?!\s*\d)|\bx\s*(\d{1,2})\b(?!\s*(?:booster\s*)?packs?\b)/g;
 const CASE_NAMED = /\bcase\s+of\s+(?:x\s*)?(\d{1,2})\b|(?<![\d.])\b(\d{1,2})\s*(?:(?:booster|sealed|factory)\s+){0,2}(?:boxes|displays|bundles|etbs|elite\s+trainer\s+boxes)\b|\b(\d{1,2})-(?:box|display|bundle|etb)\b/g;
 const CASE_PACK_COUNT = /\b(\d{2,3})\s*(?:x\s*)?(?:(?:sleeved|booster)\s*)*(?:packs?|boosters)\b/g;
@@ -1225,7 +1225,7 @@ export function isJapaneseTitle(title: string): boolean {
   return JA_MARKER.test(t) && !JA_OTHER_LANGUAGE.test(t);
 }
 
-const JA_TYPE: Partial<Record<TypeKey, TypeKey>> = { "booster-box": "jp-booster-box", "booster-pack": "jp-booster-pack" };
+export const JA_TYPE: Partial<Record<TypeKey, TypeKey>> = { "booster-box": "jp-booster-box", "booster-pack": "jp-booster-pack" };
 
 /** A Japanese title as a Japanese section product, or why not. See the section's header. */
 export function identifyJapanese(title: string, opts: { strict?: boolean } = {}): SealedIdentity | Rejection {
