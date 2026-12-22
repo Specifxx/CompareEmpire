@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-22T11:22:53.616Z",
+ "generatedAt": "2026-12-22T16:30:27.696Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -58,20 +58,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "AU",
-   "title": "Super Electric Breaker Japanese Booster Box (SV8)",
-   "url": "https://dexcompare.io/au/p/super-electric-breaker-sv8-japanese-booster-box",
-   "cents": 30000,
-   "currency": "AUD",
-   "store": "Low Pop Trading Co",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/587728_in_1000x1000.jpg",
-   "refCents": 48999,
-   "refLabel": "median store price",
-   "savingPct": 39
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
    "title": "Snow Hazard Japanese Booster Pack (SV2P)",
    "url": "https://dexcompare.io/au/p/snow-hazard-sv2p-japanese-booster-pack",
    "cents": 399,
@@ -92,7 +78,7 @@
    "currency": "AUD",
    "store": "One Stop Poke Shop",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/695111_in_1000x1000.jpg",
-   "refCents": 600,
+   "refCents": 599,
    "refLabel": "median store price",
    "savingPct": 33
   },
@@ -107,6 +93,20 @@
    "store": "Hightide Tabletop Gaming",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/636736_in_1000x1000.jpg",
    "refCents": 1500,
+   "refLabel": "median store price",
+   "savingPct": 33
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
+   "title": "League Battle Deck - Mega Lucario ex",
+   "url": "https://dexcompare.io/au/p/league-battle-deck-mega-lucario-ex",
+   "cents": 4000,
+   "currency": "AUD",
+   "store": "Collectors Colosseum",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
+   "refCents": 5995,
    "refLabel": "median store price",
    "savingPct": 33
   },
@@ -296,6 +296,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
+   "title": "30th Celebration Japanese Booster Pack (M6a)",
+   "url": "https://dexcompare.io/uk/p/30th-celebration-m6a-japanese-booster-pack",
+   "cents": 525,
+   "currency": "GBP",
+   "store": "Collectors Kingdom",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
+   "refCents": 995,
+   "refLabel": "median store price",
+   "savingPct": 47
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
    "title": "Mega Brave Japanese Booster Box (M1L)",
    "url": "https://dexcompare.io/uk/p/mega-brave-m1l-japanese-booster-box",
    "cents": 5295,
@@ -347,20 +361,6 @@
    "refCents": 400,
    "refLabel": "median store price",
    "savingPct": 39
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
-   "title": "Clay Burst Japanese Booster Pack (SV2D)",
-   "url": "https://dexcompare.io/uk/p/clay-burst-sv2d-japanese-booster-pack",
-   "cents": 245,
-   "currency": "GBP",
-   "store": "Titan Cards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565241_in_1000x1000.jpg",
-   "refCents": 395,
-   "refLabel": "median store price",
-   "savingPct": 38
   },
   {
    "kind": "deal",
@@ -506,29 +506,29 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
-   "title": "Terastal Festival ex Japanese Booster Pack (SV8a)",
-   "url": "https://dexcompare.io/eu/p/terastal-festival-ex-sv8a-japanese-booster-pack",
-   "cents": 1100,
+   "title": "Paradise Dragona Japanese Booster Pack (SV7a)",
+   "url": "https://dexcompare.io/eu/p/paradise-dragona-sv7a-japanese-booster-pack",
+   "cents": 299,
    "currency": "EUR",
-   "store": "Relic",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/603429_in_1000x1000.jpg",
-   "refCents": 1850,
+   "store": "Gem Cards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/580710_in_1000x1000.jpg",
+   "refCents": 498,
    "refLabel": "median store price",
-   "savingPct": 41
+   "savingPct": 40
   },
   {
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
-   "title": "30th Celebration - 2-Pack Blister",
-   "url": "https://dexcompare.io/eu/p/30th-celebration-2-pack-blister",
-   "cents": 1750,
+   "title": "Obsidian Flames Booster Pack",
+   "url": "https://dexcompare.io/eu/p/obsidian-flames-booster-pack",
+   "cents": 599,
    "currency": "EUR",
-   "store": "Oh My Game",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704148_in_1000x1000.jpg",
-   "refCents": 2947,
+   "store": "Spielewelt Amberg",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/501256_in_1000x1000.jpg",
+   "refCents": 999,
    "refLabel": "median store price",
-   "savingPct": 41
+   "savingPct": 40
   },
   {
    "kind": "deal",
@@ -557,20 +557,6 @@
    "refCents": 6145,
    "refLabel": "median store price",
    "savingPct": 46
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "SG",
-   "title": "Inferno X Japanese Booster Pack (M2)",
-   "url": "https://dexcompare.io/sg/p/inferno-x-m2-japanese-booster-pack",
-   "cents": 474,
-   "currency": "SGD",
-   "store": "Sawadeekard",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/655970_in_1000x1000.jpg",
-   "refCents": 795,
-   "refLabel": "median store price",
-   "savingPct": 40
   },
   {
    "kind": "deal",
@@ -611,6 +597,20 @@
    "store": "The TCG Alchemists",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/704148_in_1000x1000.jpg",
    "refCents": 3500,
+   "refLabel": "median store price",
+   "savingPct": 29
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "SG",
+   "title": "Pitch Black Booster Bundle",
+   "url": "https://dexcompare.io/sg/p/pitch-black-booster-bundle",
+   "cents": 4500,
+   "currency": "SGD",
+   "store": "Team Card Game",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692942_in_1000x1000.jpg",
+   "refCents": 6315,
    "refLabel": "median store price",
    "savingPct": 29
   }
