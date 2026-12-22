@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-22T17:43:08.612Z",
+ "generatedAt": "2026-12-22T18:39:18.584Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -282,20 +282,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
-   "title": "Storm Emeralda Japanese Booster Box (M6)",
-   "url": "https://dexcompare.io/uk/p/storm-emeralda-m6-japanese-booster-box",
-   "cents": 4795,
-   "currency": "GBP",
-   "store": "Collectors Kingdom",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/709110_in_1000x1000.jpg",
-   "refCents": 9495,
-   "refLabel": "median store price",
-   "savingPct": 49
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
    "title": "30th Celebration Japanese Booster Pack (M6a)",
    "url": "https://dexcompare.io/uk/p/30th-celebration-m6a-japanese-booster-pack",
    "cents": 525,
@@ -305,6 +291,20 @@
    "refCents": 995,
    "refLabel": "median store price",
    "savingPct": 47
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
+   "title": "Storm Emeralda Japanese Booster Box (M6)",
+   "url": "https://dexcompare.io/uk/p/storm-emeralda-m6-japanese-booster-box",
+   "cents": 4795,
+   "currency": "GBP",
+   "store": "Collectors Kingdom",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/709110_in_1000x1000.jpg",
+   "refCents": 8747,
+   "refLabel": "median store price",
+   "savingPct": 45
   },
   {
    "kind": "deal",
