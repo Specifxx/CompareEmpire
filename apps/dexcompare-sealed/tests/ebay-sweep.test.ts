@@ -13,6 +13,7 @@ import {
   marketplaceShares,
   SWEEP_SHARE,
   matchListing,
+  refusedToday,
   setWordsIn,
   SWEEP_PAGE,
   SWEEP_QUERIES,
@@ -67,6 +68,45 @@ test("sweep matching: a collection, tin or blister needs all its words, and noth
   assert.equal(hit("Pokemon Surging Sparks 3 Pack Blister Quagsire Promo Coin Holo"), "bl-q", "promo-card words are filler");
   assert.equal(hit("Pokemon 151 Mini Tin Slowpoke Sandshrew Scyther"), "no-product", "a word that names another product makes it not this one");
   assert.equal(hit("Pokemon 151 Mini Tin"), "no-product", "no identifying word: which tin?");
+});
+
+test("sweep matching: a Special Collection listing never lands on the Premium Collection of the same Pokémon, whatever else it says", () => {
+  const rows = [
+    planRow("collection", "UK", 8500, { name: "Charizard ex Premium Collection", productId: "premium" }),
+    planRow("collection", "UK", 5500, { name: "Charizard ex Special Collection", productId: "special" }),
+  ];
+  const ix = buildSweepIndex(rows, "EBAY_GB", sweepVocabulary(rows));
+  const at = (t: string) => {
+    const m = matchListing(t, ix);
+    return "product" in m ? m.product.productId : m.miss;
+  };
+  for (const t of ["Pokemon TCG Charizard EX Special Collection Box - BNIB - Sealed", "BNIB Pokémon TCG - Charizard ex Special Collection Box #3", "Pokemon TCG: Charizard ex Special Collection Box - New Factory Sealed Ships Fast"]) assert.equal(at(t), "special", t);
+  assert.notEqual(at("Pokémon Charizard ex Special Collection Kit Box w/ Oversized Card"), "premium");
+  assert.equal(at("Pokemon TCG Charizard Ex Premium Collection, Sealed."), "premium");
+});
+
+test("stored rows today's rules refuse: neither matcher takes the title, or eBay's condition is not new; a row either one takes stays", () => {
+  const rows = [
+    planRow("etb", "US", 5900, { name: "Perfect Order Elite Trainer Box", productId: "etb" }),
+    planRow("tin", "US", 1300, { name: "Kanto Power Mini Tin", productId: "tin" }),
+    planRow("blister", "US", 1500, { name: "Surging Sparks - 3 Pack Blister - Quagsire", productId: "bl" }),
+  ];
+  const stored = (product: string, title: string, condition: string | null = "New/Factory Sealed") => ({ feed: `EBAY_US|item:${product}`, itemId: title, title, condition });
+  const right = [
+    stored("etb", "Pokémon TCG Mega Evolution Perfect Order Elite Trainer Box Unopened"),
+    stored("etb", "Pokemon Perfect Order Elite Trainer Box ETB Sealed", "Ungraded"),
+    stored("tin", "Pokemon TCG Kanto Power Mini Tin Factory Sealed", null),
+    stored("bl", "Pokemon Surging Sparks 3 Pack Blister Quagsire Sealed"),
+    stored("gone", "A product that has left the catalogue: the purge's"),
+    { feed: "EBAY_US|chase", itemId: "c", title: "Charizard ex 199/165 PSA 10", condition: "Graded" },
+  ];
+  const wrong = [
+    stored("etb", "Tyrunt Perfect Order Elite Trainer Box Perfect Order Elite Trainer Box Black Sta", "Graded"),
+    stored("etb", "Pokemon Perfect Order: Tyrunt ETB Promo - Sealed", "Ungraded"),
+    stored("tin", "Pokemon Kanto Power Mini Tin 5er Set Komplett Englisch NEU Sealed OVP", "Neu"),
+    stored("bl", "Pokemon TCG Surging Sparks Elite Trainer Box Sealed"),
+  ];
+  assert.deepEqual(refusedToday([...right, ...wrong], rows).map((r) => r.title), wrong.map((r) => r.title));
 });
 
 test("sweep matching: lots, several units, random variants, Japanese naming and damage are never handed to a product", () => {

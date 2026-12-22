@@ -288,6 +288,10 @@ test("a stored sealed row the importer's rules now refuse (a product's contents,
   const body = await (await call(fake([bad, good], {}, { "my-etb": ETB }).deps, "us", "item:my-etb")).json();
   assert.equal(body.feed, "item");
   assert.deepEqual(body.items.map((i: { title: string }) => i.title), [good.title]);
+  // eBay's own condition: a graded card under a sealed product's name (a graded chase card belongs on its own feed)
+  assert.equal(rowIsSafe({ ...good, condition: "Graded" }), false);
+  assert.equal(rowIsSafe({ ...good, condition: "Ungraded" }), true);
+  assert.equal(rowIsSafe({ ...row("EBAY_US|chase", 0, 1), title: "Charizard ex 199/165 Special Illustration Rare PSA 10", condition: "Graded" }), true);
   // a chase card's title is never judged by the sealed rules here
   assert.equal(rowIsSafe({ ...row("EBAY_US|chase", 0, 1), title: "Charizard ex 199/165 Special Illustration Rare from booster box" }), true);
 });

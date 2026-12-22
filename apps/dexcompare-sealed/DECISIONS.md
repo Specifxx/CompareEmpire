@@ -3934,3 +3934,25 @@ other, and the cheapest of all, $5.99, stood on the smaller while the bigger sai
   pack are read from the name. Its address does not change. It also takes the other's ASIN when it has none (`carryAsins` in `scripts/amazon-asins.ts`).
 - On eBay a one-pack blister of a Pokémon we do not know is still never the set's bare "Checklane Blister" (`matchListing`).
 - `tests/sealed-title.test.ts`, `importer`, `ebay-sweep` and `amazon-api`.
+
+## 2026-12-22: The eBay row's listing is one new, unopened unit of the product, at a price that can be true
+
+The peak study read every first eBay row on this site and on MTG Compare. About 100 were wrong: a graded card or a used box under a sealed product's name, a
+display or a set of two on one item's page, a "booster box" at half of what 59 shops ask. The eBay row stands first in every price table, so that is the first
+price a visitor sees.
+
+- **eBay's own condition counts** (`notNewCondition` in `lib/ebay-rules.ts`): graded, used and opened are refused in every language we read, by the sweep, by
+  each product's own search and when a stored row is read. "Ungraded", "Unspecified" and "New without tags" stay: sellers of sealed packs pick them.
+- **New refusals by title**, each from a listing that opened a table (`tests/ebay-rules.test.ts`): "Geöffnet!", "Riss beachten", "split seal", "36 Booster Packs
+  Same As Booster Box", "| 2 Sets", "5-fach sortiert", "8er Pack" on a tin, twelve packs on a blister, "ETB Promo", "(Lucario + Gardevoir)", a Japanese flag on
+  an English product.
+- **Special Collection and Premium Collection of one Pokémon** (`SPECIAL_AND_PREMIUM`): with any extra word in the title the classifier dropped "special", so the
+  cheaper Special Collection opened the Charizard ex Premium Collection's table in four markets. `wordsAgainst` in `lib/ebay-normalise.ts` puts it back.
+- **The price band** (`ebayFloorFor` in `lib/ebay-offer-row.ts`). With three stores in stock and a cheapest of 100 or more, a listing must ask at least 70% of the
+  cheapest store or of TCGplayer's market price, whichever is lower (60% before). None may ask more than three times the higher of the two, or ten times a sold-out
+  product's last store price. TCGplayer's price is a yardstick here and is never shown by this rule.
+- **Stored rows are read again at every eBay run** (`refusedToday` in `lib/ebay-sweep.ts`). A row lives three days, so a new rule left the wrong listing up until its
+  feed was next replaced. A row goes when its condition is not new, or when neither matcher takes its title for the product; a product left with none is searched in
+  the same run. If the rules refuse more than a fifth of what is stored, nothing is dropped and the log says so.
+- Measured on the day's 3,813 first rows: 32 show another listing and 102 become an eBay search, 38 of those on the one-pack blister pages that are about to join
+  their checklane page. A few of the rest were right but very dear or very cheap (a UK 151 Booster Bundle at £85.98 against £139.95). 240 of 15,988 stored rows go.

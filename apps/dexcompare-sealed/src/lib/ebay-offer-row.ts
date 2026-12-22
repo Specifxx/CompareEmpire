@@ -18,6 +18,8 @@ export interface PriceFloor {
   /** In major units ("12.40"), the eBay listing's own currency. */
   value: number;
   currency: string;
+  /** In major units: the most an eBay listing may ask and still be shown (EBAY_MOST_OF_REFERENCE). Absent: no limit. */
+  max?: number;
   /**
    * In cents: the lowest eBay price that may be called the BEST price (75% of the in-stock stores' median). A listing further under the
    * median is still shown in its row, at its price, but is never "Best price", the best-price card or a "% below the median" claim: a
@@ -40,11 +42,36 @@ export const EBAY_FLOOR_OF_LOWEST = 0.4;
 export const EBAY_FLOOR_OF_LOWEST_FIRM = 0.6;
 export const EBAY_FLOOR_STORES = 3;
 
-/** The eBay row's floor (a share of the cheapest store price, above), and the best-price bar under the median. */
-export function ebayFloorFor(cheapestCents: number | null, currency: string, medianCents: number | null | undefined, inStockStores: number): PriceFloor | null {
+/**
+ * A dear product (its cheapest store asks 100 or more of the page's currency) with EBAY_FLOOR_STORES stores in stock: the bar is 70% of the
+ * cheapest store or of TCGplayer's market price, whichever is lower. 2026-12-22: "booster boxes" at US$189.99 to US$230 led six pages
+ * whose cheapest of 7 to 59 stores asked US$272 to US$360, TCGplayer about the same. A box that sells for less on TCGplayer than in the
+ * page's own shops (a Japanese box in the UK) keeps its real eBay listings, because the lower of the two decides.
+ */
+export const EBAY_FLOOR_DEAR = 0.7;
+export const EBAY_DEAR_CENTS = 10_000;
+
+/**
+ * The most an eBay listing may ask: three times the cheapest store price or TCGplayer's market price, whichever is higher. 2026-12-22: past
+ * that the first row was a display, a case or a set of two (a US$299.99 display on the page of a US$17.91 trainer kit), not the product
+ * dear; between two and three times it was nearly always the product itself, so those stay. With no store in stock and no TCGplayer price
+ * the reference is only a store's last price, so the bar is ten times (a £125 box of twelve on the page of an £8 blister).
+ */
+export const EBAY_MOST_OF_REFERENCE = 3;
+export const EBAY_MOST_OF_LAST_PRICE = 10;
+
+/**
+ * The eBay row's price band: the floor (a share of the cheapest store price, above), the most it may ask, and the best-price bar under the
+ * median. `tcgCents`: TCGplayer's market price in the page's currency (lib/tcg-market.ts tcgMarketCents), when known: a yardstick here,
+ * never shown.
+ */
+export function ebayFloorFor(cheapestCents: number | null, currency: string, medianCents: number | null | undefined, inStockStores: number, tcgCents: number | null = null): PriceFloor | null {
   if (cheapestCents == null) return null;
-  const share = inStockStores >= EBAY_FLOOR_STORES ? EBAY_FLOOR_OF_LOWEST_FIRM : EBAY_FLOOR_OF_LOWEST;
-  const floor: PriceFloor = { value: (cheapestCents * share) / 100, currency };
+  const firm = inStockStores >= EBAY_FLOOR_STORES;
+  let least = cheapestCents * (firm ? EBAY_FLOOR_OF_LOWEST_FIRM : EBAY_FLOOR_OF_LOWEST);
+  if (firm && tcgCents && cheapestCents >= EBAY_DEAR_CENTS) least = Math.max(least, Math.min(cheapestCents, tcgCents) * EBAY_FLOOR_DEAR);
+  const most = inStockStores > 0 || tcgCents ? Math.max(cheapestCents, tcgCents ?? 0) * EBAY_MOST_OF_REFERENCE : cheapestCents * EBAY_MOST_OF_LAST_PRICE;
+  const floor: PriceFloor = { value: least / 100, currency, max: most / 100 };
   if (medianCents && medianCents > 0 && inStockStores >= 2) floor.bestMinCents = Math.round(medianCents * EBAY_BEST_MIN_OF_MEDIAN);
   return floor;
 }
@@ -109,9 +136,9 @@ export function rowPacks(type: TypeKey | null | undefined, packs: number | null)
 
 /**
  * The listing the table shows for eBay: the lowest-priced of the product's OWN feed (never its type's or generic listings), skipping one
- * under `floor` (ebayFloorFor: 40 or 60% of the cheapest store price, when the stores price in the eBay site's currency: that cheap, it is a part of the
- * product or a single card, not the product) and one whose title states another pack count than the product's `packs`. Ties keep the
- * feed's order (lowest price first, as stored).
+ * outside `floor`'s band when the stores price in the eBay site's currency (ebayFloorFor: too cheap, it is a part of the product or a single
+ * card; too dear, several of it) and one whose title states another pack count than the product's `packs`. None left: the row is an eBay
+ * search. Ties keep the feed's order (lowest price first, as stored).
  */
 export function pickListing<T extends { title?: string; price: { value: string; currency: string }; ship?: { free?: boolean; value?: string; currency?: string } }>(items: readonly T[], floor: PriceFloor | null, packs: number | null = null): T | null {
   let pick: T | null = null;
@@ -119,7 +146,7 @@ export function pickListing<T extends { title?: string; price: { value: string; 
   for (const it of items) {
     const n = Number(it.price.value);
     if (!Number.isFinite(n) || n <= 0) continue;
-    if (floor && it.price.currency === floor.currency && n < floor.value) continue;
+    if (floor && it.price.currency === floor.currency && (n < floor.value || (floor.max != null && n > floor.max))) continue;
     if (wrongPackCount(it.title ?? "", packs)) continue;
     // The cheapest DELIVERED (item + postage, when eBay states it in the same currency): a cheap item with A$30 postage is not the
     // cheapest listing to buy (visitor feedback 2026-10-31).

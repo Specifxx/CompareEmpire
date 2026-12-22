@@ -6,7 +6,7 @@ import { routeRaw } from "./public-data/route";
 import { publicRowsBy } from "./public-data/store";
 import { Prisma } from "@prisma/client";
 import { listingHref } from "./affiliate";
-import { refusedForType, refusedListing } from "./ebay-rules";
+import { notNewCondition, refusedForType, refusedListing } from "./ebay-rules";
 import {
   cleanImageUrl,
   feedKey,
@@ -94,13 +94,13 @@ export function rowIsSafe(r: ListingRow, type?: TypeKey): boolean {
 }
 
 /**
- * A sealed-product row (an item, type or generic sealed feed) the importer's rules refuse TODAY (ebay-normalise.ts refusedListing: a
- * product's contents, lots, partials, random variants…): not shown, even when it was stored before the rule existed (rows live up to a
- * day). Chase and set feeds (single cards) have their own filter at import.
+ * A sealed-product row (an item, type or generic sealed feed) the importer's rules refuse TODAY (ebay-rules.ts: not new or graded by eBay's
+ * own condition, a product's contents, lots, partials, random variants…): not shown, even when it was stored before the rule existed
+ * (rows live up to three days). Chase and set feeds (single cards, where a graded card belongs) have their own filter at import.
  */
 function refusedAtRead(r: ListingRow, type?: TypeKey): boolean {
   if (/\|(?:chase|set:)/.test(r.feed)) return false;
-  return refusedListing(r.title, type) || (type !== undefined && refusedForType(r.title, type));
+  return notNewCondition(r.condition) || refusedListing(r.title, type) || (type !== undefined && refusedForType(r.title, type));
 }
 
 /** The product type a sealed feed is FOR (an item feed: the product's; a type feed: its slug's), so the per-type rules apply too. */
