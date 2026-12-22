@@ -141,6 +141,7 @@ function TotalWinner({
   const top = pickBestPrice({
     mode: "total",
     store: { cents: total.store.cents, totalCents: total.store.cents + total.shipCents },
+    lowestStoreCents: props.store.marketplace ? null : props.store.cents,
     tcg: tcg ? { cents: tcg.cents, totalCents: null } : null,
     ebay: ebayPick && EBAY_CAN_BE_BEST && ebayPick.bestable && ebayPick.item != null && ebayPick.cents != null ? { cents: ebayPick.cents, totalCents: ebayDeliveredCents(ebayPick.cents, ebayShipCents(ebayPick.item.ship, ebayPick.item.price.currency)) } : null,
   });
@@ -357,10 +358,15 @@ function StoreTop(props: BestPriceCardProps) {
           </div>
           <div className="tabular font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{money(store.cents, market)}</div>
           {perPack != null && <div className="tabular mt-0.5 text-sm text-muted">≈ {money(perPack, market)} per pack</div>}
-          {props.storeShip && (
-            <div className="tabular mt-0.5 truncate text-sm text-muted" title={props.storeShip.title}>
-              {props.storeShip.text}, cheapest measured
-            </div>
+          {/* The measured shipping is the cheapest STORE's: under TCGplayer's price it would be another shop's figure. */}
+          {store.marketplace ? (
+            <div className="mt-0.5 truncate text-sm text-muted">+ shipping, shown at checkout</div>
+          ) : (
+            props.storeShip && (
+              <div className="tabular mt-0.5 truncate text-sm text-muted" title={props.storeShip.title}>
+                {props.storeShip.text}, cheapest measured
+              </div>
+            )
           )}
           <div className="mt-1 text-sm text-muted">
             {store.where}

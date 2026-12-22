@@ -799,6 +799,7 @@ export function OfferRowsWithEbay({
   const top = pickBestPrice({
     mode,
     store: store ? { cents: store.cents, totalCents: deliveredTotal(store) } : null,
+    lowestStoreCents: Math.min(...rows.filter((r) => r.open).map((r) => r.cents)),
     tcg: tcg && (tcg.open || tcg.stale) && !tcg.search && tcg.comparable !== false ? { cents: tcg.cents, totalCents: null } : null,
     ebay: EBAY_CAN_BE_BEST && allowGiven && bestable && cents != null && item ? { cents, totalCents: ebayDeliveredCents(cents, ebayShipCents(item.ship, item.price.currency)) } : null,
   });

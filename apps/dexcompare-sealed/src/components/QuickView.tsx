@@ -338,6 +338,7 @@ function CheapestBox({ got, region }: { got: Data; region: Region }) {
   const top = pickBestPrice({
     mode,
     store: store ? { cents: store.cents, totalCents: deliveredTotal(store) } : null,
+    lowestStoreCents: Math.min(...rows.filter((r) => r.open).map((r) => r.cents)),
     tcg: tcg && (tcg.open || tcg.stale) && !tcg.search && tcg.comparable !== false ? { cents: tcg.cents, totalCents: null } : null,
     ebay: EBAY_CAN_BE_BEST && bestable && cents != null && item ? { cents, totalCents: ebayDeliveredCents(cents, ebayShipCents(item.ship, item.price.currency)) } : null,
   });

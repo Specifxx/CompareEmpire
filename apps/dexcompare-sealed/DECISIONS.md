@@ -4007,6 +4007,13 @@ are things we do not list ("Chinese", "graded") or not words. 250 everyday searc
   before a store there had it). It never guesses at shipping.
 - The privacy page now says that the words of a search that found nothing are counted.
 
+## 2026-12-22: A price without shipping is the best price only when it beats every store's price too
+
+The live check of the clean look found `/us/p/flowing-fists-booster-box` naming TCGplayer's $162.06 "Cheapest pre-order among 14 tracked shops" while a store on the same page asked $159.95. Under "Price + shipping" TCGplayer
+(shipping at checkout) was compared by its price with the stores' totals, so it won whenever a store's shipping was larger than the gap. It now also has to be below every open store's own price (`lowestStoreCents` in
+`lib/best-price.ts`; the card, the table's badge, the quick view and the buy bar). An eBay listing that states no postage is held to the same rule. The card also printed the cheapest store's measured shipping under TCGplayer's price;
+it says "+ shipping, shown at checkout" there. TCGplayer's row stays pinned at the top of the table. `tests/best-price.test.ts`.
+
 ## 2026-12-22: The list pages an assistant's index reads every day open with their answer
 
 OpenAI's index reads `/us/compare-pokemon-card-prices`, `/us/cheapest-packs` and the other list pages daily (its own reader, 21 December: up to 58 reads a page). Free ChatGPT answers from its own index, which keeps a page's title and about 200 characters from the heading on. On these pages those characters described the

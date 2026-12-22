@@ -13,8 +13,9 @@
 //   • "Price": every candidate by its price.
 //   • "Price + shipping": every candidate by its DELIVERED total where shipping is known — a store's cheapest measured
 //     shipping, eBay's stated postage (free shipping is a known $0) — and by its price where shipping is unknown. TCGplayer's
-//     shipping is calculated at checkout, so it is compared by its price: its delivered total can only be at least that, so a
-//     TCGplayer price below the best delivered total wins, and one above it loses. A store without a measurement is likewise
+//     shipping is calculated at checkout, so it is compared by its price, and it wins only when that price is ALSO below every
+//     open store's own price (`lowestStoreCents`, 2026-12-22): a price without shipping that beats a store's total only because
+//     the store's shipping was added is not the cheapest (Flowing Fists: TCGplayer $162.06 was named over a store's $159.95). A store without a measurement is likewise
 //     compared by its price. Nothing is ever ranked as if unknown shipping were free.
 // A tie stays with the store, then TCGplayer (the order the table already used: strictly cheaper wins).
 //
@@ -62,14 +63,17 @@ export function bestCompareValue(c: BestCandidate, mode: ShipMode): number {
  * on the ranking's value (a tie stays with the store, then TCGplayer). Null when no candidate is open. Each candidate is
  * passed only when it is eligible (see the module comment): a null candidate is not in the running.
  */
-export function pickBestPrice(args: { mode: ShipMode; store: BestCandidate | null; tcg: BestCandidate | null; ebay: BestCandidate | null }): BestTop | null {
+export function pickBestPrice(args: { mode: ShipMode; store: BestCandidate | null; tcg: BestCandidate | null; ebay: BestCandidate | null; lowestStoreCents?: number | null }): BestTop | null {
   const { mode, store, tcg, ebay } = args;
+  // Shipping unknown: the price must beat every store's price before shipping too, not just the totals with shipping added.
+  const floor = Math.min(store?.cents ?? Infinity, args.lowestStoreCents ?? Infinity);
+  const fair = (c: BestCandidate) => mode !== "total" || c.totalCents != null || c.cents < floor;
   let top: BestTop | null = store ? "store" : null;
   let low = store ? bestCompareValue(store, mode) : Infinity;
-  if (tcg && bestCompareValue(tcg, mode) < low) {
+  if (tcg && fair(tcg) && bestCompareValue(tcg, mode) < low) {
     top = "tcg";
     low = bestCompareValue(tcg, mode);
   }
-  if (ebay && bestCompareValue(ebay, mode) < low) top = "ebay";
+  if (ebay && fair(ebay) && bestCompareValue(ebay, mode) < low) top = "ebay";
   return top;
 }
