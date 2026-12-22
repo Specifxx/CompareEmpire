@@ -13,9 +13,9 @@ const createElement = React.createElement;
 
 const src = (p: string) => readFileSync(new URL(`../src/${p}`, import.meta.url), "utf8");
 
-test("a set with nothing priced is not listed anywhere its page would 404", () => {
-  // The page's own rule: no priced product, a 404.
-  assert.match(src("app/[region]/sets/[set]/page.tsx"), /if \(!products\.some\(\(p\) => p\.lowestPriceCents != null\)\) notFound\(\);/);
+test("a set with nothing priced is not listed anywhere: it has no page", () => {
+  // The page's own rule: no priced product, no page (its URL goes to the region's sets, tests/nearest-page.test.ts).
+  assert.match(src("app/[region]/sets/[set]/page.tsx"), /if \(!products\.some\(\(p\) => p\.lowestPriceCents != null\)\) redirect\(/);
   // Every list that decides which set pages are linked, listed in the sitemap or named in hreflang follows it.
   assert.match(src("lib/data.ts"), /if \(r\.lowestPriceCents != null\) priced\.add\(code\);[\s\S]*if \(!priced\.has\(code\)\) out\.delete\(code\);/);
   const hub = src("lib/hub-data.ts");

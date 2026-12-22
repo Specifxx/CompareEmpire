@@ -104,12 +104,12 @@ test("thin section pages: noindex by the same rule the sitemap leaves them out b
   assert.deepEqual(gone.sort(), ["https://dexcompare.io/eu/cheapest-packs", "https://dexcompare.io/uk/deals", "https://dexcompare.io/uk/price-moves"]);
 });
 
-test("empty set and type pages are real 404s, never an empty 200", () => {
+test("empty set and type pages lead to the region's list, never an empty 200 (a 404 until 2026-12-22)", () => {
   const set = src("app/[region]/sets/[set]/page.tsx");
-  assert.equal((set.match(/if \(!products\.length\) notFound\(\);/g) ?? []).length, 2, "generateMetadata and the page");
+  assert.equal((set.match(/lowestPriceCents != null\)\) redirect\(`\/\$\{r\.region\}\/sets`\);/g) ?? []).length, 2, "generateMetadata and the page");
   assert.doesNotMatch(set, /noindex: products\.length === 0/);
   const type = src("app/[region]/type/[type]/page.tsx");
-  assert.equal((type.match(/if \(!total\) notFound\(\);/g) ?? []).length, 2);
+  assert.equal((type.match(/if \(!total\) redirect\(`\/\$\{r\.region\}\/sealed`\);/g) ?? []).length, 2);
   assert.match(type, /listedTypes\.has\(x\.label\)/, "the type row links only types listed here");
 });
 
@@ -130,7 +130,7 @@ test("the region switcher follows links to pages every region has, nofollow to t
   assert.equal(regionSwitchFollow("/au/p/some-box", "au"), false);
   assert.equal(regionSwitchFollow("/au/sets/pitch-black", "au"), false);
   assert.equal(regionSwitchFollow("/about", null), true, "no region: the links go to region homes");
-  // A US-only section: followed to the US copy, nofollow to the other regions' 404s.
+  // A US-only section: followed to the US copy, nofollow to the other regions' homes.
   assert.equal(regionSwitchFollow("/us/missed-the-drawing", "us", "au"), false);
   assert.equal(regionSwitchFollow("/us/in-stock-at-msrp", "us", "uk"), false);
   assert.equal(regionSwitchFollow("/au/in-stock-at-msrp", "au", "us"), true);

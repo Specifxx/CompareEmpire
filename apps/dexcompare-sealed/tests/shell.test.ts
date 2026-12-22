@@ -252,6 +252,12 @@ test("the phone menu: every group of lib/nav.ts under the region, then the regio
   assert.equal(regionSwitchHref("/au/sets/pitch-black", "uk", "au"), "/uk/sets/pitch-black");
   assert.equal(regionSwitchHref("/about", "uk", null), "/uk", "a page with no region goes to the region's home, not /uk/about");
   assert.equal(regionSwitchHref("/au/p/nope", "uk", null), "/uk", "a 404 under a region: the home, not another 404");
+  assert.equal(regionSwitchHref("/us/stores/tcgplanet", "uk", "us"), "/uk/stores", "a store sells in one region: the other region's stores");
+  assert.equal(regionSwitchHref("/us/stores/tcgplanet/page/3", "uk", "us"), "/uk/stores");
+  assert.equal(regionSwitchHref("/us/stores", "uk", "us"), "/uk/stores");
+  assert.equal(regionSwitchHref("/us/sealed/page/30", "nz", "us"), "/nz/sealed", "a page number belongs to one region's list");
+  assert.equal(regionSwitchHref("/us/missed-the-drawing", "uk", "us"), "/uk", "a US-only section has no copy to go to");
+  assert.equal(regionSwitchHref("/us/sealed/page/30", "us", "us"), "/us/sealed/page/30", "its own region: the page itself");
 });
 
 // ─── Root layout ─────────────────────────────────────────────────────────────

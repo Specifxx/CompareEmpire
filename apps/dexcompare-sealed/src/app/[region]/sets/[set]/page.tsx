@@ -5,7 +5,7 @@ import { ALERT_SITE_KEY } from "@/lib/alert-feed";
 import { PriceAlertForm } from "@/components/PriceAlertForm";
 import { setAlertLabel, setAlertPick } from "@/lib/set-alert";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import type { Metadata } from "next";
 import { AddToCalendar } from "@/components/AddToCalendar";
@@ -65,10 +65,9 @@ export async function generateMetadata({ params }: { params: { region: string; s
   const s = SET_BY_SLUG.get(params.set);
   if (!s) return {};
   const products = await getProducts(r.market, s.code);
-  // Nothing listed here: a real 404 (it was an empty 200 with noindex, which Search Console reports as a soft 404). Otherwise
-  // advertise only the regions that list the set (their copies are the indexable ones).
-  if (!products.length) notFound();
-  if (!products.some((p) => p.lowestPriceCents != null)) notFound();
+  // Nothing priced here: this region's list of sets (a 307, because a store may list the set again; it was a 404 until 2026-12-22, and
+  // an empty 200 before that). Otherwise advertise only the regions that list the set (their copies are the indexable ones).
+  if (!products.some((p) => p.lowestPriceCents != null)) redirect(`/${r.region}/sets`);
   // Indexed only where the set has MIN_HUB_PRODUCTS comparable products (index-tiers.ts setHubIndexed, 2026-12-03): a thinner copy is
   // noindex, its own canonical and no hreflang, and the indexed copies advertise only each other.
   const indexedMarkets = await setIndexedMarkets(s.code);
@@ -94,9 +93,8 @@ export default async function SetPage({ params }: { params: { region: string; se
   const s = SET_BY_SLUG.get(params.set);
   if (!s) notFound();
   const [products, checked, listedSets, tcgTiles] = await Promise.all([getProducts(r.market, s.code), lastCheckedAt(r.market), setCountsGrouped(r.market), setTcgplayerTiles(s.code).catch(() => [])]);
-  if (!products.length) notFound();
   // A set with nothing priced is not a page (Bill, 2026-11-30: no set page without prices).
-  if (!products.some((p) => p.lowestPriceCents != null)) notFound();
+  if (!products.some((p) => p.lowestPriceCents != null)) redirect(`/${r.region}/sets`);
   const pre = isPreorderSet(s.code);
   const launch = pre || Date.now() < Date.parse(s.releaseDate) + 7 * 86400000;
   const open = products.filter(cardOpen);

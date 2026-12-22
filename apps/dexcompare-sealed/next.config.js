@@ -79,6 +79,8 @@ const nextConfig = {
       ]),
       // The UPC page was a guide for a few hours (2026-11-13) before it became a hub.
       { source: "/:region(au|us|uk|ca|nz|eu|sg)/guides/pokemon-ultra-premium-collection-price", destination: "/:region/ultra-premium-collections", permanent: true },
+      // The longer file some assistants ask for beside /llms.txt (2026-12-22, was a 404).
+      { source: "/llms-full.txt", destination: "/llms.txt", permanent: true },
       { source: "/sealed", destination: "/au/sealed", permanent: true },
       { source: "/sealed/:slug", destination: "/au/sealed", permanent: true },
       { source: "/browse", destination: "/au/sealed", permanent: true },

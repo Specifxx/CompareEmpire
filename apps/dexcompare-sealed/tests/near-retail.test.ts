@@ -72,7 +72,7 @@ test("picker groups by type, closest to MSRP first, each product once; the alert
 
 test("the page: US only, CDN-held, its own placement, alerts through the shared service; linked from the home, the US shelf, sold-out pages and the sitemap", () => {
   const page = read("../src/app/[region]/in-stock-at-msrp/page.tsx");
-  assert.match(page, /r\.region !== "us"\) notFound\(\)/);
+  assert.match(page, /r\.region !== "us"\) redirect\(NEAR_RETAIL_PATH\)/);
   assert.match(page, /export const dynamic = "force-dynamic"/);
   assert.doesNotMatch(page, /revalidate|generateStaticParams|cookies\(|headers\(/);
   assert.match(page, /placement=\{NEAR_RETAIL_PLACEMENT\}/);

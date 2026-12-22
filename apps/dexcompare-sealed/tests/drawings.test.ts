@@ -49,7 +49,7 @@ test("vsDrawing and drawingDay", () => {
 
 test("the page: US only, its own placement, w1 drawn both ways, sequential window at most 14 days; linked and in the sitemap", () => {
   const page = read("../src/app/[region]/missed-the-drawing/page.tsx");
-  assert.match(page, /r\.region !== "us"\) notFound\(\)/);
+  assert.match(page, /r\.region !== "us"\) redirect\(PATH\)/);
   assert.match(page, /export const dynamic = "force-dynamic"/);
   assert.doesNotMatch(page, /revalidate|generateStaticParams|cookies\(|headers\(/);
   assert.match(page, /<XpShow id="w1" arm="compare">/);

@@ -1,6 +1,6 @@
 import { goAllowed } from "@/lib/go";
 import Link from "next/link";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { cache } from "react";
 import type { Metadata } from "next";
 import { Ago } from "@/components/Ago";
@@ -45,13 +45,15 @@ export function pageNumber(n: string): number {
   return Number(n);
 }
 
-/** The store, if this region's: a store belongs to one region, and any other region's URL for it is a duplicate. */
+/** The store, if this region's. A store belongs to one region: its URL under any other goes to its own page (2026-12-22, was a 404). */
 export function storeInRegion(key: string, r: RegionInfo): StoreConfig {
   const s = storeFor(key);
   // A store we stopped reading (lib/retired-stores.ts): its old URL goes to its region's store directory, never a 404.
   const retired = s ? null : retiredStoreRedirect(key);
   if (retired) permanentRedirect(retired);
-  if (!s || regionOfMarket(s.market)?.region !== r.region) notFound();
+  const own = s ? regionOfMarket(s.market) : null;
+  if (!s || !own) notFound();
+  if (own.region !== r.region) permanentRedirect(`/${own.region}/stores/${s.key}`);
   return s;
 }
 
@@ -88,8 +90,9 @@ export async function StorePage({ r, s, page }: { r: RegionInfo; s: StoreConfig;
   const [offers, st, typeRows] = await Promise.all([getOffers(s.key, page), getStoreStat(s.key), page === 1 ? storeTypeRows(s.key) : Promise.resolve([])]);
   const listed = Math.max(st?.listed ?? 0, offers.length);
   const pages = Math.max(1, Math.ceil(listed / PAGE_SIZE));
-  if (page > 1 && !offers.length) notFound();
   const base = `/${r.region}/stores/${s.key}`;
+  // Past the last page (the store lists fewer products than when this URL was found): its first page, a 307 because the list grows back.
+  if (page > 1 && !offers.length) redirect(base);
   const now = Date.now();
   return (
     <div className="page py-8">

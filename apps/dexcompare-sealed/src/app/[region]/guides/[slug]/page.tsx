@@ -4,14 +4,14 @@ import { weeklyBoxLive } from "@/lib/weekly-box";
 import { ALERT_SITE_KEY } from "@/lib/alert-feed";
 import { ShareButton } from "@/components/ShareButton";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { Ago } from "@/components/Ago";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { NoPreFooter } from "@/components/Ebay";
 import { Icon } from "@/components/Icon";
 import { loadGuideData } from "@/content/guides/data";
-import { guideAuthors, guideFor, guideIndexed, guideMetaTitle, guideRegions, guidesFor } from "@/content/guides";
+import { GUIDE_BY_SLUG, guideAuthors, guideFor, guideIndexed, guideMetaTitle, guideRegions, guidesFor } from "@/content/guides";
 import { GuideCard, Toc, TocDisclosure, typeHref } from "@/content/guides/kit";
 import { GUIDE_MODULES } from "@/content/guides/modules";
 import { TOOL_BY_SLUG, toolHref } from "@/content/tools";
@@ -57,6 +57,8 @@ export function generateMetadata({ params }: { params: { region: string; slug: s
 export default async function GuidePage({ params }: { params: { region: string; slug: string } }) {
   const r = regionOrNotFound(params.region);
   const g = guideFor(params.slug, r.region);
+  // A guide written for other regions only (an Australian store guide under /uk): this region's guides (2026-12-22, was a 404).
+  if (!g && GUIDE_BY_SLUG.has(params.slug)) redirect(`/${r.region}/guides`);
   if (!g) notFound();
   const mod = GUIDE_MODULES[g.slug];
   // Boxes and cases W6: the guide's first set, its case then box on TCGplayer (lib/sealed-rank.ts); a failed read draws no box.
