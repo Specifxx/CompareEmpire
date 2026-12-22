@@ -1,5 +1,6 @@
+import { homeLine } from "@/lib/home-line";
 import { regionPicks } from "@/lib/picks";
-import { isRegion } from "@/lib/regions";
+import { isRegion, REGIONS } from "@/lib/regions";
 
 // GET /api/picks/<region>: five products for the landing page's region grid (components/HomeRegionGrid.tsx): lib/picks.ts: the region
 // home's newest in-stock booster boxes and Elite Trainer Boxes, most stocked first, as small cards. Built like /api/browse: cached
@@ -13,6 +14,7 @@ export function generateStaticParams() {
 
 export async function GET(_req: Request, { params }: { params: { region: string } }) {
   if (!isRegion(params.region)) return Response.json({ error: "unknown region" }, { status: 404 });
-  const picks = await regionPicks(params.region);
-  return Response.json({ region: params.region, picks }, { headers: { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=86400" } });
+  // `line`: the landing page's line under its headline, in the visitor's region (components/home/HomeLine.tsx).
+  const [picks, line] = await Promise.all([regionPicks(params.region), homeLine(REGIONS[params.region]).catch(() => [])]);
+  return Response.json({ region: params.region, picks, line }, { headers: { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=86400" } });
 }

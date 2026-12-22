@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AnswerLine } from "../src/components/AnswerLine";
-import { askedFirst, cheapestAnswer, movesAnswer, partsText, preorderAnswer, restockAnswer, setAnswer, type AnswerCard } from "../src/lib/answer-lines";
+import { askedFirst, cheapestAnswer, dealsAnswer, movesAnswer, partsText, preorderAnswer, restockAnswer, setAnswer, wantedAnswer, type AnswerCard } from "../src/lib/answer-lines";
 import { REGIONS } from "../src/lib/regions";
 
 (globalThis as Record<string, unknown>).React = React; // the components' JSX, under tsx's classic runtime
@@ -53,6 +53,24 @@ test("back in stock opens with the newest return and how many came back", () => 
   assert.equal(partsText(restockAnswer(REGIONS.sg, [], 7, false)), "Nothing came back into stock in Singapore in the last 7 days.");
 });
 
+test("the home pages and All sealed open with the box most people want, at its cheapest store, on the day we read that price", () => {
+  const box = { name: "Delta Reign Booster Box", cents: 14999, store: "Black Vault Gaming", seen: DAY };
+  assert.equal(partsText(wantedAnswer(REGIONS.us, box)), "Cheapest Delta Reign Booster Box in US stores on 22 Dec 2026: $149.99 at Black Vault Gaming.");
+  // "stores", never the whole country: a TCGplayer seller may ask less, and is not a store.
+  assert.match(partsText(wantedAnswer(REGIONS.au, { ...box, cents: 29999 })), / in Australian stores on 22 Dec 2026: A\$299\.99 at /);
+  assert.match(partsText(wantedAnswer(REGIONS.sg, { ...box, store: "Geek & Co." })), / at Geek & Co\.$/);
+  assert.deepEqual(wantedAnswer(REGIONS.ae, null), []);
+});
+
+test("a deals page opens with the two deals people want, each with its price and how far under the median it is", () => {
+  const box = { name: "Delta Reign Booster Box", cents: 14999, pct: 17 };
+  const blister = { name: "Delta Reign 3 Pack Blister", cents: 1200, pct: 44 };
+  assert.equal(partsText(dealsAnswer(REGIONS.us, [box, blister], DAY)), "Top deals in the US on 22 Dec 2026: Delta Reign Booster Box $149.99 (17% under the store median), Delta Reign 3 Pack Blister $12.00 (44% under).");
+  assert.equal(partsText(dealsAnswer(REGIONS.nz, [box], DAY)), "Top deal in New Zealand on 22 Dec 2026: Delta Reign Booster Box NZ$149.99 (17% under the store median).");
+  // No deal today: nothing, and the page keeps its own sentence.
+  assert.deepEqual(dealsAnswer(REGIONS.ae, [], DAY), []);
+});
+
 test("price moves open with the biggest fall and the biggest rise, from and to", () => {
   const down = { name: "Phantasmal Flames Booster Box", before: 35001, after: 25505, pct: -27 };
   const up = { name: "Pitch Black Elite Trainer Box", before: 12500, after: 19999, pct: 60 };
@@ -85,7 +103,8 @@ test("the drawn line says who checked, how many stores and when, and nothing at 
 test("the price, the day and our name stand in the 200 characters an assistant keeps", () => {
   const set = partsText(setAnswer("Pokémon Phantasmal Flames", REGIONS.us, [card("Booster Box", 25505, 44), card("Elite Trainer Box", 9895, 51)], false, DAY));
   const pre = partsText(preorderAnswer("Phantasmal Flames", REGIONS.au, [{ productType: "Booster Box", cents: 29900, store: "Spellroo Gaming" }, { productType: "Elite Trainer Box", cents: 16900, store: "Grailborne" }], DAY));
-  for (const line of [set, pre]) assert.ok(`${line} DexCompare checked`.length <= 200, `${line.length}: ${line}`);
+  const home = `Every price. One look. ${partsText(wantedAnswer(REGIONS.nz, { name: "Phantasmal Flames Booster Box", cents: 35999, store: "Game Academia New Zealand", seen: DAY }))}`;
+  for (const line of [set, pre, home]) assert.ok(`${line} DexCompare checked`.length <= 200, `${line.length}: ${line}`);
 });
 
 test("on every page the line is the first text after the heading", () => {
@@ -99,5 +118,53 @@ test("on every page the line is the first text after the heading", () => {
   }
   // The product and type pages draw their own line (their price links to the store's row); it names the site too.
   assert.match(page("p/[slug]"), /data-answer="">\s*\{pre \? "Cheapest pre-order price" : "Cheapest in-stock price"\} for \{heading\} in \{r\.inName\} \(checked by \{SITE_NAME\}/);
-  assert.match(page("type/[type]"), /"in-stock"\} price \{SITE_NAME\} found in \{r\.inName\} is/);
+  assert.match(page("type/[type]"), /"in-stock"\} price \{SITE_NAME\} found in \{r\.inName\}\s*\{checked && \(\s*<>\s*\{" "\}\s*on <span data-checked-date="">\{dayMonthYear\(checked\)\}<\/span>/);
+});
+
+test("the pages ChatGPT opens most open with a price and a day too: both homes, All sealed, the deals and the sale pages (2026-12-22)", () => {
+  const src = (p: string) => readFileSync(new URL(`../src/${p}`, import.meta.url), "utf8");
+  const after = (p: string) => src(p).slice(src(p).indexOf("</h1>") + 5);
+  // The landing page's line stands first in the server HTML, for a reader that runs no script.
+  assert.match(after("app/(site)/page.tsx"), /^\s*(\{\/\*[\s\S]*?\*\/\}\s*)?<HomeLine initial=\{line\}>/);
+  // The slogan the owner approved, then the price.
+  assert.match(after("app/[region]/page.tsx"), /^[\s\S]{0,260}data-answer="">\s*Every price\. One look\.\{" "\}\s*\{line\.length > 0 \? \(\s*<>\s*<AnswerParts parts=\{line\} \/> \{SITE_NAME\} checks/);
+  for (const p of ["app/[region]/sealed/Browse.tsx", "app/[region]/deals/page.tsx", "components/SaleSeasonPage.tsx"]) {
+    const rest = after(p);
+    const line = rest.indexOf("<AnswerParts");
+    assert.ok(line > 0, `${p}: no answer`);
+    assert.doesNotMatch(rest.slice(rest.indexOf("<p "), line), /<\/(p|h2|li)>/, `${p}: something is said before the answer`);
+  }
+});
+
+test("the landing page's line is a real store's price in every region, and none is made up where no store has a box", async () => {
+  const before = process.env.PUBLIC_DATA_MODE;
+  process.env.PUBLIC_DATA_MODE = "files";
+  const R = require("react") as { cache?: unknown };
+  if (typeof R.cache !== "function") R.cache = (fn: unknown) => fn;
+  try {
+    const { homeLine } = await import("../src/lib/home-line");
+    const { productPage, wantedOfType } = await import("../src/lib/data");
+    const { REGION_LIST } = await import("../src/lib/regions");
+    const { money } = await import("../src/lib/format");
+    let said = 0;
+    for (const r of REGION_LIST) {
+      const parts = await homeLine(r);
+      const wanted = (await wantedOfType(r.market, "Booster Box")).filter((p) => p.inStockStores > 0);
+      if (!parts.length) {
+        assert.equal(wanted.length, 0, `${r.region}: a store has a box and the page says none`);
+        continue;
+      }
+      said++;
+      const [, name, price, store] = partsText(parts).match(/^Cheapest (.+) in .+ stores on \d{1,2} [A-Z][a-z]{2} \d{4}: (\S+) at (.+?)\.?$/) ?? [];
+      const product = wanted.find((p) => p.name === name);
+      assert.ok(product, `${r.region}: ${partsText(parts)}`);
+      const rows = (await productPage(product.slug, r.market))!.offers.filter((o) => o.inStock);
+      assert.ok(rows.some((o) => o.storeName.replace(/\.$/, "") === store && money(o.priceCents, r.market) === price), `${r.region}: ${price} at ${store} is not a row on that page`);
+      assert.doesNotMatch(store, /tcgplayer|ebay|amazon/i);
+    }
+    assert.ok(said >= 5, `only ${said} regions say a price`);
+  } finally {
+    if (before === undefined) delete process.env.PUBLIC_DATA_MODE;
+    else process.env.PUBLIC_DATA_MODE = before;
+  }
 });
