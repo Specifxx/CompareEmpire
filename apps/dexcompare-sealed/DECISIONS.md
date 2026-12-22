@@ -3891,3 +3891,10 @@ Shopify shops has always read tags; the reader of WooCommerce shops (59 on this 
 - Read against the shops' listings of the evening: 14 are refused, all at that shop (8 in stock: the 30th Celebration box, its Poster and Knock Out
   Collections, five packs), and none at the other 58.
 - `tests/pickup-only.test.ts`. The file is the same on MTG Compare.
+
+## 2026-12-22: The Black Friday and Cyber Monday pages open with a price too
+
+They stay up all year, and ChatGPT opens MTG Compare's 13 times a day. Their first words were a count ("76 deals today, up to 50% off"), so an assistant that keeps about 200 characters had no
+price from them. They now open as the deals pages do: the two deals most shoppers want, each with its price, and the day. The two come from the page's own
+list, in stock and never a pre-order, at the price and the discount the list shows, so the first line cannot disagree with it. A country with no deal under its
+stores' median keeps the count. `HolidaySalePage.tsx`, `topDeals` in `lib/deals.ts`, `tests/black-friday.test.ts`.

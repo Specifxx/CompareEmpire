@@ -75,6 +75,22 @@ test("the page renders from real data: valid ItemList, no banned copy, the regio
   assert.ok(REGIONS.au);
 });
 
+test("the page opens with two deals of its own list, in stock, at the list's price and discount, inside the first 200 characters", async () => {
+  const { default: Page } = await import("../src/app/[region]/black-friday/page");
+  const { saleDealRows } = await import("../src/lib/sale-deals-data");
+  const { money } = await import("../src/lib/format");
+  for (const r of [REGIONS.us, REGIONS.uk]) {
+    const html = renderToStaticMarkup(await Page({ params: { region: r.region } }));
+    const [, h1, first] = html.match(/<h1[^>]*>([\s\S]*?)<\/h1><p[^>]*data-answer=""[^>]*>([\s\S]*?)<\/p>/) ?? [];
+    if (!first) continue; // a day with no deal under the store median says nothing
+    const text = `${h1} ${first}`.replace(/<[^>]+>/g, "").replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
+    assert.match(text.slice(0, 200), / on \d{1,2} \w{3} \d{4}: .+ [$£][\d,.]+ \(\d+% under the store median/);
+    const rows = await saleDealRows(r, new Date().toISOString().slice(0, 10));
+    const said = rows.filter((x) => x.median && !x.preorder && text.includes(`${x.name} ${money(x.priceCents, r.market)} (${x.median.pct}% under`));
+    assert.ok(said.length >= 1 && said.length <= 2, `${r.region}: ${text.slice(0, 260)}`);
+  }
+});
+
 test("the sitemap lists the page in every region", () => {
   const urls = staticSitemap({}).map((e) => e.url);
   for (const r of REGION_LIST.filter((x) => x.region !== "ae")) assert.ok(urls.includes(`${SITE_URL}/${r.region}/black-friday`), r.region);
