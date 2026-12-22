@@ -61,13 +61,13 @@ const inline = (label: string) => (label === "Elite Trainer Box" || label.starts
 const daysBetween = (from: string, to: string) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86400_000);
 
 /** One side of the comparison: a set, its box/ETB/bundle lines and its cheapest pack among them. */
-interface Side {
+export interface Side {
   set: PokemonSet;
   lines: PriceLine[];
   best: { p: ProductCardData; perPack: number } | null;
 }
 
-function sideOf(set: PokemonSet, data: GuideData): Side {
+export function sideOf(set: PokemonSet, data: GuideData): Side {
   const lines = linesFor(data.bySet[set.code], CALENDAR_TYPES, set, set.releaseDate > data.today);
   const floor = cheapestPerPack(lines);
   const hit = floor == null ? null : lines.find((l) => l.p && perPackOf(l.p).perPack === floor)?.p ?? null;

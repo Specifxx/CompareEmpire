@@ -155,6 +155,17 @@ function fixture(slug: GuideSlug): GuideData {
         bySet: { me4: headline("me4", 760).map((p) => ({ ...p, medianOpenCents: (p.lowestPriceCents ?? 0) + 2000 })), me3: headline("me3", 720) },
         openCount: { me4: 14, me3: 11 },
       };
+    case "flowing-fists-vs-delta-reign":
+      return { ...d, sets: ["me7", "me6"], bySet: { me7: headline("me7", 760), me6: headline("me6", 700) }, openCount: { me7: 6, me6: 12 } };
+    case "pokemon-case-vs-booster-boxes":
+      return {
+        ...d,
+        sets: ["me6", "me5"],
+        bySet: {
+          me6: sorted([card("me6", "Booster Box", 15000, 21), card("me6", "Booster Box Case", 95000, 4), card("me6", "Elite Trainer Box", 5500, 20), card("me6", "Elite Trainer Box Case", 60000, 5)]),
+          me5: sorted([card("me5", "Booster Box", 16500, 18), card("me5", "Booster Box Case", 95000, 6), card("me5", "Booster Bundle", 3000, 9)]),
+        },
+      };
     case "pokemon-booster-box-vs-etb-value": {
       const codes = newestReleased(TODAY, 8, (s) => !s.noBoosterBox).map((s) => s.code);
       return {
@@ -475,7 +486,7 @@ const PAIRS = GUIDES.filter((g) => !ONLY || ONLY.has(g.slug)).flatMap((g) => gui
 
 test("registry: unique slugs, ISO editorial dates (updated ≥ published), descriptions ≤ 160, titles that fit a <title>", () => {
   assert.equal(new Set(GUIDES.map((g) => g.slug)).size, GUIDES.length);
-  assert.equal(GUIDES.length, 65);
+  assert.equal(GUIDES.length, 67);
   for (const g of GUIDES) {
     assert.match(g.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     for (const d of [g.published, g.updated]) {
@@ -518,9 +529,9 @@ test("the MSRP guide is US-only, the five Australian guides AU-only; every other
   for (const r of REGION_LIST.filter((x) => x.region !== "us")) {
     assert.equal(guideFor("pokemon-tcg-msrp", r.region), null, r.region);
     assert.ok(!guidesFor(r.region).some((g) => g.slug === "pokemon-tcg-msrp"), r.region);
-    assert.equal(guidesFor(r.region).length, r.region === "au" ? 62 : r.region === "uk" || r.region === "ca" ? 59 : r.region === "us" ? 58 : 57, r.region);
+    assert.equal(guidesFor(r.region).length, r.region === "au" ? 64 : r.region === "uk" || r.region === "ca" ? 61 : r.region === "us" ? 60 : 59, r.region);
   }
-  assert.equal(guidesFor("us").length, 60);
+  assert.equal(guidesFor("us").length, 62);
   assert.deepEqual(guideRegions(GUIDE_BY_SLUG.get("pokemon-tcg-christmas-gift-guide")!), ["us", "uk", "ca"]);
   for (const g of GUIDES.filter((x) => x.slug !== "pokemon-tcg-msrp" && !AU_ONLY.includes(x.slug) && x.slug !== "pokemon-tcg-christmas-gift-guide" && x.slug !== "pokemon-tcg-stocking-stuffers")) assert.equal(guideRegions(g).length, 8, g.slug);
   assert.equal(guideFor("no-such-guide", "au"), null);
@@ -911,4 +922,21 @@ test("Ultra-Premium Collections compared: one English retail box each, misspelt 
   const html = render("pokemon-ultra-premium-collections-compared", "us");
   assert.match(text(html), /about \$11\.67 a pack/, "Mega Charizard X: 18 packs");
   assert.match(text(html), /about \$9\.17 a pack/, "30th Celebration: 30 packs");
+});
+
+test("Pokémon case vs single boxes: the sum is the single's price times the case count, and the verdict counts only real pairs", async () => {
+  const { caseSums, caseVerdict, CASES } = await import("../src/content/guides/pokemon-case-vs-booster-boxes");
+  const data = fixture("pokemon-case-vs-booster-boxes");
+  const sums = CASES.flatMap((c) => caseSums(data, c));
+  assert.deepEqual(
+    sums.map((s) => [s.code, s.caseProduct.productType, s.saves]),
+    [
+      ["me6", "Booster Box Case", -5000],
+      ["me5", "Booster Box Case", 4000],
+      ["me6", "Elite Trainer Box Case", -5000],
+    ],
+    "a bundle with no case open is no pair",
+  );
+  assert.equal(caseVerdict(sums, REGIONS.us), "1 of the 3 cases we can compare in the US today is cheaper than buying the same boxes one by one.");
+  assert.match(caseVerdict([], REGIONS.us), /no sum to do today/);
 });

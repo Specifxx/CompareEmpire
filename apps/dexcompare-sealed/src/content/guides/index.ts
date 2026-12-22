@@ -69,6 +69,8 @@ export type GuideSlug =
   | "pokemon-tcg-stocking-stuffers"
   | "best-pokemon-tcg-product-for-beginners"
   | "flowing-fists-mega-lucario-z"
+  | "flowing-fists-vs-delta-reign"
+  | "pokemon-case-vs-booster-boxes"
   | "flowing-fists-booster-box-vs-etb"
   | "pokemon-day-2027-collection"
   | "30th-celebration-chase-cards"
@@ -127,6 +129,30 @@ export function guideAuthors(g: Pick<Guide, "authors">): readonly string[] {
 }
 
 export const GUIDES: readonly Guide[] = [
+  {
+    slug: "flowing-fists-vs-delta-reign",
+    title: "Pokémon Flowing Fists vs Delta Reign: Which to Buy",
+    description: "Pokémon Flowing Fists or Delta Reign? Today's booster box, ETB and bundle prices side by side, the price per pack, and who should pre-order.",
+    kicker: "Set comparison",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    regions: "all",
+    topic: { types: ["booster-box", "etb", "booster-bundle"], sets: ["flowing-fists", "delta-reign"] },
+    ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
+    tools: ["value-checker"],
+  },
+  {
+    slug: "pokemon-case-vs-booster-boxes",
+    title: "How Many Boxes in a Pokémon Case, and Is a Case Cheaper?",
+    description: "A Pokémon case holds 6 booster boxes, 10 ETBs or 25 bundles. See today's case prices against the same number of single boxes, set by set.",
+    kicker: "Buying guide",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    regions: "all",
+    topic: { types: ["booster-box-case", "etb-case", "booster-bundle-case"], sets: [] },
+    ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
+    tools: ["value-checker"],
+  },
   {
     slug: "how-many-packs-in-pokemon-products",
     title: "How many packs are in a Pokémon booster box, ETB or bundle?",

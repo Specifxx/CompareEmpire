@@ -51,6 +51,8 @@ import * as giftXmas from "./pokemon-tcg-christmas-gift-guide";
 import * as stockingStuffers from "./pokemon-tcg-stocking-stuffers";
 import * as beginners from "./best-pokemon-tcg-product-for-beginners";
 import * as g_flowing_fists_mega_lucario_z from "./flowing-fists-mega-lucario-z";
+import * as g_flowing_fists_vs_delta_reign from "./flowing-fists-vs-delta-reign";
+import * as g_pokemon_case_vs_booster_boxes from "./pokemon-case-vs-booster-boxes";
 import * as g_flowing_fists_booster_box_vs_etb from "./flowing-fists-booster-box-vs-etb";
 import * as g_pokemon_day_2027_collection from "./pokemon-day-2027-collection";
 import * as g_30th_celebration_chase_cards from "./30th-celebration-chase-cards";
@@ -121,6 +123,8 @@ export const GUIDE_MODULES: Record<GuideSlug, GuideModule> = {
   "pokemon-tcg-stocking-stuffers": stockingStuffers,
   "best-pokemon-tcg-product-for-beginners": beginners,
   "flowing-fists-mega-lucario-z": g_flowing_fists_mega_lucario_z,
+  "flowing-fists-vs-delta-reign": g_flowing_fists_vs_delta_reign,
+  "pokemon-case-vs-booster-boxes": g_pokemon_case_vs_booster_boxes,
   "flowing-fists-booster-box-vs-etb": g_flowing_fists_booster_box_vs_etb,
   "pokemon-day-2027-collection": g_pokemon_day_2027_collection,
   "30th-celebration-chase-cards": g_30th_celebration_chase_cards,
