@@ -1104,7 +1104,7 @@ a.hero-pill:hover {
 
 /* A latest set, as one tile (app/[region]/page.tsx SetTile): its logo or box, its name and date, what it costs today. */
 .set-tile {
-  @apply flex min-h-[5.5rem] flex-1 items-center gap-3.5 rounded-2xl border border-line bg-surface/60 p-3.5 transition-[transform,border-color,background-color,box-shadow] duration-200 ease-out;
+  @apply flex min-h-[5.5rem] min-w-0 flex-1 items-center gap-3.5 rounded-2xl border border-line bg-surface/60 p-3.5 transition-[transform,border-color,background-color,box-shadow] duration-200 ease-out;
 }
 .set-tile:hover {
   @apply -translate-y-0.5 border-ink/25 bg-surface shadow-lift;
@@ -2530,6 +2530,9 @@ table thead th {
 }
 @media (min-width: 1280px) {
   .hdr .page { max-width: 90rem; }
+}
+/* Five menus here (MTG Compare has four): from 1280 to 1359px a 15rem search pushed the shortlist off the window, up to 77px. */
+@media (min-width: 1400px) {
   .hdr .hdr-search { min-width: 15rem; }
 }
 

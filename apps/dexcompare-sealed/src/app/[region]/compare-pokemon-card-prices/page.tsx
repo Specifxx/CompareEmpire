@@ -119,13 +119,13 @@ export default async function ComparePokemonCardPricesPage({ params }: { params:
           <h2 id="by-set-h" className="sec-h2">
             Compare by set
           </h2>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {data.sets.map(({ set, products, inStock }) => (
               <li key={set.code}>
                 <Link href={`/${r.region}/sets/${set.slug}`} prefetch={false} className="chip min-h-11 w-full justify-between">
                   <span className="min-w-0 truncate">{set.name}</span>
                   <span className="shrink-0 text-xs text-muted">
-                    {plural(inStock, "in stock")} · {plural(products, "product")}
+                    {inStock.toLocaleString("en")} in stock · {plural(products, "product")}
                   </span>
                 </Link>
               </li>
@@ -144,7 +144,7 @@ export default async function ComparePokemonCardPricesPage({ params }: { params:
           Compare by market
         </h2>
         <p className="mt-2 max-w-3xl text-sm text-muted">The same comparison in the other six markets, each in its own currency.</p>
-        <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {data.markets
             .filter((m) => m.region.region !== r.region)
             .map((m) => (
