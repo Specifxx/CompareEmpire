@@ -1,0 +1,39 @@
+// The public changelog (/changelog) and the "You asked, we built it" list on /feedback (2026-12-21). Newest first. Only changes a
+// shopper can see, written plainly, each dated by the day it reached the live site or the day its pull request was opened for it.
+// `from` names who asked when a visitor did (never a username: "a reader on r/pkmntcgcollections" is enough); left out for our own changes.
+// Add a line with every visible change; never invent one.
+export interface Change {
+  /** YYYY-MM-DD */
+  date: string;
+  what: string;
+  from?: string;
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "21 Dec 2026", the same for every visitor and the server (no locale, no time zone). */
+export function changeDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
+/** The changes a visitor asked for, for /feedback. */
+export const fromVisitors = (list: readonly Change[]) => list.filter((c) => c.from);
+
+export const CHANGES: readonly Change[] = [
+  { date: "2026-12-21", what: "The side ads beside the page are gone, and so are the Amazon card-care picks." },
+  { date: "2026-12-21", what: "Links that led to missing pages were fixed across the site." },
+  {
+    date: "2026-12-20",
+    what: "No more pop-up ads. The countdown timer went first, then the pop-up itself. Sponsored rows (eBay, TCGplayer, Amazon) stay in the price table, marked Ad.",
+    from: "visitors who said the pop-ups made the site hard to use",
+  },
+  { date: "2026-12-20", what: "Every store shows on a product page again, instead of the cheapest one and a \"Compare more stores\" button." },
+  {
+    date: "2026-12-19",
+    what: "In stock at MSRP (US): every Pokémon product you can buy today at or near its official US list price, with an email alert for the rest.",
+    from: "buyers who only buy at MSRP",
+  },
+  { date: "2026-12-17", what: "A Pokémon merch, games and LEGO page for each region, priced like everything else." },
+  { date: "2026-12-14", what: "Missed the drawing (US): the products Walmart and Target sold by drawing, and where they are in stock today." },
+  { date: "2026-12-03", what: "New prices reach the site within minutes of each price read, without waiting for the next site release." },
+];
