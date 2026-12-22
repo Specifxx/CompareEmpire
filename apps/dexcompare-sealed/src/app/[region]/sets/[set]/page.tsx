@@ -9,7 +9,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import type { Metadata } from "next";
 import { AddToCalendar } from "@/components/AddToCalendar";
-import { Ago } from "@/components/Ago";
+import { AnswerLine } from "@/components/AnswerLine";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { NoPreFooter, setSealedHighlight } from "@/components/Ebay";
 import { EbayStrip } from "@/components/EbayStrip";
@@ -22,10 +22,11 @@ import { StockFilter } from "@/components/StockFilter";
 import { ProductGrid } from "@/components/ProductGrid";
 import { Empty, Section } from "@/components/Section";
 import { AFFILIATE_NOTE_SHORT, REL_SPONSORED, TCGPLAYER_RETAILER, tcgplayerSearchUrl } from "@/lib/affiliate";
+import { setAnswer } from "@/lib/answer-lines";
 import { lastCheckedAt, productIdBySlug, productsBySet, setTcgplayerTiles, type ProductCardData } from "@/lib/data";
 import { cardOpen } from "@/lib/compact";
 import { gridPageHasRoomForFooter } from "@/lib/ebay-ads";
-import { money, timeAgo } from "@/lib/format";
+import { money } from "@/lib/format";
 import { HubFaqSection, HubSummaryText } from "@/components/HubSummary";
 import { Fold, Folds } from "@/components/Fold";
 import { hubSummary } from "@/lib/hub-summary";
@@ -161,12 +162,12 @@ export default async function SetPage({ params }: { params: { region: string; se
       {!(gridPageHasRoomForFooter(products.length) && products.length >= FOOTER_STRIP_MIN) && <NoPreFooter />}
       <Breadcrumbs items={[{ href: `/${r.region}`, label: r.name }, { href: `/${r.region}/sets`, label: "Sets" }, { label: s.name }]} />
 
-      {/* The set's header, on the page's own ground (no box around it since 2026-11-13), then the products: the sentence that sat
-          here opens "About" below, and today's summary is a fold at the end of the page. */}
+      {/* The set's header, on the page's own ground (no box around it since 2026-11-13), then the products: the title, today's answer
+          in one line (2026-12-22, lib/answer-lines.ts), the chips. The longer summary is a fold at the end of the page. */}
       <section aria-labelledby="set-title">
         {/* Phone: the picture beside the title, the chips under both. From sm: the picture spans the title and the chips. */}
         <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4 sm:gap-x-7 sm:gap-y-3">
-          <div className="sm:row-span-2">
+          <div className="sm:row-span-3">
             <SetVisual s={s} products={products} />
           </div>
           <div className="min-w-0 sm:self-end">
@@ -180,6 +181,13 @@ export default async function SetPage({ params }: { params: { region: string; se
               <ShareButton title={name} path={`/${r.region}/sets/${s.slug}`} kind="set" deal={`/${r.region}/deals`} />
             </div>
           </div>
+          <AnswerLine
+            parts={setAnswer(name, r, products, pre, checked)}
+            stores={storesInMarket(r.market).length}
+            adjective={r.adjective}
+            checked={checked}
+            className="col-span-2 max-w-3xl text-sm leading-6 text-muted sm:col-span-1 sm:col-start-2"
+          />
           <ul className="col-span-2 flex flex-wrap gap-2 sm:col-span-1 sm:col-start-2 sm:self-start">
             <SetChips s={s} pre={pre} open={open.length} total={products.length} />
           </ul>
@@ -247,11 +255,6 @@ export default async function SetPage({ params }: { params: { region: string; se
               {cardOpen(watch) && watch.lowestPriceCents != null ? `, ${money(watch.lowestPriceCents, r.market)} at the cheapest ${r.adjective} listing today` : ""}. Free, no account.
             </p>
           </div>
-        )}
-        {checked && products.length > 0 && (
-          <p className="mt-4 text-xs text-muted">
-            Prices and stock in {r.inName}, checked <Ago iso={checked.toISOString()} initial={timeAgo(checked)} />.
-          </p>
         )}
       </section>
 
