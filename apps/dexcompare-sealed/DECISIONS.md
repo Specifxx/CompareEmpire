@@ -3615,3 +3615,11 @@ outside the screen.
 - **Set tiles** (`.set-tile`) may shrink below their longest word, and the privacy page's long links break.
 - The compare page said "38 in stocks"; it says "38 in stock".
 - `tests/fits-the-window.test.ts` holds the two causes and the places fixed. No words, links or addresses changed.
+
+## 2026-12-22: The eBay purchase bonus is built, and off until eBay approves it
+
+The owner chose to build it so eBay Partner Network can test it (case 00460170). RiftCompare decides who it is on for
+(`src/lib/ebay-bonus.ts` there, the full entry is in its DECISIONS.md): today only eBay's reviewer. Here: the giveaway panel shows the card
+when RiftCompare sends it, and `src/lib/ebay-bonus-tag.ts` (the same file as RiftCompare's) adds the entrant's random code to `customid` on
+eBay links while they are signed in. Never on Amazon, TCGplayer or a store, and no extra request. When eBay says yes, add the rule to this
+site's official rules and privacy page in the same release that turns it on.
