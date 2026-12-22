@@ -51,18 +51,21 @@ export function inviteOnlyUrl(url: string | null | undefined): boolean {
 // Stores that put releases behind an account gate ("Gatekeeper": sign in, an account at least 7 days old, a prior order, a raffle entry)
 // without saying so in the feed (2026-11-12, GameOn.games UK: ETBs at £49.99 against a £109.99 market, tagged only "Pre-order"; the
 // page HTML carries "gate_keeper" / "Raffle Entry"). A store listed here has its tagged release products left out.
-const GATED_RELEASES: Record<string, { host: string; tag: RegExp }> = {
+const GATED_RELEASES: Record<string, { host: string; tag?: RegExp; title?: RegExp }> = {
   gameon: { host: "gameon.games", tag: /^pre-?orders?$/i },
   // Thistle Tavern (UK): "sign in to buy this restricted product", three event tickets in 56 days to qualify as a Local Player; tagged "<Game> Player".
   thistletavern: { host: "thistletavern.com", tag: /(?:^|\s)player$/i },
   // Obsidia TCG (UK): "allocated via the Lottery System"; tagged "lottery" (a tag the invite-only reader also refuses at import).
   obsidiatcg: { host: "obsidia-tcg.store", tag: /^lottery$/i },
+  // Dice Cup Cafe (UK): "Pre orders are limited to Pokemon league attendees only" is written on two of its four pre-orders (22 Dec 2026).
+  // The other two say only PRE ORDER in the title, and one was the only UK price for its product.
+  dicecupcafe: { host: "dicecupcafe.co.uk", title: /\bpre[- ]?orders?\b/i },
 };
 
-/** Whether a store known to gate its releases lists this product as one (by host and tag). */
-export function gatedRelease(base: string, tags: string[] | string | undefined): boolean {
+/** Whether a store known to gate its releases lists this product as one (by host and tag, or by host and title). */
+export function gatedRelease(base: string, tags: string[] | string | undefined, title?: string): boolean {
   const list = Array.isArray(tags) ? tags : (tags ?? "").split(",");
-  return Object.values(GATED_RELEASES).some((g) => base.includes(g.host) && list.some((t) => g.tag.test(t.trim())));
+  return Object.values(GATED_RELEASES).some((g) => base.includes(g.host) && (list.some((t) => !!g.tag?.test(t.trim())) || !!g.title?.test(title ?? "")));
 }
 
 /** An in-stock row of a store that gates its releases: its price is not one a visitor can pay, and an older export cannot say which rows are releases. */

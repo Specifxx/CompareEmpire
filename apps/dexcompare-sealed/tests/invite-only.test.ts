@@ -61,6 +61,14 @@ test("GameOn's tagged releases are gated; other stores' pre-orders are not", () 
   assert.equal(gatedStoreRow("gameon", false), false);
 });
 
+test("Dice Cup Cafe's pre-orders are for its league players, also where only the title says pre-order", () => {
+  const base = "https://dicecupcafe.co.uk";
+  assert.equal(gatedRelease(base, ["Pokemon", "TCG"], "Pokemon Mega Evolution Flowing Fists Booster Bundle PRE ORDER"), true);
+  assert.equal(gatedRelease(base, ["Pokemon", "TCG"], "Pokemon Day 2027 Collection PRE ORDER"), true);
+  assert.equal(gatedRelease(base, ["Pokemon", "TCG"], "Pokemon Delta Reign Booster Box"), false);
+  assert.equal(gatedRelease("https://other.example", ["Pokemon"], "Pokemon Mega Evolution Flowing Fists Booster Bundle PRE ORDER"), false);
+});
+
 test("a Spanish edition marked ES at the end is refused", () => {
   assert.equal(identify("Pokemon TCG Scarlet & Violet: Stellar Crown - Booster Box ES"), "foreign");
   assert.notEqual(identify("Pokemon TCG Scarlet & Violet: Stellar Crown - Booster Box"), "foreign");
