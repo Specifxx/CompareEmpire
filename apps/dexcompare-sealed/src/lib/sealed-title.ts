@@ -158,8 +158,8 @@ const OTHER_GAME =
 // "Vereinfachtes Chinesisch", "giapponese", "Coreano"). Also read from the
 // segments stripFiller drops: "Booster Box Black Bolt | POKÉMON | Coreano" is
 // a Korean box, not a title with filler.
-const LANG_NAMES =
-  "\\b(?:japanese|japan|jpn|jap|japonais|japonaise|japanisch|japanische[nrs]?|giapponese|japones|japons|japans|japanse" +
+export const LANG_WORDS =
+  "japanese|japan|jpn|jap|japonais|japonaise|japanisch|japanische[nrs]?|giapponese|japones|japons|japans|japanse" +
   "|korean|kor|coreen|coreenne|koreanisch|koreanische[nrs]?|coreano|koreaans" +
   "|chinese|chn|chs|cht|chinois|chinoise|chinesisch|chinesische[nrs]?|cinese|chino|chinees|vereinfacht\\w*|simplified|traditional|traditionnel|mandarin|cantonese" +
   "|thai|indonesian|indonesisch" +
@@ -168,7 +168,8 @@ const LANG_NAMES =
   "|italian|italiano|italiana|italienisch\\w*|italien|italiaans" +
   "|spanish|espanol|castellano|spanisch\\w*|espagnol|spagnolo|spaans" +
   "|russian|russisch\\w*|russe|russo|ruso" +
-  "|portuguese|portugues|dutch|nederlands|niederlandisch\\w*|polish|polski|asia|asian|jp|kr|cn)\\b";
+  "|portuguese|portugues|dutch|nederlands|niederlandisch\\w*|polish|polski|asia|asian";
+const LANG_NAMES = `\\b(?:${LANG_WORDS}|jp|kr|cn)\\b`;
 const LANG_NAMES_RE = new RegExp(LANG_NAMES, "i");
 
 // Not English. CJK script anywhere, a language word, or a bracketed language
@@ -1281,7 +1282,7 @@ export function identifyAny(title: string, opts: { strict?: boolean } = {}): Sea
 }
 
 // A title that says English in a shop's own language ("Englisch", "Inglés", "Anglais", "(EN)").
-const SAYS_ENGLISH = /\b(?:english|englisch|ingl[eé]s|anglais|inglese|engels|engelsk|eng)\b|[([]\s*en\s*[)\]]|\s-?\s*en\s*$/i;
+export const SAYS_ENGLISH = /\b(?:english|englisch|ingl[eé]s|anglais|inglese|engels|engelsk|eng)\b|[([]\s*en\s*[)\]]|\s-?\s*en\s*$/i;
 
 /**
  * The store's URL handle names another language where its title does not (2026-12-17, the One Piece wrong-cheapest audit run here

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { isPickupOnly, pickupText } from "../src/lib/pickup-only";
 import { priceOf, rowsFromReads } from "../src/lib/importer";
 import type { FeedProduct } from "../src/lib/feeds";
+import { identify, type SealedIdentity } from "../src/lib/sealed-title";
 import type { StoreConfig } from "../src/lib/stores";
 
 // Real store wordings (2026-11-05, after a visitor reported a pre-order shown with a shipping price that its store page says is
@@ -51,20 +52,22 @@ test("pickupText joins the title, tags and HTML description", () => {
   assert.equal(isPickupOnly(pickupText(["Star Trek Bundle", "pickup-only-tag-not-present", null])), false);
 });
 
+const BOX = identify("Pokemon Surging Sparks Booster Box") as SealedIdentity;
+
 function prod(variants: FeedProduct["variants"], extra: Partial<FeedProduct> = {}): FeedProduct {
   return { id: "p", title: "Pokemon Surging Sparks Booster Box", url: "https://s1.example/products/p", imageUrl: null, currency: null, variants, ...extra };
 }
 
 test("a variant the store never posts (requires_shipping false) is never the price; a pickup-only product has none", () => {
   // the posted variant is dearer: it is still the listing, and the pickup price is never shown with postage
-  assert.deepEqual(priceOf(prod([{ priceCents: 10000, available: true, requiresShipping: false }, { priceCents: 11500, available: true, requiresShipping: true }]), 1000), {
+  assert.deepEqual(priceOf(prod([{ priceCents: 10000, available: true, requiresShipping: false }, { priceCents: 11500, available: true, requiresShipping: true }]), 1000, BOX), {
     priceCents: 11500,
     inStock: true,
   });
-  assert.equal(priceOf(prod([{ priceCents: 10000, available: true, requiresShipping: false }]), 1000), null);
+  assert.equal(priceOf(prod([{ priceCents: 10000, available: true, requiresShipping: false }]), 1000, BOX), null);
   // a feed that does not say (Woo, older Shopify) is posted, as before
-  assert.deepEqual(priceOf(prod([{ priceCents: 10000, available: true }]), 1000), { priceCents: 10000, inStock: true });
-  assert.equal(priceOf(prod([{ priceCents: 10000, available: true, requiresShipping: true }], { pickupOnly: true }), 1000), null);
+  assert.deepEqual(priceOf(prod([{ priceCents: 10000, available: true }]), 1000, BOX), { priceCents: 10000, inStock: true });
+  assert.equal(priceOf(prod([{ priceCents: 10000, available: true, requiresShipping: true }], { pickupOnly: true }), 1000, BOX), null);
 });
 
 test("the importer leaves a pickup-only product out of the store's rows", () => {

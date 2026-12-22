@@ -6,7 +6,7 @@ import { readShopifyCollection } from "../src/lib/feeds";
 import { headlineOffer, offerStock, openStoreCount, rankOffers, OFFER_STALE_MS } from "../src/lib/sealed-offers";
 import type { FeedProduct } from "../src/lib/feeds";
 import { STORES, STORE_BY_KEY, TCGPLAYER, type StoreConfig } from "../src/lib/stores";
-import { identify, isIdentity } from "../src/lib/sealed-title";
+import { identify, isIdentity, type SealedIdentity } from "../src/lib/sealed-title";
 
 const store: StoreConfig = { key: "s1", name: "Store One", base: "https://s1.example", market: "AU", platform: "shopify", country: "AU", collections: ["pokemon"] };
 
@@ -14,12 +14,14 @@ function prod(id: string, title: string, variants: [number, boolean][]): FeedPro
   return { id, title, url: `https://s1.example/products/${id}`, imageUrl: null, currency: null, variants: variants.map(([priceCents, available]) => ({ priceCents, available })) };
 }
 
+const BOOSTER_BOX = identify("Pokemon Surging Sparks Booster Box") as SealedIdentity;
+
 test("price: cheapest AVAILABLE variant, never a sub-floor deposit variant", () => {
   const p = prod("a", "Surging Sparks Booster Box", [[100, true], [26995, true], [24995, false]]);
-  assert.deepEqual(priceOf(p, 10500), { priceCents: 26995, inStock: true });
+  assert.deepEqual(priceOf(p, 10500, BOOSTER_BOX), { priceCents: 26995, inStock: true });
   const sold = prod("b", "Surging Sparks Booster Box", [[26995, false], [25995, false]]);
-  assert.deepEqual(priceOf(sold, 10500), { priceCents: 25995, inStock: false });
-  assert.equal(priceOf(prod("c", "x", [[500, true]]), 10500), null);
+  assert.deepEqual(priceOf(sold, 10500, BOOSTER_BOX), { priceCents: 25995, inStock: false });
+  assert.equal(priceOf(prod("c", "x", [[500, true]]), 10500, BOOSTER_BOX), null);
 });
 
 test("price: a multi-unit option is never the product's price", () => {
@@ -28,10 +30,10 @@ test("price: a multi-unit option is never the product's price", () => {
     { priceCents: 2995, available: false, title: "Single Tin" },
     { priceCents: 27999, available: true, title: "Display (10 Tins)" },
   ];
-  assert.deepEqual(priceOf(tin, 600), { priceCents: 2995, inStock: false });
+  assert.deepEqual(priceOf(tin, 600, { ...BOOSTER_BOX, type: "tin", groupKey: "tin|cel30|mini" }), { priceCents: 2995, inStock: false });
   const one = prod("o", "Pokemon Surging Sparks Booster Box", []);
   one.variants = [{ priceCents: 26995, available: true, title: "Default Title" }];
-  assert.deepEqual(priceOf(one, 10500), { priceCents: 26995, inStock: true });
+  assert.deepEqual(priceOf(one, 10500, BOOSTER_BOX), { priceCents: 26995, inStock: true });
 });
 
 test("price: a damaged-box variant is never the product's price", () => {
@@ -40,9 +42,9 @@ test("price: a damaged-box variant is never the product's price", () => {
     { priceCents: 21995, available: true, title: "Damaged Box" },
     { priceCents: 24995, available: true, title: "Standard" },
   ];
-  assert.deepEqual(priceOf(etb, 10500), { priceCents: 24995, inStock: true });
+  assert.deepEqual(priceOf(etb, 10500, { ...BOOSTER_BOX, type: "etb", groupKey: "sv10|etb" }), { priceCents: 24995, inStock: true });
   etb.variants = [{ priceCents: 21995, available: true, title: "Minor box damage" }, { priceCents: 22995, available: true, title: "Dented" }];
-  assert.equal(priceOf(etb, 10500), null);
+  assert.equal(priceOf(etb, 10500, { ...BOOSTER_BOX, type: "etb", groupKey: "sv10|etb" }), null);
 });
 
 test("a store keeps its best listing per product: in stock beats cheaper-but-sold-out", () => {
