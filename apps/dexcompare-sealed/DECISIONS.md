@@ -3472,3 +3472,9 @@ email form, then the method; the first line of the chart they had come for was s
 Read at the next Hot 100 post (from 4 January): pages per phone visit from Reddit, visits with a buy click (2 of 2,596 on 19-20 Nov) and
 `weekly_signup` with placement `hot-100`. If sign-ups per visitor fall by a fifth, the box goes back up to the third line, not above the
 chart. `tests/hot100.test.ts`.
+
+## 2026-12-22: d1, the Price Duel card, cut early (owner's 20 Dec cut rule)
+
+New visitors were even (1,079 off, 1,037 on), but buy clicks fell from 351 to 240 (-32%, p < 0.0001) and paid clicks from 149 to
+108, and coming back was no better (87 vs 75). d1 ends 22 Dec 05:00 UTC in `lib/xp.ts`, so everyone sees today's pages without the
+card from the next release. The card code stays behind `<XpShow id="d1" arm="on">`, which no one draws now; `/daily` is unchanged.
