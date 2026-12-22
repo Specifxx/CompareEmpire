@@ -257,7 +257,6 @@ function fixture(slug: GuideSlug): GuideData {
       return fixture("delta-reign-booster-box-price");
     case "phantasmal-flames-booster-box-price":
     case "destined-rivals-booster-box-price":
-    case "black-bolt-booster-box-price":
     case "astral-radiance-booster-box-price":
     case "brilliant-stars-booster-box-price":
     case "surging-sparks-booster-box-price":
@@ -272,7 +271,6 @@ function fixture(slug: GuideSlug): GuideData {
       const [code, other] = {
         "phantasmal-flames-booster-box-price": ["me2", "me1"],
         "destined-rivals-booster-box-price": ["sv10", "sv9"],
-        "black-bolt-booster-box-price": ["zsv10pt5", "rsv10pt5"],
         "astral-radiance-booster-box-price": ["swsh10", "swsh9"],
         "brilliant-stars-booster-box-price": ["swsh9", "swsh8"],
         "lost-origin-booster-box-price": ["swsh11", "swsh10"],
@@ -293,6 +291,22 @@ function fixture(slug: GuideSlug): GuideData {
           [other]: sorted([card(other, "Booster Box", 15049, 21), card(other, "Elite Trainer Box", 6499, 22), card(other, "Booster Bundle", 3000, 16)]),
         },
         openCount: { [code]: 4 },
+      };
+    }
+    case "black-bolt-booster-box-price": {
+      // Two sets with no English booster box, and Japan's boxes of the same names. A shop's own "Black Bolt Booster Box" is still in the
+      // rows, as it is until the next import.
+      const japanese = (code: string, name: string, cents: number, stores: number): ProductCardData => ({ ...card("zsv10pt5", "Japanese Booster Box", cents, stores), setCode: code, name, slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-") });
+      return {
+        ...d,
+        sets: ["zsv10pt5", "rsv10pt5"],
+        bySet: {
+          zsv10pt5: sorted([card("zsv10pt5", "Booster Box", 13375, 1), card("zsv10pt5", "Elite Trainer Box", 14999, 16), card("zsv10pt5", "Booster Bundle", 9409, 7), card("zsv10pt5", "Booster Pack", 850, 39)]),
+          rsv10pt5: sorted([card("rsv10pt5", "Elite Trainer Box", 13500, 16), card("rsv10pt5", "Booster Bundle", 7299, 16)]),
+          "ja-sv11b": [japanese("ja-sv11b", "Black Bolt Japanese Booster Box SV11B", 13393, 12)],
+          "ja-sv11w": [japanese("ja-sv11w", "White Flare Japanese Booster Box SV11W", 12393, 11)],
+        },
+        openCount: { zsv10pt5: 4 },
       };
     }
     case "best-pokemon-elite-trainer-boxes-australia":
@@ -700,6 +714,28 @@ test("MSRP numbers are rrp.ts's, US only, and RRP_NOTE goes wherever an MSRP is 
     } else assert.doesNotMatch(t, /MSRP|list price of/i, `${g.slug}/${region}: no MSRP outside the US`);
   }
   for (const slug of ["booster-box-vs-etb-vs-booster-bundle", "are-pokemon-booster-boxes-worth-it", "pokemon-tcg-msrp", "how-to-preorder-pokemon-tcg"] as const) assert.match(text(render(slug, "us")), /MSRP/, slug);
+});
+
+test("Black Bolt: English never had a booster box, so the guide says that, and prices Japan's by name", () => {
+  const slug = "black-bolt-booster-box-price";
+  for (const region of ["us", "au"] as const) {
+    const m = REGIONS[region].market;
+    const html = render(slug, region);
+    const t = text(html);
+    assert.ok(t.includes(`The Black Bolt booster box is a Japanese product, from ${money(13393, m)} in ${REGIONS[region].inName} today at 12 stores`), region);
+    assert.match(t, /English Black Bolt was never sold in a booster box/);
+    assert.match(html, new RegExp(`href="/${region}/p/black-bolt-japanese-booster-box-sv11b"`));
+    assert.ok(t.includes(`a Japanese Black Bolt box costs ${money(13393, m)} and a Japanese White Flare box ${money(12393, m)}`), region);
+    // Nothing of a product that does not exist: a shop's $133.75 listing, 36 packs, a price per pack or a list price.
+    assert.ok(!t.includes(money(13375, m)) && !/36 (?:booster )?packs/.test(t) && !t.includes("$161.64"), region);
+    assert.equal(/MSRP of a Black Bolt Elite Trainer Box is \$49\.99 and of a booster bundle \$26\.94/.test(t), region === "us");
+  }
+  // Nowhere in stock: said, never guessed.
+  const bare = fixture(slug);
+  bare.bySet["ja-sv11b"] = [];
+  const t = text(render(slug, "us", bare));
+  assert.match(t, /No store we track has the Japanese box in stock in the US right now/);
+  assert.match(t, /Sold without a booster box/);
 });
 
 test("sealed products explained: one H2 per product type, type-about.ts's words, packs.ts's count or 'varies', and the live line", () => {

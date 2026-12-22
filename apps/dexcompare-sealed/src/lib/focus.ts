@@ -16,6 +16,7 @@
  * comparison: two in-stock sources in one market. Everything else is culled; its URL 301s to its type page (culled.json).
  */
 import { SET_BY_CODE } from "./sets";
+import { JA_SETS, jaSetCode } from "./sets-ja";
 import { identifyAny, isIdentity, TYPE_BY_LABEL } from "./sealed-title";
 
 export const LOW_VALUE_TYPES = new Set(["Collection", "Tin", "Blister", "Deck"]);
@@ -93,6 +94,17 @@ export interface MovedPage {
 }
 
 /**
+ * "zsv10pt5|booster-box" → "ja-sv11b|jp-booster-box": the box stores sell under the name of a set that had no English booster box is the
+ * one Japan's set of the same name came in. "" for any other key.
+ */
+function japansBox(key: string): string {
+  const [code, type] = key.split("|");
+  const set = type === "booster-box" ? SET_BY_CODE.get(code) : undefined;
+  const ja = set?.noBoosterBox ? JA_SETS.find((s) => s.name === set.name) : undefined;
+  return ja ? `${jaSetCode(ja)}|jp-booster-box` : "";
+}
+
+/**
  * Product addresses that are another product's page now, old slug → that product. When the title rules learn that two names are one
  * product (sealed-title.ts, product-lines.ts), or a store's listing joins TCGplayer's key (importer.ts foldSetTwins), one page gets
  * every listing and the import deletes the other. What the other one was is then only in the snapshot this export replaces: the
@@ -100,9 +112,9 @@ export interface MovedPage {
  * reads an address it does not know.
  *
  * A page that ended goes to the product that has its key or its name's, else to the set-less product that TCGplayer files under its set
- * (`twins`: the importer's last tcgSetTwins map, tcg-twins.ts). One that names no product of ours is left out: a store may list it again
- * tomorrow, and nearest-page.ts finds it a place until then. An address once moved stays moved, and follows when its product joins
- * yet another. Pure.
+ * (`twins`: the importer's last tcgSetTwins map, tcg-twins.ts), else, for a booster box English never had, to Japan's (japansBox). One
+ * that names no product of ours is left out: a store may list it again tomorrow, and nearest-page.ts finds it a place until then. An
+ * address once moved stays moved, and follows when its product joins yet another. Pure.
  */
 export function mergedPages(
   products: readonly ProductPage[],
@@ -119,7 +131,7 @@ export function mergedPages(
   const place = (name: string, own = ""): string | undefined => {
     const id = identifyAny(name, { strict: false });
     const named = isIdentity(id) ? id.groupKey : "";
-    return byKey.get(own) ?? byKey.get(named) ?? byKey.get(twinOf(own)) ?? byKey.get(twinOf(named));
+    return byKey.get(own) ?? byKey.get(named) ?? byKey.get(twinOf(own)) ?? byKey.get(twinOf(named)) ?? byKey.get(japansBox(own));
   };
   const out = new Map<string, MovedPage>();
   for (const p of last.products) {

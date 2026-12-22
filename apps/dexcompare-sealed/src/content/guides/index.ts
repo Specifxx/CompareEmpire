@@ -482,10 +482,10 @@ export const GUIDES: readonly Guide[] = [
     // Out of Google, live and linked (2026-12-11): the product page owns "<set> booster box price".
     indexRegions: [],
     title: "Pokémon Black Bolt booster box price today",
-    description: "What the Pokémon TCG Black Bolt booster box, Elite Trainer Box and booster bundle cost today, store by store, with the price per pack and White Flare beside it.",
+    description: "The Black Bolt booster box is Japanese: English Black Bolt never had one. Today's prices for it, the Elite Trainer Box and the booster bundle, store by store.",
     kicker: "Black Bolt",
     published: "2026-11-05",
-    updated: "2026-11-05",
+    updated: "2026-12-22",
     regions: "all",
     topic: { types: ["booster-box", "etb", "booster-bundle"], sets: ["black-bolt", "white-flare"] },
     ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },

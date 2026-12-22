@@ -375,8 +375,8 @@ export function typeMsrpFact(key: TypeKey, market: string): string | null {
   if (market !== "US") return null;
   const bySeries = new Map<number, string[]>();
   for (const series of SERIES_ORDER) {
-    const code = SETS.find((s) => s.series === series)?.code;
-    const cents = code ? usMsrpCents(key, code) : null;
+    // Its newest set that has one: a set sold without a booster box has no list price for one.
+    const cents = SETS.filter((s) => s.series === series).map((s) => usMsrpCents(key, s.code)).find((c) => c != null);
     if (cents != null) (bySeries.get(cents) ?? bySeries.set(cents, []).get(cents)!).push(series);
   }
   if (!bySeries.size) return null;

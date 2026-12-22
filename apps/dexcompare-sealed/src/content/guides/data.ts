@@ -262,11 +262,13 @@ export async function loadGuideData(slug: GuideSlug, r: RegionInfo, now: Date = 
   };
 
   // The set booster box price guides: the set read whole (open products only, cheapest first) and the set shown beside it for its
-  // cheapest box, ETB and bundle (calendarProducts, ≤ 9 rows), the Delta Reign guide's shape.
-  const setBox = async (code: string, other: string) => {
-    const [list, cal] = await Promise.all([productsBySet(r.market, code), calendarProducts(r.market, [other])]);
+  // cheapest box, ETB and bundle (calendarProducts, ≤ 9 rows), the Delta Reign guide's shape. `japan`: the Japanese sets of the same
+  // names (a box and a pack each), for a pair that had no English booster box.
+  const setBox = async (code: string, other: string, japan: readonly string[] = []) => {
+    const [list, cal, boxes] = await Promise.all([productsBySet(r.market, code), calendarProducts(r.market, [other]), Promise.all(japan.map((c) => productsBySet(r.market, c)))]);
     const open = sortCards(list.filter(cardOpen));
-    return done({ sets: [code, other], bySet: { [code]: open, [other]: cal.get(other) ?? [] }, openCount: { [code]: open.length } });
+    const fromJapan = Object.fromEntries(japan.map((c, i) => [c, sortCards(boxes[i].filter(cardOpen))]));
+    return done({ sets: [code, other], bySet: { [code]: open, [other]: cal.get(other) ?? [], ...fromJapan }, openCount: { [code]: open.length } });
   };
 
   switch (slug) {
@@ -487,7 +489,7 @@ export async function loadGuideData(slug: GuideSlug, r: RegionInfo, now: Date = 
     case "destined-rivals-booster-box-price":
       return setBox("sv10", "sv9");
     case "black-bolt-booster-box-price":
-      return setBox("zsv10pt5", "rsv10pt5");
+      return setBox("zsv10pt5", "rsv10pt5", ["ja-sv11b", "ja-sv11w"]);
     case "astral-radiance-booster-box-price":
       return setBox("swsh10", "swsh9");
     case "brilliant-stars-booster-box-price":

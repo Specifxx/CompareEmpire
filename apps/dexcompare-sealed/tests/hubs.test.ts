@@ -271,6 +271,8 @@ test("type page helpers: packs inside (packs.ts), US MSRP (rrp.ts), the cheapest
   assert.equal(typePacksFact("collection"), null);
   assert.equal(typePacksFact("tin"), null);
   assert.equal(typeMsrpFact("etb", "US"), "$49.99 for Mega Evolution and Scarlet & Violet sets");
+  // Scarlet & Violet's newest sets had no booster box: its price is an older set's.
+  assert.equal(typeMsrpFact("booster-box", "US"), "$161.64 for Mega Evolution and Scarlet & Violet sets");
   assert.equal(typeMsrpFact("etb", "AU"), null);
   assert.equal(typeMsrpFact("collection", "US"), null);
   const rows = typePerPackRows("Elite Trainer Box", [card("a", "Elite Trainer Box", 9900), card("b", "Elite Trainer Box", 7200, "swsh7"), card("c", "Elite Trainer Box", 8100), card("x", "Elite Trainer Box", 5000, "cel25")]);
