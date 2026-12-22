@@ -43,7 +43,7 @@ import { CONTACT_EMAIL, SITE_URL } from "./site";
 
 // Who we are when we read a feed a shop sent us: an honest name, unlike the storefront reads' browser UA (scrape-http.ts).
 const FEED_USER_AGENT = `DexCompareBot/1.0 (+${SITE_URL}; ${CONTACT_EMAIL})`;
-import { pageStockVerdict } from "./page-stock-check";
+import { pageStockVerdict, policyPostsNothing } from "./page-stock-check";
 import { get as getPage, RateLimitedError, REQUEST_DELAY_MS, robotsAllows, SCRAPE_HEADERS, sleep } from "./scrape-http";
 import { readHtmlCategory, type HtmlPlatform } from "./storefront-html";
 import { usMsrpCents } from "./rrp";
@@ -52,6 +52,7 @@ import { headlineOffer, offerStock } from "./sealed-offers";
 import { hostOf, loadDenylist } from "./denylist";
 import { SOURCES, STORE_BY_KEY, isMarketplace, storeCurrency, type StoreConfig } from "./stores";
 import { isTcgImage, JAPANESE_LINE, readTcgplayerCatalogue, tcgFeedProducts, tcgImageExists, tcgPhotoProducts, tcgSetTwins, type TcgSetTwin } from "./tcgplayer";
+import { SHIPPING } from "./shipping";
 import { writeTcgMarket } from "./tcg-market";
 import { readTcgTwins, writeTcgTwins } from "./tcg-twins";
 
@@ -639,6 +640,42 @@ export async function verifyCheapestPages(
     }
   });
   return { checked, demoted, closedShops: [...closedShops].sort() };
+}
+
+// The delivery check is weekly, so a quote older than this means the shop's cart gave none the last time it was asked.
+const QUOTE_FRESH_MS = 10 * 86_400_000;
+
+/** Whether the shop's own cart quoted delivery in the last weekly check (src/data/shipping-rates.json). */
+function quotedDelivery(storeKey: string): boolean {
+  const s = SHIPPING.stores[storeKey];
+  return !!s && Date.now() - Date.parse(s.measuredAt) < QUOTE_FRESH_MS;
+}
+
+/**
+ * Write every row of a shop that posts nothing as sold out. Its cart quoting no delivery is not proof (on 2026-12-22 PVP Shoppe, Raptor
+ * Games and Ultima Supply quoted none and do ship), so the shipping policy of each shop without a fresh quote is opened once and only the
+ * shop's own words count (policyPostsNothing). Fails open, like verifyCheapestPages. Returns the shops it wrote off.
+ */
+export async function demoteShopsThatPostNothing(
+  reads: StoreRead[],
+  fetchPage: (url: string) => Promise<string | null> = async (u) => {
+    const t = await getPage(u, "text").catch(() => null);
+    return typeof t === "string" ? t : null;
+  },
+  quoted: (storeKey: string) => boolean = quotedDelivery,
+): Promise<string[]> {
+  const POLICY = "/policies/shipping-policy";
+  const out: string[] = [];
+  const ask = reads.filter((r) => r.ok && r.store.platform === "shopify" && !quoted(r.store.key) && r.rows.some((x) => x.inStock));
+  await mapLimit(ask, 6, async (r) => {
+    if (!(await robotsAllows(r.store.base))(POLICY)) return;
+    const html = await fetchPage(r.store.base + POLICY).catch(() => null);
+    if (html == null || !policyPostsNothing(html)) return;
+    for (const x of r.rows) x.inStock = false;
+    out.push(r.store.key);
+    console.warn(`  shipping policy says nothing is posted: ${r.store.key}; every row written as sold out`);
+  });
+  return out.sort();
 }
 
 /**
@@ -1282,8 +1319,10 @@ export async function runImport(opts: { only?: string[]; concurrency?: number } 
   if (twinRows) console.log(`  ${twinRows} store rows filed on TCGplayer's key for the same product (foldSetTwins)`);
   const suspectStores = demoteSuspectStores(reads);
   const placeholderPrices = demotePlaceholderPrices(reads);
+  const postsNothing = process.env.SKIP_PAGE_CHECK === "1" ? [] : await demoteShopsThatPostNothing(reads);
   const pageCheck = process.env.SKIP_PAGE_CHECK === "1" ? null : await verifyCheapestPages(reads);
-  if (pageCheck) console.log(`page check: ${pageCheck.checked} product pages opened, ${pageCheck.demoted.length} written as sold out${pageCheck.closedShops.length ? `, shops with online ordering off: ${pageCheck.closedShops.join(", ")}` : ""}`);
+  if (pageCheck) console.log(`page check: ${pageCheck.checked} product pages opened, ${pageCheck.demoted.length} written as sold out${pageCheck.closedShops.length ? `, shops closed online or pickup only: ${pageCheck.closedShops.join(", ")}` : ""}`);
+  if (pageCheck && postsNothing.length) pageCheck.closedShops = [...new Set([...pageCheck.closedShops, ...postsNothing])].sort();
   const outliers = dropLowOutliers(reads);
   const highOutliers = dropHighOutliers(reads, now);
   const placeholders = dropPlaceholderAsks(reads, now);
