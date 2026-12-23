@@ -4190,3 +4190,15 @@ and 646 KB of HTML. Nobody had chosen that; the list grew with every guide.
   Its other rule, a price far under the middle store's counts when a second seller asks about the same, is not needed here: on 23 December
   no Pokémon box left out for its price had such a second seller in any country.
 - **Lists of one kind.** The "In stock only" switch touched the row of buttons above it. It has its own space now, on MTG Compare too.
+
+## 2026-12-23: Every file a link picture opens is named in next.config.js
+
+On 22 and 23 December Rift Compare's links to its posts, sets and lists showed no picture for 15 hours: a release had not packed the
+typeface with the functions that draw them, and each answered with an error. Next packs a file with a function by itself only when it can
+follow the read in that function's own code. Our pictures open their typeface in shared code (`lib/og-card.tsx`), so it is down to how a
+build happens to be divided. A trial build of today's main packed no typeface with `/[region]/deals/opengraph-image`, while the live site
+still answered with a picture.
+
+- `outputFileTracingIncludes` now names the typefaces for `/og/**` and every `opengraph-image`, and the photos of `/og/upc` and
+  `/og/preorders/*`. A trial build holds them for all eleven pictures.
+- `tests/picture-files.test.ts` follows each picture's code and fails when it opens a file that is not named there.
