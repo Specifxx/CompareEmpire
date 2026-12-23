@@ -82,13 +82,14 @@ export interface StoreRead {
   // decides whether its rows may replace the store's current ones.
   partial?: string;
   optionsLeftOut?: OptionTally;
-  // TCGplayer only: catalogue photos of products no seller lists yet (photosFromCatalogue). A photo, never a row.
+  // TCGplayer only: catalogue photos of products no seller lists yet (photosFromCatalogue) or whose only ask was refused
+  // (dropPlaceholderAsks). A photo, never a row.
   photos?: ImportPhoto[];
   // TCGplayer only: its set-less identities with the set TCGplayer files each under (tcgSetTwins, foldSetTwins).
   setTwins?: Map<string, TcgSetTwin>;
 }
 
-/** A TCGplayer catalogue photo of one product identity, from a product with no buyable listing. */
+/** A TCGplayer catalogue photo of one product identity, from a product with no buyable listing or a refused one. */
 export interface ImportPhoto {
   identity: SealedIdentity;
   imageUrl: string;
@@ -781,6 +782,9 @@ export function demoteListedShops(reads: StoreRead[], closed: ReadonlyMap<string
  *
  * Uses only this run's reads: on a partial run (--only) the first check sees
  * fewer store asks and simply applies less often.
+ *
+ * The price is refused, not the photo: it goes to the read's `photos`, as a product's no seller lists yet does. Flowing Fists'
+ * booster pack asked $14.68 against a $4.49 MSRP, so its page kept a shop's blank white stand-in (2026-12-23).
  */
 export function dropPlaceholderAsks(reads: StoreRead[], today = new Date()): number {
   const storeAsks = new Map<string, number[]>();
@@ -813,6 +817,7 @@ export function dropPlaceholderAsks(reads: StoreRead[], today = new Date()): num
               : null;
       if (!why) return true;
       dropped++;
+      if (row.imageUrl) (r.photos ??= []).push({ identity: row.identity, imageUrl: row.imageUrl });
       console.warn(`  placeholder ask dropped: ${r.store.key} "${row.title}" ${row.priceCents} ${why}`);
       return false;
     });
@@ -1119,12 +1124,44 @@ export function rankImages(cands: ImageCandidate[]): string[] {
     .map((c) => c.url);
 }
 
-async function pickImage(cands: ImageCandidate[]): Promise<string | null> {
+async function pickImage(cands: ImageCandidate[], exists: (url: string) => Promise<boolean> = imageExists): Promise<string | null> {
   for (const url of rankImages(cands)) {
     if (!isTcgImage(url)) return url; // store photos are HEAD-checked after the write (sweepImages)
-    if (await tcgImageExists(url)) return url;
+    if (await exists(url)) return url;
   }
   return null;
+}
+
+/** Whose photo is it? The shop's own folder on Shopify's CDN, else the host and its first folder (other CDNs name the shop there). */
+export function photoOwner(url: string): string {
+  const shopify = /\/\/cdn\.shopify\.com\/s\/files\/((?:\d+\/){3}\d+)\//.exec(url);
+  if (shopify) return shopify[1];
+  const [, host = url, folder = ""] = /^(?:https?:)?\/\/(?:www\.)?([^/?]+)\/?([^/?]*)/i.exec(url) ?? [];
+  return `${host.toLowerCase()}/${folder}`;
+}
+
+/**
+ * The photo an existing page takes on a full run in place of the one it shows, or null to leave that one. `cands` are this run's
+ * photos of the product.
+ *   - No photo, or another product's (isBorrowedPhoto): the best there is (rankImages).
+ *   - TCGplayer's: stays for good. A shop's gives way to TCGplayer's as soon as there is one.
+ *   - A shop's photo follows its shop (2026-12-23). Shops open a pre-order with a stand-in, a blank white pack with the set's name on
+ *     it, and put the real picture up when the maker shows the product. When the shop whose photo this is shows another one of this
+ *     product now, and nobody shows the old one, the page takes the new one. It kept the first one for good before: nine products of
+ *     two sets on pre-order here and on MTG Compare still showed white packs weeks after their shop had the real ones.
+ *   - A shop that no longer lists the product leaves its photo behind, and that is fine while it loads. One its server says is gone
+ *     (imageExists) makes way for the best there is.
+ */
+export async function nextPhoto(current: string | null, cands: ImageCandidate[], exists: (url: string) => Promise<boolean> = imageExists): Promise<string | null> {
+  if (!current) return pickImage(cands, exists);
+  if (isTcgImage(current)) return null;
+  const tcg = await pickImage(cands.filter((c) => c.marketplace), exists);
+  if (tcg) return tcg;
+  const file = (url: string) => url.split("?")[0]; // Shopify writes the upload's time behind it
+  if (cands.some((c) => file(c.url) === file(current))) return null;
+  const own = cands.filter((c) => photoOwner(c.url) === photoOwner(current));
+  if (own.length) return pickImage(own, exists);
+  return (await exists(current)) ? null : pickImage(cands, exists);
 }
 
 /** TCGplayer's photos of this run (its listings', then its catalogue's), each with the key of the product it is of. */
@@ -1179,7 +1216,8 @@ export function dropUnlistedOptions(reads: StoreRead[], listed: ReadonlySet<stri
  *   - every other name is re-run through cleanName, which learns new store
  *     noise between runs ("[CRI - 3]", "(anglais)", "MAX 1 PER CUSTOMER");
  *   - a product with a store photo takes TCGplayer's instead when TCGplayer
- *     lists it (pickImage), a product with TCGplayer's photo of another
+ *     lists it, or its shop's new one when the shop has put up another
+ *     (nextPhoto), a product with TCGplayer's photo of another
  *     page's product takes one of its own (isBorrowedPhoto), and every photo
  *     set this run is HEAD-checked (sweepImages), so a 404 is cleared and
  *     refilled next run.
@@ -1262,15 +1300,15 @@ async function upsertProducts(reads: StoreRead[], full: boolean): Promise<{ ids:
     ]);
   }
   // Photos: a product with none gets the best on offer; on a full run one with
-  // a store photo moves to TCGplayer's when TCGplayer lists it, and one with
-  // the photo of another page's product (isBorrowedPhoto) gets its own.
+  // a store photo moves to TCGplayer's or follows its shop (nextPhoto), and one
+  // with the photo of another page's product (isBorrowedPhoto) gets its own.
   const image = new Map<string, string>();
   const photoKeys = tcgPhotoKeys(reads);
   await mapLimit([...images], 4, async ([id, cands]) => {
     const page = byId.get(id)!;
     const current = full && isBorrowedPhoto(page, photoKeys) ? null : page.imageUrl;
-    if (current && (!full || isTcgImage(current) || !cands.some((c) => c.marketplace))) return;
-    const url = await pickImage(current ? cands.filter((c) => c.marketplace) : cands);
+    if (current && !full) return;
+    const url = await nextPhoto(current, cands);
     if (url && url !== current) image.set(id, url);
   });
   const freshImage = new Map<string, string | null>();

@@ -358,6 +358,17 @@ test("placeholder asks: a pre-release TCGplayer ask over 3x US MSRP is dropped; 
   assert.deepEqual(tcg.rows.map((r) => r.identity.groupKey).sort(), ["me6|etb", "me6|etb-case", "sv8pt5|pc-etb"]);
 });
 
+test("placeholder asks: the price is refused, not TCGplayer's photo of the product", () => {
+  // Flowing Fists' booster pack on 23 December, six weeks before its release: the only sellers asked $14.68 for a $4.49 pack.
+  const tcg = read(TCGPLAYER, [
+    product(735046, "Flowing Fists Booster Pack", "ME07: Flowing Fists", [listing(14.68, 0)]),
+    product(735045, "Flowing Fists Booster Box", "ME07: Flowing Fists", [listing(239.99, 0)]),
+  ]);
+  assert.equal(dropPlaceholderAsks([tcg], new Date("2026-12-23T00:00:00Z")), 1);
+  assert.deepEqual(tcg.rows.map((r) => r.identity.groupKey), ["me7|booster-box"]);
+  assert.deepEqual(tcg.photos?.map((p) => [p.identity.groupKey, p.imageUrl]), [["me7|booster-pack", "https://tcgplayer-cdn.tcgplayer.com/product/735046_in_1000x1000.jpg"]]);
+});
+
 test("tcgplayer: a name with no set of its own borrows the catalogue's set only when that is all it lacks", () => {
   assert.equal(tcgTitle({ productName: "Booster Box [Set of 6]", setName: "SV04: Paradox Rift" }), "Booster Box [Set of 6]"); // refused as a lot either way
   assert.equal(tcgTitle({ productName: "Booster Bundle", setName: "SV4.5: Paldean Fates" }), "Paldean Fates Booster Bundle");
