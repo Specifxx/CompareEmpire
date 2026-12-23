@@ -225,6 +225,7 @@ export default async function TypePage({ params }: { params: { region: string; t
 
       {/* "In stock only", on by default (components/StockFilter): the sold-out list is in the HTML, hidden until the filter is off. */}
       <StockFilter
+        className="mt-4"
         soldCount={sold.length}
         soldLabel="sold out everywhere"
         soldOut={

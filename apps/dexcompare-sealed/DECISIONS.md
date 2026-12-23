@@ -4179,3 +4179,14 @@ and 646 KB of HTML. Nobody had chosen that; the list grew with every guide.
 - **Every other guide is a line in a folded list** ("Every other guide", one tap). The links are all still in the page, so a search engine
   or an assistant finds each guide from every other as before (`tests/more-guides.test.ts` counts them).
 - The same page is now 13,000 px long on a phone and 423 KB. Undo: draw `guidesFor(r.region)` as `GuideCard`s again in the guide page.
+
+## 2026-12-23: the guides index on a phone is one row a guide; a "best" pick says when it was cheaper
+
+- **Index.** Sixty guides as full cards made it 37 phone screens long, two guides to a screen. On a phone each is one row now: its kind, its
+  title and its photo at 96 pixels (`.gc-list` in globals.css). 14 screens, five to a screen. Computers and tablets are unchanged, and so are
+  the swipe cards at the end of a guide. MTG Compare has the same rows.
+- **Ranked guides.** A pick whose price today is 10% or more over its own 30-day typical price says so ("It has been cheaper lately: its
+  30-day typical price here is £59.99"). The ranking is of today's prices, and a buyer in no hurry should know. MTG Compare's had it first.
+  Its other rule, a price far under the middle store's counts when a second seller asks about the same, is not needed here: on 23 December
+  no Pokémon box left out for its price had such a second seller in any country.
+- **Lists of one kind.** The "In stock only" switch touched the row of buttons above it. It has its own space now, on MTG Compare too.
