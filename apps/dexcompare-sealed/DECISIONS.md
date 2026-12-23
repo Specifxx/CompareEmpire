@@ -4075,3 +4075,9 @@ until it has it, and also when a rule catches a page we serve.
 
 The country menu on one week's price chart (`/au/charts/2026-12-20`) led to a 404 in a market where too few prices moved to draw that week: it opens that market's list of
 charts now (`regionSwitchHref`, `tests/shell.test.ts`).
+
+## 2026-12-23: The quick view follows a product to its new page
+
+A product card is drawn once and tapped later: in a tab left open, or on a page the CDN still holds. When its page has joined another product's in between
+(`lib/focus.ts` mergedPages), the product page redirects, but `/api/quick` answered 404 and the panel had no prices. On 22 December a visitor of MTG Compare with an older tab open got five empty panels in a row; the code is the same here. The route now answers with the product the page joined, by the product page's own rule (`mergedTarget`). A product that
+was culled, or that nothing lists here, still gets the 404 and the panel's link to the full page.

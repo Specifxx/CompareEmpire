@@ -30,7 +30,7 @@ export function GET() {
     `- [Cheapest packs, per pack](${u(SECTION_PATHS.perPack)})`,
     `- [Deals](${u(SECTION_PATHS.deals)})`,
     `- [Price moves](${u(SECTION_PATHS.priceMoves)})`,
-    `- [Sets](${u(SECTION_PATHS.sets)}) and [release dates](${u(SECTION_PATHS.releases)})`,
+    `- [Sets](${u(SECTION_PATHS.sets)}) and [release dates and pre-orders](${u(SECTION_PATHS.releases)})`,
     `- [About and methodology](${SITE_URL}/about)`,
     "",
     "## Sets (sealed prices per set)",
