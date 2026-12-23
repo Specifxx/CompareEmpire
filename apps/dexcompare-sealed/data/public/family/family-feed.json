@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-23T01:26:30.423Z",
+ "generatedAt": "2026-12-23T09:50:35.194Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -436,13 +436,13 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "V Battle Deck (Mewtwo V)",
-   "url": "https://dexcompare.io/ca/p/v-battle-deck-mewtwo-v",
-   "cents": 1500,
+   "title": "Deluxe Battle Decks Ninetales / Zapdos EX",
+   "url": "https://dexcompare.io/ca/p/deluxe-battle-decks-ninetales-zapdos-ex",
+   "cents": 2400,
    "currency": "CAD",
    "store": "Enter the Battlefield",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/270710_in_1000x1000.jpg",
-   "refCents": 2500,
+   "image": "https://cdn.shopify.com/s/files/1/0699/8736/9247/files/pokemon-deluxe-battle-decks-ninetales-zapdos-ex-pokemon-820650856006-753184.jpg?v=1772388866",
+   "refCents": 4000,
    "refLabel": "median store price",
    "savingPct": 40
   },
@@ -456,7 +456,7 @@
    "currency": "EUR",
    "store": "Lake Cards",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/565220_in_1000x1000.jpg",
-   "refCents": 495,
+   "refCents": 490,
    "refLabel": "median store price",
    "savingPct": 49
   },
