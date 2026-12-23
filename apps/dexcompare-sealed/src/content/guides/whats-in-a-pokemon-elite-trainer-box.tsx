@@ -7,7 +7,7 @@ import type { RegionInfo } from "@/lib/regions";
 import { TYPE_ABOUT } from "@/lib/type-about";
 import type { GuideData } from "./data";
 import { andList, msrpTables, packsBySeries, perCase, seriesPhrase, specialEtbSets } from "./facts";
-import { GUIDE_BY_SLUG } from "./index";
+import { GUIDE_BY_SLUG, guideFor } from "./index";
 import {
   Checklist,
   GuideBody,
@@ -255,7 +255,10 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   sections.push(
     whereToBuy(r, {
       tcg: { query: "Elite Trainer Box", label: "Pokémon Elite Trainer Boxes" },
-      links: [{ href: typeHref(r, "etb"), label: "Elite Trainer Boxes" }],
+      links: [
+        { href: typeHref(r, "etb"), label: "Elite Trainer Boxes" },
+        ...(guideFor("best-pokemon-elite-trainer-boxes-to-buy", r.region) ? [{ href: guideHref(r, "best-pokemon-elite-trainer-boxes-to-buy"), label: "The best ones to buy right now" }] : []),
+      ],
     }),
   );
 

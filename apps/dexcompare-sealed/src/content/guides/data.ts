@@ -15,8 +15,12 @@ import { packsFor, packsForLabel, perPackCents } from "@/lib/packs";
 import { usMsrpCents } from "@/lib/rrp";
 import { dealsInMarket, newlyTracked, productCountsBySets, setsAround } from "@/lib/deals";
 import { SETS } from "@/lib/sets";
+import { chaseFor, readChase, type ChaseCard } from "@/lib/chase-cards";
+import { readPriceHistory, typicalPrice } from "@/lib/price-history";
+import { cheapestStoreOffer } from "@/lib/preorder-copy";
 import type { GuideSlug } from "./index";
 import { buildBattleSets, isReleased, newestReleased, upcomingSets } from "./facts";
+import { namedSlugs, rankedPlan, type RankedKind } from "./ranked";
 
 /** One product type's open listings in a market (typeSummary): in stock and on pre-order counted apart, and the in-stock from-price. */
 export interface TypeSummaryRow {
@@ -58,6 +62,12 @@ export interface GuideData {
   /** One product's store rows in this market and its stats in every market (productPage): the single-product guides
    * (delta-reign-elite-trainer-box). Absent everywhere else. */
   product?: GuideProduct | null;
+  /** The ranked guides only (ranked.ts). Per product slug: the cheapest store that has it, for the boxes the page names a store for. */
+  cheapestAt?: Record<string, { store: string; cents: number }>;
+  /** Per product slug: its own 30-day typical price here (lib/price-history.ts), where a week of prices exists. */
+  typical?: Record<string, number>;
+  /** Per set slug: its dearest cards at TCGplayer's market price (lib/chase-cards.ts), dearest first. */
+  chase?: Record<string, readonly ChaseCard[]>;
 }
 
 /** One product as a single-product guide reads it: the store rows here (marketplace rows dropped) and each market's headline. */
@@ -250,6 +260,35 @@ const REVEAL_SETS: Partial<Record<GuideSlug, [string, string]>> = {
   "phantasmal-flames-chase-cards": ["me2", "me1"],
   "mega-evolution-chase-cards": ["me1", "zsv10pt5"],
 };
+
+/**
+ * The ranked guides' read (ranked.ts): every open booster box, Elite Trainer Box and Pokémon Center ETB of the market (each guide sets
+ * its own kind against the other; ≤ 360 small rows, about 100 to 200), each one's typical price and each set's dearest cards from
+ * the two committed files, and the store rows of the at most dozen boxes the page names a store for.
+ */
+async function rankedData(kind: RankedKind, market: Market, today: string): Promise<Pick<GuideData, "cards" | "typical" | "chase" | "cheapestAt">> {
+  const cards = (await Promise.all([openBoxes(market), ...ETB_TYPES.map((t) => openOfType(market, t, 120))])).flat();
+  const history = readPriceHistory();
+  const typical: Record<string, number> = {};
+  for (const p of history ? cards : []) {
+    const t = typicalPrice(history!, market, p.slug);
+    if (t) typical[p.slug] = t;
+  }
+  const file = readChase();
+  const chase: Record<string, readonly ChaseCard[]> = {};
+  for (const s of SETS) {
+    const top = file ? chaseFor(s.slug, file) : [];
+    if (top.length) chase[s.slug] = top;
+  }
+  const slugs = namedSlugs(rankedPlan(kind, { cards, today, typical, chase }));
+  const pages = await Promise.all(slugs.map((slug) => productPage(slug, market)));
+  const cheapestAt: Record<string, { store: string; cents: number }> = {};
+  slugs.forEach((slug, i) => {
+    const o = cheapestStoreOffer(pages[i]?.offers ?? []);
+    if (o) cheapestAt[slug] = { store: o.storeName, cents: o.priceCents };
+  });
+  return { cards, typical, chase, cheapestAt };
+}
 
 /** Load what a guide's live blocks show, for one region. */
 export async function loadGuideData(slug: GuideSlug, r: RegionInfo, now: Date = new Date()): Promise<GuideData> {
@@ -446,6 +485,10 @@ export async function loadGuideData(slug: GuideSlug, r: RegionInfo, now: Date = 
       const codes = ["me2pt5", "me3", "me4", "me5", "cel30", "me6"];
       return done({ sets: codes, bySet: Object.fromEntries(await calendarProducts(r.market, codes)), openCount: {} });
     }
+    case "best-pokemon-booster-boxes-to-buy":
+      return done(await rankedData("box", r.market, today));
+    case "best-pokemon-elite-trainer-boxes-to-buy":
+      return done(await rankedData("etb", r.market, today));
     case "cheapest-pokemon-booster-box":
     case "pokemon-booster-box-price-australia":
       return done({ cards: await openBoxes(r.market) });

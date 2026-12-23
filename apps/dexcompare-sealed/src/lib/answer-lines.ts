@@ -210,6 +210,34 @@ export function msrpAnswer(r: R, rows: readonly MsrpFact[], checked: Day): Part[
   ];
 }
 
+/** One line of a ranked guide (content/guides/ranked.ts), named by its set: the lowest price here today and whose it is. */
+export interface BestFact {
+  name: string;
+  cents: number;
+  perPack: number;
+  /** Stores that have it in stock. */
+  stores: number;
+  /** The cheapest of them, when we know which; `tcgplayer`: TCGplayer asks less than every store, and `cents` is its price. */
+  store: { name: string; cents: number } | null;
+  tcgplayer: boolean;
+}
+
+/** /<region>/guides/best-pokemon-…-to-buy: the box at the top of today's ranking, where it is cheapest and what a pack comes to, then the two after it. */
+export function bestAnswer(what: string, r: R, top: readonly BestFact[], checked: Day): Part[] {
+  const [a, ...next] = top;
+  if (!a) return [];
+  const where: Part[] = [{ price: money(a.cents, r.market) }, a.tcgplayer ? " on TCGplayer" : a.store ? ` at ${a.store.name}` : ""];
+  if (a.tcgplayer && a.store) where.push(", ", { price: money(a.store.cents, r.market) }, ` at ${a.store.name}`);
+  return [
+    `Best ${what} in ${r.inName}`,
+    ...onDay(checked),
+    `: ${a.name}, `,
+    ...where,
+    ` (${money(a.perPack, r.market)} a pack, ${plural(a.stores, "store")}).`,
+    ...(next.length ? [" Next: ", ...list(next.map((x) => [`${x.name} `, { price: money(x.cents, r.market) }])), "."] : []),
+  ];
+}
+
 /** /<region>/releases: the next set, its day, and the cheapest open pre-orders of what people ask for first. */
 export function nextSetAnswer(r: R, next: { name: string; releaseDate: string } | null, products: readonly AnswerCard[], checked: Day): Part[] {
   if (!next) return [];

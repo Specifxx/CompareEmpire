@@ -34,6 +34,7 @@ import { itemListJsonLd, jsonLd, pageMeta, regionAlternates } from "@/lib/seo";
 import { SET_BY_CODE } from "@/lib/sets";
 import { TYPE_ABOUT } from "@/lib/type-about";
 import { ReturnCard } from "@/components/ReturnCard";
+import { rankedGuideFor } from "@/content/guides";
 
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js, CDN_PAGES), never ISR: an ISR write
 // costs about twenty renders, and the data only changes with a release, which empties the CDN anyway.
@@ -100,6 +101,8 @@ export default async function TypePage({ params }: { params: { region: string; t
   const perPack = typePerPackRows(t.label, open);
   const packs = typePacksFact(t.key);
   const msrp = typeMsrpFact(t.key, r.market);
+  // "Which one should I buy?": the guide that ranks this type here, where there is one (content/guides/ranked.ts).
+  const best = rankedGuideFor(t.key, r.region);
   // The other types; the three case types only from a case page (they are niche, and the row is long enough without them).
   const isCase = (x: { slug: string }) => x.slug.endsWith("-cases");
   const [listedTypes, indexAll] = await Promise.all([typeLabelsInMarket(r.market), typeIndexRows(r.market, t.label)]);
@@ -168,6 +171,15 @@ export default async function TypePage({ params }: { params: { region: string; t
                 (<span data-checked-date="">{dayMonthYear(checked)}</span>)
               </>
             )}
+          </>
+        )}
+        {best && (
+          <>
+            {" "}
+            ·{" "}
+            <Link href={`/${r.region}/guides/${best.slug}`} prefetch={false} className="font-semibold text-ink underline underline-offset-2 hover:text-brand">
+              the best ones to buy, ranked
+            </Link>
           </>
         )}
       </p>

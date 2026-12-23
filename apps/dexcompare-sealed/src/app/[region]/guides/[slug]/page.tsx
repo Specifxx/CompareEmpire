@@ -1,4 +1,4 @@
-import { descriptionIn, titleIn } from "@/lib/regional-copy";
+import { descriptionIn } from "@/lib/regional-copy";
 import { WeeklyDropsBox } from "@/components/WeeklyDropsBox";
 import { weeklyBoxLive } from "@/lib/weekly-box";
 import { ALERT_SITE_KEY } from "@/lib/alert-feed";
@@ -7,24 +7,26 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { Ago } from "@/components/Ago";
+import { AnswerLine } from "@/components/AnswerLine";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { NoPreFooter } from "@/components/Ebay";
 import { Icon } from "@/components/Icon";
 import { loadGuideData } from "@/content/guides/data";
-import { GUIDE_BY_SLUG, guideAuthors, guideFor, guideIndexed, guideMetaTitle, guideRegions, guidesFor } from "@/content/guides";
+import { GUIDE_BY_SLUG, guideAuthors, guideFor, guideIndexed, guideMetaTitle, guidePageTitle, guideRegions, guidesFor } from "@/content/guides";
 import { GuideCard, Toc, TocDisclosure, typeHref } from "@/content/guides/kit";
 import { GUIDE_MODULES } from "@/content/guides/modules";
 import { TOOL_BY_SLUG, toolHref } from "@/content/tools";
 import { timeAgo } from "@/lib/format";
 import { GuideSetBox } from "@/components/GuideSetBox";
-import { listedSlugs, tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
+import { lastCheckedAt, listedSlugs, tcgplayerTiles, type TcgplayerTile } from "@/lib/data";
 import { orderSealed } from "@/lib/sealed-rank";
 import { SETS } from "@/lib/sets";
 import { regionOrNotFound } from "@/lib/regions";
 import { formatRelease } from "@/lib/release";
 import { TYPE_BY_KEY } from "@/lib/sealed-title";
 import { photoOg } from "@/content/guides/photos";
-import { articleJsonLd, jsonLd, ogCardImage, pageMeta, regionAlternates } from "@/lib/seo";
+import { articleJsonLd, itemListJsonLd, jsonLd, ogCardImage, pageMeta, regionAlternates } from "@/lib/seo";
+import { storesInMarket } from "@/lib/stores";
 
 // A guide: evergreen prose from src/content/guides/<slug>.tsx and live blocks rendered from the region's prices at render time. Never
 // at build: a build must not depend on the database.
@@ -32,11 +34,15 @@ import { articleJsonLd, jsonLd, ogCardImage, pageMeta, regionAlternates } from "
 // costs about twenty renders, and the data only changes with a release, which empties the CDN anyway.
 export const dynamic = "force-dynamic";
 
-export function generateMetadata({ params }: { params: { region: string; slug: string } }): Metadata {
+const dayOf = (iso: string): string => iso.slice(0, 10);
+
+export async function generateMetadata({ params }: { params: { region: string; slug: string } }): Promise<Metadata> {
   const r = regionOrNotFound(params.region);
   const g = guideFor(params.slug, r.region);
   if (!g) return {};
-  const title = titleIn(g.title, r);
+  // The month in a ranked guide's title; a failed read leaves the month out.
+  const checked = g.ranked ? ((await lastCheckedAt(r.market).catch(() => null))?.toISOString() ?? null) : null;
+  const title = guidePageTitle(g, r, checked);
   const meta = pageMeta({
     title,
     description: descriptionIn(g.description, r),
@@ -45,12 +51,14 @@ export function generateMetadata({ params }: { params: { region: string; slug: s
     // Indexed in INDEXED_DETAIL_REGIONS only (2026-11-08): elsewhere noindex, its own canonical and no hreflang.
     // A guide's own indexRegions narrow that further (guideIndexed, 2026-12-04).
     alternates: guideIndexed(r.region, g) ? regionAlternates(r.region, `/guides/${g.slug}`, guideRegions(g).filter((x) => guideIndexed(x, g))) : undefined,
-    noindex: !guideIndexed(r.region, g),
+    // A ranked guide is each country's own list, so where it is held back for Google's sake the other engines may still have it
+    // (lib/seo.ts pageMeta, 2026-12-22).
+    noindex: !guideIndexed(r.region, g) && (g.ranked ? "google" : true),
   });
   return {
     ...meta,
     title: guideMetaTitle(title),
-    openGraph: { ...meta.openGraph, type: "article", publishedTime: g.published, modifiedTime: g.updated, images: [photoOg(g.slug, g.title) ?? ogCardImage(g.thumb?.src ?? `/og/guides/${g.slug}`, g.thumb?.alt ?? g.title)] },
+    openGraph: { ...meta.openGraph, type: "article", publishedTime: g.published, modifiedTime: checked ? dayOf(checked) : g.updated, images: [photoOg(g.slug, g.title) ?? ogCardImage(g.thumb?.src ?? `/og/guides/${g.slug}`, g.thumb?.alt ?? g.title)] },
   };
 }
 
@@ -73,8 +81,14 @@ export default async function GuidePage({ params }: { params: { region: string; 
     boxAlso: ["elite trainer box", "etb"],
   });
   const boxLinkable = boxTiles.length ? await listedSlugs(r.market, boxTiles.map((t) => t.slug)).catch(() => new Set<string>()) : new Set<string>();
-  const toc = mod.outline(r, data).sections.map(({ id, title }) => ({ id, title }));
+  const outline = mod.outline(r, data);
+  const toc = outline.sections.map(({ id, title }) => ({ id, title }));
   const path = `/${r.region}/guides/${g.slug}`;
+  // A ranked guide is redone at every read of the prices: its heading says the month of the last one and "Updated" its day, and its
+  // first line is the answer, which already says when we checked (index.ts guidePageTitle, ranked.ts).
+  const heading = g.ranked ? guidePageTitle(g, r, data.checked) : g.title;
+  const updated = g.ranked && data.checked ? dayOf(data.checked) : g.updated;
+  const answer = outline.answer ?? [];
   const more = guidesFor(r.region).filter((x) => x.slug !== g.slug);
   const related = [
     { href: `/${r.region}/deals`, label: "Today’s deals", sub: `Prices in ${r.inName} today`, icon: "tag" as const },
@@ -93,7 +107,8 @@ export default async function GuidePage({ params }: { params: { region: string; 
           <header>
             <div className="eyebrow">{g.kicker}</div>
             <ShareButton title={g.title} path={`/${r.region}/guides/${g.slug}`} kind="guide" deal={`/${r.region}/deals`} className="float-right ml-2" />
-            <h1 className="mt-2 ph-h1">{g.title}</h1>
+            <h1 className="mt-2 ph-h1">{heading}</h1>
+            <AnswerLine parts={answer} stores={storesInMarket(r.market).length} adjective={r.adjective} checked={data.checked ? new Date(data.checked) : null} />
             <p className="ph-meta sm:mt-4">
               <span className="font-medium text-ink">
                 By{" "}
@@ -103,9 +118,9 @@ export default async function GuidePage({ params }: { params: { region: string; 
               </span>
               <span aria-hidden="true">·</span>
               <span>
-                Updated <time dateTime={g.updated}>{formatRelease(g.updated)}</time>
+                Updated <time dateTime={updated}>{formatRelease(updated)}</time>
               </span>
-              {data.checked && (
+              {data.checked && !answer.length && (
                 <>
                   <span aria-hidden="true">·</span>
                   <span>
@@ -187,8 +202,14 @@ export default async function GuidePage({ params }: { params: { region: string; 
       </section>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(articleJsonLd({ title: g.title, description: g.description, path, published: g.published, updated: g.updated, image: photoOg(g.slug, g.title)?.url, authors: guideAuthors(g) })) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(articleJsonLd({ title: heading, description: g.description, path, published: g.published, updated, image: photoOg(g.slug, g.title)?.url, authors: guideAuthors(g) })) }}
       />
+      {outline.ranking && outline.ranking.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLd(itemListJsonLd({ name: heading, path, items: outline.ranking.map((p) => ({ path: `/${r.region}/p/${p.slug}`, name: p.name, image: p.imageUrl })) })) }}
+        />
+      )}
     </div>
   );
 }
