@@ -4,9 +4,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { ALERT_SITE_KEY, buildAlertFeed } from "../src/lib/alert-feed";
-import { inLaunchWindow, launchAlertId, LAUNCH_WINDOW_DAYS } from "../src/lib/launch";
+import { inLaunchWindow, launchAlertId, launchAlertMet, LAUNCH_WINDOW_DAYS } from "../src/lib/launch";
 import { LAUNCH_SITE_KEY } from "../src/components/LaunchAlert";
-import { launchRows } from "../src/components/LaunchBoard";
 import type { PokemonSet } from "../src/lib/sets";
 
 // Launch fortnight (owner, 2026-12-21).
@@ -42,14 +41,10 @@ test("the feed carries launch:<set>:<product> only after release, from the cheap
   assert.equal(feed.items[launchAlertId("me7", "box")], undefined, "a box no store has in stock is absent");
 });
 
-test("launch board: stores in the counts, a marketplace never counted as a store", () => {
-  const now = Date.parse("2027-02-05T12:00:00Z");
-  const seen = new Date(now - 3600_000).toISOString();
-  const o = (store: string, priceCents: number, inStock: boolean, marketplace = false) => ({ store, storeName: store, storeHost: store, title: "", url: "https://x", priceCents, inStock, lastSeen: seen, marketplace });
-  const rows = launchRows(
-    [{ product: { slug: "ff-box", name: "Flowing Fists Booster Box", productType: "Booster Box" } as never, offers: [o("tcgplayer", 13000, true, true), o("a", 15000, true), o("b", 14000, false)] }],
-    () => null,
-    now,
-  );
-  assert.deepEqual(rows, [{ slug: "ff-box", name: "Flowing Fists Booster Box", inStock: 1, soldOut: 1, lowestCents: 13000, msrpCents: null }]);
+// The board itself is the pre-order page's price list: tests/set-price-list.test.ts.
+test("after release the alert is offered only while what it waits for is not already on the board", () => {
+  assert.equal(launchAlertMet(undefined, 4999), false, "no store has it: worth an email");
+  assert.equal(launchAlertMet(6995, 4999), false, "in stock, still over MSRP");
+  assert.equal(launchAlertMet(4999, 4999), true);
+  assert.equal(launchAlertMet(6995, null), true, "no MSRP published here: any store with it in stock is what the alert promises");
 });

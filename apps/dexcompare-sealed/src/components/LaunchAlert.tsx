@@ -24,6 +24,7 @@ export function LaunchAlert({
   regionName,
   msrp,
   released,
+  className = "mt-6 max-w-2xl",
 }: {
   setCode: string;
   setName: string;
@@ -32,6 +33,7 @@ export function LaunchAlert({
   /** TPCi's published MSRP per product here, already formatted, or null (never invented). */
   msrp: Record<"etb" | "box", { cents: number; text: string } | null>;
   released: boolean;
+  className?: string;
 }) {
   const [state, setState] = useState<State>({ status: "idle" });
   const [pick, setPick] = useState<"etb" | "box">("etb");
@@ -72,14 +74,14 @@ export function LaunchAlert({
 
   if (state.status === "done") {
     return (
-      <div role="status" className="mt-6 max-w-2xl rounded-xl border border-line bg-surface p-4">
+      <div role="status" className={`rounded-xl border border-line bg-surface p-4 ${className}`}>
         <strong>{state.confirm ? "Check your inbox to confirm." : "Done. Your alert is on."}</strong>
         <p className="mt-1 text-sm text-muted">{state.confirm ? "One click in the email we just sent, then: " : ""}{promise}</p>
       </div>
     );
   }
   return (
-    <form onSubmit={submit} className="mt-6 max-w-2xl rounded-xl border border-line bg-surface p-4" data-launch-alert={setCode}>
+    <form onSubmit={submit} className={`rounded-xl border border-line bg-surface p-4 ${className}`} data-launch-alert={setCode}>
       <p className="font-semibold">{m ? `Tell me when ${setName} is in stock under MSRP` : `Tell me when ${setName} is in stock`}</p>
       <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label="Which product">
         {CHOICES.map((c) => (
@@ -90,7 +92,7 @@ export function LaunchAlert({
         ))}
       </div>
       <p className="mt-2 text-sm text-muted">{promise}</p>
-      <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+      <div className="mt-2 flex max-w-xl flex-col gap-2 sm:flex-row">
         <input aria-label="Email address" name="email" type="email" required autoComplete="email" placeholder="Your email address" className="min-h-11 flex-1 rounded-lg border border-line bg-transparent px-3 text-sm" />
         <button type="submit" disabled={state.status === "sending"} className="btn btn-primary min-h-11">
           {state.status === "sending" ? "Saving…" : "Notify me"}

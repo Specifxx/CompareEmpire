@@ -5,7 +5,8 @@
 //   Trainer Box or Booster Box in each region. So a pre-order never fires it. In the US, where TPCi publishes an MSRP
 //   (lib/rrp.ts), the alert is a price alert at that MSRP ("in stock at or under MSRP"); elsewhere it is a back-in-stock watch
 //   ("the first one in stock after release") and the form says no MSRP is published there. Never an invented MSRP.
-// - The board (components/LaunchBoard) is the pre-order page's released state for the same window.
+// - The board is the pre-order page's released state for the same window: its price list (components/SetPriceList.tsx) with what is in
+//   stock now, from the last price run.
 import { SET_BY_CODE, type PokemonSet } from "./sets";
 
 export const LAUNCH_WINDOW_DAYS = 45;
@@ -31,4 +32,9 @@ export function launchSignupOpen(setCode: string, now: Date = new Date()): boole
   const s = SET_BY_CODE.get(setCode);
   if (!s) return false;
   return s.releaseDate > now.toISOString().slice(0, 10) || inLaunchWindow(s, now);
+}
+
+/** What the alert waits for is already so: a store here has the product, at or under its MSRP where one is published. Pure. */
+export function launchAlertMet(cheapestStoreCents: number | null | undefined, msrpCents: number | null): boolean {
+  return cheapestStoreCents != null && (msrpCents == null || cheapestStoreCents <= msrpCents);
 }
