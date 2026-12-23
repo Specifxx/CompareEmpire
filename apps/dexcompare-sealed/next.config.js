@@ -61,7 +61,6 @@ const nextConfig = {
       "/og/**": ["./src/app/fonts/*.ttf"],
       "/**/opengraph-image": ["./src/app/fonts/*.ttf"],
       "/og/upc": ["./public/upc/*.jpg"],
-      "/og/preorders/**": ["./public/preorders/**/*.jpg"],
     },
   },
   poweredByHeader: false,
