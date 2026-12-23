@@ -19,8 +19,9 @@ export function pathAfterRegion(pathname: string): string {
 /**
  * The same page in another region. On a region page (`current` set) that is the same path with the first segment swapped;
  * on a page with no region of its own (About, the legal pages, a 404 even under /au/…) it is the region's home.
- * Two pages have no copy to go to, and their URL under another region leads back here (2026-12-22): a store (it sells in one region:
- * that region's store list instead) and a US-only section (that region's home). Page 7 of a list is page 1 of the other region's.
+ * Three pages may have no copy to go to (2026-12-22): a store (it sells in one region: that region's store list instead), a US-only
+ * section (that region's home) and one week's price chart (a week is drawn only where enough prices moved: that region's latest chart).
+ * Page 7 of a list is page 1 of the other region's.
  */
 export function regionSwitchHref(pathname: string, to: Region, current: Region | null): string {
   const first = pathname.split("/").filter(Boolean)[0];
@@ -29,6 +30,7 @@ export function regionSwitchHref(pathname: string, to: Region, current: Region |
   const rest = pathAfterRegion(pathname).replace(/\/page\/\d+$/, "");
   const [section, deeper] = rest.split("/").filter(Boolean);
   if (section === "stores" && deeper) return `/${to}/stores`;
+  if (section === "charts" && deeper) return `/${to}/charts`;
   if (US_ONLY_SECTIONS.includes(section) && to !== "us") return `/${to}`;
   return `/${to}${rest}`;
 }

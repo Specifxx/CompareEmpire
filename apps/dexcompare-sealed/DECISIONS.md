@@ -4063,3 +4063,15 @@ biggest saving first. Its price filter also covered only the 48 cards on the pag
 - The bar reads its cards again whenever the list changes. Its mark was the first product and the length, so a search that kept both left the old cards filtered.
 
 `tests/grid-sort.test.ts`. The server's HTML keeps the same products in the same order.
+
+## 2026-12-23: the short addresses people and assistants guess lead to the page they mean
+
+Read from Vercel's own request log (22 Dec 00:52 to 23 Dec 00:52 UTC). Of 7,730 not-found answers, 5,354 were scripts taking the site for a Shopify shop and nearly all
+the rest robots; dead product and shop addresses fell from about 200 an hour to 1 to 4 with #706. What was left was mostly guesses made for a person: ChatGPT opened
+`/us/preorders` and `/uk/preorders` twice in an hour, Claude `/eu/preorders` and `/eu/booster-boxes`, Meta's search `/uk/elite-trainer-boxes`, and each got a 404.
+`next.config.js` now sends each to our page in one hop: pre-orders to the release dates, `product`/`products` to `/p/`, `set` to `/sets/`, a kind of product without `/type/`
+to its page, `/search` to the product list in the UAE too. A new kind of product in `lib/sealed-title.ts` needs its slug in that rule; `tests/short-addresses.test.ts` fails
+until it has it, and also when a rule catches a page we serve.
+
+The country menu on one week's price chart (`/au/charts/2026-12-20`) led to a 404 in a market where too few prices moved to draw that week: it opens that market's list of
+charts now (`regionSwitchHref`, `tests/shell.test.ts`).

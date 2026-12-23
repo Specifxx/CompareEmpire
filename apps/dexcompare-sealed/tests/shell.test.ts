@@ -257,6 +257,8 @@ test("the phone menu: every group of lib/nav.ts under the region, then the regio
   assert.equal(regionSwitchHref("/us/stores", "uk", "us"), "/uk/stores");
   assert.equal(regionSwitchHref("/us/sealed/page/30", "nz", "us"), "/nz/sealed", "a page number belongs to one region's list");
   assert.equal(regionSwitchHref("/us/missed-the-drawing", "uk", "us"), "/uk", "a US-only section has no copy to go to");
+  assert.equal(regionSwitchHref("/au/charts/2026-12-20", "ae", "au"), "/ae/charts", "a week's chart is drawn only where enough prices moved");
+  assert.equal(regionSwitchHref("/au/charts", "ae", "au"), "/ae/charts");
   assert.equal(regionSwitchHref("/us/sealed/page/30", "us", "us"), "/us/sealed/page/30", "its own region: the page itself");
 });
 
