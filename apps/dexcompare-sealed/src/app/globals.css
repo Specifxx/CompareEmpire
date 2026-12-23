@@ -1380,6 +1380,30 @@ a.hero-pill:hover {
   .gc-read {
     @apply flex items-center gap-1 font-semibold text-muted transition-colors group-hover:text-brand;
   }
+  /* The guides index on a phone: one row a guide, the photo small beside its title. A screen holds five, not two: with sixty guides
+     as full cards the page was 37 phone screens long. */
+  @media (max-width: 639.98px) {
+    .gc-list .gc {
+      @apply flex-row-reverse items-center gap-4;
+    }
+    .gc-list .gc-thumb {
+      @apply w-24 shrink-0;
+    }
+    .gc-list .gc-thumb > * {
+      @apply aspect-square;
+    }
+    .gc-list .gc-thumb .tabular,
+    .gc-list .gc-desc,
+    .gc-list .gc-foot {
+      @apply hidden;
+    }
+    .gc-list .gc-body {
+      @apply justify-center p-0;
+    }
+    .gc-list .gc-title {
+      @apply mt-1;
+    }
+  }
   /* A data table in its own box: it scrolls sideways inside the box on a phone, the page never does. */
   .tbl-wrap {
     @apply overflow-x-auto rounded-2xl border border-line bg-surface;
