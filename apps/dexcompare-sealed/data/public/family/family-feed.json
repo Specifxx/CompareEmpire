@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-22T21:12:19.789Z",
+ "generatedAt": "2026-12-23T01:26:30.423Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -86,6 +86,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "AU",
+   "title": "Mega Brave Japanese Booster Pack (M1L)",
+   "url": "https://dexcompare.io/au/p/mega-brave-m1l-japanese-booster-pack",
+   "cents": 400,
+   "currency": "AUD",
+   "store": "One Stop Poke Shop",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/647498_in_1000x1000.jpg",
+   "refCents": 599,
+   "refLabel": "median store price",
+   "savingPct": 33
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
    "title": "Black Bolt Japanese Booster Pack (SV11B)",
    "url": "https://dexcompare.io/au/p/black-bolt-sv11b-japanese-booster-pack",
    "cents": 1000,
@@ -99,16 +113,16 @@
   {
    "kind": "deal",
    "cluster": "cards",
-   "region": "AU",
-   "title": "League Battle Deck - Mega Lucario ex",
-   "url": "https://dexcompare.io/au/p/league-battle-deck-mega-lucario-ex",
-   "cents": 4000,
-   "currency": "AUD",
-   "store": "Collectors Colosseum",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
-   "refCents": 5995,
+   "region": "NZ",
+   "title": "Delta Reign Elite Trainer Box",
+   "url": "https://dexcompare.io/nz/p/delta-reign-elite-trainer-box",
+   "cents": 12500,
+   "currency": "NZD",
+   "store": "Game Corner",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/712102_in_1000x1000.jpg",
+   "refCents": 19900,
    "refLabel": "median store price",
-   "savingPct": 33
+   "savingPct": 37
   },
   {
    "kind": "deal",
@@ -179,20 +193,6 @@
    "refCents": 27450,
    "refLabel": "median store price",
    "savingPct": 13
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "NZ",
-   "title": "Pitch Black Booster Pack",
-   "url": "https://dexcompare.io/nz/p/pitch-black-booster-pack",
-   "cents": 950,
-   "currency": "NZD",
-   "store": "Card Collective NZ",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692944_in_1000x1000.jpg",
-   "refCents": 1079,
-   "refLabel": "median store price",
-   "savingPct": 12
   },
   {
    "kind": "deal",
@@ -408,20 +408,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "30th Celebration Japanese Booster Pack (M6a)",
-   "url": "https://dexcompare.io/ca/p/30th-celebration-m6a-japanese-booster-pack",
-   "cents": 999,
-   "currency": "CAD",
-   "store": "House of Cards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
-   "refCents": 1722,
-   "refLabel": "median store price",
-   "savingPct": 42
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
    "title": "Mega Evolution Premium Checklane Blister",
    "url": "https://dexcompare.io/ca/p/mega-evolution-premium-checklane-blister",
    "cents": 1100,
@@ -445,6 +431,20 @@
    "refCents": 2200,
    "refLabel": "median store price",
    "savingPct": 41
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "V Battle Deck (Mewtwo V)",
+   "url": "https://dexcompare.io/ca/p/v-battle-deck-mewtwo-v",
+   "cents": 1500,
+   "currency": "CAD",
+   "store": "Enter the Battlefield",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/270710_in_1000x1000.jpg",
+   "refCents": 2500,
+   "refLabel": "median store price",
+   "savingPct": 40
   },
   {
    "kind": "deal",
