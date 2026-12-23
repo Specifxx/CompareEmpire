@@ -87,7 +87,15 @@ const nextConfig = {
       // /search is the address people and browsers guess for site search (design pass 2026-12-16: it 404ed). The query
       // string rides the redirect, and the sealed list reads ?q= (the WebSite SearchAction target), like MTG Compare's rule.
       { source: "/search", destination: "/au/sealed", permanent: true },
-      { source: "/:region(au|us|uk|ca|nz|eu|sg)/search", destination: "/:region/sealed", permanent: true },
+      { source: "/:region(au|us|uk|ca|nz|eu|sg|ae)/search", destination: "/:region/sealed", permanent: true },
+      // The short addresses people and assistants try first, each to the page that has the answer (2026-12-23: ChatGPT and Claude opened
+      // /us/preorders, /uk/preorders, /eu/preorders and /eu/booster-boxes for a shopper and got a 404). tests/short-addresses.test.ts.
+      { source: "/:region(au|us|uk|ca|nz|eu|sg|ae)/:word(preorders|pre-orders|preorder|pre-order)", destination: "/:region/releases", permanent: true },
+      { source: "/:region(au|us|uk|ca|nz|eu|sg|ae)/:word(product|products)/:slug", destination: "/:region/p/:slug", permanent: true },
+      { source: "/:word(product|products)/:slug", destination: "/us/p/:slug", permanent: true },
+      { source: "/:region(au|us|uk|ca|nz|eu|sg|ae)/set/:slug", destination: "/:region/sets/:slug", permanent: true },
+      // A kind of product without its /type/ part.
+      { source: "/:region(au|us|uk|ca|nz|eu|sg|ae)/:type(booster-boxes|elite-trainer-boxes|pokemon-center-elite-trainer-boxes|booster-bundles|collections|tins|build-and-battle-boxes|build-and-battle-stadiums|blisters|sleeved-boosters|booster-packs|decks|booster-box-cases|elite-trainer-box-cases|booster-bundle-cases|japanese-booster-boxes|japanese-booster-packs)", destination: "/:region/type/:type", permanent: true },
       { source: "/sets", destination: "/au/sets", permanent: true },
       { source: "/sets/:set", destination: "/au/sets/:set", permanent: true },
       { source: "/stores", destination: "/au/stores", permanent: true },
