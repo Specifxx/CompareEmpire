@@ -71,8 +71,19 @@ const PICK_TITLE: Record<RankedPick["key"], string> = {
   preorder: "Next set, on pre-order",
 };
 
-/** Why a box is picked: the number or the date that puts it there, in a sentence or two. */
-function why(ctx: Ctx, { key, x }: RankedPick): string {
+/** This far over its own typical price, a pick says so: nobody should pay it without knowing the box has been cheaper. */
+const DEARER_PCT = 10;
+
+/** Why a box is picked, and whether it has been cheaper this month. */
+function why(ctx: Ctx, pick: RankedPick): string {
+  const { key, x } = pick;
+  const typical = ctx.data.typical?.[x.p.slug];
+  const over = key === "preorder" ? null : pctOf(x.cents, typical);
+  return `${reason(ctx, pick)}${typical && over != null && over >= DEARER_PCT ? ` It has been cheaper lately: its 30-day typical price here is ${m(ctx.r, typical)}.` : ""}`;
+}
+
+/** The number or the date that puts a box among the picks, in a sentence or two. */
+function reason(ctx: Ctx, { key, x }: RankedPick): string {
   const { r, data, plan } = ctx;
   const w = WORDS[plan.kind];
   const [first, second] = plan.ranking;

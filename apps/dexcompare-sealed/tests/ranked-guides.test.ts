@@ -2,11 +2,17 @@
 // named, and the title that carries the country and the month of the last read of the prices.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import * as React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { GUIDE_BY_SLUG, guidePageTitle, rankedGuideFor } from "../src/content/guides";
+import { emptyGuideData } from "../src/content/guides/data";
+import { GUIDE_MODULES } from "../src/content/guides/modules";
 import { BOX, bestFacts, cardName, dearest, ETB, FEW_STORES, MIN_STORES, namedSlugs, offTypical, PC_ETB, rankedPlan, rankedRows, sellerOf, type RankedInput } from "../src/content/guides/ranked";
 import type { ProductCardData } from "../src/lib/data";
 import { REGIONS } from "../src/lib/regions";
 import { SET_BY_CODE } from "../src/lib/sets";
+
+(globalThis as unknown as { React: typeof React }).React = React; // the guides' JSX, under tsx's classic runtime
 
 const TODAY = "2026-12-23";
 const card = (setCode: string, productType: string, cents: number | null, stores: number, more: Partial<ProductCardData> = {}): ProductCardData => ({
@@ -154,6 +160,19 @@ test("prices away from typical: 5% or more, furthest under first, furthest over 
     offTypical(plan, input(US_BOXES, { typical })).map((o) => [o.x.set.name, o.pct]),
     [["Delta Reign", -7], ["Phantasmal Flames", -5], ["Paradox Rift", 6], ["Battle Styles", 35]],
   );
+});
+
+test("a pick says when its box has been cheaper lately", () => {
+  // The UK, 23 December 2026: the first Elite Trainer Box costs £69.95 and its typical price over the last 30 days is £59.99.
+  const page = (typical: number) =>
+    renderToStaticMarkup(
+      React.createElement(GUIDE_MODULES["best-pokemon-elite-trainer-boxes-to-buy"].Body, {
+        r: REGIONS.uk,
+        data: { ...emptyGuideData(TODAY, `${TODAY}T01:26:00.000Z`), cards: [card("me6", ETB, 6995, 4), card("sv10", ETB, 7999, 6), card("me4", ETB, 8000, 5)], typical: { "delta-reign-elite-trainer-box": typical } },
+      }),
+    ).replace(/<[^>]+>/g, "");
+  assert.match(page(5999), /out since 6 November 2026\. It has been cheaper lately: its 30-day typical price here is £59\.99\./);
+  assert.doesNotMatch(page(6700), /cheaper lately/, "a few percent over is no news");
 });
 
 test("card names as people say them, each once", () => {

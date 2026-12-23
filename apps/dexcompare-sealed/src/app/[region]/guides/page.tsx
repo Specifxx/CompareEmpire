@@ -93,7 +93,7 @@ export default async function GuidesIndex({ params }: { params: { region: string
         </p>
       </section>
 
-      <ul role="list" className="mt-10 grid gap-x-5 gap-y-9 sm:mt-12 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3">
+      <ul role="list" className="gc-list mt-10 grid gap-x-5 gap-y-5 sm:mt-12 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3">
         {list.map((g) => (
           <li key={g.slug}>
             <GuideCard r={r} guide={g} product={thumbs.get(g.slug)} />
