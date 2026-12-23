@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { demotePlaceholderPrices, demoteSuspectStores, distrustRead, dormantStores, dropHighOutliers, dropLowOutliers, dropUnlistedOptions, isBorrowedPhoto, joinedName, nextPhoto, offerRef, photoOwner, pickName, planMoves, priceOf, rankImages, refuseOtherCurrency, rowsFromReads, sourcesFor, tcgPhotoKeys, type StoreRead } from "../src/lib/importer";
+import { demotePlaceholderPrices, demoteSuspectStores, distrustRead, dormantStores, dropHighOutliers, dropLowOutliers, dropUnlistedOptions, floorReport, isBorrowedPhoto, joinedName, nextPhoto, offerRef, photoOwner, pickName, planMoves, priceOf, rankImages, refuseOtherCurrency, rowsFromReads, sourcesFor, tcgPhotoKeys, type StoreRead, type UnderFloor } from "../src/lib/importer";
 import { readShopifyCollection } from "../src/lib/feeds";
 import { headlineOffer, offerStock, openStoreCount, rankOffers, OFFER_STALE_MS } from "../src/lib/sealed-offers";
 import type { FeedProduct } from "../src/lib/feeds";
@@ -46,6 +46,36 @@ test("price: a damaged-box variant is never the product's price", () => {
   assert.deepEqual(priceOf(etb, 10500, { ...BOOSTER_BOX, type: "etb", groupKey: "sv10|etb" }), { priceCents: 24995, inStock: true });
   etb.variants = [{ priceCents: 21995, available: true, title: "Minor box damage" }, { priceCents: 22995, available: true, title: "Dented" }];
   assert.equal(priceOf(etb, 10500, { ...BOOSTER_BOX, type: "etb", groupKey: "sv10|etb" }), null);
+});
+
+test("the run's log says which prices the type floors kept off the pages, product by product", () => {
+  const blister = "Pokemon TCG: Mega Evolution - Delta Reign Checklane Blister";
+  const shop = (key: string, products: FeedProduct[]): StoreRead => {
+    const ca = { ...store, key, market: "CA" as const };
+    const underFloor: UnderFloor[] = [];
+    return { store: ca, ok: true, error: null, rows: rowsFromReads(ca, [{ handle: "pokemon", ok: true, products }], {}, underFloor), underFloor, products: products.length, rediscovered: false, ms: 0 };
+  };
+  const box = prod("ssp", "Pokemon Surging Sparks Booster Box", [[26995, true]]);
+  const key = (identify(blister) as SealedIdentity).groupKey;
+  const reads = [
+    shop("a", [prod("v", blister, [[599, true]])]),
+    shop("b", [prod("v", blister, [[649, true]])]),
+    // Two prices: the page keeps the one over the floor, and the log still says the cheaper one.
+    shop("c", [prod("v", blister, [[625, true], [899, true]])]),
+    shop("d", [prod("v", blister, [[499, false]]), box]),
+  ];
+  assert.deepEqual(reads.map((r) => r.rows.map((x) => x.priceCents)), [[], [], [899], [26995]]);
+  assert.deepEqual(floorReport(reads), [
+    "priced under their type's floor, so not shown at that price: 4 listings of 1 products, 3 of them in stock",
+    `  ${key}: 4 listings, 3 in stock`,
+    "::group::every listing under its floor",
+    `  ${key} | CA a | 599 | ${blister}`,
+    `  ${key} | CA b | 649 | ${blister}`,
+    `  ${key} | CA c | 625 | ${blister}`,
+    `  ${key} | CA d | 499 sold out | ${blister}`,
+    "::endgroup::",
+  ]);
+  assert.deepEqual(floorReport([shop("e", [box])]), [], "nothing under a floor: nothing to say");
 });
 
 test("a listing that sells the pack and the box is a row on both pages, each opening its own option", () => {

@@ -4300,3 +4300,11 @@ set's name on it, the Mega Lucario Z ex Premium Collection showed the box of ano
 - Not covered: three pages show only a set's logo. Two shops show that today, and the third no longer lists the product.
 - `tests/importer.test.ts`, `tests/tcgplayer.test.ts`. MTG Compare gets the same. Undo: revert this change. No address, title or text on a
   page changed, and no price.
+
+## 2026-12-23: the import's log says which prices the type floors keep off the pages
+
+`floorCents` (`sealed-title.ts`) is one guess per KIND of product, and `priceOf` drops any price under it without a word. On MTG Compare the
+guess had gone wrong unseen: Marvel's scene boxes sell at US$20 under a floor of US$25, so their pages showed US$25 as the lowest price. Here,
+read against TCGplayer's market prices the same day, no product with a page sells under its floor, but single blisters in Canada come close
+(C$6.95 against C$6.85). `floorReport` now prints every such listing (`StoreRead.underFloor`): a line per product with three or more in stock,
+and the listings themselves in a folded group. It changes no price; read it before moving a floor.
