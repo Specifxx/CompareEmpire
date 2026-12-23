@@ -458,3 +458,17 @@ test("sweep matching: a one-pack blister of a Pokémon we do not know is never t
   assert.equal(at("Pokemon Chaos Rising Single Pack Blister Toxell"), "no-product");
   assert.equal(at("Pokemon Chaos Rising Premium Checklane Blister Sealed"), "bare");
 });
+
+test("sweep matching: a premium checklane blister is never the plain one", () => {
+  const plain = planRow("blister", "US", 700, { name: "Pitch Black Checklane Blister", productId: "plain" });
+  const premium = planRow("blister", "US", 1700, { name: "Pitch Black Premium Checklane Blister", productId: "premium" });
+  const at = (rows: (typeof plain)[], t: string) => {
+    const m = matchListing(t, buildSweepIndex(rows, "EBAY_US", sweepVocabulary(rows)));
+    return "product" in m ? m.product.productId : m.miss;
+  };
+  const listing = "Pokemon TCG Pitch Black Premium Checklane Blister New Sealed";
+  assert.equal(at([plain, premium], listing), "premium");
+  assert.equal(at([plain], listing), "no-product");
+  assert.equal(at([plain, premium], "Pokemon TCG Pitch Black Checklane Blister New Sealed"), "plain");
+  assert.equal(at([plain, premium], "Pokemon TCG Pitch Black Single Pack Blister New Sealed"), "plain");
+});
