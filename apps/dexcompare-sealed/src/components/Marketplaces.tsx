@@ -297,14 +297,17 @@ export function SoldOutCallout({
  *     (usMarketplace, labelled US$ and never compared with the region's prices) or, with none, a search.
  * Server-rendered links only: nothing here fetches.
  */
-export function PreorderMarketplaces({ region, productName, productSlug, tcgplayer }: { region: Region; productName: string; productSlug?: string; tcgplayer: TcgplayerMatch | null }) {
+export function PreorderMarketplaces({ region, productName, productSlug, tcgplayer, preorder = true }: { region: Region; productName: string; productSlug?: string; tcgplayer: TcgplayerMatch | null; /** false on the launch board, once the set is out. */ preorder?: boolean }) {
   const amazon = amazonFor(region);
   const r = REGIONS[region];
   const us = r.market === "US";
   const tcg = tcgplayerLink(region, productName, tcgplayer, "preorders-tcgplayer");
   const state = tcgplayer ? offerStock(tcgplayer) : null;
   const price = tcgplayer && state === "open" ? (us ? money(tcgplayer.priceCents, "US") : usd(tcgplayer.priceCents)) : null;
-  const ROW_M = "flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-5";
+  // A phone has one line a marketplace, its button beside its words: with a row of words and a row of button each, the first store of an
+  // opened product was a screen further down (2026-12-23).
+  const ROW_M = "flex items-center justify-between gap-x-4 px-4 py-2.5 sm:px-5 sm:py-3";
+  const WORDS_M = "basis-full text-[13px] leading-5 text-muted first-letter:uppercase sm:basis-auto sm:text-sm";
   return (
     <div data-ad="preorders-ebay" role="group" aria-label={amazon ? `Marketplaces: eBay, TCGplayer and ${amazon.label} (affiliate links, not ranked with the stores)` : "Marketplaces: eBay and TCGplayer (affiliate links, not ranked with the stores)"} className="border-b border-line">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 bg-raised px-4 py-2 sm:px-5">
@@ -313,23 +316,25 @@ export function PreorderMarketplaces({ region, productName, productSlug, tcgplay
       </div>
       <ul className="divide-y divide-line">
         <li className={`${ROW_M} bg-ad`}>
-          <span className="flex min-w-0 items-center gap-2">
+          <span className="flex min-w-0 flex-wrap items-center gap-x-2">
             <EbayMark className="text-lg" />
             <AdPill />
-            <span className="min-w-0 text-sm text-muted">Search on {ebayLabel(region)}, not a price we checked</span>
+            <span className={WORDS_M}>
+              <span className="hidden sm:inline">Search on {ebayLabel(region)}, </span>not a price we checked
+            </span>
           </span>
           <OutboundLink
             href={ebaySearchUrl(ebayQuery(productName, tcgplayer), region, "preorders-ebay")}
             rel={REL_SPONSORED}
             retailer={ebayRetailer(region)}
             placement="preorders-ebay"
-            className="btn-soft ml-auto min-h-11 shrink-0 whitespace-nowrap px-4 sm:min-h-10"
+            className="btn-soft min-h-11 shrink-0 whitespace-nowrap px-4 sm:min-h-10"
           >
             Search eBay <span aria-hidden="true">↗</span>
           </OutboundLink>
         </li>
         <li className={ROW_M}>
-          <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+          <span className="flex min-w-0 flex-wrap items-center gap-x-2 text-sm">
             <b className="font-semibold">TCGplayer</b>
             {price ? (
               <span className="tabular font-display text-base font-bold">{price}</span>
@@ -337,24 +342,33 @@ export function PreorderMarketplaces({ region, productName, productSlug, tcgplay
               <span className="text-muted">{tcgplayer ? (state === "soldout" ? "sold out" : "not checked recently") : "search its sealed listings"}</span>
             )}
             {tcgplayer && state === "open" && (
-              <StockPill state="open" preorder>
-                Pre-order
+              <StockPill state="open" preorder={preorder}>
+                {preorder ? "Pre-order" : "In stock"}
               </StockPill>
             )}
             {!us && <span className="text-[11px] text-muted">US marketplace, prices in US$</span>}
           </span>
-          <OutboundLink href={tcg.href} rel={tcg.rel} retailer={TCGPLAYER_RETAILER} placement="preorders-tcgplayer" className="btn-ghost ml-auto min-h-11 shrink-0 whitespace-nowrap px-4 sm:min-h-10">
-            {tcgplayer ? "View" : "Search"} on TCGplayer <span aria-hidden="true">↗</span>
+          <OutboundLink href={tcg.href} rel={tcg.rel} retailer={TCGPLAYER_RETAILER} placement="preorders-tcgplayer" className="btn-ghost min-h-11 shrink-0 whitespace-nowrap px-4 sm:min-h-10">
+            <span>
+              {tcgplayer ? "View" : "Search"}
+              <span className="sr-only sm:not-sr-only"> on TCGplayer</span>
+            </span>{" "}
+            <span aria-hidden="true">↗</span>
           </OutboundLink>
         </li>
         {amazon && (
           <li className={ROW_M}>
-            <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+            <span className="flex min-w-0 flex-wrap items-center gap-x-2 text-sm">
               <b className="font-semibold">{amazon.label}</b>
-              <span className="text-muted">pre-order availability varies, not a price we checked</span>
+              <span className={WORDS_M}>
+                <span className="hidden sm:inline">{preorder ? "pre-order availability varies" : "stock varies"}, </span>not a price we checked
+              </span>
             </span>
-            <AmazonLink region={region} href={amazonHref(region, productSlug ?? "", productName, "amazon-preorder")!} product={productSlug ?? "unknown"} placement="amazon-preorder" className="btn-soft ml-auto min-h-11 shrink-0 whitespace-nowrap px-4 sm:min-h-10">
-              Check price on {amazon.label} <span aria-hidden="true">↗</span>
+            <AmazonLink region={region} href={amazonHref(region, productSlug ?? "", productName, "amazon-preorder")!} product={productSlug ?? "unknown"} placement="amazon-preorder" className="btn-soft min-h-11 shrink-0 whitespace-nowrap px-4 sm:min-h-10">
+              <span>
+                Check price<span className="sr-only sm:not-sr-only"> on {amazon.label}</span>
+              </span>{" "}
+              <span aria-hidden="true">↗</span>
             </AmazonLink>
           </li>
         )}

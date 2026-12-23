@@ -69,7 +69,8 @@ export function glanceFacts(set: Pick<PokemonSet, "releaseDate">, guide: Preorde
     });
   }
   if (guide.liveDate) out.push({ key: "live", label: "Pokémon TCG Live", iso: guide.liveDate });
-  out.push({ key: "cards", label: "Set size", value: guide.cardCount.replace(/^./, (c) => c.toUpperCase()), note: guide.headliners.length ? `Headlined by ${guide.headliners[0]}` : undefined });
+  // An automatic page's guide (blankGuide) knows no size: no line, never an empty one.
+  if (guide.cardCount) out.push({ key: "cards", label: "Set size", value: guide.cardCount.replace(/^./, (c) => c.toUpperCase()), note: guide.headliners.length ? `Headlined by ${guide.headliners[0]}` : undefined });
   return out;
 }
 
@@ -221,6 +222,21 @@ export function storeOffers<O extends PreorderOffer>(offers: readonly O[], now: 
 export function cheapestStoreOffer<O extends PreorderOffer>(offers: readonly O[], now: number = Date.now()): O | null {
   const first = storeOffers(offers, now)[0];
   return first && offerStock(first, now) === "open" ? first : null;
+}
+
+/**
+ * A product's name in a list whose heading already names its set: "Flowing Fists Elite Trainer Box" is "Elite Trainer Box".
+ * The punctuation between the set's words may differ, as it does between sources ("Flowing Fists - Premium Checklane Blister"). The
+ * name as it is when the set's is not in it, or when nothing else is.
+ */
+export function nameInSet(name: string, setName: string): string {
+  const words = setName.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  if (!words.length) return name;
+  const rest = name
+    .replace(new RegExp(`(?<![\\p{L}\\p{N}])${words.join("[^\\p{L}\\p{N}]+")}(?![\\p{L}\\p{N}])`, "iu"), " ")
+    .replace(/\s+/g, " ")
+    .replace(/^[\s:–—-]+|[\s:–—-]+$/g, "");
+  return rest || name;
 }
 
 /** Per product type, the cheapest open store pre-order on the page (cents): what the FAQ's live answers quote. */
