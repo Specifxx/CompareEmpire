@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { BALL_DATA_URI } from "@/lib/logo-mark";
+import { asJpeg } from "@/lib/og/jpeg";
 import { OG_SIZE } from "@/lib/og-card";
 import { REGION_LIST } from "@/lib/regions";
 
@@ -25,7 +26,7 @@ export function GET() {
   const day = art("day.jpg");
   const night = art("night.jpg");
   const box = { width: 470, borderRadius: 18, boxShadow: "0 24px 48px -12px rgba(24,22,18,0.4)", border: "3px solid #ffffff" };
-  return new ImageResponse(
+  return asJpeg(new ImageResponse(
     (
       <div
         style={{
@@ -80,5 +81,5 @@ export function GET() {
         { name: "Bricolage", data: font("BricolageGrotesque-SemiBold.ttf"), weight: 600, style: "normal" },
       ],
     },
-  );
+  ));
 }

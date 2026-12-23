@@ -4,6 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { decode } from "jpeg-js";
 import React from "react";
 import { msrpCard, msrpPicks, type MsrpPick } from "../src/lib/og/msrp-card";
 import { NEAR_RETAIL_PCT } from "../src/lib/near-retail";
@@ -34,11 +35,11 @@ test("nothing nobody can buy today: no pre-order, no row without a price, none w
   assert.deepEqual(msrpPicks([row("pre", "booster-box", { preorder: true }), row("gone", "etb", { best: null }), row("blank", "booster-pack", { card: { ...card, imageUrl: null } })]), []);
 });
 
-test("it draws a PNG, with one product and with four", async () => {
+test("it draws a JPEG, with one product and with four", async () => {
   for (const n of [1, 4]) {
     const tiles = Array.from({ length: n }, (_, i) => ({ name: `Delta Reign Pokémon Center Elite Trainer Box ${i}`, imageUrl: null, price: "$149.99", msrp: "$161.64" }));
-    const png = Buffer.from(await (await msrpCard({ tiles, total: 13, day: "22 Dec 2026" })).arrayBuffer());
-    assert.equal(png.subarray(1, 4).toString(), "PNG");
+    const got = decode(Buffer.from(await (await msrpCard({ tiles, total: 13, day: "22 Dec 2026" })).arrayBuffer()), { useTArray: true });
+    assert.deepEqual([got.width, got.height], [1200, 630]);
   }
 });
 

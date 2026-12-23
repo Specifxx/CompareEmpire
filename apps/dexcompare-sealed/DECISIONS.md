@@ -4241,3 +4241,23 @@ Reddit posts (weekly from 28 December) and notifications lead to these two pages
 - **`/<region>/price-moves`:** the week's falls first (what a shopper can act on, and where the weekly price-drop posts lead, `#down`), then the
   rises, then how a move is counted. A week with only rises opens with those. MTG Compare's page is the same.
 - Titles, headings and addresses are unchanged. `tests/near-retail.test.ts`, `tests/stock.test.ts`.
+
+## 2026-12-23: Link pictures with a photo are JPEGs, light enough for WhatsApp
+
+WhatsApp asks for link pictures "under 600KB in size" and says a link may otherwise be "not previewed"
+(https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews/). On 23 December 9 of 50 products' pictures were
+heavier (676 KB the heaviest); the giveaway's was 533 KB and the UPC page's 475.
+
+- **Why they were heavy:** `next/og` writes PNG and nothing else, and a photo makes a heavy PNG. Asking the photo server for a smaller photo
+  does not help (measured): the weight is in the drawing.
+- **Now** every drawing with a photo goes out as a JPEG of quality 88 (`lib/og/jpeg.ts`, the same file as Rift Compare's; `jpeg-js` is all
+  JavaScript, so there is no binary for the build to pack): products, the giveaway, Hot 100, MSRP, the UPC page and the pre-order pages.
+  Twenty-six of them, the nine heaviest among them, drawn on GitHub's runner with the real photos and looked at one by one, weigh 101 to
+  225 KB. Pictures of words only (the home pages, the deals, a product whose photo is missing) stay PNG, about 135 KB at most.
+- **A photo that cannot be drawn** no longer costs the link its picture: the product's card without a photo goes out for a minute, as it does
+  when the photo server does not answer. The giveaway's the same.
+- **A pre-order page's picture says "store prices" once the set is out.** Delta Reign's still said "pre-order prices" seven weeks after its
+  release.
+- **The prices-by-country guide's link shows a real booster box.** It was the one guide left with a cover of words only (owner, 18 December:
+  a real product photo on every guide); `tests/guide-photos.test.ts` now covers it.
+- `tests/og-jpeg.test.ts`. Undo: revert this change. No address, title or text on a page changed.

@@ -22,22 +22,25 @@ test("every art file the card names is committed", () => {
   }
 });
 
-test("each pre-order set draws a PNG with a day of CDN cache; an unknown set is a 404", async () => {
+test("each pre-order set draws a JPEG with a day of CDN cache; an unknown set is a 404", async () => {
   for (const g of PREORDER_GUIDES) {
     const slug = SET_BY_CODE.get(g.setCode)!.slug;
-    const res = GET(new Request(`https://x${preorderOgPath(slug)}`), { params: { set: slug } });
+    const res = await GET(new Request(`https://x${preorderOgPath(slug)}`), { params: { set: slug } });
     assert.equal(res.status, 200, slug);
-    assert.equal(res.headers.get("content-type"), "image/png");
+    assert.equal(res.headers.get("content-type"), "image/jpeg");
     assert.match(res.headers.get("vercel-cdn-cache-control") ?? "", /s-maxage=86400/);
-    const png = Buffer.from(await res.arrayBuffer());
-    assert.equal(png.subarray(1, 4).toString(), "PNG");
+    assert.equal(Buffer.from(await res.arrayBuffer()).readUInt16BE(0), 0xffd8, "a JPEG");
   }
-  assert.equal(GET(new Request("https://x/og/preorders/nope"), { params: { set: "nope" } }).status, 404);
+  assert.equal((await GET(new Request("https://x/og/preorders/nope"), { params: { set: "nope" } })).status, 404);
 });
 
 test("the card is not prerendered, reads no data or network, and shows no price", () => {
   assert.doesNotMatch(ROUTE, /generateStaticParams|export const revalidate|@\/lib\/(data|db)|fetch\(|money\(|priceCents/);
   assert.match(ROUTE, /export const dynamic = "force-dynamic"/);
+});
+
+test("a set that is out no longer says pre-order (Delta Reign still did seven weeks after its release)", () => {
+  assert.match(ROUTE, /isPreorderSet\(set\.code\) \? "pre-order prices" : "store prices"/);
 });
 
 test("the pre-order page's og:image is the card", () => {

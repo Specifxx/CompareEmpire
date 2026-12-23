@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { GUIDES } from "../src/content/guides";
+import { COUNTRY_GUIDE } from "../src/content/guides/country-prices";
 import { GUIDE_PHOTOS, guidePhotoUrls, photoOg } from "../src/content/guides/photos";
 
 const products = JSON.parse(readFileSync(new URL("../data/public/products.json", import.meta.url), "utf8")) as { imageUrl: string | null }[];
@@ -9,8 +10,9 @@ const products = JSON.parse(readFileSync(new URL("../data/public/products.json",
 // Owner, 2026-12-18: "make sure all the guides we output have an image thumbnail of an actual product or card or item ... a
 // requirement for any guide or blog we write in the future". A new guide without real product photos fails here.
 test("guide photos: EVERY guide has one to three real product photos we list, and its link preview is one", () => {
-  const slugs = new Set<string>(GUIDES.map((g) => g.slug));
-  for (const g of GUIDES) {
+  const guides = [...GUIDES, COUNTRY_GUIDE];
+  const slugs = new Set<string>(guides.map((g) => g.slug));
+  for (const g of guides) {
     const ids = GUIDE_PHOTOS[g.slug] ?? [];
     assert.ok(ids.length >= 1 && ids.length <= 3, `${g.slug}: add one to three TCGplayer product ids to src/content/guides/photos.ts`);
     for (const id of ids) assert.ok(products.some((p) => p.imageUrl?.includes(`/product/${id}_`)), `${g.slug}: product ${id} is one we list`);

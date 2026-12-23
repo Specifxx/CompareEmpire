@@ -6,6 +6,7 @@ import { countryFaqs, COUNTRY_GUIDE, BOX, marketLines, setByCode } from "@/conte
 import { countryOutline, CountryBody } from "@/content/guides/country-prices-body";
 import { loadCountryData } from "@/content/guides/country-prices-data";
 import { Toc, TocDisclosure } from "@/content/guides/kit";
+import { photoOg } from "@/content/guides/photos";
 import { timeAgo } from "@/lib/format";
 import { hubTitle, titleText } from "@/lib/hub-copy";
 import { formatRelease } from "@/lib/release";
@@ -34,7 +35,7 @@ export function generateMetadata({ params }: Params): Metadata {
       type: "article",
       publishedTime: COUNTRY_GUIDE.published,
       modifiedTime: COUNTRY_GUIDE.updated,
-      images: [ogCardImage(`/og/guides/${COUNTRY_GUIDE.slug}`, COUNTRY_GUIDE.title)],
+      images: [photoOg(COUNTRY_GUIDE.slug, COUNTRY_GUIDE.title) ?? ogCardImage(`/og/guides/${COUNTRY_GUIDE.slug}`, COUNTRY_GUIDE.title)],
     },
   };
 }
@@ -46,7 +47,7 @@ export default async function CrossMarketGuide({ params }: Params) {
   const lead = data.sets[0] ? setByCode(data.sets[0]) : null;
   const faqs = countryFaqs(lead ? { set: lead, lines: marketLines(data.cards, lead.code, BOX) } : null, data.today);
   const ld = [
-    articleJsonLd({ title: COUNTRY_GUIDE.title, description: COUNTRY_GUIDE.description, path: COUNTRY_GUIDE.path, published: COUNTRY_GUIDE.published, updated: COUNTRY_GUIDE.updated }),
+    articleJsonLd({ title: COUNTRY_GUIDE.title, description: COUNTRY_GUIDE.description, path: COUNTRY_GUIDE.path, published: COUNTRY_GUIDE.published, updated: COUNTRY_GUIDE.updated, image: photoOg(COUNTRY_GUIDE.slug, COUNTRY_GUIDE.title)?.url }),
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
