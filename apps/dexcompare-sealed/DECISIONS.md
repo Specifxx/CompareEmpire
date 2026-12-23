@@ -4280,3 +4280,23 @@ come by themselves since 2 November (`blankGuide`), so every set after it would 
 - Delta Reign's four committed files are gone. Nothing else used them, and the same four products' photos take their place.
 - Both sets' pictures drawn with the real photos and looked at: 217 and 213 KB. `tests/preorder-og.test.ts`. MTG Compare gets the same.
   Undo: revert this change. No address, title or text on a page changed.
+
+## 2026-12-23: A page's shop photo follows its shop, and a refused price leaves TCGplayer's photo
+
+A page keeps the first photo it gets until TCGplayer has one. Shops open a pre-order with a stand-in, and put the real picture up when the
+maker shows the product: the page never noticed. On 23 December the 215 products that show a shop's photo were gone through: seven of
+Flowing Fists (its booster pack, sleeved pack, both blisters and three cases, all on pre-order) showed a blank white pack or box with the
+set's name on it, the Mega Lucario Z ex Premium Collection showed the box of another Mega Lucario, and four photos no longer loaded.
+
+- **When the shop whose photo it is shows another one of this product now, and no shop shows the old one, the page takes the new one**
+  (`nextPhoto`, `photoOwner` in `lib/importer.ts`; full runs only). On the day's data 22 of the 215 change. Each was looked at
+  beside the photo it replaces: the seven stand-ins become the real product, the Mega Lucario its own box, and none got worse. The largest
+  photo of any shop, looked at the same way, would have put one shop's banner and a tin of another kind on pages that were right.
+- **A shop that stops listing a product leaves its photo**, which is fine while it loads. Those (15 a run) are asked for with a HEAD, and only
+  one the server says is gone makes way for the best on offer.
+- **A TCGplayer ask that is refused as a placeholder keeps its photo** (`dropPlaceholderAsks`): the price is refused, not the product. The
+  booster pack and the sleeved pack get TCGplayer's own photo. With it goes the product's number, by which TCG Prices reads our shop prices:
+  its page of that pack showed TCGplayer alone, at US$14.70, while 18 shops had it in stock here.
+- Not covered: three pages show only a set's logo. Two shops show that today, and the third no longer lists the product.
+- `tests/importer.test.ts`, `tests/tcgplayer.test.ts`. MTG Compare gets the same. Undo: revert this change. No address, title or text on a
+  page changed, and no price.
