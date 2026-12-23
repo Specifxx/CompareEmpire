@@ -4226,3 +4226,18 @@ replaced them hid its prices on a phone.
 - An automatic page's release card had a "Set size" with nothing under it: the line shows only when the size is known.
 - No "pre-order at <store>" button on a row: the owner had such buttons taken out of the quick views, and an opened row has every store's.
 - `tests/set-price-list.test.ts`. MTG Compare's page is the same. Undo: revert this change; no address, title or structured data changed.
+
+## 2026-12-23: "In stock at MSRP" and "Price moves" open with their products
+
+Reddit posts (weekly from 28 December) and notifications lead to these two pages, mostly on phones, and both opened with text about themselves.
+
+- **`/us/in-stock-at-msrp`:** the first product is on the first phone screen, not a screen below it. On top stay the answer line and one line
+  with the count; the groups are one row that scrolls sideways on a phone; what "near retail" means is in the section about MSRP.
+- **A store's whole name fits its button on a phone** ("Buy at Black Vault Gaming", not "Buy at Black Va…"): the link beside it is only
+  "Compare" there, "Compare 120 stores" for a screen reader and on a computer.
+- **The notification button follows the first group.** It draws itself once the page has loaded, so above the list it moved every price down
+  under a reader's thumb. Its opt-ins are read on 4 January: count from this release on apart.
+- The lists said "Closest to MSRP first" while the furthest under it came first: now "Cheapest against MSRP first".
+- **`/<region>/price-moves`:** the week's falls first (what a shopper can act on, and where the weekly price-drop posts lead, `#down`), then the
+  rises, then how a move is counted. A week with only rises opens with those. MTG Compare's page is the same.
+- Titles, headings and addresses are unchanged. `tests/near-retail.test.ts`, `tests/stock.test.ts`.
