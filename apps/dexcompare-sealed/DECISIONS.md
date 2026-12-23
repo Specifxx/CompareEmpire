@@ -4164,3 +4164,18 @@ UK, Canada, Europe; Australia has its own, New Zealand and Singapore have too fe
 - **Read about 21 January 2027:** each page against our best "cheapest box" guide over 28 days (figures in the data loop log). Under it,
   no more of them. Undo: take the two entries out of `index.ts`, `modules.ts` and `photos.ts`, and redirect the addresses to
   `cheapest-pokemon-booster-box` and `whats-in-a-pokemon-elite-trainer-box`.
+
+## 2026-12-23: a guide ends soon after its last word: six near guides, the rest as a folded list
+
+Every guide page ended with "More guides", which drew all the others as picture cards: 60 of them, one under the other on a phone. The
+"Cheapest Pokémon Booster Box" page was 38,900 px long and its own text stopped at 9,800: over 30 phone screens of cards before the footer,
+and 646 KB of HTML. Nobody had chosen that; the list grew with every guide.
+
+- **Six guides near to this one** (`nearGuides`, `src/content/guides/index.ts`), as the home page's tiles: a swipe row on phones, three
+  across on a computer. A shared set counts twice as much as a shared kind of product; two guides about no set in particular go together;
+  the newest first where nothing else decides.
+- **`dated: true`** on a guide about one moment (Black Friday, Christmas, a piece of news): it is never offered as the next thing to read.
+  It stays in the list below and in the guides index.
+- **Every other guide is a line in a folded list** ("Every other guide", one tap). The links are all still in the page, so a search engine
+  or an assistant finds each guide from every other as before (`tests/more-guides.test.ts` counts them).
+- The same page is now 13,000 px long on a phone and 423 KB. Undo: draw `guidesFor(r.region)` as `GuideCard`s again in the guide page.

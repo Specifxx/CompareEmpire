@@ -114,6 +114,8 @@ export interface Guide {
   indexRegions?: readonly Region[];
   /** What the guide is about: the types (TypeKey) and sets (sets.ts slugs) its Related block links to. */
   topic: { types?: readonly TypeKey[]; sets?: readonly string[] };
+  /** About one moment (a sale, a holiday, a piece of news): not offered as the next thing to read (nearGuides). */
+  dated?: true;
   /** The guide's one eBay strip: the feed it asks for (type:<type slug> cascades to sealed) and its heading. */
   ebay: { context: "sealed" | `type:${string}`; heading: string };
   /** The tools it pairs with (src/content/tools slugs): the Related block links them. */
@@ -302,6 +304,7 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "pokemon-black-friday-2026",
+    dated: true,
     title: "Pokémon TCG Black Friday 2026: the prices to beat",
     description: "Pokémon TCG Black Friday and Cyber Monday 2026: the newest sets’ booster boxes, ETBs and bundles at the cheapest store today, and five checks before you pay.",
     kicker: "Black Friday",
@@ -756,6 +759,7 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "pokemon-tcg-gift-guide-australia",
+    dated: true,
     title: "Pokémon TCG gift guide for Australia, by budget",
     description: "Pokémon TCG gifts in stock at Australian stores today, by budget: blisters and tins under A$50, bundles, ETBs, boxes, and what each one holds.",
     kicker: "Gift guide",
@@ -768,6 +772,7 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "pokemon-tcg-christmas-gift-guide",
+    dated: true,
     title: "Pokémon TCG Christmas gift guide, by budget",
     description: "Pokémon TCG Christmas gifts in stock at stores today, by budget: blisters and tins, bundles, ETBs, boxes, and what each one holds.",
     kicker: "Gift guide",
@@ -780,6 +785,7 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "pokemon-tcg-stocking-stuffers",
+    dated: true,
     title: "Pokémon TCG stocking stuffers: cheap gifts in stock now",
     description: "Small Pokémon TCG gifts in stock today: booster packs, blisters and tins, in two budgets, with what to check before you order for Christmas.",
     kicker: "Gift guide",
@@ -977,6 +983,7 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "jensen-huang-nvidia-pokemon-card-prices",
+    dated: true,
     // Out of Google, live and linked (2026-12-11, ahead of the December core update): a tech-news story off the site's topic.
     indexRegions: [],
     title: "Jensen Huang left NVIDIA. What happens to Pokémon card prices?",
@@ -1031,6 +1038,24 @@ export function latestGuides(region: Region, n = Infinity): Guide[] {
   const list = guidesFor(region);
   const at = new Map(list.map((g, i) => [g.slug, i]));
   return [...list].sort((a, b) => b.published.localeCompare(a.published) || at.get(b.slug)! - at.get(a.slug)!).slice(0, n);
+}
+
+const overlap = (a: readonly string[] = [], b: readonly string[] = []): number => {
+  const both = a.filter((x) => b.includes(x)).length;
+  return both ? both / new Set([...a, ...b]).size : 0;
+};
+
+/** The guides nearest to this one in a region: about the same sets first (one about no set in particular goes with the others like it),
+ *  then about the same kinds of product, then the newest. */
+export function nearGuides(guide: Guide, region: Region, n = 6): Guide[] {
+  const { sets = [], types } = guide.topic;
+  const near = ({ topic }: Guide) => (sets.length || topic.sets?.length ? 2 * overlap(sets, topic.sets) : 0.5) + overlap(types, topic.types);
+  return latestGuides(region)
+    .filter((g) => g.slug !== guide.slug && !g.dated)
+    .map((g, i) => ({ g, i, at: near(g) }))
+    .sort((a, b) => b.at - a.at || a.i - b.i)
+    .slice(0, n)
+    .map((x) => x.g);
 }
 
 /** The guide at /<region>/guides/<slug>, or null: an unknown slug, or a guide not offered in that region. */
