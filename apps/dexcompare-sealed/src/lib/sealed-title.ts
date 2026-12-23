@@ -738,6 +738,9 @@ const YEARLY =
 
 const MONTH_DAY = new RegExp(`\\b${MONTH}\\.?\\s*\\d{1,2}(?:st|nd|rd|th)\\b`, "g");
 
+/** Does a one-pack blister's title say it is the premium one: by the word, or by its two or three promo cards? */
+export const saysPremiumBlister = (title: string): boolean => /\bpremium\b|\b(?:[23]|two|three)\s+promos?\b/i.test(title);
+
 function signatureTokens(title: string, set: PokemonSet | null, type: TypeKey): string[] {
   const yearly = YEARLY.test(normalizeTitle(title).toLowerCase());
   // "*Limit Two per Client*", "*See Pictures for Condition*": a store's note in stars.
@@ -792,7 +795,7 @@ function signatureTokens(title: string, set: PokemonSet | null, type: TypeKey): 
     // three-pack blister.)
     if (
       !/check\s*-?\s*lane/.test(t) &&
-      !SAYS_THREE_PACKS.test(t) &&
+      !/\b(?:3|three)\s*-?\s*(?:x\s*)?(?:boosters?|packs?)\b/i.test(title) &&
       (/\bsingle\b|\b(?:one|1)\s*-?\s*(?:booster\s*)?(?:pack\s*)?blister|\b(?:1|one)\s*-?\s*booster\b/.test(t) || (/\b(?:1|one)\s*(?:random\s*)?pack\b/.test(t) && !/\b[23]\s*-?\s*(?:x\s*)?(?:booster\s*)?packs?\b/.test(t)))
     ) {
       markers.push("1pack");
@@ -859,7 +862,7 @@ function signatureTokens(title: string, set: PokemonSet | null, type: TypeKey): 
   if (type === "blister") {
     if (markers.includes("1pack")) markers[markers.indexOf("1pack")] = "checklane";
     const names = [...words].some((w) => !DESCRIPTORS.has(w) && !BLISTER_CARD.has(w));
-    if (!names && /\bpremium\b|\b(?:[23]|two)\s+promos?\b/.test(t) && (words.has("checklane") || markers.includes("checklane")) && !markers.includes("2pack")) markers.push("premium");
+    if (!names && saysPremiumBlister(title) && (words.has("checklane") || markers.includes("checklane")) && !markers.includes("2pack")) markers.push("premium");
   }
   return [...new Set([...words, ...markers])].sort();
 }

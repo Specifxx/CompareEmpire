@@ -299,6 +299,8 @@ test("a premium checklane blister that names no Pokémon is not the plain one", 
   assert.equal(key("Chaos Rising Single Pack Blister with Metallic Coin"), key("Chaos Rising Checklane Blister with Metallic Coin"));
   // Its promo cards say it too.
   assert.equal(key("Pokemon Chaos Rising 1 Pack Blister 3 Promos Coin"), "blister|me4|checklane-premium");
+  assert.equal(key("Pokemon Pitch Black Single Pack Blister with Three Promo Cards"), "blister|me5|checklane-premium");
+  assert.ok(key("Pokemon Pitch Black Single Pack Blister Three Styles").startsWith("blister|me5|checklane"));
   // One that names its Pokémon needs no mark: no Pokémon is on both kinds.
   assert.equal(key("Pokemon TCG: Flowing Fists - Premium Checklane Blister - Bastiodon"), key("Flowing Fists Checklane Blister - Bastiodon"));
   // One blister of three packs.

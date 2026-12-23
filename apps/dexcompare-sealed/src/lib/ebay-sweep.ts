@@ -29,7 +29,7 @@ import { baseItem, EBAY_NOISE, groupParts, lowestPriceFirst, relevantToProduct, 
 import { notNewCondition, refusedForType, refusedListing } from "./ebay-rules";
 import type { PlanRow, StoredItem } from "./ebay-store";
 import { HOT_SET_QUERY, HOT_SETS } from "./popular";
-import { identifyAny, isIdentity, normalizeTitle, PRODUCT_TYPES, TYPE_BY_KEY, TYPE_BY_LABEL, type TypeKey } from "./sealed-title";
+import { identifyAny, isIdentity, normalizeTitle, PRODUCT_TYPES, TYPE_BY_KEY, TYPE_BY_LABEL, saysPremiumBlister, type TypeKey } from "./sealed-title";
 import { MARKETPLACE_OF_REGION } from "./ebay-context";
 import type { Region } from "./regions";
 import { SETS } from "./sets";
@@ -351,9 +351,9 @@ export function matchListing(title: string, index: SweepIndex): { product: Sweep
   let bestScore = -1;
   let tie = false;
   // "Single Pack Blister Toxell": the classifier reads a one-pack blister that names a Pokémon as the checklane one (sealed-title.ts). A name
-  // it does not know is still never the set's bare "Checklane Blister", and a premium one is never the plain one, also when we list no premium.
+  // it does not know is still never the set's bare "Checklane Blister", and one that says premium never is either, whatever else it says.
   const onePack = id.type === "blister" && have.has("checklane") && !/check\s*-?\s*lane/i.test(title);
-  const premium = id.type === "blister" && have.has("premium");
+  const notBare = onePack || (id.type === "blister" && saysPremiumBlister(title));
   for (const p of index.byType.get(id.type) ?? []) {
     const words = wordsAgainst(title, parts.tokens, p.groupKey);
     // A listing that names a set is only that set's product. One that names none may take a product that has a set only when no other
@@ -362,8 +362,7 @@ export function matchListing(title: string, index: SweepIndex): { product: Sweep
     let score = -1;
     for (const sig of p.sigs) {
       if (!sig.every((w) => words.has(w))) continue;
-      if (onePack && sig.every((w) => w === "checklane")) continue;
-      if (premium && !sig.includes("premium")) continue;
+      if (notBare && sig.every((w) => w === "checklane")) continue;
       if (parts.set === "-" && p.set !== "-" && (index.sigSets.get(sigKey(id.type, sig))?.size ?? 1) > 1) continue;
       const own = new Set(sig);
       // Every other word of the listing must name nothing: a word that identifies another product of this type makes it that product.

@@ -4321,5 +4321,8 @@ a plain one.
 - **"Single Pack Blister" with no Pokémon is `checklane`** now that the premium ones have left: seven sets had two pages for one product, at the same price.
 - "Three-Booster Blister (Single Pack)" is one blister of three packs, not a one-pack blister.
 - eBay: a listing that says premium never lands on the plain page, also when we list no premium one (`matchListing`).
+- **An emptied page no longer takes a key fewer than a third of its listings went to** (`planMoves`): Twilight Masquerade's one-pack page would have become
+  the premium one for one listing in six. It ends, and its address redirects to the checklane page.
+- Three Amazon links found while both kinds shared a page (Phantasmal Flames AU and CA, Obsidian Flames CA) are cleared, so the next import searches again.
 - Checked on 77,991 shop and eBay titles, old code against new: 243 change, all read. The cheapest prices of every blister page were compared too.
 - `tests/sealed-title.test.ts`, `tests/ebay-sweep.test.ts`. No address is lost: joined pages 301, a renamed page keeps its own. Undo: revert this change.

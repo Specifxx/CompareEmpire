@@ -12,7 +12,7 @@
 //   • no derived statistics: nothing here computes an average, median or "% below" of eBay prices.
 import { epnTagUrl, EBAY_CAMPAIGN_ID, isItemListingUrl } from "./affiliate";
 import { cleanImageUrl, cleanPrice, cleanText, cleanTitle, feedReference, localSeller, MARKETPLACES, type FeedItem, type FeedKind, type MarketplaceId } from "./ebay-context";
-import { detectSet, floorCents, fromRoughUsdCents, identifyAny, isIdentity, SPECIAL_AND_PREMIUM, TYPE_BY_KEY, type TypeKey } from "./sealed-title";
+import { detectSet, floorCents, fromRoughUsdCents, identifyAny, isIdentity, SPECIAL_AND_PREMIUM, TYPE_BY_KEY, saysPremiumBlister, type TypeKey } from "./sealed-title";
 import { notNewCondition, refusedForType, refusedListing } from "./ebay-rules";
 export { notNewCondition, refusedForType, refusedListing } from "./ebay-rules";
 import type { Region } from "./regions";
@@ -319,6 +319,8 @@ export function relevantToProduct(title: string, p: ItemTarget): boolean {
   const a = groupParts(id.groupKey);
   const b = groupParts(p.groupKey);
   if (!a || !b || a.type !== b.type || a.set !== b.set) return false;
+  // A premium checklane blister is never the set's plain one, whatever other word kept the two keys apart ("... Mint", "... Set A").
+  if (p.type === "blister" && saysPremiumBlister(title) && b.tokens.every((w) => w === "checklane")) return false;
   const have = wordsAgainst(title, a.tokens, p.groupKey);
   if (!b.tokens.every((t) => have.has(t))) return false;
   const want = new Set(b.tokens);

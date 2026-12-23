@@ -445,6 +445,19 @@ test("moves: a product whose listings all leave, split several ways, follows the
     ),
     [{ id: "P", from: "blister|-|espathra", to: "blister|-|2pack-espathra" }],
   );
+  // Not to a key one listing in six went to: that is another product, and the page ends instead.
+  assert.deepEqual(
+    planMoves(
+      [
+        { id: "P", groupKey: "blister|sv6|1pack", nameKey: "blister|sv6|checklane" },
+        { id: "T", groupKey: "blister|sv6|checklane" },
+      ],
+      stored({ P: ["1", "2", "3", "4", "5", "6"], T: ["t1", "t2", "t3", "t4", "t5", "t6", "t7"] }),
+      sells([...["1", "2", "3", "4", "5", "t1", "t2", "t3", "t4", "t5", "t6", "t7"].map((r): [string, string] => [r, "blister|sv6|checklane"]), ["6", "blister|sv6|checklane-premium"]]),
+      READ,
+    ),
+    [],
+  );
   // Also when a listing vanished from a store that was read: it goes with the rest.
   assert.deepEqual(planMoves(existing, stored({ P: ["a", "b", "c", "d", "gone"] }), now, READ), [{ id: "P", from: "fpic", to: "fpic-series3" }]);
   // Not when a listing stays, or when a store that lists it wasn't read this run (it isn't dying).

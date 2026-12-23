@@ -1057,7 +1057,10 @@ export function planMoves(
     if (!v || !ranked.length) continue;
     let to: string[];
     if (!kept.has(p.id) && !v.has(from)) {
-      to = ranked.map(([k]) => k);
+      // A key only a few of its listings went to is not this product: Twilight Masquerade's one-pack page, whose checklane key a bigger page
+      // holds, would have become the premium blister for one listing in six. It ends, and its address redirects.
+      const cast = [...v.values()].reduce((a, b) => a + b, 0);
+      to = ranked.filter(([k, n], i) => i === 0 || k === p.nameKey || n * 3 >= cast).map(([k]) => k);
       if (p.nameKey && v.has(p.nameKey) && p.nameKey !== from) to = [p.nameKey, ...to.filter((k) => k !== p.nameKey)];
     } else if (ranked[0][1] * 2 > size(p.id)) to = [ranked[0][0]];
     else continue;
