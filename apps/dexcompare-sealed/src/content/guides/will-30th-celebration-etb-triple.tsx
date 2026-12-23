@@ -334,11 +334,10 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   return {
     intro: (
       <Lede>
-        Collectors keep asking whether the 30th Celebration Elite Trainer Box will be worth three times as much in two years. We lined up every Scarlet & Violet and Mega
-        Evolution ETB in our own price records ({COHORT.length} of them), put each one’s price today against its age, and asked where the 30th Celebration sits on that
-        curve. <strong>Our estimate: about {dollars(ESTIMATE.base)} by December 2028</strong>, in a range of {dollars(ESTIMATE.low)} to {dollars(ESTIMATE.high)}. That is
-        roughly {x(ESTIMATE.base)} its $49.99 shelf price, but only about {toBase}% above the {usd(CEL30.cents)} it costs today. Tripling the shelf price is possible; on
-        the record so far, it takes most sets closer to three years.
+        <strong>Our estimate: about {dollars(ESTIMATE.base)} by December 2028</strong> ({dollars(ESTIMATE.low)} to {dollars(ESTIMATE.high)}). That is {x(ESTIMATE.base)} its $49.99
+        shelf price, not 3×, and {toBase}% above its {usd(CEL30.cents)} on {AS_OF}. We lined up every Scarlet & Violet and Mega
+        Evolution ETB in our own price records ({COHORT.length} of them), put each one’s price that day against its age, and asked where the 30th Celebration sits on that curve.
+        Tripling the shelf price is possible; on the record so far, it takes most sets closer to three years.
       </Lede>
     ),
     sections: [

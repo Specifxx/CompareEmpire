@@ -28,6 +28,7 @@ import {
   MsrpNote,
   NextLinks,
   Note,
+  OnDay,
   PACK_SOURCE,
   perPackOf,
   PriceTable,
@@ -590,8 +591,8 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
       <Lede>
         {cheapest ? (
           <>
-            Today in {r.inName}, the cheapest pack in a {SERIES} booster box, Elite Trainer Box or bundle costs <strong>{money(cheapest.perPack, r.market)}</strong>, in{" "}
-            {cheapest.set.name}’s {inline(cheapest.p.productType)} at {money(cheapest.p.lowestPriceCents, r.market)}.{" "}
+            The cheapest pack in a {SERIES} booster box, Elite Trainer Box or bundle costs <strong>{money(cheapest.perPack, r.market)}</strong> in {r.inName}
+            <OnDay iso={data.checked} />, in {cheapest.set.name}’s {inline(cheapest.p.productType)} at {money(cheapest.p.lowestPriceCents, r.market)}.{" "}
           </>
         ) : (
           <>No {SERIES} booster box, Elite Trainer Box or bundle is in stock in {r.inName} right now. </>

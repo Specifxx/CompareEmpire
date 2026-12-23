@@ -21,6 +21,7 @@ import {
   linesFor,
   NextLinks,
   Note,
+  OnDay,
   perPackOf,
   PriceTable,
   Prose,
@@ -199,10 +200,9 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
               <p>The publisher has not dated the next English set yet. The release calendar updates as soon as a store lists one.</p>
             )}
             <p>
-              What we will not tell you is where prices go. DexCompare reads each store&rsquo;s price today and keeps no history, so the honest answer to &ldquo;will this box
-              be cheaper after release?&rdquo; is that it depends on how much stock stores receive and how quickly it sells, which no one can see in advance. What you can do is
-              compare today&rsquo;s price per pack across the year&rsquo;s sets above, check a product&rsquo;s page for every store&rsquo;s price, and set a price alert for the
-              one you want.
+              What we will not tell you is where prices go. The honest answer to &ldquo;will this box be cheaper after release?&rdquo; is that it depends on how much stock stores
+              receive and how quickly it sells, which no one can see in advance. What you can do is compare today&rsquo;s price per pack across the year&rsquo;s sets above, check a
+              product&rsquo;s page for every store&rsquo;s price and its daily price chart, and set a price alert for the one you want.
             </p>
           </Prose>
           <NextLinks
@@ -228,9 +228,14 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   return {
     intro: (
       <Lede>
-        2026 was the Mega Evolution year: {plural(year.length, "set")} from Ascended Heroes in January to Delta Reign in November, on the same two-month cadence the English game
-        has kept since 2020. Here is the year as the release calendar records it, what each set&rsquo;s box, Elite Trainer Box and bundle cost in {r.inName} today, and what the
-        publisher has dated next.
+        2026 brought {plural(year.length, "set")}, from Ascended Heroes to Delta Reign.{" "}
+        {cheapestBox && dearestBox && cheapestBox.s.code !== dearestBox.s.code && (
+          <>
+            Their booster boxes cost <strong>{m(cheapestBox.cents)}</strong> to <strong>{m(dearestBox.cents)}</strong> in {r.inName}
+            <OnDay iso={data.checked} />.{" "}
+          </>
+        )}
+        It was the Mega Evolution year. Below: each set&rsquo;s box, Elite Trainer Box and bundle at today&rsquo;s prices, and what the publisher has dated next.
       </Lede>
     ),
     sections,

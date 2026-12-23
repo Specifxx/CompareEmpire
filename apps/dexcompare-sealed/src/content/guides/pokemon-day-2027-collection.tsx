@@ -10,12 +10,13 @@ import { money } from "@/lib/format";
 import type { RegionInfo } from "@/lib/regions";
 import type { GuideData } from "./data";
 import { GUIDE_BY_SLUG } from "./index";
-import { Checklist, GuideBody, guideHref, Lede, LiveBlock, NextLinks, Note, productHref, Prose, StackTable, whereText, whereToBuy, type BodyProps, type GuideOutline } from "./kit";
+import { Checklist, GuideBody, guideHref, Lede, LiveBlock, NextLinks, Note, OnDay, productHref, Prose, StackTable, whereText, whereToBuy, type BodyProps, type GuideOutline } from "./kit";
 
 const GUIDE = GUIDE_BY_SLUG.get("pokemon-day-2027-collection")!;
 const LINK = "font-semibold text-brand hover:underline";
 /** US retail price and contents (ICv2, reporting The Pokémon Company International). */
 const US_RETAIL_CENTS = 1499;
+const RELEASE = "2027-01-29";
 const PACKS = 3;
 const SOURCE = { label: "ICv2: Pokémon Day 2027 Collection", url: "https://icv2.com/articles/news/view/63870" };
 
@@ -30,6 +31,7 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   const { y2027, y2026 } = dayBoxes(data.cards);
   const m = (c: number | null | undefined) => money(c ?? null, r.market);
   const us = r.market === "US";
+  const soon = data.today < RELEASE;
   const over = us && y2027?.lowestPriceCents != null ? y2027.lowestPriceCents - US_RETAIL_CENTS : null;
   const rows = [
     y2027 && { key: "2027", label: "Pokémon Day 2027 Collection", p: y2027 },
@@ -38,16 +40,21 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   return {
     intro: (
       <Lede>
-        The Pokémon Day 2027 Collection is out on <strong>29 January 2027</strong>: three booster packs, a stamped foil Pikachu promo, a coin and a Pokémon TCG Live code, at a US
-        retail price of US$14.99.{" "}
+        The Pokémon Day 2027 Collection {soon ? "is" : "came"} out on <strong>29 January 2027</strong>
+        {us && " at a US retail price of US$14.99"}
         {y2027 ? (
           <>
-            In {r.inName} today the cheapest store taking orders asks <strong>{m(y2027.lowestPriceCents)}</strong>
-            {over != null && over > 0 ? <>, {m(over)} over that retail price</> : null}.{" "}
+            ; {soon ? "pre-orders start" : "stores’ prices start"} at <strong>{m(y2027.lowestPriceCents)}</strong> in {r.inName}
+            <OnDay iso={data.checked} />
+            {over != null && over > 0 ? <>, {m(over)} over that</> : null}.{" "}
           </>
         ) : (
-          <>No store in {r.inName} is taking orders for it right now. </>
+          <>
+            . No store in {r.inName} {soon ? "is taking orders for it" : "has it in stock"} right now.{" "}
+          </>
         )}
+        {!us && "Its US retail price is US$14.99. "}
+        Inside: three booster packs, a stamped foil Pikachu promo, a coin and a Pokémon TCG Live code.{" "}
         <Link href={guideHref(r, "how-to-preorder-pokemon-tcg")} className={LINK}>
           How pre-orders work →
         </Link>

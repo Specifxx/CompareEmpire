@@ -2,7 +2,7 @@
 // The Australian gift guide's picking (bandPicks) and rows, with budget bands in each market's own money (never converted) and copy
 // that names the region. Every price is a store's own listing today; pre-orders are never picked; no delivery date is promised.
 import Link from "next/link";
-import { xmasOrderBySection } from "./xmas-order-by";
+import { beforeChristmas, xmasOrderBySection } from "./xmas-order-by";
 import type { ProductCardData } from "@/lib/data";
 import { money, plural } from "@/lib/format";
 import type { Region, RegionInfo } from "@/lib/regions";
@@ -12,7 +12,7 @@ import { TYPE_ABOUT } from "@/lib/type-about";
 import { toolHref } from "../tools";
 import { GIFT_TYPES, type GuideData } from "./data";
 import { GUIDE_BY_SLUG } from "./index";
-import { bandPicks, PER_BAND } from "./pokemon-tcg-gift-guide-australia";
+import { bandPicks, onShelf, PER_BAND } from "./pokemon-tcg-gift-guide-australia";
 import {
   AmazonCheck,
   AmazonNote,
@@ -24,6 +24,7 @@ import {
   LiveBlock,
   NextLinks,
   Note,
+  OnDay,
   PACK_SOURCE,
   perPackOf,
   productHref,
@@ -94,14 +95,14 @@ function Picks({ r, picks }: { r: RegionInfo; picks: readonly ProductCardData[] 
 export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   const m = (c: number | null | undefined) => money(c ?? null, r.market);
   const bands = bandsFor(r, m).map((b) => ({ ...b, picks: bandPicks(data.cards, b, data.today).slice(0, PER_BAND) }));
-  const open = data.cards.filter((p) => p.inStockStores > 0 && p.lowestPriceCents);
+  const open = data.cards.filter((p) => onShelf(p, data.today));
   const cheapest = [...open].sort((a, b) => a.lowestPriceCents! - b.lowestPriceCents!)[0] ?? null;
   const sets = [...new Set(bands.flatMap((b) => b.picks.map((p) => p.setCode)).filter((c): c is string => !!c))]
     .map((c) => SET_BY_CODE.get(c)!)
     .filter(Boolean)
     .slice(0, 6);
   const typesInStock = GIFT_TYPES.filter((t) => open.some((p) => p.productType === t));
-  const where = r.inName;
+  const where = `in ${r.inName}`;
   const adj = r.adjective;
 
   const bandSection = (b: (typeof bands)[number], first: boolean, lead: React.ReactNode): GuideSection => ({
@@ -205,12 +206,14 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
       <Lede>
         {cheapest ? (
           <>
-            {plural(typesInStock.length, "kind")} of Pokémon TCG gift {typesInStock.length === 1 ? "is" : "are"} in stock at {adj} stores today, from <strong>{m(cheapest.lowestPriceCents)}</strong>.{" "}
+            {plural(typesInStock.length, "kind")} of Pokémon TCG gift {typesInStock.length === 1 ? "is" : "are"} in stock at {adj} stores
+            <OnDay iso={data.checked} />, from <strong>{m(cheapest.lowestPriceCents)}</strong>.{" "}
           </>
         ) : (
           <>Nothing from these product types is in stock at an {adj} store right now. </>
         )}
-        Christmas is 25 December. Here are the gifts by budget, one of each kind in each band, with what each one holds and what to check before you order. Every price is today&rsquo;s, from the stores&rsquo; own listings.{" "}
+        {beforeChristmas(data.today) && <>Christmas is 25 December. </>}
+        Here are the gifts by budget, one of each kind in each band, with what each one holds and what to check before you order.{" "}
         <Link href={`/${r.region}/deals`} prefetch={false} className={LINK}>
           Today&rsquo;s deals {where} →
         </Link>

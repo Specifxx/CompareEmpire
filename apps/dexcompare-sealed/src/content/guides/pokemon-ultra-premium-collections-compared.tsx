@@ -12,7 +12,7 @@ import { money } from "@/lib/format";
 import type { RegionInfo } from "@/lib/regions";
 import type { GuideData } from "./data";
 import { GUIDE_BY_SLUG } from "./index";
-import { Checklist, Decisions, GuideBody, guideHref, Lede, LiveBlock, NextLinks, Note, productHref, Prose, setHref, setOf, StackTable, typeHref, whereText, whereToBuy, type BodyProps, type GuideOutline } from "./kit";
+import { Checklist, Decisions, GuideBody, guideHref, Lede, LiveBlock, NextLinks, Note, OnDay, productHref, Prose, setHref, setOf, StackTable, typeHref, whereText, whereToBuy, type BodyProps, type GuideOutline } from "./kit";
 
 const GUIDE = GUIDE_BY_SLUG.get("pokemon-ultra-premium-collections-compared")!;
 const LINK = "font-semibold text-brand hover:underline";
@@ -107,14 +107,14 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
           <>No Ultra-Premium Collection is in stock in {r.inName} right now. Below is how to choose one when they are back, and what is inside the two newest boxes. </>
         ) : (
           <>
-            {r.inName} stores have <strong>{list.length}</strong> different Ultra-Premium Collection{list.length === 1 ? "" : "s"} in stock today, from{" "}
-            <strong>{m(list[0].p.lowestPriceCents)}</strong>.{" "}
+            {r.adjective} stores have <strong>{list.length}</strong> different Ultra-Premium Collection{list.length === 1 ? "" : "s"} in stock
+            <OnDay iso={data.checked} />, from <strong>{m(list[0].p.lowestPriceCents)}</strong>.{" "}
             {cheapestWide ? (
               <>
                 The cheapest one on general sale is the <strong>{cheapestWide.p.name}</strong> at {m(cheapestWide.p.lowestPriceCents)}, stocked by {cheapestWide.p.inStockStores} stores.{" "}
               </>
             ) : null}
-            They are not one kind of product: some are current boxes on every shelf, others are older collector boxes a few shops still sell at their own prices.{" "}
+            Some are current boxes on every shelf; others are older collector boxes a few shops still sell at their own prices.{" "}
           </>
         )}
         <Link href={typeHref(r, "upc")} prefetch={false} className={LINK}>

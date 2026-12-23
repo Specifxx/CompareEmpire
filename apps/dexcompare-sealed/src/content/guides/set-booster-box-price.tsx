@@ -29,6 +29,7 @@ import {
   MsrpNote,
   NextLinks,
   Note,
+  OnDay,
   PACK_SOURCE,
   perPackOf,
   PriceTable,
@@ -366,7 +367,8 @@ export function setBoxOutline(spec: SetBoxSpec, r: RegionInfo, data: GuideData):
           <>
             {box && (
               <>
-                The {name} booster box is a Japanese product, from <strong>{m(box.lowestPriceCents)}</strong> in {r.inName} today at {whereText(box)}.{" "}
+                The {name} booster box is a Japanese product, from <strong>{m(box.lowestPriceCents)}</strong> in {r.inName}
+                <OnDay iso={data.checked} /> at {whereText(box)}.{" "}
               </>
             )}
             English {name} was never sold in a booster box, only in Elite Trainer Boxes, booster bundles, collections and packs.
@@ -374,14 +376,16 @@ export function setBoxOutline(spec: SetBoxSpec, r: RegionInfo, data: GuideData):
           </>
         ) : box ? (
           <>
-            The {name} booster box costs from <strong>{m(box.lowestPriceCents)}</strong> in {r.inName} today{!out && <>, on pre-order</>}
+            The {name} booster box costs from <strong>{m(box.lowestPriceCents)}</strong> in {r.inName}
+            <OnDay iso={data.checked} />
+            {!out && <>, on pre-order</>}
             {boxPP?.perPack != null && <> ({m(boxPP.perPack)} a pack)</>}.{" "}
           </>
         ) : (
           <>No {name} booster box is {word} in {r.inName} right now. </>
         )}
-        {none && "The English "}{name}{none && " set"} {out ? "came out" : "releases"} on {formatRelease(set.releaseDate)}. Below: the box, Elite Trainer Box and bundle at every store, {other.name} beside them, and what
-        to check {out ? "before you buy" : "before you pre-order"}.{" "}
+        {none && "The English "}{name}{none && " set"} {out ? "came out" : "releases"} on {formatRelease(set.releaseDate)}. Below: the box, Elite Trainer Box and bundle at every store, with {other.name} beside
+        them.{" "}
         <Link href={setHref(r, set)} prefetch={false} className={LINK}>
           All {name} →
         </Link>

@@ -14,8 +14,10 @@ import type { Market, RegionInfo } from "@/lib/regions";
 import { packsFor, packsForLabel, perPackCents } from "@/lib/packs";
 import { usMsrpCents } from "@/lib/rrp";
 import { dealsInMarket, newlyTracked, productCountsBySets, setsAround } from "@/lib/deals";
-import { SETS } from "@/lib/sets";
-import { chaseFor, readChase, type ChaseCard } from "@/lib/chase-cards";
+import { SET_BY_CODE, SETS } from "@/lib/sets";
+import { CARDS_HUB } from "@/lib/card-prices";
+import { readSets } from "@/lib/card-prices-data";
+import { chaseFor, groupOfSet, readChase, type ChaseCard } from "@/lib/chase-cards";
 import { blackFridayCheck, type BfCheck } from "@/lib/black-friday-check";
 import { readPriceHistory, typicalPrice } from "@/lib/price-history";
 import { cheapestStoreOffer } from "@/lib/preorder-copy";
@@ -71,6 +73,10 @@ export interface GuideData {
   typical?: Record<string, number>;
   /** Per set slug: its dearest cards at TCGplayer's market price (lib/chase-cards.ts), dearest first. */
   chase?: Record<string, readonly ChaseCard[]>;
+  /** The set-reveal guides only (set-reveal.tsx): when their set's card prices were read (ISO). */
+  chaseRead?: string;
+  /** The set-reveal guides only: the page with every card of their set and its prices (lib/card-prices.ts). */
+  cardList?: string;
 }
 
 /** One product as a single-product guide reads it: the store rows here (marketplace rows dropped) and each market's headline. */
@@ -485,8 +491,10 @@ export async function loadGuideData(slug: GuideSlug, r: RegionInfo, now: Date = 
       // bundle and open counts, then today's deals and the products first tracked in the last 14 days (≤ 8 each).
       const { soon, recent } = setsAround(today);
       const codes = [...soon, ...recent].map((s) => s.code).slice(0, 10);
+      // The newest set that is out leads the wrap whatever its age (3 rows more when it is over 30 days old).
+      const priced = [...new Set([...codes, ...newestReleased(today, 1, (s) => !s.noBoosterBox).map((s) => s.code)])];
       const [cal, counts, deals, fresh] = await Promise.all([
-        calendarProducts(r.market, codes),
+        calendarProducts(r.market, priced),
         productCountsBySets(r.market, codes),
         dealsInMarket(r.market, { take: 8 }),
         newlyTracked(r.market, 8, now),
@@ -584,11 +592,19 @@ export async function loadGuideData(slug: GuideSlug, r: RegionInfo, now: Date = 
     case "mega-evolution-chase-cards":
     case "pokemon-legendary-stadium-cards": {
       // The set-reveal guides: the set read whole (one set, one market, open only, cheapest first) and the set before it for its
-      // cheapest box, ETB and bundle (calendarProducts, ≤ 9 rows), as the Delta Reign box guide.
+      // cheapest box, ETB and bundle (calendarProducts, ≤ 9 rows), as the Delta Reign box guide; and what its dearest cards sell for,
+      // from the committed file.
       const [code, prev] = REVEAL_SETS[slug] ?? ["me6", "me5"];
       const [list, cal] = await Promise.all([productsBySet(r.market, code), calendarProducts(r.market, [prev])]);
       const open = sortCards(list.filter(cardOpen));
-      return done({ sets: [code, prev], bySet: { [code]: open, [prev]: cal.get(prev) ?? [] }, openCount: { [code]: open.length } });
+      const [set, file] = [SET_BY_CODE.get(code), readChase()];
+      const dearest = set && file ? chaseFor(set.slug, file, now.getTime()) : [];
+      const cards = set && file && dearest.length ? { chase: { [set.slug]: dearest }, chaseRead: file.asOf?.[set.slug] ?? file.generatedAt } : {};
+      const cardSets = readSets().sets;
+      const group = set ? groupOfSet(cardSets, set.name) : null;
+      const listed = group && cardSets.find((s) => s.groupId === group.groupId);
+      const cardList = listed ? { cardList: `${CARDS_HUB}/${listed.slug}` } : {};
+      return done({ sets: [code, prev], bySet: { [code]: open, [prev]: cal.get(prev) ?? [] }, openCount: { [code]: open.length }, ...cards, ...cardList });
     }
     case "pokemon-boxing-day-sales-2026":
     case "pokemon-after-christmas-sales-2026":

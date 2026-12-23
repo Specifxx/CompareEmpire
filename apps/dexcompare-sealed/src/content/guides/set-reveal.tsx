@@ -1,10 +1,14 @@
 // The set-reveal guides (2026-10-24): one module per query ("delta reign chase cards", "delta reign card list", "delta reign booster box
 // vs ETB", "pitch black chase cards"), built here from one config each. The facts about the cards come only from the publisher's own
 // announcements, quoted in REVEALS with their source and the day we read them; the prices come from the live loaders (data.ts: the set
-// read whole, open only, cheapest first, and the set before it). No single-card prices (the site has none), no pull rates, no card we
-// can't source, and no number the announcement doesn't give.
+// read whole, open only, cheapest first, and the set before it). A card's price is only ever TCGplayer's market price of the set's eight
+// dearest cards (lib/chase-cards.ts, as the set page shows them; here since 2026-12-26), never an ask. No pull rates, no card we can't
+// source, and no number the announcement doesn't give.
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { AnswerLead } from "@/components/AnswerLine";
+import { chaseAnswer } from "@/lib/answer-lines";
+import { chaseUsd, type ChaseCard } from "@/lib/chase-cards";
 import { CALENDAR_TYPES, type ProductCardData } from "@/lib/data";
 import { money } from "@/lib/format";
 import { preorderPath } from "@/lib/preorder-guides";
@@ -24,6 +28,8 @@ import {
   linesFor,
   NextLinks,
   Note,
+  OnDay,
+  onDay,
   PACK_SOURCE,
   perPackOf,
   PriceTable,
@@ -40,8 +46,12 @@ import {
   type GuideOutline,
   type GuideSection,
 } from "./kit";
+import { cardName } from "./ranked";
 
 const LINK = "font-semibold text-brand hover:underline";
+
+/** "Mega Rayquaza ex 138/103": a card's name with its number, because one Pokémon can have several cards in a set. */
+const cardLabel = (c: ChaseCard) => [cardName(c.n), c.no].filter(Boolean).join(" ");
 
 /** What the publisher has announced about a set, with where it said so. Only what the source states; anything else is left out. */
 export interface Reveal {
@@ -296,6 +306,9 @@ export function revealOutline(guide: Guide, angle: RevealAngle, rv: Reveal, r: R
   const bundlePP = bundle ? perPackOf(bundle) : null;
   const name = set.name;
   const counts = [rv.cards, rv.trainers, rv.special].filter((x): x is string => !!x);
+  // What the set's dearest cards sell for; none for a set that isn't out, or when the card file is over a week old.
+  const cards = out && data.chaseRead && (data.chase?.[set.slug] ?? []).length >= 3 ? data.chase![set.slug] : [];
+  const cardsRead = data.chaseRead ?? null;
   const src = (
     <Note>
       Card facts from{" "}
@@ -320,10 +333,49 @@ export function revealOutline(guide: Guide, angle: RevealAngle, rv: Reveal, r: R
     />
   );
 
+  const dearestCards =
+    angle === "box-vs-etb" || !cards.length ? null : (
+      <>
+        <StackTable
+          caption={`The most valuable ${name} cards: TCGplayer’s market price ${onDay(cardsRead)}`}
+          head={["Card", "Rarity", "Market price"]}
+          rows={cards.map((c) => ({
+            key: String(c.id),
+            th: <span className="font-semibold text-ink">{cardLabel(c)}</span>,
+            cells: [
+              <span key="r" className="text-muted">
+                {c.r ?? "—"}
+              </span>,
+              <span key="v" className="font-semibold">
+                {chaseUsd(c.v)}
+              </span>,
+            ],
+          }))}
+        />
+        <p className="mb-6 mt-3 text-xs leading-5 text-muted">
+          The market price is what a card has recently sold for on TCGplayer, in US dollars, read
+          <OnDay iso={cardsRead} />.{" "}
+          <Link href={data.cardList ?? `${setHref(r, set)}#chase-cards`} prefetch={false} className={LINK}>
+            {data.cardList ? <>Every {name} card with its price →</> : <>The same cards on the {name} page →</>}
+          </Link>
+        </p>
+      </>
+    );
+
   const known: GuideSection = {
     id: angle === "list" ? "card-list" : "what-we-know",
     title:
-      angle === "list" ? `The ${name} card list so far` : angle === "chase" ? (rv.megas.length ? `The ${name} chase cards: the Mega ex` : `The ${name} chase cards`) : `What ${name} holds`,
+      angle === "list"
+        ? out
+          ? `The ${name} card list: the cards to know`
+          : `The ${name} card list so far`
+        : angle === "chase"
+          ? cards.length
+            ? `The ${name} chase cards, by market price`
+            : rv.megas.length
+              ? `The ${name} chase cards: the Mega ex`
+              : `The ${name} chase cards`
+          : `What ${name} holds`,
     body: (
       <>
         <Prose>
@@ -346,17 +398,25 @@ export function revealOutline(guide: Guide, angle: RevealAngle, rv: Reveal, r: R
           {angle === "chase" && rv.megas.length > 0 && !rv.chase && (
             <p>
               &ldquo;Chase cards&rdquo; are the ones collectors open packs hoping to find. In a {set.series} set those are the Mega Evolution Pokémon ex and, above all, their
-              special illustration versions: the full-art prints that cost the most to find. We don&rsquo;t publish what any single card sells for, because this site compares
-              sealed product only and has no singles data. What we can show is what it costs to open packs of {name} in {r.inName} today, below.
+              special illustration versions: the full-art prints that cost the most to find.{" "}
+              {cards.length > 0 && <>The first table has what the {name} cards that sell for the most cost on their own; </>}
+              {cards.length > 0 ? "further down is" : "Below is"} what it costs to open packs of {name} in {r.inName} today.
             </p>
           )}
-          {angle === "list" && (
-            <p>
-              The full numbered list, with every card&rsquo;s rarity, comes out with the set. Until we can read it from the publisher, this page lists only what has been
-              announced, and it says so rather than filling the gaps from leaks.
-            </p>
-          )}
+          {angle === "list" &&
+            (out ? (
+              <p>
+                This is not every card: the numbered list of the whole set, with each card&rsquo;s rarity, is the publisher&rsquo;s. Here are{" "}
+                {cards.length > 0 && <>the cards that sell for the most, and </>}the Mega Evolution Pokémon ex the announcement named.
+              </p>
+            ) : (
+              <p>
+                The full numbered list, with every card&rsquo;s rarity, comes out with the set. Until we can read it from the publisher, this page lists only what has been
+                announced, and it says so rather than filling the gaps from leaks.
+              </p>
+            ))}
         </Prose>
+        {dearestCards}
         {megaList}
         {src}
       </>
@@ -595,10 +655,11 @@ export function revealOutline(guide: Guide, angle: RevealAngle, rv: Reveal, r: R
     { q: `When does ${name} come out?`, a: <>{name} {out ? "came out" : "releases"} on {formatRelease(set.releaseDate)}.</> },
     {
       q: `What are the ${name} chase cards?`,
-      a: rv.megas.length ? (
-        <>The announcement names {and(rv.megas)}. Their special illustration versions are the cards most collectors chase.</>
-      ) : (
-        <>{rv.chase}</>
+      a: (
+        <>
+          {cards.length > 0 && <>By what they sell for, {and(cards.slice(0, 3).map(cardLabel))} lead the set. </>}
+          {rv.megas.length ? <>The announcement names {and(rv.megas)}. Their special illustration versions are the cards most collectors chase.</> : rv.chase}
+        </>
       ),
     },
     ...(rv.features?.length
@@ -616,7 +677,17 @@ export function revealOutline(guide: Guide, angle: RevealAngle, rv: Reveal, r: R
         <>A box is more packs and usually less per pack; an ETB is fewer packs plus accessories. Today&rsquo;s price per pack for each is in the table above.</>
       ),
     },
-    { q: `How much is a single ${name} card worth?`, a: <>We don&rsquo;t say: this site compares sealed product only and has no prices for single cards.</> },
+    {
+      q: `How much is a single ${name} card worth?`,
+      a: cards.length ? (
+        <>
+          The dearest, {cardLabel(cards[0])}, has a market price of {chaseUsd(cards[0].v)} on TCGplayer
+          <OnDay iso={cardsRead} />, and the eighth, {cardLabel(cards[cards.length - 1])}, {chaseUsd(cards[cards.length - 1].v)}. Every other card of the set sells for less.
+        </>
+      ) : (
+        <>We have no market price for its cards right now. A card is worth what the same card, in the same condition, has recently sold for.</>
+      ),
+    },
   ];
   const faq: GuideSection = {
     id: "faq",
@@ -668,6 +739,14 @@ export function revealOutline(guide: Guide, angle: RevealAngle, rv: Reveal, r: R
         ? [known, ...featureSection, rarities, prices, choose, ...othersSection, faq, checks]
         : [known, ...featureSection, prices, rarities, choose, prevSection, faq, checks];
 
+  // The opening's sealed price: the set's booster box, or its ETB or bundle when it has none.
+  const main = !set.noBoosterBox && box ? { label: "booster box", p: box } : etb ? { label: "Elite Trainer Box", p: etb } : bundle ? { label: "booster bundle", p: bundle } : null;
+  const mainPP = main ? perPackOf(main.p).perPack : null;
+  // What the announcement says is in it, for an opening with no card prices to give: "is led by Mega Lucario Z ex, with over 120 cards".
+  const count = angle === "list" && out ? null : rv.cards;
+  const holds = rv.megas.length ? `is led by ${and(rv.megas)}${count ? `, with ${count}` : ""}` : count ? `has ${count}` : null;
+  const worth = angle !== "box-vs-etb" && cards.length ? chaseAnswer(name, cards.map((c) => ({ name: cardLabel(c), price: chaseUsd(c.v) })), new Date(cardsRead!)) : [];
+
   return {
     intro: (
       <Lede>
@@ -675,7 +754,10 @@ export function revealOutline(guide: Guide, angle: RevealAngle, rv: Reveal, r: R
           <>
             {box && etb && boxPP?.perPack != null && etbPP?.perPack != null ? (
               <>
-                In {r.inName} today a {name} pack costs {m(boxPP.perPack)} in a booster box and {m(etbPP.perPack)} in an Elite Trainer Box.{" "}
+                A {name} pack costs <strong>{m(boxPP.perPack)}</strong> in a booster box and <strong>{m(etbPP.perPack)}</strong> in an Elite Trainer Box in {r.inName}
+                <OnDay iso={data.checked} />
+                {!out && ", on pre-order"}.{" "}
+                {boxPP.perPack < etbPP.perPack ? <>The box is {m(etbPP.perPack - boxPP.perPack)} a pack cheaper; the ETB adds sleeves, dice and a storage box. </> : null}
               </>
             ) : (
               <>{name}&rsquo;s box and ETB side by side, with today&rsquo;s prices in {r.inName}. </>
@@ -683,12 +765,34 @@ export function revealOutline(guide: Guide, angle: RevealAngle, rv: Reveal, r: R
           </>
         ) : (
           <>
-            {name} {out ? "came out" : "releases"} on {formatRelease(set.releaseDate)}
-            {rv.megas.length ? <>, led by {and(rv.megas)}</> : null}
-            {rv.cards && <>, with {rv.cards}</>}.{" "}
+            {angle === "list" && out && rv.cards && (
+              <>
+                {name} has {rv.cards}.{" "}
+              </>
+            )}
+            {worth.length ? (
+              <AnswerLead parts={worth} />
+            ) : (
+              <>
+                {name} {out ? "came out" : "releases"} on {formatRelease(set.releaseDate)}.{" "}
+              </>
+            )}
+            {main && (
+              <>
+                {worth.length ? `The cheapest ${name} ${main.label}` : `Its cheapest ${main.label}`} {out ? "is" : "on pre-order is"} <strong>{m(main.p.lowestPriceCents)}</strong> in{" "}
+                {r.inName}
+                <OnDay iso={data.checked} />
+                {mainPP != null && <> ({m(mainPP)} a pack)</>}.{" "}
+              </>
+            )}
+            {!worth.length && holds && (
+              <>
+                It {holds}.{" "}
+              </>
+            )}
           </>
         )}
-        Below: what the publisher has announced, what each sealed product costs today, and which to buy.{" "}
+        Below: {worth.length ? "the dearest cards" : "what the publisher has announced"}, what each sealed product costs today, and which to buy.{" "}
         <Link href={setHref(r, set)} prefetch={false} className={LINK}>
           All {name} →
         </Link>

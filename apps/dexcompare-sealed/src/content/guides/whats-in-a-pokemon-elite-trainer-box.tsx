@@ -18,6 +18,7 @@ import {
   MsrpNote,
   NextLinks,
   Note,
+  OnDay,
   PACK_SOURCE,
   PriceTable,
   Prose,
@@ -49,6 +50,11 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   const noCount = special.filter((x) => x.packs == null).map((x) => x.set);
   const perEtbCase = perCase("etb-case", "etb");
   const sets = data.sets.map(setOf).filter((s): s is NonNullable<typeof s> => !!s);
+  // The opening's price: the newest set's ETB in stock today.
+  const now = sets.flatMap((s) => {
+    const p = linesFor(data.bySet[s.code], ["Elite Trainer Box"], s)[0]?.p;
+    return p ? [{ s, p }] : [];
+  })[0];
 
   const sections: GuideSection[] = [
     {
@@ -265,8 +271,14 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   return {
     intro: (
       <Lede>
-        A Pokémon Elite Trainer Box holds <strong>{etbNow.packs} booster packs</strong> in {seriesPhrase(etbNow.series)} sets, plus sleeves, energy cards, dice, condition markers, a
-        storage box and usually a promo card. Here’s everything inside, the sets that differ, and the cheapest ETB of each new set in {r.inName} today.
+        An Elite Trainer Box holds <strong>{etbNow.packs} booster packs</strong>, sleeves, energy cards, dice, a storage box and usually a promo card
+        {now ? (
+          <>
+            , from <strong>{money(now.p.lowestPriceCents, r.market)}</strong> in {r.inName}
+            <OnDay iso={data.checked} /> ({now.s.name})
+          </>
+        ) : null}
+        . That is the count in {seriesPhrase(etbNow.series)} sets. Below: everything inside, the sets that differ, and the cheapest ETB of each new set.
       </Lede>
     ),
     sections,

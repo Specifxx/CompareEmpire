@@ -9,7 +9,8 @@ import { TYPE_BY_LABEL } from "@/lib/sealed-title";
 import { toolHref } from "../tools";
 import type { GuideData } from "./data";
 import { GUIDE_BY_SLUG } from "./index";
-import { bandPicks, PER_BAND } from "./pokemon-tcg-gift-guide-australia";
+import { bandPicks, onShelf, PER_BAND } from "./pokemon-tcg-gift-guide-australia";
+import { beforeChristmas } from "./xmas-order-by";
 import {
   AmazonCheck,
   AmazonNote,
@@ -20,6 +21,7 @@ import {
   LiveBlock,
   NextLinks,
   Note,
+  OnDay,
   PACK_SOURCE,
   perPackOf,
   productHref,
@@ -87,9 +89,9 @@ function Picks({ r, picks }: { r: RegionInfo; picks: readonly ProductCardData[] 
 export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   const m = (c: number | null | undefined) => money(c ?? null, r.market);
   const bands = bandsFor(r, m).map((b) => ({ ...b, picks: bandPicks(data.cards, b, data.today).slice(0, PER_BAND) }));
-  const open = data.cards.filter((p) => p.inStockStores > 0 && p.lowestPriceCents && p.lowestPriceCents < bands[1].to);
+  const open = data.cards.filter((p) => onShelf(p, data.today) && p.lowestPriceCents! < bands[1].to);
   const cheapest = [...open].sort((a, b) => a.lowestPriceCents! - b.lowestPriceCents!)[0] ?? null;
-  const where = r.inName;
+  const where = `in ${r.inName}`;
   const adj = r.adjective;
 
   const bandSection = (b: (typeof bands)[number], first: boolean, lead: React.ReactNode): GuideSection => ({
@@ -159,12 +161,13 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
       <Lede>
         {cheapest ? (
           <>
-            Pokémon TCG stocking stuffers start at <strong>{m(cheapest.lowestPriceCents)}</strong> in stock at {adj} stores today.{" "}
+            Pokémon TCG stocking stuffers start at <strong>{m(cheapest.lowestPriceCents)}</strong> at {adj} stores
+            <OnDay iso={data.checked} />.{" "}
           </>
         ) : (
           <>No small Pokémon TCG gift is in stock at an {adj} store right now. </>
         )}
-        Here are the small gifts under {m(bands[1].to)}, in two budgets, with what to check before you order for Christmas on 25 December. Every price is today&rsquo;s, from the stores&rsquo; own listings.{" "}
+        Here are the small gifts under {m(bands[1].to)}, in two budgets, with what to check before you order{beforeChristmas(data.today) && <> for Christmas on 25 December</>}.{" "}
         <Link href={`/${r.region}/deals`} prefetch={false} className={LINK}>
           Today&rsquo;s deals {where} →
         </Link>

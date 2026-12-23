@@ -231,6 +231,17 @@ test("on every page the line is the first text after the heading", () => {
   assert.match(page("type/[type]"), /"in-stock"\} price \{SITE_NAME\} found in \{r\.inName\}\s*\{checked && \(\s*<>\s*\{" "\}\s*on <span data-checked-date="">\{dayMonthYear\(checked\)\}<\/span>/);
 });
 
+test("a guide's opening stands between its heading and its byline, on the region's page and on the by-country one (2026-12-26)", () => {
+  for (const p of ["[region]/guides/[slug]", "(site)/guides/[slug]"]) {
+    const src = readFileSync(new URL(`../src/app/${p}/page.tsx`, import.meta.url), "utf8");
+    const between = src.slice(src.indexOf("</h1>") + 5, src.indexOf('<p className="ph-meta'));
+    assert.match(between, /data-answer="">\s*\{(?:outline\.)?intro\}/, `${p}: the opening comes right after the heading`);
+    assert.doesNotMatch(between, /<(?:p|ul|nav|TocDisclosure)\b/, `${p}: something is said before the answer`);
+  }
+  // Drawn there, so the body leaves it out; a guide with its own answer line keeps its opening in the body.
+  assert.match(readFileSync(new URL("../src/content/guides/kit.tsx", import.meta.url), "utf8"), /\{outline\.answer\?\.length \? <div className="mt-8">\{outline\.intro\}<\/div> : null\}/);
+});
+
 test("the pages ChatGPT opens most open with a price and a day too: both homes, All sealed, the deals and the sale pages (2026-12-22)", () => {
   const src = (p: string) => readFileSync(new URL(`../src/${p}`, import.meta.url), "utf8");
   const after = (p: string) => src(p).slice(src(p).indexOf("</h1>") + 5);

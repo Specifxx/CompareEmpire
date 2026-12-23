@@ -13,7 +13,7 @@ import type { RegionInfo } from "@/lib/regions";
 import { formatRelease } from "@/lib/release";
 import type { GuideData } from "./data";
 import { GUIDE_BY_SLUG } from "./index";
-import { Checklist, GuideBody, guideHref, Lede, LiveBlock, NextLinks, Note, productHref, Prose, setHref, setOf, StackTable, whereText, whereToBuy, type BodyProps, type GuideOutline } from "./kit";
+import { Checklist, GuideBody, guideHref, Lede, LiveBlock, NextLinks, Note, OnDay, productHref, Prose, setHref, setOf, StackTable, whereText, whereToBuy, type BodyProps, type GuideOutline } from "./kit";
 
 const GUIDE = GUIDE_BY_SLUG.get("30th-celebration-ultra-premium-collection-day-vs-night")!;
 export const CODE = "cel30";
@@ -61,18 +61,20 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
       <Lede>
         {both && gap > 0 ? (
           <>
-            The two boxes hold the same packs and accessories, so buy the one whose Pokémon you want, and if you have no favourite, the cheaper one. In {r.inName} today that is the{" "}
-            <strong>{cheaper!.label}</strong> box, from <strong>{m(cheaper!.p!.lowestPriceCents)}</strong>, {m(gap)} under the {dearer!.label} box ({m(dearer!.p!.lowestPriceCents)}).{" "}
+            The <strong>{cheaper!.label}</strong> box is the cheaper one in {r.inName}
+            <OnDay iso={data.checked} />: from <strong>{m(cheaper!.p!.lowestPriceCents)}</strong>, against {m(dearer!.p!.lowestPriceCents)} for the {dearer!.label} box. Both hold the
+            same packs and accessories, so buy the one whose Pokémon you want.{" "}
           </>
         ) : both ? (
           <>
-            The two boxes hold the same packs and accessories and cost the same in {r.inName} today, from <strong>{m(day.p!.lowestPriceCents)}</strong>, so simply buy the one whose
-            Pokémon you want.{" "}
+            The two boxes cost the same in {r.inName}
+            <OnDay iso={data.checked} />, from <strong>{m(day.p!.lowestPriceCents)}</strong>. They hold the same packs and accessories, so buy the one whose Pokémon you want.{" "}
           </>
         ) : cheaper ? (
           <>
-            Only the <strong>{cheaper.label}</strong> box is in stock in {r.inName} right now, from <strong>{m(cheaper.p!.lowestPriceCents)}</strong>. The two boxes hold the same packs
-            and accessories; they differ only in the featured Pokémon.{" "}
+            Only the <strong>{cheaper.label}</strong> box is in stock in {r.inName}
+            <OnDay iso={data.checked} />, from <strong>{m(cheaper.p!.lowestPriceCents)}</strong>. The two boxes hold the same packs and accessories; they differ only in the featured
+            Pokémon.{" "}
           </>
         ) : (
           <>Neither 30th Celebration Ultra-Premium Collection is in stock in {r.inName} right now. The two boxes hold the same packs and accessories; they differ only in the featured Pokémon. </>

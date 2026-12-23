@@ -25,6 +25,7 @@ import {
   LiveBlock,
   NextLinks,
   Note,
+  OnDay,
   perPackOf,
   productHref,
   Prose,
@@ -137,19 +138,21 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
       <Lede>
         {best?.line.key === "pack" ? (
           <>
-            The cheapest way to open 30th Celebration packs in {r.inName} today is simply to buy <strong>loose booster packs</strong>, at <strong>{m(best.perPack)} each</strong>
+            The cheapest way to open 30th Celebration packs in {r.inName}
+            <OnDay iso={data.checked} /> is simply to buy <strong>loose booster packs</strong>, at <strong>{m(best.perPack)} each</strong>
             {ranked[1] && <>; the next best is the {ranked[1].line.label}, at {m(ranked[1].perPack)} a pack</>}.{" "}
           </>
         ) : best ? (
           <>
-            The cheapest way to open 30th Celebration packs in {r.inName} today is the <strong>{best.line.label}</strong>, at <strong>{m(best.perPack)} a pack</strong> (
+            The cheapest way to open 30th Celebration packs in {r.inName}
+            <OnDay iso={data.checked} /> is the <strong>{best.line.label}</strong>, at <strong>{m(best.perPack)} a pack</strong> (
             {m(best.p.lowestPriceCents)} for {best.packs})
             {pack?.perPack != null && <>, against {m(pack.perPack)} for a loose pack</>}.{" "}
           </>
         ) : (
           <>No 30th Celebration product with a known pack count is in stock in {r.inName} right now. </>
         )}
-        30th Celebration has no booster box, so below is every product it comes in, priced at stores in {r.inName} and ranked by what a pack costs inside it.{" "}
+        The set has no booster box. Below, every product it comes in, ranked by what a pack costs inside it.{" "}
         <Link href={setHref(r, set)} prefetch={false} className={LINK}>
           All 30th Celebration →
         </Link>

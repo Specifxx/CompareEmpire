@@ -24,6 +24,7 @@ import {
   linesFor,
   NextLinks,
   Note,
+  OnDay,
   perPackOf,
   PriceTable,
   ProductTh,
@@ -77,6 +78,12 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   const later = upcomingSets(today).filter((s) => !soon.some((x) => x.code === s.code));
   const nextLater = soon.length ? null : later[0] ?? null;
   const newest = newestReleased(today, 4);
+  // The opening's two prices: the newest set's booster box today, and the next set's on pre-order.
+  const boxOf = (s: PokemonSet, upcoming: boolean) => linesFor(data.bySet[s.code], ["Booster Box"], s, upcoming)[0]?.p ?? null;
+  const lead = newestReleased(today, 1, (s) => !s.noBoosterBox)[0] ?? null;
+  const leadBox = lead && boxOf(lead, false);
+  const next = soon[0] ?? nextLater;
+  const nextBox = next && boxOf(next, true);
   const deals = data.deals;
   const fresh = data.fresh;
   const topDeal = deals.length ? deals.reduce((a, b) => (dealPct(b) > dealPct(a) ? b : a)) : null;
@@ -108,12 +115,29 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
           Week of <time dateTime={weekOf(today)}>{formatRelease(weekOf(today))}</time>
         </p>
         <Lede>
-          Here’s Pokémon sealed in {r.inName} as it stands today, {formatRelease(today)}:{" "}
+          {lead && leadBox && (
+            <>
+              A {lead.name} booster box costs from <strong>{money(leadBox.lowestPriceCents, r.market)}</strong> in {r.inName}
+              <OnDay iso={data.checked} />.{" "}
+            </>
+          )}
+          {next && (
+            <>
+              The next set, {next.name}, is out on {formatRelease(next.releaseDate)}
+              {nextBox && (
+                <>
+                  , its box on pre-order from <strong>{money(nextBox.lowestPriceCents, r.market)}</strong>
+                  {!(lead && leadBox) && <OnDay iso={data.checked} />}
+                </>
+              )}
+              .{" "}
+            </>
+          )}
+          This week’s wrap:{" "}
           {soon.length ? <>{plural(soon.length, "set")} releasing in the next {SOON_DAYS} days</> : <>no set releasing in the next {SOON_DAYS} days</>},{" "}
           {recent.length ? <>{plural(recent.length, "set")} out in the last {JUST_RELEASED_DAYS} days</> : <>none out in the last {JUST_RELEASED_DAYS} days</>},{" "}
           {deals.length ? <>products priced under the median of {r.adjective} stores</> : <>no product {bar}% under the median of {r.adjective} stores</>} and{" "}
-          {fresh.length ? <>products we’ve started tracking</> : <>nothing newly tracked</>}. Every number is today’s: this wrap tells you where things stand, not how they got
-          there (each product page has its own daily price chart).
+          {fresh.length ? <>products we’ve started tracking</> : <>nothing newly tracked</>}. Every number is today’s.
         </Lede>
       </>
     ),

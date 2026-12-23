@@ -61,9 +61,8 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   return {
     intro: (
       <Lede>
-        The Pokémon TCG&rsquo;s Mega Evolution series has brought Mega Evolution back as Mega Evolution Pokémon ex: big ex that give up three Prize cards when Knocked Out.
-        Below, every Mega ex the publisher has named so far, {named} cards across {sets.length} sets, in the order they arrived, with each set&rsquo;s sealed prices in{" "}
-        {r.inName} today.
+        The publisher has named <strong>{named}</strong> Mega Evolution Pokémon ex so far, across {sets.length} sets. They are the big ex of the Mega Evolution series, and give up three
+        Prize cards when Knocked Out. Below, every one in the order it arrived, with each set&rsquo;s sealed prices in {r.inName} today.
       </Lede>
     ),
     sections: [

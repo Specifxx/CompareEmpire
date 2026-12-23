@@ -9,7 +9,7 @@ import { packsFor } from "@/lib/packs";
 import type { RegionInfo } from "@/lib/regions";
 import type { GuideData } from "./data";
 import { GUIDE_BY_SLUG } from "./index";
-import { Checklist, Decisions, GuideBody, guideHref, Lede, LiveBlock, Note, productHref, Prose, setOf, StackTable, typeHref, whereToBuy, type BodyProps, type GuideOutline, type GuideSection } from "./kit";
+import { Checklist, Decisions, GuideBody, guideHref, Lede, LiveBlock, Note, OnDay, productHref, Prose, setOf, StackTable, typeHref, whereToBuy, type BodyProps, type GuideOutline, type GuideSection } from "./kit";
 
 const GUIDE = GUIDE_BY_SLUG.get("pokemon-case-vs-booster-boxes")!;
 
@@ -55,7 +55,9 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   const m = (c: number) => money(c, r.market);
   const groups = CASES.map((c) => ({ c, sums: caseSums(data, c) }));
   const all = groups.flatMap((g) => g.sums);
-  const best = all.length ? all.reduce((a, b) => (b.saves > a.saves ? b : a)) : null;
+  // The saving the opening names: only a case two sellers have. One shop's lone price is the likeliest to be wrong.
+  const backed = all.filter((s) => s.caseProduct.inStockStores + (s.caseProduct.marketplaceOpen ? 1 : 0) > 1);
+  const best = backed.length ? backed.reduce((a, b) => (b.saves > a.saves ? b : a)) : null;
   const packs = (c: (typeof CASES)[number]) => (packsFor(c.singleKey, "me6") ?? 0) * c.units;
   const ex = groups[0].sums[0] ?? all[0] ?? null;
   const exMany = ex ? CASES.find((c) => c.type === ex.caseProduct.productType)!.many : "";
@@ -248,14 +250,14 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   return {
     intro: (
       <Lede>
-        A Pokémon booster box case holds <strong>6 booster boxes</strong>, an Elite Trainer Box case holds <strong>10 ETBs</strong> and a booster bundle case holds <strong>25 bundles</strong>. A case isn’t always
-        a bulk discount. {caseVerdict(all, r)}
+        A Pokémon booster box case holds <strong>6 boxes</strong>, an ETB case <strong>10</strong> and a bundle case <strong>25</strong>.{" "}
         {best && best.saves > 0 && (
           <>
-            {" "}
-            The biggest saving is on the {best.caseProduct.name}: {m(best.saves)} less than {best.units} singles.
+            The biggest saving in {r.inName}
+            <OnDay iso={data.checked} /> is <strong>{m(best.saves)}</strong>, on the {best.caseProduct.name} against {best.units} singles.{" "}
           </>
         )}
+        But a case isn’t always a bulk discount. {caseVerdict(all, r)}
       </Lede>
     ),
     sections,

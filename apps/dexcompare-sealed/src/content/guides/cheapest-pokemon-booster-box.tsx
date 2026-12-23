@@ -11,7 +11,7 @@ import { toolHref } from "../tools";
 import type { GuideData } from "./data";
 import { GUIDE_BY_SLUG, guideFor } from "./index";
 import { BoxTable, boxRows, cheapestBySet, median } from "./booster-box-kit";
-import { Checklist, GuideBody, guideHref, Lede, LiveBlock, NextLinks, Note, PACK_SOURCE, Prose, SetChips, typeHref, whereToBuy, type BodyProps, type GuideOutline, type GuideSection } from "./kit";
+import { Checklist, GuideBody, guideHref, Lede, LiveBlock, NextLinks, Note, OnDay, PACK_SOURCE, Prose, SetChips, typeHref, whereToBuy, type BodyProps, type GuideOutline, type GuideSection } from "./kit";
 
 const GUIDE = GUIDE_BY_SLUG.get("cheapest-pokemon-booster-box")!;
 const LINK = "font-semibold text-brand hover:underline";
@@ -226,7 +226,9 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
       <Lede>
         {cheapest ? (
           <>
-            The cheapest Pokémon booster box in stock in {r.inName} today is the <strong>{cheapest.p.name}</strong> at <strong>{m(cheapest.p.lowestPriceCents)}</strong>, {whereFor(cheapest.p.inStockStores, cheapest.p.marketplaceOpen)}.{" "}
+            The cheapest Pokémon booster box in {r.inName}
+            <OnDay iso={data.checked} /> is the <strong>{cheapest.p.name}</strong> at <strong>{m(cheapest.p.lowestPriceCents)}</strong>,{" "}
+            {whereFor(cheapest.p.inStockStores, cheapest.p.marketplaceOpen)}.{" "}
           </>
         ) : (
           <>No Pokémon booster box is in stock in {r.inName} right now. </>

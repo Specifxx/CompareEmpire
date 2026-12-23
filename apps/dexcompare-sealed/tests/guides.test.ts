@@ -10,6 +10,8 @@ import { createRequire } from "node:module";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { ProductCardData } from "../src/lib/data";
+import { partsText } from "../src/lib/answer-lines";
+import { setBySlug } from "../src/lib/card-prices-data";
 import { findBannedCopy } from "../src/lib/copy-rules";
 import { money } from "../src/lib/format";
 import { packsFor, perPackCents } from "../src/lib/packs";
@@ -513,7 +515,11 @@ const SEO_GUIDES: GuideSlug[] = [
   "best-pokemon-elite-trainer-boxes-to-buy",
 ];
 
-const render = (slug: GuideSlug, region: Region, data: GuideData = fixture(slug)) => renderToStaticMarkup(React.createElement(GUIDE_MODULES[slug].Body, { r: REGIONS[region], data }));
+/** A guide as its page draws it: the opening straight under the heading (a guide with an answer line has that instead), then the body. */
+const render = (slug: GuideSlug, region: Region, data: GuideData = fixture(slug)) => {
+  const { answer, intro } = GUIDE_MODULES[slug].outline(REGIONS[region], data);
+  return renderToStaticMarkup(React.createElement(React.Fragment, null, answer?.length ? null : intro, React.createElement(GUIDE_MODULES[slug].Body, { r: REGIONS[region], data })));
+};
 const text = (html: string) =>
   html
     .replace(/<script[\s\S]*?<\/script>/g, " ")
@@ -677,7 +683,9 @@ test("every guide links at least three product, set or type pages, and every typ
       if ((m = /^\/[a-z]{2}\/type\/([^/#?]+)/.exec(h))) assert.ok(TYPE_BY_SLUG.has(m[1]), `${g.slug}: type ${m[1]}`);
       if ((m = /^\/[a-z]{2}\/sets\/([^/#?]+)/.exec(h))) assert.ok(SET_BY_SLUG.has(m[1]), `${g.slug}: set ${m[1]}`);
       if ((m = /^\/([a-z]{2})\/guides\/([^/#?]+)/.exec(h))) assert.ok(guideFor(m[2], m[1] as Region), `${g.slug}/${region}: links guide ${m[2]}, which ${m[1]} doesn't offer`);
-      if (h.startsWith("/")) assert.ok(h.startsWith(`/${region}/`) || h === `/${region}`, `${g.slug}/${region}: an internal link leaves the region: ${h}`);
+      // The card price pages have one address for every country (/card-prices).
+      if ((m = /^\/card-prices(?:\/([^/#?]+))?$/.exec(h))) assert.ok(!m[1] || setBySlug(m[1]), `${g.slug}: card list ${m[1]}`);
+      else if (h.startsWith("/")) assert.ok(h.startsWith(`/${region}/`) || h === `/${region}`, `${g.slug}/${region}: an internal link leaves the region: ${h}`);
     }
   }
 });
@@ -708,6 +716,87 @@ test("how many packs: every count in the table is packsFor()'s", () => {
     // the intro's numbers
     assert.match(t, new RegExp(`booster box holds ${packsFor("booster-box", "me5")} packs , a booster bundle ${packsFor("booster-bundle", "me5")} , and an Elite Trainer Box ${packsFor("etb", "me5")}`));
   }
+});
+
+/** Guides whose answer is words, not a price: what a product holds, how to check one, what a card is, or what happened. */
+const ANSWER_IN_WORDS: ReadonlySet<GuideSlug> = new Set<GuideSlug>([
+  "ebay-vs-australian-stores-pokemon-fees",
+  "every-mega-evolution-pokemon-ex",
+  "how-many-packs-in-pokemon-products",
+  "how-to-avoid-resealed-pokemon-products",
+  "how-to-check-pokemon-card-value",
+  "is-pokemon-card-grading-worth-it",
+  "jensen-huang-nvidia-pokemon-card-prices",
+  "pokemon-legendary-stadium-cards",
+  "where-to-buy-pokemon-cards-australia",
+  "where-to-buy-pokemon-cards-online",
+  "will-30th-celebration-etb-triple",
+]);
+
+test("a guide opens with today's answer: a price and its day inside the 200 characters an assistant's index keeps from the heading on (2026-12-26)", () => {
+  for (const { g, region } of PAIRS) {
+    if (ANSWER_IN_WORDS.has(g.slug)) continue;
+    const { answer, intro } = GUIDE_MODULES[g.slug].outline(REGIONS[region], fixture(g.slug));
+    if (g.ranked) continue; // their own line, tests/ranked-guides.test.ts
+    const opening = answer?.length ? partsText(answer) : text(renderToStaticMarkup(React.createElement(React.Fragment, null, intro))).trim();
+    const kept = `${g.title} ${opening}`.slice(0, 200);
+    assert.match(kept, /[$£€]\d|AED \d/, `${g.slug}/${region}: no price in "${kept}"`);
+    // The sale guides give the day of the last price they compare with Black Friday (the fixture's `through`).
+    assert.match(kept, /\b(?:14 Oct|25 Dec) 2026\b/, `${g.slug}/${region}: no day in "${kept}"`);
+  }
+});
+
+test("a card guide says what the set's dearest cards sell for, only for a set that is out and only from the card file (2026-12-26)", () => {
+  const slug = "pitch-black-chase-cards";
+  const dearest = [
+    { id: 1, n: "Mega Darkrai ex - 116/084", no: "116/084", r: "Special Illustration Rare", v: 13614 },
+    { id: 2, n: "Mega Darkrai ex - 120/084", no: "120/084", r: "Mega Hyper Rare", v: 11918 },
+    { id: 3, n: "Morpeko ex - 117/084", no: "117/084", r: "Special Illustration Rare", v: 6025 },
+  ];
+  const chaseRead = "2026-10-13T21:02:09.459Z";
+  for (const region of ["us", "au"] as const) {
+    const html = render(slug, region, { ...fixture(slug), chase: { "pitch-black": dearest }, chaseRead });
+    const t = text(html).replace(/ ([,.)])/g, "$1");
+    assert.ok(t.trim().startsWith("Most valuable Pitch Black cards on 13 Oct 2026 (TCGplayer market price): Mega Darkrai ex 116/084 US$136.14, Mega Darkrai ex 120/084 US$119.18, Morpeko ex 117/084 US$60.25."), region);
+    assert.ok(t.includes(`The cheapest Pitch Black booster box is ${money(15049, REGIONS[region].market)} in ${REGIONS[region].inName} on 14 Oct 2026`), region);
+    assert.match(t, /Morpeko ex 117\/084 Rarity Special Illustration Rare Market price US\$60\.25/, "a row a card, with its rarity");
+    // With the card price pages read, the link under the table goes to every card of the set.
+    const listed = render(slug, region, { ...fixture(slug), chase: { "pitch-black": dearest }, chaseRead, cardList: "/card-prices/me05-pitch-black" });
+    assert.match(listed, /<a [^>]*href="\/card-prices\/me05-pitch-black"[^>]*>Every Pitch Black card with its price →/, region);
+    assert.match(html, new RegExp(`href="/${region}/sets/pitch-black#chase-cards"`));
+    assert.doesNotMatch(t, /no singles data|no prices for single cards|don.t publish what any single card/i, "the site has these prices since 30 November");
+  }
+  // No fresh card prices: the release day and the box, and the question answered without a number.
+  const bare = text(render(slug, "us")).replace(/ ([,.)])/g, "$1").trim();
+  assert.ok(bare.startsWith("Pitch Black came out on 17 July 2026. Its cheapest booster box is $150.49 in the US on 14 Oct 2026"), bare.slice(0, 160));
+  assert.doesNotMatch(bare, /market price is what|Most valuable/);
+  assert.match(bare, /We have no market price for its cards right now/);
+  // A set that isn't out has no cards on sale, whatever a file says.
+  const early = text(render("delta-reign-chase-cards", "us", { ...fixture("delta-reign-chase-cards"), chase: { "delta-reign": dearest }, chaseRead }));
+  assert.doesNotMatch(early, /Most valuable|US\$136\.14/);
+});
+
+test("an opening counts only what a shop can send today, and names a saving only when two sellers back it (2026-12-26)", () => {
+  // Christmas gifts: the next set's bundle is on pre-order, so it is no gift "in stock", however cheap.
+  const gifts = fixture("pokemon-tcg-christmas-gift-guide");
+  const next = upcomingSets(TODAY)[0].code;
+  const opening = (data: GuideData) => text(renderToStaticMarkup(React.createElement(React.Fragment, null, GUIDE_MODULES["pokemon-tcg-christmas-gift-guide"].outline(REGIONS.us, data).intro)));
+  assert.equal(opening({ ...gifts, cards: sorted([...gifts.cards, card(next, "Booster Bundle", 199, 30)]) }), opening(gifts));
+  // A case: one shop's lone price is the likeliest to be wrong.
+  const cases = fixture("pokemon-case-vs-booster-boxes");
+  const saving = /The biggest saving in the US on 14 Oct 2026 is \$40\.00/;
+  assert.match(text(render("pokemon-case-vs-booster-boxes", "us", cases)), saving);
+  const lone = { ...cases, bySet: { ...cases.bySet, me5: cases.bySet.me5.map((p) => (p.productType === "Booster Box Case" ? { ...p, inStockStores: 1 } : p)) } };
+  assert.doesNotMatch(text(render("pokemon-case-vs-booster-boxes", "us", lone)), /The biggest saving/);
+});
+
+test("the Black Friday guide says so once it is over, and leads to today's deals (2026-12-26)", () => {
+  const during = text(render("pokemon-black-friday-2026", "us"));
+  assert.match(during, /Black Friday is Friday 27 November 2026/);
+  const html = render("pokemon-black-friday-2026", "us", { ...fixture("pokemon-black-friday-2026"), today: "2026-12-26" });
+  assert.match(text(html), /^\s*Black Friday 2026 is over/);
+  assert.doesNotMatch(text(html), /Before the week starts/);
+  assert.match(html, /href="\/us\/deals"/);
 });
 
 test("live blocks: price, per pack (packs.ts) and the cheapest per pack marked, in the region's currency", () => {
@@ -765,7 +854,7 @@ test("Black Bolt: English never had a booster box, so the guide says that, and p
     const m = REGIONS[region].market;
     const html = render(slug, region);
     const t = text(html);
-    assert.ok(t.includes(`The Black Bolt booster box is a Japanese product, from ${money(13393, m)} in ${REGIONS[region].inName} today at 12 stores`), region);
+    assert.ok(t.includes(`The Black Bolt booster box is a Japanese product, from ${money(13393, m)} in ${REGIONS[region].inName} on 14 Oct 2026 at 12 stores`), region);
     assert.match(t, /English Black Bolt was never sold in a booster box/);
     assert.match(html, new RegExp(`href="/${region}/p/black-bolt-japanese-booster-box-sv11b"`));
     assert.ok(t.includes(`a Japanese Black Bolt box costs ${money(13393, m)} and a Japanese White Flare box ${money(12393, m)}`), region);

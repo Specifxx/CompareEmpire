@@ -2,7 +2,7 @@
 // word for word), its pack count (packs.ts, or "varies"), a live line from typeSummary (how many are in stock in the region right
 // now, and from what price) and a link to its type page.
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { money } from "@/lib/format";
 import type { RegionInfo } from "@/lib/regions";
 import { PRODUCT_TYPES, type ProductTypeInfo, type TypeKey } from "@/lib/sealed-title";
@@ -10,7 +10,7 @@ import { TYPE_ABOUT } from "@/lib/type-about";
 import type { GuideData, TypeSummaryRow } from "./data";
 import { andList, blisterRange, fixedPacks, packsBySeries, perCase, specialEtbSets } from "./facts";
 import { GUIDE_BY_SLUG } from "./index";
-import { Checked, GuideBody, Lede, PACK_SOURCE, typeHref, whereToBuy, type BodyProps, type GuideOutline, type GuideSection } from "./kit";
+import { Checked, GuideBody, Lede, OnDay, PACK_SOURCE, typeHref, whereToBuy, type BodyProps, type GuideOutline, type GuideSection } from "./kit";
 
 const GUIDE = GUIDE_BY_SLUG.get("pokemon-sealed-products-explained")!;
 
@@ -90,6 +90,12 @@ function TypeCard({ r, t, row, listed }: { r: RegionInfo; t: ProductTypeInfo; ro
 
 export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   const byLabel = new Map(data.types.map((row) => [row.productType, row]));
+  // The opening's prices: the four main kinds, smallest first, each from its cheapest in-stock listing today.
+  const from = (["Booster Pack", "Booster Bundle", "Elite Trainer Box", "Booster Box"] as const).flatMap((label) => {
+    const row = byLabel.get(label);
+    return row && row.inStock > 0 && row.fromCents != null ? [{ label, cents: row.fromCents }] : [];
+  });
+  const packs = { "Booster Pack": null, "Booster Bundle": fixedPacks("booster-bundle"), "Elite Trainer Box": null, "Booster Box": fixedPacks("booster-box") };
   const sections: GuideSection[] = PRODUCT_TYPES.map((t, i) => ({
     id: t.slug,
     title: t.plural,
@@ -101,8 +107,27 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
     intro: (
       <>
         <Lede>
-          Pokémon TCG cards are sold sealed in a handful of formats, from a single booster pack to a sealed case of booster boxes. Here’s every kind of sealed product we
-          compare, what each one holds, and how many are in stock in {r.inName} right now.
+          {from.length > 1 && (
+            <>
+              {from.map(({ label, cents }, i) => (
+                <Fragment key={label}>
+                  {i === 0 ? "A Pokémon " : `${i === from.length - 1 ? " and" : ","} ${label === "Elite Trainer Box" ? "an" : "a"} `}
+                  {label === "Elite Trainer Box" ? label : label.toLowerCase()}
+                  {packs[label] != null && ` (${packs[label]} packs)`}
+                  {i === 0 && " costs"} from <strong>{money(cents, r.market)}</strong>
+                  {i === 0 && (
+                    <>
+                      {" "}
+                      in {r.inName}
+                      <OnDay iso={data.checked} />
+                    </>
+                  )}
+                </Fragment>
+              ))}
+              .{" "}
+            </>
+          )}
+          Below: every kind of sealed Pokémon product, what each one holds, and how many are in stock.
         </Lede>
         <p className="mt-4 text-xs leading-5 text-muted">
           {PACK_SOURCE} Stock counts and from-prices are for {r.inName}.

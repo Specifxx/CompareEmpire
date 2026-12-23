@@ -18,6 +18,7 @@ import {
   linesFor,
   MsrpNote,
   Note,
+  OnDay,
   ProductTh,
   Prose,
   SetGroup,
@@ -67,18 +68,33 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   const pack = row("booster-pack");
   const box = row("booster-box");
   const bundle = row("booster-bundle");
+  const etb = row("etb");
+  // The opening's price: the newest of these sets with a booster box in stock today.
+  const now = sets.flatMap((s) => {
+    const p = linesFor(data.bySet[s.code], ["Booster Box"], s)[0]?.p;
+    return p ? [{ s, p }] : [];
+  })[0];
   // The types with more than packs in them (ETBs, Build & Battle), whose list price per pack is above a single pack's.
   const extras = (first?.rows ?? []).filter((x) => pack && x.perPack != null && x.perPack > pack.cents);
 
   return {
     intro: (
-      <>
-        <Lede>
-          MSRP is the manufacturer’s suggested retail price: for Pokémon TCG products sold in the US, the list price The Pokémon Company International sets. It’s a
-          yardstick, not a price anyone has to charge. Here are the list prices for {seriesPhrase(covered)} products, and how today’s cheapest US prices compare.
-        </Lede>
-        <MsrpNote />
-      </>
+      <Lede>
+        {pack && bundle && etb && box && (
+          <>
+            US MSRP: booster pack <strong>{money(pack.cents, "US")}</strong>, bundle <strong>{money(bundle.cents, "US")}</strong>, Elite Trainer Box{" "}
+            <strong>{money(etb.cents, "US")}</strong>, booster box <strong>{money(box.cents, "US")}</strong>.{" "}
+          </>
+        )}
+        {now && (
+          <>
+            A {now.s.name} box costs from <strong>{money(now.p.lowestPriceCents, "US")}</strong>
+            <OnDay iso={data.checked} />.{" "}
+          </>
+        )}
+        MSRP is the suggested retail price The Pokémon Company International sets: a yardstick, not a price anyone has to charge. Below: the list prices of{" "}
+        {seriesPhrase(covered)} products, with today’s cheapest US price beside each.
+      </Lede>
     ),
     sections: [
       {

@@ -1,4 +1,4 @@
-// Guide: is grading a Pokémon card worth it? A method, not a verdict: DexCompare has no single-card prices, no grading fees and no
+// Guide: is grading a Pokémon card worth it? A method, not a verdict: DexCompare has no graded prices, no grading fees and no
 // population data, so the guide never quotes any of them. It explains what grading costs, the break-even graded price and the
 // weighted average outcome across grades with ONE clearly labelled hypothetical example in round, currency-neutral numbers, and
 // pairs with the grading value calculator (src/content/tools). The live block is what the region's packs cost today (data.ts

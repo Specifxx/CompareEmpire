@@ -25,6 +25,7 @@ import {
   linesFor,
   MsrpNote,
   Note,
+  OnDay,
   PACK_SOURCE,
   PriceTable,
   Prose,
@@ -495,15 +496,14 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   return {
     intro: (
       <Lede>
-        An Elite Trainer Box’s price pays for its packs and for its sleeves, dice, storage box and, usually, a promo card, all in one. A booster box is packs alone. So the fair question
-        is how much the ETB charges for the extras.{" "}
-        {both.length ? (
+        {ex ? (
           <>
-            {lededCount(both.length, dearer.length, r)}{" "}
+            A {ex.set.name} pack costs <strong>{m(ex.etbPP)}</strong> in the Elite Trainer Box and <strong>{m(ex.boxPP)}</strong> in the booster box in {r.inName}
+            <OnDay iso={data.checked} />. {lededCount(both.length, dearer.length, r)}{" "}
           </>
         ) : null}
-        Here’s that figure for the {plural(sets.length, "newest set")} with a booster box, from {r.adjective} prices today, so you can decide whether the extras are
-        worth it to you.
+        A box is packs alone; an ETB’s price also pays for sleeves, dice, a storage box and, usually, a promo card. Below: what those extras cost in each of the{" "}
+        {plural(sets.length, "newest set")}.
       </Lede>
     ),
     sections,

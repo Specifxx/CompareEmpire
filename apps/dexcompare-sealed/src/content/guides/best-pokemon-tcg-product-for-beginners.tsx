@@ -9,14 +9,13 @@ import { TYPE_BY_LABEL } from "@/lib/sealed-title";
 import { TYPE_ABOUT } from "@/lib/type-about";
 import { BEGINNER_TYPES, type GuideData } from "./data";
 import { GUIDE_BY_SLUG } from "./index";
-import { Checklist, Decisions, GuideBody, guideHref, Lede, LiveBlock, NextLinks, productHref, Prose, typeHref, whereToBuy, type BodyProps, type GuideOutline, type GuideSection } from "./kit";
+import { Checklist, Decisions, GuideBody, guideHref, Lede, LiveBlock, NextLinks, OnDay, productHref, Prose, typeHref, whereToBuy, type BodyProps, type GuideOutline, type GuideSection } from "./kit";
+import { onShelf } from "./pokemon-tcg-gift-guide-australia";
 
 const GUIDE = GUIDE_BY_SLUG.get("best-pokemon-tcg-product-for-beginners")!;
 const LINK = "font-semibold text-brand hover:underline";
 /** At most this many products a type. */
 export const PER_TYPE = 4;
-
-const storesPhrase = (r: RegionInfo) => (r.market === "US" ? "US stores and TCGplayer" : `${r.adjective} stores`);
 
 /** One type's cheapest open products today, at most PER_TYPE. */
 export function picksOf(cards: readonly ProductCardData[], type: string): ProductCardData[] {
@@ -45,10 +44,13 @@ function Picks({ r, picks }: { r: RegionInfo; picks: readonly ProductCardData[] 
 }
 
 export function outline(r: RegionInfo, data: GuideData): GuideOutline {
-  const decks = picksOf(data.cards, "Deck");
-  const bb = picksOf(data.cards, "Build & Battle Box");
-  const bundles = picksOf(data.cards, "Booster Bundle");
-  const tins = picksOf(data.cards, "Tin");
+  const shelf = data.cards.filter((p) => onShelf(p, data.today));
+  const decks = picksOf(shelf, "Deck");
+  const bb = picksOf(shelf, "Build & Battle Box");
+  const bundles = picksOf(shelf, "Booster Bundle");
+  const tins = picksOf(shelf, "Tin");
+  // The opening names the deck most stores have, never the cheapest one: that is usually an old or tournament-replica deck.
+  const wide = shelf.filter((p) => p.productType === "Deck").sort((a, b) => b.inStockStores - a.inStockStores || a.lowestPriceCents! - b.lowestPriceCents! || a.slug.localeCompare(b.slug))[0] ?? null;
   const about = (label: string) => {
     const t = TYPE_BY_LABEL.get(label);
     return t ? TYPE_ABOUT[t.slug] : null;
@@ -106,13 +108,22 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
     },
     whereToBuy(r, { tcg: { query: "Pokemon Battle Academy", label: "Pokémon decks" } }),
   ];
-  const cheapest = [...decks, ...bb].sort((a, b) => a.lowestPriceCents! - b.lowestPriceCents!)[0] ?? null;
   return {
     intro: (
       <Lede>
-        New to the Pokémon Trading Card Game, or buying for someone who is? Start with something made to be played: a <strong>ready-to-play deck</strong> or a{" "}
-        <strong>Build &amp; Battle Box</strong>, not a booster box. {cheapest ? <>{storesPhrase(r)} have one in stock today from <strong>{money(cheapest.lowestPriceCents, r.market)}</strong>.</> : null}{" "}
-        Below is which to pick, and the cheapest of each in {r.inName} right now.
+        Start with a <strong>ready-to-play deck</strong>, not a booster box
+        {wide && (
+          <>
+            : the{" "}
+            <Link href={productHref(r, wide)} prefetch={false} className={LINK}>
+              {wide.name}
+            </Link>{" "}
+            costs from <strong>{money(wide.lowestPriceCents, r.market)}</strong> in {r.inName}
+            <OnDay iso={data.checked} />, at {plural(wide.inStockStores, "store")}
+          </>
+        )}
+        . A <strong>Build &amp; Battle Box</strong> is the other good first buy: packs, plus the cards to build a deck around them. Below: which to pick for whom, and the cheapest
+        of each kind right now.
       </Lede>
     ),
     sections,
