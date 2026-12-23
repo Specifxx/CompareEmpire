@@ -30,7 +30,7 @@ import { RRP_NOTE } from "@/lib/rrp";
 import { TYPE_BY_KEY, TYPE_BY_LABEL, TYPE_BY_SLUG, type TypeKey } from "@/lib/sealed-title";
 import { SET_BY_CODE, type PokemonSet } from "@/lib/sets";
 import type { GuideData } from "./data";
-import type { Guide } from "./index";
+import { latestGuides, nearGuides, type Guide } from "./index";
 
 // ─── The shape of a guide module ───────────────────────────────────────────────
 
@@ -689,6 +689,49 @@ export function GuideCard({ r, guide, headingLevel = 2, product }: { r: RegionIn
         </span>
       </div>
     </Link>
+  );
+}
+
+/**
+ * The end of a guide: the six nearest to it as cards (a swipe row on phones, as on the home page) and every other one as a line behind one
+ * tap. All sixty were cards until 2026-12-23: over thirty phone screens after the guide's last word. The lines are in the page, folded, so
+ * a crawler still finds every guide from every other.
+ */
+export function MoreGuides({ r, guide }: { r: RegionInfo; guide: Guide }) {
+  const near = nearGuides(guide, r.region);
+  const rest = latestGuides(r.region).filter((g) => g.slug !== guide.slug && !near.includes(g));
+  if (!near.length) return null;
+  return (
+    <>
+      <h2 className="mt-12 sub-h2">More guides</h2>
+      <ul
+        role="list"
+        className="-mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3"
+      >
+        {near.map((g) => (
+          <li key={g.slug} className="flex w-[78%] shrink-0 snap-start sm:w-auto">
+            <GuideCard r={r} guide={g} headingLevel={3} />
+          </li>
+        ))}
+      </ul>
+      {rest.length > 0 && (
+        <details className="note mt-8">
+          <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 px-4 font-semibold">
+            <span>Every other guide</span>
+            <span className="text-xs font-normal text-muted">{plural(rest.length, "guide")}</span>
+          </summary>
+          <ul role="list" className="border-t border-line px-2 py-1.5 sm:columns-2 lg:columns-3">
+            {rest.map((g) => (
+              <li key={g.slug} className="break-inside-avoid">
+                <Link href={guideHref(r, g.slug)} prefetch={false} className="flex min-h-11 items-center rounded-lg px-2 py-1.5 text-[15px] leading-5 text-muted hover:bg-raised hover:text-ink">
+                  {g.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </>
   );
 }
 
