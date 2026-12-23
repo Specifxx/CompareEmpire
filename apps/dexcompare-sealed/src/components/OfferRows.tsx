@@ -302,15 +302,17 @@ export function StoreRow({ d, preorder, top, bestStore, hint }: { d: StoreRowDat
           <span className="block h-5 rounded-full border border-line bg-surface px-2.5 text-xs font-semibold leading-[18px] text-muted sm:h-6 sm:leading-[22px]">Search</span>
         ) : d.stale ? (
           <StockPill state={d.state} preorder={preorder}>
-            Stale price as of <Ago iso={d.lastSeen} initial={d.ago} />
+            <span>
+              Stale price as of <Ago iso={d.lastSeen} initial={d.ago} />
+            </span>
           </StockPill>
         ) : (
           <StockPill state={d.state} preorder={preorder}>
             {/* BUG-08: a price read 12 hours ago must not read as fresh stock. The pill carries its age: "In stock as of 9 hours ago". */}
             {d.open && d.lastSeen && d.ago ? (
-              <>
+              <span>
                 {preorder ? "Pre-order" : "In stock"} as of <Ago iso={d.lastSeen} initial={d.ago} />
-              </>
+              </span>
             ) : (
               offerStockLabel(d.state, preorder)
             )}
@@ -408,9 +410,9 @@ function LeanRow({ d, preorder }: { d: StoreRowData; preorder: boolean }) {
       <div className="or-stock">
         <StockPill state={d.state} preorder={preorder}>
           {d.open && d.lastSeen && d.ago ? (
-            <>
+            <span>
               {preorder ? "Pre-order" : "In stock"} as of <Ago iso={d.lastSeen} initial={d.ago} />
-            </>
+            </span>
           ) : (
             offerStockLabel(d.state, preorder)
           )}

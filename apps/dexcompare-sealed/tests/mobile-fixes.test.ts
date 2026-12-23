@@ -44,6 +44,8 @@ test("BUG-08: the stock pill carries its age, never a bare 'In stock'", () => {
   assert.match(html, /3 hours ago/);
   // every "In stock" on the page is an "In stock as of …": no row reads as freshly checked
   assert.equal([...html.matchAll(/In stock/g)].length, [...html.matchAll(/In stock as of/g)].length);
+  // the pill is a flex row: the words and the time are one child, or its gap opens a hole in the sentence
+  assert.equal([...html.matchAll(/class="sp sp-open"><span>In stock as of <time[^>]*>3 hours ago<\/time><\/span><\/span>/g)].length, 2);
 });
 
 test("BUG-01: a checkout URL is labelled 'Go to checkout', a product URL keeps 'View deal'", () => {
