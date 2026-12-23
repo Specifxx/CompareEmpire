@@ -4179,3 +4179,15 @@ and 646 KB of HTML. Nobody had chosen that; the list grew with every guide.
 - **Every other guide is a line in a folded list** ("Every other guide", one tap). The links are all still in the page, so a search engine
   or an assistant finds each guide from every other as before (`tests/more-guides.test.ts` counts them).
 - The same page is now 13,000 px long on a phone and 423 KB. Undo: draw `guidesFor(r.region)` as `GuideCard`s again in the guide page.
+
+## 2026-12-23: Every file a link picture opens is named in next.config.js
+
+On 22 and 23 December Rift Compare's links to its posts, sets and lists showed no picture for 15 hours: a release had not packed the
+typeface with the functions that draw them, and each answered with an error. Next packs a file with a function by itself only when it can
+follow the read in that function's own code. Our pictures open their typeface in shared code (`lib/og-card.tsx`), so it is down to how a
+build happens to be divided. A trial build of today's main packed no typeface with `/[region]/deals/opengraph-image`, while the live site
+still answered with a picture.
+
+- `outputFileTracingIncludes` now names the typefaces for `/og/**` and every `opengraph-image`, and the photos of `/og/upc` and
+  `/og/preorders/*`. A trial build holds them for all eleven pictures.
+- `tests/picture-files.test.ts` follows each picture's code and fails when it opens a file that is not named there.
