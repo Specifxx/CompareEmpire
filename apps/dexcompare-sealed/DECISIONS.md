@@ -4040,3 +4040,26 @@ The phone bar's "Shortlist" tab and the header's cart open a drawer that is empt
 The rows have had no such button since 12 December (`CART_ADD_ON` in `components/cart/CartAddButton.tsx`, the owner's cut). The drawer and /cart now say what helps with
 an order of several products, Best Basket, with a button to it in the visitor's own region (`regionPage`), then the deals. Prices saved before 12 December still show and
 still check out. If the save button comes back, `tests/shortlist-empty.test.ts` says so and the old words can too.
+
+## 2026-12-23: Search: a long word with one letter wrong is put right beside a word nothing has
+
+From reading everyday searches against the new search of the same day (above). "prismtic evolutions sleeve" stayed as typed, because "sleeve" is a word no
+product has and the rule was all or nothing. A word of eight letters or more with one letter wrong is now put right on its own; a shorter one still waits until every
+word can be placed ("heroic charge" stays). A search of words that name no product ("in stock", "pre order", "cheap") lists every product, not the ones with a word
+that starts like one of them. Every letter typed asks again about the words before it, so the answers are kept: a keystroke costs 3.1 ms where it cost 5.4.
+252 everyday searches give the same products as before but one ("stocking stuffer", which now shows the Stacking Tins as the closest). `tests/search-words.test.ts`.
+
+## 2026-12-23: One Sort box over a list, and it says the order the list is in
+
+The browse page had two Sort boxes on a computer: its own ("Recommended") and a second one a row lower that said "Price: low to high". The second bar took every list
+to be cheapest first, so that was its default everywhere and picking it did nothing. Only the type pages are: a set's page goes by kind of product and /deals puts the
+biggest saving first. Its price filter also covered only the 48 cards on the page, so "Under $50" showed a few of the 593 there are in the US.
+
+- **The browse page's own bar alone sorts and picks the set and the price** (`BrowseGrid.tsx`). A price band works over every product, is in the address
+  (`?price=0-50`, `bandKey` in `lib/grid-sort.ts`) and in the phone's Filters sheet. The second bar (`GridControls.tsx`) keeps what the first lacks: era, language where
+  there is more than one, and the Premium filters, padlocked as before.
+- **Elsewhere the box names the order the list is really in** (`ownSort`): "Price: low to high" only when every price is in order, else "Recommended", on /deals
+  "Biggest saving". Picking the price then sorts by it.
+- The bar reads its cards again whenever the list changes. Its mark was the first product and the length, so a search that kept both left the old cards filtered.
+
+`tests/grid-sort.test.ts`. The server's HTML keeps the same products in the same order.

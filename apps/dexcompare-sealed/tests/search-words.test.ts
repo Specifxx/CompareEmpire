@@ -85,9 +85,7 @@ test("words that name no product are left out only when nothing has them", () =>
   assert.deepEqual(names("chilling reign booster box 36 packs"), ["Chilling Reign Booster Box"]);
   assert.deepEqual(names("surging sparks booster pack"), [], "a box is not a pack: it is only the closest");
   assert.equal(findProducts(MARKET, "surging sparks booster pack").closest[0].name, "Surging Sparks Booster Box");
-  const every = names("pokemon cards");
-  assert.equal(every.length, MARKET.length, "a search that names no product is every product");
-  assert.equal(names("cheap").length, 0, "…but a price word alone is not");
+  for (const q of ["pokemon cards", "in stock", "cheap"]) assert.equal(names(q).length, MARKET.length, `"${q}" names no product: every product`);
 });
 
 test("a year no product has is left out, and a product of another year is never shown as found", () => {
@@ -116,6 +114,7 @@ test("nothing has every word: the closest products, never counted as found", () 
   assert.equal(closest("mega evolution etb gardevoir")[0], "Mega Evolution Elite Trainer Box", "set and kind named: before a name with the odd word");
   assert.deepEqual(closest("heroic charge tin"), ["30th Celebration - Mini Tin - Pikachu"], '"charge" is not read as "change"');
   assert.deepEqual(closest("heroic charge"), [], "no word we know: nothing is close");
+  assert.equal(closest("prismtic evolutions sleeve")[0].startsWith("Prismatic Evolutions"), true, "…but a long word with one letter wrong is still read");
   assert.deepEqual(closest("graded"), []);
   assert.equal(closest("burning shadows sleeved booster jangmo")[0], "Burning Shadows Booster Box");
   assert.deepEqual(findProducts(MARKET, "vivid voltage booster box").closest, [], "a search that finds something has no such list");
