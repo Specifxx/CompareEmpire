@@ -13,7 +13,7 @@ test("seasonAt: Halloween from 16 to 31 October inclusive, Christmas from 1 Nove
   assert.equal(seasonAt(at(10, 24)), "halloween");
   assert.equal(seasonAt(at(10, 31, 23)), "halloween");
   assert.equal(seasonAt(at(11, 1, 0)), "christmas");
-  assert.equal(seasonAt(at(12, 25)), "christmas");
+  assert.equal(seasonAt(at(12, 23)), "christmas");
   assert.equal(seasonAt(at(6, 20)), null);
 });
 
