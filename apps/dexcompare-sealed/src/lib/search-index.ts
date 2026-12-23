@@ -124,11 +124,14 @@ export function queryWords(q: string): string[] {
 
 /** "boxes" → "box", "etbs" → "etb", "tins" → "tin": a plural typed for a singular label. */
 function singular(w: string): string | null {
-  if (w.length < 4) return null;
-  if (/(?:x|s|z|ch|sh)es$/.test(w)) return w.slice(0, -2);
-  if (w.endsWith("s") && !w.endsWith("ss")) return w.slice(0, -1);
-  return null;
+  let one = SINGULARS.get(w);
+  if (one === undefined) {
+    one = w.length < 4 ? null : /(?:x|s|z|ch|sh)es$/.test(w) ? w.slice(0, -2) : w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : null;
+    SINGULARS.set(w, one);
+  }
+  return one;
 }
+const SINGULARS = new Map<string, string | null>(); // asked for every word of every product at every letter typed
 
 /** Words in a row, plurals as singulars: "Mini Tins" and "mini tin" are the same line. */
 const plain = (ws: readonly string[]) => ` ${ws.map((w) => singular(w) ?? w).join(" ")}`;
@@ -332,6 +335,16 @@ function split(w: string, vocab: Map<string, number>, parts: number): string[] |
  * eight or more, and a figure is never a typo), the start of a longer one still being typed, or words typed without a space.
  */
 function meant(w: string, vocab: Map<string, number>): Map<string, number> {
+  let kept = MEANT.get(vocab);
+  if (!kept) MEANT.set(vocab, (kept = new Map()));
+  let out = kept.get(w);
+  if (!out) kept.set(w, (out = readings(w, vocab)));
+  return out;
+}
+
+// Each letter typed asks again for every word before it.
+const MEANT = new WeakMap<Map<string, number>, Map<string, Map<string, number>>>();
+function readings(w: string, vocab: Map<string, number>): Map<string, number> {
   const out = new Map<string, number>();
   const known = [...vocab.keys()];
   if (w.length < 3 || startsOneOf(w, known)) return out;
@@ -388,21 +401,18 @@ function respell(cards: readonly ProductCardData[], ws: readonly string[]): stri
 
 /**
  * The words with the typos put right that nothing in the catalogue starts with ("laspras 31" → lapras 31), when every word but the
- * figures can be: a word we cannot place ("heroic charge") says that the others may be right too, and stay as they are.
+ * figures can be: a word we cannot place ("heroic charge") says that the others may be right too, and only a long one with one letter
+ * wrong is put right beside it ("prismtic evolutions sleeve").
  */
 function putRight(ws: readonly string[], vocab: Map<string, number>): string[] {
   const known = [...vocab.keys()];
-  const out: string[] = [];
-  for (const w of ws) {
-    if (/^\d+$/.test(w) || startsOneOf(w, known)) {
-      out.push(w);
-      continue;
-    }
-    const best = [...meant(w, vocab)].sort((a, b) => a[1] - b[1] || (vocab.get(b[0]) ?? 0) - (vocab.get(a[0]) ?? 0) || codePointCompare(a[0], b[0]))[0];
-    if (!best) return [...ws];
-    out.push(...best[0].split(" "));
-  }
-  return out;
+  const read = ws.map((w): [string, number] | undefined =>
+    /^\d+$/.test(w) || startsOneOf(w, known)
+      ? [w, 0]
+      : [...meant(w, vocab)].sort((a, b) => a[1] - b[1] || (vocab.get(b[0]) ?? 0) - (vocab.get(a[0]) ?? 0) || codePointCompare(a[0], b[0]))[0],
+  );
+  const all = read.every(Boolean);
+  return read.flatMap((r, i) => (r && (all || r[1] === 0 || (r[1] === 1 && ws[i].length >= 8)) ? r[0].split(" ") : [ws[i]]));
 }
 
 /** The sets whose whole name is in the query; of two where one is part of the other, the longer ("Prismatic Evolutions", not "Evolutions"). */
@@ -487,6 +497,8 @@ function find(cards: readonly ProductCardData[], q: string): Found {
   for (const ws of tries) {
     const products = searchWith(cards, ws, ws === typed ? q : ws.join(" ")).filter(ofYear);
     if (products.length) return found(products);
+    // "in stock", "pre order": nothing but empty words names every product, not the ones with a word that starts like one of them.
+    if (typed.every((w) => FILLER.has(w) || STOP.has(w))) return found(everything(cards));
   }
   for (const ws of tries) {
     const fixed = respell(cards, ws);
