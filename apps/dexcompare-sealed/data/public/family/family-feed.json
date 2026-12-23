@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-23T09:50:35.194Z",
+ "generatedAt": "2026-12-23T16:49:45.795Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -254,20 +254,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Journey Together - 3 Pack Blister - Yanmega",
-   "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-yanmega",
-   "cents": 1500,
-   "currency": "USD",
-   "store": "Devastation Store Miami",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610940_in_1000x1000.jpg",
-   "refCents": 2747,
-   "refLabel": "median store price",
-   "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Terastal Festival ex Japanese Booster Pack (SV8a)",
    "url": "https://dexcompare.io/us/p/terastal-festival-ex-sv8a-japanese-booster-pack",
    "cents": 995,
@@ -277,6 +263,20 @@
    "refCents": 1699,
    "refLabel": "median store price",
    "savingPct": 41
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "30th Celebration Japanese Booster Pack (M6a)",
+   "url": "https://dexcompare.io/us/p/30th-celebration-m6a-japanese-booster-pack",
+   "cents": 795,
+   "currency": "USD",
+   "store": "Poke-Collect",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
+   "refCents": 999,
+   "refLabel": "median store price",
+   "savingPct": 20
   },
   {
    "kind": "deal",
@@ -296,6 +296,34 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
+   "title": "Abyss Eye Japanese Booster Pack (M5)",
+   "url": "https://dexcompare.io/uk/p/abyss-eye-m5-japanese-booster-pack",
+   "cents": 169,
+   "currency": "GBP",
+   "store": "Eterna Cards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/695111_in_1000x1000.jpg",
+   "refCents": 325,
+   "refLabel": "median store price",
+   "savingPct": 48
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
+   "title": "Mega Brave Japanese Booster Pack (M1L)",
+   "url": "https://dexcompare.io/uk/p/mega-brave-m1l-japanese-booster-pack",
+   "cents": 169,
+   "currency": "GBP",
+   "store": "Eterna Cards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/647498_in_1000x1000.jpg",
+   "refCents": 325,
+   "refLabel": "median store price",
+   "savingPct": 48
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
    "title": "30th Celebration Japanese Booster Pack (M6a)",
    "url": "https://dexcompare.io/uk/p/30th-celebration-m6a-japanese-booster-pack",
    "cents": 525,
@@ -310,6 +338,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
+   "title": "Mega Symphonia Japanese Booster Pack (M1S)",
+   "url": "https://dexcompare.io/uk/p/mega-symphonia-m1s-japanese-booster-pack",
+   "cents": 169,
+   "currency": "GBP",
+   "store": "Eterna Cards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/647499_in_1000x1000.jpg",
+   "refCents": 299,
+   "refLabel": "median store price",
+   "savingPct": 43
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
    "title": "Mega Brave Japanese Booster Box (M1L)",
    "url": "https://dexcompare.io/uk/p/mega-brave-m1l-japanese-booster-box",
    "cents": 5295,
@@ -319,48 +361,6 @@
    "refCents": 8999,
    "refLabel": "median store price",
    "savingPct": 41
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
-   "title": "Origin Forme Palkia VSTAR League Battle Deck",
-   "url": "https://dexcompare.io/uk/p/origin-forme-palkia-vstar-league-battle-deck",
-   "cents": 1200,
-   "currency": "GBP",
-   "store": "Gamers@Hart",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/484213_in_1000x1000.jpg",
-   "refCents": 1999,
-   "refLabel": "median store price",
-   "savingPct": 40
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
-   "title": "Nihil Zero Japanese Booster Pack (M3)",
-   "url": "https://dexcompare.io/uk/p/nihil-zero-m3-japanese-booster-pack",
-   "cents": 215,
-   "currency": "GBP",
-   "store": "Titan Cards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/674454_in_1000x1000.jpg",
-   "refCents": 350,
-   "refLabel": "median store price",
-   "savingPct": 39
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
-   "title": "Ninja Spinner Japanese Booster Pack (M4)",
-   "url": "https://dexcompare.io/uk/p/ninja-spinner-m4-japanese-booster-pack",
-   "cents": 245,
-   "currency": "GBP",
-   "store": "Titan Cards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/683776_in_1000x1000.jpg",
-   "refCents": 400,
-   "refLabel": "median store price",
-   "savingPct": 39
   },
   {
    "kind": "deal",
@@ -498,9 +498,23 @@
    "currency": "EUR",
    "store": "Spielewelt Amberg",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/256124_in_1000x1000.jpg",
-   "refCents": 1547,
+   "refCents": 1499,
    "refLabel": "median store price",
-   "savingPct": 42
+   "savingPct": 41
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "Shiny Treasure ex Japanese Booster Pack (SV4a)",
+   "url": "https://dexcompare.io/eu/p/shiny-treasure-ex-sv4a-japanese-booster-pack",
+   "cents": 999,
+   "currency": "EUR",
+   "store": "Side7",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565233_in_1000x1000.jpg",
+   "refCents": 1700,
+   "refLabel": "median store price",
+   "savingPct": 41
   },
   {
    "kind": "deal",
@@ -513,20 +527,6 @@
    "store": "Gem Cards",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/580710_in_1000x1000.jpg",
    "refCents": 498,
-   "refLabel": "median store price",
-   "savingPct": 40
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
-   "title": "Obsidian Flames Booster Pack",
-   "url": "https://dexcompare.io/eu/p/obsidian-flames-booster-pack",
-   "cents": 599,
-   "currency": "EUR",
-   "store": "Spielewelt Amberg",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/501256_in_1000x1000.jpg",
-   "refCents": 999,
    "refLabel": "median store price",
    "savingPct": 40
   },
