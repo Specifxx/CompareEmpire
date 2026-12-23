@@ -73,6 +73,7 @@ export const GUIDE_PHOTOS: Record<string, readonly number[]> = {
   "pokemon-legendary-stadium-cards": [712094, 712102, 712097],
   "every-mega-evolution-pokemon-ex": [644298, 644279, 644362],
   "jensen-huang-nvidia-pokemon-card-prices": [712094, 712102, 712099],
+  "pokemon-booster-box-prices-by-country": [712094],
 };
 
 export function guidePhotoUrls(slug: string): string[] {

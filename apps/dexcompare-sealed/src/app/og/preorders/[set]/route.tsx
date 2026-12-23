@@ -2,18 +2,19 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { BALL_DATA_URI } from "@/lib/logo-mark";
+import { asJpeg } from "@/lib/og/jpeg";
 import { OG_SIZE } from "@/lib/og-card";
 import { preorderGuideBySlug } from "@/lib/preorder-guides";
 import { setPricedIn } from "@/lib/priced-sets";
 import { PREORDER_OG_ART } from "@/lib/preorder-og";
-import { formatRelease } from "@/lib/release";
+import { formatRelease, isPreorderSet } from "@/lib/release";
 import { REGION_LIST } from "@/lib/regions";
 
 // /og/preorders/<set>: the pre-order page's share card (its og:image in every region), modelled on RiftCompare's
-// /radiance-preorders image: the logo, an "OUT <date>" pill, the set's name, "pre-order prices", one line on what the page compares,
-// the region chips and "Daily", with the set's real sealed products on the right. No price and no live count: Reddit, Discord and X
-// cache a share image, so anything that changes would go stale. The date is lib/sets.ts's, the art is committed under
-// public/preorders/<set slug>/ (TCGplayer's product photos, downloaded once) and read from disk: no database, no network.
+// /radiance-preorders image: the logo, an "OUT <date>" pill, the set's name, "pre-order prices" ("store prices" once the set is out),
+// one line on what the page compares, the region chips and "Daily", with the set's real sealed products on the right. No price and no
+// live count: Reddit, Discord and X cache a share image, so anything that changes would go stale. The date is lib/sets.ts's, the art is
+// committed under public/preorders/<set slug>/ (TCGplayer's product photos, downloaded once) and read from disk: no database, no network.
 // Not prerendered (no generateStaticParams): drawn on its first request and kept by Vercel's CDN for a day (the header below).
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -36,14 +37,14 @@ const POSE = [
   { left: 300, top: 285, w: 145, rotate: 8 },
 ];
 
-export function GET(_req: Request, { params }: { params: { set: string } }) {
+export async function GET(_req: Request, { params }: { params: { set: string } }) {
   const found = preorderGuideBySlug(params.set);
   // No store prices the set anywhere yet: no page, so no share card (lib/priced-sets.ts).
   if (!found || !setPricedIn(found.set.code)) return new Response("Not found", { status: 404 });
   const { set } = found;
   const arts = (PREORDER_OG_ART[set.slug] ?? []).map((f) => art(set.slug, f));
   const nameSize = set.name.length > 14 ? 64 : 84;
-  return new ImageResponse(
+  return asJpeg(new ImageResponse(
     (
       <div
         style={{
@@ -83,7 +84,7 @@ export function GET(_req: Request, { params }: { params: { set: string } }) {
             </div>
             <div style={{ display: "flex", flexDirection: "column", marginTop: 20 }}>
               <span style={{ fontSize: nameSize, fontWeight: 800, letterSpacing: -3, lineHeight: 1 }}>{set.name}</span>
-              <span style={{ fontSize: 54, fontWeight: 800, color: BRAND, letterSpacing: -2, lineHeight: 1.15 }}>pre-order prices</span>
+              <span style={{ fontSize: 54, fontWeight: 800, color: BRAND, letterSpacing: -2, lineHeight: 1.15 }}>{isPreorderSet(set.code) ? "pre-order prices" : "store prices"}</span>
             </div>
             <div style={{ display: "flex", marginTop: 18, fontSize: 28, fontWeight: 600, color: MUTED, lineHeight: 1.3 }}>
               Booster boxes, ETBs and bundles at every store we track, side by side.
@@ -127,5 +128,5 @@ export function GET(_req: Request, { params }: { params: { set: string } }) {
         { name: "Bricolage", data: font("BricolageGrotesque-SemiBold.ttf"), weight: 600, style: "normal" },
       ],
     },
-  );
+  ));
 }

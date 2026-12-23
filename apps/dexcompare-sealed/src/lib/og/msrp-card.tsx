@@ -4,6 +4,7 @@
 // the page cannot back. Photos are read when the picture is drawn (once a day: the route is CDN-held); one that fails is a plain tile.
 import { ImageResponse } from "next/og";
 import { NEAR_RETAIL_PCT } from "@/lib/near-retail";
+import { asJpeg } from "@/lib/og/jpeg";
 import { BRAND, BrandHeader, INK, LINE, MUTED, OG_SIZE, ogFonts } from "@/lib/og-card";
 import { plateData } from "@/lib/og/photo-card";
 import { SET_BY_CODE } from "@/lib/sets";
@@ -45,11 +46,11 @@ const cut = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1).trimE
 const GAP = 16;
 const tileWidth = (n: number) => Math.min(340, Math.floor((1200 - 2 * 52 - (n - 1) * GAP) / n));
 
-/** The picture as a PNG response. `day` is the day the prices were read: "22 Dec 2026". */
-export async function msrpCard({ tiles, total, day }: { tiles: MsrpTile[]; total: number; day: string | null }): Promise<ImageResponse> {
+/** The picture as a JPEG (lib/og/jpeg.ts says why). `day` is the day the prices were read: "22 Dec 2026". */
+export async function msrpCard({ tiles, total, day }: { tiles: MsrpTile[]; total: number; day: string | null }): Promise<Response> {
   const photos = await Promise.all(tiles.map((t) => plateData(t.imageUrl)));
   const w = tileWidth(tiles.length);
-  return new ImageResponse(
+  return asJpeg(new ImageResponse(
     (
       <div
         style={{
@@ -95,5 +96,5 @@ export async function msrpCard({ tiles, total, day }: { tiles: MsrpTile[]; total
       </div>
     ),
     { ...OG_SIZE, fonts: [...ogFonts()] },
-  );
+  ));
 }
