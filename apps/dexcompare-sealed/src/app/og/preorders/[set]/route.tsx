@@ -1,21 +1,23 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { setPhotos } from "@/lib/data";
 import { BALL_DATA_URI } from "@/lib/logo-mark";
 import { asJpeg } from "@/lib/og/jpeg";
+import { productPhoto } from "@/lib/og/trim";
 import { OG_SIZE } from "@/lib/og-card";
 import { preorderGuideBySlug } from "@/lib/preorder-guides";
 import { setPricedIn } from "@/lib/priced-sets";
-import { PREORDER_OG_ART } from "@/lib/preorder-og";
+import { placed, preorderPhotoUrls, SPACE } from "@/lib/preorder-og";
 import { formatRelease, isPreorderSet } from "@/lib/release";
 import { REGION_LIST } from "@/lib/regions";
 
 // /og/preorders/<set>: the pre-order page's share card (its og:image in every region), modelled on RiftCompare's
 // /radiance-preorders image: the logo, an "OUT <date>" pill, the set's name, "pre-order prices" ("store prices" once the set is out),
 // one line on what the page compares, the region chips and "Daily", with the set's real sealed products on the right. No price and no
-// live count: Reddit, Discord and X cache a share image, so anything that changes would go stale. The date is lib/sets.ts's, the art is
-// committed under public/preorders/<set slug>/ (TCGplayer's product photos, downloaded once) and read from disk: no database, no network.
-// Not prerendered (no generateStaticParams): drawn on its first request and kept by Vercel's CDN for a day (the header below).
+// live count: Reddit, Discord and X cache a share image, so anything that changes would go stale. The date is lib/sets.ts's, the photos
+// are TCGplayer's of the products in the day's data (lib/preorder-og.ts), so a new set has them the day its products do.
+// Never prerendered: drawn on its first request and kept by Vercel's CDN for a day (the header below).
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -24,25 +26,17 @@ const MUTED = "#5c606c";
 const BRAND = "#d2300a";
 const LINE = "#e4e3de";
 const CDN = "public, s-maxage=86400, stale-while-revalidate=86400";
+const MISSED = "public, s-maxage=60";
 
 const font = (file: string) => readFileSync(join(process.cwd(), "src/app/fonts", file));
-const art = (slug: string, file: string) =>
-  `data:image/jpeg;base64,${readFileSync(join(process.cwd(), "public", "preorders", slug, file)).toString("base64")}`;
-
-// Where each product sits (matching PREORDER_OG_ART's order): the ETB and bundle behind, the box in front, the pack leaning on it.
-const POSE = [
-  { left: 0, top: 90, w: 290, rotate: -6 },
-  { left: 275, top: 70, w: 195, rotate: 5 },
-  { left: 80, top: 270, w: 225, rotate: 0 },
-  { left: 300, top: 285, w: 145, rotate: 8 },
-];
 
 export async function GET(_req: Request, { params }: { params: { set: string } }) {
   const found = preorderGuideBySlug(params.set);
   // No store prices the set anywhere yet: no page, so no share card (lib/priced-sets.ts).
   if (!found || !setPricedIn(found.set.code)) return new Response("Not found", { status: 404 });
   const { set } = found;
-  const arts = (PREORDER_OG_ART[set.slug] ?? []).map((f) => art(set.slug, f));
+  const urls = preorderPhotoUrls(await setPhotos(set.code).catch(() => []));
+  const photos = (await Promise.all(urls.map((url) => productPhoto(url)))).flatMap((photo) => photo ?? []);
   const nameSize = set.name.length > 14 ? 64 : 84;
   return asJpeg(new ImageResponse(
     (
@@ -99,30 +93,24 @@ export async function GET(_req: Request, { params }: { params: { set: string } }
             <div style={{ display: "flex", marginLeft: 6, color: BRAND, fontSize: 24, fontWeight: 800 }}>Daily</div>
           </div>
         </div>
-        <div style={{ display: "flex", position: "relative", width: 540, height: 630 }}>
-          {arts.map((src, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={i}
-              src={src}
-              alt=""
-              width={POSE[i].w}
-              style={{
-                position: "absolute",
-                left: 30 + POSE[i].left,
-                top: POSE[i].top,
-                transform: `rotate(${POSE[i].rotate}deg)`,
-                borderRadius: 14,
-                boxShadow: "0 24px 48px -12px rgba(24,22,18,0.35)",
-              }}
-            />
+        <div style={{ display: "flex", position: "relative", ...SPACE }}>
+          {placed(photos).map((p) => (
+            <div key={p.layer} style={{ display: "flex", position: "absolute", left: p.left, top: p.top, width: p.width, height: p.height, transform: `rotate(${p.turn}deg)` }}>
+              {/* The shadow is three plain steps: a blurred one takes half a second to draw, and there is one a product. */}
+              {[12, 8, 4].map((down) => (
+                <div key={down} style={{ position: "absolute", left: down / 2, top: down, width: p.width - down, height: p.height, borderRadius: 14, background: "rgba(24,22,18,0.08)" }} />
+              ))}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.src} alt="" width={p.width} height={p.height} style={{ borderRadius: 14 }} />
+            </div>
           ))}
         </div>
       </div>
     ),
     {
       ...OG_SIZE,
-      headers: { "Cache-Control": "public, max-age=0", "Vercel-CDN-Cache-Control": CDN },
+      // The words alone, because no photo came, are held a minute, never a day: the next request asks for the photos again.
+      headers: { "cache-control": "public, max-age=0", "Vercel-CDN-Cache-Control": photos.length ? CDN : MISSED },
       fonts: [
         { name: "Bricolage", data: font("BricolageGrotesque-ExtraBold.ttf"), weight: 800, style: "normal" },
         { name: "Bricolage", data: font("BricolageGrotesque-SemiBold.ttf"), weight: 600, style: "normal" },

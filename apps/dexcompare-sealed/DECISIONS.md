@@ -4261,3 +4261,22 @@ heavier (676 KB the heaviest); the giveaway's was 533 KB and the UPC page's 475.
 - **The prices-by-country guide's link shows a real booster box.** It was the one guide left with a cover of words only (owner, 18 December:
   a real product photo on every guide); `tests/guide-photos.test.ts` now covers it.
 - `tests/og-jpeg.test.ts`. Undo: revert this change. No address, title or text on a page changed.
+
+## 2026-12-23: A pre-order page's link shows the set's products, for every set, by itself
+
+A shared link shows its picture before anybody reads a word of the page. `/og/preorders/<set>` drew the products from files committed by
+hand, and only Delta Reign had any: a link to Flowing Fists (out 6 February) showed its name and date beside an empty half. The pages have
+come by themselves since 2 November (`blankGuide`), so every set after it would have been the same.
+
+- **Now the picture takes up to four of the set's products from the day's data, in TCGplayer's photos** (`lib/preorder-og.ts`): the booster
+  box in front, the Elite Trainer Box, the bundle, and a pack or the Build & Battle Box. A set without those shows what the most stores
+  sell. Never a shop's photo: Flowing Fists' booster pack has one, a blank white pack with the set's name on it.
+- **The white around a product is cut off first** (`lib/og/trim.ts`): some of TCGplayer's photos are tight and some padded to a square, and
+  drawn as they come the products would stand there at different sizes.
+- **A photo that does not come** leaves its place to the next product's. With none at all the words go out alone, for a minute. A browser
+  no longer keeps the picture for a year: next/og's own header had been sent beside ours.
+- **The drawing takes a third of the time** (1.0 s, was 3.1 with the new photos): a blurred shadow costs half a second each to draw. Three
+  plain steps look the same at the size a link is shown.
+- Delta Reign's four committed files are gone. Nothing else used them, and the same four products' photos take their place.
+- Both sets' pictures drawn with the real photos and looked at: 217 and 213 KB. `tests/preorder-og.test.ts`. MTG Compare gets the same.
+  Undo: revert this change. No address, title or text on a page changed.
