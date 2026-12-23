@@ -4134,3 +4134,33 @@ have no band, the same price and shop before and after, and no layout shift. Som
 - A reader without scripts (a search engine, an AI assistant) now finds the delivered price as the box's headline. The answer line above
   it, "Best buy" and the table still give the item price.
 - Pinned by two tests in `tests/ebay-offer-row.test.ts`. The same change is in MTG Compare.
+
+## 2026-12-23: Two ranked guides, "best … to buy right now", redone from the prices at every read
+
+The owner, 23 Dec: "the more new strategies we adopt and the more things we fix … we can bounce back … extensive research, A/B
+testing, and learning from others as well". ChatGPT's links have moved to "best of" lists: 66% of them in the first ten days of
+November 2026 against 38% a year before, and it favours pages with the year in the title (iPullRank, 416 prompts a day:
+ppc.land/best-of-lists-climb-to-65-of-ai-black-friday-toy-links-ipullrank-finds). We had "cheapest" pages and no "best" one.
+
+`/<region>/guides/best-pokemon-booster-boxes-to-buy` (every region but the UAE) and `…/best-pokemon-elite-trainer-boxes-to-buy` (US,
+UK, Canada, Europe; Australia has its own, New Zealand and Singapore have too few). Rules: `content/guides/ranked.ts`, words:
+`ranked-kit.tsx`, pinned by `tests/ranked-guides.test.ts`.
+
+- **"Best" is a rule a reader can check:** price per pack today, among released boxes that 5 or more of the country's stores have in
+  stock (3 where fewer than eight boxes reach that). A tie goes to the one more stores have. No opinion, no paid place.
+- **Then a pick for each reason to buy one:** a big chase card (the dearest card's TCGplayer price, never a chance of it), an older
+  series, a set with no booster box, Pokémon Center's version, the next set on pre-order, one well under its typical price. A pick comes
+  from the table's top ten, or stands apart when it is not in the ranking at all; "under its typical price" once picked a C$2,236 box.
+- **One wrong price can't win:** a box whose lowest price is more than a third below what the middle store asks is left out of the page
+  (`SOUND`; real lowest prices were 67% to 97% of it in seven countries on 23 Dec). A store is named only when the listings we read explain the price;
+  where TCGplayer is lowest, its price is named as its own with the cheapest store's beside it.
+- **The month in the title and "Updated" come from the prices' own date, never the clock,** and never go in the address. This is the one
+  exception to "`published` and `updated` are set by hand" (`ranked: true`, `guidePageTitle`). The sitemap gives these two the day of
+  the import; every other guide still has no lastmod.
+- **The answer is the first line under the h1** (`bestAnswer`, `lib/answer-lines.ts`): the box, its price and store, the two after it.
+- **Europe, New Zealand and Singapore are held back from Google alone** (`noindex: "google"`), as product pages there are since 22 Dec:
+  each country's list is its own, so other engines and assistants may show it.
+- Linked from the booster box and Elite Trainer Box lists, two older guides, product pages and the home shelf (the newest guides).
+- **Read about 21 January 2027:** each page against our best "cheapest box" guide over 28 days (figures in the data loop log). Under it,
+  no more of them. Undo: take the two entries out of `index.ts`, `modules.ts` and `photos.ts`, and redirect the addresses to
+  `cheapest-pokemon-booster-box` and `whats-in-a-pokemon-elite-trainer-box`.

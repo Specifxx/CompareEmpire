@@ -49,6 +49,8 @@ export const GUIDE_PHOTOS: Record<string, readonly number[]> = {
   "delta-reign-booster-box-vs-etb": [712094, 712102, 712097],
   "pitch-black-chase-cards": [692939, 692947, 692942],
   "best-pokemon-elite-trainer-boxes-australia": [712102, 712104],
+  "best-pokemon-booster-boxes-to-buy": [712094, 672394, 684444],
+  "best-pokemon-elite-trainer-boxes-to-buy": [712102, 684450, 672401],
   "pokemon-tcg-gift-guide-australia": [712097, 712102, 735958],
   "pokemon-tcg-christmas-gift-guide": [712097, 712102, 735958],
   "pokemon-tcg-stocking-stuffers": [712099, 712093, 735958],

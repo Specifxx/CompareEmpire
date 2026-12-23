@@ -121,6 +121,13 @@ test("static sitemap: every guide in each indexed region it is offered in, and n
   // The Pokémon Center ETB guide: US, UK and CA only (2026-12-04; the AU copy ranked 74 with no click).
   for (const r of ["us", "uk", "ca"]) assert.ok(urls.has(`${SITE_URL}/${r}/guides/pokemon-center-etb-vs-elite-trainer-box`), r);
   assert.ok(!urls.has(`${SITE_URL}/au/guides/pokemon-center-etb-vs-elite-trainer-box`));
+  // A ranked guide's list is redone at each import, so it carries the import's day (2026-12-23); every other guide has none.
+  const read = new Date("2026-12-23T00:47:00Z");
+  const dated = staticSitemap({ US: read, UK: read }).filter((e) => e.url.includes("/guides/") && e.lastModified);
+  assert.deepEqual(
+    dated.map((e) => e.url.replace(SITE_URL, "")).sort(),
+    ["us", "uk"].flatMap((r) => GUIDES.filter((g) => g.ranked).map((g) => `/${r}/guides/${g.slug}`)).sort(),
+  );
   const at = entries.find((e) => e.url === `${SITE_URL}/uk/guides/how-many-packs-in-pokemon-products`)!;
   assert.deepEqual([at.changeFrequency, at.priority, at.lastModified], ["weekly", 0.6, undefined], "editorial: no import-time lastmod");
   assert.equal(urls.size, entries.length, "no duplicate URLs");

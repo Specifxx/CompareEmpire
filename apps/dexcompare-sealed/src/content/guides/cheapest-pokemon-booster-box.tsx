@@ -9,7 +9,7 @@ import type { RegionInfo } from "@/lib/regions";
 import { formatRelease } from "@/lib/release";
 import { toolHref } from "../tools";
 import type { GuideData } from "./data";
-import { GUIDE_BY_SLUG } from "./index";
+import { GUIDE_BY_SLUG, guideFor } from "./index";
 import { BoxTable, boxRows, cheapestBySet, median } from "./booster-box-kit";
 import { Checklist, GuideBody, guideHref, Lede, LiveBlock, NextLinks, Note, PACK_SOURCE, Prose, SetChips, typeHref, whereToBuy, type BodyProps, type GuideOutline, type GuideSection } from "./kit";
 
@@ -84,6 +84,12 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
               If you already know which set you want, the question is narrower: what does <em>that</em> set&rsquo;s box cost today? Here are the newest sets with a booster box in stock in{" "}
               {r.inName}, newest first, each with its cheapest box. Older sets follow the same pattern further down the list on the{" "}
               <Link href={typeHref(r, "booster-box")}>booster boxes page</Link>.
+              {guideFor("best-pokemon-booster-boxes-to-buy", r.region) && (
+                <>
+                  {" "}
+                  Not sure which set? <Link href={guideHref(r, "best-pokemon-booster-boxes-to-buy")}>The best booster boxes to buy right now</Link> ranks them and says what each one is good for.
+                </>
+              )}
             </p>
           </Prose>
           <LiveBlock r={r} checked={data.checked}>

@@ -318,7 +318,7 @@ test("a guide's robots tag and hreflang follow guideIndexed: the Pokémon Center
   const robots = (m: { robots?: unknown }) => JSON.stringify(m.robots ?? null);
   for (const g of GUIDES) {
     for (const region of guideRegions(g)) {
-      const m = guideMeta({ params: { region, slug: g.slug } });
+      const m = await guideMeta({ params: { region, slug: g.slug } });
       assert.equal(robots(m).includes('"index":false'), !guideIndexed(region, g), `${region}/${g.slug}`);
       assert.equal(m.alternates?.canonical, `${SITE_URL}/${region}/guides/${g.slug}`, "its own canonical everywhere");
       const langs = Object.values((m.alternates?.languages ?? {}) as Record<string, string>);

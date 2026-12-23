@@ -10,13 +10,15 @@
 //   • No pull rates, expected value, investment, trend or "best time to buy" claims, no quotes, no invented dates or numbers.
 //   • Live numbers say "today" or "right now", with when the prices were checked. Nothing may match BANNED_COPY.
 //   • `published` and `updated` are editorial dates, set by hand when a guide is written or substantively edited. They are never
-//     the data refresh time: that is the byline's "prices checked".
+//     the data refresh time: that is the byline's "prices checked". The one exception is a `ranked` guide (ranked.ts, 2026-12-23): its
+//     whole list is redone from the prices at every read, so its page says "Updated" on the day they were read.
 //
 // ADDING A GUIDE: an entry here, a module beside this file (export `outline` and `Body`, see kit.tsx), its line in modules.ts and,
 // if it needs data, a case in data.ts (scoped, capped reads only: src/lib/db.ts). The page, the index, the sitemap and the
 // tests pick it up from here.
-import type { Region } from "../../lib/regions";
+import type { Region, RegionInfo } from "../../lib/regions";
 import { REGION_LIST } from "../../lib/regions";
+import { titleIn } from "../../lib/regional-copy";
 import { detailIndexed } from "../../lib/index-tiers";
 import type { TypeKey } from "../../lib/sealed-title";
 
@@ -87,7 +89,9 @@ export type GuideSlug =
   | "chaos-rising-booster-box-price"
   | "perfect-order-booster-box-price"
   | "pokemon-ultra-premium-collections-compared"
-  | "will-30th-celebration-etb-triple";
+  | "will-30th-celebration-etb-triple"
+  | "best-pokemon-booster-boxes-to-buy"
+  | "best-pokemon-elite-trainer-boxes-to-buy";
 
 export interface Guide {
   slug: GuideSlug;
@@ -102,6 +106,9 @@ export interface Guide {
   updated: string;
   /** Where the guide is offered: every region, or a list (the MSRP guide is US-only: rrp.ts has no other region's list price). */
   regions: "all" | readonly Region[];
+  /** A list ranked anew from every read of the prices (ranked.ts): its page's title names the country and the month of that read
+   *  (guidePageTitle), and that day is its "Updated". */
+  ranked?: true;
   /** Where Google is asked to index it, when narrower than the indexed regions (guideIndexed): the other copies stay live, noindex,
    *  their own canonical, no hreflang, out of the sitemap (2026-12-04, page scorecard: the AU copy of the Pokémon Center ETB guide). */
   indexRegions?: readonly Region[];
@@ -129,6 +136,34 @@ export function guideAuthors(g: Pick<Guide, "authors">): readonly string[] {
 }
 
 export const GUIDES: readonly Guide[] = [
+  {
+    slug: "best-pokemon-booster-boxes-to-buy",
+    title: "Best Pokémon Booster Boxes to Buy Right Now",
+    description: "Pokémon booster boxes ranked by today's price per pack, among boxes plenty of stores have in stock. Plus picks for chase cards and the next set.",
+    kicker: "Ranked today",
+    published: "2026-12-23",
+    updated: "2026-12-23",
+    // Not the UAE: no store there has a booster box in stock.
+    regions: ["us", "uk", "ca", "au", "eu", "nz", "sg"],
+    ranked: true,
+    topic: { types: ["booster-box", "booster-box-case"] },
+    ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
+    tools: ["value-checker", "trade-calculator"],
+  },
+  {
+    slug: "best-pokemon-elite-trainer-boxes-to-buy",
+    title: "Best Pokémon Elite Trainer Boxes to Buy Right Now",
+    description: "Pokémon Elite Trainer Boxes ranked by today's price per pack, with picks for a big chase card, the Pokémon Center version and the next set.",
+    kicker: "Ranked today",
+    published: "2026-12-23",
+    updated: "2026-12-23",
+    // Australia has its own guide (best-pokemon-elite-trainer-boxes-australia); New Zealand and Singapore have too few to rank.
+    regions: ["us", "uk", "ca", "eu"],
+    ranked: true,
+    topic: { types: ["etb", "pc-etb"] },
+    ebay: { context: "type:elite-trainer-boxes", heading: "Elite Trainer Boxes on eBay" },
+    tools: ["value-checker", "trade-calculator"],
+  },
   {
     slug: "flowing-fists-vs-delta-reign",
     title: "Pokémon Flowing Fists vs Delta Reign: Which to Buy",
@@ -1002,6 +1037,25 @@ export function latestGuides(region: Region, n = Infinity): Guide[] {
 export function guideFor(slug: string, region: Region): Guide | null {
   const g = GUIDE_BY_SLUG.get(slug);
   return g && guideRegions(g).includes(region) ? g : null;
+}
+
+/** The ranked guide about a product type in a region, or null: the type's own page links it. */
+export const rankedGuideFor = (type: TypeKey, region: Region): Guide | null => guidesFor(region).find((g) => g.ranked && g.topic.types?.[0] === type) ?? null;
+
+/** "December 2026": the month a day falls in, in UTC. */
+const monthOf = (iso: string, month: "long" | "short" = "long"): string => new Date(iso).toLocaleDateString("en-US", { month, year: "numeric", timeZone: "UTC" });
+
+/**
+ * A guide's title on its own page in one country: the h1, the <title> and the Article headline. A ranked guide's carries the country and
+ * the month the prices were read: "Best Pokémon Booster Boxes to Buy Right Now (December 2026)", "… to Buy in the UK (December 2026)".
+ * People and assistants look for this year's list, and this one is redone at every read, so the month is the data's, never the clock's.
+ * Everywhere else (cards, breadcrumb, links, the address) a guide keeps its plain title.
+ */
+export function guidePageTitle(g: Pick<Guide, "title" | "ranked">, r: Pick<RegionInfo, "region" | "name" | "inName" | "short" | "adjective">, checked: string | null): string {
+  if (!g.ranked || !checked) return titleIn(g.title, r);
+  const here = r.region === "us" ? g.title : g.title.replace(/ Right Now$/, ` in ${r.inName}`);
+  const whole = `${here} (${monthOf(checked)})`;
+  return whole.length <= 65 ? whole : `${here} (${monthOf(checked, "short")})`;
 }
 
 /** The <title>: the template adds " | DexCompare" (13 characters) when the whole still fits in 65; otherwise the title alone. */

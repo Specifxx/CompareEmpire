@@ -134,7 +134,10 @@ export function staticSitemap(
   // noindex,follow, live and linked from /charts).
   const history = readPriceHistory();
   for (const r of REGION_LIST) for (const w of detailIndexed(r.region) ? publishedWeeks(history, r.market).slice(0, 1) : []) out.push(url(`/${r.region}/charts/${w}`, new Date(`${w}T00:00:00Z`), "weekly", 0.5));
-  for (const r of REGION_LIST) for (const g of guidesFor(r.region).filter((x) => guideIndexed(r.region, x))) out.push(url(`/${r.region}/guides/${g.slug}`, null, "weekly", 0.6));
+  // A ranked guide (its `ranked`) is the exception: the list itself is redone at each import, so that is its lastmod.
+  for (const r of REGION_LIST)
+    for (const g of guidesFor(r.region).filter((x) => guideIndexed(r.region, x)))
+      out.push(url(`/${r.region}/guides/${g.slug}`, g.ranked ? lastmod[r.market] : null, g.ranked ? "daily" : "weekly", g.ranked ? 0.7 : 0.6));
   // The tools (src/content/tools): each tool in its TOOL_INDEX_REGIONS only, and the index where one is (2026-11-24). No lastmod:
   // their copy changes only when edited.
   for (const r of REGION_LIST) {

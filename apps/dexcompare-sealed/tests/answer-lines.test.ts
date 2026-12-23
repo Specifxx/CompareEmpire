@@ -8,6 +8,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { AnswerLead, AnswerLine } from "../src/components/AnswerLine";
 import {
   askedFirst,
+  bestAnswer,
   chaseAnswer,
   cheapestAnswer,
   dealsAnswer,
@@ -23,6 +24,7 @@ import {
   setAnswer,
   wantedAnswer,
   type AnswerCard,
+  type BestFact,
   type MsrpFact,
 } from "../src/lib/answer-lines";
 import { REGIONS } from "../src/lib/regions";
@@ -148,6 +150,24 @@ test("in stock at MSRP opens with the most wanted box and Elite Trainer Box at M
     "At MSRP or less in the US on 22 Dec 2026: Chaos Rising Booster Box $158.98 on TCGplayer (MSRP $161.64), Chaos Rising Elite Trainer Box $49.99 at Flipside Gaming (MSRP $49.99).",
   );
   assert.deepEqual(msrpAnswer(REGIONS.us, rows.slice(0, 1), DAY), []);
+});
+
+test("a ranked guide opens with the box at the top, where it is cheapest and what a pack comes to, then the two after it", () => {
+  const fact = (name: string, cents: number, store: string | null, more: Partial<BestFact> = {}): BestFact => ({ name, cents, perPack: Math.round(cents / 36), stores: 92, store: store ? { name: store, cents } : null, tcgplayer: false, ...more });
+  const boxes = [fact("Delta Reign", 14999, "Black Vault Gaming"), fact("Perfect Order", 14999, "Black Vault Gaming"), fact("Chaos Rising", 15999, null)];
+  assert.equal(
+    partsText(bestAnswer("booster box", REGIONS.us, boxes, DAY)),
+    "Best booster box in the US on 22 Dec 2026: Delta Reign, $149.99 at Black Vault Gaming ($4.17 a pack, 92 stores). Next: Perfect Order $149.99, Chaos Rising $159.99.",
+  );
+  // TCGplayer asks less than every store: its price is named as its own, with the cheapest store's beside it.
+  const etb = fact("Chaos Rising", 5800, null, { perPack: 644, stores: 67, store: { name: "Time Travelers Online", cents: 6499 }, tcgplayer: true });
+  assert.equal(
+    partsText(bestAnswer("Elite Trainer Box", REGIONS.us, [etb], DAY)),
+    "Best Elite Trainer Box in the US on 22 Dec 2026: Chaos Rising, $58.00 on TCGplayer, $64.99 at Time Travelers Online ($6.44 a pack, 67 stores).",
+  );
+  // No store known for the price: the price alone. Nothing to rank: no line.
+  assert.equal(partsText(bestAnswer("booster box", REGIONS.uk, [fact("Delta Reign", 15000, null, { perPack: 417, stores: 1 })], null)), "Best booster box in the UK today: Delta Reign, £150 (£4.17 a pack, 1 store).");
+  assert.deepEqual(bestAnswer("booster box", REGIONS.uk, [], DAY), []);
 });
 
 test("the release calendar opens with the next set, its day and its cheapest pre-orders", () => {
