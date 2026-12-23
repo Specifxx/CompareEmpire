@@ -2,12 +2,17 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import * as React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import type { ProductCardData } from "../src/lib/data";
 import { isNearRetail, msrpGapText, nearRetailCeiling, NEAR_RETAIL_PLACEMENT, pickNearRetail, pickWatch, vsMsrp } from "../src/lib/near-retail";
 import { PLACEMENTS } from "../src/lib/affiliate";
 import { popularLinks } from "../src/components/home/PopularPages";
 import { SETS } from "../src/lib/sets";
 
+const require = createRequire(import.meta.url);
+(globalThis as { React?: unknown }).React = React;
 const read = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
 const sv = SETS.find((s) => s.series === "Scarlet & Violet" && !s.noBoosterBox)!.code; // one that had every product below
 const old = SETS.find((s) => s.series !== "Scarlet & Violet" && s.series !== "Mega Evolution")?.code ?? null;
@@ -87,4 +92,26 @@ test("the page: US only, CDN-held, its own placement, alerts through the shared 
   assert.match(read("../src/app/(site)/page.tsx"), /<MsrpLink \/>/);
   assert.match(read("../src/app/[region]/page.tsx"), /href: NEAR_RETAIL_PATH/);
   assert.match(read("../src/app/[region]/p/[slug]/page.tsx"), /data-near-retail=""/);
+});
+
+test("the products come first: what explains the page is below them, and nothing that draws itself after loading sits above the first one", async () => {
+  const src = read("../src/app/[region]/in-stock-at-msrp/page.tsx");
+  assert.ok(src.indexOf("{i === 0 && push}") > src.indexOf("<NearRow row={row}"), "the notification button follows the first group");
+  assert.match(src, /<ul className="scroller /, "the groups are one row that scrolls sideways on a phone");
+  const before = process.env.PUBLIC_DATA_MODE;
+  process.env.PUBLIC_DATA_MODE = "files";
+  const R = require("react") as { cache?: unknown };
+  if (typeof R.cache !== "function") R.cache = (fn: unknown) => fn;
+  try {
+    const mod = (await import("../src/app/[region]/in-stock-at-msrp/page")) as { default: (a: { params: { region: string } }) => Promise<React.ReactElement> };
+    const html = renderToStaticMarkup(await mod.default({ params: { region: "us" } }));
+    const buy = html.indexOf('aria-label="Buy ');
+    if (buy < 0) return; // nothing near MSRP today
+    assert.ok(html.indexOf("Near retail means") > buy && html.indexOf('id="alerts"') > buy);
+    // A store's whole name is on its button: the link beside it is one word on a phone.
+    assert.match(html, />Compare<span class="max-sm:sr-only"> (\d+ stores|prices)<\/span>/);
+  } finally {
+    if (before === undefined) delete process.env.PUBLIC_DATA_MODE;
+    else process.env.PUBLIC_DATA_MODE = before;
+  }
 });

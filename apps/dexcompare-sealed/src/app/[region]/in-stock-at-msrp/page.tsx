@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { cache } from "react";
+import { cache, Fragment } from "react";
 import { Ago } from "@/components/Ago";
 import { AnswerLead } from "@/components/AnswerLine";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -69,6 +69,12 @@ export default async function InStockAtMsrpPage({ params }: { params: { region: 
     }),
     checked,
   );
+  const shown = groups.filter((g) => g.rows.length);
+  const push = (
+    <div className="mt-6 max-w-3xl">
+      <WebPushButton topic="msrp" />
+    </div>
+  );
   let position = 0;
 
   return (
@@ -79,46 +85,43 @@ export default async function InStockAtMsrpPage({ params }: { params: { region: 
         <h1 className="mt-2 ph-h1">Pokémon in stock at MSRP today</h1>
         <p className="ph-lede" data-answer="">
           <AnswerLead parts={line} />
-          Below: every box, bundle and pack in stock for no more than {NEAR_RETAIL_PCT}% over MSRP. Sold out or marked up? Leave your email and we&rsquo;ll tell you when it&rsquo;s
-          back near retail. Prices checked{" "}
-          {checked ? <Ago iso={checked.toISOString()} initial={timeAgo(checked)} /> : "twice a day"}.
+          Prices checked {checked ? <Ago iso={checked.toISOString()} initial={timeAgo(checked)} /> : "twice a day"}, before shipping.
+        </p>
+        <p className="mt-3 text-sm text-muted">
+          {total ? (
+            <>
+              <strong className="font-semibold text-ink">
+                {total} {total === 1 ? "product" : "products"}
+              </strong>{" "}
+              in stock for no more than {NEAR_RETAIL_PCT}% over MSRP{under ? `, ${under} of them at MSRP or under it` : ""}.
+            </>
+          ) : (
+            "Nothing is in stock at or near MSRP at a US store right now."
+          )}
         </p>
       </header>
 
-      <div className="card mt-6 max-w-3xl p-4 sm:p-5">
-        <p className="text-base font-semibold">
-          {total ? `${total} ${total === 1 ? "product is" : "products are"} in stock at or near MSRP right now${under ? `, ${under} at MSRP or under it` : ""}.` : "Nothing is in stock at or near MSRP at a US store right now."}
-        </p>
-        <p className="mt-1 text-sm text-muted">
-          Near retail means no more than {NEAR_RETAIL_PCT}% over MSRP (a $49.99 Elite Trainer Box at $54.98 or less). Stock moves fast: the store&rsquo;s own page is final.
-        </p>
-        <ul className="mt-3 flex flex-wrap gap-2 text-sm">
-          {groups
-            .filter((g) => g.rows.length)
-            .map((g) => (
-              <li key={g.group.id}>
-                <a href={`#${g.group.id}`} className="chip min-h-10">
-                  {g.group.title} <span className="tabular text-muted">{g.rows.length}</span>
-                </a>
-              </li>
-            ))}
-          {watch.length > 0 && (
-            <li>
-              <a href="#alerts" className="chip min-h-10">
-                Not near retail yet: get an email
-              </a>
-            </li>
-          )}
-        </ul>
-      </div>
+      {/* The groups below, one row that scrolls sideways on a phone: a link post leads here, and the first product belongs on its first screen. */}
+      <ul className="scroller mt-4 gap-2 text-sm sm:flex-wrap sm:[mask-image:none]">
+        {shown.map(({ group, rows }) => (
+          <li key={group.id}>
+            <a href={`#${group.id}`} className="chip min-h-10">
+              {group.title} <span className="tabular text-muted">{rows.length}</span>
+            </a>
+          </li>
+        ))}
+        {watch.length > 0 && (
+          <li>
+            <a href="#alerts" className="chip min-h-10">
+              Not near retail yet: get an email
+            </a>
+          </li>
+        )}
+      </ul>
 
-      <div className="mt-4 max-w-3xl">
-        <WebPushButton topic="msrp" />
-      </div>
-
-      {groups.map(({ group, rows }) =>
-        rows.length ? (
-          <Section key={group.id} id={group.id} title={group.title} kicker="Closest to MSRP first">
+      {shown.map(({ group, rows }, i) => (
+        <Fragment key={group.id}>
+          <Section id={group.id} title={group.title} kicker="Cheapest against MSRP first" className={i ? "mt-12 sm:mt-16" : "mt-8 sm:mt-10"}>
             <ol className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-[repeat(2,minmax(0,1fr))]">
               {rows.map((row) => (
                 <li key={row.card.slug}>
@@ -127,8 +130,11 @@ export default async function InStockAtMsrpPage({ params }: { params: { region: 
               ))}
             </ol>
           </Section>
-        ) : null,
-      )}
+          {/* After the first group, not above it: it draws itself once the page has loaded, and would push the prices down under a reader's thumb. */}
+          {i === 0 && push}
+        </Fragment>
+      ))}
+      {!total && push}
       {!total && (
         <Section id="none" title="In stock at or near MSRP">
           <Empty actions={[{ href: "/us/deals", label: "Today's deals" }, { href: "/us/back-in-stock", label: "Back in stock" }]}>
@@ -155,6 +161,9 @@ export default async function InStockAtMsrpPage({ params }: { params: { region: 
 
       <Section id="how" title="Is it worth paying more than MSRP?">
         <div className="prose-site max-w-3xl text-sm leading-relaxed">
+          <p className="mb-3">
+            Near retail means no more than {NEAR_RETAIL_PCT}% over MSRP (a $49.99 Elite Trainer Box at $54.98 or less). Stock moves fast: the store&rsquo;s own page is final.
+          </p>
           <p>
             MSRP is The Pokémon Company&rsquo;s US list price: $4.49 a booster pack, $26.94 a booster bundle, $49.99 an Elite Trainer Box, $59.99 a Pokémon Center Elite Trainer
             Box and $161.64 a 36-pack booster box for Scarlet &amp; Violet and Mega Evolution sets. Big-box stores sell at MSRP but rarely have the popular sets for long, so most
@@ -249,7 +258,7 @@ function NearRow({ row, r, position }: { row: NearRetailRow; r: RegionInfo; posi
             <span className="tabular shrink-0">· {money(best.cents, r.market)}</span>
           </OutboundLink>
           <Link href={href} prefetch={false} className="shrink-0 text-xs font-semibold text-muted underline underline-offset-2 hover:text-ink">
-            Compare {card.listedStores > 1 ? `${card.listedStores} stores` : "prices"}
+            Compare<span className="max-sm:sr-only"> {card.listedStores > 1 ? `${card.listedStores} stores` : "prices"}</span>
           </Link>
         </div>
       ) : (
