@@ -4081,3 +4081,17 @@ charts now (`regionSwitchHref`, `tests/shell.test.ts`).
 A product card is drawn once and tapped later: in a tab left open, or on a page the CDN still holds. When its page has joined another product's in between
 (`lib/focus.ts` mergedPages), the product page redirects, but `/api/quick` answered 404 and the panel had no prices. On 22 December a visitor of MTG Compare with an older tab open got five empty panels in a row; the code is the same here. The route now answers with the product the page joined, by the product page's own rule (`mergedTarget`). A product that
 was culled, or that nothing lists here, still gets the 404 and the panel's link to the full page.
+
+## 2026-12-23: One Filters button, and every filter covers every product
+
+On a phone the product list had two filter buttons, "Filters" and under it "More filters". The second stood on a row of its own above the first product and worked on
+the 48 products of the page alone. On the first page those are all one era and all English, so all it opened was three padlocked Premium buttons, while the 125
+Japanese products of the US list were on later pages.
+
+- **The browse page has one bar** (`components/BrowseGrid.tsx`). Era, language, the Premium floors and saved views moved into the phone's Filters sheet; from md they are a
+  row under the search bar. The products start about 60px sooner on a phone. The set, type and deals pages keep their bar (`GridControls.tsx`), which holds their whole list.
+- **Each filter covers every product of the region**, as the price has since yesterday. Era and language are in the address (`?era=scarlet-violet&lang=ja`), so a view can
+  be shared. The Premium floor is not: it counts for members only. Japan's "MEGA" and our "Mega Evolution" are one era there.
+- **The padlocks stay in sight** (owner, 2026-12-03): "With Premium" at the end of the sheet, one tap away as before, and in the row on a computer.
+- **A member's saved views still open.** The ones kept by the old second bar bring back their era, language and floor (`openView`, `lib/browse-filters.ts`).
+- Rules and tests: `lib/browse-filters.ts`, `tests/browse-filters.test.ts`. A new filter on this page goes in this one bar.
