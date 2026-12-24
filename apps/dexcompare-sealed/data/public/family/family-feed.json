@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-24T02:05:21.024Z",
+ "generatedAt": "2026-12-24T10:16:44.107Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -128,6 +128,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
+   "title": "30th Celebration Elite Trainer Box",
+   "url": "https://dexcompare.io/nz/p/30th-celebration-elite-trainer-box",
+   "cents": 26900,
+   "currency": "NZD",
+   "store": "TCG Mana Vault",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704143_in_1000x1000.jpg",
+   "refCents": 34999,
+   "refLabel": "median store price",
+   "savingPct": 23
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "NZ",
    "title": "League Battle Deck - Mega Lucario ex",
    "url": "https://dexcompare.io/nz/p/league-battle-deck-mega-lucario-ex",
    "cents": 5188,
@@ -183,20 +197,6 @@
   {
    "kind": "deal",
    "cluster": "cards",
-   "region": "NZ",
-   "title": "Ascended Heroes Elite Trainer Box",
-   "url": "https://dexcompare.io/nz/p/ascended-heroes-elite-trainer-box",
-   "cents": 23999,
-   "currency": "NZD",
-   "store": "PlayX",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/668496_in_1000x1000.jpg",
-   "refCents": 27450,
-   "refLabel": "median store price",
-   "savingPct": 13
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
    "region": "US",
    "title": "Super Electric Breaker Japanese Booster Pack (SV8)",
    "url": "https://dexcompare.io/us/p/super-electric-breaker-sv8-japanese-booster-pack",
@@ -205,6 +205,20 @@
    "store": "New Cut - Card N All Gaming",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/587727_in_1000x1000.jpg",
    "refCents": 997,
+   "refLabel": "median store price",
+   "savingPct": 50
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Deck Crafter's Collection - Meowth EX",
+   "url": "https://dexcompare.io/us/p/deck-crafter-s-collection-meowth-ex",
+   "cents": 500,
+   "currency": "USD",
+   "store": "LA Sports Cards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/710570_in_1000x1000.jpg",
+   "refCents": 999,
    "refLabel": "median store price",
    "savingPct": 50
   },
@@ -263,20 +277,6 @@
    "refCents": 1699,
    "refLabel": "median store price",
    "savingPct": 41
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Destined Rivals - 3 Pack Blister - Kangaskhan",
-   "url": "https://dexcompare.io/us/p/destined-rivals-3-pack-blister-kangaskhan",
-   "cents": 3500,
-   "currency": "USD",
-   "store": "Littleroot Games - Dublin",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/625683_in_1000x1000.jpg",
-   "refCents": 5000,
-   "refLabel": "median store price",
-   "savingPct": 30
   },
   {
    "kind": "deal",
@@ -380,6 +380,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "Deck Crafter's Collection - Meowth EX",
+   "url": "https://dexcompare.io/ca/p/deck-crafter-s-collection-meowth-ex",
+   "cents": 799,
+   "currency": "CAD",
+   "store": "La Boîte Mystère",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/710570_in_1000x1000.jpg",
+   "refCents": 1499,
+   "refLabel": "median store price",
+   "savingPct": 47
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Destined Rivals - 3 Pack Blister - Kangaskhan",
    "url": "https://dexcompare.io/ca/p/destined-rivals-3-pack-blister-kangaskhan",
    "cents": 4000,
@@ -408,7 +422,7 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Mega Evolution Premium Checklane Blister",
+   "title": "Mega Evolution Checklane Blister",
    "url": "https://dexcompare.io/ca/p/mega-evolution-premium-checklane-blister",
    "cents": 1100,
    "currency": "CAD",
@@ -431,20 +445,6 @@
    "refCents": 2200,
    "refLabel": "median store price",
    "savingPct": 41
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "Deluxe Battle Decks Ninetales / Zapdos EX",
-   "url": "https://dexcompare.io/ca/p/deluxe-battle-decks-ninetales-zapdos-ex",
-   "cents": 2400,
-   "currency": "CAD",
-   "store": "Enter the Battlefield",
-   "image": "https://cdn.shopify.com/s/files/1/0699/8736/9247/files/pokemon-deluxe-battle-decks-ninetales-zapdos-ex-pokemon-820650856006-753184.jpg?v=1772388866",
-   "refCents": 4000,
-   "refLabel": "median store price",
-   "savingPct": 40
   },
   {
    "kind": "deal",
@@ -520,13 +520,13 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
-   "title": "Paradise Dragona Japanese Booster Pack (SV7a)",
-   "url": "https://dexcompare.io/eu/p/paradise-dragona-sv7a-japanese-booster-pack",
-   "cents": 299,
+   "title": "Obsidian Flames Booster Pack",
+   "url": "https://dexcompare.io/eu/p/obsidian-flames-booster-pack",
+   "cents": 599,
    "currency": "EUR",
-   "store": "Gem Cards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/580710_in_1000x1000.jpg",
-   "refCents": 498,
+   "store": "Spielewelt Amberg",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/501256_in_1000x1000.jpg",
+   "refCents": 999,
    "refLabel": "median store price",
    "savingPct": 40
   },
