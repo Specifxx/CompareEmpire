@@ -4,22 +4,23 @@ on:
     branches: ["claude/project-thread-r3hnso"]
     paths: [".github/workflows/tmp-diag-left-out.yml"]
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
-  read:
+  keep:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-    defaults:
-      run:
-        working-directory: apps/dexcompare-sealed
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm ci --no-audit --no-fund && (npx prisma generate || true)
-      - run: npx tsx scripts/diag-left-out.ts
-      - uses: actions/upload-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           name: diag
-          path: apps/dexcompare-sealed/research/diag-left-out.json
+          path: apps/dexcompare-sealed/research
+          run-id: 51655288546
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add -f apps/dexcompare-sealed/research/diag-left-out.json
+          git commit -m "Temporary: left-out read result"
+          git push origin HEAD:${{ github.ref_name }}

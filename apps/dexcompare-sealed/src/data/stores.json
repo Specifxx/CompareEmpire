@@ -669,7 +669,8 @@
     "country": "AU",
     "collections": [
       "pokemon-sealed",
-      "pokemon"
+      "pokemon",
+      "all-sealed"
     ]
   },
   {
@@ -1628,7 +1629,8 @@
     "platform": "shopify",
     "country": "CA",
     "collections": [
-      "pokemon-sealed"
+      "pokemon-sealed",
+      "new-arrivals"
     ]
   },
   {
@@ -2502,7 +2504,7 @@
     "platform": "shopify",
     "country": "CA",
     "collections": [
-      "pokemon-sealed-inv-1"
+      "pokemon-sealed-inv"
     ]
   },
   {
@@ -3106,10 +3108,10 @@
     "platform": "shopify",
     "country": "CA",
     "collections": [
+      "pokemon-tins-boxed-sets",
       "pokemon-decks-sealed-1",
-      "pokemon-english-sealed",
-      "pokemon-bundles",
-      "pokemon-tins"
+      "pokemon-booster-packs",
+      "pokemon-elite-trainer-box-1"
     ]
   },
   {
@@ -4181,7 +4183,8 @@
     "platform": "shopify",
     "country": "FR",
     "collections": [
-      "pokemon-2"
+      "pokemon-2",
+      "jeux-de-carte-pokemon-decks"
     ]
   },
   {
@@ -4229,6 +4232,7 @@
     "country": "FR",
     "collections": [
       "boosters-pokemon",
+      "displays-pokemon",
       "pokemon"
     ]
   },
@@ -4549,6 +4553,7 @@
     "country": "IT",
     "collections": [
       "sigillati-pokemon",
+      "pokemon-products",
       "pokemon"
     ]
   },
@@ -4757,7 +4762,7 @@
     "platform": "shopify",
     "country": "DE",
     "collections": [
-      "pokemon"
+      "pokemon-karten"
     ]
   },
   {
@@ -5013,6 +5018,7 @@
     "platform": "shopify",
     "country": "AT",
     "collections": [
+      "pokemon-sealed",
       "pokemon"
     ]
   },
@@ -5220,8 +5226,7 @@
     "platform": "shopify",
     "country": "DE",
     "collections": [
-      "pokemon",
-      "pokemon-neuesten-kopie-1"
+      "pokemon"
     ]
   },
   {
@@ -5300,10 +5305,7 @@
     "platform": "shopify",
     "country": "SI",
     "collections": [
-      "pokemon-tins-mini-tins",
-      "pokemon-booster-boxes",
-      "pokemon-blister-packs",
-      "pokemon-elite-trainer-boxes"
+      "zirateljske-karte-pokemon-karte"
     ]
   },
   {
@@ -5737,8 +5739,8 @@
     "platform": "shopify",
     "country": "NL",
     "collections": [
-      "nieuw-uit-van-pokemon",
-      "pokemon-boosters"
+      "pokemon-boosters",
+      "pokemon-tcg"
     ]
   },
   {
@@ -6079,7 +6081,8 @@
     "platform": "shopify",
     "country": "FR",
     "collections": [
-      "pokemon"
+      "pokemon",
+      "autres-pokemon"
     ]
   },
   {
@@ -6114,6 +6117,7 @@
     "platform": "shopify",
     "country": "DE",
     "collections": [
+      "pokemon-sealed-produkte",
       "pokemon"
     ]
   },
@@ -6472,7 +6476,8 @@
     "platform": "shopify",
     "country": "NZ",
     "collections": [
-      "pokemon"
+      "pokemon",
+      "pokemon-day"
     ]
   },
   {
@@ -6903,8 +6908,8 @@
     "platform": "shopify",
     "country": "GB",
     "collections": [
-      "pokemon",
-      "pokemon-tcg"
+      "pokemon-tcg",
+      "pokemon"
     ]
   },
   {
@@ -9830,8 +9835,7 @@
     "platform": "shopify",
     "country": "US",
     "collections": [
-      "pokemon-surging-sparks",
-      "new-arrivals"
+      "pokemon-tcg"
     ]
   },
   {
@@ -10815,8 +10819,8 @@
     "platform": "shopify",
     "country": "US",
     "collections": [
-      "pokemon-sealed",
-      "pokemon-in-stock"
+      "pokemon-in-stock",
+      "pokemon-sealed"
     ]
   },
   {
