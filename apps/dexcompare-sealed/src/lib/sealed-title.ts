@@ -705,7 +705,7 @@ const DESCRIPTORS = new Set(
   (
     "ex v gx vmax vstar mega mini super ultra stacking figure figures poster pin pins binder sticker stickers tech " +
     "surprise accessory pouch checklane holiday advent calendar toolkit trainer trainers gift chest battle league " +
-    "starter theme kit portfolio lunch special 1pack 2pack 3pack 4pack 5pack 6pack 7pack 8pack y"
+    "starter theme kit portfolio lunch special premium 1pack 2pack 3pack 4pack 5pack 6pack 7pack 8pack y"
   ).split(" "),
 );
 
@@ -737,6 +737,9 @@ const YEARLY =
   /world\s*championships?|collect(?:or'?s?|ion)\s*chest|trick\s*or\s*trade|calendar|advent|back\s*to\s*school|pencil|eraser|toolkit|battle\s*academy|stacking|pokemon\s*day|\bballs?\s*tins?\b|\bpok[eé]\s*-?\s*balls?\b|\bpokeball|\benhanced\b|\b(?:spring|summer|fall|autumn|winter|q[1-4])\b/;
 
 const MONTH_DAY = new RegExp(`\\b${MONTH}\\.?\\s*\\d{1,2}(?:st|nd|rd|th)\\b`, "g");
+
+/** Does a one-pack blister's title say it is the premium one: by the word, or by its two or three promo cards? */
+export const saysPremiumBlister = (title: string): boolean => /\bpremium\b|\b(?:[23]|two|three)\s+promos?\b/i.test(title);
 
 function signatureTokens(title: string, set: PokemonSet | null, type: TypeKey): string[] {
   const yearly = YEARLY.test(normalizeTitle(title).toLowerCase());
@@ -788,9 +791,11 @@ function signatureTokens(title: string, set: PokemonSet | null, type: TypeKey): 
   // is a single pack by definition and has its own token, which a single pack
   // that names its Pokémon takes too (below).
   if (type === "blister") {
-    // ("… BLISTER PACKS - 1 PACK", "(1 RANDOM PACK)" too, but never a title that also says 3.)
+    // ("… BLISTER PACKS - 1 PACK", "(1 RANDOM PACK)" too, but never a title that also says 3: "Three-Booster Blister (Single Pack)" is one
+    // three-pack blister.)
     if (
       !/check\s*-?\s*lane/.test(t) &&
+      !/\b(?:3|three)\s*-?\s*(?:x\s*)?(?:boosters?|packs?)\b/i.test(title) &&
       (/\bsingle\b|\b(?:one|1)\s*-?\s*(?:booster\s*)?(?:pack\s*)?blister|\b(?:1|one)\s*-?\s*booster\b/.test(t) || (/\b(?:1|one)\s*(?:random\s*)?pack\b/.test(t) && !/\b[23]\s*-?\s*(?:x\s*)?(?:booster\s*)?packs?\b/.test(t)))
     ) {
       markers.push("1pack");
@@ -851,9 +856,14 @@ function signatureTokens(title: string, set: PokemonSet | null, type: TypeKey): 
   for (const [last, ...before] of FAMILIES) if (words.has(last)) before.forEach((w) => words.delete(w));
   // Every one of these Mega Evolutions is an "ex", so "Mega Charizard Tin" and "Mega Charizard ex Tin" are one tin.
   if (words.has("mega") && [...words].some((w) => MEGA_EX.has(w)) && (set || !NOT_EX.has(`${type}|${[...words].sort().join("-")}`))) words.add("ex");
-  // One pack and a Pokemon's promo: "Single Pack Blister [Slowpoke]" to TCGplayer and most US shops, "Checklane Blister - Slowpoke" to the
-  // rest. One product, so one key. With no Pokemon named the two stay apart: a "Checklane Blister" may be the premium one, of any Pokemon.
-  if (type === "blister" && markers.includes("1pack") && [...words].some((w) => !DESCRIPTORS.has(w) && !BLISTER_CARD.has(w))) markers[markers.indexOf("1pack")] = "checklane";
+  // One pack and a promo card: "Single Pack Blister [Slowpoke]" to TCGplayer and most US shops, "Checklane Blister - Slowpoke" to the
+  // rest. One product, so one key, and the same when no Pokemon is named. A "Premium Checklane Blister" with none is the other kind, with
+  // two or three promo cards and at up to twice the price. (One that names its Pokemon needs no mark: no Pokemon is on both kinds.)
+  if (type === "blister") {
+    if (markers.includes("1pack")) markers[markers.indexOf("1pack")] = "checklane";
+    const names = [...words].some((w) => !DESCRIPTORS.has(w) && !BLISTER_CARD.has(w));
+    if (!names && saysPremiumBlister(title) && (words.has("checklane") || markers.includes("checklane")) && !markers.includes("2pack")) markers.push("premium");
+  }
   return [...new Set([...words, ...markers])].sort();
 }
 

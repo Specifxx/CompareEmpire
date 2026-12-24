@@ -286,10 +286,25 @@ test("a single pack blister and a checklane blister of one Pokémon are one prod
   assert.notEqual(key("Pokemon TCG: Flowing Fists - Premium Checklane Blister - Bastiodon"), key("Flowing Fists Single Pack Blister [Tynamo]"));
   assert.notEqual(key("Pokémon Delta Reign Checklane Blister - Spritzee"), key("Delta Reign 3 Pack Blister [Seel]"));
   assert.ok(!key("Delta Reign 3 Pack Blister [Spritzee]").includes("checklane"), "three packs");
-  // With no Pokémon named, a checklane blister may be the premium one.
-  assert.notEqual(key("Chaos Rising Single Pack Blister with Metallic Coin"), key("Chaos Rising Checklane Blister with Metallic Coin"));
-  assert.equal(key("[Pre-Order] Pokémon ME07 Flowing Fists Single Pack Blister"), "blister|me7|1pack");
-  assert.equal(key("Flowing Fists Checklane Blister Pack"), "blister|me7|checklane");
+});
+
+// 24 December 2026: "Pitch Black Premium Checklane Blister" opened at US$6.00, the price of a plain one; the premium one, with two or three
+// promo cards, costs US$13 to US$25.
+test("a premium checklane blister that names no Pokémon is not the plain one", () => {
+  const same = (k: string, titles: string[]) => titles.forEach((t) => assert.equal(key(t), k, t));
+  same("blister|me5|checklane-premium", ["Pokémon TCG: Mega Evolution—Pitch Black Premium Checklane Blister (Random)", "Pokémon Pitch Black Premium Checklane Blister - EN"]);
+  same("blister|me5|checklane", ["Pokemon ME05 Pitch Black Checklane Blister", "Pokémon TCG: Mega Evolution - Pitch Black Single Pack Blister", "Mega Evolution: Pitch Black Single Pack Blister"]);
+  same("blister|me7|checklane", ["[Pre-Order] Pokémon ME07 Flowing Fists Single Pack Blister", "Flowing Fists Checklane Blister Pack"]);
+  same("blister|sv6|checklane-premium", ["Twilight Masquerade Premium Single Booster Blister with either Kingdra OR Porygon-Z"]);
+  assert.equal(key("Chaos Rising Single Pack Blister with Metallic Coin"), key("Chaos Rising Checklane Blister with Metallic Coin"));
+  // Its promo cards say it too.
+  assert.equal(key("Pokemon Chaos Rising 1 Pack Blister 3 Promos Coin"), "blister|me4|checklane-premium");
+  assert.equal(key("Pokemon Pitch Black Single Pack Blister with Three Promo Cards"), "blister|me5|checklane-premium");
+  assert.ok(key("Pokemon Pitch Black Single Pack Blister Three Styles").startsWith("blister|me5|checklane"));
+  // One that names its Pokémon needs no mark: no Pokémon is on both kinds.
+  assert.equal(key("Pokemon TCG: Flowing Fists - Premium Checklane Blister - Bastiodon"), key("Flowing Fists Checklane Blister - Bastiodon"));
+  // One blister of three packs.
+  assert.equal(key("Pokemon TCG Mega Evolution Delta Reign (ME06) Three-Booster Blister (Single Pack)"), key("Pokemon TCG Delta Reign 3 Pack Blister"));
 });
 
 test("single-pack, 2-pack and 3-pack blisters of one Pokémon are three products", () => {
@@ -500,7 +515,7 @@ test("opened, damaged or partly-sealed product and TCGplayer's single cards are 
 test("a blister 'with either X/Y Promo' or 'X or Y Promo' is the assorted one: the set's blister, not a product of either", () => {
   assert.equal(key("Scarlet & Violet 3x Booster Pack Blister with either Arcanine/Dondozo Promo"), "blister|sv1|");
   assert.equal(key("Pokemon TCG: Silver Tempest 3 Pack Blister Manapy Or Togetic Promo"), key("Silver Tempest 3 Pack Blister"));
-  assert.equal(key("Scarlet & Violet Single Booster Blister with either Espathra or Spidops Promo"), "blister|sv1|1pack");
+  assert.equal(key("Scarlet & Violet Single Booster Blister with either Espathra or Spidops Promo"), "blister|sv1|checklane");
   assert.equal(key("2-Booster Pack Pin Blister with either Arceus Pin or Darkrai Pin"), "REJECT:vague");
   assert.equal(key("Pokemon Mega Evolution Ultra Premium Collection"), "REJECT:vague");
 });
@@ -969,7 +984,7 @@ test("a listing of several sets is none of them (22 Dec)", () => {
 
 test("a set's blister that names neither its size nor its card is not the 3-pack (22 Dec)", () => {
   assert.equal(key("Pokemon TCG: Mega Evolution - Blister Pack - Delta Reign"), "REJECT:vague");
-  assert.equal(key("POKEMON ME 06 DELTA REIGN BLISTER PACKS - 1 PACK"), "blister|me6|1pack");
+  assert.equal(key("POKEMON ME 06 DELTA REIGN BLISTER PACKS - 1 PACK"), "blister|me6|checklane");
   assert.equal(key("Pokemon Scarlet & Violet Paradox Rift 3-Pack Blister (1 Random Pack)"), "blister|sv4|");
   assert.equal(key("ME04 Chaos Rising 3-Booster Blister"), "blister|me4|");
 });
@@ -1117,7 +1132,7 @@ test("a deck sold with its rival is not the deck alone", () => {
 });
 
 test("pack counts: 1bs, 3er, Blister de 3, Three Booster, and the retailers' own packs of mini tins", () => {
-  assert.equal(key("ME 06 - Delta Reign - blister 1bs"), "blister|me6|1pack");
+  assert.equal(key("ME 06 - Delta Reign - blister 1bs"), "blister|me6|checklane");
   assert.equal(key("Pokemon Twilight Masquerade 3er Blister"), "blister|sv6|");
   assert.equal(key("Blister de 3 Chaos Rising | Inglés | POKÉMON"), "blister|me4|");
   assert.equal(key("Pokémon TCG: Paldea Evolved Three Booster Blister [ONE BLISTER AT RANDOM]"), "blister|sv2|");

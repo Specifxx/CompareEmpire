@@ -4308,3 +4308,21 @@ guess had gone wrong unseen: Marvel's scene boxes sell at US$20 under a floor of
 read against TCGplayer's market prices the same day, no product with a page sells under its floor, but single blisters in Canada come close
 (C$6.95 against C$6.85). `floorReport` now prints every such listing (`StoreRead.underFloor`): a line per product with three or more in stock,
 and the listings themselves in a folded group. It changes no price; read it before moving a floor.
+
+## 2026-12-24: a premium checklane blister that names no Pokémon is its own product, and an unnamed single pack blister joins the checklane page
+
+Reverses one line of 2026-12-22 ("With no Pokémon named they stay apart"). A checklane blister holds one pack and a promo card; a PREMIUM one two or
+three promo cards. Named premium blisters sell in the US at a median of $16.55 against $8.99 (Pitch Black), $13 against $7.28 (Chaos Rising) and $19
+against $8 (Delta Reign). With no Pokémon in the title both were filed under one key, so "Pitch Black Premium Checklane Blister" opened at US$6.00, the price of
+a plain one.
+
+- **`checklane-premium`** (`signatureTokens`, `sealed-title.ts`): the title says premium, or two or three promos. One that names its Pokémon keeps its key: no
+  Pokémon is on both kinds.
+- **"Single Pack Blister" with no Pokémon is `checklane`** now that the premium ones have left: seven sets had two pages for one product, at the same price.
+- "Three-Booster Blister (Single Pack)" is one blister of three packs, not a one-pack blister.
+- eBay: a listing that says premium never lands on the plain page, also when we list no premium one (`matchListing`).
+- **An emptied page no longer takes a key fewer than a third of its listings went to** (`planMoves`): Twilight Masquerade's one-pack page would have become
+  the premium one for one listing in six. It ends, and its address redirects to the checklane page.
+- Three Amazon links found while both kinds shared a page (Phantasmal Flames AU and CA, Obsidian Flames CA) are cleared, so the next import searches again.
+- Checked on 77,991 shop and eBay titles, old code against new: 243 change, all read. The cheapest prices of every blister page were compared too.
+- `tests/sealed-title.test.ts`, `tests/ebay-sweep.test.ts`. No address is lost: joined pages 301, a renamed page keeps its own. Undo: revert this change.
