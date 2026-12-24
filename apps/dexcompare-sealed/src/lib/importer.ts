@@ -26,8 +26,8 @@ import { createHash } from "node:crypto";
 import { listingKeyUrl, withShopifyVariant } from "./checkout-link";
 import { prisma } from "./db";
 import {
+  discoverCollections,
   isPokemonCollection,
-  rankCollections,
   readShopifyCollection,
   readWooCategory,
   shopifyMeta,
@@ -267,19 +267,18 @@ async function readShopifyStore(store: StoreConfig): Promise<{ reads: Collection
   if (meta.currency && meta.currency !== expected) {
     return { reads: [], rediscovered: false, error: `store now charges ${meta.currency}, market ${store.market} is ${expected}` };
   }
-  const reads: CollectionRead[] = [];
-  for (const handle of store.collections) {
+  const read = async (handle: string) => {
     await sleep(REQUEST_DELAY_MS);
-    reads.push(await readShopifyCollection(store.base, handle, { country, maxPages: MAX_PAGES }));
-  }
+    return readShopifyCollection(store.base, handle, { country, maxPages: MAX_PAGES });
+  };
+  const reads: CollectionRead[] = [];
+  for (const handle of store.collections) reads.push(await read(handle));
   if (reads.some((r) => r.ok && r.products.length)) return { reads, rediscovered: false, error: null };
   // Every configured collection is gone or empty: the store renamed them.
-  const found = rankCollections(await sitemapCollections(store.base)).slice(0, 4);
-  for (const handle of found) {
-    await sleep(REQUEST_DELAY_MS);
-    reads.push(await readShopifyCollection(store.base, handle, { country, maxPages: MAX_PAGES }));
-  }
-  return { reads, rediscovered: found.length > 0, error: null };
+  // One that failed to answer is asked again; one that answered empty is not.
+  const empty = reads.filter((r) => r.ok).map((r) => r.handle);
+  const found = await discoverCollections(await sitemapCollections(store.base), empty, read);
+  return { reads: [...reads, ...found], rediscovered: found.length > 0, error: null };
 }
 
 async function readWooStore(store: StoreConfig): Promise<{ reads: CollectionRead[]; rediscovered: boolean; error: string | null }> {

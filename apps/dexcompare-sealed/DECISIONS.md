@@ -4345,3 +4345,20 @@ of a floor moved only the importer, and its deals lists dropped 15 real deals. e
 - "Deck Crafter's Collection (Meowth)" without its "ex", and the one shop that files it under Pitch Black, join the pages it has (`SAME_PRODUCT`), and "Bister" is
   a blister (`title-spelling.ts`): under the floor they had no page, and above it they would open three more.
 - `tests/sealed-title.test.ts`, `tests/importer.test.ts`, `tests/deals.test.ts`, `tests/alert-feed.test.ts`. No address, title or text changed. Undo: revert this change.
+
+## 2026-12-25: shops that renamed their collections, and pre-orders refused for how they say when
+
+Sixty-two shops that read empty, or had lost half their listings, were asked again (`probe-stores-eu.yml`), and every in-stock listing the import leaves out at
+the 897 Shopify shops was listed with its reason (32,000 kept, about 970 left out). Most of those are rightly out: single cards, sleeves, other languages, "In-Store Only".
+
+- **A renamed Shopify collection answers with an empty list, not an error.** The import looks for a shop's new collections only when every one we know is empty, so
+  a shop that renamed some of them lost those products quietly. Six shops have their collections of today in `stores.json`: Sky Fox Games (Canada, 185 sealed products in stock
+  against 148 shown), OTK Cards (Slovenia, about 46 against 20), and a few listings each at Kofuku, Nordic Legends, L.A. Mood and Just Card Stuff.
+- When it does look (`discoverCollections`), an empty or deleted collection no longer uses up one of the four places: shops leave old ones in their sitemap. At most eight are
+  asked, and a shop that turns us away is left after four, as before.
+- **"Will not be shipped early" and "will not be shipped out … until" the release day are pre-orders, not counter sales** (Mystical Spark TCG, Canada, 24 listings; Pro
+  Hobbies, Australia, 6), nor is "ready to collect only once you have received a notification" (Cherry, Australia), nor "sold by lottery in Japan" (GD Games, Australia).
+  "Will not be shipped out." alone stays refused. The product page check (`page-stock-check.ts`) knows "early" too, or it would have written them sold out. These four are the rules' only loosenings, each held to its words by a real text and a counter-example.
+- Fourteen shops gave no product list at all (Zatu, Pokéstadium, Goblin Gaming, Blake's Toise and others). They stay listed: their rows go unknown after 72 hours by
+  themselves, and some were read two days ago. Nothing was asked twice of a shop that refused.
+- `tests/discover-collections.test.ts`, `tests/pickup-only.test.ts`, `tests/invite-only.test.ts`. No address, title or text changed. Undo: revert this change.

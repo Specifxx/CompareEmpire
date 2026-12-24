@@ -73,7 +73,7 @@ const POLICY_POSTS_NOTHING = new RegExp(
 
 // This listing is collected, never posted (Top Deck Gaming, Strathfield: "This item cannot be shipped."). "Cannot be shipped to PO boxes" is a
 // shipping policy.
-const ITEM_NOT_POSTED = new RegExp(String.raw`\bthis\s+(?:item|product)\s+(?:can\s*not|can['’]t|will\s+not|won['’]t)\s+be\s+(?:shipped|posted|mailed)\b${NO_BUT}(?!\s+(?:separately|together|prior)\b)`, "i");
+const ITEM_NOT_POSTED = new RegExp(String.raw`\bthis\s+(?:item|product)\s+(?:can\s*not|can['’]t|will\s+not|won['’]t)\s+be\s+(?:shipped|posted|mailed)\b${NO_BUT}(?!\s+(?:separately|together|prior|early)\b)`, "i");
 
 // This item is for the shop counter only. "In-store only items cannot be shipped" and 'Products labeled "In-Store Only"' (Gootzy Gaming, on every
 // page) are the shop's terms, not this item. "En magasin seulement" stands beside the price (Remi Card Trader); "Retours en magasin seulement" is another

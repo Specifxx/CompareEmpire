@@ -26,6 +26,12 @@ const PICKUP_ONLY = [
   "Retrait boutique uniquement", // La règle du jeu (France), a tag on 91 products, 22 December 2026
   "LOCAL PICK UP/DELIVERY ONLY.", // LVLUP Games (Canada), on its Limit Break Game Edition deck, 22 December 2026
   "POKEMON - UNOVA HEAVY HITTERS PREMIUM COLLECTION (IN STORE, NO SHIP))", // Cellys Sports (Canada), 22 December 2026
+  "***LIMIT 1 PER ACCOUNT*** *LOCAL CUSTOMERS ONLY - WILL NOT BE SHIPPED*", // Brimstone Games (Canada), 25 December 2026
+  "This item will not be shipped out. Collect it from the counter until Friday.",
+  "Click & collect only once released.",
+  "This item will be ready to collect only in store.",
+  "This item will not be shipped out, collect it from the counter until Friday.",
+  "Will not be shipped out  Store open until 5pm",
 ];
 
 const POSTED = [
@@ -42,6 +48,10 @@ const POSTED = [
   "Edge of Eternities Bundle - releases Nov 6th; ships on release",
   "Free local pick up or delivery only $5",
   "There is no ship date yet for this pre-order.",
+  // Read on 25 December 2026: pre-orders these shops post, left out for how they say when.
+  "This item will not be shipped out or officially available until after the above release date.", // Mystical Spark TCG (Canada), 24 listings
+  "📦 Orders will not be shipped early under any circumstances", // Pro Hobbies (Australia)
+  "For pick-up orders, your order will be ready to collect only once you have received a notification by email that it has been prepared.", // Cherry (Australia)
 ];
 
 test("pickup-only wordings are refused", () => {
