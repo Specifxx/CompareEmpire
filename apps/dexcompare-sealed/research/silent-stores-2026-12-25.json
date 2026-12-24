@@ -1,0 +1,436 @@
+[
+ {
+  "key": "accidentallycoolgames",
+  "name": "Accidentally Cool Games",
+  "base": "https://accidentallycoolgames.com",
+  "country": "US",
+  "market": "US"
+ },
+ {
+  "key": "blakestoise",
+  "name": "Blakestoise TCG",
+  "base": "https://blakestoise.myshopify.com",
+  "country": "CA",
+  "market": "CA"
+ },
+ {
+  "key": "boostrclub",
+  "name": "Boostrclub",
+  "base": "https://boostrclub.com",
+  "country": "FR",
+  "market": "EU"
+ },
+ {
+  "key": "collectionmania",
+  "name": "Collection Mania",
+  "base": "https://www.collectionmania.ie",
+  "country": "IE",
+  "market": "EU"
+ },
+ {
+  "key": "exchangeplayinvest",
+  "name": "E.P.I.di moscatiello gian luca",
+  "base": "https://exchangeplayinvest.com",
+  "country": "IT",
+  "market": "EU"
+ },
+ {
+  "key": "firstcapitolcards",
+  "name": "First Capitol Cards",
+  "base": "https://firstcapitolcards.com",
+  "country": "US",
+  "market": "US"
+ },
+ {
+  "key": "generalgames",
+  "name": "General Games Chirnside Park",
+  "base": "https://generalgames.com.au",
+  "country": "AU",
+  "market": "AU"
+ },
+ {
+  "key": "goblingaming",
+  "name": "Goblin Gaming",
+  "base": "https://www.goblingaming.co.uk",
+  "country": "GB",
+  "market": "UK"
+ },
+ {
+  "key": "heroesandgames",
+  "name": "Heroes and Games",
+  "base": "https://heroesandgames.com",
+  "country": "US",
+  "market": "US"
+ },
+ {
+  "key": "homelands",
+  "name": "Homelands",
+  "base": "https://homelands.es",
+  "country": "DE",
+  "market": "EU"
+ },
+ {
+  "key": "justcardstuff",
+  "name": "Just Card Stuff",
+  "base": "https://justcardstuff.com.au",
+  "country": "AU",
+  "market": "AU"
+ },
+ {
+  "key": "koffiespel",
+  "name": "Koffie & Spel",
+  "base": "https://koffie-spel.be",
+  "country": "DE",
+  "market": "EU"
+ },
+ {
+  "key": "lmshandel",
+  "name": "lms-handel",
+  "base": "https://lms-handel.de",
+  "country": "DE",
+  "market": "EU"
+ },
+ {
+  "key": "lotusvalley",
+  "name": "Lotus Valley",
+  "base": "https://lotusvalley.pt",
+  "country": "DE",
+  "market": "EU"
+ },
+ {
+  "key": "loufoque",
+  "name": "Loufoque",
+  "base": "https://shop.loufoque.fr",
+  "country": "FR",
+  "market": "EU"
+ },
+ {
+  "key": "magicianscircle",
+  "name": "Magician's Circle",
+  "base": "https://www.magicians-circle.com",
+  "country": "IT",
+  "market": "EU"
+ },
+ {
+  "key": "mucollectibles",
+  "name": "MuCollectibles",
+  "base": "https://mucollectibles.de",
+  "country": "DE",
+  "market": "EU"
+ },
+ {
+  "key": "mysticaltavern",
+  "name": "The Mystical Tavern",
+  "base": "https://mysticaltavern.com",
+  "country": "DE",
+  "market": "EU"
+ },
+ {
+  "key": "ohanagiochi",
+  "name": "Ohana di Sbrana Sara",
+  "base": "https://ohanagiochi.com",
+  "country": "IT",
+  "market": "EU"
+ },
+ {
+  "key": "phoenixfeather",
+  "name": "Phoenix Feather",
+  "base": "https://phoenix-feather.eu",
+  "country": "DE",
+  "market": "EU"
+ },
+ {
+  "key": "pixelandblock",
+  "name": "Pixel and Block",
+  "base": "https://pixelandblock.co.uk",
+  "country": "GB",
+  "market": "UK"
+ },
+ {
+  "key": "pokeminati",
+  "name": "Pokeminati",
+  "base": "https://pokeminati.de",
+  "country": "DE",
+  "market": "EU"
+ },
+ {
+  "key": "pokestadiumcards",
+  "name": "PokeStadium Cards",
+  "base": "https://pokestadiumcards.co.uk",
+  "country": "GB",
+  "market": "UK"
+ },
+ {
+  "key": "prospernz",
+  "name": "PROSPER Boutique",
+  "base": "https://prospernz.com",
+  "country": "NZ",
+  "market": "NZ"
+ },
+ {
+  "key": "safarizone",
+  "name": "Safari Zone Collectibles",
+  "base": "https://safari-zone.com",
+  "country": "US",
+  "market": "US"
+ },
+ {
+  "key": "shop",
+  "name": "Bei de Minettsd\u00e4pp",
+  "base": "https://shop.kimochikardz.lu",
+  "country": "LU",
+  "market": "EU"
+ },
+ {
+  "key": "shopjdc",
+  "name": "JD Collectibles",
+  "base": "https://www.shopjdc.com",
+  "country": "US",
+  "market": "US"
+ },
+ {
+  "key": "speldorado",
+  "name": "Speldorado",
+  "base": "https://speldorado.com",
+  "country": "NL",
+  "market": "EU"
+ },
+ {
+  "key": "spellnexus",
+  "name": "SpellNexus",
+  "base": "https://spellnexus.com",
+  "country": "ES",
+  "market": "EU"
+ },
+ {
+  "key": "theplatypusparty",
+  "name": "The Platypus Party Card Shop",
+  "base": "https://theplatypusparty.myshopify.com",
+  "country": "US",
+  "market": "US"
+ },
+ {
+  "key": "treasurevaultau",
+  "name": "Treasure Vault",
+  "base": "https://treasurevaultau.com",
+  "country": "AU",
+  "market": "AU"
+ },
+ {
+  "key": "trinketmage",
+  "name": "Trinket Mage",
+  "base": "https://trinket-mage.eu",
+  "country": "DE",
+  "market": "EU"
+ },
+ {
+  "key": "vortexgames",
+  "name": "Vortex Games",
+  "base": "https://vortexgames.ca",
+  "country": "CA",
+  "market": "CA"
+ },
+ {
+  "key": "wyattswarehouse",
+  "name": "Wyatts Collectibles LLC",
+  "base": "https://wyattswarehouse.com",
+  "country": "US",
+  "market": "US"
+ },
+ {
+  "key": "yuudachitcgarena",
+  "name": "Yuudachi TCG Arena",
+  "base": "https://yuudachitcgarena.com",
+  "country": "US",
+  "market": "US"
+ },
+ {
+  "key": "zatu",
+  "name": "Zatu Games",
+  "base": "https://zatu.com",
+  "country": "GB",
+  "market": "UK"
+ },
+ {
+  "key": "lamoodcomics",
+  "name": "L.A. Mood Comics and Games",
+  "base": "https://lamoodcomics.ca",
+  "country": "CA",
+  "market": "CA"
+ },
+ {
+  "key": "skyfoxgames",
+  "name": "Sky Fox Games",
+  "base": "https://www.skyfoxgames.com",
+  "country": "CA",
+  "market": "CA"
+ },
+ {
+  "key": "otkcards",
+  "name": "BABY CENTER Mercator Maribor,  Ulica Eve Lov\u0161e 1",
+  "base": "https://otkcards.com",
+  "country": "SI",
+  "market": "EU"
+ },
+ {
+  "key": "collectorscolosseum",
+  "name": "Collectors Colosseum",
+  "base": "https://www.collectorscolosseum.online",
+  "country": "AU",
+  "market": "AU"
+ },
+ {
+  "key": "mothershipatx",
+  "name": "Mothership Books and Games - Austin",
+  "base": "https://store.mothershipatx.com",
+  "country": "US",
+  "market": "US"
+ },
+ {
+  "key": "popstop",
+  "name": "Pop Stop",
+  "base": "https://popstop.co.nz",
+  "country": "NZ",
+  "market": "NZ"
+ },
+ {
+  "key": "kofuku",
+  "name": "Kofuku Store Berlin",
+  "base": "https://kofuku.de",
+  "country": "DE",
+  "market": "EU"
+ },
+ {
+  "key": "bossminis",
+  "name": "Boss Minis",
+  "base": "https://bossminis.co.uk",
+  "country": "GB",
+  "market": "UK"
+ },
+ {
+  "key": "thevaultsportscards",
+  "name": "The Vault Sports Cards and Collectables",
+  "base": "https://thevaultsportscards.com",
+  "country": "CA",
+  "market": "CA"
+ },
+ {
+  "key": "nordiclegends",
+  "name": "Nordic Legends",
+  "base": "https://nordic-legends.com",
+  "country": "DE",
+  "market": "EU"
+ },
+ {
+  "key": "eldartcg",
+  "name": "Eldar",
+  "base": "https://eldartcg.com",
+  "country": "FR",
+  "market": "EU"
+ },
+ {
+  "key": "snapsgames",
+  "name": "Snaps Games",
+  "base": "https://snapsgames.co.uk",
+  "country": "GB",
+  "market": "UK"
+ },
+ {
+  "key": "dracaugames",
+  "name": "DracauGames",
+  "base": "https://dracaugames.com",
+  "country": "FR",
+  "market": "EU"
+ },
+ {
+  "key": "oneplacetcs",
+  "name": "One Place Trading Card Store",
+  "base": "https://oneplacetcs.com.au",
+  "country": "AU",
+  "market": "AU"
+ },
+ {
+  "key": "elduelista",
+  "name": "El Duelista",
+  "base": "https://www.elduelista.com",
+  "country": "ES",
+  "market": "EU"
+ },
+ {
+  "key": "jchobby",
+  "name": "JC Hobby",
+  "base": "https://jchobby.com",
+  "country": "US",
+  "market": "US"
+ },
+ {
+  "key": "boutiquelechevalier",
+  "name": "Le Chevalier",
+  "base": "https://boutiquelechevalier.com",
+  "country": "CA",
+  "market": "CA"
+ },
+ {
+  "key": "tradingcardsxxx",
+  "name": "Tradingcardsxxx - Games Avenue",
+  "base": "https://tradingcardsxxx.fr",
+  "country": "FR",
+  "market": "EU"
+ },
+ {
+  "key": "gsgameon",
+  "name": "GS-GameOn",
+  "base": "https://www.gs-gameon.com",
+  "country": "IT",
+  "market": "EU"
+ },
+ {
+  "key": "stgcards",
+  "name": "STG Cards and Collectables",
+  "base": "https://stgcards.com",
+  "country": "US",
+  "market": "US"
+ },
+ {
+  "key": "thewarpgate",
+  "name": "The Warp Gate",
+  "base": "https://thewarpgate.net",
+  "country": "US",
+  "market": "US"
+ },
+ {
+  "key": "hobbycardshop",
+  "name": "Hobby Card Shop",
+  "base": "https://hobbycardshop.com",
+  "country": "US",
+  "market": "US"
+ },
+ {
+  "key": "manamarketeu",
+  "name": "Mana Market EU",
+  "base": "https://manamarket.eu",
+  "country": "AT",
+  "market": "EU"
+ },
+ {
+  "key": "cgrealm",
+  "name": "The CG Realm",
+  "base": "https://thecgrealm.com",
+  "country": "CA",
+  "market": "CA"
+ },
+ {
+  "key": "teamlunti",
+  "name": "Team Lunti Trading Cards",
+  "base": "https://teamlunti.de",
+  "country": "DE",
+  "market": "EU"
+ },
+ {
+  "key": "ashtcg",
+  "name": "ASH TCG",
+  "base": "https://ash-tcg.com",
+  "country": "FR",
+  "market": "EU"
+ }
+]
