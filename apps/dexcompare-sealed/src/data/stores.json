@@ -669,8 +669,7 @@
     "country": "AU",
     "collections": [
       "pokemon-sealed",
-      "pokemon",
-      "all-sealed"
+      "pokemon"
     ]
   },
   {
@@ -1629,8 +1628,7 @@
     "platform": "shopify",
     "country": "CA",
     "collections": [
-      "pokemon-sealed",
-      "new-arrivals"
+      "pokemon-sealed"
     ]
   },
   {
@@ -2504,7 +2502,7 @@
     "platform": "shopify",
     "country": "CA",
     "collections": [
-      "pokemon-sealed-inv"
+      "pokemon-sealed-inv-1"
     ]
   },
   {
@@ -3108,10 +3106,10 @@
     "platform": "shopify",
     "country": "CA",
     "collections": [
-      "pokemon-tins-boxed-sets",
       "pokemon-decks-sealed-1",
-      "pokemon-booster-packs",
-      "pokemon-elite-trainer-box-1"
+      "pokemon-english-sealed",
+      "pokemon-bundles",
+      "pokemon-tins"
     ]
   },
   {
@@ -4183,8 +4181,7 @@
     "platform": "shopify",
     "country": "FR",
     "collections": [
-      "pokemon-2",
-      "jeux-de-carte-pokemon-decks"
+      "pokemon-2"
     ]
   },
   {
@@ -4232,7 +4229,6 @@
     "country": "FR",
     "collections": [
       "boosters-pokemon",
-      "displays-pokemon",
       "pokemon"
     ]
   },
@@ -4553,7 +4549,6 @@
     "country": "IT",
     "collections": [
       "sigillati-pokemon",
-      "pokemon-products",
       "pokemon"
     ]
   },
@@ -4762,7 +4757,7 @@
     "platform": "shopify",
     "country": "DE",
     "collections": [
-      "pokemon-karten"
+      "pokemon"
     ]
   },
   {
@@ -5018,7 +5013,6 @@
     "platform": "shopify",
     "country": "AT",
     "collections": [
-      "pokemon-sealed",
       "pokemon"
     ]
   },
@@ -5226,7 +5220,8 @@
     "platform": "shopify",
     "country": "DE",
     "collections": [
-      "pokemon"
+      "pokemon",
+      "pokemon-neuesten-kopie-1"
     ]
   },
   {
@@ -5305,7 +5300,10 @@
     "platform": "shopify",
     "country": "SI",
     "collections": [
-      "zirateljske-karte-pokemon-karte"
+      "pokemon-tins-mini-tins",
+      "pokemon-booster-boxes",
+      "pokemon-blister-packs",
+      "pokemon-elite-trainer-boxes"
     ]
   },
   {
@@ -5739,8 +5737,8 @@
     "platform": "shopify",
     "country": "NL",
     "collections": [
-      "pokemon-boosters",
-      "pokemon-tcg"
+      "nieuw-uit-van-pokemon",
+      "pokemon-boosters"
     ]
   },
   {
@@ -6081,8 +6079,7 @@
     "platform": "shopify",
     "country": "FR",
     "collections": [
-      "pokemon",
-      "autres-pokemon"
+      "pokemon"
     ]
   },
   {
@@ -6117,7 +6114,6 @@
     "platform": "shopify",
     "country": "DE",
     "collections": [
-      "pokemon-sealed-produkte",
       "pokemon"
     ]
   },
@@ -6476,8 +6472,7 @@
     "platform": "shopify",
     "country": "NZ",
     "collections": [
-      "pokemon",
-      "pokemon-day"
+      "pokemon"
     ]
   },
   {
@@ -6908,8 +6903,8 @@
     "platform": "shopify",
     "country": "GB",
     "collections": [
-      "pokemon-tcg",
-      "pokemon"
+      "pokemon",
+      "pokemon-tcg"
     ]
   },
   {
@@ -9835,7 +9830,8 @@
     "platform": "shopify",
     "country": "US",
     "collections": [
-      "pokemon-tcg"
+      "pokemon-surging-sparks",
+      "new-arrivals"
     ]
   },
   {
@@ -10819,8 +10815,8 @@
     "platform": "shopify",
     "country": "US",
     "collections": [
-      "pokemon-in-stock",
-      "pokemon-sealed"
+      "pokemon-sealed",
+      "pokemon-in-stock"
     ]
   },
   {
