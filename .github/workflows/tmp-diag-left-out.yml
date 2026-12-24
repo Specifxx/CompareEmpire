@@ -1,0 +1,25 @@
+name: Temporary left-out read
+on:
+  push:
+    branches: ["claude/project-thread-r3hnso"]
+    paths: [".github/workflows/tmp-diag-left-out.yml"]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: apps/dexcompare-sealed
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci --no-audit --no-fund && (npx prisma generate || true)
+      - run: npx tsx scripts/diag-left-out.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diag
+          path: apps/dexcompare-sealed/research/diag-left-out.json
