@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-24T10:16:44.107Z",
+ "generatedAt": "2026-12-24T16:43:05.836Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -394,6 +394,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "Celebrations - Premium Figure Collection - Pikachu VMAX",
+   "url": "https://dexcompare.io/ca/p/celebrations-premium-figure-collection-pikachu-vmax",
+   "cents": 22995,
+   "currency": "CAD",
+   "store": "Rémi Card Trader",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/245139_in_1000x1000.jpg",
+   "refCents": 41500,
+   "refLabel": "median store price",
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Destined Rivals - 3 Pack Blister - Kangaskhan",
    "url": "https://dexcompare.io/ca/p/destined-rivals-3-pack-blister-kangaskhan",
    "cents": 4000,
@@ -431,20 +445,6 @@
    "refCents": 1899,
    "refLabel": "median store price",
    "savingPct": 42
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "Pokémon GO Booster Pack",
-   "url": "https://dexcompare.io/ca/p/pokemon-go-booster-pack",
-   "cents": 1305,
-   "currency": "CAD",
-   "store": "Jeux AZ Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/274421_in_1000x1000.jpg",
-   "refCents": 2200,
-   "refLabel": "median store price",
-   "savingPct": 41
   },
   {
    "kind": "deal",
@@ -498,9 +498,9 @@
    "currency": "EUR",
    "store": "Spielewelt Amberg",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/256124_in_1000x1000.jpg",
-   "refCents": 1499,
+   "refCents": 1547,
    "refLabel": "median store price",
-   "savingPct": 41
+   "savingPct": 42
   },
   {
    "kind": "deal",
