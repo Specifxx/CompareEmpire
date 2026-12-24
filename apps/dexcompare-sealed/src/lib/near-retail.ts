@@ -66,7 +66,7 @@ export function isNearRetail(p: ProductCardData): boolean {
   if (p.inStockStores < NEAR_RETAIL_MIN_STORES && !p.marketplaceOpen) return false;
   if (p.productType === TYPE_BY_KEY.get("booster-box")?.label && p.setCode && SET_BY_CODE.get(p.setCode)?.noBoosterBox) return false;
   const t = TYPE_BY_LABEL.get(p.productType);
-  if (t && lo < floorCents(t.key, "US")) return false;
+  if (t && lo < floorCents(t.key, "US", p.name)) return false;
   return lo >= m * DEAL_MIN_RATIO && lo <= nearRetailCeiling(m);
 }
 

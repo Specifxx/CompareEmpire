@@ -107,10 +107,20 @@ export function typeRank(label: string): number {
 // currency.
 const FLOOR_FX: Record<string, number> = { AU: 1.5, NZ: 1.65, US: 1, UK: 0.78, CA: 1.37, EU: 0.9, SG: 1.3 };
 
-export function floorCents(type: TypeKey, market: string): number {
+// Products that sell for less than their kind, told by their name or key, each with a floor of its own in US cents (DECISIONS.md, 2026-12-24).
+const OWN_FLOORS: readonly { type: TypeKey; says: RegExp; floorUsdCents: number }[] = [
+  // Shops ask from US$5 for the Deck Crafter's Collection, TCGplayer US$6.40.
+  { type: "collection", says: /\bcrafter/i, floorUsdCents: 400 },
+  // One pack and a promo card: US$4.99, CA$5.94. A premium one holds two or three promo cards and keeps the floor of a blister.
+  { type: "blister", says: /^(?!.*premium).*\b(?:check\s*lane|(?:single|1)[\s-]*pack)\b/i, floorUsdCents: 350 },
+];
+
+/** The least a believable price of this type is in this market. `product`: its name or key, for one that is cheaper than its kind. */
+export function floorCents(type: TypeKey, market: string, product = ""): number {
   const t = TYPE_BY_KEY.get(type);
   if (!t) return 0;
-  return Math.round(t.floorUsdCents * (FLOOR_FX[market] ?? 1));
+  const usd = OWN_FLOORS.find((o) => o.type === type && o.says.test(product))?.floorUsdCents ?? t.floorUsdCents;
+  return Math.round(usd * (FLOOR_FX[market] ?? 1));
 }
 
 /** A price in a market's currency, very roughly in US cents. For comparisons only, never for display. */

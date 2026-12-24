@@ -129,6 +129,14 @@ test("price floors scale per market", () => {
   assert.equal(floorCents("booster-box", "US"), 7000);
   assert.equal(floorCents("booster-box", "AU"), 10500);
   assert.ok(floorCents("booster-pack", "UK") < floorCents("booster-pack", "US"));
+  // The Deck Crafter's Collection is cheaper than its kind, by the name of each of its pages and by its key.
+  for (const p of ["Deck Crafter’s Collection", "Deck Crafter's Collection - Meowth EX", "collection|-|crafter"]) assert.equal(floorCents("collection", "US", p), 400, p);
+  assert.equal(floorCents("collection", "CA", "collection|-|crafter-ex-meowth"), 548);
+  assert.equal(floorCents("collection", "US", "Mega Zygarde ex Premium Collection"), 800);
+  // So is a blister of one pack, but not a premium one, a three-pack one, or another type that says "single pack".
+  for (const p of ["blister|me7|checklane", "blister|me7|checklane-tynamo", "Flowing Fists Checklane Blister", "Pitch Black 1-Pack Blister"]) assert.equal(floorCents("blister", "US", p), 350, p);
+  for (const p of ["blister|me7|checklane-premium", "Flowing Fists - Premium Checklane Blister - Primarina", "blister|me7|3pack"]) assert.equal(floorCents("blister", "US", p), 500, p);
+  assert.equal(floorCents("jp-booster-box", "US", "Black Bolt Booster Box Japanese Single Pack"), 2500);
 });
 
 test("store wordings of the same blister merge; set codes and numerals are noise", () => {

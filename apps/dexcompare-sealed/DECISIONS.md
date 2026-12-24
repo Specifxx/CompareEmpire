@@ -4326,3 +4326,22 @@ a plain one.
 - Three Amazon links found while both kinds shared a page (Phantasmal Flames AU and CA, Obsidian Flames CA) are cleared, so the next import searches again.
 - Checked on 77,991 shop and eBay titles, old code against new: 243 change, all read. The cheapest prices of every blister page were compared too.
 - `tests/sealed-title.test.ts`, `tests/ebay-sweep.test.ts`. No address is lost: joined pages 301, a renamed page keeps its own. Undo: revert this change.
+
+## 2026-12-24: two products that sell for less than their kind have a price floor of their own
+
+The first use of the list of 23 December (`floorReport`). Read whole for the import of that evening, it names two kinds of listing in stock at a real price
+that were kept off the pages:
+
+- **The Deck Crafter's Collection.** A collection must reach US$8 to be believed, and this one sells for less: 25 listings at US$5.00 to US$7.99 and CA$6.94
+  to CA$10.49, TCGplayer's own US$6.40 among them. Its two pages opened at US$8.00 and US$8.37 (CA$11.22 and CA$10.99) with 37 and 59 US shops.
+- **Blisters of one pack** (the checklane ones). A blister must reach US$5, so four US shops at US$4.99 and eleven Canadian ones at CA$5.94 to CA$6.75 were left
+  out, and the pages of the five newest sets opened at CA$6.90 to CA$6.99.
+
+`floorCents` takes the product's name or key and gives these US$4 and US$3.50 (`OWN_FLOORS`, `sealed-title.ts`; a booster pack's floor is US$2.50). A premium
+blister, with two or three promo cards, keeps US$5. The importer, the deals lists, the alert feed and the near-MSRP list all ask it so: MTG Compare's first change
+of a floor moved only the importer, and its deals lists dropped 15 real deals. eBay keeps the type's floor (`typeFloor`).
+
+- The rest of that list, 157 listings in stock, is rightly out: stickers, sleeves, play mats, empty boxes, accessories and single packs filed under a box.
+- "Deck Crafter's Collection (Meowth)" without its "ex", and the one shop that files it under Pitch Black, join the pages it has (`SAME_PRODUCT`), and "Bister" is
+  a blister (`title-spelling.ts`): under the floor they had no page, and above it they would open three more.
+- `tests/sealed-title.test.ts`, `tests/importer.test.ts`, `tests/deals.test.ts`, `tests/alert-feed.test.ts`. No address, title or text changed. Undo: revert this change.

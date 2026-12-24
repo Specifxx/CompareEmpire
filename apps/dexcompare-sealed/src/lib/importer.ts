@@ -223,7 +223,7 @@ export function rowsFromReads(store: StoreConfig, reads: CollectionRead[], leftO
   const best = new Map<string, ImportRow>();
   const seen = new Set<string>();
   const add = (p: FeedProduct, identity: SealedIdentity, more: Pick<ImportRow, "option"> = {}, tally?: OptionTally): boolean => {
-    const floor = floorCents(identity.type, store.market);
+    const floor = floorCents(identity.type, store.market, identity.groupKey);
     const price = priceOf(p, floor, identity, tally);
     const cheapest = priceOf(p, 0, identity);
     if (cheapest && cheapest.priceCents < floor) underFloor.push({ identity, title: p.title, priceCents: cheapest.priceCents, inStock: cheapest.inStock });
