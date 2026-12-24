@@ -16,7 +16,7 @@ const INVITE_ONLY = new RegExp(
     // raffles, lotteries, ballots and draws: the buyer wins the right to buy
     String.raw`\braffle\b`,
     // not "Japanese boxes sold by lottery in Japan": how the box is sold over there, on a shop's page that sells it to anyone
-    String.raw`\blotter(?:y|ies)\b(?!\s+in\s+Japan\b)`,
+    String.raw`\blotter(?:y|ies)\b(?<!\bboxes\s+sold\s+by\s+lottery(?=\s+in\s+Japan\b))`,
     String.raw`\b(?:purchase\s+)?ballot\b`,
     String.raw`\bdraw\s+(?:entry|entries|ticket)\b`,
     String.raw`\benter\s+(?:the\s+|our\s+)?(?:draw|lottery|raffle)\b`,

@@ -275,7 +275,9 @@ async function readShopifyStore(store: StoreConfig): Promise<{ reads: Collection
   for (const handle of store.collections) reads.push(await read(handle));
   if (reads.some((r) => r.ok && r.products.length)) return { reads, rediscovered: false, error: null };
   // Every configured collection is gone or empty: the store renamed them.
-  const found = await discoverCollections(await sitemapCollections(store.base), store.collections, read);
+  // One that failed to answer is asked again; one that answered empty is not.
+  const empty = reads.filter((r) => r.ok).map((r) => r.handle);
+  const found = await discoverCollections(await sitemapCollections(store.base), empty, read);
   return { reads: [...reads, ...found], rediscovered: found.length > 0, error: null };
 }
 

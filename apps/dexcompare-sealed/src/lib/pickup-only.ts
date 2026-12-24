@@ -6,7 +6,7 @@ const PICKUP_ONLY = new RegExp(
   [
     // "local pickup only", "in-store pick up only", "store pickup only", "pickup in store only", "collection only", "click & collect only",
     // "local pick-up and purchase only"; not "your order will be ready to collect only once you have received an email"
-    String.raw`\b(?:local|in[- ]?store|store|shop|club|counter)?[- ]?(?:pick[- ]?up|collection|collect|click\s*(?:&|and|\+|n|'n')\s*collect)(?:\s+(?:in|from|at)[- ]?(?:store|shop))?(?:\s+and\s+purchase)?\s+only\b(?<!\bready\s+to\s+collect\s+only)`,
+    String.raw`\b(?:local|in[- ]?store|store|shop|club|counter)?[- ]?(?:pick[- ]?up|collection|collect|click\s*(?:&|and|\+|n|'n')\s*collect)(?:\s+(?:in|from|at)[- ]?(?:store|shop))?(?:\s+and\s+purchase)?\s+only\b(?<!\bready\s+to\s+collect\s+only(?=\s+(?:once|when|after)\b))`,
     // "Retrait boutique uniquement" (La règle du jeu, France, as a product tag)
     String.raw`\bretrait\s+(?:en\s+)?(?:boutique|magasin)\s+uniquement\b`,
     // "in-store only", "instore only"
@@ -23,9 +23,9 @@ const PICKUP_ONLY = new RegExp(
     String.raw`\bnot\s+(?:available|eligible)\s+for\s+(?:shipping|delivery|postage|mail\s*order)\b`,
     // "cannot be shipped", "can't be posted", "will not be mailed"; not "cannot be shipped to PO boxes / outside the US / overseas",
     // which is a shipping policy, not a refusal to post, nor "will not be shipped early" / "shipped out … until" the release day, a pre-order's
-    String.raw`\b(?:can\s*not|cannot|can't|will\s+not|won't)\s+be\s+(?:shipped|posted|mailed|delivered)\b(?!\s+(?:to|outside|overseas|internationally|abroad|until|before|prior|early|separately|together|with)\b|\s+out\b[^.!?;\n]{0,60}\buntil\b)`,
+    String.raw`\b(?:can\s*not|cannot|can't|will\s+not|won't)\s+be\s+(?:shipped|posted|mailed|delivered)\b(?!\s+(?:to|outside|overseas|internationally|abroad|until|before|prior|early|separately|together|with)\b|\s+out\s+(?:or\s+(?:\w+\s+){0,2}available\s+)?until\b)`,
     // "this item does not ship", "these will not ship": the item, not a destination
-    String.raw`\b(?:this|these|item|items|product|products)\s+(?:does\s+not|doesn't|do\s+not|don't|will\s+not|won't|cannot|can't)\s+(?:ship|post|be\s+(?:shipped|posted|mailed))\b(?!\s+(?:to|outside|overseas|internationally|abroad|until|before|prior|early|separately|together|with)\b|\s+out\b[^.!?;\n]{0,60}\buntil\b)`,
+    String.raw`\b(?:this|these|item|items|product|products)\s+(?:does\s+not|doesn't|do\s+not|don't|will\s+not|won't|cannot|can't)\s+(?:ship|post|be\s+(?:shipped|posted|mailed))\b(?!\s+(?:to|outside|overseas|internationally|abroad|until|before|prior|early|separately|together|with)\b|\s+out\s+(?:or\s+(?:\w+\s+){0,2}available\s+)?until\b)`,
   ].join("|"),
   "i",
 );

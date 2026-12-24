@@ -29,7 +29,7 @@ export class RateLimitedError extends Error {}
 const RETRY_WAITS_MS = [8_000, 25_000];
 
 /** GET a URL. Returns null on any failure except a persistent 429, which throws so the caller stops hitting that store. */
-export async function get(url: string, accept: "json" | "text" = "json"): Promise<unknown | string | null> {
+export async function get(url: string, accept: "json" | "text" = "json", onStatus?: (status: number) => void): Promise<unknown | string | null> {
   let res: Response | null = null;
   for (let attempt = 0; ; attempt++) {
     try {
@@ -47,6 +47,7 @@ export async function get(url: string, accept: "json" | "text" = "json"): Promis
     const after = Number(res.headers.get("retry-after"));
     await sleep(Number.isFinite(after) && after > 0 ? Math.min(after * 1000, 60_000) : RETRY_WAITS_MS[attempt]);
   }
+  onStatus?.(res.status);
   if (!res.ok) return null;
   try {
     return accept === "json" ? await res.json() : await res.text();

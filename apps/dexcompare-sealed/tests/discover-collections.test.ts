@@ -32,6 +32,12 @@ test("stops at four collections with products, and never asks for more than eigh
   let refused = 0;
   await discoverCollections(handles, [], async (handle) => (refused++, { handle, ok: false, products: [] }));
   assert.equal(refused, 4);
+  // collections deleted since the sitemap was written are not a refusal
+  const reads = await discoverCollections(handles, [], async (handle) =>
+    handle.length > 20 ? { handle, ok: true, products: [product(handle)] } : { handle, ok: false, missing: true, products: [] },
+  );
+  assert.ok(reads.some((r) => r.missing) || reads.length === 4);
+  assert.equal(reads.filter((r) => r.products.length).length, 4);
 });
 
 test("a collection already asked is not asked again, nor one that can't be sealed Pokémon", async () => {

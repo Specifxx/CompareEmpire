@@ -112,6 +112,8 @@ test("a shop that posts is believed, whatever else it says about pickup and ship
     "We are offering local pickup only on booster cases.",
     "Our website is not accepting orders from outside Canada.",
     "This item cannot be shipped to Alaska or Hawaii.",
+    "This item will not be shipped early under any circumstances.",
+    "This item will not be shipped out or officially available until after the above release date.", // Mystical Spark TCG
   ])
     assert.deepEqual(pageStockVerdict(`<header>${h}</header><main><button>Add to cart</button></main>`), { ok: true }, h);
 });

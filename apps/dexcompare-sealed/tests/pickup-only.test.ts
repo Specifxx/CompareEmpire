@@ -29,6 +29,9 @@ const PICKUP_ONLY = [
   "***LIMIT 1 PER ACCOUNT*** *LOCAL CUSTOMERS ONLY - WILL NOT BE SHIPPED*", // Brimstone Games (Canada), 25 December 2026
   "This item will not be shipped out. Collect it from the counter until Friday.",
   "Click & collect only once released.",
+  "This item will be ready to collect only in store.",
+  "This item will not be shipped out, collect it from the counter until Friday.",
+  "Will not be shipped out  Store open until 5pm",
 ];
 
 const POSTED = [

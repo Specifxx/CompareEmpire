@@ -42,6 +42,7 @@ export interface FeedProduct {
 export interface CollectionRead {
   handle: string;
   ok: boolean; // false = 404 / blocked / unreadable (not "empty")
+  missing?: boolean; // not ok because there is no such collection (404, 410), not because the shop turned us away
   products: FeedProduct[];
   // A page after the first failed: `products` is only the start of the
   // collection. The importer refuses the whole store read rather than replace
@@ -101,9 +102,10 @@ export async function readShopifyCollection(
     if (page > 1) await sleep(REQUEST_DELAY_MS);
     const qs = new URLSearchParams({ limit: String(SHOPIFY_PAGE), page: String(page) });
     if (opts.country) qs.set("country", opts.country);
-    const data = (await get(`${base}${path}?${qs}`)) as { products?: ShopifyProductRaw[] } | null;
+    let status = 0;
+    const data = (await get(`${base}${path}?${qs}`, "json", (s) => (status = s))) as { products?: ShopifyProductRaw[] } | null;
     if (!data || !Array.isArray(data.products)) {
-      if (page === 1) return { handle, ok: false, products: [] };
+      if (page === 1) return { handle, ok: false, products: [], ...(status === 404 || status === 410 ? { missing: true } : {}) };
       return { handle, ok: true, products, truncatedAtPage: page };
     }
     for (const p of data.products) {
@@ -224,18 +226,18 @@ const DISCOVER_KEEP = 4;
 
 /**
  * A shop's collections when every one we knew of is empty: it renamed them. The best its sitemap names, best first, skipping the ones
- * already asked. An empty one doesn't use up a place: shops leave old collections in their sitemap, and OTK Cards lost its Elite Trainer Boxes
- * and tins behind two of them (25 December 2026).
+ * that answered empty. One that is empty or gone doesn't use up a place: shops leave old collections in their sitemap, and OTK Cards lost
+ * its Elite Trainer Boxes and tins behind two of them (25 December 2026).
  */
 export async function discoverCollections(
   handles: string[],
-  asked: readonly string[],
+  empty: readonly string[],
   read: (handle: string) => Promise<CollectionRead>,
 ): Promise<CollectionRead[]> {
   const reads: CollectionRead[] = [];
-  for (const handle of rankCollections(handles).filter((h) => !asked.includes(h)).slice(0, DISCOVER_TRIES)) {
+  for (const handle of rankCollections(handles).filter((h) => !empty.includes(h)).slice(0, DISCOVER_TRIES)) {
     reads.push(await read(handle));
-    if (reads.filter((r) => !r.ok || r.products.length).length >= DISCOVER_KEEP) break;
+    if (reads.filter((r) => !r.missing && (!r.ok || r.products.length)).length >= DISCOVER_KEEP) break;
   }
   return reads;
 }

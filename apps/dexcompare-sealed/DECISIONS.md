@@ -4354,11 +4354,11 @@ the 897 Shopify shops was listed with its reason (32,000 kept, about 970 left ou
 - **A renamed Shopify collection answers with an empty list, not an error.** The import looks for a shop's new collections only when every one we know is empty, so
   a shop that renamed some of them lost those products quietly. Six shops have their collections of today in `stores.json`: Sky Fox Games (Canada, 185 sealed products in stock
   against 148 shown), OTK Cards (Slovenia, about 46 against 20), and a few listings each at Kofuku, Nordic Legends, L.A. Mood and Just Card Stuff.
-- When it does look (`discoverCollections`), an empty collection no longer uses up one of the four places: shops leave old ones in their sitemap. At most eight are
+- When it does look (`discoverCollections`), an empty or deleted collection no longer uses up one of the four places: shops leave old ones in their sitemap. At most eight are
   asked, and a shop that turns us away is left after four, as before.
 - **"Will not be shipped early" and "will not be shipped out … until" the release day are pre-orders, not counter sales** (Mystical Spark TCG, Canada, 24 listings; Pro
   Hobbies, Australia, 6), nor is "ready to collect only once you have received a notification" (Cherry, Australia), nor "sold by lottery in Japan" (GD Games, Australia).
-  "Will not be shipped out." alone stays refused. These four are the rules' only loosenings, each held to its words by a real text and a counter-example.
+  "Will not be shipped out." alone stays refused. The product page check (`page-stock-check.ts`) knows "early" too, or it would have written them sold out. These four are the rules' only loosenings, each held to its words by a real text and a counter-example.
 - Fourteen shops gave no product list at all (Zatu, Pokéstadium, Goblin Gaming, Blake's Toise and others). They stay listed: their rows go unknown after 72 hours by
   themselves, and some were read two days ago. Nothing was asked twice of a shop that refused.
 - `tests/discover-collections.test.ts`, `tests/pickup-only.test.ts`, `tests/invite-only.test.ts`. No address, title or text changed. Undo: revert this change.
