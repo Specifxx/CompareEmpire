@@ -3862,6 +3862,17 @@
     ]
   },
   {
+    "key": "cardsbybeard",
+    "name": "CardsByBeard",
+    "base": "https://cardsbybeard.eu",
+    "market": "EU",
+    "platform": "shopify",
+    "country": "NL",
+    "collections": [
+      "engels-sealed"
+    ]
+  },
+  {
     "key": "cardsplace",
     "name": "Cardsplace",
     "base": "https://cardsplace.de",
@@ -8164,6 +8175,17 @@
     "country": "US",
     "collections": [
       "pokemon-sealed"
+    ]
+  },
+  {
+    "key": "cardlandmarket",
+    "name": "Cardland Market",
+    "base": "https://cardlandmarket.com",
+    "market": "US",
+    "platform": "shopify",
+    "country": "US",
+    "collections": [
+      "pokemon"
     ]
   },
   {
