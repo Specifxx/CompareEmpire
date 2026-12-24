@@ -26,6 +26,7 @@ const BUYABLE = [
   "Power Reserve (Jungle) Theme Deck",
   "Orders are limited to 2 per customer only",
   "Members earn points on every order",
+  "with no English booster box and Japanese boxes sold by lottery in Japan, sealed 30th Celebration boxes are hard to find", // GD Games (Australia), 25 December 2026
 ];
 
 test("invite-only wordings are caught, ordinary titles are not", () => {

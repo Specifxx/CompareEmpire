@@ -218,6 +218,28 @@ export function rankCollections(handles: string[]): string[] {
     .map((x) => x.h);
 }
 
+// A renamed shop's new collections: at most this many read, until this many of them hold products or can't be read (a shop that turns us away).
+const DISCOVER_TRIES = 8;
+const DISCOVER_KEEP = 4;
+
+/**
+ * A shop's collections when every one we knew of is empty: it renamed them. The best its sitemap names, best first, skipping the ones
+ * already asked. An empty one doesn't use up a place: shops leave old collections in their sitemap, and OTK Cards lost its Elite Trainer Boxes
+ * and tins behind two of them (25 December 2026).
+ */
+export async function discoverCollections(
+  handles: string[],
+  asked: readonly string[],
+  read: (handle: string) => Promise<CollectionRead>,
+): Promise<CollectionRead[]> {
+  const reads: CollectionRead[] = [];
+  for (const handle of rankCollections(handles).filter((h) => !asked.includes(h)).slice(0, DISCOVER_TRIES)) {
+    reads.push(await read(handle));
+    if (reads.filter((r) => !r.ok || r.products.length).length >= DISCOVER_KEEP) break;
+  }
+  return reads;
+}
+
 // ── WooCommerce ─────────────────────────────────────────────────────────────
 
 export const WOO_API = "/wp-json/wc/store/v1";
