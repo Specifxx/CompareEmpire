@@ -37,13 +37,13 @@ export interface AlertFeed {
 }
 
 /** deals.ts isDeal, on the stat row (pinned equal by tests/alert-feed.test.ts). */
-export function feedIsDeal(s: Pick<StatRow, "lowestPriceCents" | "medianOpenCents" | "inStockStores" | "market">, productType: string): boolean {
+export function feedIsDeal(s: Pick<StatRow, "lowestPriceCents" | "medianOpenCents" | "inStockStores" | "market">, productType: string, name: string): boolean {
   const lo = s.lowestPriceCents;
   const med = s.medianOpenCents;
   if (!lo || !med || s.inStockStores < 3) return false;
   if (lo > med * 0.9 || lo < med * 0.5) return false;
   const t = TYPE_BY_LABEL.get(productType);
-  return lo >= (t ? floorCents(t.key, s.market) : 0);
+  return lo >= (t ? floorCents(t.key, s.market, name) : 0);
 }
 
 const read = <T,>(dir: string, file: string): T => JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")) as T;
@@ -58,7 +58,7 @@ export function buildAlertFeed(dir = path.join(process.cwd(), "data", "public"),
     if (!p || !s.lowestPriceCents || s.lowestPriceCents <= 0) continue;
     const u = `/{r}/p/${p.slug}`;
     (items[p.id] ??= { n: p.name, u, p: {} }).p[s.market] = s.lowestPriceCents;
-    if (s.medianOpenCents && feedIsDeal(s, p.productType)) {
+    if (s.medianOpenCents && feedIsDeal(s, p.productType, p.name)) {
       const list = dealsByMarket.get(s.market) ?? [];
       list.push({ n: p.name, u: `/${s.market.toLowerCase()}/p/${p.slug}`, r: s.market, p: s.lowestPriceCents, ref: s.medianOpenCents, ratio: s.lowestPriceCents / s.medianOpenCents });
       dealsByMarket.set(s.market, list);

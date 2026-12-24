@@ -11,6 +11,7 @@ const SPELLING: Record<string, string> = {
   belibolt: "bellibolt",
   bellibot: "bellibolt",
   belliobolt: "bellibolt",
+  bister: "blister",
   blissy: "blissey",
   bloodmon: "bloodmoon",
   boltound: "boltund",

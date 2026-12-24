@@ -72,6 +72,10 @@ test("pickDeals: the type's price floor still applies (a $69 'booster box' 31% u
   // US booster box floor: 7000 cents. Inside the ratio window, under the floor: dropped.
   assert.equal(pickDeals([card({ productType: "Booster Box", lowestPriceCents: 6900, medianOpenCents: 10000 })], "US").length, 0);
   assert.equal(pickDeals([card({ productType: "Booster Box", lowestPriceCents: 7000, medianOpenCents: 10000 })], "US").length, 1);
+  // A product cheaper than its kind has a floor of its own, here as in the import.
+  const cheap = { productType: "Collection", lowestPriceCents: 599, medianOpenCents: 999 };
+  assert.equal(isDeal(card({ ...cheap, name: "Deck Crafter’s Collection" }), "US"), true);
+  assert.equal(isDeal(card({ ...cheap, name: "Charizard ex Special Collection" }), "US"), false);
   // The same price in Australia is under the A$105 floor.
   assert.equal(pickDeals([card({ productType: "Booster Box", lowestPriceCents: 10000, medianOpenCents: 12000 })], "AU").length, 0);
   // An unknown type has no floor.

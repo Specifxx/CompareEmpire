@@ -48,8 +48,22 @@ test("price: a damaged-box variant is never the product's price", () => {
   assert.equal(priceOf(etb, 10500, { ...BOOSTER_BOX, type: "etb", groupKey: "sv10|etb" }), null);
 });
 
+test("what sells for less than its kind has a floor of its own; what is far too cheap is still no price", () => {
+  const cents = (title: string, priceCents: number, market: "US" | "CA" = "US") => rowsFromReads({ ...store, market }, [{ handle: "pokemon", ok: true, products: [prod("x", title, [[priceCents, true]])] }]).map((r) => [r.identity.groupKey, r.priceCents]);
+  assert.deepEqual(cents("Pokemon TCG: 2026 Deck Crafter's Collection", 599), [["collection|-|crafter", 599]]);
+  assert.deepEqual(cents("Pokemon Deck Crafter's Collection [Meowth ex]", 500), [["collection|-|crafter-ex-meowth", 500]]);
+  assert.deepEqual(cents("Pokemon: Deck Crafter's Collection (Meowth)", 699), [["collection|-|crafter-ex-meowth", 699]]);
+  assert.deepEqual(cents("Pokémon TCG: Mega Evolution - Pitch Black - Deck Crafter's Collection", 999), [["collection|-|crafter", 999]]);
+  assert.deepEqual(cents("Pokemon Deck Crafter's Collection", 100), []);
+  assert.deepEqual(cents("Pokemon TCG: Charizard ex Special Collection", 599), []);
+  assert.deepEqual(cents("Pokemon ME07 Flowing Fists Checklane Blister", 598, "CA"), [["blister|me7|checklane", 598]]);
+  assert.deepEqual(cents("Pokemon TCG: Mega Evolution Pitch Black Checklane Bister ME05", 499), [["blister|me5|checklane", 499]]);
+  assert.deepEqual(cents("Pokemon Flowing Fists Checklane", 100, "CA"), []);
+  assert.deepEqual(cents("Pokemon Flowing Fists Premium Checklane Blister", 499), []);
+});
+
 test("the run's log says which prices the type floors kept off the pages, product by product", () => {
-  const blister = "Pokemon TCG: Mega Evolution - Delta Reign Checklane Blister";
+  const blister = "Pokemon TCG: Mega Evolution - Delta Reign 3-Pack Blister";
   const shop = (key: string, products: FeedProduct[]): StoreRead => {
     const ca = { ...store, key, market: "CA" as const };
     const underFloor: UnderFloor[] = [];
