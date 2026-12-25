@@ -275,11 +275,7 @@ export default async function RegionHome({ params }: { params: { region: string 
         </div>
       )}
       {/* Boxing Day at the very top (owner, 2026-12-25: "the Boxing Day stuff, it should go at the top"); its deals and ad tiles stay under the hero. */}
-      {push && (
-        <div className="page mt-3">
-          <BoxingDayDeals part="band" r={r} push={push} deals={deals} total={allDeals.length} capped={allDeals.length >= 24} tiles={tcgTiles} href={`/${r.region}/boxing-day`} />
-        </div>
-      )}
+      {push && <BoxingDayDeals part="band" r={r} push={push} deals={deals} total={allDeals.length} capped={allDeals.length >= 24} tiles={tcgTiles} href={`/${r.region}/boxing-day`} className="page mt-3" />}
       <Hero>
         {/* Where the page sits (and its BreadcrumbList), out of the centred column's way: the hero's top left corner. */}
         <div className="hero-crumbs">
