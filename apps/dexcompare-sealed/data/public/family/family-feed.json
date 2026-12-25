@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-25T01:22:56.947Z",
+ "generatedAt": "2026-12-25T10:17:04.998Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -254,6 +254,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "League Battle Deck - Mega Lucario ex",
+   "url": "https://dexcompare.io/us/p/league-battle-deck-mega-lucario-ex",
+   "cents": 1299,
+   "currency": "USD",
+   "store": "Zulus Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
+   "refCents": 2499,
+   "refLabel": "median store price",
+   "savingPct": 48
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Terastal Festival ex Japanese Booster Pack (SV8a)",
    "url": "https://dexcompare.io/us/p/terastal-festival-ex-sv8a-japanese-booster-pack",
    "cents": 995,
@@ -263,20 +277,6 @@
    "refCents": 1699,
    "refLabel": "median store price",
    "savingPct": 41
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Ascended Heroes - Tech Sticker Collection - Gastly",
-   "url": "https://dexcompare.io/us/p/ascended-heroes-tech-sticker-collection-gastly",
-   "cents": 2949,
-   "currency": "USD",
-   "store": "Triad Cards and Gaming",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/666909_in_1000x1000.jpg",
-   "refCents": 4500,
-   "refLabel": "median store price",
-   "savingPct": 34
   },
   {
    "kind": "deal",
@@ -380,6 +380,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "Holiday Calendar 2025",
+   "url": "https://dexcompare.io/ca/p/holiday-calendar-2025",
+   "cents": 8799,
+   "currency": "CAD",
+   "store": "Carlito's Boardgame Cafe",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/639828_in_1000x1000.jpg",
+   "refCents": 16999,
+   "refLabel": "median store price",
+   "savingPct": 48
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Deck Crafter's Collection - Meowth EX",
    "url": "https://dexcompare.io/ca/p/deck-crafter-s-collection-meowth-ex",
    "cents": 799,
@@ -429,20 +443,6 @@
    "store": "TonkaTom's TCG Station",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/709111_in_1000x1000.jpg",
    "refCents": 599,
-   "refLabel": "median store price",
-   "savingPct": 42
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "Mega Evolution Checklane Blister",
-   "url": "https://dexcompare.io/ca/p/mega-evolution-premium-checklane-blister",
-   "cents": 1100,
-   "currency": "CAD",
-   "store": "L'Atelier TCG",
-   "image": "https://cdn.shopify.com/s/files/1/0562/6072/2884/files/IMG-2656.webp?v=1752484422",
-   "refCents": 1899,
    "refLabel": "median store price",
    "savingPct": 42
   },
@@ -550,13 +550,13 @@
    "region": "SG",
    "title": "First Partner Illustration Collection (Series 2)",
    "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
-   "cents": 3250,
+   "cents": 3200,
    "currency": "SGD",
    "store": "TEFUDA",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
    "refCents": 6145,
    "refLabel": "median store price",
-   "savingPct": 47
+   "savingPct": 48
   },
   {
    "kind": "deal",
