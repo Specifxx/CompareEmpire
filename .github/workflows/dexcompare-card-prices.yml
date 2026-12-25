@@ -8,9 +8,6 @@ on:
   schedule:
     - cron: "11 16 * * *"
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-c1v1ej]
-    paths: [.github/workflows/dexcompare-card-prices.yml]
 
 concurrency:
   group: dexcompare-card-prices

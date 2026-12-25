@@ -947,3 +947,11 @@ market, they show it in Euro currency ... it's just a reference price". This rep
   from US$20) is refused, and so is any staff, winner or championship stamp: Cardmarket files those with the plain card.
 - **Daily** at 16:11 UTC (`dexcompare-card-prices.yml`, no deploy marker). A source unread for 72 hours turns the freshness job red, and
   Cardmarket's column disappears.
+
+## 2026-12-25: a TCGplayer price stays in US$ in every region (owner)
+
+Owner: "even let's say if rifcompare is in Australian mode ... you can only buy it in USD and it ships to Australia. We should keep the
+USD there. Like we should indicate it like in the native currency." TCGplayer's ad tiles (rails, inline block, phone strips, dock,
+takeover, deals bubble) show the US$ price TCGplayer charges, written "US$" outside the US, and say so in the block's note. This reverses
+the ≈ conversion of 2026-12-10 (his earlier ask); a price in a currency the shop does not charge is not a price anyone pays. The history
+chart's TCGplayer line is still converted, and labelled so: two currencies cannot share one axis. `tests/ad-native-currency.test.ts`.

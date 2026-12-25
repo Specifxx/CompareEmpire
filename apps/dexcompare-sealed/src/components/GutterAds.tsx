@@ -102,7 +102,7 @@ function toItems(tiles: TcgplayerTile[], region: Region): Tile[] {
     href: tcgplayerAffiliateUrl(t.url, region, tilePlacement(TCG, t)),
     img: thumb(t.imageUrl, 400) ?? t.imageUrl,
     title: t.name,
-    price: tcgAdPrice(t.priceCents, region, t.fx),
+    price: tcgAdPrice(t.priceCents, region),
     placement: tilePlacement(TCG, t),
   }));
 }

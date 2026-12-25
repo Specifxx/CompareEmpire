@@ -10,7 +10,7 @@ import { trackPremium } from "@/lib/premium-member";
 import { REL_SPONSORED, TCGPLAYER_RETAILER, ebayRetailer, ebaySearchUrl, tcgplayerAffiliateUrl, tcgplayerSearchUrl, tilePlacement, type Placement } from "@/lib/affiliate";
 import { isSingleSlug, remix } from "@/lib/ad-singles";
 import type { TcgplayerTile } from "@/lib/data";
-import { tcgAdPrice, tcgAdConverted } from "@/lib/ad-price";
+import { tcgAdPrice } from "@/lib/ad-price";
 import { thumb } from "@/lib/images";
 import { isRegion, type Region } from "@/lib/regions";
 import { claimPromptSlot } from "@/lib/prompt-slot";
@@ -263,7 +263,7 @@ function TcgTakeoverShown() {
             <p className="mt-0.5 text-sm text-muted">
               {EBAY
                 ? "Sealed Pokémon you might like, Buy It Now on eBay."
-                : `Sealed Pokémon in stock on TCGplayer today${tcgAdConverted(region, tiles[0]?.fx) ? " · prices ≈ converted from US$" : ""}.`}
+                : `Sealed Pokémon in stock on TCGplayer today${region !== "us" ? " · prices in US$" : ""}.`}
             </p>
           </div>
           <button
@@ -293,7 +293,7 @@ function TcgTakeoverShown() {
                 retailer={EBAY ? ebayRetailer(region) : TCGPLAYER_RETAILER}
                 placement={EBAY ? P : tilePlacement(P, t)}
                 item={{ product: t.slug, store: EBAY ? "ebay" : "tcgplayer", position: i + 1 }}
-                title={EBAY ? `${t.name} on eBay` : `${t.name} · ${tcgAdPrice(t.priceCents, region, t.fx)}`}
+                title={EBAY ? `${t.name} on eBay` : `${t.name} · ${tcgAdPrice(t.priceCents, region)}`}
                 className="group flex h-full flex-col rounded-xl border border-line bg-surface p-2 transition-colors hover:border-[#1f6fe5]"
               >
                 <span className="plate relative block aspect-square w-full overflow-hidden rounded-lg">
@@ -302,7 +302,7 @@ function TcgTakeoverShown() {
                 </span>
                 <span className="mt-1.5 line-clamp-2 h-8 text-xs font-semibold leading-4">{t.name}</span>
                 {/* eBay: no price of ours on eBay's tile (no eBay data here); eBay shows its own listings and prices. */}
-                {EBAY ? null : <span className="tabular mt-1 text-lg font-black">{tcgAdPrice(t.priceCents, region, t.fx)}</span>}
+                {EBAY ? null : <span className="tabular mt-1 text-lg font-black">{tcgAdPrice(t.priceCents, region)}</span>}
                 <span className={`${EBAY ? "btn-ad" : "btn-primary"} mt-1.5 justify-center px-2 py-2 text-sm font-bold`}>{EBAY ? "See deals on eBay" : "View on TCGplayer"}</span>
               </OutboundLink>
             </div>
@@ -426,7 +426,7 @@ function TakeoverOrBubble() {
       siteName="DexCompare"
       what="sealed Pokémon"
       store={store}
-      converted={region !== "us"}
+      inUsd={region !== "us"}
       allHref={allHref}
       view={view}
       load={() =>
@@ -434,7 +434,7 @@ function TakeoverOrBubble() {
           tiles.map((t) =>
             EBAY
               ? { key: t.slug, href: ebaySearchUrl(t.name, region, P), image: thumb(t.imageUrl, 200) ?? t.imageUrl, name: t.name, price: null }
-              : { key: t.slug, href: tcgplayerAffiliateUrl(t.url, region, tilePlacement(P, t)), image: thumb(t.imageUrl, 200) ?? t.imageUrl, name: t.name, price: tcgAdPrice(t.priceCents, region, t.fx) },
+              : { key: t.slug, href: tcgplayerAffiliateUrl(t.url, region, tilePlacement(P, t)), image: thumb(t.imageUrl, 200) ?? t.imageUrl, name: t.name, price: tcgAdPrice(t.priceCents, region) },
           ),
         )
       }

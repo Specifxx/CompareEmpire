@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { AFFILIATE_NOTE_SHORT, ebayRetailerForHref, REL_SPONSORED, TCGPLAYER_RETAILER, tcgplayerAffiliateUrl, tcgplayerSearchUrl, tilePlacement, type Placement } from "@/lib/affiliate";
 import type { TcgplayerTile } from "@/lib/data";
-import { tcgAdPrice, TCG_FX_NOTE } from "@/lib/ad-price";
+import { tcgAdPrice, TCG_USD_NOTE } from "@/lib/ad-price";
 import { thumb } from "@/lib/images";
 import type { Region } from "@/lib/regions";
 import { OutboundLink } from "./OutboundLink";
@@ -165,7 +165,7 @@ function InlineAdsOn({ region, tiles, className = "", ebayPlacement = EBAY, tcgP
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const us = region === "us";
-  const tcg: Tile[] = tiles.slice(0, INLINE_MAX).map((t) => ({ key: `t${t.slug}`, href: tcgplayerAffiliateUrl(t.url, region, tilePlacement(TCG_P, t)), img: thumb(t.imageUrl, 400) ?? t.imageUrl, title: t.name, price: tcgAdPrice(t.priceCents, region, t.fx), placement: tilePlacement(TCG_P, t) }));
+  const tcg: Tile[] = tiles.slice(0, INLINE_MAX).map((t) => ({ key: `t${t.slug}`, href: tcgplayerAffiliateUrl(t.url, region, tilePlacement(TCG_P, t)), img: thumb(t.imageUrl, 400) ?? t.imageUrl, title: t.name, price: tcgAdPrice(t.priceCents, region), placement: tilePlacement(TCG_P, t) }));
   const tcgSearch = tcgplayerSearchUrl("", region, TCG_P);
   // The Boxing Day block shows at every width (owner, 2026-12-25); the other mounts give way to the side rails from 1440px.
   const hide = String(EBAY_P).startsWith("boxing") ? "" : HIDE_WITH_GUTTERS;
@@ -190,7 +190,7 @@ function InlineAdsOn({ region, tiles, className = "", ebayPlacement = EBAY, tcgP
             </span>
           }
           headline="Sealed Pokémon on TCGplayer"
-          sub={us ? "In stock on TCGplayer today" : "The US marketplace · prices ≈ converted from US$"}
+          sub={us ? "In stock on TCGplayer today" : "The US marketplace · prices in US$"}
           cta={
             <OutboundLink href={tcgSearch} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={TCG_P} className="btn-soft shrink-0 px-3 py-1.5 text-xs sm:px-4 sm:text-sm">
               Shop TCGplayer →
@@ -210,7 +210,7 @@ function InlineAdsOn({ region, tiles, className = "", ebayPlacement = EBAY, tcgP
       </div>
       <p className="mt-2 h-[15px] text-[11px] leading-[15px] text-muted">
         Ad. {AFFILIATE_NOTE_SHORT}
-        {!us && ` ${TCG_FX_NOTE}`}
+        {!us && ` ${TCG_USD_NOTE}`}
       </p>
     </div>
   );
@@ -240,7 +240,7 @@ export function phoneTcgTiles(tiles: TcgplayerTile[], region: Region, placement:
     href: tcgplayerAffiliateUrl(t.url, region, tilePlacement(placement, t)),
     img: thumb(t.imageUrl, 400) ?? t.imageUrl,
     title: t.name,
-    price: tcgAdPrice(t.priceCents, region, t.fx),
+    price: tcgAdPrice(t.priceCents, region),
     placement: tilePlacement(placement, t),
   }));
 }
@@ -286,7 +286,7 @@ function PhoneTcgAds({ region, tiles, className = "", at }: { region: Region; ti
           </span>
         }
         headline="Popular sealed and singles"
-        sub={us ? "Most popular first" : "Most popular · ≈ from US$"}
+        sub={us ? "Most popular first" : "Most popular · in US$"}
         cta={
           <OutboundLink href={search} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={PHONE} className="btn-soft shrink-0 px-3 py-1.5 text-xs sm:px-4 sm:text-sm">
             Shop →
@@ -301,7 +301,7 @@ function PhoneTcgAds({ region, tiles, className = "", at }: { region: Region; ti
       </Banner>
       <p className="mt-2 h-[15px] text-[11px] leading-[15px] text-muted">
         Ad. {AFFILIATE_NOTE_SHORT}
-        {!us && ` ${TCG_FX_NOTE}`}
+        {!us && ` ${TCG_USD_NOTE}`}
       </p>
     </div>
   );
@@ -318,7 +318,7 @@ function PhoneTopStrip({ region, tiles, mounted, className }: { region: Region; 
     <section role="group" aria-label="Ad: popular sealed and singles on TCGplayer" data-inline-ad data-ad={PHONE_TOP} className={`promo-box flex min-w-0 flex-col p-2 ${box}`} style={{ height: PHONE_TOP_H }}>
       <div className="flex h-5 shrink-0 items-center gap-1.5">
         <span className="ad-pill">Ad</span>
-        <span className="min-w-0 flex-1 truncate text-xs font-bold leading-tight text-ink">Top picks · TCGplayer{us ? "" : " · ≈ from US$"}</span>
+        <span className="min-w-0 flex-1 truncate text-xs font-bold leading-tight text-ink">Top picks · TCGplayer{us ? "" : " · in US$"}</span>
         <OutboundLink href={tcgplayerSearchUrl("", region, PHONE_TOP)} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={PHONE_TOP} className="shrink-0 text-[11px] font-semibold text-ink hover:underline">
           Shop →
         </OutboundLink>

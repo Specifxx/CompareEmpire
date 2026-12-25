@@ -77,7 +77,7 @@ function DockAds({ region, tiles }: { region: Region; tiles: TcgplayerTile[] }) 
   const boxes = useListings({ region, context: "type:booster-boxes", placement, min: 1, eager: true }).state;
   const etbs = useListings({ region, context: "type:elite-trainer-boxes", placement, min: 1, eager: true }).state;
   const items = state.status === "ready" ? mergeListings([state, boxes, etbs]) : [];
-  const price = (t: TcgplayerTile) => tcgAdPrice(t.priceCents, region, t.fx);
+  const price = (t: TcgplayerTile) => tcgAdPrice(t.priceCents, region);
   const tcgBrand = (
     <span className="font-black tracking-tight text-ink" aria-label="TCGplayer">
       TCG<span className="text-[#1f6fe5]">player</span>
