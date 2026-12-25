@@ -24,7 +24,7 @@ const POPUP: Placement = "heavy-popup";
 export const HEAVY_POPUP_ON = false;
 
 function usd(region: Region, t: TcgplayerTile): string {
-  return tcgAdPrice(t.priceCents, region, t.fx);
+  return tcgAdPrice(t.priceCents, region);
 }
 
 /** The banner pair at the TOP of a region page (above the page's own content), under its own placements. */
@@ -113,7 +113,7 @@ export function HeavyPopups({ region, tiles }: { region: Region; tiles: Tcgplaye
                   </span>
                 </p>
                 <h2 className="mt-1.5 font-display text-xl font-bold leading-tight text-ink">Recommended for you</h2>
-                <p className="mt-0.5 text-sm text-muted">Sealed Pokémon in stock on TCGplayer today{region === "us" ? "" : " · prices ≈ converted from US$"}.</p>
+                <p className="mt-0.5 text-sm text-muted">Sealed Pokémon in stock on TCGplayer today{region === "us" ? "" : " · prices in US$"}.</p>
               </div>
               <button type="button" onClick={close} autoFocus aria-label="Close" className="-mr-1 -mt-1 grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>

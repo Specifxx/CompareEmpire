@@ -1,0 +1,67 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CardSearchForm, CardTiles } from "@/components/CardPriceParts";
+import { Section } from "@/components/Section";
+import { CARDS_HUB, CARD_PAGES_IN_GOOGLE } from "@/lib/card-prices";
+import { readSets } from "@/lib/card-prices-data";
+import { shortDate } from "@/lib/hub-copy";
+import { pageMeta } from "@/lib/seo";
+import { SITE_NAME } from "@/lib/site";
+
+// Pokémon card prices (DECISIONS.md 2026-12-25): search, the dearest cards, every set by year. Rendered per request and kept by Vercel's
+// CDN for a day (next.config.js CDN_PAGES); reads only data/card-prices/, never a cookie, header or session.
+export const dynamic = "force-dynamic";
+
+export function generateMetadata(): Metadata {
+  return pageMeta({
+    title: "Pokémon Card Prices: Every Card by Set",
+    description: "Pokémon card prices for every set: TCGplayer's market price in US dollars and Cardmarket's trend price in euros, updated daily.",
+    path: CARDS_HUB,
+    noindex: !CARD_PAGES_IN_GOOGLE,
+  });
+}
+
+export default function CardPricesHub() {
+  const { sets, top, generatedAt } = readSets();
+  if (!sets.length) notFound();
+  const byYear = new Map<string, typeof sets>();
+  for (const s of sets) {
+    const y = s.released?.slice(0, 4) ?? "Promos and other sets";
+    (byYear.get(y) ?? byYear.set(y, []).get(y)!).push(s);
+  }
+  const total = sets.reduce((n, s) => n + s.cards, 0);
+  return (
+    <div className="page py-8">
+      <Breadcrumbs items={[{ href: "/", label: SITE_NAME }, { label: "Card prices" }]} />
+      <h1 className="ph-h1">Pokémon card prices</h1>
+      <p className="mt-3 max-w-3xl text-muted">
+        {total.toLocaleString("en-US")} English cards in {sets.length} sets, at TCGplayer in US dollars and Cardmarket in euros. Updated {shortDate(generatedAt.slice(0, 10))}.
+      </p>
+      <CardSearchForm className="mt-5 max-w-xl" />
+      <Section id="top" title="The most valuable cards right now" className="mt-10">
+        <CardTiles cards={top} setNames={new Map(sets.map((s) => [s.slug, s.name]))} eager={5} />
+      </Section>
+      <Section id="sets" title="Card prices by set">
+        <div className="grid gap-8">
+          {[...byYear].map(([year, list]) => (
+            <div key={year}>
+              <h3 className="mb-3 text-lg font-bold">{year}</h3>
+              <ul className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
+                {list.map((s) => (
+                  <li key={s.slug}>
+                    <Link href={`${CARDS_HUB}/${s.slug}`} prefetch={false} className="flex min-h-10 items-center justify-between gap-3 border-b border-line py-1.5 hover:text-brand">
+                      <span className="min-w-0 truncate">{s.name}</span>
+                      <span className="shrink-0 text-xs text-muted">{s.cards} {s.cards === 1 ? "card" : "cards"}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Section>
+    </div>
+  );
+}

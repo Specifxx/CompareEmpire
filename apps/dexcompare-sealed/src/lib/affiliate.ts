@@ -18,6 +18,10 @@ import { awinUrl, clickref } from "./awin";
 // sub-id (EPN customid / Impact sharedid, so the networks' reports say which
 // surface earned) and the buy_click event (components/OutboundLink.tsx).
 export const PLACEMENTS = [
+  "card-ref", // a card price page (/card-prices/<set>/<card>, 2026-12-25): the marketplace price table's "link" column
+  "card-ebay", // a card price page: the eBay search row, first
+  "card-tcgplayer", // a card price page: the TCGplayer row
+  "card-ebay-graded", // a card price page, cards worth US$20+: PSA 10 copies on eBay
   "giveaway-bonus", // the giveaway panel's "Shop on eBay" (the purchase bonus, 2026-12-22; reviewer only until eBay approves it)
   "product-best", // product page: the best-price card's button
   "product-marketplace", // product page: the Marketplaces panel under it
