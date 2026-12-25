@@ -4445,3 +4445,18 @@ phones, our own names for the tools, and no solid red block. The full entry is R
   Amazon and Cardmarket out: their terms do not allow a paid tool built on their data. `scripts/export-public-data.ts` writes both with every import.
 - A weekly rise a real market does not make (over 75%, or over 35% with 8 stores or more) shows as no figure: it is one changed listing.
 - The styles are imported by the root layout, because the header needs them everywhere.
+
+## 2026-12-25: One flat sitemap, and one page per guide (owner: "completely redesign the way we get SEO")
+
+**One flat sitemap.** `/sitemap.xml` was an index of numbered files (`/sitemap/0.xml` …). Search Console, 25 Dec: Google fetched the index
+within a second of each submission, but every file it named was still "pending", never read, and no inspected page showed a sitemap. 
+Our sites whose sitemap Google reads daily (One Piece, TCG Prices, Yu-Gi-Oh!, Gundam) put the pages in the file itself, so DexCompare now does too:
+the same pages, most important first, only `<loc>` and an honest `<lastmod>`. The numbered files still answer, but nothing names them, and
+they are taken out of Search Console. We do not know why Google left them: they answered 200 with valid XML, to Googlebot as well.
+
+**One page per guide.** A guide was up to seven copies with the same words, one per country, and Google showed one or two of them at random.
+`guideHome` names one copy; the others stay live for visitors and give it as their canonical (no noindex beside it, no hreflang). The home is the US
+copy. Ranked guides, and `cheapest-pokemon-booster-box`, whose answer is the country's own price (`GUIDE_PER_COUNTRY`), keep every copy.
+
+Not changed: product, set and type pages in each country (they list that country's shops and earn there), every URL, and the titles.
+Read: sitemap status and pages indexed after a week, guide clicks per copy in mid January. `tests/sitemap.test.ts`.

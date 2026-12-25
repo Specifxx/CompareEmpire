@@ -218,7 +218,9 @@ test("a build prerenders nothing else that reads the database", () => {
   const onFirstVisit = (f: string) => /^export const dynamic = "force-dynamic"/m.test(readFileSync(f, "utf8")) || (/\/\[[^/\]]+\]\//.test(rel(f)) && /export function generateStaticParams\(\)\s*\{\s*return \[\];\s*\}/.test(readFileSync(f, "utf8")));
   const byCountry = join(ROOT, "src/app/(site)/guides/[slug]/page.tsx");
   assert.ok(onFirstVisit(byCountry) && reachesDatabase(byCountry), "the by-country guide reads data, per request only (never at build)");
-  const prerendered = app.filter((f) => !rel(f).startsWith("src/app/[region]/") && !rel(f).startsWith("src/app/api/") && rel(f) !== "src/app/sitemap.ts" && !onFirstVisit(f));
+  // The sitemap is written at build: its parts, and the one flat file that joins them (2026-12-25).
+  const SITEMAP = new Set(["src/app/sitemap.ts", "src/app/sitemap.xml/route.ts"]);
+  const prerendered = app.filter((f) => !rel(f).startsWith("src/app/[region]/") && !rel(f).startsWith("src/app/api/") && !SITEMAP.has(rel(f)) && !onFirstVisit(f));
   assert.ok(prerendered.some((f) => rel(f) === "src/app/(site)/about/page.tsx"));
   assert.ok(onFirstVisit(join(ROOT, "src/app/(site)/page.tsx")), "the landing page reads data per request (force-dynamic), never at build");
   for (const f of prerendered) assert.equal(reachesDatabase(f), false, `${rel(f)} is prerendered at build and reaches src/lib/db.ts or data.ts`);

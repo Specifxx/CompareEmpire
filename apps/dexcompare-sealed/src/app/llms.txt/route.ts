@@ -1,4 +1,4 @@
-import { GUIDES, guideRegions } from "@/content/guides";
+import { guideHome, GUIDES, guideRegions } from "@/content/guides";
 import { TOOLS } from "@/content/tools";
 import { REGION_LIST, X_DEFAULT_REGION } from "@/lib/regions";
 import { SECTION_PATHS, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -51,7 +51,7 @@ export function GET() {
     "",
     "## Guides",
     ...GUIDES.map((g) => {
-      const r = guideRegions(g).includes(d) ? d : guideRegions(g)[0];
+      const r = guideHome(g) ?? (guideRegions(g).includes(d) ? d : guideRegions(g)[0]);
       return `- [${g.title}](${SITE_URL}/${r}/guides/${g.slug}): ${g.description}`;
     }),
     "",
