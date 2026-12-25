@@ -8199,6 +8199,17 @@
     ]
   },
   {
+    "key": "cardfusion",
+    "name": "Card Fusion Collectables",
+    "base": "https://cardfusioncollectables.com",
+    "market": "US",
+    "platform": "shopify",
+    "country": "US",
+    "collections": [
+      "pokemon-sealed"
+    ]
+  },
+  {
     "key": "cardnallgaming",
     "name": "New Cut - Card N All Gaming",
     "base": "https://cardnallgaming.com",

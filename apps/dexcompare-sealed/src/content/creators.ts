@@ -34,4 +34,15 @@ export const CREATORS: Creator[] = [
     region: "UK",
     since: "2026-11-24",
   },
+  {
+    // Asked to be featured by email to compareempire@gmail.com (2026-12-15); sent this line about the channel on 2026-12-24 and chose
+    // the YouTube link only. Initials for now: the picture we may use is not in the repo yet.
+    slug: "the-carpenter-family",
+    name: "The Carpenter Family",
+    blurb: "UK family Pokémon TCG channel: pack openings, collecting challenges and exciting pulls",
+    links: [{ platform: "YouTube", url: "https://www.youtube.com/@LifeWithTheCarpenters", handle: "@LifeWithTheCarpenters" }],
+    tags: ["Pack openings", "Collecting"],
+    region: "UK",
+    since: "2026-12-26",
+  },
 ];
