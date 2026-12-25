@@ -24,6 +24,8 @@ import type { TypeKey } from "../../lib/sealed-title";
 
 export type GuideSlug =
   | "pokemon-black-friday-2026"
+  | "pokemon-boxing-day-sales-2026"
+  | "pokemon-after-christmas-sales-2026"
   | "how-many-packs-in-pokemon-products"
   | "booster-box-vs-etb-vs-booster-bundle"
   | "are-pokemon-booster-boxes-worth-it"
@@ -311,6 +313,32 @@ export const GUIDES: readonly Guide[] = [
     published: "2026-11-07",
     updated: "2026-11-07",
     regions: "all",
+    topic: { types: ["booster-box", "etb", "booster-bundle"] },
+    ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
+  },
+  // Boxing Day where people shop it, after-Christmas in the US (boxing-day-sales.tsx). Each country's copy has its own prices and shops,
+  // so each keeps its own page in search (GUIDE_PER_COUNTRY).
+  {
+    slug: "pokemon-boxing-day-sales-2026",
+    dated: true,
+    title: "Pokémon TCG Boxing Day Sales 2026: Worth It?",
+    description: "Are the Pokémon card Boxing Day sales worth it? Today’s booster box, ETB and bundle prices against Black Friday, and which card shops have a sale.",
+    kicker: "Boxing Day",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    regions: ["au", "uk", "ca", "nz"],
+    topic: { types: ["booster-box", "etb", "booster-bundle"] },
+    ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
+  },
+  {
+    slug: "pokemon-after-christmas-sales-2026",
+    dated: true,
+    title: "Pokémon After-Christmas Sales 2026: Cheaper Than Black Friday?",
+    description: "Pokémon card after-Christmas sales, checked: today’s booster box, ETB and bundle prices against what they cost over Black Friday weekend.",
+    kicker: "After Christmas",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    regions: ["us"],
     topic: { types: ["booster-box", "etb", "booster-bundle"] },
     ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
   },
@@ -1022,7 +1050,7 @@ export function guideRegions(g: Guide): Region[] {
 }
 
 /** Guides whose answer IS the country's own price: each copy says something else, and the American and Australian ones both rank. */
-export const GUIDE_PER_COUNTRY: ReadonlySet<string> = new Set(["cheapest-pokemon-booster-box"]);
+export const GUIDE_PER_COUNTRY: ReadonlySet<string> = new Set(["cheapest-pokemon-booster-box", "pokemon-boxing-day-sales-2026"]);
 
 /**
  * ONE COPY OF A GUIDE FOR SEARCH (2026-12-25, DECISIONS.md "One page per guide"). Every country carries the same words, and Google showed

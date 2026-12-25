@@ -15,6 +15,8 @@ export const GUIDE_PHOTOS: Record<string, readonly number[]> = {
   "cheapest-way-to-buy-pokemon-packs": [712094, 712097, 712102],
   "where-to-buy-pokemon-cards-online": [712094, 712102, 712097],
   "pokemon-black-friday-2026": [712094, 712102, 712097],
+  "pokemon-boxing-day-sales-2026": [712094, 712102, 712097],
+  "pokemon-after-christmas-sales-2026": [712094, 712102, 712097],
   "how-to-avoid-resealed-pokemon-products": [712094, 712102, 712097],
   "pokemon-build-and-battle-box": [712101, 712097, 712102],
   "where-to-buy-pokemon-cards-australia": [712094, 712102, 712097],
