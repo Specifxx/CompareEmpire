@@ -272,7 +272,7 @@ test("sitemap: each tool only in its indexed regions, the tools index only where
   // and the new guides, AU-only ones in AU only
   assert.ok(urls.includes(`${SITE_URL}/au/guides/where-to-buy-pokemon-cards-australia`));
   assert.ok(!urls.includes(`${SITE_URL}/us/guides/where-to-buy-pokemon-cards-australia`));
-  for (const r of REGION_LIST) assert.equal(urls.includes(`${SITE_URL}/${r.region}/guides/pokemon-tcg-market-wrap`), ["us", "au", "uk", "ca"].includes(r.region), r.region);
+  for (const r of REGION_LIST) assert.equal(urls.includes(`${SITE_URL}/${r.region}/guides/pokemon-tcg-market-wrap`), r.region === "us", `${r.region}: one home copy (2026-12-25)`);
 });
 
 test("toolTitleIn: a region's own title wins, then metaTitle, then the H1 (Job D, 2026-11-26)", () => {
@@ -312,20 +312,21 @@ test("grading calculator: question-first title, eBay's dated rates in the copy, 
   assert.doesNotMatch(uk, /eBay’s published rates/);
 });
 
-test("a guide's robots tag and hreflang follow guideIndexed: the Pokémon Center ETB guide is indexed in US, UK and CA only (2026-12-04)", async () => {
-  const { GUIDES, guideIndexed, guideRegions } = await import("../src/content/guides");
+test("a guide's robots tag, canonical and hreflang: one home copy, or each indexed copy its own (2026-12-25)", async () => {
+  const { guideHome, GUIDES, guideIndexed, guideRegions } = await import("../src/content/guides");
   const { generateMetadata: guideMeta } = await import("../src/app/[region]/guides/[slug]/page");
   const robots = (m: { robots?: unknown }) => JSON.stringify(m.robots ?? null);
   for (const g of GUIDES) {
     for (const region of guideRegions(g)) {
       const m = await guideMeta({ params: { region, slug: g.slug } });
-      assert.equal(robots(m).includes('"index":false'), !guideIndexed(region, g), `${region}/${g.slug}`);
-      assert.equal(m.alternates?.canonical, `${SITE_URL}/${region}/guides/${g.slug}`, "its own canonical everywhere");
+      assert.equal(robots(m).includes('"index":false'), !guideIndexed(region, g) && !guideHome(g), `${region}/${g.slug}`);
+      assert.equal(m.alternates?.canonical, `${SITE_URL}/${guideHome(g) ?? region}/guides/${g.slug}`, "the home copy, or its own");
+      if (guideHome(g)) assert.equal(m.alternates?.languages, undefined, "one page, so no hreflang");
       const langs = Object.values((m.alternates?.languages ?? {}) as Record<string, string>);
       for (const u of langs) assert.ok(guideRegions(g).some((x) => guideIndexed(x, g) && u === `${SITE_URL}/${x}/guides/${g.slug}`), `${region}/${g.slug}: ${u}`);
     }
   }
   const pc = GUIDE_BY_SLUG.get("pokemon-center-etb-vs-elite-trainer-box")!;
-  assert.deepEqual(REGION_LIST.filter((r) => guideIndexed(r.region, pc)).map((r) => r.region), ["us", "uk", "ca"]);
-  assert.equal(guideIndexed("au", GUIDE_BY_SLUG.get("how-many-packs-in-pokemon-products")!), true, "other guides keep AU");
+  assert.deepEqual(REGION_LIST.filter((r) => guideIndexed(r.region, pc)).map((r) => r.region), ["us"]);
+  assert.equal(guideIndexed("au", GUIDE_BY_SLUG.get("cheapest-pokemon-booster-box")!), true, "a guide that answers with the country's price keeps AU");
 });

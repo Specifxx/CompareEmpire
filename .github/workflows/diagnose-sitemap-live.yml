@@ -14,17 +14,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Sitemap index
+      - name: The sitemap
         run: |
           set -e
           echo "== GET /sitemap.xml =="
           curl -fsSL -D /tmp/h.txt https://dexcompare.io/sitemap.xml -o /tmp/index.xml
           grep -iE "^(HTTP|content-type|x-vercel-cache|cache-control|age)" /tmp/h.txt || true
-          echo "-- body --"; cat /tmp/index.xml
-          grep -o "<loc>[^<]*</loc>" /tmp/index.xml | sed "s/<[^>]*>//g" > /tmp/children.txt
-          echo "-- children found: $(wc -l < /tmp/children.txt) --"; cat /tmp/children.txt
+          # One flat list since 2026-12-25; an index (the shape before) is still followed to its files.
+          if grep -q "<sitemapindex" /tmp/index.xml; then
+            cat /tmp/index.xml
+            grep -o "<loc>[^<]*</loc>" /tmp/index.xml | sed "s/<[^>]*>//g" > /tmp/children.txt
+          else
+            echo "https://dexcompare.io/sitemap.xml" > /tmp/children.txt
+          fi
+          echo "-- files found: $(wc -l < /tmp/children.txt) --"; cat /tmp/children.txt
 
-      - name: Each child sitemap — status, type, URL count, samples
+      - name: Each sitemap file — status, type, URL count, samples
         run: |
           set -e
           while read -r URL; do

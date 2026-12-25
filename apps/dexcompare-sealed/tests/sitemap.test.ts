@@ -1,11 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { REGION_LIST, REGIONS } from "../src/lib/regions";
 import { regionOfSitemapId, regionSitemap, SITEMAP_IDS, SITEMAP_STORE_PAGES, sitemapChanges, sitemapIdOf, STATIC_SITEMAP_ID, staticSitemap } from "../src/lib/sitemap";
 import { SITEMAP_PRODUCTS, sitemapProductSlugs, storesHubIndexed } from "../src/lib/index-tiers";
 import { SITE_URL } from "../src/lib/site";
 import { STORES, storesInMarket } from "../src/lib/stores";
-import { GUIDES, guideRegions } from "../src/content/guides";
+import { guideHome, GUIDES, guideRegions } from "../src/content/guides";
 import { COUNTRY_GUIDE } from "../src/content/guides/country-prices";
 
 const onSite = (entries: { url: string }[]) => {
@@ -109,17 +110,18 @@ test("static sitemap: every guide in each indexed region it is offered in, and n
   for (const g of GUIDES) {
     for (const r of REGION_LIST) {
       const u = `${SITE_URL}/${r.region}/guides/${g.slug}`;
-      assert.equal(urls.has(u), guideRegions(g).includes(r.region) && ["us", "au", "uk", "ca"].includes(r.region) && (!g.indexRegions || g.indexRegions.includes(r.region)), u);
+      assert.equal(urls.has(u), guideHome(g) ? guideHome(g) === r.region : guideRegions(g).includes(r.region) && ["us", "au", "uk", "ca"].includes(r.region) && (!g.indexRegions || g.indexRegions.includes(r.region)), u);
     }
   }
   assert.ok(urls.has(`${SITE_URL}/us/guides/pokemon-tcg-msrp`));
-  // The new guides: Build & Battle in every indexed region, and the one by-country page at its region-less URL.
-  for (const r of REGION_LIST.filter((x) => ["us", "au", "uk", "ca"].includes(x.region))) assert.ok(urls.has(`${SITE_URL}/${r.region}/guides/pokemon-build-and-battle-box`), r.region);
+  // Build & Battle: the same words everywhere, so its US copy alone (2026-12-25). And the one by-country page at its region-less URL.
+  for (const r of REGION_LIST) assert.equal(urls.has(`${SITE_URL}/${r.region}/guides/pokemon-build-and-battle-box`), r.region === "us", r.region);
+  // The country's own price is the answer, so each country keeps its copy.
+  for (const r of ["us", "au", "uk", "ca"]) assert.ok(urls.has(`${SITE_URL}/${r}/guides/cheapest-pokemon-booster-box`), r);
   assert.equal(entries.filter((e) => e.url === `${SITE_URL}/guides/pokemon-booster-box-prices-by-country`).length, 1);
   assert.equal(`${SITE_URL}${COUNTRY_GUIDE.path}`, `${SITE_URL}/guides/pokemon-booster-box-prices-by-country`);
   assert.ok(!urls.has(`${SITE_URL}/au/guides/pokemon-tcg-msrp`));
-  // The Pokémon Center ETB guide: US, UK and CA only (2026-12-04; the AU copy ranked 74 with no click).
-  for (const r of ["us", "uk", "ca"]) assert.ok(urls.has(`${SITE_URL}/${r}/guides/pokemon-center-etb-vs-elite-trainer-box`), r);
+  assert.ok(urls.has(`${SITE_URL}/us/guides/pokemon-center-etb-vs-elite-trainer-box`));
   assert.ok(!urls.has(`${SITE_URL}/au/guides/pokemon-center-etb-vs-elite-trainer-box`));
   // A ranked guide's list is redone at each import, so it carries the import's day (2026-12-23); every other guide has none.
   const read = new Date("2026-12-23T00:47:00Z");
@@ -128,7 +130,7 @@ test("static sitemap: every guide in each indexed region it is offered in, and n
     dated.map((e) => e.url.replace(SITE_URL, "")).sort(),
     ["us", "uk"].flatMap((r) => GUIDES.filter((g) => g.ranked).map((g) => `/${r}/guides/${g.slug}`)).sort(),
   );
-  const at = entries.find((e) => e.url === `${SITE_URL}/uk/guides/how-many-packs-in-pokemon-products`)!;
+  const at = entries.find((e) => e.url === `${SITE_URL}/us/guides/how-many-packs-in-pokemon-products`)!;
   assert.deepEqual([at.changeFrequency, at.priority, at.lastModified], ["weekly", 0.6, undefined], "editorial: no import-time lastmod");
   assert.equal(urls.size, entries.length, "no duplicate URLs");
 });
@@ -157,4 +159,35 @@ test("region sitemap: lastmod is the day a page last changed, the import time on
   assert.deepEqual(at("/uk/sets/chaos-rising"), new Date(20405 * 86_400_000));
   assert.deepEqual(at("/uk/type/booster-boxes"), new Date(20405 * 86_400_000));
   assert.deepEqual(at("/uk/type/elite-trainer-boxes"), new Date(20402 * 86_400_000));
+});
+
+test("/sitemap.xml is ONE flat list, never an index of files (2026-12-25: Google never read the files an index named)", async () => {
+  const { flatSitemapXml, MAX_SITEMAP_URLS } = await import("../src/lib/sitemap");
+  const day = new Date("2026-12-25T00:00:00Z");
+  const xml = flatSitemapXml([{ url: "https://x.test/low", priority: 0.3 }, { url: "https://x.test/a?b=1&c=2", priority: 0.9, lastModified: day }, { url: "https://x.test/low", priority: 0.3 }]);
+  assert.match(xml, /<urlset /);
+  assert.doesNotMatch(xml, /<sitemapindex|<sitemap>/);
+  assert.deepEqual([...xml.matchAll(/<loc>([^<]+)/g)].map((m) => m[1]), ["https://x.test/a?b=1&amp;c=2", "https://x.test/low"], "most important first, each once");
+  assert.match(xml, /<lastmod>2026-12-25T00:00:00\.000Z</);
+  assert.throws(() => flatSitemapXml(Array.from({ length: MAX_SITEMAP_URLS + 1 }, (_, i) => ({ url: `https://x.test/${i}` }))), /one file may carry/);
+  const route = readFileSync(new URL("../src/app/sitemap.xml/route.ts", import.meta.url), "utf8");
+  assert.match(route, /flatSitemapXml\(parts\.flat\(\)\)/);
+  assert.doesNotMatch(route, /<sitemapindex/);
+});
+
+test("a guide with the same words in every country has ONE copy in the sitemap, and the others name it as their canonical (2026-12-25)", async () => {
+  const { guideHome } = await import("../src/content/guides");
+  const urls = staticSitemap({}).map((e) => e.url);
+  let homes = 0;
+  for (const g of GUIDES) {
+    const home = guideHome(g);
+    if (!home) continue;
+    homes++;
+    assert.ok(guideRegions(g).includes(home), g.slug);
+    assert.deepEqual(urls.filter((u) => u.endsWith(`/guides/${g.slug}`)), [`${SITE_URL}/${home}/guides/${g.slug}`], g.slug);
+  }
+  assert.ok(homes >= 15, `${homes} guides have a home copy`);
+  const page = readFileSync(new URL("../src/app/[region]/guides/[slug]/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /home \? \{ canonical: `\$\{SITE_URL\}\/\$\{home\}\/guides\/\$\{g\.slug\}` \}/);
+  assert.match(page, /path: `\/\$\{guideHome\(g\) \?\? r\.region\}\/guides\/\$\{g\.slug\}`/, "the article's structured data names the same page");
 });

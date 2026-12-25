@@ -4,8 +4,8 @@ name: Verify SEO surfaces on the live sites (manual, read-only)
 # BOTH sites (runs on GitHub's runners; the dev container has no egress to the
 # production domains). Verifies:
 #  - DexCompare (sealed): canonical/hreflang on https://dexcompare.io
-#    (the apex; dexcompare.app 301s here since 2026-11-17), /AU redirects, unknown paths 404, /sitemap.xml is an index whose
-#    regional files total ≥ 1000 product URLs, robots points at it, the trust
+#    (the apex; dexcompare.app 301s here since 2026-11-17), /AU redirects, unknown paths 404, /sitemap.xml is one flat list
+#    with 600 or more product URLs, robots points at it, the trust
 #    pages answer, the security headers are on, ISR returns cache hits
 #  - RiftCompare: neutral hero live, /card-value linked from the chrome
 
@@ -52,24 +52,16 @@ jobs:
             [ "$c" = "404" ] || { echo "FAIL: $p answered $c, expected 404"; exit 1; }
           done
 
-      - name: Sitemap index, regional files, product count, robots
+      - name: One flat sitemap, product count, robots
         run: |
           set -e
-          IDX=$(curl -fsSL --retry 3 "$SITE/sitemap.xml")
-          echo "$IDX" | grep -q "<sitemapindex" && echo "OK: /sitemap.xml is a sitemap index" || { echo "FAIL: /sitemap.xml is not an index"; exit 1; }
-          FILES=$(echo "$IDX" | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g')
-          echo "$FILES"
-          TOTAL=0
-          for f in $FILES; do
-            XML=$(curl -fsSL --retry 3 "$f")
-            N=$(echo "$XML" | grep -o '/p/[^<]*</loc>' | wc -l)
-            echo "$f: $(echo "$XML" | grep -o '<loc>' | wc -l) URLs, $N products"
-            TOTAL=$((TOTAL + N))
-          done
-          echo "product URLs across regions: $TOTAL"
-          [ "$TOTAL" -ge 1000 ] || { echo "FAIL: under 1000 product URLs — a regional sitemap query failed or the database is empty"; exit 1; }
+          XML=$(curl -fsSL --retry 3 "$SITE/sitemap.xml")
+          case "$XML" in *"<urlset"*) echo "OK: /sitemap.xml is a flat list" ;; *) echo "FAIL: /sitemap.xml is not a flat list of pages"; exit 1 ;; esac
+          TOTAL=$(grep -c '/p/[^<]*</loc>' <<< "$XML" || true)
+          echo "$(grep -c '<loc>' <<< "$XML") URLs, $TOTAL products"
+          [ "$TOTAL" -ge 600 ] || { echo "FAIL: under 600 product URLs: a query failed or the data is empty"; exit 1; }
           curl -fsSL --retry 3 "$SITE/robots.txt" | grep -q "Sitemap: https://dexcompare.io/sitemap.xml" \
-            && echo "OK: robots.txt points at the index" || { echo "FAIL: robots.txt sitemap line wrong"; exit 1; }
+            && echo "OK: robots.txt points at the sitemap" || { echo "FAIL: robots.txt sitemap line wrong"; exit 1; }
 
       - name: Trust pages and security headers
         run: |

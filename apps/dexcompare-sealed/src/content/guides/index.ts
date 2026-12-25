@@ -17,7 +17,7 @@
 // if it needs data, a case in data.ts (scoped, capped reads only: src/lib/db.ts). The page, the index, the sitemap and the
 // tests pick it up from here.
 import type { Region, RegionInfo } from "../../lib/regions";
-import { REGION_LIST } from "../../lib/regions";
+import { REGION_LIST, X_DEFAULT_REGION } from "../../lib/regions";
 import { titleIn } from "../../lib/regional-copy";
 import { detailIndexed } from "../../lib/index-tiers";
 import type { TypeKey } from "../../lib/sealed-title";
@@ -1021,9 +1021,27 @@ export function guideRegions(g: Guide): Region[] {
   return REGION_LIST.map((r) => r.region).filter((r) => g.regions === "all" || g.regions.includes(r));
 }
 
-/** Whether Google is asked to index the guide's copy in a region: an indexed region (detailIndexed), and the guide's own
- *  indexRegions when it has them. */
-export function guideIndexed(region: string, g: Pick<Guide, "indexRegions">): boolean {
+/** Guides whose answer IS the country's own price: each copy says something else, and the American and Australian ones both rank. */
+export const GUIDE_PER_COUNTRY: ReadonlySet<string> = new Set(["cheapest-pokemon-booster-box"]);
+
+/**
+ * ONE COPY OF A GUIDE FOR SEARCH (2026-12-25, DECISIONS.md "One page per guide"). Every country carries the same words, and Google showed
+ * one or two copies of each, picked at random, at positions as far apart as 8 and 65. So a guide has one home copy, the US one; the
+ * others stay live for visitors and name it as their canonical, which adds their links to it instead of splitting them. Null when a
+ * guide has no home: it ranks the country's own prices (`ranked`) or answers with one of them (GUIDE_PER_COUNTRY), is offered in one
+ * country, or is kept out of Google everywhere (`indexRegions: []`).
+ */
+export function guideHome(g: Guide): Region | null {
+  const regions = guideRegions(g).filter((r) => !g.indexRegions || g.indexRegions.includes(r));
+  if (g.ranked || GUIDE_PER_COUNTRY.has(g.slug) || guideRegions(g).length < 2 || !regions.length) return null;
+  return regions.includes(X_DEFAULT_REGION) ? X_DEFAULT_REGION : regions[0];
+}
+
+/** Whether Google is asked to index the guide's copy in a region: the home copy alone when it has one; otherwise an indexed region
+ *  (detailIndexed), and the guide's own indexRegions when it has them. */
+export function guideIndexed(region: string, g: Guide): boolean {
+  const home = guideHome(g);
+  if (home) return home === region;
   return detailIndexed(region) && (!g.indexRegions || (g.indexRegions as readonly string[]).includes(region));
 }
 
