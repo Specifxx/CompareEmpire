@@ -4426,4 +4426,22 @@ words-only hero of 2026-11-13 ("get rid of the products on the hero") and the no
 - The giveaway: while it is open its banner always shows. It was one of four rotating sign-in slides, so most visits never saw it (Bill: "even the
   giveaways aren't showing on the homepage").
 - The page's one ad block shows at every width again, below the first products (`InlineAds` `home`), except while the Boxing Day block carries its own.
+- Premium is on the home page: `HomePeek` (the plans' own component, below) sits after the first products, two rows readable and the rest blurred.
 - Unchanged on purpose: every URL, title, h1, h2 and JSON-LD; the search; the paid rows. Still off: pop-ups, the top banner, side rails.
+
+## 2026-12-25: Bronze, Silver, Gold and Diamond
+
+Bill, 25 Dec: people should want Premium and pay for it; four plans ("bronze is free tier ... diamond is the LGS functionality, and it
+should be quite a lot more expensive"), the plan page laid out like MTGStocks', a Premium drop-down with every feature in the header and on
+phones, our own names for the tools, and no solid red block. The full entry is RiftCompare's (TCGEmpire DECISIONS.md, same date).
+
+- **Plans and prices** (US$): Bronze free; Silver is the Premium people already pay for, 4.99 a month or 39.99 a year (5.99 / 49.99 for new
+  members from 1 January); Gold 9.99 / 79.99; Diamond 79.99 / 799.99. RiftCompare's shared account and Stripe do the billing. `lib/plans.ts`
+  and everything in `components/plans/` except `plan-adapter.ts`, `MemberPlans.tsx` and `member.css` is the same file on every site; what this site
+  says is `lib/plan-config.ts`. Nobody already paying is re-priced and nothing they had moved up a level.
+- **Eleven new tools** at `/<region>/premium/<tool>` (noindex): nine Gold, two Diamond. Everyone sees the top five rows; a member's browser
+  loads the rest from `/api/gold/<market>`. The cheapest price, the price table and its order are free and untouched.
+- **Only independent stores' own prices go in.** `lib/store-history.ts` (new file, rebuilt from 15 Oct out of git) and `lib/gold-file.ts` leave TCGplayer, eBay,
+  Amazon and Cardmarket out: their terms do not allow a paid tool built on their data. `scripts/export-public-data.ts` writes both with every import.
+- A weekly rise a real market does not make (over 75%, or over 35% with 8 stores or more) shows as no figure: it is one changed listing.
+- The styles are imported by the root layout, because the header needs them everywhere.

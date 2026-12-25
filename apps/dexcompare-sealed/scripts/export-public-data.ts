@@ -18,6 +18,8 @@ import { execFileSync } from "node:child_process";
 import { readCulled } from "../src/lib/culled";
 import { demandSlugs, focusCatalog, mergedPages, movedAway, type FocusOffer, type FocusProduct, type ProductPage } from "../src/lib/focus";
 import { readTcgTwins } from "../src/lib/tcg-twins";
+import { buildGold, writeGold } from "../src/lib/gold-file";
+import { readStoreHistory, STORE_HISTORY_FILE, storeRows, type OfferLike } from "../src/lib/store-history";
 import { dayOf, HISTORY_FILE, isPriceHistory, updatePriceHistory, type PriceHistory } from "../src/lib/price-history";
 import { readTcgHistory, readTcgMarket, TCG_HISTORY_FILE, tcgRows } from "../src/lib/tcg-market";
 import { buildPricedSets, serializePricedSets } from "../src/lib/priced-sets";
@@ -137,6 +139,13 @@ async function main() {
   const history = JSON.stringify(updatePriceHistory(prevHistory, todayRows, dayOf(new Date())));
   fs.writeFileSync(historyPath, history);
   bytes += history.length;
+  // The STORE-ONLY history (lib/store-history.ts: independent stores' own prices, never TCGplayer, eBay or Amazon), seeded from git
+  // by scripts/backfill-store-history.ts, and the Gold and Diamond tools' files worked out from it (lib/gold-file.ts).
+  const offerRows = tables.Offer as unknown as OfferLike[];
+  const storeHistory = updatePriceHistory(readStoreHistory(dir), storeRows(tables.Product as unknown as { id: string; slug: string }[], offerRows), dayOf(new Date()));
+  const storeBody = JSON.stringify(storeHistory);
+  fs.writeFileSync(path.join(dir, STORE_HISTORY_FILE), storeBody);
+  bytes += storeBody.length + writeGold(buildGold(storeHistory, listed.Product as unknown as Parameters<typeof buildGold>[1], offerRows), dir);
   // TCGplayer's market price per product (lib/tcg-market.ts), from the import's own TCGplayer read: the chart's dashed line.
   const tcgHistory = JSON.stringify(
     updatePriceHistory(

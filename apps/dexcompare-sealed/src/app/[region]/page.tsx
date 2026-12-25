@@ -52,6 +52,7 @@ import { setCountsGrouped, typeLabelsInMarket } from "@/lib/hub-data";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FeaturedAds } from "@/components/FeaturedAds";
 import { HomeChanged } from "@/components/home/HomeChanged";
+import { HomePeek } from "@/components/plans/HomePeek";
 import { HomeGuides } from "@/components/home/HomeGuides";
 import { backInStockData, priceMovesData } from "@/lib/stock-data";
 import { homeGuides } from "@/content/guides/home";
@@ -392,6 +393,11 @@ export default async function RegionHome({ params }: { params: { region: string 
         <InlineAds region={r.region} tiles={tcgTiles} className="mt-10" at="bottom" home={!push} />
         {/* Paid featured listings (lib/featured-ads.ts): drawn in the browser from RiftCompare's feed, nothing when there are none. */}
         <FeaturedAds region={r.market} className="mt-2" />
+
+        {/* The look inside Premium: today's first rows readable, the rest blurred (owner, 2026-12-25), after the products and the ad block. */}
+        <div className="mt-10 sm:mt-16">
+          <HomePeek region={r.region} market={r.market} />
+        </div>
 
         {/* Guides and price analysis, the second block (owner, 2026-12-20: guides "very easily accessible" on the home page). */}
         <HomeGuides r={r} guides={guides} thumbs={guidePhotos} />

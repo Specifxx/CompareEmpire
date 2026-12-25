@@ -1,3 +1,4 @@
+import { HomePeek } from "@/components/plans/HomePeek";
 import type { Metadata } from "next";
 import { SignInSlides } from "@/components/account/SignInSlides";
 import { RailTilesProvider } from "@/components/RailTiles";
@@ -176,8 +177,12 @@ export default async function Landing() {
       {/* The owner's trim (2026-11-13): no Premium promo, no explainer paragraph and no guides list here; the space goes to
           products, ten of the region's most stocked. The explanation is on /about, Premium on /premium, the guides on
           each region's guides index. Everything here is server-rendered. */}
-      <div className="home-shelf reveal mb-16 mt-6 sm:mt-10">
+      <div className="home-shelf reveal mt-6 sm:mt-10">
         <HomeRegionGrid initial={picks} />
+      </div>
+      {/* The look inside Premium: today's first rows readable, the rest blurred (owner, 2026-12-25), after the products. */}
+      <div className="page mb-16">
+        <HomePeek region={us.region} market={us.market} />
       </div>
       {push && (
         <div className="page mb-16">
