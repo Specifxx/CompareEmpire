@@ -153,7 +153,8 @@ export type AdSpot = "top" | "bottom";
 type InlineProps = { region: Region; tiles: TcgplayerTile[]; className?: string; ebayPlacement?: Placement; tcgPlacement?: Placement; at?: AdSpot };
 
 export function InlineAds(props: InlineProps) {
-  if (!INLINE_ADS_ON && !String(props.ebayPlacement ?? "").startsWith("heavy")) return PHONE_TCG_ON ? <PhoneTcgAds region={props.region} tiles={props.tiles} className={props.className} at={props.at} /> : null;
+  // The Boxing Day block (boxing-* placements, owner 2026-12-25: "more ads … we dont want to miss it") draws its rows too.
+  if (!INLINE_ADS_ON && !String(props.ebayPlacement ?? "").startsWith("heavy") && !String(props.ebayPlacement ?? "").startsWith("boxing")) return PHONE_TCG_ON ? <PhoneTcgAds region={props.region} tiles={props.tiles} className={props.className} at={props.at} /> : null;
   if (props.at === "top") return null;
   return <InlineAdsOn {...props} />;
 }
@@ -166,18 +167,20 @@ function InlineAdsOn({ region, tiles, className = "", ebayPlacement = EBAY, tcgP
   const us = region === "us";
   const tcg: Tile[] = tiles.slice(0, INLINE_MAX).map((t) => ({ key: `t${t.slug}`, href: tcgplayerAffiliateUrl(t.url, region, tilePlacement(TCG_P, t)), img: thumb(t.imageUrl, 400) ?? t.imageUrl, title: t.name, price: tcgAdPrice(t.priceCents, region, t.fx), placement: tilePlacement(TCG_P, t) }));
   const tcgSearch = tcgplayerSearchUrl("", region, TCG_P);
+  // The Boxing Day block shows at every width (owner, 2026-12-25); the other mounts give way to the side rails from 1440px.
+  const hide = String(EBAY_P).startsWith("boxing") ? "" : HIDE_WITH_GUTTERS;
   // Browser only (as the one block always was): the server HTML holds two empty boxes of the banners' exact height, so no crawler
   // sees an ad unit and nothing moves when they draw.
   if (!mounted) {
     return (
-      <div data-inline-ad aria-hidden="true" className={`${className} ${HIDE_WITH_GUTTERS}`}>
+      <div data-inline-ad aria-hidden="true" className={`${className} ${hide}`}>
         <div className="h-[286px] sm:h-[300px]" />
         <div className="h-[15px]" />
       </div>
     );
   }
   return (
-    <div data-inline-ad data-ad={TCG_P} className={`${className} ${HIDE_WITH_GUTTERS}`}>
+    <div data-inline-ad data-ad={TCG_P} className={`${className} ${hide}`}>
       <div>
         <Banner
           label="Ad: sealed on TCGplayer"
