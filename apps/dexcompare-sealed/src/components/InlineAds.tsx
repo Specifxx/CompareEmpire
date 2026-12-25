@@ -58,9 +58,9 @@ export function LayoutInlineAds({ region, tiles }: { region: Region; tiles: Tcgp
 }
 
 /** The same banners on the landing page, in the visitor's suggested or picked region (the US until known). */
-export function SoftInlineAds({ tiles, className = "", at }: { tiles: TcgplayerTile[]; className?: string; at?: AdSpot }) {
+export function SoftInlineAds({ tiles, className = "", at, home }: { tiles: TcgplayerTile[]; className?: string; at?: AdSpot; home?: boolean }) {
   const region = useSoftRegion();
-  return <InlineAds key={region} region={region} tiles={tiles} className={className} at={at} />;
+  return <InlineAds key={region} region={region} tiles={tiles} className={className} at={at} home={home} />;
 }
 
 type Tile = { key: string; href: string; img: string; title: string; price: string; /** A single card's tile reads under its own placement (lib/ad-singles.ts). */ placement?: Placement };
@@ -150,16 +150,16 @@ export const INLINE_ADS_ON = false;
 /** Where a mount sits: "top" = the phone's first screen (phones only), "bottom" = the old spot below the content (from tablet width
  *  up, once the page has a top mount); none = every width under the rails (pages with one mount). */
 export type AdSpot = "top" | "bottom";
-type InlineProps = { region: Region; tiles: TcgplayerTile[]; className?: string; ebayPlacement?: Placement; tcgPlacement?: Placement; at?: AdSpot };
+type InlineProps = { region: Region; tiles: TcgplayerTile[]; className?: string; ebayPlacement?: Placement; tcgPlacement?: Placement; at?: AdSpot; /** The home pages' one block draws at every width (owner, 2026-12-25: "ads are there on the homepage"). */ home?: boolean };
 
 export function InlineAds(props: InlineProps) {
   // The Boxing Day block (boxing-* placements, owner 2026-12-25: "more ads … we dont want to miss it") draws its rows too.
-  if (!INLINE_ADS_ON && !String(props.ebayPlacement ?? "").startsWith("heavy") && !String(props.ebayPlacement ?? "").startsWith("boxing")) return PHONE_TCG_ON ? <PhoneTcgAds region={props.region} tiles={props.tiles} className={props.className} at={props.at} /> : null;
+  if (!INLINE_ADS_ON && !props.home && !String(props.ebayPlacement ?? "").startsWith("heavy") && !String(props.ebayPlacement ?? "").startsWith("boxing")) return PHONE_TCG_ON ? <PhoneTcgAds region={props.region} tiles={props.tiles} className={props.className} at={props.at} /> : null;
   if (props.at === "top") return null;
   return <InlineAdsOn {...props} />;
 }
 
-function InlineAdsOn({ region, tiles, className = "", ebayPlacement = EBAY, tcgPlacement = TCG }: InlineProps) {
+function InlineAdsOn({ region, tiles, className = "", ebayPlacement = EBAY, tcgPlacement = TCG, home = false }: InlineProps) {
   const EBAY_P = ebayPlacement;
   const TCG_P = tcgPlacement;
   const [mounted, setMounted] = useState(false);
@@ -168,7 +168,7 @@ function InlineAdsOn({ region, tiles, className = "", ebayPlacement = EBAY, tcgP
   const tcg: Tile[] = tiles.slice(0, INLINE_MAX).map((t) => ({ key: `t${t.slug}`, href: tcgplayerAffiliateUrl(t.url, region, tilePlacement(TCG_P, t)), img: thumb(t.imageUrl, 400) ?? t.imageUrl, title: t.name, price: tcgAdPrice(t.priceCents, region), placement: tilePlacement(TCG_P, t) }));
   const tcgSearch = tcgplayerSearchUrl("", region, TCG_P);
   // The Boxing Day block shows at every width (owner, 2026-12-25); the other mounts give way to the side rails from 1440px.
-  const hide = String(EBAY_P).startsWith("boxing") ? "" : HIDE_WITH_GUTTERS;
+  const hide = home || String(EBAY_P).startsWith("boxing") ? "" : HIDE_WITH_GUTTERS;
   // Browser only (as the one block always was): the server HTML holds two empty boxes of the banners' exact height, so no crawler
   // sees an ad unit and nothing moves when they draw.
   if (!mounted) {

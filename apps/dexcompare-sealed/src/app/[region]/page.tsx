@@ -4,6 +4,7 @@ import { orderMerch } from "@/lib/merch";
 import { merchClicks } from "@/lib/merch-data";
 import { SignInSlides } from "@/components/account/SignInSlides";
 import { GiveawayHomeBanner } from "@/components/giveaway/GiveawayHomeBanner";
+import { giveawayState } from "@/lib/giveaway";
 import { WeeklyDropsBox } from "@/components/WeeklyDropsBox";
 import { weeklyBoxLive } from "@/lib/weekly-box";
 import { ALERT_SITE_KEY } from "@/lib/alert-feed";
@@ -19,6 +20,7 @@ import { hubSummary } from "@/lib/hub-summary";
 import { ProductGrid } from "@/components/ProductGrid";
 import { SearchBox } from "@/components/SearchBox";
 import { Hero, HeroPill, riseAt, WaysIn, type Way } from "@/components/home/Hero";
+import { HeroHand } from "@/components/home/HeroHand";
 import { FlagshipSisters } from "@/components/FlagshipSisters";
 import { RegionChips } from "@/components/RegionChips";
 import { Empty, Section, type EmptyAction } from "@/components/Section";
@@ -50,6 +52,7 @@ import { setCountsGrouped, typeLabelsInMarket } from "@/lib/hub-data";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FeaturedAds } from "@/components/FeaturedAds";
 import { HomeChanged } from "@/components/home/HomeChanged";
+import { HomePeek } from "@/components/plans/HomePeek";
 import { HomeGuides } from "@/components/home/HomeGuides";
 import { backInStockData, priceMovesData } from "@/lib/stock-data";
 import { homeGuides } from "@/content/guides/home";
@@ -276,7 +279,11 @@ export default async function RegionHome({ params }: { params: { region: string 
       )}
       {/* Boxing Day at the very top (owner, 2026-12-25: "the Boxing Day stuff, it should go at the top"); its deals and ad tiles stay under the hero. */}
       {push && <BoxingDayDeals part="band" r={r} push={push} deals={deals.length ? deals : allDeals.slice(0, 8)} total={allDeals.length} capped={allDeals.length >= 24} tiles={tcgTiles} href={`/${r.region}/boxing-day`} className="page mt-3" />}
-      <Hero>
+      <Hero
+        art={hotSingleTiles([]).slice(0, 4).map((t) => thumb(t.imageUrl, 400))}
+        hand={<HeroHand region={r.region} items={popular.map((p) => ({ slug: p.slug, name: p.name, img: p.imageUrl, cents: p.lowestPriceCents }))} />}
+        ways={<WaysIn links={ways} label={`Popular pages in ${r.inName}`} />}
+      >
         {/* Where the page sits (and its BreadcrumbList), out of the centred column's way: the hero's top left corner. */}
         <div className="hero-crumbs">
           <Breadcrumbs items={[{ href: "/", label: "DexCompare" }, { label: r.name }]} />
@@ -324,7 +331,6 @@ export default async function RegionHome({ params }: { params: { region: string 
         <div className="max-md:hidden">
           <RegionChips region={r.region} className="hero-markets rise mt-6 justify-center" style={riseAt(3)} />
         </div>
-        <WaysIn links={ways} label={`Popular pages in ${r.inName}`} />
         {/* One quiet line of facts (it was three chips). A live <time>: the page is cached for a day, so a fixed "3 hours ago" would freeze. */}
         <p className="hero-meta rise" style={riseAt(5)}>
           <span>
@@ -344,20 +350,6 @@ export default async function RegionHome({ params }: { params: { region: string 
           </Link>
         </p>
       </Hero>
-      {/* Popular now, just below the hero: the most-viewed-and-clicked products (lib/home-demand.ts: page views and buy
-          clicks, last 28 and 7 days). There is no search log on this site by design, so these are popular products, never
-          claimed to be most-searched. Plain links to the products, so they work with no script and a crawler can follow
-          them. It sits outside the hero on purpose: the hero carries no product links (tests/minimal-look.test.ts). */}
-      {popular.length > 0 && (
-        <div className="home-popnow mx-auto mt-4 flex max-w-3xl flex-wrap items-center justify-center gap-2 px-4" aria-label="Popular products right now">
-          <span className="text-xs font-semibold text-muted">Popular now:</span>
-          {popular.slice(0, 5).map((p) => (
-            <Link key={p.slug} href={`/${r.region}/p/${p.slug}`} prefetch={false} className="chip min-h-9">
-              {p.name}
-            </Link>
-          ))}
-        </div>
-      )}
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/FlagshipSisters.tsx). */}
       <FlagshipSisters className="mt-3 max-md:hidden" />
       {/* Boxing Day and Boxing Week (24-31 Dec; owner, 2026-12-25): the bold deals block with its TCGplayer row, under the hero. */}
@@ -382,7 +374,8 @@ export default async function RegionHome({ params }: { params: { region: string 
         )}
         {/* The giveaway, while it is open (owner, 2026-11-22: "feature it on our homepage"). */}
         <div className="home-give">
-          <SignInSlides surface="home" variant="banner" fallback={<GiveawayHomeBanner />} />
+          {/* The giveaway itself, never one slide of four: signed-out visitors saw it a quarter of the time (owner, 2026-12-25: "the giveaways aren't showing on the homepage"). The sign-in slides come back between rounds. */}
+          {giveawayState() === "open" ? <GiveawayHomeBanner /> : <SignInSlides surface="home" variant="banner" />}
         </div>
 
         {overview.products === 0 ? (
@@ -397,9 +390,14 @@ export default async function RegionHome({ params }: { params: { region: string 
         )}
 
         {/* The ads sit under the in-stock shelf, never above the page's own content (2026-11-19, core-update quality pass). */}
-        <InlineAds region={r.region} tiles={tcgTiles} className="mt-10" at="bottom" />
+        <InlineAds region={r.region} tiles={tcgTiles} className="mt-10" at="bottom" home={!push} />
         {/* Paid featured listings (lib/featured-ads.ts): drawn in the browser from RiftCompare's feed, nothing when there are none. */}
         <FeaturedAds region={r.market} className="mt-2" />
+
+        {/* The look inside Premium: today's first rows readable, the rest blurred (owner, 2026-12-25), after the products and the ad block. */}
+        <div className="mt-10 sm:mt-16">
+          <HomePeek region={r.region} market={r.market} />
+        </div>
 
         {/* Guides and price analysis, the second block (owner, 2026-12-20: guides "very easily accessible" on the home page). */}
         <HomeGuides r={r} guides={guides} thumbs={guidePhotos} />
