@@ -24,6 +24,7 @@ import { isPreorderSet } from "@/lib/release";
 import { pageMeta } from "@/lib/seo";
 import { isMarketplace, STORE_BY_KEY, storeHost, storesInMarket, type StoreConfig } from "@/lib/stores";
 import { Flag } from "@/components/Flag";
+import { StoreOfferBanner } from "@/components/StoreOfferBanner";
 import { StoreBadgeBox } from "@/components/StoreBadgeBox";
 import { storeBadge } from "@/lib/embed";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -127,6 +128,7 @@ export async function StorePage({ r, s, page }: { r: RegionInfo; s: StoreConfig;
           Visit {storeHost(s)} <span aria-hidden="true">↗</span>
         </OutboundLink>
       </div>
+      {page === 1 && <StoreOfferBanner market={s.market} base={s.base} now={now} />}
       {offers.length ? (
         <div className="mt-6 overflow-hidden rounded-2xl border border-line bg-surface/60">
           <ul className="divide-y divide-line">

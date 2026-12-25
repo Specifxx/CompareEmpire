@@ -28,7 +28,7 @@ export const OPERATOR = process.env.NEXT_PUBLIC_OPERATOR?.trim() || SITE_NAME;
 // DexCompare deal feed), so the server's Invites list counts the members DexCompare brings (owner, 2026-11-20).
 export const DISCORD_INVITE = "https://discord.gg/n6nc7EQH2D";
 /** Our Instagram (owner, 2026-11-29): one account for every card game. */
-export const INSTAGRAM = "https://www.instagram.com/tcgprices.app/";
+export const INSTAGRAM = "https://www.instagram.com/riftcompare/";
 // Public profiles for Organization.sameAs. Only profiles the footer already links (AEO, 2026-12-13, as MTG Compare 2026-12-08:
 // answer engines tie a brand to its profiles through sameAs; the empty list had left DexCompare with none). Add one only once it exists.
 export const SOCIAL_LINKS: string[] = [INSTAGRAM, DISCORD_INVITE];
