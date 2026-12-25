@@ -125,6 +125,12 @@ export default async function Landing() {
           </RailTilesProvider>
         </div>
       )}
+      {/* Boxing Day at the very top (owner, 2026-12-25: "the Boxing Day stuff, it should go at the top"); its deals and ad tiles stay under the hero. */}
+      {push && (
+        <div className="page mt-3">
+          <BoxingDayDeals part="band" r={us} push={push} deals={topBoxing} total={boxingDeals.length} capped={boxingDeals.length >= 24} tiles={railTiles} href={`/${us.region}/boxing-day`} />
+        </div>
+      )}
       <Hero>
         <div className="max-md:hidden">
           <ChristmasGifts />
@@ -171,7 +177,7 @@ export default async function Landing() {
       </div>
       {push && (
         <div className="page mb-16">
-          <BoxingDayDeals r={us} push={push} deals={topBoxing} total={boxingDeals.length} capped={boxingDeals.length >= 24} tiles={railTiles} href={`/${us.region}/boxing-day`} />
+          <BoxingDayDeals part="rest" r={us} push={push} deals={topBoxing} total={boxingDeals.length} capped={boxingDeals.length >= 24} tiles={railTiles} href={`/${us.region}/boxing-day`} />
         </div>
       )}
 

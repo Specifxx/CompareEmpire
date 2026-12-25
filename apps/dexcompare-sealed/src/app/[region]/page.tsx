@@ -274,6 +274,12 @@ export default async function RegionHome({ params }: { params: { region: string 
           <InlineAds region={r.region} tiles={tcgTiles} at="top" />
         </div>
       )}
+      {/* Boxing Day at the very top (owner, 2026-12-25: "the Boxing Day stuff, it should go at the top"); its deals and ad tiles stay under the hero. */}
+      {push && (
+        <div className="page mt-3">
+          <BoxingDayDeals part="band" r={r} push={push} deals={deals} total={allDeals.length} capped={allDeals.length >= 24} tiles={tcgTiles} href={`/${r.region}/boxing-day`} />
+        </div>
+      )}
       <Hero>
         {/* Where the page sits (and its BreadcrumbList), out of the centred column's way: the hero's top left corner. */}
         <div className="hero-crumbs">
@@ -361,7 +367,7 @@ export default async function RegionHome({ params }: { params: { region: string 
       {/* Boxing Day and Boxing Week (24-31 Dec; owner, 2026-12-25): the bold deals block with its TCGplayer row, under the hero. */}
       {push && (
         <div className="page">
-          <BoxingDayDeals r={r} push={push} deals={deals} total={allDeals.length} capped={allDeals.length >= 24} tiles={tcgTiles} href={`/${r.region}/boxing-day`} className="mt-8" />
+          <BoxingDayDeals part="rest" r={r} push={push} deals={deals} total={allDeals.length} capped={allDeals.length >= 24} tiles={tcgTiles} href={`/${r.region}/boxing-day`} className="mt-8" />
         </div>
       )}
       {/* The page places its own ad block (below): none above the footer. */}
