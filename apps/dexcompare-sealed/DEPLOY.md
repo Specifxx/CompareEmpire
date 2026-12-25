@@ -451,6 +451,7 @@ compact "search" CTA and the in-feed tile report under the strip's own placement
 | `japanese-tcgplayer` | US only: "Shop Japanese Pokémon on TCGplayer ↗ · affiliate link" at the top of `/us/japanese`, a search of TCGplayer's Pokémon Japan product line (Impact `sharedid` `dex-us-japanese-tcgplayer`). A Japanese product's own TCGplayer buttons search the same line (`tcgplayerSearchUrl`: a "Japanese" name) |
 | `heavy-top-ebay` | The ad-intensity test (lib/ad-heavy.ts, owner 2026-11-19): the eBay banner of the pair repeated at the TOP of every region page (the heavy set) |
 | `heavy-top-tcg` | The ad-intensity test: the TCGplayer banner of the top pair |
+| `boxing-tcg`, `boxing-tcg-single`, `boxing-ebay` | The Boxing Day deals block (owner, 2026-12-25: "boxing day deals need to be more fancy and more ads"; components/BoxingDayDeals.tsx): its TCGplayer and eBay tile rows, on the home page and the Boxing Day page from 24 to 31 Dec |
 | `heavy-popup` | The ad-intensity test: the TCGplayer "Recommended for you" pop-up (2nd, 5th and 8th page of a visit, closable) |
 | `heavy-slidein` | The ad-intensity test: the TCGplayer slide-in card at the bottom corner (after 12 s on a page, closable) |
 | `gutter-ebay` | The gutter columns (owner, 2026-11-25): eBay's live sealed listings in the left side of a window 1440px or wider |
