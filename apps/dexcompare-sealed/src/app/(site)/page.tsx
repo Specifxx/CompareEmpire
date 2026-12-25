@@ -102,9 +102,9 @@ export default async function Landing() {
     Promise.all(REGION_LIST.map((x) => loadMarketReport(x.market))).catch(() => []),
     push ? dealsInMarket(us.market, { take: 24 }).catch(() => []) : Promise.resolve([]),
   ]);
-  // The dearer deals first; when none clears the feature floor (US Pokémon deals are often under it), every deal, so the band still shows.
+  // The dearer deals first; when fewer than three clear the feature floor, the rest follow (US Pokémon deals are often under it), every deal, so the band still shows.
   const worthy = boxingDeals.filter((p) => featureWorthy(p.lowestPriceCents, us.market));
-  const topBoxing = rankCards(priciestFirst(worthy.length ? worthy : boxingDeals, us.market, (p) => (p.medianOpenCents ?? 0) - (p.lowestPriceCents ?? 0))).slice(0, 8);
+  const topBoxing = rankCards(priciestFirst(worthy.length >= 3 ? worthy : [...worthy, ...boxingDeals.filter((p) => !worthy.includes(p))], us.market, (p) => (p.medianOpenCents ?? 0) - (p.lowestPriceCents ?? 0))).slice(0, 8);
   const summary =
     rails && overview
       ? hubSummary({
