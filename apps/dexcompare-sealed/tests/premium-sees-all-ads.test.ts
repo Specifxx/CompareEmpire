@@ -18,7 +18,7 @@ test("premium members see all ads: no ad-free flag, hiding rule or gate anywhere
 
 test("ad-free is not sold as a Premium benefit: no ad-free copy on the premium page or in the premium panel", () => {
   assert.doesNotMatch(src("src/app/(site)/premium/page.tsx"), /ad-free|adfree|no ads|without ads|without banners/i, "the pricing page does not sell ad removal");
-  assert.doesNotMatch(src("src/components/premium/PremiumPanel.tsx"), /ad-free|adfree|no ads|without ads|without banners/i, "the panel does not sell ad removal");
+  assert.doesNotMatch(src("src/components/plans/MemberPlans.tsx") + src("src/lib/plan-config.ts") + src("src/lib/plans.ts"), /ad-free|adfree|no ads|without ads|without banners/i, "the panel does not sell ad removal");
 });
 
 test("every page under (site) carries the ads: account, profile, Premium and watches are not ad-free pages (owner, 2026-12-02)", () => {
