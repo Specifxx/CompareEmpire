@@ -4362,3 +4362,12 @@ the 897 Shopify shops was listed with its reason (32,000 kept, about 970 left ou
 - Fourteen shops gave no product list at all (Zatu, Pokéstadium, Goblin Gaming, Blake's Toise and others). They stay listed: their rows go unknown after 72 hours by
   themselves, and some were read two days ago. Nothing was asked twice of a shop that refused.
 - `tests/discover-collections.test.ts`, `tests/pickup-only.test.ts`, `tests/invite-only.test.ts`. No address, title or text changed. Undo: revert this change.
+
+## 2026-12-25: One lost script file blanked the page for Google
+
+Google's live test of a DexCompare product page (Search Console, 25 Dec) came out as an empty `<body>`: 2 of 48 files did not load, React threw
+error 423 and wiped the page the server had sent. A second test was fine, so it comes and goes. Repeated on a local build: any one of 28 of the page's
+33 script files, failing after the loader has started, left a blank page (25) or "Something went wrong" (3). `lib/keep-page.ts` is an inline script, first in
+`<head>`: when a `/_next/` script fails it keeps the page as sent and puts it back if it is wiped (`app/error.tsx` draws the kept page too). After it, all 33 can fail and the page stays.
+It treats every browser alike and costs nothing while nothing fails. Whether this is why Google dropped DexCompare pages is not proven: MTG Compare had the
+same weakness and kept its pages. Read again: the 120 most-visited pages, 23 Dec (Dex 16 of 45) and 25 Dec (9 of 45).
