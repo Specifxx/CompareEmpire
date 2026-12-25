@@ -16,7 +16,7 @@ export default function HeroHand({ byRegion }: { byRegion: Record<Region, Produc
             {shown.map((p, n) => (
               <li key={p.id} style={{ "--i": n - mid, "--a": Math.abs(n - mid) } as CSSProperties}>
                 <a href={`/p/${p.slug}`} className="show-card">
-                  <img src={p.image!} alt={p.name} width={240} height={240} loading="lazy" decoding="async" />
+                  <img src={p.image!.replace("_in_1000x1000.jpg", "_400w.jpg")} alt={p.name} width={240} height={240} loading="lazy" decoding="async" />
                   <span className="show-name">{p.name}</span>
                   <span className="show-price">{money(p.regions[r]!.cheapest!, r)}</span>
                 </a>
