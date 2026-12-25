@@ -955,3 +955,13 @@ USD there. Like we should indicate it like in the native currency." TCGplayer's 
 takeover, deals bubble) show the US$ price TCGplayer charges, written "US$" outside the US, and say so in the block's note. This reverses
 the ≈ conversion of 2026-12-10 (his earlier ask); a price in a currency the shop does not charge is not a price anyone pays. The history
 chart's TCGplayer line is still converted, and labelled so: two currencies cannot share one axis. `tests/ad-native-currency.test.ts`.
+
+## 2026-12-25: One full-screen hero, scroll motion and a morning sun (PikaCompare)
+
+Owner, 25 Dec: the hero should be "just one massive screen, and it filled up the entire screen", with "more scroll animations", graphics
+instead of one flat colour, and never a red block. PikaCompare's home page now opens on the same question over a sunburst and paper confetti, then five of today's gifts
+for the visitor's region, fanned in 3D and opening as you scroll, and the five budgets as a bar. "What to buy today" carries on from the
+next eight picks, so no gift shows twice. The red buttons are blue. Budgets, ages, eBay finds and guides are unchanged.
+
+All of the look is one block at the end of `globals.css` (`show:start` to `show:end`): delete it and the hero's markup to undo. Motion is
+CSS scroll timelines only: transforms, nothing fades in or hides, no script, and all of it is off for reduced motion.
