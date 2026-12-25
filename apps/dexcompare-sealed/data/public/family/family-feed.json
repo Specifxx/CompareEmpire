@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-25T16:42:46.413Z",
+ "generatedAt": "2026-12-25T20:49:18.774Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -408,6 +408,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "Pokémon GO Booster Pack",
+   "url": "https://dexcompare.io/ca/p/pokemon-go-booster-pack",
+   "cents": 1305,
+   "currency": "CAD",
+   "store": "Jeux AZ Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/274421_in_1000x1000.jpg",
+   "refCents": 2399,
+   "refLabel": "median store price",
+   "savingPct": 46
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Celebrations - Premium Figure Collection - Pikachu VMAX",
    "url": "https://dexcompare.io/ca/p/celebrations-premium-figure-collection-pikachu-vmax",
    "cents": 22995,
@@ -431,20 +445,6 @@
    "refCents": 6995,
    "refLabel": "median store price",
    "savingPct": 43
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "Storm Emeralda Japanese Booster Pack (M6)",
-   "url": "https://dexcompare.io/ca/p/storm-emeralda-m6-japanese-booster-pack",
-   "cents": 350,
-   "currency": "CAD",
-   "store": "TonkaTom's TCG Station",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/709111_in_1000x1000.jpg",
-   "refCents": 599,
-   "refLabel": "median store price",
-   "savingPct": 42
   },
   {
    "kind": "deal",
@@ -478,6 +478,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
+   "title": "Brilliant Stars Booster Pack",
+   "url": "https://dexcompare.io/eu/p/brilliant-stars-booster-pack",
+   "cents": 890,
+   "currency": "EUR",
+   "store": "Spielewelt Amberg",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/256124_in_1000x1000.jpg",
+   "refCents": 1595,
+   "refLabel": "median store price",
+   "savingPct": 44
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
    "title": "League Battle Deck - Mega Lucario ex",
    "url": "https://dexcompare.io/eu/p/league-battle-deck-mega-lucario-ex",
    "cents": 1995,
@@ -487,20 +501,6 @@
    "refCents": 3500,
    "refLabel": "median store price",
    "savingPct": 43
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
-   "title": "Brilliant Stars Booster Pack",
-   "url": "https://dexcompare.io/eu/p/brilliant-stars-booster-pack",
-   "cents": 890,
-   "currency": "EUR",
-   "store": "Spielewelt Amberg",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/256124_in_1000x1000.jpg",
-   "refCents": 1547,
-   "refLabel": "median store price",
-   "savingPct": 42
   },
   {
    "kind": "deal",
