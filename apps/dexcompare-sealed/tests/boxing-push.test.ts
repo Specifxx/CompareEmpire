@@ -19,5 +19,5 @@ test("the block is in the page, labelled, on its own placements, and never inven
   assert.doesNotMatch(src, /position:\s*fixed|<dialog|window\.open/);
   assert.doesNotMatch(src, /was \$/i);
   const home = readFileSync(new URL("../src/app/[region]/page.tsx", import.meta.url), "utf8");
-  assert.match(home, /<BoxingDayDeals /);
+  assert.match(home, /<BoxingDayDeals part="band"[\s\S]*?<Hero>/, "the band sits above the hero");
 });

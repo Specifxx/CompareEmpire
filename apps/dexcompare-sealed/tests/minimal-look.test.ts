@@ -131,8 +131,8 @@ test("the region home as a crawler reads it: one h1, every shelf list and every 
     const html = await regionHome(region);
     assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, `${region}: one h1`);
     // 2026-12-10 (owner: phone ads "at the top"): the phone-only TCGplayer strip box comes first, then the hero.
-    assert.match(html, /^<div>(<div class="page mt-3 md:hidden"><div data-inline-ad="true" aria-hidden="true" class="md:hidden " style="height:162px"><\/div><\/div>)?<section class="hero">/);
-    const hero = html.slice(0, html.indexOf("</section>"));
+    assert.match(html, /^<div>(<div class="page mt-3 md:hidden"><div data-inline-ad="true" aria-hidden="true" class="md:hidden " style="height:162px"><\/div><\/div>)?(<section aria-label="Boxing (Day|Week) deals"[\s\S]*?<\/section>)?<section class="hero">/); // the Boxing Day band, 24-31 Dec (owner, 2026-12-25)
+    const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf("</section>", html.indexOf('<section class="hero"')));
     assert.doesNotMatch(hero, new RegExp(`href="/${region}/p/|pc-link|data-ad`), `${region}: no product and no ad in the hero`);
     assert.match(hero, /role="search"/);
     for (const k of ["/type/booster-boxes", "/type/elite-trainer-boxes", "/type/booster-bundles", "/type/booster-packs", "/deals", "/sets"]) assert.match(hero, new RegExp(`class="way flex-1" href="/${region}${k}"`), `${region}: ${k} is a way in`);

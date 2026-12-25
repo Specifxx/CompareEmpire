@@ -7,7 +7,11 @@ import { SoftSideAds } from "@/components/SideAds";
 import { PHONE_TOP_ON, SoftInlineAds } from "@/components/InlineAds";
 import { SoftGutterAds } from "@/components/GutterAds";
 import { AD_HEAVY } from "@/lib/ad-heavy";
-import { FEATURE_MIN_USD_CENTS } from "@/lib/feature-floor";
+import { FEATURE_MIN_USD_CENTS, featureWorthy, priciestFirst } from "@/lib/feature-floor";
+import { dealsInMarket } from "@/lib/deals";
+import { rankCards } from "@/lib/home-demand";
+import { boxingPush } from "@/lib/boxing-push";
+import { BoxingDayDeals } from "@/components/BoxingDayDeals";
 import { boxFirstTiles, hotSingleTiles, railTcgplayerTiles, tcgplayerTiles, withSingles, type TcgplayerTile } from "@/lib/data";
 import { HomeRegionGrid } from "@/components/HomeRegionGrid";
 import { RegionChips } from "@/components/RegionChips";
@@ -84,12 +88,16 @@ export default async function Landing() {
   // (review of 19 Nov 2026: "/" was thin beside /au/): the US summary and FAQ (with its structured data) and the seven regions side
   // by side. Each read failing on its own leaves its block out, never the page.
   const us = REGIONS[X_DEFAULT_REGION];
-  const [line, rails, overview, reports] = await Promise.all([
+  // Boxing Day and Boxing Week (owner, 2026-12-25: "more fancy and more ads"): the same red band as the region homes, in the US.
+  const push = boxingPush();
+  const [line, rails, overview, reports, boxingDeals] = await Promise.all([
     homeLine(us).catch(() => []),
     homeRails(us.market).catch(() => null),
     regionOverview(us.market).catch(() => null),
     Promise.all(REGION_LIST.map((x) => loadMarketReport(x.market))).catch(() => []),
+    push ? dealsInMarket(us.market, { take: 24 }).catch(() => []) : Promise.resolve([]),
   ]);
+  const topBoxing = rankCards(priciestFirst(boxingDeals.filter((p) => featureWorthy(p.lowestPriceCents, us.market)), us.market, (p) => (p.medianOpenCents ?? 0) - (p.lowestPriceCents ?? 0))).slice(0, 8);
   const summary =
     rails && overview
       ? hubSummary({
@@ -117,6 +125,8 @@ export default async function Landing() {
           </RailTilesProvider>
         </div>
       )}
+      {/* Boxing Day at the very top (owner, 2026-12-25: "the Boxing Day stuff, it should go at the top"); its deals and ad tiles stay under the hero. */}
+      {push && <BoxingDayDeals part="band" r={us} push={push} deals={topBoxing} total={boxingDeals.length} capped={boxingDeals.length >= 24} tiles={railTiles} href={`/${us.region}/boxing-day`} className="page mt-3" />}
       <Hero>
         <div className="max-md:hidden">
           <ChristmasGifts />
@@ -161,6 +171,11 @@ export default async function Landing() {
       <div className="home-shelf reveal mb-16 mt-6 sm:mt-10">
         <HomeRegionGrid initial={picks} />
       </div>
+      {push && (
+        <div className="page mb-16">
+          <BoxingDayDeals part="rest" r={us} push={push} deals={topBoxing} total={boxingDeals.length} capped={boxingDeals.length >= 24} tiles={railTiles} href={`/${us.region}/boxing-day`} />
+        </div>
+      )}
 
       {/* The two ad banners mid-page (owner, 2026-11-25: "why are the display ads at the very bottom of the site?"): after the products
           the visitor came for, before the reading matter and the FAQ; never under the hero. Browser only, height reserved; labelled Ad. */}
