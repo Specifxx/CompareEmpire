@@ -15,6 +15,7 @@ import { dealsInMarket } from "@/lib/deals";
 import { rankCards } from "@/lib/home-demand";
 import { boxingPush } from "@/lib/boxing-push";
 import { BoxingDayDeals } from "@/components/BoxingDayDeals";
+import { SoftRegionSlot } from "@/components/SoftRegionSlot";
 import { boxFirstTiles, hotSingleTiles, railTcgplayerTiles, tcgplayerTiles, withSingles, type TcgplayerTile } from "@/lib/data";
 import { HomeRegionGrid } from "@/components/HomeRegionGrid";
 import { RegionChips } from "@/components/RegionChips";
@@ -100,11 +101,21 @@ export default async function Landing() {
     homeRails(us.market).catch(() => null),
     regionOverview(us.market).catch(() => null),
     Promise.all(REGION_LIST.map((x) => loadMarketReport(x.market))).catch(() => []),
-    push ? dealsInMarket(us.market, { take: 24 }).catch(() => []) : Promise.resolve([]),
+    push ? Promise.all(REGION_LIST.map((x) => dealsInMarket(x.market, { take: 24 }).catch(() => []))) : Promise.resolve([]),
   ]);
-  // The dearer deals first; when fewer than three clear the feature floor, the rest follow (US Pokémon deals are often under it), every deal, so the band still shows.
-  const worthy = boxingDeals.filter((p) => featureWorthy(p.lowestPriceCents, us.market));
-  const topBoxing = rankCards(priciestFirst(worthy.length >= 3 ? worthy : [...worthy, ...boxingDeals.filter((p) => !worthy.includes(p))], us.market, (p) => (p.medianOpenCents ?? 0) - (p.lowestPriceCents ?? 0))).slice(0, 8);
+  // Boxing Day per region (owner, 2026-12-25: "the boxing day deals should also be region agnostic ... right now it says US for all
+  // regions"): one band per region from its own stores, and the visitor's is shown (SoftRegionSlot). The dearer deals first; when fewer
+  // than three clear the feature floor, the rest follow, so the band still shows.
+  const boxingBy = REGION_LIST.map((x, i) => {
+    const all = boxingDeals[i] ?? [];
+    const worthy = all.filter((p) => featureWorthy(p.lowestPriceCents, x.market));
+    const top = rankCards(priciestFirst(worthy.length >= 3 ? worthy : [...worthy, ...all.filter((p) => !worthy.includes(p))], x.market, (p) => (p.medianOpenCents ?? 0) - (p.lowestPriceCents ?? 0))).slice(0, 8);
+    return { r: x, all, top };
+  });
+  const boxingSlots = (part: "band" | "rest", className?: string) =>
+    Object.fromEntries(
+      boxingBy.map(({ r, all, top }) => [r.region, push ? <BoxingDayDeals part={part} r={r} push={push} deals={top} total={all.length} capped={all.length >= 24} tiles={railTiles} href={`/${r.region}/boxing-day`} className={className} /> : null]),
+    );
   const summary =
     rails && overview
       ? hubSummary({
@@ -133,7 +144,7 @@ export default async function Landing() {
         </div>
       )}
       {/* Boxing Day at the very top (owner, 2026-12-25: "the Boxing Day stuff, it should go at the top"); its deals and ad tiles stay under the hero. */}
-      {push && <BoxingDayDeals part="band" r={us} push={push} deals={topBoxing} total={boxingDeals.length} capped={boxingDeals.length >= 24} tiles={railTiles} href={`/${us.region}/boxing-day`} className="page mt-3" />}
+      {push && <SoftRegionSlot slots={boxingSlots("band", "page mt-3")} />}
       <Hero
         art={hotSingleTiles([]).slice(0, 4).map((t) => thumb(t.imageUrl, 400))}
         hand={<SoftHeroHand initial={picks.slice(0, HAND)} />}
@@ -186,7 +197,7 @@ export default async function Landing() {
       </div>
       {push && (
         <div className="page mb-16">
-          <BoxingDayDeals part="rest" r={us} push={push} deals={topBoxing} total={boxingDeals.length} capped={boxingDeals.length >= 24} tiles={railTiles} href={`/${us.region}/boxing-day`} />
+          <SoftRegionSlot slots={boxingSlots("rest")} />
         </div>
       )}
 
