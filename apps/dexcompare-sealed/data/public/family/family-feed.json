@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-25T10:17:04.998Z",
+ "generatedAt": "2026-12-25T16:42:46.413Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -100,13 +100,13 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "AU",
-   "title": "Black Bolt Japanese Booster Pack (SV11B)",
-   "url": "https://dexcompare.io/au/p/black-bolt-sv11b-japanese-booster-pack",
-   "cents": 1000,
+   "title": "Mega Brave Japanese Booster Pack (M1L)",
+   "url": "https://dexcompare.io/au/p/mega-brave-m1l-japanese-booster-pack",
+   "cents": 400,
    "currency": "AUD",
-   "store": "Hightide Tabletop Gaming",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/636736_in_1000x1000.jpg",
-   "refCents": 1500,
+   "store": "One Stop Poke Shop",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/647498_in_1000x1000.jpg",
+   "refCents": 599,
    "refLabel": "median store price",
    "savingPct": 33
   },
@@ -176,9 +176,9 @@
    "currency": "NZD",
    "store": "Game Corner",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/672394_in_1000x1000.jpg",
-   "refCents": 35999,
+   "refCents": 35000,
    "refLabel": "median store price",
-   "savingPct": 17
+   "savingPct": 14
   },
   {
    "kind": "deal",
@@ -324,6 +324,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
+   "title": "Ninja Spinner Japanese Booster Box (M4)",
+   "url": "https://dexcompare.io/uk/p/ninja-spinner-m4-japanese-booster-box",
+   "cents": 4995,
+   "currency": "GBP",
+   "store": "Collectors Kingdom",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/683774_in_1000x1000.jpg",
+   "refCents": 8748,
+   "refLabel": "median store price",
+   "savingPct": 43
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
    "title": "Mega Brave Japanese Booster Box (M1L)",
    "url": "https://dexcompare.io/uk/p/mega-brave-m1l-japanese-booster-box",
    "cents": 5295,
@@ -347,20 +361,6 @@
    "refCents": 1999,
    "refLabel": "median store price",
    "savingPct": 40
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
-   "title": "Nihil Zero Japanese Booster Pack (M3)",
-   "url": "https://dexcompare.io/uk/p/nihil-zero-m3-japanese-booster-pack",
-   "cents": 215,
-   "currency": "GBP",
-   "store": "Titan Cards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/674454_in_1000x1000.jpg",
-   "refCents": 350,
-   "refLabel": "median store price",
-   "savingPct": 39
   },
   {
    "kind": "deal",
