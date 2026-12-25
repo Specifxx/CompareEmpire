@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { SignInSlides } from "@/components/account/SignInSlides";
 import { RailTilesProvider } from "@/components/RailTiles";
 import { GiveawayHomeBanner } from "@/components/giveaway/GiveawayHomeBanner";
+import { thumb } from "@/lib/images";
+import { giveawayState } from "@/lib/giveaway";
 import { Icon } from "@/components/Icon";
 import { SoftSideAds } from "@/components/SideAds";
 import { PHONE_TOP_ON, SoftInlineAds } from "@/components/InlineAds";
@@ -24,6 +26,8 @@ import { STORES } from "@/lib/stores";
 import { ChristmasGifts } from "@/components/season/ChristmasGifts";
 import { FlagshipSisters } from "@/components/FlagshipSisters";
 import { Hero, riseAt, type Way } from "@/components/home/Hero";
+import { HAND } from "@/components/home/HeroHand";
+import { SoftHeroHand } from "@/components/home/SoftHeroHand";
 import { HomeLine } from "@/components/home/HomeLine";
 import { SoftWaysIn } from "@/components/home/SoftWaysIn";
 import { MsrpLink } from "@/components/home/MsrpLink";
@@ -127,7 +131,12 @@ export default async function Landing() {
       )}
       {/* Boxing Day at the very top (owner, 2026-12-25: "the Boxing Day stuff, it should go at the top"); its deals and ad tiles stay under the hero. */}
       {push && <BoxingDayDeals part="band" r={us} push={push} deals={topBoxing} total={boxingDeals.length} capped={boxingDeals.length >= 24} tiles={railTiles} href={`/${us.region}/boxing-day`} className="page mt-3" />}
-      <Hero>
+      <Hero
+        art={hotSingleTiles([]).slice(0, 4).map((t) => thumb(t.imageUrl, 400))}
+        hand={<SoftHeroHand initial={picks.slice(0, HAND)} />}
+        ways={<SoftWaysIn formId="landing-search" links={HERO_LINKS} />}
+        foot={<MsrpLink />}
+      >
         <div className="max-md:hidden">
           <ChristmasGifts />
         </div>
@@ -154,15 +163,12 @@ export default async function Landing() {
         <div className="max-md:hidden">
           <RegionChips className="hero-regions rise mt-6 justify-center" style={riseAt(3)} />
         </div>
-        <SoftWaysIn formId="landing-search" links={HERO_LINKS} />
-        {/* In stock at MSRP (owner, 2026-12-19; lib/near-retail.ts): one line, US visitors only. */}
-        <MsrpLink />
       </Hero>
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/FlagshipSisters.tsx). */}
       <FlagshipSisters className="mt-4 max-md:hidden" />
       {/* The giveaway, while it is open (owner, 2026-11-22: "feature it on our homepage"). */}
       <div className="home-give page">
-        <SignInSlides surface="home" variant="banner" fallback={<GiveawayHomeBanner />} />
+        {giveawayState() === "open" ? <GiveawayHomeBanner /> : <SignInSlides surface="home" variant="banner" />}
       </div>
 
       {/* The owner's trim (2026-11-13): no Premium promo, no explainer paragraph and no guides list here; the space goes to
@@ -181,7 +187,7 @@ export default async function Landing() {
           the visitor came for, before the reading matter and the FAQ; never under the hero. Browser only, height reserved; labelled Ad. */}
       <div className="page mb-16">
         <RailTilesProvider tiles={gutterTiles}>
-          <SoftInlineAds tiles={railTiles} at="bottom" />
+          <SoftInlineAds tiles={railTiles} at="bottom" home={!push} />
         </RailTilesProvider>
       </div>
 

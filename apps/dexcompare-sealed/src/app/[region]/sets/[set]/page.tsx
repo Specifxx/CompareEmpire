@@ -1,3 +1,4 @@
+import { PageFan } from "@/components/home/PageFan";
 import { ReleaseWatch } from "@/components/premium/ReleaseWatch";
 import { WeeklyDropsBox } from "@/components/WeeklyDropsBox";
 import { weeklyBoxLive } from "@/lib/weekly-box";
@@ -163,6 +164,8 @@ export default async function SetPage({ params }: { params: { region: string; se
       {/* The set's header, on the page's own ground (no box around it since 2026-11-13), then the products: the title, today's answer
           in one line (2026-12-22, lib/answer-lines.ts), the chips. The longer summary is a fold at the end of the page. */}
       <section aria-labelledby="set-title">
+        <div className="page-fan-host">
+          <PageFan srcs={products.filter((p) => p.lowestPriceCents != null).map((p) => p.imageUrl)} />
         {/* Phone: the picture beside the title, the chips under both. From sm: the picture spans the title and the chips. */}
         <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4 sm:gap-x-7 sm:gap-y-3">
           <div className="sm:row-span-3">
@@ -189,6 +192,7 @@ export default async function SetPage({ params }: { params: { region: string; se
           <ul className="col-span-2 flex flex-wrap gap-2 sm:col-span-1 sm:col-start-2 sm:self-start">
             <SetChips s={s} pre={pre} open={open.length} total={products.length} />
           </ul>
+        </div>
         </div>
         {/* Phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10: ads "should appear without having to scroll"). */}
         <InlineAds region={r.region} tiles={tcgTiles} className="mt-4" at="top" />

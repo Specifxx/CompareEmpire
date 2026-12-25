@@ -43,13 +43,13 @@ test("the hero: a section of words, a pill, a search and ways in; server markup,
   const html = render(
     React.createElement(
       Hero,
-      null,
+      { hand: null, ways: null, art: ["https://tcgplayer-cdn.tcgplayer.com/product/1_in_400x400.jpg"] } as unknown as React.ComponentProps<typeof Hero>,
       React.createElement(HeroPill, { href: "/us/preorders/flowing-fists", children: "Flowing Fists pre-orders" }),
       React.createElement("h1", { className: "hero-h1 rise-solid" }, "Headline"),
       React.createElement(WaysIn, { label: "Popular pages", links: [{ href: "/us/type/booster-boxes", label: "Booster boxes", icon: "box" }, { href: "/us/deals", label: "Deals", icon: "tag" }] }),
     ),
   );
-  assert.match(html, /^<section class="hero"><div class="hero-bg" aria-hidden="true"><\/div><div class="hero-in">/);
+  assert.match(html, /^<section class="hero hero-full"><div class="show-stage" aria-hidden="true"><img [^>]*alt=""[^>]*class="show-glow"\/>[\s\S]*?<\/div><div class="hero-in">/);
   assert.match(html, /<a class="hero-pill rise" href="\/us\/preorders\/flowing-fists">/);
   assert.match(html, /<ul class="ways rise" style="--i:4"[^>]*aria-label="Popular pages"|<ul [^>]*aria-label="Popular pages"[^>]*class="ways rise"/);
   assert.match(html, /<li class="flex"><a class="way flex-1" href="\/us\/type\/booster-boxes"><span class="way-icon" aria-hidden="true"><svg /);
@@ -58,11 +58,7 @@ test("the hero: a section of words, a pill, a search and ways in; server markup,
   assert.equal(render(React.createElement(HeroPill, null, "United States")), '<p class="hero-pill rise">United States</p>');
   const hero = src("components/home/Hero.tsx");
   assert.doesNotMatch(hero, /^"use client"/, "a server component");
-  assert.doesNotMatch(hero, /ProductCard|<img|useEffect|useState/, "never a product, a photo or a script");
-  // Its ground is gradients only: nothing to download, nothing to decode.
-  const bg = css.slice(css.indexOf(".hero-bg"), css.indexOf(".hero-in"));
-  assert.match(bg, /radial-gradient/);
-  assert.doesNotMatch(bg, /url\(/, "no image in the hero's ground");
+  assert.doesNotMatch(hero, /ProductCard|useEffect|useState/, "never a script");
 });
 
 test("Tabs: every panel is in the server HTML (a crawler reads all of them), the first chosen, the rest hidden", () => {
@@ -100,15 +96,15 @@ test("Fold: reading matter stays in the HTML as a closed <details>, its heading 
 
 test("the region home in order: hero, the shelf, the two ad banners below it, the sets, the folds, the questions; nothing the owner cut", () => {
   const page = src("app/[region]/page.tsx");
-  const order = ["<Hero>", "</Hero>", "<Tabs tabs={shelf}", 'at="bottom"', "<FeaturedAds", "<HomeGuides", "<HomeChanged", 'title="Latest sets"', "<WeeklyDropsBox", "<Folds", "<RegionReport", "<RegionsCompared", "<SetIndex", "<HubSummaryText", "<HubFaqSection", "<CompareOtherTcgs", "<RecentlyViewed"];
+  const order = ["<Hero\n", "</Hero>", "<Tabs tabs={shelf}", 'at="bottom"', "<FeaturedAds", "<HomeGuides", "<HomeChanged", 'title="Latest sets"', "<WeeklyDropsBox", "<Folds", "<RegionReport", "<RegionsCompared", "<SetIndex", "<HubSummaryText", "<HubFaqSection", "<CompareOtherTcgs", "<RecentlyViewed"];
   let at = -1;
   for (const k of order) {
     const i = page.indexOf(k, at + 1);
     assert.ok(i > at, `${k} comes next`);
     at = i;
   }
-  const hero = page.slice(page.indexOf("<Hero>"), page.indexOf("</Hero>"));
-  assert.doesNotMatch(hero, /ProductCard|ProductGrid|HeroCards|<img|PreorderBanner|HypeNow|CreatorsCornerBadge|EbayStrip|InlineAds/, "words, a search and ways in: no product and no ad in the hero");
+  const hero = page.slice(page.indexOf("<Hero\n"), page.indexOf("</Hero>"));
+  assert.doesNotMatch(hero, /ProductCard|ProductGrid|HeroCards|PreorderBanner|HypeNow|CreatorsCornerBadge|EbayStrip|InlineAds/, "no ad in the hero");
   assert.match(hero, /<h1 className="hero-h1 hero-h1-long rise-solid">\s*Compare Pokémon booster box &amp; ETB prices in <span className="text-brand">\{r\.inName\}<\/span>/, "the same headline");
   assert.match(hero, /<SearchBox region=\{r\.region\} size="lg" \/>/);
   // What left the page (each still a page of its own, in the header's menus or the footer): the hype shelf, the creators badge, the
@@ -131,9 +127,11 @@ test("the region home as a crawler reads it: one h1, every shelf list and every 
     const html = await regionHome(region);
     assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, `${region}: one h1`);
     // 2026-12-10 (owner: phone ads "at the top"): the phone-only TCGplayer strip box comes first, then the hero.
-    assert.match(html, /^<div>(<div class="page mt-3 md:hidden"><div data-inline-ad="true" aria-hidden="true" class="md:hidden " style="height:162px"><\/div><\/div>)?(<section aria-label="Boxing (Day|Week) deals"[\s\S]*?<\/section>)?<section class="hero">/); // the Boxing Day band, 24-31 Dec (owner, 2026-12-25)
-    const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf("</section>", html.indexOf('<section class="hero"')));
-    assert.doesNotMatch(hero, new RegExp(`href="/${region}/p/|pc-link|data-ad`), `${region}: no product and no ad in the hero`);
+    assert.match(html, /^<div>(<div class="page mt-3 md:hidden"><div data-inline-ad="true" aria-hidden="true" class="md:hidden " style="height:162px"><\/div><\/div>)?(<section aria-label="Boxing (Day|Week) deals"[\s\S]*?<\/section>)?<section class="hero hero-full">/); // the Boxing Day band, 24-31 Dec (owner, 2026-12-25)
+    const hero = html.slice(html.indexOf('<section class="hero hero-full"'), html.indexOf("</section>", html.indexOf('<section class="hero hero-full"')));
+    // The hand of today's most popular products (owner, 2026-12-25), three to five of them, and never an ad.
+    assert.doesNotMatch(hero, /pc-link|data-ad/, `${region}: no ad in the hero`);
+    assert.ok((hero.match(new RegExp(`class="show-card" href="/${region}/p/`, "g")) ?? []).length >= 3, `${region}: the hand of products`);
     assert.match(hero, /role="search"/);
     for (const k of ["/type/booster-boxes", "/type/elite-trainer-boxes", "/type/booster-bundles", "/type/booster-packs", "/deals", "/sets"]) assert.match(hero, new RegExp(`class="way flex-1" href="/${region}${k}"`), `${region}: ${k} is a way in`);
     // The shelf: at least the two product lines, all of their products in the HTML whichever tab is chosen.
@@ -178,13 +176,13 @@ test("motion is CSS only: transforms and opacity, off for prefers-reduced-motion
   assert.ok(motion.length > 0);
   // Everything that moves by itself sits inside the no-preference query (screen only: a printed page shows everything).
   const block = motion.slice(motion.indexOf("@media screen and (prefers-reduced-motion: no-preference)"), motion.indexOf("@keyframes rise "));
-  for (const k of [".rise {", ".rise-solid {", ".hero-bg::before", ".reveal {"]) assert.ok(block.includes(k), `${k} only without a reduced-motion preference`);
+  for (const k of [".rise {", ".rise-solid {", ".reveal {"]) assert.ok(block.includes(k), `${k} only without a reduced-motion preference`);
   assert.doesNotMatch(css.replace(block, ""), /^\s*\.(rise|rise-solid|reveal) \{[^}]*animation:/m, "no entrance animation outside that query");
   // The headline moves 10px but keeps its opacity: the largest paint is not held back.
   assert.match(motion, /@keyframes rise-solid \{\s*from \{\s*transform: translateY\(10px\);\s*\}\s*\}/);
   // Scroll reveals only where the browser ties them to the scroll position itself; elsewhere the content is simply there.
   assert.match(motion, /@supports \(animation-timeline: view\(\)\) \{\s*\.reveal \{/);
-  for (const k of ["rise", "rise-solid", "reveal", "drift-a", "drift-b"]) {
+  for (const k of ["rise", "rise-solid", "reveal"]) {
     const kf = new RegExp(`@keyframes ${k} \\{([\\s\\S]*?)\\n\\}`).exec(motion)?.[1] ?? "";
     assert.ok(kf.length > 0, k);
     assert.doesNotMatch(kf, /\b(width|height|margin|padding|top|left|right|bottom|font-size)\s*:/, `${k} moves nothing in the layout`);

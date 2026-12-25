@@ -74,10 +74,10 @@ test("the slides sell the free account: no price, no Premium, nothing the copy r
     assert.doesNotMatch(c, /premium|\$|€|£|\d+%/i, c);
   }
   assert.match(src, /prefers-reduced-motion/);
-  // The home banner takes the giveaway banner's place, it doesn't add one.
+  // While the giveaway is open its banner always shows (owner, 2026-12-25: "the giveaways aren't showing on the homepage"); the slides after it.
   for (const f of ["src/app/(site)/page.tsx", "src/app/[region]/page.tsx"]) {
     const page = read(f);
-    assert.match(page, /<SignInSlides surface="home" variant="banner" fallback=\{<GiveawayHomeBanner \/>\} \/>/, f);
+    assert.match(page, /giveawayState\(\) === "open" \? <GiveawayHomeBanner \/> : <SignInSlides surface="home" variant="banner" \/>/, f);
     assert.equal((page.match(/<GiveawayHomeBanner/g) ?? []).length, 1, f);
   }
 });

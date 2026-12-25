@@ -299,16 +299,17 @@ test("landing page: per request behind the CDN, short: a hero of words and a sea
   // It reads today's listings (the default region's five): per request, never at build, kept by the CDN.
   assert.match(page, /^export const dynamic = "force-dynamic";/m);
   assert.doesNotMatch(page, /prisma|@\/lib\/db"/, "no direct database client: the loaders only");
-  // The hero (components/home/Hero.tsx, owner 2026-11-13: "get rid of the products on the hero"): the headline, one line, the search,
+  // The hero (components/home/Hero.tsx, one full screen with the hand of products since 2026-12-25, owner): the headline, one line, the search,
   // the region row and six ways in. No product, no photo, no card in it.
   assert.match(page, /<h1 className="hero-h1 rise-solid">\s*Pokémon sealed, in stock, <span className="text-brand">cheapest first\.<\/span>/);
-  const hero = page.slice(page.indexOf("<Hero>"), page.indexOf("</Hero>"));
+  const hero = page.slice(page.indexOf("<Hero\n"), page.indexOf("</Hero>"));
   assert.ok(hero.length > 0, "the hero");
-  assert.doesNotMatch(hero, /HeroCards|SoftHeroCards|ProductCard|ProductGrid|HomeRegionGrid|<img|\{picks\}/, "no products in the hero");
+  assert.doesNotMatch(hero, /HeroCards|SoftHeroCards|ProductCard|ProductGrid|HomeRegionGrid|\{picks\}/, "no products in the hero");
   for (const f of ["components/home/HeroCards.tsx", "components/home/SoftHeroCards.tsx", "components/HeroSparks.tsx"]) assert.ok(!existsSync(new URL(`../src/${f}`, import.meta.url)), `${f} is gone`);
   // No "Continue to <region>" step (owner, 2026-10-28): the search, then the shortcuts in the visitor's region.
   assert.match(page, /<form\s+id="landing-search"\s+action=\{`\/\$\{X_DEFAULT_REGION\}\/sealed`\}\s+method="get"/);
-  assert.match(page, /<\/form>[\s\S]*<RegionChips [^>]*\/>\s*(?:<\/div>\s*)?<SoftWaysIn formId="landing-search" links=\{HERO_LINKS\} \/>/);
+  assert.match(page, /<\/form>[\s\S]*<RegionChips [^>]*\/>/);
+  assert.match(page, /ways=\{<SoftWaysIn formId="landing-search" links=\{HERO_LINKS\} \/>\}/);
   assert.match(page, /<HomeRegionGrid initial=\{picks\} \/>/);
   assert.ok(page.indexOf("</Hero>") < page.indexOf("<HomeRegionGrid"), "the products come after the hero, not in it");
   // What moved to /about, the guides index and the region homes stays off the landing page.
@@ -320,7 +321,7 @@ test("landing page: per request behind the CDN, short: a hero of words and a sea
   assert.ok(page.indexOf("<PopularPages />") < page.indexOf("<Folds"), "the reading comes after the products and popular links");
   assert.match(page, /<RegionsCompared reports=\{reports\} \/>/);
   assert.match(page, /<HubFaqSection faq=\{summary\.faq\} \/>/);
-  assert.match(src("components/home/Hero.tsx"), /<section className="hero">/);
+  assert.match(src("components/home/Hero.tsx"), /<section className="hero hero-full">/);
   assert.doesNotMatch(page, /PremiumSlides|LatestGuides|fair-h|How it works/);
   assert.doesNotMatch(src("app/[region]/page.tsx"), /PremiumSlides|LatestGuides|HowItWorks|How DexCompare works/);
   // The hero's ways in and the search move to the visitor's region in the browser (components/home/SoftWaysIn.tsx).
