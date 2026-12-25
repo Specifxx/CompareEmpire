@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-24T20:53:11.220Z",
+ "generatedAt": "2026-12-25T01:22:56.947Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -58,6 +58,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "AU",
+   "title": "Journey Together Booster Bundle",
+   "url": "https://dexcompare.io/au/p/journey-together-booster-bundle",
+   "cents": 8000,
+   "currency": "AUD",
+   "store": "Hobby Collectors Australia",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610953_in_1000x1000.jpg",
+   "refCents": 12948,
+   "refLabel": "median store price",
+   "savingPct": 38
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
    "title": "Snow Hazard Japanese Booster Pack (SV2P)",
    "url": "https://dexcompare.io/au/p/snow-hazard-sv2p-japanese-booster-pack",
    "cents": 399,
@@ -78,20 +92,6 @@
    "currency": "AUD",
    "store": "One Stop Poke Shop",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/695111_in_1000x1000.jpg",
-   "refCents": 599,
-   "refLabel": "median store price",
-   "savingPct": 33
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
-   "title": "Mega Brave Japanese Booster Pack (M1L)",
-   "url": "https://dexcompare.io/au/p/mega-brave-m1l-japanese-booster-pack",
-   "cents": 400,
-   "currency": "AUD",
-   "store": "One Stop Poke Shop",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/647498_in_1000x1000.jpg",
    "refCents": 599,
    "refLabel": "median store price",
    "savingPct": 33
@@ -268,15 +268,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Destined Rivals - 3 Pack Blister - Kangaskhan",
-   "url": "https://dexcompare.io/us/p/destined-rivals-3-pack-blister-kangaskhan",
-   "cents": 3500,
+   "title": "Ascended Heroes - Tech Sticker Collection - Gastly",
+   "url": "https://dexcompare.io/us/p/ascended-heroes-tech-sticker-collection-gastly",
+   "cents": 2949,
    "currency": "USD",
-   "store": "Littleroot Games - Dublin",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/625683_in_1000x1000.jpg",
-   "refCents": 5000,
+   "store": "Triad Cards and Gaming",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/666909_in_1000x1000.jpg",
+   "refCents": 4500,
    "refLabel": "median store price",
-   "savingPct": 30
+   "savingPct": 34
   },
   {
    "kind": "deal",
