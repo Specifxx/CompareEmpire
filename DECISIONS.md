@@ -929,3 +929,20 @@ Owner, 22 Dec: "our new sites we need opus to show some love to as well"; "clean
   region picker lost its flags, which Windows draws as the letters "US".
 - Phones showed one giant card per row because the two-column rule sat above the base rule; it now comes last. The home page is 6,900px tall,
   was 13,000. Rows are 4 or 5 cards wide with no orphan at the end.
+
+## 2026-12-25: DexCompare has a price page for every Pokémon card, each marketplace in its own currency (owner)
+
+Owner: "get some card prices on MTG compare and Dex compare ... like MTG stocks ... TCG player, they show it in USD currency. And card
+market, they show it in Euro currency ... it's just a reference price". This replaces "no card page of our own" (2026-11-30, 2026-12-07).
+
+- **Pages**: `/card-prices`, `/card-prices/<set>`, `/card-prices/<set>/<card>` and `/card-prices/search`, English cards only. URLs are
+  frozen: a set and a card keep the slug they got, and a card TCGplayer drops goes to its set. Menu: Deals > Singles, and the phone menu.
+- **Held from Google** (`CARD_PAGES_IN_GOOGLE` false: noindex, in no sitemap, links to a card nofollow). Thousands of thin card pages are
+  the shape two of our card sites were marked down for. They are for visitors; the owner decides when Google sees them.
+- **Prices**: TCGplayer's market price in US$ (TCGCSV's public daily copy; we have no TCGplayer API key) and Cardmarket's trend price in €
+  from its public price guide file (its support wrote on 2026-09-04 that the files may be used "however you see fit"). Never converted, so
+  no row is called the cheapest. Card Kingdom sells no Pokémon singles list; CardTrader gives market data on request only.
+- **Matching by id only**: TCGdex's open card database (MIT) names both ids, and a pair counts only when it is one to one. Cardmarket does
+  not split 1st Edition from Unlimited, so those cards show TCGplayer alone. A figure over ten times off TCGplayer's is refused.
+- **Daily** at 16:11 UTC (`dexcompare-card-prices.yml`, no deploy marker). A source unread for 72 hours turns the freshness job red, and
+  Cardmarket's column disappears.
