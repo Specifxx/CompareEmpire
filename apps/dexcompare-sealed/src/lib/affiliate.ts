@@ -127,6 +127,7 @@ export const PLACEMENTS = [
   "phone-tcg", // the phone TCGplayer strip (components/InlineAds.tsx PhoneTcgAds, owner 2026-12-08): the rails' sealed picks under 1440px
   "tcgplayer-bf-mode", // the one-day Black Friday bar under the header (lib/bf-mode.ts, owner 2026-11-27)
   "tcgplayer-sale-popup", // TCGplayer's sale card, once a visit while its sale runs (components/TcgSalePopup.tsx, owner 2026-11-27)
+  "store-offer-bar", // a partner store's dated sale in its own market (components/StoreOfferBar.tsx, lib/store-offers.ts, owner 2026-12-25)
   "tcgplayer-offer-bar", // the offer calendar bar's TCGplayer link, after the sale (components/BfModeBar.tsx, lib/offer-calendar.ts, owner 2026-11-28)
   "tcgplayer-gift-popup", // the Christmas gift ideas in the TCGplayer card (components/TcgSalePopup.tsx, owner 2026-12-01)
   "product-tcg-also", // the test kit's r1 (lib/xp.ts, 5-19 Dec 2026): "Also on TCGplayer" under the best-price card

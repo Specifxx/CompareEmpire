@@ -4362,3 +4362,14 @@ the 897 Shopify shops was listed with its reason (32,000 kept, about 970 left ou
 - Fourteen shops gave no product list at all (Zatu, Pokéstadium, Goblin Gaming, Blake's Toise and others). They stay listed: their rows go unknown after 72 hours by
   themselves, and some were read two days ago. Nothing was asked twice of a shop that refused.
 - `tests/discover-collections.test.ts`, `tests/pickup-only.test.ts`, `tests/invite-only.test.ts`. No address, title or text changed. Undo: revert this change.
+
+## 2026-12-25: a partner store's dated sale takes the season bar's place in its own market
+
+Owner: "Cardboard Hero ... 20% off on both stores ... advertise on our site ... we need like a time period on it as well." `lib/store-offers.ts` holds the
+offers (empty until the store's own terms and dates are read), `StoreOfferBar` draws the running one on that market's pages in place of the Boxing Day bar,
+so no second line is stacked. Both ends are checked in the browser, so it leaves on time with no build. Links carry our referral and an Ad label
+(placement `store-offer-bar`). It never changes a price, a rank, an alert or a feed (`tests/store-offers.test.ts`).
+
+Later the same day, the terms from its email and two banners: 25 and 26 December, online at both shops, off at checkout with no code,
+items already on sale excluded. Entered in `lib/store-offers.ts`; it ends by itself at midnight Atlantic time on the 26th. Each shop's own
+banner shows on that shop's page only (`StoreOfferBanner.tsx`), while the offer runs; the bar across the Canadian pages stays one line of text.
