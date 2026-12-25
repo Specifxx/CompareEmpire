@@ -4369,3 +4369,7 @@ Owner: "Cardboard Hero ... 20% off on both stores ... advertise on our site ... 
 offers (empty until the store's own terms and dates are read), `StoreOfferBar` draws the running one on that market's pages in place of the Boxing Day bar,
 so no second line is stacked. Both ends are checked in the browser, so it leaves on time with no build. Links carry our referral and an Ad label
 (placement `store-offer-bar`). It never changes a price, a rank, an alert or a feed (`tests/store-offers.test.ts`).
+
+Later the same day, the terms from its email and two banners: 25 and 26 December, online at both shops, off at checkout with no code,
+items already on sale excluded. Entered in `lib/store-offers.ts`; it ends by itself at midnight Atlantic time on the 26th. Each shop's own
+banner shows on that shop's page only (`StoreOfferBanner.tsx`), while the offer runs; the bar across the Canadian pages stays one line of text.
