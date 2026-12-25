@@ -16,6 +16,7 @@ import { usMsrpCents } from "@/lib/rrp";
 import { dealsInMarket, newlyTracked, productCountsBySets, setsAround } from "@/lib/deals";
 import { SETS } from "@/lib/sets";
 import { chaseFor, readChase, type ChaseCard } from "@/lib/chase-cards";
+import { blackFridayCheck, type BfCheck } from "@/lib/black-friday-check";
 import { readPriceHistory, typicalPrice } from "@/lib/price-history";
 import { cheapestStoreOffer } from "@/lib/preorder-copy";
 import type { GuideSlug } from "./index";
@@ -62,6 +63,8 @@ export interface GuideData {
   /** One product's store rows in this market and its stats in every market (productPage): the single-product guides
    * (delta-reign-elite-trainer-box). Absent everywhere else. */
   product?: GuideProduct | null;
+  /** The Boxing Day guides only: every product here against its Black Friday weekend price. */
+  bf?: BfCheck | null;
   /** The ranked guides only (ranked.ts). Per product slug: the cheapest store that has it, for the boxes the page names a store for. */
   cheapestAt?: Record<string, { store: string; cents: number }>;
   /** Per product slug: its own 30-day typical price here (lib/price-history.ts), where a week of prices exists. */
@@ -288,6 +291,18 @@ async function rankedData(kind: RankedKind, market: Market, today: string): Prom
     if (o) cheapestAt[slug] = { store: o.storeName, cents: o.priceCents };
   });
   return { cards, typical, chase, cheapestAt };
+}
+
+/** How many of each type the Boxing Day guides' table shows, most widely stocked first. */
+const BOXING_ROWS: readonly (readonly [string, number])[] = [["Booster Box", 5], ["Elite Trainer Box", 4], ["Booster Bundle", 3]];
+
+/** The Boxing Day guides (boxing-day-sales.tsx): every product against its Black Friday price, and the cards of the ones the table shows. */
+async function boxingData(market: RegionInfo["market"]): Promise<Pick<GuideData, "bf" | "cards">> {
+  const bf = blackFridayCheck(readPriceHistory(), market);
+  if (!bf) return { bf, cards: [] };
+  const cards = new Map((await cardsFor(market, bf.rows.slice(0, 150).map((x) => x.slug))).map((c) => [c.slug, c]));
+  const inOrder = bf.rows.flatMap((x) => cards.get(x.slug) ?? []).filter((c) => c.lowestPriceCents != null && c.inStockStores > 0);
+  return { bf, cards: BOXING_ROWS.flatMap(([type, n]) => inOrder.filter((c) => c.productType === type).slice(0, n)) };
 }
 
 /** Load what a guide's live blocks show, for one region. */
@@ -575,6 +590,9 @@ export async function loadGuideData(slug: GuideSlug, r: RegionInfo, now: Date = 
       const open = sortCards(list.filter(cardOpen));
       return done({ sets: [code, prev], bySet: { [code]: open, [prev]: cal.get(prev) ?? [] }, openCount: { [code]: open.length } });
     }
+    case "pokemon-boxing-day-sales-2026":
+    case "pokemon-after-christmas-sales-2026":
+      return done(await boxingData(r.market));
     case "pokemon-black-friday-2026": {
       // The resealed guide's read for up to three of the four newest released sets with headline product in stock here (≤ 36 rows read).
       const codes = newestReleased(today, 4).map((s) => s.code);
