@@ -25,7 +25,7 @@ export function CardTiles({ cards, setNames, eager = 0 }: { cards: readonly Card
       {cards.map((c, i) => (
         <li key={c.id}>
           <Link href={cardPath(c.set, c.s)} prefetch={false} rel="nofollow" className="card flex h-full flex-col p-3 hover:border-brand">
-            <img src={cardImage(c.id)} alt="" width={200} height={279} loading={i < eager ? "eager" : "lazy"} decoding="async" className="aspect-[5/7] w-full rounded-lg bg-raised object-contain" />
+            <img src={cardImage(c.id)} alt={c.n} width={200} height={279} loading={i < eager ? "eager" : "lazy"} decoding="async" className="aspect-[5/7] w-full rounded-lg bg-raised object-contain" />
             <span className="mt-3 line-clamp-2 font-semibold leading-snug">{c.n}</span>
             <span className="mt-0.5 truncate text-xs text-muted">{[setNames?.get(c.set), c.no && `#${c.no}`].filter(Boolean).join(" · ")}</span>
             <span className="tabular mt-auto pt-2 font-semibold">{c.v ? money(c.v, "USD") : <span className="text-sm font-normal text-muted">No recent sales</span>}</span>

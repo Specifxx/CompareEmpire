@@ -42,7 +42,7 @@ jobs:
         working-directory: apps/dexcompare-sealed
         env:
           TCGDEX_DIR: ${{ runner.temp }}/tcgdex
-        run: npx tsx scripts/card-prices-import.ts
+        run: npx tsx scripts/card-prices-import.ts # TCGCSV politely, then one Cardmarket file
       - name: Commit to the branch it ran on
         env:
           BRANCH: ${{ github.ref_name }}

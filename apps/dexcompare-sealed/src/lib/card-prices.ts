@@ -258,16 +258,20 @@ export function mainFinish(p: Prices): string | null {
   return f.length === 1 && /^(?:Normal|Holofoil)$/.test(f[0]) ? f[0] : null;
 }
 
-/** Against TCGplayer's price for the same printing, a figure over ten times off is another product (cheap cards excepted). */
+/** Against TCGplayer's price for the same printing, a figure over ten times off (five times, from US$20) is another product; cheap cards excepted. */
 export function plausible(cents: number, marketCents: number | null | undefined): boolean {
   if (!(cents > 0)) return false;
   if (!marketCents || Math.max(cents, marketCents) < 200) return true;
-  return cents >= marketCents / 10 && cents <= marketCents * 10;
+  const times = marketCents >= 2000 ? 5 : 10;
+  return cents >= marketCents / times && cents <= marketCents * times;
 }
 
+/** Event stamps (staff, winner, World Championships): Cardmarket often files them with the plain card, so its price is not theirs. */
+export const eventStamp = (name: string): boolean => /\b(?:staff|winner|champions?|championships?|finalist|judge|prize|1st place|2nd place|3rd place|top \d+)\b/i.test(name);
+
 /** A card's Cardmarket trend prices, only for printings TCGplayer prices too, or undefined when none is sound. */
-export function cmRef(p: Prices, row: CmGuideRow | undefined): CmRef | undefined {
-  if (!row) return undefined;
+export function cmRef(name: string, p: Prices, row: CmGuideRow | undefined): CmRef | undefined {
+  if (!row || eventStamp(name)) return undefined;
   const c = (v: number | null | undefined, market: number | undefined) => {
     const cents = typeof v === "number" ? Math.round(v * 100) : 0;
     return market && plausible(cents, market) ? cents : null;

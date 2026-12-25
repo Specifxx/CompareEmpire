@@ -20,10 +20,13 @@ test("Cardmarket's price goes to the printing it is for, or nowhere", () => {
   assert.equal(mainFinish({ "1st Edition": 900, Unlimited: 100 }), null, "Cardmarket does not split the editions");
   assert.equal(mainFinish({ Normal: 10, Holofoil: 90 }), null);
   const g = { idProduct: 7, trend: 3.5, "trend-holo": 9 };
-  assert.deepEqual(cmRef({ Holofoil: 400, "Reverse Holofoil": 800 }, g), [350, 900, 7]);
-  assert.deepEqual(cmRef({ Holofoil: 400 }, g), [350, null, 7], "no reverse holo on TCGplayer, no reverse price");
-  assert.equal(cmRef({ Holofoil: 90000 }, g), undefined, "over ten times off is another product");
-  assert.equal(cmRef({ Holofoil: 400 }, undefined), undefined);
+  assert.deepEqual(cmRef("Pikachu", { Holofoil: 400, "Reverse Holofoil": 800 }, g), [350, 900, 7]);
+  assert.deepEqual(cmRef("Pikachu", { Holofoil: 400 }, g), [350, null, 7], "no reverse holo on TCGplayer, no reverse price");
+  assert.equal(cmRef("Pikachu", { Holofoil: 90000 }, g), undefined, "over ten times off is another product");
+  assert.equal(cmRef("Pikachu", { Holofoil: 400 }, undefined), undefined);
+  assert.equal(cmRef("Pikachu", { Holofoil: 2100 }, g), undefined, "from US$20, over five times off");
+  assert.equal(cmRef("Meganium [Staff]", { Holofoil: 400 }, g), undefined, "Cardmarket files a staff stamp with the plain card");
+  assert.equal(cmRef("Paradise Resort (World Championships 2026)", { Holofoil: 400 }, g), undefined);
   assert.equal(cmFresh("2026-12-20T00:00:00Z", Date.parse("2026-12-25T00:00:00Z")), false);
 });
 

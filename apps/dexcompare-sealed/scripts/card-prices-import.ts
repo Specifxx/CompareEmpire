@@ -91,7 +91,7 @@ async function main(): Promise<void> {
     }
     const old = new Map(prev.map((c) => [c.id, c.cm]));
     cards = cards.map(({ cm: _cm, ...c }) => {
-      const ref = cm ? cmRef(c.p, cm.guide.get(cm.ids.get(c.id) ?? -1)) : old.get(c.id);
+      const ref = cm ? cmRef(c.n, c.p, cm.guide.get(cm.ids.get(c.id) ?? -1)) : old.get(c.id);
       return ref ? { ...c, cm: ref } : c;
     });
     if (cards.length) all.push({ set: { slug, name: g.name, abbr: g.abbreviation || null, groupId: g.groupId, released: released.get(g.groupId) ?? null, cards: cards.length }, cards });

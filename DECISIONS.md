@@ -943,6 +943,7 @@ market, they show it in Euro currency ... it's just a reference price". This rep
   from its public price guide file (its support wrote on 2026-09-04 that the files may be used "however you see fit"). Never converted, so
   no row is called the cheapest. Card Kingdom sells no Pokémon singles list; CardTrader gives market data on request only.
 - **Matching by id only**: TCGdex's open card database (MIT) names both ids, and a pair counts only when it is one to one. Cardmarket does
-  not split 1st Edition from Unlimited, so those cards show TCGplayer alone. A figure over ten times off TCGplayer's is refused.
+  not split 1st Edition from Unlimited, so those cards show TCGplayer alone. A figure over ten times off TCGplayer's (five
+  from US$20) is refused, and so is any staff, winner or championship stamp: Cardmarket files those with the plain card.
 - **Daily** at 16:11 UTC (`dexcompare-card-prices.yml`, no deploy marker). A source unread for 72 hours turns the freshness job red, and
   Cardmarket's column disappears.
