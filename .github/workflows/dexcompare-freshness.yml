@@ -144,4 +144,14 @@ jobs:
             echo "::error::DexCompare's chase cards file is ${chase_h} hours old or missing (over 72): check dexcompare-chase-cards.yml."
             bad=1
           fi
+          # Card prices (2026-12-25): data/card-prices/sets.json, TCGplayer's read and Cardmarket's (hidden past 72 hours) each.
+          for source in generatedAt cardmarketAt; do
+            at=$(SOURCE=$source node -e 'try{console.log(JSON.parse(require("fs").readFileSync("apps/dexcompare-sealed/data/card-prices/sets.json","utf8"))[process.env.SOURCE]||"")}catch(e){console.log("")}')
+            card_h=$([ -n "$at" ] && echo $(( (now - $(date -u -d "$at" +%s)) / 3600 )) || echo 999)
+            echo "Card prices ($source) ${card_h}h old." >> "$GITHUB_STEP_SUMMARY"
+            if [ "$card_h" -ge 72 ]; then
+              echo "::error::DexCompare's card prices ($source) are ${card_h} hours old or missing (over 72): check dexcompare-card-prices.yml."
+              bad=1
+            fi
+          done
           exit $bad

@@ -40,7 +40,7 @@ const securityHeaders = [
 // cache tag (src/lib/public-data/live.ts, 2026-12-03). Safe because no page reads a cookie, a header or
 // the session: one copy is right for every visitor (tests/cache-ttl.test.ts walks them).
 const CDN_CACHE = "public, s-maxage=86400, stale-while-revalidate=86400";
-const CDN_PAGES = ["/", "/:region(au|us|uk|ca|nz|eu|sg)", "/:region(au|us|uk|ca|nz|eu|sg)/:path*", "/guides/:slug", "/forum", "/forum/:path*", "/widgets", "/widgets/:path*", "/push-feed.json"];
+const CDN_PAGES = ["/", "/:region(au|us|uk|ca|nz|eu|sg)", "/:region(au|us|uk|ca|nz|eu|sg)/:path*", "/guides/:slug", "/card-prices", "/card-prices/:path*", "/forum", "/forum/:path*", "/widgets", "/widgets/:path*", "/push-feed.json"];
 
 const nextConfig = {
   reactStrictMode: true,
@@ -55,6 +55,8 @@ const nextConfig = {
         "./data/amazon-live/*.json",
         // The set page's chase cards table (lib/chase-cards.ts, 28 KB).
         "./data/cards/chase.json",
+        // The card price pages (lib/card-prices-data.ts), ~8 MB.
+        "./data/card-prices/**/*.json",
       ],
       // What the link pictures open while they are drawn. The build does not find a file that shared code opens, and a picture without
       // its typeface answers with an error (DECISIONS.md, 2026-12-23; tests/picture-files.test.ts).

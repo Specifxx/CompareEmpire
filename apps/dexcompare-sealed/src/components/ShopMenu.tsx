@@ -124,7 +124,7 @@ export function dealsMenuColumns(region: Region, today: string = new Date().toIS
   return [
     { title: "Deals", href: sectionHref(region, "deals"), links: [...sale, s("deals", "Today's deals"), s("perPack", "Cheapest per pack"), s("backInStock", "Back in stock"), s("priceMoves", "Price moves")] },
     // Single cards (owner, 2026-12-19: singles back): the newest sets' chase cards (lib/nav.ts has the phone menu's link).
-    { title: "Singles", href: `/${region}/chase-cards`, links: [{ href: `/${region}/chase-cards`, label: "Chase cards worth pulling" }] },
+    { title: "Singles", href: `/${region}/chase-cards`, links: [{ href: "/card-prices", label: "Every card's price" }, { href: `/${region}/chase-cards`, label: "Chase cards worth pulling" }] },
   ];
 }
 
