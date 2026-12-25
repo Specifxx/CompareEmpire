@@ -4480,3 +4480,10 @@ Unchanged: every URL, title, h1, h2 and JSON-LD, the ads and their places, the f
 
 The Japanese page draws tiles for its 12 newest sets and lists the older sets as rows, each product still linked: 874 KB of HTML became 487 KB.
 The older-sets page keeps photos for its first 8 sets and lists the rest as rows, every product still linked: 665 KB of HTML became 436 KB.
+
+## 2026-12-25: US visitors read "After-Christmas deals", not "Boxing Day"
+
+Owner: "I'm really focused on the US." Americans do not shop "Boxing Day"; the days after Christmas are after-Christmas sales. The deals
+band and the offer bar keep their dates, deals, links and placements, and only the name changes for the US (`pushForMarket` by the
+market on the page, `usTimeZone` in the offer bar, which knows no market). Canada and every other market keep Boxing Day and Boxing
+Week. The page stays `/boxing-day`. `tests/boxing-push.test.ts`.
