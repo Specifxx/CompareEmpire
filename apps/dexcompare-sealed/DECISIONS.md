@@ -4461,12 +4461,46 @@ copy. Ranked guides, and `cheapest-pokemon-booster-box`, whose answer is the cou
 Not changed: product, set and type pages in each country (they list that country's shops and earn there), every URL, and the titles.
 Read: sitemap status and pages indexed after a week, guide clicks per copy in mid January. `tests/sitemap.test.ts`.
 
+## The sign-in page: a pale, drawn panel and a Google button that is there from the start (2026-12-25)
+
+Owner: "I hate the block on the left where it's just one solid color … it should be a lighter color … even in like dark mode". The panel beside the sign-in form is pale in both themes, with drawings (`JoinArt.tsx`: sealed boxes, cards, an alert envelope) on layered washes of colour; its palette is the `--join-*` list in the `join:start … join:end` block at the end of globals.css. Never one flat colour, never red. On a phone the form comes first and the panel after it.
+
+Owner: "continue with Google always takes a couple milliseconds longer to load … it needs to be the same size". Google's script draws its button inside an iframe, late and at most 400px wide. So our own "Continue with Google" link, the same size as Discord's, is in the page from the start and works by itself (the redirect sign-in); once Google's in-page button has loaded it is laid over the link at the same size (`GoogleLayer.tsx`), and nothing moves. `tests/signin-page.test.ts`.
+
+## The product lists: the photo is the tile (2026-12-25)
+
+Owner: "the other pages can be designed so it's much nicer … probably a better one for SEO as well … we got to redesign all the other pages". On
+the browse, type, deals, set and sets-index pages: a product is its photo on a lit plate, with no box around the plate, and the plate's floor takes
+the colour of the product's shape (`shapeOf`, `components/list/TypeArt.tsx`). Product types are pills with a small drawing of the shape (ours, never
+a maker's box). One slim bar holds the search and the filters. `WallView` switches between pictures and a price list (CSS from `html[data-wall]`,
+remembered in the browser). "View deals" stays on every tile: it won its A/B test. The sets index is a wall of tiles with a photo per set (`setPhotos`, from
+the committed files, no query). All of the styling is one block in `globals.css`, `wall:start … wall:end`.
+
+Unchanged: every URL, title, h1, h2 and JSON-LD, the ads and their places, the filters and what they do.
+
+The Japanese page draws tiles for its 12 newest sets and lists the older sets as rows, each product still linked: 874 KB of HTML became 487 KB.
+The older-sets page keeps photos for its first 8 sets and lists the rest as rows, every product still linked: 665 KB of HTML became 436 KB.
+
 ## 2026-12-25: US visitors read "After-Christmas deals", not "Boxing Day"
 
 Owner: "I'm really focused on the US." Americans do not shop "Boxing Day"; the days after Christmas are after-Christmas sales. The deals
 band and the offer bar keep their dates, deals, links and placements, and only the name changes for the US (`pushForMarket` by the
 market on the page, `usTimeZone` in the offer bar, which knows no market). Canada and every other market keep Boxing Day and Boxing
 Week. The page stays `/boxing-day`. `tests/boxing-push.test.ts`.
+
+## 2026-12-25: /premium is a member's dashboard (owner)
+
+Owner: "for users who are already premium ... Can we design the premium dashboard a bit better? And like when they click premium, they
+immediately enter the dashboard, and then within the dashboard, they have the option to like change the plan as well."
+
+- **A member's /premium is their home** (`components/plans/MemberHome.tsx`, the same file on every site): their plan and its next date, four
+  counts and a board from today's Gold file, their own watches, and every tool their plan opens. A visitor and a free member still see the plans.
+- **Premium goes straight there.** In the header the word is a link for a member (hovering still opens the list of tools); the phone menu
+  opens with "Premium dashboard".
+- **"Change plan" opens the plans in place.** Up to Gold, over to yearly, down from Gold to Silver, and keeping a plan that is set to end all
+  happen on the subscription the member already has, behind a second press that says what happens to the money. Never a second checkout.
+  RiftCompare's `/api/sister-premium/plan` does the step and says which steps are open; a step it does not offer is not shown.
+- A Silver member sees the free top rows of the Gold tools, labelled so. Only shops' own prices and shop counts, as in the tools.
 
 ## 2026-12-25: One set's stores no longer load every store price
 

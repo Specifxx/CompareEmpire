@@ -7,6 +7,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { EbayStrip } from "@/components/EbayStrip";
 import { Icon } from "@/components/Icon";
 import { OutboundLink } from "@/components/OutboundLink";
+import { PageFan } from "@/components/home/PageFan";
+import { ProductRows } from "@/components/list/ProductRows";
 import { ProductGrid } from "@/components/ProductGrid";
 import { Empty, Section } from "@/components/Section";
 import { AFFILIATE_NOTE_SHORT, REL_SPONSORED, TCGPLAYER_RETAILER, tcgplayerSearchUrl } from "@/lib/affiliate";
@@ -26,6 +28,8 @@ import { displayCode, JA_SETS, jaSetCode, type JapaneseSet } from "@/lib/sets-ja
 export const dynamic = "force-dynamic";
 
 const getData = cache((market: Market) => japaneseProducts(market));
+/** How many of the newest sets show their products as tiles. */
+const TILE_SETS = 12;
 const JAPANESE_BOX = JAPANESE_TYPES[0].label;
 
 /** The market's Japanese products by set, in JA_SETS order (newest first), each set's in-stock products first. */
@@ -81,6 +85,8 @@ export default async function JapanesePage({ params }: { params: { region: strin
   return (
     <div className="page py-8">
       <Breadcrumbs items={[{ href: `/${r.region}`, label: r.name }, { label: "Japanese" }]} />
+      <div className="page-fan-host list-head">
+        <PageFan srcs={open.filter((p) => p.productType === JAPANESE_BOX).map((p) => p.imageUrl)} />
       <h1 className="ph-h1">Japanese Pokémon booster boxes in {r.inName}</h1>
       <p className="ph-lede" data-answer="">
         <AnswerLead parts={line} />
@@ -98,6 +104,8 @@ export default async function JapanesePage({ params }: { params: { region: strin
           </>
         )}
       </p>
+
+      </div>
 
       <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
         {JAPANESE_TYPES.map((t) => (
@@ -166,7 +174,8 @@ export default async function JapanesePage({ params }: { params: { region: strin
                   {plural(ps.length, "product")} · {inStock} in stock
                 </p>
               </div>
-              <ProductGrid products={ps} region={r.region} eager={i === 0 ? 4 : 0} strip={i === 0 ? strip : undefined} />
+              {/* The newest sets as tiles, the rest as rows: with a tile each this page was 37,000px long and 874 KB (2026-12-25). */}
+              {i < TILE_SETS ? <ProductGrid products={ps} region={r.region} eager={i === 0 ? 4 : 0} strip={i === 0 ? strip : undefined} /> : <ProductRows products={ps} region={r.region} />}
             </section>
           );
         })

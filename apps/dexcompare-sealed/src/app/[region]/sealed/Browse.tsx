@@ -4,6 +4,7 @@ import { Ago } from "@/components/Ago";
 import { AnswerParts } from "@/components/AnswerLine";
 import { BrowseGrid } from "@/components/BrowseGrid";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageFan } from "@/components/home/PageFan";
 import { InlineAds } from "@/components/InlineAds";
 import { EbayStrip } from "@/components/EbayStrip";
 import { WeeklyDropsBox } from "@/components/WeeklyDropsBox";
@@ -64,6 +65,8 @@ export async function BrowsePage({ r, page }: { r: RegionInfo; page: number }) {
   return (
     <div className="page py-8">
       <Breadcrumbs items={[{ href: `/${r.region}`, label: r.name }, page > 1 ? { href: base, label: "All sealed" } : { label: "All sealed" }, ...(page > 1 ? [{ label: `Page ${page}` }] : [])]} />
+      <div className={page === 1 ? "page-fan-host list-head" : undefined}>
+        {page === 1 && <PageFan srcs={cards.map((c) => c.imageUrl)} />}
       <h1 className="ph-h1 browse-h1">Compare Pokémon sealed prices in {r.inName}</h1>
       {/* Page 1 opens with today's price of the box most shoppers here want (lib/home-line.ts, 2026-12-22). */}
       <p className="ph-lede browse-intro" data-answer={line.length > 0 ? "" : undefined}>
@@ -85,6 +88,7 @@ export async function BrowsePage({ r, page }: { r: RegionInfo; page: number }) {
           </span>
         </p>
       )}
+      </div>
       {/* Page 1, phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10), the layout's sealed picks. */}
       {page === 1 && <InlineAds region={r.region} tiles={[]} className="mt-4" at="top" />}
       <h2 className="sr-only">Products</h2>
