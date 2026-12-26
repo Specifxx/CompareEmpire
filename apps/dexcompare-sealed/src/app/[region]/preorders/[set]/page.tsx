@@ -12,6 +12,10 @@ import { AnswerLine } from "@/components/AnswerLine";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RevealedCards } from "@/components/RevealedCards";
 import { LaunchAlert } from "@/components/LaunchAlert";
+import { PriceHistoryTwoLine } from "@/components/PriceHistoryTwoLine";
+import { preorderMove, preorderMoveLine } from "@/lib/preorder-price";
+import { dailySeries, KEEP_DAYS, readPriceHistory } from "@/lib/price-history";
+import { readTcgHistory, TCG_SERIES } from "@/lib/tcg-market";
 import { priceListParts, SetPriceList } from "@/components/SetPriceList";
 import { inLaunchWindow, launchAlertMet, launchSignupOpen } from "@/lib/launch";
 import { revealsFor } from "@/lib/chase-cards";
@@ -140,6 +144,14 @@ export default async function PreorderPage({ params }: Params) {
   // alert): the set's booster box, else ETB, else bundle among the products stores list here (lib/set-alert.ts, as the set page).
   const watch = pre ? setAlertPick(listed.map((g) => g.product)) : null;
   const watchId = watch ? await productIdBySlug(watch.slug).catch(() => null) : null;
+  // How the booster box has moved since our first reading (US only, lib/preorder-price.ts): one line up here, the chart under the prices.
+  const box = us && watch?.productType === "Booster Box" ? watch : null;
+  const tcgHistory = box ? readTcgHistory() : null;
+  const storeHistory = box ? readPriceHistory() : null;
+  const tcgDays = box && tcgHistory ? dailySeries(tcgHistory, TCG_SERIES, box.slug, KEEP_DAYS) : [];
+  const storeDays = box && storeHistory ? dailySeries(storeHistory, r.market, box.slug, KEEP_DAYS) : [];
+  const move = preorderMove(tcgDays);
+  const boxMsrp = launchMsrp("Booster Box");
   // The FAQ's live answers and the summary strip: the cheapest open STORE pre-order of each type and who has it, from the price lists
   // this page renders (no extra read). TCGplayer is a marketplace row, never the "cheapest store".
   const FAQS = preorderFaqs(set, guide, r, cheapestStoreByType(listed, now), pre);
@@ -245,6 +257,15 @@ export default async function PreorderPage({ params }: Params) {
         </p>
       )}
 
+      {box && move && (
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">
+          {preorderMoveLine(box.name, move)}{" "}
+          <a href="#price-history" className="whitespace-nowrap font-semibold text-brand hover:underline">
+            See the chart
+          </a>
+        </p>
+      )}
+
       {pre && <SummaryStrip r={r} s={summary} reach={reachText} />}
 
       {board.length > 0 ? (
@@ -293,6 +314,18 @@ export default async function PreorderPage({ params }: Params) {
             </Section>
           )}
         </>
+      )}
+
+      {box && move && (
+        <section id="price-history" aria-labelledby="price-history-h" className="mt-10 max-w-4xl scroll-mt-24">
+          <h2 id="price-history-h" className="sec-h2">
+            {set.name} booster box price, day by day
+          </h2>
+          {boxMsrp && <p className="mt-2 text-sm text-muted">US MSRP: {boxMsrp.text}. Both lines are pre-order prices.</p>}
+          <div className="mt-3">
+            <PriceHistoryTwoLine values={storeDays} market={r.market} tcg={tcgDays} />
+          </div>
+        </section>
       )}
 
       {watch && watchId && (
