@@ -2,7 +2,7 @@
 // rrp.ts (usMsrpCents) and sets from sets.ts. Nothing is typed in by hand here, so a correction to one of those files corrects
 // every guide. Pure: no database, no React.
 import { packsFor, perPackCents } from "../../lib/packs";
-import { usMsrpCents, RRP_AS_OF } from "../../lib/rrp";
+import { RRP_AS_OF, seriesMsrpCents, usMsrpCents } from "../../lib/rrp";
 import { TYPE_BY_KEY, type TypeKey } from "../../lib/sealed-title";
 import { SERIES_ORDER, SETS, type PokemonSet } from "../../lib/sets";
 
@@ -145,7 +145,7 @@ export function msrpRows(series: string): MsrpRow[] {
   const order: TypeKey[] = ["booster-pack", "sleeved-booster", "booster-box", "booster-bundle", "etb", "pc-etb", "build-battle"];
   const out: MsrpRow[] = [];
   for (const type of order) {
-    const cents = usMsrpCents(type, s.code);
+    const cents = seriesMsrpCents(type, series);
     if (cents == null) continue;
     const packs = packsFor(type, s.code);
     out.push({ type, label: TYPE_BY_KEY.get(type)?.label ?? type, cents, packs, perPack: perPackCents(cents, packs) });

@@ -4577,3 +4577,19 @@ Owner, 26 Dec: posts must link to "a Boxing Day like landing page … very nice,
   and kept its price: "from $54.99 at 19 US stores". When TCGplayer is the cheapest that step is skipped ("US from $54.99").
 
 Same day (owner: "make each thumbnail a different graphic rather than a standard one"): this site's link picture is its own drawing (`public/bd26/link.jpg`), under a new file name so no app keeps the first one. Never reuse another site's.
+
+## 2026-12-26: Ready for the next launches
+
+Owner: "be ready for big card launches for dexcompare - lets start now". Checked against every product due from 15 January to 6 March.
+
+- **A product can have its own release day** (`lib/product-releases.ts`). Pre-order was read from the set alone, so the Pokémon Day 2027
+  Collection said "In stock at 7 of 12 stores" a month before anyone had it. `isPreorderProduct` is now the one rule for any label with a
+  product in hand; `isPreorderSet` stays for pages about a set. A date needs a named source. `tests/product-releases.test.ts`.
+- **The release calendar lists those products too**, with the cheapest open price and, in the US, the list price beside it.
+- **`/alert-feed.json` follows the live prices.** It was a file built once a day, so a launch-morning restock reached inboxes a day late.
+  It is now rendered from the live snapshot, held by the CDN and purged by every import. Its `generatedAt` is the prices' own time.
+- **Launch days run extra prices-only imports** (`dexcompare-launch-day.yml`): the day of a set and the next, and a product's own day.
+  No build, no eBay call, nothing on other days.
+- **Flowing Fists' Build & Battle Box lists at $21.99** (its distributor), not the series' $29.99: four shops at $29.99 were passing as
+  "at MSRP". The guide's series table still shows the tier. Wonderful Waters is dated 6 March (distributor and shops), not 29 January.
+- How it all runs: `docs/LAUNCH-RUNBOOK.md`.

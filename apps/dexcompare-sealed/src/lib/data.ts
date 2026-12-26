@@ -10,6 +10,7 @@ import { rankOffers } from "./sealed-offers";
 import { cheaperDeliveryFirst } from "./shipping";
 import { isMarketplace, STORE_BY_KEY, storeHost, TCGPLAYER } from "./stores";
 import { cardOpen } from "./compact";
+import { PRODUCT_RELEASES, productRelease } from "./product-releases";
 import type { Market } from "./regions";
 import { publicRowsBy } from "./public-data/store";
 import { routeRaw } from "./public-data/route";
@@ -66,7 +67,7 @@ export function toCard(r: CardRow): ProductCardData {
     listedStores: r.listedStores,
     marketplaceOpen: r.marketplaceOpen,
     medianOpenCents: r.medianOpenCents,
-    releaseDate: r.product.setCode ? SET_BY_CODE.get(r.product.setCode)?.releaseDate ?? jaSetOf(r.product.setCode)?.releaseDate ?? null : null,
+    releaseDate: productRelease(r.product.slug)?.releaseDate ?? (r.product.setCode ? SET_BY_CODE.get(r.product.setCode)?.releaseDate ?? jaSetOf(r.product.setCode)?.releaseDate ?? null : null),
   };
 }
 
@@ -176,6 +177,8 @@ export async function wantedOfType(market: Market, type: string, today = new Dat
  */
 export async function homeRails(market: Market, today = new Date().toISOString().slice(0, 10)) {
   const upcoming = upcomingCodes(today);
+  // Products outside a set with a release day of their own (lib/product-releases.ts) are open pre-orders too.
+  const upcomingSlugs = PRODUCT_RELEASES.filter((r) => r.releaseDate > today).flatMap((r) => r.slugs);
   const recentCodes = SETS.slice(0, 12).map((s) => s.code);
   const inStockOfType = (type: string) => wantedOfType(market, type, today);
   const [boxes, etbs, loosePacks, sleevedPacks, bundles, upcs, preorders, latest] = await Promise.all([
@@ -186,8 +189,8 @@ export async function homeRails(market: Market, today = new Date().toISOString()
     // Booster Bundles and Ultra-Premium Collections (merch, 2026-11-24): only for the "Most popular" pool, never a tab of their own.
     inStockOfType("Booster Bundle"),
     inStockOfType("Ultra-Premium Collection"),
-    upcoming.length
-      ? prisma.productStat.findMany({ where: { market, ...OPEN, product: { setCode: { in: upcoming } } }, take: 60, select: cardSelect })
+    upcoming.length || upcomingSlugs.length
+      ? prisma.productStat.findMany({ where: { market, ...OPEN, product: { OR: [{ setCode: { in: upcoming } }, { slug: { in: upcomingSlugs } }] } }, take: 60, select: cardSelect })
       : Promise.resolve([]),
     prisma.productStat.findMany({
       where: { market, product: { setCode: { in: recentCodes }, productType: { in: HEADLINE_TYPES } } },
@@ -525,6 +528,13 @@ export async function calendarProducts(market: Market, setCodes: string[]): Prom
     if (!list.some((x) => x.productType === p.productType)) list.push(p); // cheapest per type: sortCards put it first
   }
   return out;
+}
+
+/** These products as this market lists them, by slug: the release calendar's products outside a set (lib/product-releases.ts). */
+export async function cardsBySlug(market: Market, slugs: string[]): Promise<Map<string, ProductCardData>> {
+  if (!slugs.length) return new Map();
+  const rows = await prisma.productStat.findMany({ where: { market, product: { slug: { in: slugs } } }, take: slugs.length, select: cardSelect });
+  return new Map(rows.map(toCard).map((p) => [p.slug, p]));
 }
 
 /**

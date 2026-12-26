@@ -139,6 +139,62 @@ export const PREORDER_GUIDES: PreorderGuide[] = [
     ],
     checked: "2026-10-16",
   },
+  {
+    // The date: pokemon.com, "Mega Evolution—Flowing Fists expansion arrives February 6, 2027" (its text could not be read, so only the
+    // headline's date is taken from it). Contents and card count: the distributor PHD Games, 2026-11-19. The set's make-up and the
+    // Pokémon Center box: PokéGuardian. The prerelease and Pokémon TCG Live days: Bulbagarden and TCGinvest, both quoting the announcement.
+    // The Build & Battle Box reaches shops on 20 February (PHD Games; lib/product-releases.ts).
+    setCode: "me7",
+    fullName: "Mega Evolution—Flowing Fists",
+    prereleaseFrom: "2027-01-23",
+    liveDate: "2027-02-04",
+    cardCount: "over 110 cards",
+    headliners: ["Mega Lucario Z ex", "Mega Garchomp Z ex", "Mega Absol Z ex", "Mega Glimmora ex"],
+    makeup: [
+      "5 Mega Evolution Pokémon ex, among them Mega Lucario Z ex, Mega Garchomp Z ex, Mega Absol Z ex and Mega Glimmora ex",
+      "4 other Pokémon ex",
+      "11 illustration rare Pokémon",
+      "17 ultra rare Pokémon, Trainer cards and Special Energy cards",
+      "6 special illustration rare Pokémon and Supporter cards",
+    ],
+    makeupSource: "The Pokémon Company’s set description, as PokéGuardian reported it on 19 November 2026",
+    newFeature: {
+      name: "Z Mega Evolutions",
+      text: "The first Z Mega Evolution Pokémon ex in the Pokémon TCG, led by Mega Lucario Z ex",
+      source: "PHD Games, 19 November 2026",
+    },
+    prerelease: null,
+    notes: [
+      {
+        text: "The Build & Battle Box reaches shops on 20 February 2027, two weeks after the rest of the set",
+        source: "PHD Games, 19 November 2026",
+      },
+    ],
+    products: [
+      { type: "booster-box", contents: "36 Flowing Fists booster packs (the booster display)" },
+      {
+        type: "etb",
+        contents:
+          "9 booster packs, a full-art foil Riolu promo, 65 card sleeves, 40 Energy cards, a player's guide, 6 damage-counter dice, a coin-flip die, a plastic coin, a collector's box with 6 dividers and a Pokémon TCG Live code card",
+      },
+      { type: "pc-etb", contents: "The Pokémon Center edition: 2 more booster packs and a second Riolu promo with the Pokémon Center logo" },
+      { type: "booster-bundle", contents: "6 booster packs" },
+      { type: "build-battle", contents: "4 Flowing Fists booster packs and a 40-card ready-to-play deck with one of four foil promo cards" },
+      { type: "blister", contents: "1-pack and 3-pack blisters, plus checklane blisters" },
+      { type: "sleeved-booster", contents: "One booster pack in a sleeve" },
+      { type: "booster-pack", contents: "One booster pack" },
+    ],
+    sources: [
+      {
+        label: "pokemon.com: the Mega Evolution—Flowing Fists expansion arrives February 6, 2027",
+        url: "https://www.pokemon.com/us/news/the-pokemon-tcg-mega-evolution-flowing-fists-expansion-arrives-february-6-2027",
+      },
+      { label: "PHD Games: Pokémon TCG: Mega Evolution—Flowing Fists (19 November 2026)", url: "https://www.phdgames.com/2026/11/19/pokemon-tcg-mega-evolution-flowing-fists/" },
+      { label: "PokéGuardian: Mega Evolution—Flowing Fists revealed (19 November 2026)", url: "https://www.pokeguardian.com/3456480_pokemon-tcg-mega-evolution-flowing-fists-revealed" },
+      { label: "TCGinvest: 2027 release calendar (prerelease and Pokémon TCG Live days)", url: "https://tcginvest.io/blog/pokemon-tcg-release-calendar-2027" },
+    ],
+    checked: "2026-12-26",
+  },
 ];
 
 const BY_CODE = new Map(PREORDER_GUIDES.map((g) => [g.setCode, g]));

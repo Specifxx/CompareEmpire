@@ -1,6 +1,7 @@
 // Pure (no database import): used by the browse page on the server and by
 // BrowseGrid in the browser.
 import type { ProductCardData } from "./data";
+import { productRelease } from "./product-releases";
 import { SET_BY_CODE } from "./sets";
 
 /**
@@ -53,6 +54,6 @@ export function expandCard(c: CompactCard): ProductCardData {
     listedStores,
     marketplaceOpen: marketplace === 1,
     medianOpenCents: medianOpenCents ?? null,
-    releaseDate: setCode ? SET_BY_CODE.get(setCode)?.releaseDate ?? null : null,
+    releaseDate: productRelease(slug)?.releaseDate ?? (setCode ? SET_BY_CODE.get(setCode)?.releaseDate ?? null : null),
   };
 }

@@ -10,7 +10,7 @@ import { packsForLabel } from "@/lib/packs";
 import { dailySeries, isoOfDay, readPriceHistory } from "@/lib/price-history";
 import { rankDrops, realDrop, DROPS_WINDOW_DAYS, type PricedDay, type RealDrop } from "@/lib/real-drops";
 import type { RegionInfo } from "@/lib/regions";
-import { isPreorderSet } from "@/lib/release";
+import { isPreorderProduct } from "@/lib/product-releases";
 import type { SaleDealRow } from "@/lib/sale-deals";
 import { headlineOffer } from "@/lib/sealed-offers";
 import { JAPANESE_TYPE_LABELS } from "@/lib/sealed-title";
@@ -69,7 +69,7 @@ export async function saleDealRows(r: RegionInfo, today: string): Promise<SaleDe
       productType: page.productType,
       imageUrl: page.imageUrl,
       japanese: JAPANESE_TYPE_LABELS.includes(page.productType),
-      preorder: isPreorderSet(page.setCode),
+      preorder: isPreorderProduct(page),
       priceCents: price,
       storeName: offer.storeName,
       buyHref: link.href,

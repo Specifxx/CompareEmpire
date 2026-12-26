@@ -39,12 +39,21 @@ const TIERS: Record<string, Partial<Record<TypeKey, number>>> = {
   },
 };
 
+/**
+ * A set whose own announcement prints another list price than its series' tier. Flowing Fists' Build & Battle Box: $219.90 a display of
+ * ten (PHD Games, 19 November 2026), so $21.99 each, not the tier's $29.99.
+ */
+const SET_MSRP: Record<string, Partial<Record<TypeKey, number>>> = { me7: { "build-battle": 2199 } };
+
+/** The series' own list price, whatever one set's announcement says (the MSRP guide's table). */
+export const seriesMsrpCents = (type: TypeKey, series: string): number | null => TIERS[series]?.[type] ?? null;
+
 /** US MSRP in cents for a set product, or null when TPCi publishes none we trust. */
 export function usMsrpCents(type: TypeKey, setCode: string | null): number | null {
   const set = setCode ? SET_BY_CODE.get(setCode) : undefined;
   if (!set) return null;
   if (type === "booster-box" && set.noBoosterBox) return null; // never sold, so it has no list price
-  return TIERS[set.series]?.[type] ?? null;
+  return SET_MSRP[set.code]?.[type] ?? TIERS[set.series]?.[type] ?? null;
 }
 
 /** usMsrpCents() by the product type LABEL a Product row carries; null outside the US. */

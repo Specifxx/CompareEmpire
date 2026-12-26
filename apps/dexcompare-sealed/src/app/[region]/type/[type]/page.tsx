@@ -1,4 +1,4 @@
-import { isPreorderSet } from "@/lib/release";
+import { isPreorderProduct } from "@/lib/product-releases";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: { params: { region: string; t
   const total = d.openCount + d.soldCount;
   const from = d.open[0]?.lowestPriceCents ?? null;
   const first = d.open[0];
-  const sample = first && from && !isPreorderSet(first.setCode)
+  const sample = first && from && !isPreorderProduct(first)
     ? `${first.name} from ${money(from, r.market)} in ${r.inName}. Compare ${total} Pokémon ${t.label.toLowerCase()} by price and availability before shipping.`
     : "";
   // Nothing of the type here: every sealed product here (a 307, because a store may list one again; it was a 404 until 2026-12-22, and
@@ -150,7 +150,7 @@ export default async function TypePage({ params }: { params: { region: string; t
       <p className="mt-3 text-sm text-muted">
         {from != null && open[0] && (
           <>
-            The lowest {isPreorderSet(open[0].setCode) ? "pre-order" : "in-stock"} price {SITE_NAME} found in {r.inName}
+            The lowest {isPreorderProduct(open[0]) ? "pre-order" : "in-stock"} price {SITE_NAME} found in {r.inName}
             {checked && (
               <>
                 {" "}
@@ -190,7 +190,7 @@ export default async function TypePage({ params }: { params: { region: string; t
       {perPack.length >= 2 && perPack[0].p.slug !== open[0]?.slug && (
         <Link prefetch={false} href={`/${r.region}/p/${perPack[0].p.slug}`}
           className="mt-2 inline-flex min-h-11 flex-wrap items-center gap-x-2 text-sm font-semibold text-ink hover:underline">
-          <span>Lowest per pack{isPreorderSet(perPack[0].p.setCode) ? " (pre-order)" : ""}{more ? ` among the ${open.length} cheapest` : ""} · {perPack[0].p.name}</span>
+          <span>Lowest per pack{isPreorderProduct(perPack[0].p) ? " (pre-order)" : ""}{more ? ` among the ${open.length} cheapest` : ""} · {perPack[0].p.name}</span>
           <span className="tabular text-open">{money(perPack[0].perPack, r.market)} per pack · {money(perPack[0].p.lowestPriceCents, r.market)} total →</span>
         </Link>
       )}

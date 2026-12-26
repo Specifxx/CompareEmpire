@@ -9,7 +9,7 @@ import { marketplaceOf } from "@/lib/ebay-context";
 import { ebayFloorFor, rowPacks } from "@/lib/ebay-offer-row";
 import { packsFor } from "@/lib/packs";
 import { REGIONS, isRegion } from "@/lib/regions";
-import { isPreorderSet } from "@/lib/release";
+import { isPreorderProduct } from "@/lib/product-releases";
 import { offerStock } from "@/lib/sealed-offers";
 import { amazonLiveFor } from "@/lib/amazon-live";
 import { amazonCarries } from "@/lib/amazon";
@@ -41,7 +41,7 @@ export async function GET(_req: Request, { params }: { params: { region: string;
   if (!p || !p.offers.length) return Response.json({ error: "not listed here" }, { status: 404, headers });
   // As the product page computes them (src/app/[region]/p/[slug]/page.tsx).
   const type = TYPE_BY_LABEL.get(p.productType);
-  const pre = isPreorderSet(p.setCode);
+  const pre = isPreorderProduct(p);
   const packs = type ? packsFor(type.key, p.setCode, p.name) : null;
   const tcgplayer = p.offers.find((o) => o.marketplace) ?? p.usMarketplace;
   const best = p.offers.find((o) => offerStock(o) === "open");

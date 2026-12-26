@@ -5,7 +5,7 @@ import Link from "next/link";
 import { CALENDAR_TYPES, type ProductCardData } from "@/lib/data";
 import { money, pctOf } from "@/lib/format";
 import type { RegionInfo } from "@/lib/regions";
-import { usMsrpForCard } from "@/lib/rrp";
+import { usMsrpCents, usMsrpForCard } from "@/lib/rrp";
 import { TYPE_BY_LABEL } from "@/lib/sealed-title";
 import type { GuideData } from "./data";
 import { andList, msrpAsOf, msrpSeries, msrpTables, seriesList, seriesPhrase } from "./facts";
@@ -119,7 +119,8 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
             )}
             <p className="mt-3 text-xs leading-5 text-muted">
               Sources, as recorded in our data: Pokémon Center list prices for Scarlet &amp; Violet products (2023–2025); for Mega Evolution, pokemon.com’s product pages,
-              TCGplayer’s Mega Evolution buyer’s guide, the Pokémon Center’s Mega Evolution Elite Trainer Box and 30th Celebration list prices (2025–2026).
+              TCGplayer’s Mega Evolution buyer’s guide, the Pokémon Center’s Mega Evolution Elite Trainer Box and 30th Celebration list prices (2025–2026).{" "}
+              One set differs: Flowing Fists’ Build &amp; Battle Box, which its distributor lists at {money(usMsrpCents("build-battle", "me7")!, "US")}.
             </p>
             <MsrpNote />
           </>

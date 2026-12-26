@@ -15,7 +15,7 @@ import { planBasket, type BasketCard, type BasketListing, type BasketResult, typ
 import type { PostageCart, PostageQuote } from "./postage";
 import { SHIPPING, shippingQuote } from "./shipping";
 import type { StoreShipping } from "./shipping-probe";
-import { isPreorderSet } from "./release";
+import { isPreorderProduct } from "./product-releases";
 import { offerLink } from "./affiliate";
 import { REGIONS, type Region } from "./regions";
 import { productPage, type ProductPageData } from "./data";
@@ -81,8 +81,8 @@ export function measuredPostage(
 }
 
 /** The product's listings a basket may use (rules at the top), cheapest per store. */
-export function basketListings(p: Pick<ProductPageData, "offers" | "setCode">, now = Date.now()): BasketListing[] {
-  if (isPreorderSet(p.setCode, new Date(now))) return [];
+export function basketListings(p: Pick<ProductPageData, "offers" | "setCode"> & { slug?: string }, now = Date.now()): BasketListing[] {
+  if (isPreorderProduct(p, new Date(now))) return [];
   const best = new Map<string, BasketListing>();
   for (const o of p.offers) {
     if (o.marketplace || !o.inStock || !(o.priceCents > 0)) continue;

@@ -5,7 +5,7 @@
 import { offerLink, offerRetailer, type Placement } from "@/lib/affiliate";
 import { productPage } from "@/lib/data";
 import { drawingPicks, latestDrawings, type Drawing, type DrawingRetailer } from "@/lib/drawings";
-import { isPreorderSet } from "@/lib/release";
+import { isPreorderProduct } from "@/lib/product-releases";
 import { headlineOffer, openStoreCount } from "@/lib/sealed-offers";
 
 export const DRAWING_PLACEMENT: Placement = "missed-drawing";
@@ -48,7 +48,7 @@ export async function drawingsData(now: number = Date.now()): Promise<DrawingsDa
       productType: page.productType,
       imageUrl: page.imageUrl,
       setCode: page.setCode,
-      preorder: isPreorderSet(page.setCode),
+      preorder: isPreorderProduct(page),
       drawing: pick.drawing,
       retailers: pick.retailers,
       drawingCents: pick.drawingCents,

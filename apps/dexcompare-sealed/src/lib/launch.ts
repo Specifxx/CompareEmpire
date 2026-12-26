@@ -27,6 +27,12 @@ export function inLaunchWindow(set: Pick<PokemonSet, "releaseDate">, now: Date =
   return t >= release && t < release + LAUNCH_WINDOW_DAYS * 86_400_000;
 }
 
+/** A set came out today or yesterday (UTC): the days prices and alerts are checked more often (docs/LAUNCH-RUNBOOK.md). Pure. */
+export function isLaunchDay(sets: readonly Pick<PokemonSet, "releaseDate">[], now: Date = new Date()): boolean {
+  const day = (offset: number) => new Date(now.getTime() - offset * 86_400_000).toISOString().slice(0, 10);
+  return sets.some((s) => s.releaseDate === day(0) || s.releaseDate === day(1));
+}
+
 /** The launch alert can be signed up for: before the street date, or inside the launch window. Pure. */
 export function launchSignupOpen(setCode: string, now: Date = new Date()): boolean {
   const s = SET_BY_CODE.get(setCode);

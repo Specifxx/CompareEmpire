@@ -1,0 +1,69 @@
+name: DexCompare launch day
+
+# Launch days sell out in hours, and the sealed import runs every six (GitHub often starts it hours late). On the day a set comes out
+# and the day after, and on the day a product with its own date comes out, this starts an extra PRICES-ONLY import when the last
+# snapshot is over two and a half hours old: new prices go live, nothing builds, no eBay call. On every other day it does nothing. The
+# days come from src/lib/sets.ts and src/lib/product-releases.ts (scripts/launch-day.ts), so the next set needs no change here.
+# It never starts one while either import is running or queued: the group they share holds one pending run and drops the other.
+# If a launch day's prices are still over eight hours old it fails, and GitHub emails the owner. docs/LAUNCH-RUNBOOK.md.
+
+on:
+  schedule:
+    - cron: "11 1,4,7,10,13,16,19,22 * * *"
+  workflow_dispatch:
+    inputs:
+      now:
+        description: "Pretend it is this time (ISO), to test the date rule. Starts nothing."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: dexcompare-launch-day
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/dexcompare-sealed
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Is it a launch day?
+        id: day
+        env:
+          LAUNCH_NOW: ${{ inputs.now }}
+        run: npx --yes tsx@4 scripts/launch-day.ts | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
+      - name: Start a prices-only import
+        if: steps.day.outputs.launch == 'true' && !inputs.now
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WHY: ${{ steps.day.outputs.why }}
+        run: |
+          set -euo pipefail
+          gen=$(node -p 'JSON.parse(require("fs").readFileSync("data/public/meta.json","utf8")).generatedAt')
+          age=$(( ($(date -u +%s) - $(date -u -d "$gen" +%s)) / 60 ))
+          busy=0
+          for w in dexcompare-sealed-import.yml dexcompare-ebay-import.yml; do
+            for st in in_progress queued pending; do
+              n=$(gh run list -w "$w" -s "$st" --json databaseId -q 'length')
+              if [ "$n" != "0" ]; then busy=1; fi
+            done
+          done
+          echo "Launch: ${WHY}. Prices ${age} minutes old; import running or queued: ${busy}." | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$busy" = "0" ] && [ "$age" -ge 150 ]; then
+            gh workflow run dexcompare-sealed-import.yml --ref main -f prices_only=true
+            echo "Started a prices-only import." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "$age" -ge 480 ]; then
+            echo "::error::It is a launch day (${WHY}) and DexCompare's prices are ${age} minutes old (over 8 hours)."
+            exit 1
+          fi
