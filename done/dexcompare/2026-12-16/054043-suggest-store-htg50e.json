@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "at": "2026-12-16T05:40:43Z",
+  "site": "dexcompare",
+  "kind": "suggest-store",
+  "page": "/contact",
+  "product": null,
+  "store": "PokeStore",
+  "storeUrl": "pokestore.com.au",
+  "region": "AU",
+  "shown": null,
+  "actual": null,
+  "issue": null,
+  "note": "Hi, I run PokeStore, a small Pokémon TCG store in Sydney selling English sealed product (booster boxes, ETBs, bundles, tins, collections), plus singles and graded slabs. Our site is custom-built rather than Shopify or WooCommerce, so here is a product feed with live prices and stock for every listing, updated as it changes: https://pokestore.com.au/feeds/google-merchant.xml. Happy to provide anything else that helps. Thanks, Alvin ([email removed])",
+  "resolution": "On hold, on the store recheck list: custom site with a Google product feed; no business number or address on it yet.",
+  "closedAt": "2026-12-26"
+}

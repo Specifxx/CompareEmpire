@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "at": "2026-12-22T11:29:11Z",
+  "site": "dexcompare",
+  "kind": "suggest-store",
+  "page": "/contact",
+  "product": null,
+  "store": "CardsByBeard",
+  "storeUrl": "cardsbybeard.eu",
+  "region": "EU",
+  "shown": null,
+  "actual": null,
+  "issue": null,
+  "note": "It sells Pokémon TCG English, Japanese and Chinese but also Magic, Cyberpunk TCG and will be offering Riftbound for MSRP prices in the future",
+  "key": "suggest-store|cardsbybeard.eu||eu",
+  "ref": "FRYOE2",
+  "resolution": "Added: listed on DexCompare.",
+  "closedAt": "2026-12-26"
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "at": "2026-12-07T19:49:27Z",
+  "site": "dexcompare",
+  "kind": "suggest-store",
+  "page": "/list-your-store",
+  "product": null,
+  "store": "Test Valley TCG",
+  "storeUrl": "testvalleytcg.co.uk",
+  "region": "UK",
+  "shown": null,
+  "actual": null,
+  "issue": "owner",
+  "note": "Store owner request. Platform: shopify.",
+  "resolution": "On hold, on the store recheck list: singles only for now; we compare sealed products.",
+  "closedAt": "2026-12-26"
+}
