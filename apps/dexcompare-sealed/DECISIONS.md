@@ -4595,3 +4595,14 @@ Owner: "be ready for big card launches for dexcompare - lets start now". Checked
 - How it all runs: `docs/LAUNCH-RUNBOOK.md`.
 - **"Notify me" browser alerts stay on until 31 March 2027** (`PUSH_TRIAL_END`, was 18 January). The two-week trial of 21 December would
   have ended days before the first of these launches, which is what the button is for. Agreed inside the project, not by the owner in person.
+
+## 2026-12-26 · The phone header is one row, and Premium is one steady button
+
+Owner: "Premium is still super glitchy on mobile phones and also I don't want two rows for the header. Fix pls".
+
+- The header was already one row on a phone; only the button changes here.
+- What glitched: the button was a `<button>` until the account answered, then a wider link in its place, so it moved under the finger
+  and a tap in between was lost; and its panel was fixed inside a blurred header, which is the box such a child is placed in.
+- `PremiumMenu` is now ONE link for everyone, the same width before and after the account answers (this browser remembers the last
+  plan). For a visitor a tap opens the list; a member goes to the dashboard. A tap before the scripts arrive still leads there. The
+  list hangs from `<body>` and on a phone is a sheet under the header with its own scroll. `tests/premium-menu-phone.test.ts`.
