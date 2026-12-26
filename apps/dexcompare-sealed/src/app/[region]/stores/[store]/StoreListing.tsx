@@ -20,7 +20,7 @@ import { thumb } from "@/lib/images";
 import { regionOfMarket, type RegionInfo } from "@/lib/regions";
 import { retiredStoreRedirect } from "@/lib/retired-stores";
 import { offerStock, offerStockLabel } from "@/lib/sealed-offers";
-import { isPreorderSet } from "@/lib/release";
+import { isPreorderProduct } from "@/lib/product-releases";
 import { pageMeta } from "@/lib/seo";
 import { isMarketplace, STORE_BY_KEY, storeHost, storesInMarket, type StoreConfig } from "@/lib/stores";
 import { Flag } from "@/components/Flag";
@@ -69,7 +69,7 @@ const getStoreStat = cache((key: string) => storeStat(key));
 export async function storeMeta(r: RegionInfo, s: StoreConfig, page: number): Promise<Metadata> {
   const [st, rows] = await Promise.all([getStoreStat(s.key), getOffers(s.key, page)]);
   const now = Date.now();
-  const sample = rows.find(o => offerStock(o, now) === "open" && o.priceCents > 0 && !isPreorderSet(o.product.setCode));
+  const sample = rows.find(o => offerStock(o, now) === "open" && o.priceCents > 0 && !isPreorderProduct(o.product));
   const intro = `Compare Pokémon prices at ${s.name} in ${r.inName}.${page > 1 ? ` Page ${page}.` : ""}`;
   const example = sample ? `${intro} ${sample.product.name} is listed at ${money(sample.priceCents, s.market)} before shipping.` : "";
 
@@ -136,7 +136,7 @@ export async function StorePage({ r, s, page }: { r: RegionInfo; s: StoreConfig;
               const state = offerStock(o, now);
               const shop = state === "open" && storeProduct(o.url, s.base, o.priceCents)
                 ? offerLink(s.key, o.url, r.region, "store-product") : null;
-              const pre = isPreorderSet(o.product.setCode);
+              const pre = isPreorderProduct(o.product);
               return (
                 <li key={o.product.slug} className="relative flex items-center gap-2 px-3 py-3 sm:gap-4 transition-colors hover:bg-raised sm:px-5">
                   <div className="plate h-14 w-14 shrink-0">

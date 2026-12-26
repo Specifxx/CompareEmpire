@@ -78,7 +78,7 @@ import { caseLineFor } from "@/lib/case-line";
 import { detailIndexed, productNoindex } from "@/lib/index-tiers";
 import { productFaq } from "@/lib/product-faq";
 import { faqJsonLd } from "@/lib/hub-summary";
-import { isPreorderSet } from "@/lib/release";
+import { isPreorderProduct, productRelease } from "@/lib/product-releases";
 import { regionOrNotFound, REGION_LIST, type Market, type RegionInfo } from "@/lib/regions";
 import { RRP_NOTE, usMsrpCents } from "@/lib/rrp";
 import { RIFT_REL, riftHistoryHref } from "@/lib/riftcompare";
@@ -183,7 +183,7 @@ export async function generateMetadata({ params }: { params: { region: string; s
     adjective: r.adjective,
     cheapestCents: cheapest?.priceCents ?? null,
     where,
-    preorder: isPreorderSet(p.setCode),
+    preorder: isPreorderProduct(p),
     value,
   });
   // Thin pages stay reachable but out of the index: fewer than two listings to compare (lib/index-tiers.ts, the rule the sitemap
@@ -254,7 +254,10 @@ export default async function ProductPage({ params }: { params: { region: string
   const jaSet = jaSetOf(p.setCode);
   const jaHref = jaSet ? `/${r.region}/japanese#${jaSet.code}` : null;
   const type = TYPE_BY_LABEL.get(p.productType);
-  const pre = isPreorderSet(p.setCode);
+  const pre = isPreorderProduct(p);
+  // The product's own release day where it has one (lib/product-releases.ts), else its set's.
+  const own = productRelease(p.slug);
+  const releaseDate = own?.releaseDate ?? set?.releaseDate ?? null;
   const now = Date.now();
   const open = p.offers.filter((o) => offerStock(o, now) === "open");
   const best = open[0] ?? null;
@@ -350,7 +353,7 @@ export default async function ProductPage({ params }: { params: { region: string
     </Link>
   );
   // "Other <type> in <region>" (lib/type-neighbours.ts, 2026-11-14): the type's indexable products either side of this one, as links.
-  const neighbours = type ? await sameTypeNeighbours(r.market, { slug: p.slug, productType: p.productType, releaseDate: set?.releaseDate ?? jaSet?.releaseDate ?? null }) : [];
+  const neighbours = type ? await sameTypeNeighbours(r.market, { slug: p.slug, productType: p.productType, releaseDate: releaseDate ?? jaSet?.releaseDate ?? null }) : [];
   const elsewhere = REGION_LIST.filter((x) => x.region !== r.region)
     .map((x) => ({ x, s: p.stats.find((s) => s.market === x.market) }))
     .filter((e) => !!e.s); // a stat row exists only where a store or TCGplayer lists it
@@ -387,7 +390,7 @@ export default async function ProductPage({ params }: { params: { region: string
   const packs = type ? packsFor(type.key, p.setCode, p.name) : null;
   const median = here?.medianOpenCents ?? null;
   const medianStores = here?.inStockStores ?? 0;
-  const msrp = r.market === "US" && type ? usMsrpCents(type.key, p.setCode) : null;
+  const msrp = r.market === "US" && type ? (own?.msrpCents ?? usMsrpCents(type.key, p.setCode)) : null;
   // The table's eBay pick, for every other place that may show the same listing (the panel, the sold-out box, the buy bar): the same
   // arguments, so the same single request.
   const ebayPick = ebayBest ? { slug: p.slug, floor: ebayFloor, packs: rowPacks(type?.key, packs) } : null;
@@ -420,7 +423,7 @@ export default async function ProductPage({ params }: { params: { region: string
     inName: r.inName,
     adjective: r.adjective,
     packs: packs,
-    release: set ? { date: set.releaseDate, preorder: pre } : jaSet?.releaseDate ? { date: jaSet.releaseDate, preorder: false, where: "Japan" } : null,
+    release: releaseDate ? { date: releaseDate, preorder: pre } : jaSet?.releaseDate ? { date: jaSet.releaseDate, preorder: false, where: "Japan" } : null,
     cheapest: best ? { cents: best.priceCents, storeName: best.storeName, marketplace: best.marketplace, lastSeen: best.lastSeen } : null,
     openStores,
     storeCount: stores.length,
@@ -440,7 +443,7 @@ export default async function ProductPage({ params }: { params: { region: string
       ? "Prices exclude shipping (each row shows the store’s measured shipping where we have it). TCGplayer’s is one seller’s listing when we last checked; check it, or the store, before you buy."
       : "Store prices exclude shipping (each row shows the store’s measured shipping where we have it); check the store before you buy.",
     ...(packs != null ? ["Per-pack prices are the listed price divided by the packs the product holds."] : []),
-    ...(msrp != null ? [RRP_NOTE] : []),
+    ...(msrp != null ? [own?.msrpCents ? `MSRP is the US list price printed by ${own.source.label}; stores set their own.` : RRP_NOTE] : []),
   ];
 
   const ld = open.length
@@ -515,7 +518,7 @@ export default async function ProductPage({ params }: { params: { region: string
     productType: p.productType,
     about: type ? TYPE_ABOUT[type.slug] ?? null : null,
     set: set
-      ? { name: set.name, series: set.series, releaseDate: set.releaseDate }
+      ? { name: set.name, series: set.series, releaseDate: releaseDate ?? set.releaseDate }
       : jaSet?.releaseDate
         ? { name: `the Japanese set ${jaSet.name} (${displayCode(jaSet)})`, series: jaSet.era, releaseDate: jaSet.releaseDate, where: "Japan" }
         : null,
@@ -584,7 +587,7 @@ export default async function ProductPage({ params }: { params: { region: string
             shipping: ship?.text ?? null,
             checked: best.lastSeen ?? null,
             checkedInitial: best.lastSeen ? timeAgo(best.lastSeen, now) : "",
-            preorder: pre && set ? releaseChip(set.releaseDate, true) : null,
+            preorder: pre && releaseDate ? releaseChip(releaseDate, true) : null,
             cue: cue ? { text: lowCueText(cue, (c) => money(c, r.market), today), lowest: cue.kind === "lowest" } : null,
             tcgplayerHref: tcgplayerSearchUrl(p.name, r.region, "tcgplayer-bf-strip"),
           };
@@ -706,7 +709,7 @@ export default async function ProductPage({ params }: { params: { region: string
                     {set.name}
                   </Link>
                 )}
-                {set && <span className={chip}>{releaseChip(set.releaseDate, pre)}</span>}
+                {releaseDate && <span className={chip}>{releaseChip(releaseDate, pre)}</span>}
                 {jaSet && jaHref && (
                   <Link href={jaHref} prefetch={false} className={`${chip} relative hover:text-ink after:absolute after:-inset-x-0.5 after:-inset-y-2 after:content-['']`}>
                     <span className="hidden sm:inline">Japanese · </span>

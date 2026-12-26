@@ -6,7 +6,8 @@ import type { ProductCardData } from "@/lib/data";
 import { money } from "@/lib/format";
 import { isoOfDay } from "@/lib/price-history";
 import type { RegionInfo } from "@/lib/regions";
-import { formatRelease, isPreorderSet } from "@/lib/release";
+import { isPreorderProduct } from "@/lib/product-releases";
+import { formatRelease } from "@/lib/release";
 import { MOVE_DAYS, type BackInStock, type PriceMove } from "@/lib/stock";
 import { Section } from "@/components/Section";
 import { StockRow } from "@/components/StockRow";
@@ -19,7 +20,7 @@ const TAKE = 6;
 
 /** Drops and restocks taking turns, a product once, six at most. A set still on pre-order never "came back in stock". */
 export function pickChanged(drops: readonly Drop[], restocks: readonly Back[], take = TAKE): (Drop | Back)[] {
-  const backs = restocks.filter((b) => !isPreorderSet(b.card.setCode));
+  const backs = restocks.filter((b) => !isPreorderProduct(b.card));
   const out: (Drop | Back)[] = [];
   const seen = new Set<string>();
   for (let i = 0; i < Math.max(drops.length, backs.length) && out.length < take; i++) {

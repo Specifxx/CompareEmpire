@@ -8,7 +8,7 @@ import { prisma } from "@/lib/db";
 import { rankCards } from "@/lib/home-demand";
 import { msrpOf, NEAR_RETAIL_PLACEMENT, NEAR_RETAIL_TYPES, nearRetailCeiling, pickNearRetail, pickWatch, type NearRetailGroup } from "@/lib/near-retail";
 import { openPreorderGuides } from "@/lib/preorder-guides";
-import { isPreorderSet } from "@/lib/release";
+import { isPreorderProduct } from "@/lib/product-releases";
 import { usMsrpForCard } from "@/lib/rrp";
 import { headlineOffer } from "@/lib/sealed-offers";
 import { SETS } from "@/lib/sets";
@@ -65,7 +65,7 @@ export async function nearRetailData(now: number = Date.now()): Promise<NearReta
           best = { cents: offer.priceCents, storeKey: offer.store, storeName: offer.storeName, href: link.href, rel: link.rel, retailer: offerRetailer(offer.store, offer.storeName, "US"), marketplace: offer.marketplace };
         }
       }
-      rows.push({ card, msrpCents: msrpOf(card)!, preorder: isPreorderSet(card.setCode, new Date(now)), best });
+      rows.push({ card, msrpCents: msrpOf(card)!, preorder: isPreorderProduct(card, new Date(now)), best });
     }
     groups.push({ group, rows });
   }

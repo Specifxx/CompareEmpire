@@ -1,8 +1,8 @@
 // This site's price feed for RiftCompare's shared alert service (DECISIONS.md,
 // "Price alerts through RiftCompare's shared service", 2026-11-02): served as
-// the static file /alert-feed.json (src/app/alert-feed.json/route.ts), built
-// once per deploy from the same public files the pages read (data/public/
-// products.json and product-stats.json). The service fetches it once a day; its
+// /alert-feed.json (src/app/alert-feed.json/route.ts), from the same live
+// snapshot the pages read (products.json and product-stats.json; a file built
+// with the release until 2026-12-26). The service fetches it twice a day; its
 // format is pinned at the top of RiftCompare's src/lib/sister-alerts/feed.ts.
 //
 // The price is each product's ProductStat.lowestPriceCents per market: the
@@ -11,15 +11,14 @@
 // replaces with the alert's region ("/us/p/<slug>"). Deals are the site's own
 // (the bar of deals.ts isDeal: 3+ stores, 10–50% under their median, above
 // the type's floor). Not imported from deals.ts: that module reaches the
-// database layer, and this file is prerendered at build
-// (tests/vercel-ignore-build.test.ts); tests/alert-feed.test.ts pins the two equal.
+// database layer, which the feed does not need; tests/alert-feed.test.ts pins the two equal.
 import fs from "node:fs";
 import path from "node:path";
 import { floorCents, TYPE_BY_LABEL } from "./sealed-title";
 import { CASE_OF } from "./case-link";
 import { movedIds } from "./culled";
 import { SETS, type PokemonSet } from "./sets";
-import { inLaunchWindow, launchAlertId, LAUNCH_PRODUCTS } from "./launch";
+import { inLaunchWindow, isLaunchDay, launchAlertId, LAUNCH_PRODUCTS } from "./launch";
 
 export const ALERT_SITE_KEY = "dex";
 
@@ -33,6 +32,8 @@ export interface AlertFeed {
   items: Record<string, { n: string; u: string; p: Record<string, number>; c?: string }>;
   /** Old product id → today's, for a page that joined another product's (lib/culled.ts): alerts set on it carry the old id. */
   moved?: Record<string, string>;
+  /** A set came out today or yesterday: RiftCompare's alert job then runs every three hours instead of twice a day. */
+  launchDay?: true;
   deals: { n: string; u: string; r: string; p: number; ref?: number; refLabel?: string }[];
 }
 
@@ -94,5 +95,5 @@ export function buildAlertFeed(dir = path.join(process.cwd(), "data", "public"),
     for (const d of list.sort((a, b) => a.ratio - b.ratio).slice(0, 3)) deals.push({ n: d.n, u: d.u, r: d.r, p: d.p, ref: d.ref, refLabel: "store median" });
   }
   const moved = movedIds(products.values(), dir);
-  return { v: 1, site: ALERT_SITE_KEY, generatedAt: now.toISOString(), items, ...(Object.keys(moved).length ? { moved } : {}), deals };
+  return { v: 1, site: ALERT_SITE_KEY, generatedAt: now.toISOString(), items, ...(Object.keys(moved).length ? { moved } : {}), ...(isLaunchDay(sets, now) ? { launchDay: true as const } : {}), deals };
 }

@@ -47,7 +47,11 @@ test("the form posts only to the shared service and parses prices strictly", () 
   const src = fs.readFileSync("src/components/PriceAlertForm.tsx", "utf8");
   assert.ok(!/localStorage|document\.cookie/.test(src));
   assert.match(src, /JSON\.stringify\(\{ site, productId, region, email: [^}]*targetCents, \.\.\.\(restock \? \{ restock: true \} : \{\}\) \}\)/);
-  assert.match(fs.readFileSync("src/app/alert-feed.json/route.ts", "utf8"), /export const dynamic = "force-static";/);
+  // The feed follows the live prices, held by the CDN and purged by every import (2026-12-26), never a file built once a day.
+  const route = fs.readFileSync("src/app/alert-feed.json/route.ts", "utf8");
+  assert.match(route, /export const dynamic = "force-dynamic";/);
+  assert.match(route, /await ensureLiveData\(\);/);
+  assert.match(fs.readFileSync("next.config.js", "utf8"), /const CDN_PAGES = \[.*"\/alert-feed\.json"/);
 });
 
 test("the feed's deal bar is deals.ts isDeal", () => {

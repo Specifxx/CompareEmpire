@@ -19,7 +19,7 @@ import { dealsAnswer } from "@/lib/answer-lines";
 import { lastCheckedAt, type ProductCardData } from "@/lib/data";
 import { belowMsrpUS, dealPct, dealsBySection, dealsCopy, fitTitle, nearestRegion, perPackLeaders, stockLabel, topDeals, type PerPackRow } from "@/lib/deals";
 import { dayMonthYear, money, plural, timeAgo } from "@/lib/format";
-import { isPreorderSet } from "@/lib/release";
+import { isPreorderProduct } from "@/lib/product-releases";
 import { REGIONS, regionOrNotFound, type Market, type RegionInfo } from "@/lib/regions";
 import { RRP_NOTE } from "@/lib/rrp";
 import { itemListJsonLd, jsonLd, pageMeta, regionAlternates } from "@/lib/seo";
@@ -269,7 +269,7 @@ function PerPackTop({ r, rows }: { r: RegionInfo; rows: PerPackRow[] }) {
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-semibold group-hover:text-brand">{row.p.name}</span>
               <span className="block truncate text-xs text-muted">
-                {money(row.p.lowestPriceCents, r.market)} for {plural(row.packs, "pack")} · {stockLabel(row.p, isPreorderSet(row.p.setCode))}
+                {money(row.p.lowestPriceCents, r.market)} for {plural(row.packs, "pack")} · {stockLabel(row.p, isPreorderProduct(row.p))}
               </span>
             </span>
             <span className="shrink-0 text-right">

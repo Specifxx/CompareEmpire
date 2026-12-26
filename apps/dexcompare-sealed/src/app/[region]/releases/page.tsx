@@ -13,11 +13,13 @@ import { Icon } from "@/components/Icon";
 import { Empty } from "@/components/Section";
 import { FamilyCluster } from "@/components/FamilyCluster";
 import { nextSetAnswer } from "@/lib/answer-lines";
-import { calendarProducts, CALENDAR_TYPES, lastCheckedAt } from "@/lib/data";
+import { calendarProducts, CALENDAR_TYPES, cardsBySlug, lastCheckedAt, type ProductCardData } from "@/lib/data";
+import { cardOpen } from "@/lib/compact";
 import { money, plural, relativeDay } from "@/lib/format";
 import { isoDay, nextSet, releaseYears, releasesTitle, setsOfYear, shortDate, titleText } from "@/lib/hub-copy";
 import { setCountsGrouped, type SetCount } from "@/lib/hub-data";
 import { formatRelease, isPreorderSet } from "@/lib/release";
+import { productCalendar, type ProductRelease } from "@/lib/product-releases";
 import { jsonLd, pageMeta, regionAlternates, withPokemon } from "@/lib/seo";
 import { COUNTRY_GUIDE } from "@/content/guides/country-prices";
 import { preorderPath } from "@/lib/preorder-guides";
@@ -65,7 +67,8 @@ export default async function ReleasesPage({ params }: { params: { region: strin
   const today = isoDay(now);
   const year = now.getUTCFullYear();
   const sets = calendarSets(today);
-  const [counts, cheapest, checked] = await Promise.all([setCountsGrouped(r.market), calendarProducts(r.market, sets.map((s) => s.code)), lastCheckedAt(r.market)]);
+  const products = productCalendar(today);
+  const [counts, cheapest, checked, cards] = await Promise.all([setCountsGrouped(r.market), calendarProducts(r.market, sets.map((s) => s.code)), lastCheckedAt(r.market), cardsBySlug(r.market, [...products.upcoming, ...products.recent].flatMap((p) => p.slugs))]);
   // The same rule as every other page (release.ts): a set is upcoming until its release day.
   const upcoming = sets.filter((s) => isPreorderSet(s.code, now));
   const recent = sets.filter((s) => !isPreorderSet(s.code, now));
@@ -180,6 +183,8 @@ export default async function ReleasesPage({ params }: { params: { region: strin
         )}
       </section>
 
+      <ProductDates id="products" title="Boxes, tins and collections on the way" r={r} items={products.upcoming} cards={cards} today={today} />
+
       <section className="mt-12" aria-labelledby="recent">
         <h2 id="recent" className="mb-4 sec-h2">
           Just released
@@ -194,6 +199,8 @@ export default async function ReleasesPage({ params }: { params: { region: strin
           <Empty>Nothing released in the last {RECENT_DAYS} days.</Empty>
         )}
       </section>
+
+      <ProductDates id="recent-products" title="Boxes, tins and collections just out" r={r} items={products.recent} cards={cards} today={today} />
 
       <YearTable id={`sets-${year}`} title={`All ${year} sets`} r={r} sets={thisYear} counts={counts} now={now} empty={`No ${year} set is announced yet.`} />
       <YearTable id={`sets-${year - 1}`} title={`${year - 1} sets`} r={r} sets={lastYear} counts={counts} now={now} empty={`No ${year - 1} set is on the list.`} />
@@ -231,6 +238,66 @@ export default async function ReleasesPage({ params }: { params: { region: strin
       <EbayStrip region={r.region} context="chase" placement="listings-releases" className="mt-10" search={{ kind: "card", query: "" }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
     </div>
+  );
+}
+
+/**
+ * Products with a release day of their own (lib/product-releases.ts): the day, what is in the box, this region's cheapest open price,
+ * and in the US the list price beside it, so a pre-order asking twice the list price shows as one. Each date names its source.
+ */
+function ProductDates({ id, title, r, items, cards, today }: { id: string; title: string; r: RegionInfo; items: ProductRelease[]; cards: Map<string, ProductCardData>; today: string }) {
+  if (!items.length) return null;
+  return (
+    <section className="mt-12" aria-labelledby={id}>
+      <h2 id={id} className="mb-4 sec-h2">
+        {title}
+      </h2>
+      <ol className="grid gap-3">
+        {items.map((x) => {
+          const p = x.slugs.map((s) => cards.get(s)).find(Boolean);
+          const open = p && cardOpen(p) && p.lowestPriceCents != null ? p : null;
+          const future = x.releaseDate > today;
+          return (
+            <li key={x.key} className="note flex flex-col gap-3 p-5 md:flex-row md:items-start md:gap-6">
+              <div className="md:w-56 md:shrink-0">
+                <div className="eyebrow">{relativeDay(x.releaseDate, today).replace(/^./, (ch) => ch.toUpperCase())}</div>
+                <time dateTime={x.releaseDate} className="mt-0.5 block font-display text-xl font-bold">
+                  {formatRelease(x.releaseDate)}
+                </time>
+                <a href={x.source.url} rel="nofollow noopener" target="_blank" className="mt-1 inline-block py-1 text-xs text-muted underline">
+                  Source: {x.source.label}
+                </a>
+              </div>
+              <div className="min-w-0 flex-1">
+                <h3 className="font-display text-xl font-bold leading-tight">
+                  {p ? (
+                    <Link href={`/${r.region}/p/${p.slug}`} prefetch={false} className="inline-flex min-h-11 items-center hover:text-brand">
+                      {x.name}
+                    </Link>
+                  ) : (
+                    x.name
+                  )}
+                </h3>
+                {x.contents && <p className="mt-1 text-sm text-muted">{x.contents}.</p>}
+                <p className="mt-2 text-sm">
+                  {open ? (
+                    <>
+                      <span className="tabular font-semibold">{money(open.lowestPriceCents, r.market)}</span> {future ? "to pre-order" : "in stock"} at the cheapest of{" "}
+                      {open.inStockStores ? plural(open.inStockStores, "store") : "TCGplayer’s sellers"}
+                    </>
+                  ) : p ? (
+                    `Listed in ${r.inName}, not open ${future ? "for pre-order" : "to buy"} right now`
+                  ) : (
+                    `No ${r.adjective} store we track lists it yet`
+                  )}
+                  {r.market === "US" && x.msrpCents != null && <span className="text-muted"> · US list price {money(x.msrpCents, r.market)}</span>}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
   );
 }
 

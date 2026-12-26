@@ -16,7 +16,7 @@ import { lastCheckedAt } from "@/lib/data";
 import { fitTitle, nearestRegion, packsCopy, perPackLeaders, stockLabel, type PerPackRow } from "@/lib/deals";
 import { money, plural, timeAgo } from "@/lib/format";
 import { thumb } from "@/lib/images";
-import { isPreorderSet } from "@/lib/release";
+import { isPreorderProduct } from "@/lib/product-releases";
 import { REGIONS, regionOrNotFound, type Market, type RegionInfo } from "@/lib/regions";
 import { RRP_NOTE } from "@/lib/rrp";
 import { TYPE_BY_LABEL } from "@/lib/sealed-title";
@@ -59,13 +59,13 @@ export default async function CheapestPacksPage({ params }: { params: { region: 
   const best = leaders.top10[0] ?? null;
   const lede = packsCopy.lede(r);
   // The heading's own question, answered in the first line. A pre-order is not in stock, so the best pack in stock leads.
-  const stocked = leaders.top10.find(({ p }) => !isPreorderSet(p.setCode));
+  const stocked = leaders.top10.find(({ p }) => !isPreorderProduct(p));
   const line = packsAnswer(r, stocked ? { card: stocked.p, packs: stocked.packs, perPack: stocked.perPack } : null, checked);
   const other = REGIONS[nearestRegion(r.region)];
   const ranked = leaders.byType.flatMap((g) => g.rows).sort((a, b) => a.perPack - b.perPack || a.p.lowestPriceCents! - b.p.lowestPriceCents!);
   const groups = leaders.byType.map((g) => ({ ...g, info: TYPE_BY_LABEL.get(g.type), rows: g.rows.slice(0, PER_TYPE) }));
   const steps = packSteps([...leaders.top10, ...groups.flatMap(g => g.rows)]
-    .filter(({ p }) => !isPreorderSet(p.setCode))
+    .filter(({ p }) => !isPreorderProduct(p))
     .map(({ p, packs }) => ({ name: p.name, slug: p.slug, cents: p.lowestPriceCents!, packs })));
 
 
@@ -173,7 +173,7 @@ export default async function CheapestPacksPage({ params }: { params: { region: 
 /** The one-line answer to "what is the cheapest way to buy packs here today?": the top row, with its picture. */
 function Answer({ r, row }: { r: RegionInfo; row: PerPackRow }) {
   const img = thumb(row.p.imageUrl, 200);
-  const pre = isPreorderSet(row.p.setCode);
+  const pre = isPreorderProduct(row.p);
   // A grid, so a phone gets picture · name · price on one row and the details under all three; from sm the details sit under the name.
   return (
     <Link
@@ -263,7 +263,7 @@ function PackTable({ r, rows, showType = false, caption }: { r: RegionInfo; rows
         <tbody className="divide-y divide-line">
           {rows.map((row, i) => {
             const set = row.p.setCode ? SET_BY_CODE.get(row.p.setCode)?.name ?? null : null;
-            const stock = stockLabel(row.p, isPreorderSet(row.p.setCode));
+            const stock = stockLabel(row.p, isPreorderProduct(row.p));
             const sub = [set, showType ? row.p.productType : null].filter(Boolean).join(" · ");
             const price = money(row.p.lowestPriceCents, r.market);
             const packs = plural(row.packs, "pack");

@@ -14,7 +14,7 @@ import { findBannedCopy } from "../src/lib/copy-rules";
 import { money } from "../src/lib/format";
 import { packsFor, perPackCents } from "../src/lib/packs";
 import { REGION_LIST, REGIONS, type Region } from "../src/lib/regions";
-import { RRP_NOTE, usMsrpCents } from "../src/lib/rrp";
+import { RRP_NOTE, seriesMsrpCents, usMsrpCents } from "../src/lib/rrp";
 import { PRODUCT_TYPES, TYPE_BY_KEY, TYPE_BY_LABEL, TYPE_BY_SLUG } from "../src/lib/sealed-title";
 import { TYPE_ABOUT } from "../src/lib/type-about";
 import { SET_BY_CODE, SET_BY_SLUG, SETS } from "../src/lib/sets";
@@ -735,13 +735,14 @@ test("MSRP numbers are rrp.ts's, US only, and RRP_NOTE goes wherever an MSRP is 
   const me = SETS.find((s) => s.series === "Mega Evolution" && !s.noBoosterBox)!.code;
   const html = render("pokemon-tcg-msrp", "us");
   for (const type of ["booster-pack", "sleeved-booster", "booster-box", "booster-bundle", "etb", "pc-etb", "build-battle"] as const) {
-    for (const code of [sv, me]) {
-      const cents = usMsrpCents(type, code)!;
+    for (const [code, series] of [[sv, "Scarlet & Violet"], [me, "Mega Evolution"]] as const) {
+      const cents = seriesMsrpCents(type, series)!;
       const row = rowText(html, type);
       assert.ok(row.includes(money(cents, "US")), `${type}: ${money(cents, "US")}`);
       assert.ok(row.includes(money(perPackCents(cents, packsFor(type, code)), "US")), `${type} per pack`);
     }
   }
+  assert.ok(text(html).includes(`Flowing Fists’ Build & Battle Box, which its distributor lists at ${money(usMsrpCents("build-battle", "me7"), "US")}`), "the one set whose list price differs is named");
   assert.match(text(html), /as of September 2026/);
   assert.ok(!/\$3\.99|\$39\.99/.test(text(html)), "nothing before Scarlet & Violet");
   // the box guide: 36 × $4.49

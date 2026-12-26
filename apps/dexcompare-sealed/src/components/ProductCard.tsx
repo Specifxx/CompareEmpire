@@ -6,7 +6,7 @@ import { cardOpen } from "@/lib/compact";
 import { medianSaving, money, pctOf } from "@/lib/format";
 import { CARD_SIZES, thumb, thumbSet } from "@/lib/images";
 import { packsForLabel, perPackCents } from "@/lib/packs";
-import { isPreorderSet } from "@/lib/release";
+import { isPreorderProduct } from "@/lib/product-releases";
 import { REGIONS, type Region } from "@/lib/regions";
 import { usMsrpForCard } from "@/lib/rrp";
 import { shapeOf } from "./list/TypeArt";
@@ -52,7 +52,7 @@ export function ProductCard({ p, region, priority = false }: { p: ProductCardDat
   const market = REGIONS[region].market;
   const open = cardOpen(p);
   const n = p.inStockStores; // independent stores; TCGplayer is named, never counted
-  const pre = isPreorderSet(p.setCode);
+  const pre = isPreorderProduct(p);
   const img = thumb(p.imageUrl, 400);
   // Price signals, each a fact about the current listings: per pack when the product line fixes a pack count, the median when
   // enough stores are in stock, and (US only) TPCi's published MSRP.

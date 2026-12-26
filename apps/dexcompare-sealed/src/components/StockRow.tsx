@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ProductCardData } from "@/lib/data";
 import { money } from "@/lib/format";
 import { thumb } from "@/lib/images";
-import { isPreorderSet } from "@/lib/release";
+import { isPreorderProduct } from "@/lib/product-releases";
 import type { RegionInfo } from "@/lib/regions";
 import { SET_BY_CODE } from "@/lib/sets";
 import { stockHeadline } from "@/lib/stock";
@@ -22,7 +22,7 @@ import { StockPill } from "./StockPill";
 export function StockRow({ p, r, extra, buy = false, placed = false }: { p: ProductCardData; r: RegionInfo; extra?: ReactNode; buy?: boolean; placed?: boolean }) {
   const img = thumb(p.imageUrl, 200);
   const set = p.setCode ? SET_BY_CODE.get(p.setCode) : null;
-  const pre = isPreorderSet(p.setCode);
+  const pre = isPreorderProduct(p);
   const s = stockHeadline(p, pre);
   return (
     <Link
