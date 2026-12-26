@@ -18,7 +18,7 @@
 //
 // Pure module (no DB, no fetch) so it is unit-tested directly
 // (tests/sealed-title.test.ts) and shared by the importer and the store probe.
-import { lineProduct, sameProduct } from "./product-lines";
+import { lineProduct, oneOfTwoName, sameProduct } from "./product-lines";
 import { MONTH, SAYS_30TH, SET_BY_CODE, SETS, type PokemonSet } from "./sets";
 import { displayCode, JA_SETS, jaSetCode, type JapaneseSet } from "./sets-ja";
 import { fixSpelling } from "./title-spelling";
@@ -970,7 +970,7 @@ function firstPartnerName(groupKey: string): string | null {
 
 /** The fixed name of a curated product key (a UPC, a First Partner collection, or a Japanese section product), or null. The importer applies it on full runs. */
 export function canonicalName(groupKey: string): string | null {
-  return UPC_CANON.find((c) => `upc|${c.key}` === groupKey)?.name ?? firstPartnerName(groupKey) ?? jaCanonicalName(groupKey);
+  return UPC_CANON.find((c) => `upc|${c.key}` === groupKey)?.name ?? firstPartnerName(groupKey) ?? jaCanonicalName(groupKey) ?? oneOfTwoName(groupKey);
 }
 
 export interface SealedIdentity {

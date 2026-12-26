@@ -4566,3 +4566,12 @@ Owner, 26 Dec: posts must link to "a Boxing Day like landing page … very nice,
 - Never a "was" price, a countdown or a converted price: a higher price says so ("Cheaper on Black Friday").
 - `/bd26/share.jpg` is one fixed picture (the open box, "Boxing Day", the site's name) and names no price. The cut-out product photos in
   `public/bd26/` are drawn once for this page, like the other share pictures; product pages still hotlink theirs.
+
+## 2026-12-26: Names and titles that say what the price is for
+
+- **Ten pages named as a pair sell one of the two.** "Mega Gengar & Mega Diancie ex Battle Deck" at one deck's price read as both; the shops'
+  own titles say "OR", "choose one" or "random". `ONE_OF_TWO` in `lib/product-lines.ts` gives each a fixed name with "or" (`canonicalName`, so
+  the next full import renames them). The slugs stay. A name must read back as its own key or the importer would call the product misfiled
+  (`tests/sealed-title.test.ts`). The Pokemon GO "Mewtwo vs Melmetal Bundle" is both decks and keeps its name.
+- **A title never gives TCGplayer's price as the stores'.** When "at 19 US stores and on TCGplayer" did not fit, the title dropped TCGplayer
+  and kept its price: "from $54.99 at 19 US stores". When TCGplayer is the cheapest that step is skipped ("US from $54.99").

@@ -301,6 +301,9 @@ test("the title: Pokémon + name + the cheapest open price and where; TCGplayer 
   assert.match(renderedTitle(long), /^Pokémon Shrouded Fable Special Illustration Collection Kingdra ex/);
   const short = productTitle({ name: "151 ETB", market: "US", inName: "the US", cheapestCents: 5499, where: "at 3 US stores and on TCGplayer" });
   assert.equal(renderedTitle(short), "Pokémon 151 ETB — from $54.99 at 3 US stores and on TCGplayer", "a short name keeps the full title");
+  // TCGplayer's price is never given as the stores' when the title is too long to name TCGplayer.
+  const tcg = productTitle({ name: "Pitch Black Elite Trainer Box", market: "US", inName: "the US", cheapestCents: 5499, where: "at 19 US stores and on TCGplayer", onMarketplace: true });
+  assert.deepEqual(tcg, { absolute: "Pokémon Pitch Black Elite Trainer Box — US from $54.99" });
   const sold = productTitle({ name: "Vivid Voltage ETB", market: "UK", inName: "the UK", cheapestCents: null, where: null });
   assert.equal(sold, "Pokémon Vivid Voltage ETB — price & stock in the UK");
   assert.equal(renderedTitle(sold), "Pokémon Vivid Voltage ETB — price & stock in the UK | DexCompare");

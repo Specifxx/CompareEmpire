@@ -4,6 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { canonicalName, classify, cleanName, damagedByHandle, detectSet, foreignByHandle, identify, identifyAny, isIdentity, floorCents, titleCase } from "../src/lib/sealed-title";
+import { ONE_OF_TWO_NAMES } from "../src/lib/product-lines";
 
 function key(title: string, strict = false): string {
   const id = identify(title, { strict });
@@ -1309,4 +1310,15 @@ test("damagedByHandle: the fault the shop names only in the page's address", () 
   assert.equal(damagedByHandle(u("destined-rivals-booster-box")), false);
   assert.equal(damagedByHandle(u("surging-sparks-booster-pack-opened-live-or-sent-sealed")), false);
   assert.equal(damagedByHandle("https://damaged-goods.example/products/pitch-black-booster-box"), false);
+});
+
+test("a pair of designs that shops sell one of is named with 'or', and the name reads back as its own key", () => {
+  assert.equal(ONE_OF_TWO_NAMES.size, 10);
+  for (const [key, name] of ONE_OF_TWO_NAMES) {
+    const id = identify(name);
+    assert.ok(isIdentity(id) && id.groupKey === key, `${name}: ${isIdentity(id) ? id.groupKey : id}`);
+    assert.equal(canonicalName(key), name);
+    assert.match(name, / or /);
+  }
+  assert.equal(canonicalName("deck|pgo|battle-melmetal-mewtwo-v-vs"), null, "the bundle really is both decks");
 });
