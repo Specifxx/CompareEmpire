@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-25T20:49:18.774Z",
+ "generatedAt": "2026-12-26T01:06:11.631Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -254,15 +254,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "League Battle Deck - Mega Lucario ex",
-   "url": "https://dexcompare.io/us/p/league-battle-deck-mega-lucario-ex",
-   "cents": 1299,
+   "title": "Delta Reign Checklane Blister",
+   "url": "https://dexcompare.io/us/p/delta-reign-checklane-blister",
+   "cents": 499,
    "currency": "USD",
-   "store": "Zulus Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
-   "refCents": 2499,
+   "store": "Double Infinity Gaming",
+   "image": "https://cdn.shopify.com/s/files/1/0936/4737/2569/files/220_d6961cd6-9b24-4cc2-9f55-ac87d8825e6e.png?v=1787724140",
+   "refCents": 949,
    "refLabel": "median store price",
-   "savingPct": 48
+   "savingPct": 47
   },
   {
    "kind": "deal",
