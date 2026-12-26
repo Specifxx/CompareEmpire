@@ -4538,3 +4538,10 @@ the US searches "Boxing Day". `/<region>/boxing-day` already lists the deals; th
 price history (`lib/black-friday-check.ts`): today's cheapest in-stock price against the lowest from 27 to 30 November, only for products
 three or more stores had then and have now, a gap of 40% or more left out as a changed listing. The shops' sale terms were read on their
 own pages on 25 December and carry that date. The Boxing Day page and the guide link to each other.
+
+## 2026-12-26: A pre-order page shows how its booster box has moved
+
+Owner: "All", to the day's three ideas. `/us/preorders/<set>` now has one dated sentence under its answer line (the booster box on TCGplayer at our
+first reading and today) and the product page's own two-line chart under the price list, from the history files we already keep. The
+chart sits below the prices, not above them, so a phone still reaches the shops first. US only: TCGplayer's price stays in US$. It appears by itself for
+any upcoming set with a booster box and seven days of prices, and goes on release day. No forecast. `lib/preorder-price.ts`, `tests/preorder-price.test.ts`.
