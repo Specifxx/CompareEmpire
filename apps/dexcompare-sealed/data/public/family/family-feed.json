@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-26T09:48:34.835Z",
+ "generatedAt": "2026-12-26T15:57:14.841Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -408,6 +408,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "Pitch Black Booster Pack",
+   "url": "https://dexcompare.io/ca/p/pitch-black-booster-pack",
+   "cents": 494,
+   "currency": "CAD",
+   "store": "L'Atelier TCG",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692944_in_1000x1000.jpg",
+   "refCents": 899,
+   "refLabel": "median store price",
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Destined Rivals - 3 Pack Blister - Kangaskhan",
    "url": "https://dexcompare.io/ca/p/destined-rivals-3-pack-blister-kangaskhan",
    "cents": 4000,
@@ -431,20 +445,6 @@
    "refCents": 39999,
    "refLabel": "median store price",
    "savingPct": 43
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "Storm Emeralda Japanese Booster Pack (M6)",
-   "url": "https://dexcompare.io/ca/p/storm-emeralda-m6-japanese-booster-pack",
-   "cents": 350,
-   "currency": "CAD",
-   "store": "TonkaTom's TCG Station",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/709111_in_1000x1000.jpg",
-   "refCents": 599,
-   "refLabel": "median store price",
-   "savingPct": 42
   },
   {
    "kind": "deal",
