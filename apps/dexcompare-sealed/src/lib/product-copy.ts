@@ -44,15 +44,16 @@ export function openWhere(open: readonly { marketplace: boolean }[], noun: strin
  * ("from" is the cheapest open offer, which may be TCGplayer's: the "and on TCGplayer" keeps it from reading as a store's price). Nothing
  * open: "Pokémon Pitch Black Elite Trainer Box — price & stock in the UK". Templated with " | DexCompare" when that fits in 65 characters.
  */
-export function productTitle(o: { name: string; market: string; inName: string; cheapestCents: number | null; where: string | null }): PageTitle {
+export function productTitle(o: { name: string; market: string; inName: string; cheapestCents: number | null; where: string | null; onMarketplace?: boolean }): PageTitle {
   const name = withPokemon(o.name);
   // A ladder (2026-11-08, Bing's "title too long"): the fullest title that fits TITLE_HARD_MAX, dropping first "and on TCGplayer",
   // then the store count. Keep the market on compact titles so dollar prices are unambiguous.
+  // `onMarketplace`: the cheapest price is TCGplayer's own, so the title never drops TCGplayer and gives its price as the stores' (26 Dec 2026).
   const price = o.cheapestCents != null && o.where ? money(o.cheapestCents, o.market) : null;
   const ladder = price
     ? [
         `${name} — from ${price} ${o.where}`,
-        `${name} — from ${price} ${o.where!.replace(/ and on TCGplayer$/, "")}`,
+        ...(o.onMarketplace ? [] : [`${name} — from ${price} ${o.where!.replace(/ and on TCGplayer$/, "")}`]),
         `${name} — ${o.market} from ${price}`,
         `${name} ${o.market} from ${price}`,
         `${name} — ${o.market} price`,

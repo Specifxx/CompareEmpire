@@ -379,3 +379,26 @@ export function sameProduct(p: LineProduct, saysThreePacks = false): LineProduct
 
 /** For tests/sealed-title.test.ts. */
 export const SAME_PRODUCT_PAIRS: ReadonlyMap<string, string> = SAME_PRODUCT;
+
+/**
+ * Products the maker sells as a pair of designs and shops sell ONE of ("Gengar ex OR Diancie ex [CHOOSE ONE]", "random"). A name with
+ * "and" or "&" reads as both boxes at that price, so each has a fixed name that says "or" (26 Dec 2026). Only the name: the slug stays.
+ * Each name must read back as its own key (tests/sealed-title.test.ts), or the importer would call the product misfiled. The Pokemon GO
+ * "Mewtwo vs Melmetal Bundle" really is both decks and is not here.
+ */
+const ONE_OF_TWO = new Map<string, string>([
+  ["deck|-|battle-diancie-ex-gengar-mega", "Mega Gengar ex or Mega Diancie ex Battle Deck (One Deck)"],
+  ["deck|-|battle-deluxe-ex-meowscarada-quaquaval", "Meowscarada ex or Quaquaval ex Deluxe Battle Deck (One Deck)"],
+  ["deck|-|battle-ex-houndoom-melmetal", "Melmetal ex or Houndoom ex Battle Deck (One Deck)"],
+  ["deck|-|battle-ex-iron-koko-leaves-tapu", "Tapu Koko ex or Iron Leaves ex Battle Deck (One Deck)"],
+  ["deck|-|battle-deluxe-ex-koraidon-miraidon", "Miraidon ex or Koraidon ex Deluxe Battle Deck (One Deck)"],
+  ["deck|-|battle-marnie-rival-steven", "Marnie or Steven Rival Battle Deck (One Deck)"],
+  ["deck|-|battle-deluxe-ex-ninetales-zapdos", "Ninetales ex or Zapdos ex Deluxe Battle Deck (One Deck)"],
+  ["deck|pgo|battle-melmetal-mewtwo-v", "Pokemon GO Mewtwo V or Melmetal V Battle Deck (One Deck)"],
+  ["tin|-|clefable-ex-gengar-mega-moonlit", "Mega Gengar ex or Mega Clefable ex Mega Moonlit Tin (One Tin)"],
+  ["blister|-|arceus-darkrai-pin", "Arceus or Darkrai Pin Blister"],
+]);
+
+export const oneOfTwoName = (groupKey: string): string | null => ONE_OF_TWO.get(groupKey) ?? null;
+/** For tests/sealed-title.test.ts. */
+export const ONE_OF_TWO_NAMES: ReadonlyMap<string, string> = ONE_OF_TWO;

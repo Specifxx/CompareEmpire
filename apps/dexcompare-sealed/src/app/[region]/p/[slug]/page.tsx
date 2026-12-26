@@ -198,7 +198,7 @@ export async function generateMetadata({ params }: { params: { region: string; s
     return detailIndexed(x.region) && !productNoindex(p.stats.find((st) => st.market === x.market), p.productType);
   });
   const image = thumb(p.imageUrl, 1200);
-  const title = productTitle({ name: p.name, market: r.market, inName: r.inName, cheapestCents: cheapest?.priceCents ?? null, where });
+  const title = productTitle({ name: p.name, market: r.market, inName: r.inName, cheapestCents: cheapest?.priceCents ?? null, where, onMarketplace: cheapest?.marketplace });
   const plainTitle = typeof title === "string" ? title : title.absolute;
   const meta = pageMeta({
     title: plainTitle,
