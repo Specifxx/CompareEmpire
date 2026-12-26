@@ -1,0 +1,15 @@
+{
+  "game": "Pokémon",
+  "poster": [712094,668496,712102,692939,683774],
+  "lights": ["30 110 230","255 190 70","30 180 170"],
+  "items": [
+    {"id":712094,"name":"Delta Reign Booster Box","slug":"delta-reign-booster-box","r":{"US":[159.99,"Jawbreakers",159.99],"CA":[199.95,"Eclipse Games",199.95],"UK":[154.99,"1 More Go Gaming",154.99],"EU":[189.9,"DEFCON 2.0",180],"AU":[280,"Topdeck Gaming",299.95],"NZ":[359.99,"WP Games",360]}},
+    {"id":692939,"name":"Pitch Black Booster Box","slug":"pitch-black-booster-box","r":{"US":[165,"LA Sports Cards",139.99],"CA":[199.95,"Comfy Hobbies",199.95],"UK":[169.95,"Collectors Edge",169],"EU":[179.9,"Spielewelt",160],"AU":[279.99,"Hobbykitz",269.95],"NZ":[310,"Game Corner",360]}},
+    {"id":672394,"name":"Perfect Order Booster Box","slug":"perfect-order-booster-box","r":{"US":[149.99,"Black Vault Gaming",139.99],"CA":[209.99,"Flaring Lair",200],"UK":[170,"PokePhD",179.95],"EU":[179.95,"Factory Cards TCG",179],"AU":[251.95,"Gameology",285],"NZ":[300,"Game Corner",339.88]}},
+    {"id":684444,"name":"Chaos Rising Booster Box","slug":"chaos-rising-booster-box","r":{"US":[159.99,"Jawbreakers",139.99],"CA":[199.99,"Breakaway Sports Cards",199.95],"UK":[179.95,"The Game Collection",189.95],"EU":[179.99,"CardyX",160],"AU":[269.95,"Grand J Games",269.95],"NZ":[340,"Game Corner",340]}},
+    {"id":668496,"name":"Ascended Heroes Elite Trainer Box","slug":"ascended-heroes-elite-trainer-box","r":{"US":[119.99,"STG Cards",118.99],"CA":[179.99,"All-In Hobby Sports",194.95],"UK":[139.95,"Buy Any Cards",139.95],"EU":[120,"Games Link",124.9],"AU":[199,"Cardbot",239.95],"NZ":[239.99,"PlayX",349.99]}},
+    {"id":704143,"name":"30th Celebration Elite Trainer Box","slug":"30th-celebration-elite-trainer-box","r":{"US":[98.95,"Realgoodeal",90],"CA":[139,"Cardera Co",138.85],"UK":[89.99,"Trainer's Haven",110],"EU":[109.95,"Beam Card Shop",115.99],"AU":[219.95,"Dropstore",200],"NZ":[269,"TCG Mana Vault",260]}},
+    {"id":712102,"name":"Delta Reign Elite Trainer Box","slug":"delta-reign-elite-trainer-box","r":{"US":[54.99,"Collector Store",59.99],"CA":[79.99,"All-In Hobby Sports",94.99],"UK":[69.95,"Cosmic Collectables",59.99],"EU":[69.9,"Versus Game Center",64.95],"AU":[139.95,"The Wandering Collector",110],"NZ":[125,"Game Corner",145]}},
+    {"id":683774,"name":"Ninja Spinner Booster Box (Japanese)","slug":"ninja-spinner-m4-japanese-booster-box","r":{"US":[60.99,"Blue Mist",68.35],"CA":[99.99,"Overtime Sportscards",104.99],"UK":[49.95,"Collectors Kingdom",63],"EU":[67.5,"Deichcards",69.99],"AU":[99.95,"Low Pop Trading Co",116],"NZ":[169.99,"I'm Your Wardrobe",168.88]}}
+  ]
+}
