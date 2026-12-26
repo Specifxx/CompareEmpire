@@ -4593,3 +4593,5 @@ Owner: "be ready for big card launches for dexcompare - lets start now". Checked
 - **Flowing Fists' Build & Battle Box lists at $21.99** (its distributor), not the series' $29.99: four shops at $29.99 were passing as
   "at MSRP". The guide's series table still shows the tier. Wonderful Waters is dated 6 March (distributor and shops), not 29 January.
 - How it all runs: `docs/LAUNCH-RUNBOOK.md`.
+- **"Notify me" browser alerts stay on until 31 March 2027** (`PUSH_TRIAL_END`, was 18 January). The two-week trial of 21 December would
+  have ended days before the first of these launches, which is what the button is for. Agreed inside the project, not by the owner in person.
