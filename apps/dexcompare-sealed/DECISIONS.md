@@ -4606,3 +4606,30 @@ Owner: "Premium is still super glitchy on mobile phones and also I don't want tw
 - `PremiumMenu` is now ONE link for everyone, the same width before and after the account answers (this browser remembers the last
   plan). For a visitor a tap opens the list; a member goes to the dashboard. A tap before the scripts arrive still leads there. The
   list hangs from `<body>` and on a phone is a sheet under the header with its own scroll. `tests/premium-menu-phone.test.ts`.
+
+## 2026-12-26: a guide opens with its answer, right under its title
+
+ChatGPT's own index keeps a page's address, its title and about 200 characters counted from the h1. On 23 December that was, for 101 of
+the 105 guides here and on MTG Compare, "By Bill and George · Updated … · prices checked 5 hours ago · On this page 6 sections": the
+byline and the contents, not a word of the answer. It reads the guides of this site about 400 times a day.
+
+- **The opening comes first.** The guide page draws `outline.intro` between the h1 and the byline (`guides/[slug]` in both `[region]` and
+  `(site)`). A guide with its own answer line (the ranked ones) keeps that there and its opening in the body. Nothing else moved: titles,
+  descriptions, headings and the order of the sections are as they were.
+- **Its first sentence is the answer**: a price, the country and the day (`OnDay`, "on 23 Dec 2026", never "today": the text is kept for
+  weeks). On today's data 57 of the 65 US guides have a price and its day inside those 200 characters (27 of 64 on 23 December).
+  `tests/guides.test.ts` holds every guide in every region to it, except the ones whose answer is words (`ANSWER_IN_WORDS`). The Boxing
+  Day guides' own line gives its day too, and names their most stocked product in few enough words that its price is inside.
+- **The card guides give card prices.** "Delta Reign chase cards", its card list and eight more said that the site has no prices for single
+  cards. It has had them since 30 November (`data/cards/chase.json`, the set page's own block): TCGplayer's market price of a set's eight
+  dearest cards. The guides show those eight as a plain table, with the day they were read, for a set that is out; never an ask, never a
+  pull rate. The link under the table goes to the set's page with every card and its price (`cardList`, `/card-prices/<set>`), and the
+  card value guide opens with the card search: both still sent a reader away for a price that has its own page here since 25 December.
+- **Found on the way.** Gift guides counted pre-orders of a set that isn't out as "in stock" (`onShelf`). The Black Friday guide still told
+  readers to get ready for it (`over`: it now leads to the sale in season). "2026 in sets" said that we keep no price history. The case
+  guide's "biggest saving" could be one shop's lone price; it takes two sellers now.
+- **A job that installs nothing.** `indexnow-submit.yml` runs its script with no `npm ci`, so one import that reaches a package stops it
+  while every check stays green; on MTG Compare that cost three days of telling Bing about new prices. `tests/no-install-jobs.test.ts`
+  loads such a script without `node_modules`.
+- **Read about 9 January:** how often ChatGPT's index reads the guides and ChatGPT opens them, against 395 and 41 on 22 December. Undo: draw
+  `outline.intro` at the head of `GuideBody` again instead of in the two pages.

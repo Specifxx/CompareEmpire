@@ -5,7 +5,7 @@
 // country-prices-data.ts), so tests render it from fixtures. No JSX runs when this module loads.
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { Checked, Lede, Note, PACK_SOURCE, Prose, StackTable, type GuideSection } from "./kit";
+import { Checked, Lede, Note, OnDay, PACK_SOURCE, Prose, StackTable, type GuideSection } from "./kit";
 import { money } from "@/lib/format";
 import { preorderPath } from "@/lib/preorder-guides";
 import { REGION_LIST, type RegionInfo } from "@/lib/regions";
@@ -132,6 +132,9 @@ export function countryOutline(data: CountryData): { intro: ReactNode; sections:
   const usMsrp = (code: string) => usMsrpCents("booster-box", code) != null && !!marketLines(data.cards, code, BOX).find((l) => l.r.market === "US")?.p;
   const etb = lead ? marketLines(data.cards, lead.code, "Elite Trainer Box") : [];
   const bundle = lead ? marketLines(data.cards, lead.code, "Booster Bundle") : [];
+  // The opening's prices: the newest set that is out (an upcoming set can lead the tables), its cheapest box in each market.
+  const out = sets.find((s) => s.releaseDate <= data.today) ?? null;
+  const outLines = (out ? marketLines(data.cards, out.code, BOX) : []).filter((l) => l.p);
   const faqs = countryFaqs(lead ? { set: lead, lines: leadLines } : null, data.today);
 
   const sections: GuideSection[] = [];
@@ -364,20 +367,35 @@ export function countryOutline(data: CountryData): { intro: ReactNode; sections:
   return {
     intro: (
       <Lede>
-        DexCompare compares Pokémon sealed prices in {inWords(REGION_LIST.length)} markets: {REGION_LIST.map((r) => r.inName).join(", ").replace(/, ([^,]*)$/, " and $1")}. Here’s
-        what the same booster box costs in each today, in each market’s own currency and per pack, and how to compare them fairly.
+        {out && outLines.length > 1 && (
+          <>
+            A {out.name} booster box costs from{" "}
+            {outLines.map((l, i) => (
+              <Fragment key={l.r.region}>
+                {i > 0 && (i === outLines.length - 1 ? " and " : ", ")}
+                <strong>
+                  {l.r.market === "US" && "US"}
+                  {money(l.p!.lowestPriceCents, l.r.market)}
+                </strong>{" "}
+                in {l.r.inName}
+                {i === 0 && <OnDay iso={data.checked} />}
+              </Fragment>
+            ))}
+            . Each is that market’s cheapest price in stock, in its own currency and before delivery.{" "}
+          </>
+        )}
+        Below: what the same booster boxes cost in all {inWords(REGION_LIST.length)} markets we compare, what a pack works out to in each, and how to compare them fairly.
       </Lede>
     ),
     sections,
   };
 }
 
-/** The article's body: the intro, then each section under its anchored H2. */
+/** The article's body: each section under its anchored H2 (the page draws the intro under its h1). */
 export function CountryBody({ data }: { data: CountryData }) {
-  const { intro, sections } = countryOutline(data);
+  const { sections } = countryOutline(data);
   return (
     <>
-      <div className="mt-8">{intro}</div>
       {sections.map((s) => (
         <Fragment key={s.id}>
           <section aria-labelledby={s.id} className="mt-12">

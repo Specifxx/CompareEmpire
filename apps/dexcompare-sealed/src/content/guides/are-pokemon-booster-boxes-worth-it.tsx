@@ -17,6 +17,7 @@ import {
   LiveBlock,
   linesFor,
   MsrpNote,
+  OnDay,
   perPackOf,
   PriceTable,
   Prose,
@@ -35,17 +36,21 @@ const GUIDE = GUIDE_BY_SLUG.get("are-pokemon-booster-boxes-worth-it")!;
 
 const label = (l: PriceLine) => (TYPE_BY_LABEL.get(l.label)?.label ?? l.label).toLowerCase();
 
-/** One sentence per set: what a pack costs in the box against the cheapest other way to buy the same set's packs, right now. */
-export function boxVerdict(lines: PriceLine[], setName: string, r: RegionInfo): string {
+/** What a pack costs in a set's cheapest box, and in the cheapest other way to buy the same set's packs (null: none in stock). */
+export function boxAgainst(lines: PriceLine[]): { boxPP: number | null; best: { l: PriceLine; pp: number } | null } {
   const box = lines.find((l) => l.label === "Booster Box");
-  const boxPP = box?.p ? perPackOf(box.p).perPack : null;
   const others = lines
     .filter((l) => l.label !== "Booster Box" && l.p)
     .map((l) => ({ l, pp: perPackOf(l.p!).perPack }))
     .filter((x): x is { l: PriceLine; pp: number } => x.pp != null)
     .sort((a, b) => a.pp - b.pp);
+  return { boxPP: box?.p ? perPackOf(box.p).perPack : null, best: others[0] ?? null };
+}
+
+/** One sentence per set: what a pack costs in the box against the cheapest other way to buy the same set's packs, right now. */
+export function boxVerdict(lines: PriceLine[], setName: string, r: RegionInfo): string {
+  const { boxPP, best } = boxAgainst(lines);
   if (boxPP == null) return `No ${setName} booster box is in stock in ${r.inName} right now.`;
-  const best = others[0];
   if (!best) return `Right now a pack costs ${money(boxPP, r.market)} in the ${setName} box, and no bundle or single pack of the set is in stock to compare it with.`;
   if (boxPP < best.pp)
     return `Right now a pack costs ${money(boxPP, r.market)} in the box: ${money(best.pp - boxPP, r.market)} less than the cheapest ${label(best.l)} (${money(best.pp, r.market)} a pack).`;
@@ -57,6 +62,13 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   const box = fixedPacks("booster-box");
   const [etbNow] = packsBySeries("etb");
   const sets = data.sets.map(setOf).filter((s): s is NonNullable<typeof s> => !!s);
+  // The opening's sum: the sets whose box and packs can both be bought today, the newest one's two prices, and how many boxes win.
+  const sums = sets.flatMap((s) => {
+    const { boxPP, best } = boxAgainst(linesFor(data.bySet[s.code], BOX_GUIDE_TYPES, s));
+    return boxPP != null && best ? [{ s, boxPP, best }] : [];
+  });
+  const wins = sums.filter((x) => x.boxPP < x.best.pp).length;
+  const newest = sums[0] ?? null;
 
   const sections: GuideSection[] = [
     {
@@ -190,8 +202,14 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   return {
     intro: (
       <Lede>
-        Whether a box is worth it comes down to what you want from it, and the cards inside any pack are random. What we can show is the arithmetic: what one pack costs
-        when you buy a box, against a bundle or single packs of the same set, in {r.inName} today.
+        {newest && (
+          <>
+            On price per pack, {wins === sums.length ? "yes" : wins === 0 ? "no" : `for ${wins} of the ${sums.length} newest sets`}: in {r.inName}
+            <OnDay iso={data.checked} /> a {newest.s.name} pack costs <strong>{money(newest.boxPP, r.market)}</strong> in the booster box and{" "}
+            <strong>{money(newest.best.pp, r.market)}</strong> in the cheapest {label(newest.best.l)}.{" "}
+          </>
+        )}
+        Whether a box is worth it to you depends on what you want from it: the cards inside any pack are random. Below, the same sum for each recent set.
       </Lede>
     ),
     sections,

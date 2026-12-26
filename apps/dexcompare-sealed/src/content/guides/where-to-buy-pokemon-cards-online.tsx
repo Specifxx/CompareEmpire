@@ -3,6 +3,7 @@
 // (what is in stock, by product type, and from what price). Then how the stores are chosen (the About page's facts), a checklist for a
 // new store phrased as checks (never claims about any store), and the usual close.
 import Link from "next/link";
+import { Fragment } from "react";
 import { money, plural } from "@/lib/format";
 import type { RegionInfo } from "@/lib/regions";
 import { TYPE_BY_LABEL } from "@/lib/sealed-title";
@@ -16,6 +17,7 @@ import {
   Lede,
   LiveBlock,
   NextLinks,
+  OnDay,
   Prose,
   StackTable,
   typeHref,
@@ -34,12 +36,36 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   const stores = data.stores.filter((s) => STORE_BY_KEY.has(s.store));
   const types = SHOWN_TYPES.map((label) => data.types.find((t) => t.productType === label)).filter((t): t is NonNullable<typeof t> => !!t && t.inStock > 0);
   const us = r.market === "US";
+  // The opening names the three stores with the most in stock; a marketplace (TCGplayer) is no store and gets its own words.
+  const most = stores.filter((s) => s.inStock > 0 && STORES.some((x) => x.key === s.store)).slice(0, 3);
+  const market = stores.find((s) => s.inStock > 0 && !STORES.some((x) => x.key === s.store)) ?? null;
 
   return {
     intro: (
       <Lede>
+        {most.length > 1 && (
+          <>
+            The {r.adjective} stores with the most Pokémon sealed products in stock
+            <OnDay iso={data.checked} /> are{" "}
+            {most.map((s, i) => (
+              <Fragment key={s.store}>
+                {i > 0 && (i === most.length - 1 ? " and " : ", ")}
+                <Link href={`/${r.region}/stores/${s.store}`} prefetch={false} className="font-semibold text-brand hover:underline">
+                  {STORE_BY_KEY.get(s.store)!.name}
+                </Link>{" "}
+                ({s.inStock})
+              </Fragment>
+            ))}
+            {market && (
+              <>
+                ; the {STORE_BY_KEY.get(market.store)!.name} marketplace lists {market.inStock.toLocaleString("en-US")}
+              </>
+            )}
+            .{" "}
+          </>
+        )}
         DexCompare compares <strong>{plural(count, `${r.adjective} store`)}</strong> that sell Pokémon TCG sealed product online{us ? ", plus TCGplayer" : ""}, every price in{" "}
-        {r.currency}. Here’s who has the most in stock in {r.inName} today, what you can buy, and what to check before you order from a store you haven’t used.
+        {r.currency}. Below: what to check before you order from a store you haven’t used.
       </Lede>
     ),
     sections: [

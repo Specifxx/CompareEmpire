@@ -1,10 +1,12 @@
-// Guide: how to check a Pokémon card's value. DexCompare has no single-card prices, so for singles the guide teaches the method
-// (identify the exact card, its condition, recent sold listings, the middle sale, not asking prices) and never quotes a price. For
+// Guide: how to check a Pokémon card's value. Every English card has a page with its market prices (/card-prices, since 2026-12-25), so
+// the guide sends a reader there first, and teaches the method for what a market price can't say: the exact card, its condition, recent
+// sold listings, the middle sale, not asking prices. For
 // sealed product it shows the method on the site's own data: today's deals (data.deals, lib/deals.ts: the cheapest in-stock price
 // under the median of three or more stores) and the newest released set's cheapest box, ETB and bundle with their median
 // (ProductStat.medianOpenCents), read the way the value checker reads a price: under the cheapest store, between the cheapest and
 // the median, or above the median. Pairs with the value checker, trade calculator and grading value calculator (src/content/tools).
 import Link from "next/link";
+import { CARDS_HUB } from "@/lib/card-prices";
 import { CALENDAR_TYPES } from "@/lib/data";
 import { dealPct } from "@/lib/deals";
 import { money, plural } from "@/lib/format";
@@ -50,8 +52,11 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   return {
     intro: (
       <Lede>
-        A Pokémon card is worth what the <strong>same card, in the same condition, recently sold for</strong>, not what sellers are asking. For sealed product, the
-        reference is what stores charge today. Here’s how to check both, step by step, with today’s store prices in {r.inName} to show how a price is read.
+        A Pokémon card is worth what the <strong>same card, in the same condition, recently sold for</strong>, not what sellers are asking.{" "}
+        <Link href={CARDS_HUB} prefetch={false} className="font-semibold text-brand hover:underline">
+          Look up any English card’s market price
+        </Link>{" "}
+        by name, set or number. For sealed product, the reference is what stores in {r.inName} charge today. Here’s how to check both, step by step.
       </Lede>
     ),
     sections: [
@@ -150,7 +155,13 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
                 </>,
               ]}
             />
-            <Note>DexCompare compares sealed product only, so it has no single-card prices. For a single, sold listings are the reference to use.</Note>
+            <Note>
+              Every English card has{" "}
+              <Link href={CARDS_HUB} prefetch={false} className="underline">
+                a page here
+              </Link>{" "}
+              with TCGplayer’s market price and Cardmarket’s trend price. For a worn or graded card, sold listings in that condition or grade are the better reference.
+            </Note>
           </>
         ),
       },

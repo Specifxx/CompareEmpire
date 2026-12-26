@@ -25,6 +25,7 @@ import {
   LiveBlock,
   NextLinks,
   Note,
+  OnDay,
   PACK_SOURCE,
   perPackOf,
   productHref,
@@ -55,6 +56,9 @@ export const PER_BAND = 6;
 export const MIN_STORES = 2;
 /** …and at most this many times the middle price of its type today: an out-of-print outlier is a collector's buy, not a gift pick. */
 export const MAX_OVER_MEDIAN = 1.5;
+
+/** Priced and in stock today. An unreleased set's product counts as "open" while stores take pre-orders, and that is no gift for this month. */
+export const onShelf = (p: ProductCardData, today: string): boolean => p.inStockStores > 0 && !!p.lowestPriceCents && !(p.releaseDate && p.releaseDate > today);
 
 /**
  * One band's picks: products of the band's types priced in [from, to), in stock at MIN_STORES or more, at most MAX_OVER_MEDIAN times
@@ -114,7 +118,7 @@ function Picks({ r, picks }: { r: RegionInfo; picks: readonly ProductCardData[] 
 export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   const m = (c: number | null | undefined) => money(c ?? null, r.market);
   const bands = BANDS.map((b) => ({ ...b, picks: bandPicks(data.cards, b, data.today) }));
-  const open = data.cards.filter((p) => p.inStockStores > 0 && p.lowestPriceCents);
+  const open = data.cards.filter((p) => onShelf(p, data.today));
   const cheapest = [...open].sort((a, b) => a.lowestPriceCents! - b.lowestPriceCents!)[0] ?? null;
   const sets = [...new Set(bands.flatMap((b) => b.picks.map((p) => p.setCode)).filter((c): c is string => !!c))]
     .map((c) => SET_BY_CODE.get(c)!)
@@ -256,7 +260,8 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
       <Lede>
         {cheapest ? (
           <>
-            {plural(typesInStock.length, "kind")} of Pokémon TCG gift {typesInStock.length === 1 ? "is" : "are"} in stock at Australian stores today, from <strong>{m(cheapest.lowestPriceCents)}</strong>.{" "}
+            {plural(typesInStock.length, "kind")} of Pokémon TCG gift {typesInStock.length === 1 ? "is" : "are"} in stock at Australian stores
+            <OnDay iso={data.checked} />, from <strong>{m(cheapest.lowestPriceCents)}</strong>.{" "}
           </>
         ) : (
           <>Nothing from these product types is in stock at an Australian store right now. </>

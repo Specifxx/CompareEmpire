@@ -24,6 +24,7 @@ import {
   MsrpNote,
   NextLinks,
   Note,
+  OnDay,
   PACK_SOURCE,
   perPackOf,
   PriceTable,
@@ -281,7 +282,9 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
       <Lede>
         {box ? (
           <>
-            The Delta Reign booster box costs from <strong>{m(box.lowestPriceCents)}</strong> in {r.inName} today{!out && <>, on pre-order</>}
+            The Delta Reign booster box costs from <strong>{m(box.lowestPriceCents)}</strong> in {r.inName}
+            <OnDay iso={data.checked} />
+            {!out && <>, on pre-order</>}
             {boxPP?.perPack != null && <> ({m(boxPP.perPack)} a pack)</>}.{" "}
           </>
         ) : (

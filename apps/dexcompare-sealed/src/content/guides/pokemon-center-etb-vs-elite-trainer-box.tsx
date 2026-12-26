@@ -19,6 +19,7 @@ import {
   linesFor,
   MsrpNote,
   Note,
+  OnDay,
   PACK_SOURCE,
   PriceTable,
   Prose,
@@ -45,6 +46,11 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   const [pcNow] = pc;
   const extra = pcNow.packs - etbNow.packs;
   const sets = data.sets.map(setOf).filter((s): s is NonNullable<typeof s> => !!s);
+  // The opening's prices: the newest set with both boxes in stock today.
+  const pair = sets.flatMap((s) => {
+    const [etb, center] = linesFor(data.bySet[s.code], LABELS, s).map((l) => l.p);
+    return etb && center ? [{ s, etb, center }] : [];
+  })[0];
 
   const sections: GuideSection[] = [
     {
@@ -204,8 +210,14 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   return {
     intro: (
       <Lede>
-        A Pokémon Center Elite Trainer Box holds <strong>{pcNow.packs} booster packs</strong> to the retail box’s <strong>{etbNow.packs}</strong> in {seriesPhrase(pcNow.series)} sets,
-        and adds a stamped promo. Here’s the full difference, and what a pack costs in each in {r.inName} today.
+        A Pokémon Center ETB holds <strong>{pcNow.packs} packs</strong> to the retail box’s <strong>{etbNow.packs}</strong>
+        {pair ? (
+          <>
+            : <strong>{money(pair.center.lowestPriceCents, r.market)}</strong> against <strong>{money(pair.etb.lowestPriceCents, r.market)}</strong> for {pair.s.name} in {r.inName}
+            <OnDay iso={data.checked} />
+          </>
+        ) : null}
+        . It also has a stamped promo. Those are the counts in {seriesPhrase(pcNow.series)} sets. Below: the full difference, and what a pack costs in each.
       </Lede>
     ),
     sections,

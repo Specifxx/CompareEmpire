@@ -20,6 +20,7 @@ import {
   linesFor,
   MsrpNote,
   Note,
+  OnDay,
   PriceTable,
   Prose,
   SetGroup,
@@ -27,6 +28,7 @@ import {
   setHref,
   setOf,
   typeHref,
+  whereText,
   whereToBuy,
   type BodyProps,
   type GuideOutline,
@@ -42,6 +44,8 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   const shown = data.sets.map(setOf).filter((s): s is NonNullable<typeof s> => !!s);
   const later = upcoming.filter((s) => !data.sets.includes(s.code));
   const next = upcoming[0] ?? null;
+  // The opening's price: the next set's booster box on pre-order today, or the first of its other headline products that is.
+  const first = next ? (linesFor(data.bySet[next.code], CALENDAR_TYPES, next, true).find((l) => l.p) ?? null) : null;
   const box = fixedPacks("booster-box");
   const bundle = fixedPacks("booster-bundle");
   const [etbNow] = packsBySeries("etb");
@@ -53,8 +57,18 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   return {
     intro: (
       <Lede>
-        A pre-order lets you order a set’s products before the set is released. Here’s what a pre-order means on DexCompare, how to compare pre-order prices, what to check
-        before you pay, and which sets you can pre-order in {r.inName} right now.
+        {next && (
+          <>
+            The next Pokémon set is <strong>{next.name}</strong>, out on {formatRelease(next.releaseDate)}.{" "}
+            {first?.p ? (
+              <>
+                Its {first.label === "Elite Trainer Box" ? first.label : first.label.toLowerCase()} is on pre-order from <strong>{money(first.p.lowestPriceCents, r.market)}</strong> in {r.inName}
+                <OnDay iso={data.checked} />, at {whereText(first.p)}.{" "}
+              </>
+            ) : null}
+          </>
+        )}
+        A pre-order lets you order a set’s products before its release. Below: what that means here, how to compare pre-order prices, and what to check before you pay.
       </Lede>
     ),
     sections: [

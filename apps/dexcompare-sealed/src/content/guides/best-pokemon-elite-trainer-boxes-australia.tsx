@@ -24,6 +24,7 @@ import {
   LiveBlock,
   NextLinks,
   Note,
+  OnDay,
   PACK_SOURCE,
   perPackOf,
   productHref,
@@ -414,14 +415,14 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
       <Lede>
         {cheapest ? (
           <>
-            {plural(released.length, "Pokémon Elite Trainer Box", "Pokémon Elite Trainer Boxes")} {released.length === 1 ? "is" : "are"} in stock at Australian stores today, from{" "}
-            <strong>{m(cheapest.p.lowestPriceCents)}</strong>.{" "}
+            {plural(released.length, "Pokémon Elite Trainer Box", "Pokémon Elite Trainer Boxes")} {released.length === 1 ? "is" : "are"} in stock at Australian stores
+            <OnDay iso={data.checked} />, from <strong>{m(cheapest.p.lowestPriceCents)}</strong>.{" "}
           </>
         ) : (
           <>No Pokémon Elite Trainer Box is in stock at an Australian store right now. </>
         )}
         The best one to buy depends on what you want from it, so here they are by set, by price per pack and by how many stores have them, with the Pokémon Center ETBs and
-        pre-orders apart. Every number is today&rsquo;s, from the stores&rsquo; own listings.{" "}
+        pre-orders apart.{" "}
         <Link href={`/${r.region}/type/elite-trainer-boxes`} prefetch={false} className={LINK}>
           All ETBs in Australia →
         </Link>

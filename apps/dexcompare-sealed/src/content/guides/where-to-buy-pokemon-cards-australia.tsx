@@ -6,6 +6,7 @@
 // about any store), the half-the-median red flag (deals.ts DEAL_MIN_RATIO) and the tools. No postage prices or thresholds: they vary by
 // store, so the guide says to check them.
 import Link from "next/link";
+import { Fragment } from "react";
 import { toolHref } from "@/content/tools";
 import { CALENDAR_TYPES } from "@/lib/data";
 import { DEAL_MIN_RATIO } from "@/lib/deals";
@@ -26,6 +27,7 @@ import {
   LiveBlock,
   NextLinks,
   Note,
+  OnDay,
   PriceTable,
   Prose,
   setHref,
@@ -47,6 +49,7 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   const count = storesInMarket(r.market).length;
   const stores = data.stores.filter((s) => STORE_BY_KEY.has(s.store));
   const top = stores[0] ?? null;
+  const most = stores.filter((s) => s.inStock > 0).slice(0, 3);
   const types = SHOWN_TYPES.map((label) => data.types.find((t) => t.productType === label)).filter((t): t is NonNullable<typeof t> => !!t && t.inStock + t.preorder > 0);
   const set = data.sets.map(setOf).find((s) => !!s) ?? null;
   const lines = set ? linesFor(data.bySet[set.code], CALENDAR_TYPES, set) : [];
@@ -57,8 +60,24 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   return {
     intro: (
       <Lede>
+        {most.length > 1 && (
+          <>
+            The Australian stores with the most Pokémon sealed products in stock
+            <OnDay iso={data.checked} /> are{" "}
+            {most.map((s, i) => (
+              <Fragment key={s.store}>
+                {i > 0 && (i === most.length - 1 ? " and " : ", ")}
+                <Link href={`/${r.region}/stores/${s.store}`} prefetch={false} className="font-semibold text-brand hover:underline">
+                  {STORE_BY_KEY.get(s.store)!.name}
+                </Link>{" "}
+                ({s.inStock})
+              </Fragment>
+            ))}
+            .{" "}
+          </>
+        )}
         DexCompare compares <strong>{plural(count, "Australian store")}</strong> that sell Pokémon TCG sealed product online, every price in Australian dollars with GST already
-        included. Below: who has the most in stock today, what the newest set costs, how to weigh postage and pre-orders, and when a local shop or eBay is the better call.
+        included. Below: what the newest set costs, how to weigh postage and pre-orders, and when a local shop or eBay is the better call.
       </Lede>
     ),
     sections: [

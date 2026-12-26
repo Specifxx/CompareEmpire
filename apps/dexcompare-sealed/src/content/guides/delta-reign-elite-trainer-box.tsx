@@ -23,6 +23,7 @@ import {
   MsrpNote,
   NextLinks,
   Note,
+  OnDay,
   PACK_SOURCE,
   perPackOf,
   productHref,
@@ -416,12 +417,14 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
       <Lede>
         {now.length ? (
           <>
-            The Delta Reign Elite Trainer Box is in stock at {plural(now.length, `${r.adjective} store`)} today, from <strong>{m(now[0].priceCents)}</strong>
+            The Delta Reign Elite Trainer Box is in stock at {plural(now.length, `${r.adjective} store`)}
+            <OnDay iso={data.checked} />, from <strong>{m(now[0].priceCents)}</strong>
             {packs ? <> ({per(now[0].priceCents)} a pack)</> : null}.{" "}
           </>
         ) : etb ? (
           <>
-            The Delta Reign Elite Trainer Box costs from <strong>{m(etb.lowestPriceCents)}</strong> in {r.inName} today.{" "}
+            The Delta Reign Elite Trainer Box costs from <strong>{m(etb.lowestPriceCents)}</strong> in {r.inName}
+            <OnDay iso={data.checked} />.{" "}
           </>
         ) : (
           <>No {r.adjective} store we track has the Delta Reign Elite Trainer Box to ship now. </>

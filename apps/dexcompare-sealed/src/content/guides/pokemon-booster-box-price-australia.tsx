@@ -11,7 +11,7 @@ import type { GuideData } from "./data";
 import { fixedPacks } from "./facts";
 import { GUIDE_BY_SLUG } from "./index";
 import { BoxTable, boxRows, cheapestBySet, median } from "./booster-box-kit";
-import { Checklist, Decisions, GuideBody, guideHref, Lede, LiveBlock, NextLinks, Note, PACK_SOURCE, Prose, SetChips, typeHref, whereToBuy, type BodyProps, type GuideOutline, type GuideSection } from "./kit";
+import { Checklist, Decisions, GuideBody, guideHref, Lede, LiveBlock, NextLinks, Note, OnDay, PACK_SOURCE, Prose, SetChips, typeHref, whereToBuy, type BodyProps, type GuideOutline, type GuideSection } from "./kit";
 
 const GUIDE = GUIDE_BY_SLUG.get("pokemon-booster-box-price-australia")!;
 const LINK = "font-semibold text-brand hover:underline";
@@ -234,7 +234,8 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
       <Lede>
         {cheapest ? (
           <>
-            A Pokémon booster box costs from <strong>{m(cheapest.p.lowestPriceCents)}</strong> in Australia today (the {cheapest.p.name}), and {plural(bySet.length, "set")}{" "}
+            A Pokémon booster box costs from <strong>{m(cheapest.p.lowestPriceCents)}</strong> in Australia
+            <OnDay iso={data.checked} /> (the {cheapest.p.name}), and {plural(bySet.length, "set")}{" "}
             {bySet.length === 1 ? "has" : "have"} a box in stock at Australian stores.{" "}
           </>
         ) : (

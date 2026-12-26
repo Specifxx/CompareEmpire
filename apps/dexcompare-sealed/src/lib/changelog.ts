@@ -20,6 +20,11 @@ export function changeDate(iso: string): string {
 export const fromVisitors = (list: readonly Change[]) => list.filter((c) => c.from);
 
 export const CHANGES: readonly Change[] = [
+  { date: "2026-12-26", what: "Every guide opens with its answer right under its title: today's price, the country and the day we checked. The author line and the contents come after it." },
+  {
+    date: "2026-12-26",
+    what: "The chase card guides and the Delta Reign card list show what the set's most valuable cards sell for on TCGplayer and lead to every card's price. They still said that we have no card prices, though every set page has shown them since 30 November.",
+  },
   { date: "2026-12-25", what: "Card prices: every English Pokémon card has a page with TCGplayer's price in US dollars and Cardmarket's in euros. Search by name, set or number." },
   { date: "2026-12-22", what: "The compare, cheapest packs, at-MSRP, Japanese, release dates and older sets pages open with their answer: today's price, who has it and the day we checked." },
   { date: "2026-12-22", what: "The Black Friday and Cyber Monday pages open with two of the day's deals and their prices, before the number of deals." },

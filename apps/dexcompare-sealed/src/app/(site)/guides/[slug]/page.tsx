@@ -43,7 +43,8 @@ export function generateMetadata({ params }: Params): Metadata {
 export default async function CrossMarketGuide({ params }: Params) {
   if (params.slug !== COUNTRY_GUIDE.slug) notFound();
   const data = await loadCountryData();
-  const toc = countryOutline(data).sections.map(({ id, title }) => ({ id, title }));
+  const { intro, sections } = countryOutline(data);
+  const toc = sections.map(({ id, title }) => ({ id, title }));
   const lead = data.sets[0] ? setByCode(data.sets[0]) : null;
   const faqs = countryFaqs(lead ? { set: lead, lines: marketLines(data.cards, lead.code, BOX) } : null, data.today);
   const ld = [
@@ -63,6 +64,9 @@ export default async function CrossMarketGuide({ params }: Params) {
           <header>
             <div className="eyebrow">{COUNTRY_GUIDE.kicker}</div>
             <h1 className="mt-2 ph-h1">{COUNTRY_GUIDE.h1}</h1>
+            <div className="mt-4 sm:mt-5" data-answer="">
+              {intro}
+            </div>
             <p className="ph-meta sm:mt-4">
               <span className="font-medium text-ink">By DexCompare</span>
               <span aria-hidden="true">·</span>

@@ -26,6 +26,7 @@ import {
   MsrpNote,
   NextLinks,
   Note,
+  onDay,
   PACK_SOURCE,
   perPackOf,
   PriceTable,
@@ -82,8 +83,8 @@ export function cheaperOf(a: number | null, b: number | null): "a" | "b" | "clos
   return a < b ? "a" : "b";
 }
 
-/** The headline sentence: which set's cheapest pack is cheaper today, only as far as the numbers say. */
-export function verdict(a: Side, b: Side, r: Pick<RegionInfo, "market" | "inName">): string {
+/** The headline sentence: which set's cheapest pack is cheaper today, only as far as the numbers say. `when`: the opening's own words for "today" ("in the US on 23 Dec 2026"). */
+export function verdict(a: Side, b: Side, r: Pick<RegionInfo, "market" | "inName">, when = "today"): string {
   if (!a.best && !b.best) return `Neither set has a booster box, Elite Trainer Box or booster bundle in stock in ${r.inName} right now, so there’s no price per pack to compare today.`;
   if (!a.best || !b.best) {
     const only = (a.best ? a : b) as Side & { best: NonNullable<Side["best"]> };
@@ -92,12 +93,12 @@ export function verdict(a: Side, b: Side, r: Pick<RegionInfo, "market" | "inName
   }
   const c = cheaperOf(a.best.perPack, b.best.perPack);
   if (c === "close") {
-    return `Too close to call today: the cheapest pack is ${money(a.best.perPack, r.market)} in ${a.set.name} and ${money(b.best.perPack, r.market)} in ${b.set.name}, within ${CLOSE_PCT}% of each other.`;
+    return `Too close to call ${when}: the cheapest pack is ${money(a.best.perPack, r.market)} in ${a.set.name} and ${money(b.best.perPack, r.market)} in ${b.set.name}, within ${CLOSE_PCT}% of each other.`;
   }
   const [win, lose] = c === "a" ? [a, b] : [b, a];
   const w = win.best!;
   const l = lose.best!;
-  return `${win.set.name} is cheaper per pack today: ${money(w.perPack, r.market)} in its ${inline(w.p.productType)}, against ${money(l.perPack, r.market)} in ${lose.set.name}’s ${inline(l.p.productType)}, ${money(l.perPack - w.perPack, r.market)} a pack less.`;
+  return `${win.set.name} is cheaper per pack ${when}: ${money(w.perPack, r.market)} in its ${inline(w.p.productType)}, against ${money(l.perPack, r.market)} in ${lose.set.name}’s ${inline(l.p.productType)}, ${money(l.perPack - w.perPack, r.market)} a pack less.`;
 }
 
 /**
@@ -497,8 +498,8 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   return {
     intro: (
       <Lede>
-        {newer.name} and {older.name} are two {newer.series} sets released {plural(gap, "day")} apart. {verdict(A, B, r)} Below: each set’s booster box, Elite Trainer Box
-        and bundle at {storesPhrase(r)}, what each pack costs, and how many stores have them.
+        {verdict(A, B, r, `in ${r.inName} ${onDay(data.checked)}`)} They are two {newer.series} sets released {plural(gap, "day")} apart. Below: each set’s booster box, Elite
+        Trainer Box and bundle at {storesPhrase(r)}, what each pack costs, and how many stores have them.
       </Lede>
     ),
     sections,

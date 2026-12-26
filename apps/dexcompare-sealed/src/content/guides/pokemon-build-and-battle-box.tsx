@@ -26,6 +26,7 @@ import {
   linesFor,
   NextLinks,
   Note,
+  OnDay,
   PACK_SOURCE,
   perPackOf,
   PriceTable,
@@ -106,6 +107,9 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
     .filter((x): x is { s: PokemonSet; p: ProductCardData } => !!x.p)
     .slice(0, BB_ROWS);
   const anyUpcoming = listed.some(({ s }) => s.releaseDate > data.today);
+  // The opening's price: the newest set that is out and has one in stock.
+  const now = listed.find(({ s }) => s.releaseDate <= data.today) ?? null;
+  const nowPP = now ? perPackOf(now.p).perPack : null;
 
   const sections: GuideSection[] = [
     {
@@ -392,8 +396,18 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   return {
     intro: (
       <Lede>
-        A Pokémon Build & Battle Box is the Prerelease kit: <strong>{packs} booster packs</strong> of a new set, a promo card and a deck to build them into. Here’s what’s
-        inside, how it’s used, and what a pack in one costs in {r.inName} today against a bundle or an Elite Trainer Box of the same set.
+        {now ? (
+          <>
+            A {now.s.name} Build &amp; Battle Box costs from <strong>{money(now.p.lowestPriceCents, r.market)}</strong> in {r.inName}
+            <OnDay iso={data.checked} />: <strong>{packs} booster packs</strong>
+            {nowPP != null && <> ({money(nowPP, r.market)} a pack)</>}, a promo card and a deck to build them into. It’s the Prerelease kit of a new set.{" "}
+          </>
+        ) : (
+          <>
+            A Pokémon Build &amp; Battle Box is the Prerelease kit: <strong>{packs} booster packs</strong> of a new set, a promo card and a deck to build them into.{" "}
+          </>
+        )}
+        Below: what’s inside, how it’s used, and its price per pack against a bundle or an Elite Trainer Box of the same set.
       </Lede>
     ),
     sections,

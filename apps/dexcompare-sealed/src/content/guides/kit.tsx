@@ -48,7 +48,10 @@ export interface GuideOutline {
   answer?: readonly Part[];
   /** The list the guide ranks, best first: the page's ItemList. */
   ranking?: readonly ProductCardData[];
-  /** What comes before the first H2: the answer in a sentence or two. */
+  /**
+   * The answer in a sentence or two. The guide page draws it straight under its h1, before the byline and the contents: an assistant's
+   * index keeps about 200 characters from there. So its first sentence holds the price (or the fact) and the day (OnDay), in few words.
+   */
   intro: ReactNode;
   sections: GuideSection[];
   /** The "In this guide" tiles, when the guide picks them itself (a comparison: each side's headline products, side by side). */
@@ -80,13 +83,16 @@ export function adsenseIndex(sections: readonly GuideSection[]): number {
   return i < sections.length - 1 ? i : -1;
 }
 
-/** The article's body: the intro, then each section under its anchored H2, with the guide's one eBay strip after the first live block. */
+/**
+ * The article's body: each section under its anchored H2, with the guide's one eBay strip after the first live block. The guide page has
+ * drawn the intro under its h1 already; a guide with a live answer there (`answer`) keeps its intro here.
+ */
 export function GuideBody({ guide, r, outline, data }: { guide: Guide; r: RegionInfo; outline: GuideOutline; data?: GuideData }) {
   const at = stripIndex(outline.sections);
   const adAt = ADSENSE_CLIENT && ADSENSE_GUIDE_SLOT ? adsenseIndex(outline.sections) : -1;
   return (
     <>
-      <div className="mt-8">{outline.intro}</div>
+      {outline.answer?.length ? <div className="mt-8">{outline.intro}</div> : null}
       <GuideProducts r={r} data={data} products={outline.products} />
       {outline.sections.map((s, i) => (
         <Fragment key={s.id}>
@@ -113,7 +119,7 @@ export function Prose({ children }: { children: ReactNode }) {
 
 /** The opening answer: a little larger than the prose under it. */
 export function Lede({ children }: { children: ReactNode }) {
-  return <p className="text-pretty text-lg leading-8 text-ink/85 sm:text-xl sm:leading-9 [&_strong]:font-semibold [&_strong]:text-ink">{children}</p>;
+  return <p className="text-pretty text-[17px] leading-7 text-ink/85 sm:text-xl sm:leading-9 [&_strong]:font-semibold [&_strong]:text-ink">{children}</p>;
 }
 
 /** A quiet aside: an info icon and a sentence or two. */
@@ -198,6 +204,24 @@ export function Checked({ iso }: { iso: string | null }) {
       {dayMonthYear(iso) && <> · <span data-checked-date="">{dayMonthYear(iso)}</span></>}
     </>
   );
+}
+
+/** The day the prices were checked, inside an opening sentence: " on 23 Dec 2026", or " today" when none is known. */
+export function OnDay({ iso }: { iso: string | null }) {
+  const day = iso ? dayMonthYear(iso) : "";
+  if (!day) return <> today</>;
+  return (
+    <>
+      {" "}
+      on <span data-checked-date="">{day}</span>
+    </>
+  );
+}
+
+/** The same, for a sentence built as text: "on 23 Dec 2026", or "today". */
+export function onDay(iso: string | null): string {
+  const day = iso ? dayMonthYear(iso) : "";
+  return day ? `on ${day}` : "today";
 }
 
 /** A block of the region's live prices: what it is, when the prices were checked, the content, and where to go next. */

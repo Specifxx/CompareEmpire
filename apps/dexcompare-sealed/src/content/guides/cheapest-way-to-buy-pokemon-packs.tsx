@@ -20,6 +20,7 @@ import {
   MsrpNote,
   NextLinks,
   Note,
+  OnDay,
   PACK_SOURCE,
   perPackOf,
   ProductTh,
@@ -60,6 +61,9 @@ export function rankByPerPack(cards: readonly ProductCardData[]): { p: ProductCa
 export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   const ranked = rankByPerPack(data.cards);
   const top = ranked[0] ?? null;
+  // The opening names the cheapest way to buy several packs; one pack on its own is a second sentence, and only when it is cheaper still.
+  const bulk = ranked.find((x) => x.packs > 1) ?? null;
+  const single = ranked.find((x) => x.packs === 1) ?? null;
   const box = fixedPacks("booster-box");
   const bundle = fixedPacks("booster-bundle");
   const [etbNow] = packsBySeries("etb");
@@ -267,8 +271,19 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   return {
     intro: (
       <Lede>
-        The cheapest way to buy Pokémon packs is to compare <strong>price per pack</strong> across products and stores. Here’s which product gives the cheapest pack at{" "}
-        {storesPhrase(r)} today, and the checks that save money on any order.
+        {bulk && (
+          <>
+            The cheapest way to buy Pokémon packs in {r.inName}
+            <OnDay iso={data.checked} /> is the <strong>{bulk.p.name}</strong>: <strong>{money(bulk.perPack, r.market)}</strong> a pack ({money(bulk.p.lowestPriceCents, r.market)} for{" "}
+            {bulk.packs}).{" "}
+            {single && single.perPack < bulk.perPack && (
+              <>
+                One pack on its own starts at {money(single.perPack, r.market)} ({single.p.name}), before delivery.{" "}
+              </>
+            )}
+          </>
+        )}
+        Compare the <strong>price per pack</strong>, not the price: below, the cheapest pack in each kind of product, and the checks that save money on any order.
       </Lede>
     ),
     sections,

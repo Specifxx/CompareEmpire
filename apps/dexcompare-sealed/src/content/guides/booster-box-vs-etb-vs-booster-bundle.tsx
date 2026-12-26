@@ -2,6 +2,7 @@
 // them), the price per pack of each for the four newest released sets in the region today, which suits whom (general guidance, no
 // value claims), the sets sold without a box (sets.ts), and in the US the MSRP per pack (rrp.ts, with RRP_NOTE).
 import Link from "next/link";
+import { Fragment } from "react";
 import { CALENDAR_TYPES } from "@/lib/data";
 import { money } from "@/lib/format";
 import type { RegionInfo } from "@/lib/regions";
@@ -17,7 +18,9 @@ import {
   LiveBlock,
   linesFor,
   MsrpNote,
+  OnDay,
   PACK_SOURCE,
+  perPackOf,
   PriceTable,
   Prose,
   SetChips,
@@ -45,6 +48,14 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   const [etbNow, etbBefore] = packsBySeries("etb");
   const noBox = setsWithoutBox();
   const sets = data.sets.map(setOf).filter((s): s is NonNullable<typeof s> => !!s);
+  // The opening's sum: what a pack of the newest set costs in each of the three today, the cheapest first.
+  const newest = sets[0] ?? null;
+  const packIn = linesFor(newest ? data.bySet[newest.code] : undefined, CALENDAR_TYPES, newest)
+    .flatMap((l) => {
+      const { packs, perPack } = l.p ? perPackOf(l.p) : { packs: null, perPack: null };
+      return packs != null && perPack != null ? [{ label: l.label, packs, perPack }] : [];
+    })
+    .sort((a, b) => a.perPack - b.perPack);
 
   const sections: GuideSection[] = [
     {
@@ -221,8 +232,22 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   return {
     intro: (
       <Lede>
-        All three are sealed products from a single set. What separates them is how many packs you get (<strong>{box}</strong>, <strong>{etbNow.packs}</strong> and{" "}
-        <strong>{bundle}</strong>), what comes with the packs, and what each pack ends up costing. Here’s how they compare, with today’s prices from {storesPhrase(r)}.
+        {newest && packIn.length > 1 && (
+          <>
+            In {r.inName}
+            <OnDay iso={data.checked} />, a {newest.name} pack costs{" "}
+            {packIn.map((x, i) => (
+              <Fragment key={x.label}>
+                {i > 0 && (i === packIn.length - 1 ? " and " : ", ")}
+                <strong>{money(x.perPack, r.market)}</strong> in {x.label === "Elite Trainer Box" ? `an ${x.label}` : `a ${x.label.toLowerCase()}`} ({x.packs}
+                {i === 0 && " packs"})
+              </Fragment>
+            ))}
+            .{" "}
+          </>
+        )}
+        All three hold packs of a single set: <strong>{box}</strong> in the box, <strong>{etbNow.packs}</strong> in the ETB with sleeves, dice and a storage box, <strong>{bundle}</strong>{" "}
+        in the bundle.
       </Lede>
     ),
     sections,

@@ -5,6 +5,9 @@ import type { RegionInfo } from "@/lib/regions";
 import { XMAS_ORDER_ADVICE, XMAS_OTHER_MARKETS, XMAS_SEND_DATES, shortDay, xmasDeliveryLive } from "@/lib/xmas-delivery";
 import type { GuideSection } from "./kit";
 
+/** Whether an opening may still speak of the coming Christmas: 1 October to Christmas Day. */
+export const beforeChristmas = (today: string): boolean => today.slice(5) >= "10-01" && today.slice(5) <= "12-25";
+
 export function xmasOrderBySection(r: RegionInfo, now: number = Date.now()): GuideSection | null {
   if (!xmasDeliveryLive(now)) return null;
   const c = XMAS_SEND_DATES.find((x) => x.market === r.market);

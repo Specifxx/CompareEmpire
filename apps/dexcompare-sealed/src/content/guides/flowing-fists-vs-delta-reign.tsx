@@ -18,6 +18,7 @@ import {
   Lede,
   LiveBlock,
   Note,
+  onDay,
   PACK_SOURCE,
   perPackOf,
   PriceTable,
@@ -45,6 +46,7 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
   const A = sideOf(ff, data);
   const B = sideOf(dr, data);
   const pre = ff.releaseDate > data.today;
+  const when = `in ${r.inName} ${onDay(data.checked)}`;
   const known = { ff: REVEALS.me7, dr: REVEALS.me6 };
   const etb = seriesPacks("etb", ff.series) ?? 9;
   const m = (c: number | null | undefined) => (c == null ? "—" : money(c, r.market));
@@ -267,12 +269,12 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
       <Lede>
         {pre ? (
           <>
-            Delta Reign is out now, and Flowing Fists arrives on {formatRelease(ff.releaseDate)}. {verdict(A, B, r)} So for most people the choice is about the cards and the wait: buy
-            Delta Reign to open packs now, or pre-order Flowing Fists if Mega Lucario Z ex is the one you want.
+            {verdict(A, B, r, when)} Delta Reign is out now; Flowing Fists arrives on {formatRelease(ff.releaseDate)}. Buy Delta Reign to open packs now, or pre-order Flowing Fists if
+            Mega Lucario Z ex is the one you want.
           </>
         ) : (
           <>
-            Both sets are out: Delta Reign since {formatRelease(dr.releaseDate)} and Flowing Fists since {formatRelease(ff.releaseDate)}. {verdict(A, B, r)}
+            {verdict(A, B, r, when)} Both sets are out: Delta Reign since {formatRelease(dr.releaseDate)} and Flowing Fists since {formatRelease(ff.releaseDate)}.
           </>
         )}
       </Lede>
