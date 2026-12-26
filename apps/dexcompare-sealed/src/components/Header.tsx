@@ -83,18 +83,10 @@ export function Header({ region, listed }: { region: Region | null; listed?: Rea
         </nav>
         {/* The search has the row's spare room (it was a 192px box beside nine nav entries): finding a product is the header's main job. */}
         <div className="hdr-search min-w-0 flex-1 lg:ml-auto lg:min-w-[7rem] lg:max-w-sm">{region ? <SearchBox region={region} size="sm" /> : <SoftSearchBox />}</div>
-        {/* Premium (owner, 2026-12-25: a drop-down with every feature, on every site): the menu from lg, a star to the plans below it.
-            On a phone the same list opens inside the menu (MobileMenu.tsx). */}
+        {/* Premium (owner, 2026-12-25: a drop-down with every feature, on every site): with its word from lg, the star alone below it.
+            The phone menu has the same list too (MobileMenu.tsx). */}
         <HeaderPremium region={region} className="hidden lg:block" />
-        <Link
-          href="/premium"
-          prefetch={false}
-          aria-label="DexCompare Premium"
-          title="DexCompare Premium"
-          className="hidden h-9 min-[400px]:inline-flex shrink-0 items-center rounded-full border border-line bg-surface px-2.5 text-ink transition-colors hover:border-ink/30 lg:hidden"
-        >
-          <svg aria-hidden viewBox="0 0 20 20" className="h-4 w-4 fill-current text-amber-500"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z" /></svg>
-        </Link>
+        <HeaderPremium region={region} compact className="hidden min-[380px]:block lg:hidden" />
         <ThemeToggle className="hidden sm:flex" />
         {/* Sign in / account (owner, 2026-11-19: "the login/signup button should be visible for all sites"): every width. */}
         <AccountHeaderLink />
