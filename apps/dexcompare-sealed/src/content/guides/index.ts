@@ -77,6 +77,7 @@ export type GuideSlug =
   | "pokemon-case-vs-booster-boxes"
   | "flowing-fists-booster-box-vs-etb"
   | "pokemon-day-2027-collection"
+  | "pokemon-valentines-box-where-to-buy"
   | "30th-celebration-chase-cards"
   | "chaos-rising-chase-cards"
   | "perfect-order-chase-cards"
@@ -851,6 +852,18 @@ export const GUIDES: readonly Guide[] = [
     ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
     tools: ["value-checker"],
     thumb: { src: "/guide-covers/flowing-fists-booster-box-vs-etb.jpg", alt: "Flowing Fists booster box vs Elite Trainer Box: US pre-order prices and price per pack, 17 December 2026" },
+  },
+  {
+    slug: "pokemon-valentines-box-where-to-buy",
+    title: "Pokémon Valentine's Box 2027: where to buy it near retail",
+    description: "The Pokémon Valentine's Box is out 15 January 2027 at US$14.99. Which stores have it today, what the sold-out ones asked, and what is inside.",
+    kicker: "Valentine's Box",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    regions: "all",
+    topic: { types: ["collection"] },
+    ebay: { context: "sealed", heading: "Pokémon boxes on eBay" },
+    tools: ["value-checker"],
   },
   {
     slug: "pokemon-day-2027-collection",
