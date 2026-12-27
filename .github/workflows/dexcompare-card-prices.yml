@@ -2,7 +2,7 @@ name: DexCompare card prices
 
 # Every Pokemon card's reference prices (apps/dexcompare-sealed/src/lib/card-prices.ts, DECISIONS.md 2026-12-25): scripts/card-prices-import.ts
 # reads TCGplayer's public price files (TCGCSV, no key) and Cardmarket's public price guide, matched by the ids in TCGdex's open card
-# database (MIT), and commits data/card-prices/. The commit carries NO deploy marker: it rides the next release. No eBay call, no
+# database (MIT), and commits data/card-prices/ and the daily snapshots in data/card-history/. The commit carries NO deploy marker: it rides the next release. No eBay call, no
 # database. The freshness workflow reds when a source is over 3 days old.
 on:
   schedule:
@@ -47,13 +47,16 @@ jobs:
           git config user.name "dexcompare-data[bot]"
           git config user.email "dexcompare-data@users.noreply.github.com"
           d=apps/dexcompare-sealed/data/card-prices
+          h=apps/dexcompare-sealed/data/card-history
           [ -f "$d/sets.json" ] || { echo "::error::The import wrote no card price files."; exit 1; }
           cp -r "$d" "$RUNNER_TEMP/card-prices"
+          cp -r "$h" "$RUNNER_TEMP/card-history"
           for attempt in 1 2 3 4 5; do
             git fetch -q origin "$BRANCH"
             git reset -q --hard "origin/$BRANCH"
             rm -rf "$d" && cp -r "$RUNNER_TEMP/card-prices" "$d"
-            git add -A "$d"
+            rm -rf "$h" && cp -r "$RUNNER_TEMP/card-history" "$h"
+            git add -A "$d" "$h"
             if git diff --cached --quiet; then echo "Unchanged."; exit 0; fi
             git commit -q -m "DexCompare card prices: $(date -u +%Y-%m-%dT%H:%MZ) (dexcompare-card-prices.yml run ${{ github.run_id }})"
             if git push -q origin "HEAD:$BRANCH"; then echo "Pushed on attempt $attempt."; exit 0; fi

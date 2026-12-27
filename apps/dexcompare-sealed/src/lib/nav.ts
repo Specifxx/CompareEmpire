@@ -37,6 +37,7 @@ export function navGroups(region: Region, today: string = new Date().toISOString
         s("pokemon", "Shop by Pokémon"),
         // Single cards (owner, 2026-12-19: singles back): the newest sets' chase cards, on paid links; every card's reference price (2026-12-25).
         { href: "/card-prices", label: "Card prices (every set)" },
+        { href: "/card-prices/movers", label: "Rising and falling cards" },
         { href: `/${region}/chase-cards`, label: "Chase cards (singles)" },
         s("sealed", "All sealed"),
         s("merch", "Merch, games & LEGO"),
@@ -58,6 +59,7 @@ export function navGroups(region: Region, today: string = new Date().toISOString
         s("thisWeek", "This week"),
         s("backInStock", "Back in stock"),
         s("priceMoves", "Price moves"),
+        s("boxValue", "Is a box worth opening?"),
         s("outOfPrint", "Older sets in stock"),
       ],
     },

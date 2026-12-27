@@ -4644,3 +4644,20 @@ PocketMonsters.net.
 - **TCGplayer calls it "Valentine's Day Box".** That read as another product (`day-valentine`), whose page the focus rules culled, so the box's
   own page showed "sold out" with no TCGplayer row. "Valentine's Day", "Valentine's" and "Valentines" now read as one word
   (`sealed-title.ts`, `tests/sealed-title.test.ts`), so the row lands on the page from the next import. The culled addresses still redirect.
+
+## 2026-12-27 · Is a Pokémon box worth opening, and which cards are rising
+
+The owner asked for a look at what competitors do and for the good parts on our sites. Two things that several Pokémon sites offer and we did not:
+
+- **`/<region>/box-value` and `/<region>/box-value/<set>`.** What an average box or bundle holds in cards against its cheapest US price, pulls per
+  box, 2,000 simulated boxes, and a field for the price a reader was offered. The model is MTG Compare's (`lib/box-ev`). Magic prints its odds
+  and Pokémon does not, so `content/box-odds.ts` holds COUNTS of opened packs, each with who counted, how many and where we read it. A rarity
+  nobody has counted enough of adds nothing and is named on the page. Fifteen sets have such a count; a set without one gets no page. Never a
+  guessed rate. On the first day no box paid for itself, and the page opens by saying so.
+- **Delta Reign rests on 252 packs**, so it is marked a small count and never carries the ranking's one-line answer. Its Special Illustration
+  Rares alone move the box by a third: their rate is from a second count of 2,152 packs. Replace both when a bigger count is out.
+- **Google sees the US pages only.** Every sum is in US dollars, so the other regions' pages differ by one line; they are noindex.
+- **`/card-prices/movers`.** The biggest TCGplayer market price moves over seven days and one, among sets of the last two years, US$5 and up, each
+  printing against itself (`lib/card-movers.ts`). Older cards were tried and left out: they sell so rarely that one sale doubles the price. The
+  daily card import keeps eight small snapshots in `data/card-history/`; the first seven were taken from TCG Singles DB's daily files (the same
+  TCGplayer prices). Held back from Google with the other card pages (`CARD_PAGES_IN_GOOGLE`); other engines may list it.
