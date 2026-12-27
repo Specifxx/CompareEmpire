@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-27T16:21:15.185Z",
+ "generatedAt": "2026-12-27T19:45:55.558Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -212,20 +212,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Deck Crafter's Collection - Meowth EX",
-   "url": "https://dexcompare.io/us/p/deck-crafter-s-collection-meowth-ex",
-   "cents": 500,
-   "currency": "USD",
-   "store": "LA Sports Cards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/710570_in_1000x1000.jpg",
-   "refCents": 999,
-   "refLabel": "median store price",
-   "savingPct": 50
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Pokeball Tin",
    "url": "https://dexcompare.io/us/p/pokeball-tin",
    "cents": 1500,
@@ -249,6 +235,20 @@
    "refCents": 13499,
    "refLabel": "median store price",
    "savingPct": 49
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "League Battle Deck - Mega Lucario ex",
+   "url": "https://dexcompare.io/us/p/league-battle-deck-mega-lucario-ex",
+   "cents": 1299,
+   "currency": "USD",
+   "store": "Zulus Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
+   "refCents": 2499,
+   "refLabel": "median store price",
+   "savingPct": 48
   },
   {
    "kind": "deal",
@@ -352,15 +352,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
-   "title": "Origin Forme Palkia VSTAR League Battle Deck",
-   "url": "https://dexcompare.io/uk/p/origin-forme-palkia-vstar-league-battle-deck",
-   "cents": 1200,
+   "title": "Nihil Zero Japanese Booster Pack (M3)",
+   "url": "https://dexcompare.io/uk/p/nihil-zero-m3-japanese-booster-pack",
+   "cents": 215,
    "currency": "GBP",
-   "store": "Gamers@Hart",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/484213_in_1000x1000.jpg",
-   "refCents": 1999,
+   "store": "Titan Cards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/674454_in_1000x1000.jpg",
+   "refCents": 350,
    "refLabel": "median store price",
-   "savingPct": 40
+   "savingPct": 39
   },
   {
    "kind": "deal",
