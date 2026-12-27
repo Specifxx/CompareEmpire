@@ -1322,3 +1322,12 @@ test("a pair of designs that shops sell one of is named with 'or', and the name 
   }
   assert.equal(canonicalName("deck|pgo|battle-melmetal-mewtwo-v-vs"), null, "the bundle really is both decks");
 });
+
+test("the 2027 Valentine's Box is one product however a shop writes it (2026-12-27)", () => {
+  const key = (t: string) => {
+    const id = identify(t);
+    return isIdentity(id) ? id.groupKey : id;
+  };
+  for (const t of ["Pokemon TCG: Valentine’s Box (Pre-Order)", "Valentine's Day Box", "[PREORDER] Pokémon TCG - Valentine’s Collection Box - 2027-01-15", "Pokemon Valentine Day Box"]) assert.equal(key(t), "collection|-|valentine", t);
+  assert.notEqual(key("Pokemon Day 2027 Collection"), "collection|-|valentine");
+});

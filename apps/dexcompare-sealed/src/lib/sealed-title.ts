@@ -788,6 +788,8 @@ function signatureTokens(title: string, set: PokemonSet | null, type: TypeKey): 
     .replace(/\brocket'?s\b/g, " rocket ")
     // Ascended Heroes' "First Partner Deluxe Pin Collection" and "First Partners Deluxe Pin Collection" are one product.
     .replace(/\bfirst\s+partner\s+(?=deluxe\s+pin\b)/g, " first partners ")
+    // The January 2027 box: "Valentine's Day Box" to TCGplayer, "Valentine's Box" or "Valentines Collection Box" to the shops (2026-12-27).
+    .replace(/\bvalentine(?:['’]?s)?(?:\s+day)?\b/g, " valentine ")
     .replace(/\bs\s*(?:&|and)\s*v\b/g, " scarlet & violet ")
     // "(Styles May Vary)": the assorted listing, as "Assorted" is.
     .replace(/\b(?:pack\s*lineup\s*)?may\s*(?:vary|differ)\b/g, " ")

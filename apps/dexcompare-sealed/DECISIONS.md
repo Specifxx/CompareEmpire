@@ -4633,3 +4633,14 @@ byline and the contents, not a word of the answer. It reads the guides of this s
   loads such a script without `node_modules`.
 - **Read about 9 January:** how often ChatGPT's index reads the guides and ChatGPT opens them, against 395 and 41 on 22 December. Undo: draw
   `outline.intro` at the head of `GuideBody` again instead of in the two pages.
+
+## 2026-12-27 · Where to buy the Pokémon Valentine's Box, and TCGplayer's row for it
+
+The January 2027 Valentine's Box (US$14.99, out 15 January) was sold out at all nine US shops we read, and resold for several times that.
+`/guides/pokemon-valentines-box-where-to-buy` (owner's pick from the daily ideas) says who has it today, what the sold-out shops asked, what is
+inside, and offers the near-retail email alert (US). No card list: only a leak is out. Contents are the product listing as quoted by
+PocketMonsters.net.
+
+- **TCGplayer calls it "Valentine's Day Box".** That read as another product (`day-valentine`), whose page the focus rules culled, so the box's
+  own page showed "sold out" with no TCGplayer row. "Valentine's Day", "Valentine's" and "Valentines" now read as one word
+  (`sealed-title.ts`, `tests/sealed-title.test.ts`), so the row lands on the page from the next import. The culled addresses still redirect.

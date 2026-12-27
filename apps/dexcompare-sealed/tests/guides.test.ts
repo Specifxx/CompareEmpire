@@ -415,6 +415,12 @@ function fixture(slug: GuideSlug): GuideData {
         ]),
       };
     }
+    case "pokemon-valentines-box-where-to-buy": {
+      const o = (store: string, priceCents: number, inStock = false, marketplace = false) => ({
+        store, storeName: `${store} Games`, storeHost: `${store}.example`, title: "Pokemon TCG: Valentine's Box", url: `https://${store}.example/p`, priceCents, inStock, lastSeen: CHECKED, marketplace,
+      });
+      return { ...d, product: { id: "valentine", slug: "valentine-s-collection-box", name: "Valentine’s Collection Box", offers: [o("Alpha", 1499), o("Beta", 2495), o("Gamma", 4699)], stats: [] } };
+    }
     case "pokemon-day-2027-collection": {
       const day = (name: string, cents: number, stores: number): ProductCardData => ({ ...card("me6", "Collection", cents, stores), slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name });
       return { ...d, cards: sorted([day("Pokemon Day 2027 Collection", 2499, 7), day("Pokemon Day 2026 Collection", 3600, 3), day("Pokemon Day 2027 Collection Case", 14000, 1)]) };
@@ -543,7 +549,7 @@ const PAIRS = GUIDES.filter((g) => !ONLY || ONLY.has(g.slug)).flatMap((g) => gui
 
 test("registry: unique slugs, ISO editorial dates (updated ≥ published), descriptions ≤ 160, titles that fit a <title>", () => {
   assert.equal(new Set(GUIDES.map((g) => g.slug)).size, GUIDES.length);
-  assert.equal(GUIDES.length, 71);
+  assert.equal(GUIDES.length, 72);
   for (const g of GUIDES) {
     assert.match(g.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     for (const d of [g.published, g.updated]) {
@@ -586,9 +592,9 @@ test("the MSRP guide is US-only, the five Australian guides AU-only, a ranked gu
   for (const r of REGION_LIST.filter((x) => x.region !== "us")) {
     assert.equal(guideFor("pokemon-tcg-msrp", r.region), null, r.region);
     assert.ok(!guidesFor(r.region).some((g) => g.slug === "pokemon-tcg-msrp"), r.region);
-    assert.equal(guidesFor(r.region).length, { au: 66, uk: 64, ca: 64, eu: 61, nz: 61, sg: 60, ae: 59 }[r.region as string], r.region);
+    assert.equal(guidesFor(r.region).length, { au: 67, uk: 65, ca: 65, eu: 62, nz: 62, sg: 61, ae: 60 }[r.region as string], r.region);
   }
-  assert.equal(guidesFor("us").length, 65);
+  assert.equal(guidesFor("us").length, 66);
   // Boxing Day where people shop it; the US reads "after-Christmas" (boxing-day-sales.tsx).
   const BOXING = ["pokemon-boxing-day-sales-2026", "pokemon-after-christmas-sales-2026"];
   assert.deepEqual(BOXING.map((s) => [...guideRegions(GUIDE_BY_SLUG.get(s)!)].sort().join()), ["au,ca,nz,uk", "us"]);
@@ -744,6 +750,19 @@ test("a guide opens with today's answer: a price and its day inside the 200 char
     // The sale guides give the day of the last price they compare with Black Friday (the fixture's `through`).
     assert.match(kept, /\b(?:14 Oct|25 Dec) 2026\b/, `${g.slug}/${region}: no day in "${kept}"`);
   }
+});
+
+test("the Valentine's Box guide: sold out says so with what shops asked, an open price stands beside retail, and TCGplayer is never a sold-out store (2026-12-27)", () => {
+  const slug = "pokemon-valentines-box-where-to-buy";
+  const say = (d: GuideData) => text(renderToStaticMarkup(React.createElement(React.Fragment, null, GUIDE_MODULES[slug].outline(REGIONS.us, d).intro)));
+  const base = fixture(slug);
+  assert.match(say(base), /all 3 stores we found with it in the US were sold out/);
+  assert.match(say(base), /asked \$14\.99 to \$46\.99/);
+  const tcg = { ...base.product!.offers[0], store: "tcgplayer", storeName: "TCGplayer", priceCents: 10100, inStock: true, marketplace: true };
+  const open = { ...base, product: { ...base.product!, offers: [...base.product!.offers, tcg] } };
+  assert.match(say(open), /The cheapest one in the US on .{0,20}is \$101 at TCGplayer/);
+  assert.match(say(open), /asked \$14\.99 to \$46\.99/);
+  assert.match(say({ ...base, product: null }), /no store we check in the US had it/);
 });
 
 test("a card guide says what the set's dearest cards sell for, only for a set that is out and only from the card file (2026-12-26)", () => {

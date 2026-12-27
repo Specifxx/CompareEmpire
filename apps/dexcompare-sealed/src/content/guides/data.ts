@@ -81,6 +81,8 @@ export interface GuideData {
 
 /** One product as a single-product guide reads it: the store rows here (marketplace rows dropped) and each market's headline. */
 export interface GuideProduct {
+  /** The product's id, for a guide that offers its alert. */
+  id?: string;
   slug: string;
   name: string;
   offers: OfferView[];
@@ -343,6 +345,11 @@ export async function loadGuideData(slug: GuideSlug, r: RegionInfo, now: Date = 
       // One product type in one market (productsByType: typically 15–30 rows), open only; the guide keeps one English retail box each.
       const list = (await productsByType(r.market, "Ultra-Premium Collection")).filter(cardOpen);
       return done({ sets: [], bySet: {}, openCount: {}, cards: list });
+    }
+    case "pokemon-valentines-box-where-to-buy": {
+      // One product, one market, at most PRODUCT_OFFERS_TAKE rows: the read /p/<slug> makes, sold-out shops and TCGplayer included.
+      const page = await productPage("valentine-s-collection-box", r.market);
+      return done({ product: page ? { id: page.id, slug: page.slug, name: page.name, offers: page.offers, stats: [] } : null });
     }
     case "pokemon-day-2027-collection": {
       // One product type in one market (typically 30-80 rows), open only; the guide keeps the Pokémon Day boxes (dayBoxes()).
