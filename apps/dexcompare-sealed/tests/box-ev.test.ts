@@ -70,5 +70,5 @@ test("words: pulls per box, the answer lines, the links", () => {
   assert.equal(boxKindOf("me3", "Booster Box"), "box");
   assert.equal(boxKindOf("me3", "Elite Trainer Box"), null);
   assert.equal(boxKindOf("me2pt5", "Booster Box"), null);
-  assert.equal(boxValuePaths().length, BOX_ODDS.length + 1);
+  assert.deepEqual(boxValuePaths(), ["/us/box-value"]);
 });

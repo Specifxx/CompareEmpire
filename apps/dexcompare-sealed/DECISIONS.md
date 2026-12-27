@@ -4656,7 +4656,8 @@ The owner asked for a look at what competitors do and for the good parts on our 
   guessed rate. On the first day no box paid for itself, and the page opens by saying so.
 - **Delta Reign rests on 252 packs**, so it is marked a small count and never carries the ranking's one-line answer. Its Special Illustration
   Rares alone move the box by a third: their rate is from a second count of 2,152 packs. Replace both when a bigger count is out.
-- **Google sees the US pages only.** Every sum is in US dollars, so the other regions' pages differ by one line; they are noindex.
+- **Google sees the US ranking only.** The US set pages are held back from Google alone (it judges the whole site, so it gets few pages) and
+  stay open to every other engine. Every sum is in US dollars, so the other regions' pages differ by one line; they are noindex.
 - **`/card-prices/movers`.** The biggest TCGplayer market price moves over seven days and one, among sets of the last two years, US$5 and up, each
   printing against itself (`lib/card-movers.ts`). Older cards were tried and left out: they sell so rarely that one sale doubles the price. The
   daily card import keeps eight small snapshots in `data/card-history/`; the first seven were taken from TCG Singles DB's daily files (the same

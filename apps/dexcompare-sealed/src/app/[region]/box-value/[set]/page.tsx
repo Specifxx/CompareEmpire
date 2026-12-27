@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: { params: { region: string; s
   const d = await load(params.region, params.set);
   if (!d) return {};
   const title = hubTitle(`Is a ${thing(d)} Worth Opening?`);
-  return { ...pageMeta({ title: titleText(title), description: describe(d), path: `/${r.region}/box-value/${d.set.slug}`, noindex: r.region !== "us" }), title };
+  return { ...pageMeta({ title: titleText(title), description: describe(d), path: `/${r.region}/box-value/${d.set.slug}`, noindex: r.region !== "us" || "google" }), title };
 }
 
 export default async function BoxValueSetPage({ params }: { params: { region: string; set: string } }) {
