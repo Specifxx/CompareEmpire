@@ -86,7 +86,7 @@ export function shopMenuColumns(region: Region, today: string = new Date().toISO
     { title: "By set", links: [...sets, s("sets", "Every set →")] },
     {
       title: "By value",
-      links: [s("perPack", "Cheapest per pack"), s("backInStock", "Back in stock"), s("priceMoves", "Price moves"), s("outOfPrint", "Older sets in stock"), s("sealed", "Browse & filter all →")],
+      links: [s("perPack", "Cheapest per pack"), s("backInStock", "Back in stock"), s("priceMoves", "Price moves"), s("outOfPrint", "Older sets in stock"), s("boxValue", "Is a box worth opening?"), s("sealed", "Browse & filter all →")],
     },
   ];
 }
@@ -124,7 +124,7 @@ export function dealsMenuColumns(region: Region, today: string = new Date().toIS
   return [
     { title: "Deals", href: sectionHref(region, "deals"), links: [...sale, s("deals", "Today's deals"), s("perPack", "Cheapest per pack"), s("backInStock", "Back in stock"), s("priceMoves", "Price moves")] },
     // Single cards (owner, 2026-12-19: singles back): the newest sets' chase cards (lib/nav.ts has the phone menu's link).
-    { title: "Singles", href: `/${region}/chase-cards`, links: [{ href: "/card-prices", label: "Every card's price" }, { href: `/${region}/chase-cards`, label: "Chase cards worth pulling" }] },
+    { title: "Singles", href: `/${region}/chase-cards`, links: [{ href: "/card-prices", label: "Every card's price" }, { href: "/card-prices/movers", label: "Rising and falling cards" }, { href: `/${region}/chase-cards`, label: "Chase cards worth pulling" }] },
   ];
 }
 

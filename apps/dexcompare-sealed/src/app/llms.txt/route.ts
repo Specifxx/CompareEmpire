@@ -30,6 +30,7 @@ export function GET() {
     `- [Cheapest packs, per pack](${u(SECTION_PATHS.perPack)})`,
     `- [Deals](${u(SECTION_PATHS.deals)})`,
     `- [Price moves](${u(SECTION_PATHS.priceMoves)})`,
+    `- [Which Pokémon box is worth opening: card value against price, from counted pull rates](${u(SECTION_PATHS.boxValue)})`,
     `- [Sets](${u(SECTION_PATHS.sets)}) and [release dates and pre-orders](${u(SECTION_PATHS.releases)})`,
     `- [About and methodology](${SITE_URL}/about)`,
     "",
