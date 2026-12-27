@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-27T00:45:45.181Z",
+ "generatedAt": "2026-12-27T10:14:17.376Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -39,6 +39,20 @@
    "refCents": 7500,
    "refLabel": "median store price",
    "savingPct": 47
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
+   "title": "Journey Together Booster Bundle",
+   "url": "https://dexcompare.io/au/p/journey-together-booster-bundle",
+   "cents": 8000,
+   "currency": "AUD",
+   "store": "Hobby Collectors Australia",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610953_in_1000x1000.jpg",
+   "refCents": 12948,
+   "refLabel": "median store price",
+   "savingPct": 38
   },
   {
    "kind": "deal",
@@ -93,20 +107,6 @@
    "store": "One Stop Poke Shop",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/647498_in_1000x1000.jpg",
    "refCents": 599,
-   "refLabel": "median store price",
-   "savingPct": 33
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
-   "title": "Black Bolt Japanese Booster Pack (SV11B)",
-   "url": "https://dexcompare.io/au/p/black-bolt-sv11b-japanese-booster-pack",
-   "cents": 1000,
-   "currency": "AUD",
-   "store": "Hightide Tabletop Gaming",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/636736_in_1000x1000.jpg",
-   "refCents": 1500,
    "refLabel": "median store price",
    "savingPct": 33
   },

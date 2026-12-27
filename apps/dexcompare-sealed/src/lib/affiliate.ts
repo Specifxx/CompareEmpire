@@ -145,6 +145,8 @@ export const PLACEMENTS = [
   "ebay-sale-popup", // the eBay arm of the pop-up advertiser test (lib/popup-ab.ts, 3-10 Dec 2026, owner 2026-12-03)
   "ebay-takeover", // the takeover test swapped to eBay (owner, 2026-12-15; lib/takeover.ts TAKEOVER_STORE)
   "tcg-bubble", // pb1 (lib/deals-bubble.ts, owner 2026-12-19): the phone deals bubble's sheet, tested against the takeover
+  "tcg-suggest", // sg1 (lib/suggest-panel.ts, owner 2026-12-27): the "Suggested for you" panel, US visitors
+  "ebay-suggest", // the same panel outside the US: a search of the visitor's own eBay
   "ebay-bubble", // the deals bubble's eBay half (owner, 2026-12-21: 50/50 eBay and TCGplayer; lib/deals-bubble.ts bubbleStore)
   "tcg-takeover", // the TCGplayer takeover test (components/TcgTakeover.tsx, lib/takeover.ts, owner 2026-12-11, 11-25 Dec 2026)
   "near-retail", // /us/in-stock-at-msrp (lib/near-retail.ts, owner 2026-12-19): each near-MSRP product's cheapest in-stock offer
@@ -171,6 +173,7 @@ export const PLACEMENTS = [
   "heavy-popup-single",
   "tcg-takeover-single",
   "tcg-bubble-single",
+  "tcg-suggest-single",
 ] as const;
 export type Placement = (typeof PLACEMENTS)[number];
 
