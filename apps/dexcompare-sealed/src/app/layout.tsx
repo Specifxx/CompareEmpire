@@ -38,6 +38,7 @@ import { ImageFallback } from "@/components/ImageFallback";
 import { InviteCapture } from "@/components/InviteCapture";
 import { EbayPopArm } from "@/components/EbayPopArm";
 import { TcgTakeover } from "@/components/TcgTakeover";
+import { SuggestedForYou } from "@/components/SuggestedForYou";
 import { NavBoost } from "@/components/NavBoost";
 import { PartnerRef } from "@/components/PartnerRef";
 
@@ -154,6 +155,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <EbayPopArm />
         {/* The TCGplayer takeover test (lib/takeover.ts, owner 2026-12-11, 11-25 Dec): TAKEOVER_ON is its switch. */}
         <TcgTakeover />
+        {/* "Suggested for you" (owner, 2026-12-27): browser only, never on the landing page, never Premium (lib/suggest-panel.ts). */}
+        <SuggestedForYou />
       </body>
     </html>
   );
