@@ -280,10 +280,10 @@ test("root layout: both faces use display 'optional' (no font-swap layout shift)
 
 // ─── Landing page ────────────────────────────────────────────────────────────
 
-test("landing metadata: hreflang for the seven region homes plus x-default '/', a short description, the site's share card", () => {
+test("landing metadata: hreflang for the region homes Google is shown plus x-default '/', a short description, the site's share card", () => {
   const langs = landingMetadata.alternates?.languages as Record<string, string>;
-  assert.equal(Object.keys(langs).length, 8);
-  for (const r of REGION_LIST.filter((x) => x.region !== "ae")) assert.equal(langs[r.hreflang], `${SITE_URL}/${r.region}`);
+  assert.deepEqual(Object.keys(langs).sort(), ["en-AU", "en-CA", "en-GB", "en-US", "x-default"], "lib/google-core.ts CORE_HOMES");
+  for (const r of REGION_LIST.filter((x) => ["us", "ca", "uk", "au"].includes(x.region))) assert.equal(langs[r.hreflang], `${SITE_URL}/${r.region}`);
   assert.equal(langs["x-default"], `${SITE_URL}/`);
   const d = String(landingMetadata.description);
   assert.ok(d.length <= 155, `${d.length} characters`);

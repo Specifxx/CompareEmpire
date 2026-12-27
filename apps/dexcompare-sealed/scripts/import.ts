@@ -49,7 +49,7 @@ const MIN_SITEMAP_PRODUCTS = 600;
 
 /**
  * After the pages are refreshed, read the live sitemap and count its product
- * URLs (src/app/sitemap.xml/route.ts). Returns a problem
+ * URLs (src/app/all-pages.xml/route.ts). Returns a problem
  * sentence, or null. Network trouble is a warning, not a failure: the import
  * itself succeeded, and the next run checks again.
  */
@@ -60,11 +60,11 @@ async function checkLiveSitemap(): Promise<string | null> {
     return res.text();
   };
   try {
-    const xml = await get(`${SITE_URL}/sitemap.xml`);
+    const xml = await get(`${SITE_URL}/all-pages.xml`);
     // An index is the shape before 25 December 2026. The check reads the release that is live, so it must never block the export that
     // brings the flat file.
     if (!/<urlset/.test(xml)) {
-      console.log(`::warning::${SITE_URL}/sitemap.xml is not a list of pages (<urlset>): not checked.`);
+      console.log(`::warning::${SITE_URL}/all-pages.xml is not a list of pages (<urlset>): not checked.`);
       return null;
     }
     const urls = xml.match(/<loc>/g)?.length ?? 0;

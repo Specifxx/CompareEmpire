@@ -316,8 +316,8 @@ GitHub Actions (once a day)                 /api/ebay/<region> reads EbayListing
   308s the exact upper-case prefixes (`/AU/…` → `/au/…`). hreflang
   (`regionAlternates` in `src/lib/seo.ts`) advertises only the regions a page
   is indexable in, plus `x-default`.
-- **Sitemap**: `/sitemap.xml` is ONE flat list of every page we ask search
-  engines to read (`src/app/sitemap.xml/route.ts`, since 2026-12-25; never an
+- **Sitemap**: `/sitemap.xml` is the short list Google is shown (`src/lib/google-core.ts`,
+  2026-12-27); `/all-pages.xml` is every page, for IndexNow and the live checks. Each is ONE flat list (`src/app/sitemap.xml/route.ts`, since 2026-12-25; never an
   index again: Google did not read the files it named). Its parts come from
   `src/app/sitemap.ts` and `src/lib/sitemap.ts`. A failed query throws so ISR
   keeps the last good copy; the import job counts its product URLs.

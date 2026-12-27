@@ -1,5 +1,5 @@
 // Tell IndexNow (Bing, Yandex, Seznam, Naver) which pages are new or say something
-// new: the live sitemap's, and every product page open to these engines that the
+// new: the live full list's (/all-pages.xml; /sitemap.xml is Google's short one), and every product page open to these engines that the
 // sitemap leaves out for Google's sake (src/lib/indexnow.ts pingPages, pickPages).
 // Run daily by .github/workflows/indexnow-submit.yml (at the repository root)
 // after the evening import, and by hand from Actions.
@@ -34,9 +34,10 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function main() {
   const site = (process.env.SITE_URL || "https://dexcompare.io").replace(/\/+$/, "");
-  const plan = submissionPlan(await sitemapUrls(`${site}/sitemap.xml`, get));
+  // The short list is the fallback: a site released before 2026-12-27 has no full one.
+  const plan = submissionPlan(await sitemapUrls(`${site}/all-pages.xml`, get).catch(() => sitemapUrls(`${site}/sitemap.xml`, get)));
   if (!plan || !plan.urls.length) {
-    console.error(`IndexNow: ${site}/sitemap.xml listed no page URLs — nothing submitted.`);
+    console.error(`IndexNow: ${site}/all-pages.xml listed no page URLs — nothing submitted.`);
     process.exitCode = 1;
     return;
   }

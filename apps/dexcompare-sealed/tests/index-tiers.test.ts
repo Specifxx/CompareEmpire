@@ -43,20 +43,21 @@ test("product tiers: strong, middle, thin, from the import's counts (2026-11-07:
 
 test("the product page's robots tag and hreflang set follow productNoindex and the indexed regions", () => {
   const page = src("app/[region]/p/[slug]/page.tsx");
-  assert.match(page, /const noindex = !detailIndexed\(r\.region\) \|\| productNoindex\(loaded\.here, p\.productType\);/);
+  assert.match(page, /const forGoogle = detailIndexed\(r\.region\) && productInGoogleCore\(r\.region, p, loaded\.here\);/);
+  assert.match(page, /const noindex = !forGoogle \|\| productNoindex\(loaded\.here, p\.productType\);/);
   assert.match(page, /return detailIndexed\(x\.region\) && !productNoindex\(p\.stats\.find\(\(st\) => st\.market === x\.market\), p\.productType\);/);
 });
 
 test("a page held back for Google's sake tells Googlebot alone; a thin page tells every engine (2026-12-22)", async () => {
   const { pageMeta } = await import("../src/lib/seo");
-  const page = { title: "t", description: "d", path: "/eu/p/x" };
+  const page = { title: "t", description: "d", path: "/us/p/x" };
   const hidden = { index: false, follow: true };
   assert.deepEqual(pageMeta({ ...page, noindex: "google" }).robots, { index: true, follow: true, googleBot: hidden });
   assert.deepEqual(pageMeta({ ...page, noindex: true }).robots, hidden);
   // No key at all when the page is open: `robots: undefined` would drop the layout's large-image tag.
   assert.equal("robots" in pageMeta({ ...page, noindex: false }), false);
   assert.equal("robots" in pageMeta(page), false);
-  assert.match(src("app/[region]/p/[slug]/page.tsx"), /noindex: noindex && !productNoindex\(loaded\.here, p\.productType\) \? "google" : noindex,/);
+  assert.match(src("app/[region]/p/[slug]/page.tsx"), /noindex: productNoindex\(loaded\.here, p\.productType\) \? true : forGoogle \? false : "google",/);
 });
 
 test("NZ, SG and EU: product, guide and tool pages noindex and out of the sitemap; their hubs stay (2026-11-08)", () => {

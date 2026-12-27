@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { gtinLd } from "./gtin";
 import { REGION_LIST, REGIONS, X_DEFAULT_REGION, xDefaultRegion, isRegion, type Region, type RegionInfo } from "./regions";
+import { pathInGoogleCore } from "./google-core";
 import { regionIndexed } from "./index-tiers";
 import { storesInMarket } from "./stores";
 import { CONTACT_EMAIL, SITE_NAME, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS } from "./site";
@@ -60,15 +61,18 @@ export function regionAlternates(a: string, b?: string | ReadonlyArray<Region | 
   if (!isRegion(region)) return { canonical: `${SITE_URL}${a.startsWith("/") ? a : `/${a}`}` };
   const codes = regions.map((r) => (typeof r === "string" ? r : r.region)).filter(isRegion);
   if (!codes.includes(region)) codes.unshift(region);
+  // A copy outside the Google core (lib/google-core.ts) advertises no other copy, and is advertised by none: hreflang is Google's.
+  if (!pathInGoogleCore(`/${region}${rest}`)) return { canonical: `${SITE_URL}/${region}${rest}` };
   const languages: Record<string, string> = {};
   for (const r of REGION_LIST) {
     if (!codes.includes(r.region)) continue;
     // A region with fewer than two stores is noindex (lib/index-tiers.ts regionIndexed): never advertised, unless it is this very page.
     if (r.region !== region && !regionIndexed(storesInMarket(r.market).length)) continue;
+    if (r.region !== region && !pathInGoogleCore(`/${r.region}${rest}`)) continue;
     languages[r.hreflang] = `${SITE_URL}/${r.region}${rest}`;
     if (r.region === "eu") for (const h of EU_HREFLANGS) languages[h] = `${SITE_URL}/eu${rest}`;
   }
-  languages["x-default"] = rest ? `${SITE_URL}/${xDefaultRegion(codes)}${rest}` : `${SITE_URL}/`;
+  languages["x-default"] = rest ? `${SITE_URL}/${xDefaultRegion(codes.filter((c) => c === region || pathInGoogleCore(`/${c}${rest}`)))}${rest}` : `${SITE_URL}/`;
   return { canonical: `${SITE_URL}/${region}${rest}`, languages };
 }
 
@@ -100,6 +104,12 @@ export function pageMeta(opts: {
   ogType?: "website" | "product";
 }): Metadata {
   const product = opts.ogType === "product";
+  // Outside the Google core every page is held back from Google alone, unless it is hidden from every engine already.
+  // A copy whose canonical is another page (a guide's other countries, content/guides guideHome) already points Google there: a noindex
+  // beside it would be a second, contrary answer.
+  const canonical = opts.alternates?.canonical;
+  const pointsElsewhere = typeof canonical === "string" && canonical !== `${SITE_URL}${opts.path}`;
+  const noindex = opts.noindex || (pointsElsewhere || pathInGoogleCore(opts.path) ? false : "google");
   return {
     title: opts.title,
     description: opts.description,
@@ -117,9 +127,9 @@ export function pageMeta(opts: {
     twitter: { card: "summary_large_image", title: opts.title, description: opts.description },
     // "google": `robots: noindex` would hide the page from every engine, so a page held back for Google's sake names Googlebot
     // alone and ChatGPT's own index, Bing, Brave and Perplexity may still list it (DECISIONS.md, 2026-12-22).
-    ...(opts.noindex === "google"
+    ...(noindex === "google"
       ? { robots: { index: true, follow: true, googleBot: { index: false, follow: true } } }
-      : opts.noindex
+      : noindex
         ? { robots: { index: false, follow: true } }
         : {}),
   };
