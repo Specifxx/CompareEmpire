@@ -8,7 +8,7 @@ import { tcgAdPrice, TCG_USD_NOTE } from "@/lib/ad-price";
 import { thumb } from "@/lib/images";
 import type { Region } from "@/lib/regions";
 import { OutboundLink } from "./OutboundLink";
-import { GUTTER_MIN } from "./GutterAds";
+import { GUTTER_ADS_ON, GUTTER_MIN } from "./GutterAds";
 import { useRailTiles } from "./RailTiles";
 import { interleave } from "./AdDock";
 import { useSoftRegion } from "./RegionSuggest";
@@ -150,11 +150,11 @@ export const INLINE_ADS_ON = false;
 /** Where a mount sits: "top" = the phone's first screen (phones only), "bottom" = the old spot below the content (from tablet width
  *  up, once the page has a top mount); none = every width under the rails (pages with one mount). */
 export type AdSpot = "top" | "bottom";
-type InlineProps = { region: Region; tiles: TcgplayerTile[]; className?: string; ebayPlacement?: Placement; tcgPlacement?: Placement; at?: AdSpot; /** The home pages' one block draws at every width (owner, 2026-12-25: "ads are there on the homepage"). */ home?: boolean };
+type InlineProps = { region: Region; tiles: TcgplayerTile[]; className?: string; ebayPlacement?: Placement; tcgPlacement?: Placement; at?: AdSpot; about?: AdAbout | null; /** The home pages' one block draws at every width (owner, 2026-12-25: "ads are there on the homepage"). */ home?: boolean };
 
 export function InlineAds(props: InlineProps) {
   // The Boxing Day block (boxing-* placements, owner 2026-12-25: "more ads … we dont want to miss it") draws its rows too.
-  if (!INLINE_ADS_ON && !props.home && !String(props.ebayPlacement ?? "").startsWith("heavy") && !String(props.ebayPlacement ?? "").startsWith("boxing")) return PHONE_TCG_ON ? <PhoneTcgAds region={props.region} tiles={props.tiles} className={props.className} at={props.at} /> : null;
+  if (!INLINE_ADS_ON && !props.home && !String(props.ebayPlacement ?? "").startsWith("heavy") && !String(props.ebayPlacement ?? "").startsWith("boxing")) return PHONE_TCG_ON ? <PhoneTcgAds region={props.region} tiles={props.tiles} className={props.className} at={props.at} about={props.about} /> : null;
   if (props.at === "top") return null;
   return <InlineAdsOn {...props} />;
 }
@@ -223,13 +223,14 @@ function InlineAdsOn({ region, tiles, className = "", ebayPlacement = EBAY, tcgP
 //   • SEALED products on TCGplayer, most popular first: the rails' own tiles (`railTcgplayerTiles`, handed down by RailTilesProvider),
 //     else the mount's own tiles where no provider sits above; up to PHONE_TCG_MAX, scrolling sideways, and a "Shop TCGplayer" button.
 //   • Small "Ad" pill; rel sponsored through OutboundLink, placement `phone-tcg`, so its clicks read on their own (read 22 Dec).
-//   • Not a pop-up, never pinned to the screen, no prompt. The server HTML holds an empty box of its exact height, hidden from GUTTER_MIN up by CSS, so
-//     nothing moves (CLS 0) and wide windows (which have the rails) never draw it. TCGplayer only, no other marketplace.
+//   • Not a pop-up, never pinned to the screen, no prompt. The server HTML holds an empty box of its exact height, so nothing moves (CLS 0); while the
+//     rails are on, windows from GUTTER_MIN up have those instead. TCGplayer only, no other marketplace.
 export const PHONE_TCG_ON = true;
 export const PHONE_TCG_MAX = 8;
 const PHONE: Placement = "phone-tcg";
-/** Hidden where the rails show: the same width as GUTTER_MIN (a literal, so Tailwind's scanner sees the class; tests pin them equal). */
-export const PHONE_TCG_HIDE = "min-[1440px]:hidden";
+/** Hidden where the rails show, and only while they do: the rails went off on 21 Dec 2026 but the strip still gave way to them, so a wide
+ *  window had no in-page ad at all (found 2026-12-27). A literal, so Tailwind's scanner sees the class; tests pin it to GUTTER_MIN. */
+export const PHONE_TCG_HIDE: string = GUTTER_ADS_ON ? "min-[1440px]:hidden" : "";
 export const PHONE_TCG_UNTIL = GUTTER_MIN;
 
 /** The strip's tiles: the given sealed tiles in their order (most popular first), up to PHONE_TCG_MAX, placement phone-tcg; none under two. Pure. */
@@ -251,19 +252,30 @@ export function phoneTcgTiles(tiles: TcgplayerTile[], region: Region, placement:
 // bottom one then shows only from md to the rails' width (max-md:hidden), so no width ever draws two.
 export const PHONE_TOP_H = 162;
 /** OFF for good (owner, 2026-12-21: "The top banner ad … adds nothing … we probably should just get rid of it completely"; a visitor's
- *  phone showed a search bar and 21 things to tap before any product). Not moved: `at="top"` draws nothing, the bottom mount keeps md+. */
+ *  phone showed a search bar and 21 things to tap before any product). Not moved: `at="top"` draws nothing, and since 2026-12-27 the bottom mount shows on phones too. */
 export const PHONE_TOP_ON = false;
 const PHONE_TOP: Placement = "phone-tcg-top";
 
-function PhoneTcgAds({ region, tiles, className = "", at }: { region: Region; tiles: TcgplayerTile[]; className?: string; at?: AdSpot }) {
+/** Whose page a mount is on. Its tiles are that set's own products first (lib/data.ts setTcgplayerTiles), so they lead there instead of the
+ *  rails' general list, and the headline names the set once ABOUT_MIN of them really are from it (owner, 2026-12-27: "smarter ad placements"). */
+export type AdAbout = { slug: string; name: string };
+export const ABOUT_MIN = 3;
+export function phoneTcgHeadline(tiles: TcgplayerTile[], about?: AdAbout | null): string {
+  const own = about ? tiles.slice(0, PHONE_TCG_MAX).filter((t) => t.setSlug === about.slug).length : 0;
+  return about && own >= ABOUT_MIN ? about.name : "Popular sealed and singles";
+}
+
+function PhoneTcgAds({ region, tiles, className = "", at, about }: { region: Region; tiles: TcgplayerTile[]; className?: string; at?: AdSpot; about?: AdAbout | null }) {
   const rail = useRailTiles();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   // Core update quiet mode (lib/core-quiet.ts): no top strip; the bottom mount covers phones again (the 2026-12-08 placement).
   if (at === "top" && (CORE_QUIET || !PHONE_TOP_ON)) return null;
   if (at === "top") return <PhoneTopStrip region={region} tiles={rail && rail.length >= 2 ? rail : tiles} mounted={mounted} className={className} />;
-  if (at === "bottom" && !CORE_QUIET) className = `${className} max-md:hidden`;
-  const items = phoneTcgTiles(rail && rail.length >= 2 ? rail : tiles, region);
+  // Phones skip the lower block only while the top strip really draws there.
+  if (at === "bottom" && PHONE_TOP_ON && !CORE_QUIET) className = `${className} max-md:hidden`;
+  const source = !about && rail && rail.length >= 2 ? rail : tiles;
+  const items = phoneTcgTiles(source, region);
   if (!mounted) {
     return (
       <div data-inline-ad aria-hidden="true" className={`${className} ${PHONE_TCG_HIDE}`}>
@@ -285,7 +297,7 @@ function PhoneTcgAds({ region, tiles, className = "", at }: { region: Region; ti
             TCG<span className="text-[#1f6fe5]">player</span>
           </span>
         }
-        headline="Popular sealed and singles"
+        headline={phoneTcgHeadline(source, about)}
         sub={us ? "Most popular first" : "Most popular · in US$"}
         cta={
           <OutboundLink href={search} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={PHONE} className="btn-soft shrink-0 px-3 py-1.5 text-xs sm:px-4 sm:text-sm">

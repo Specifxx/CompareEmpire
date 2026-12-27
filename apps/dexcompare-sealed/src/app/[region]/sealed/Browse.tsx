@@ -89,8 +89,6 @@ export async function BrowsePage({ r, page }: { r: RegionInfo; page: number }) {
         </p>
       )}
       </div>
-      {/* Page 1, phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10), the layout's sealed picks. */}
-      {page === 1 && <InlineAds region={r.region} tiles={[]} className="mt-4" at="top" />}
       <h2 className="sr-only">Products</h2>
       <div className="mt-6">
         <ReturnCard />
@@ -105,6 +103,8 @@ export async function BrowsePage({ r, page }: { r: RegionInfo; page: number }) {
           strip={page === 1 ? <EbayStrip region={r.region} context="sealed" placement="listings-browse" search={{ kind: "sealed", query: "" }} /> : undefined}
         />
       </div>
+      {/* One TCGplayer block under the list, never above the results (owner, 2026-12-27); this list had none at any width. */}
+      <InlineAds region={r.region} tiles={[]} className="mt-10" />
       {/* The weekly price-drops email under the list, page 1 only (site loop Job C, 2026-11-23): All sealed is the second most-read
           US hub (/us/sealed 278 views in 7 days, /ca/sealed 384) and the one hub without any alert or sign-up. Same box as the
           home, deals and set pages (components/WeeklyDropsBox.tsx): inline, below the products, never a pop-up. */}

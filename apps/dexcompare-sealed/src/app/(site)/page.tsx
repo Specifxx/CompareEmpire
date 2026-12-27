@@ -95,7 +95,7 @@ export default async function Landing() {
   // (review of 19 Nov 2026: "/" was thin beside /au/): the US summary and FAQ (with its structured data) and the seven regions side
   // by side. Each read failing on its own leaves its block out, never the page.
   const us = REGIONS[X_DEFAULT_REGION];
-  // Boxing Day and Boxing Week (owner, 2026-12-25: "more fancy and more ads"): the same red band as the region homes, in the US.
+  // Boxing Day (owner, 2026-12-25: "more fancy and more ads"): the same red band as the region homes, in the US.
   const push = boxingPush();
   const [line, rails, overview, reports, boxingDeals] = await Promise.all([
     homeLine(us).catch(() => []),

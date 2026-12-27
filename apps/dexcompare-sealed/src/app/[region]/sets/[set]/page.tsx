@@ -196,8 +196,6 @@ export default async function SetPage({ params }: { params: { region: string; se
           </ul>
         </div>
         </div>
-        {/* Phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10: ads "should appear without having to scroll"). */}
-        <InlineAds region={r.region} tiles={tcgTiles} className="mt-4" at="top" />
         {headline && headline.lowestPriceCents != null && headline.slug !== way?.p.slug && (
           <Link prefetch={false} href={`/${r.region}/p/${headline.slug}`}
             className="mt-3 inline-flex min-h-11 flex-wrap items-center gap-x-2 rounded-lg text-sm font-semibold text-ink hover:underline">
@@ -328,6 +326,9 @@ export default async function SetPage({ params }: { params: { region: string; se
       </Section>
       {/* Chase cards (lib/chase-cards.ts, 2026-11-30): below the sealed products, never above a price; no card pages of our own. */}
       <ChaseCards setName={s.name} region={r.region} cards={chaseFor(s.slug)} />
+      {/* The page's one TCGplayer block, after the products and chase cards and before the reading matter (owner, 2026-12-27: "smarter ad
+          placements"), this set's own products first. It sat at the very end of the page until then. */}
+      <InlineAds region={r.region} tiles={tcgTiles} className="mt-10" about={s} />
       {boxValueKinds(s.code).length > 0 && <BoxValueLink href={boxValueHref(r.region, s.slug)} setName={s.name} kind={boxValueKinds(s.code)[0]} />}
       {perPack.length > 0 && (
         <Section id="per-pack" title={perPackHeading(perPack)} kicker={`Per booster pack, ${pre ? "cheapest pre-order" : "in stock now"}`}>
@@ -444,8 +445,6 @@ export default async function SetPage({ params }: { params: { region: string; se
         </Folds>
       )}
       <HubFaqSection faq={faq} id="set-faq" title={`Questions about ${name}`} />
-      {/* Ads sit below the page's own content, never above it (2026-11-19, core-update quality pass). */}
-      <InlineAds region={r.region} tiles={tcgTiles} className="mt-8" at="bottom" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
     </div>
   );

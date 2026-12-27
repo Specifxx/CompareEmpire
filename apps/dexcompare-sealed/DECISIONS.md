@@ -4685,3 +4685,17 @@ The owner asked for a look at what competitors do and for the good parts on our 
   printing against itself (`lib/card-movers.ts`). Older cards were tried and left out: they sell so rarely that one sale doubles the price. The
   daily card import keeps eight small snapshots in `data/card-history/`; the first seven were taken from TCG Singles DB's daily files (the same
   TCGplayer prices). Held back from Google with the other card pages (`CARD_PAGES_IN_GOOGLE`); other engines may list it.
+
+## 2026-12-27 · Boxing Day look off, and the in-page ad where people decide
+
+The owner, 27 Dec: "boxing day is now over so the sites should now go back to default theme with smarter ad placements".
+
+- **Look:** the Boxing Day and Boxing Week dressing ends on 26 Dec (it was set to run on to 31 Dec, then a January sales bar). The deal band and its ad row on the home page are gone; the usual hero leads again, with the home page's ordinary ad row.
+  The `/boxing-day` and January sales pages keep their addresses and plain text links: Reddit posts point at them.
+- **Ads, what was wrong:** the side rails and the phone top strip went off on 21 Dec, but the in-page TCGplayer block still hid itself on
+  phones (for the top strip) and on wide windows (for the rails). Neither was there, so those visitors had no in-page ad at all.
+- **Ads, now:** the block hides only while another TCGplayer block really shows (`PHONE_TCG_HIDE`). On a product or set page it leads with
+  that set's own products and names the set when three or more are from it, else "Popular sealed". One block a page, moved from the very end to
+  right after the prices (product) or the products (set). Never above prices or content, never beside a buy button, never floating.
+- **Kept off:** the top banner, the side rails and the eBay strips. Tags are unchanged (`phone-tcg`), so clicks compare by date: before 27 Dec
+  against after. No A/B test.

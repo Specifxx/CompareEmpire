@@ -1040,10 +1040,9 @@ export default async function ProductPage({ params }: { params: { region: string
           </p>
         )}
       </Section>
-      {/* Phones only: the compact TCGplayer strip right under the price table, the page's main content (2026-12-11, owner, ahead of the
-          December core update). Above the title (2026-12-10/11) it was the first thing a phone saw, against the core-update rule
-          "ads sit below the page's own content". */}
-      <InlineAds region={r.region} tiles={tcgTiles} className="mt-6" at="top" />
+      {/* The page's one ad block, right under the price table, where a shopper decides (owner, 2026-12-27: "smarter ad placements"): this
+          set's own products first. It sat at the very end of the page until then. Never above the prices. */}
+      <InlineAds region={r.region} tiles={tcgTiles} className="mt-8" about={set} />
       {/* Price history moved under the price table (2026-12-06, owner: the rows first; the chart is secondary). */}
       {best && optionLink}
       {best && caseLink}
@@ -1210,8 +1209,6 @@ export default async function ProductPage({ params }: { params: { region: string
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />}
       {/* GEO (Bill, 18 Dec 2026): the questions the page answers in its visible FAQ, as FAQPage, so answer engines can quote them. */}
       {faq.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd(faq)) }} />}
-      {/* Ads sit below the page's own content, never above it (2026-11-19, core-update quality pass). */}
-      <InlineAds region={r.region} tiles={tcgTiles} className="mt-8" at="bottom" />
     </div>
   );
 }
