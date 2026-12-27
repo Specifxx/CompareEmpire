@@ -259,3 +259,30 @@ export function chaseAnswer(setName: string, cards: readonly { name: string; pri
   if (!cards.length) return [];
   return [`Most valuable ${setName} cards`, ...onDay(read), " (TCGplayer market price): ", ...list(cards.slice(0, 3).map((c) => [`${c.name} `, { price: c.price }])), "."];
 }
+
+/**
+ * /<region>/box-value: the box whose cards come closest to its price, in US dollars in every region (TCGplayer's prices, the cheapest
+ * US box). When none pays for itself on average, that is the answer, and it comes first.
+ */
+export function boxValueAnswer(best: { name: string; ev: number; price: number } | null, day: Day): Part[] {
+  if (!best) return [];
+  const usd = (cents: number) => `US$${Math.round(cents / 100).toLocaleString("en-US")}`;
+  const pays = best.ev >= best.price;
+  return [
+    pays ? "Best return" : "None pays for itself on average. The closest",
+    ...onDay(day),
+    `: ${best.name}, with `,
+    { price: usd(best.ev) },
+    " of cards in an average one and the cheapest US price at ",
+    { price: usd(best.price) },
+    ` (${Math.round((best.ev / best.price) * 100)}% back).`,
+  ];
+}
+
+/** /<region>/box-value/<set>: the box's (or the bundle's) average value against its price. */
+export function boxWorthAnswer(name: string, ev: number, price: number | null, day: Day): Part[] {
+  const usd = (cents: number) => `US$${Math.round(cents / 100).toLocaleString("en-US")}`;
+  const lead: Part[] = [price ? (ev >= price ? "On average, yes: " : "On average, no: ") : "", `an average ${name} holds `, { price: usd(ev) }, " of cards"];
+  if (!price) return [...lead, ...onDay(day), "."];
+  return [...lead, " and the cheapest US price is ", { price: usd(price) }, ...onDay(day), "."];
+}

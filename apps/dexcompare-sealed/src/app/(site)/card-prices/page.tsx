@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CardSearchForm, CardTiles } from "@/components/CardPriceParts";
 import { Section } from "@/components/Section";
 import { CARDS_HUB, CARD_PAGES_IN_GOOGLE } from "@/lib/card-prices";
-import { readSets } from "@/lib/card-prices-data";
+import { readMovers, readSets } from "@/lib/card-prices-data";
 import { shortDate } from "@/lib/hub-copy";
 import { pageMeta } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
@@ -24,6 +24,7 @@ export function generateMetadata(): Metadata {
 }
 
 export default function CardPricesHub() {
+  const movers = readMovers();
   const { sets, top, generatedAt } = readSets();
   if (!sets.length) notFound();
   const byYear = new Map<string, typeof sets>();
@@ -40,6 +41,11 @@ export default function CardPricesHub() {
         {total.toLocaleString("en-US")} English cards in {sets.length} sets, at TCGplayer in US dollars and Cardmarket in euros. Updated {shortDate(generatedAt.slice(0, 10))}.
       </p>
       <CardSearchForm className="mt-5 max-w-xl" />
+      {movers && (
+        <Link href={`${CARDS_HUB}/movers`} prefetch={false} className="chip mt-4 inline-flex py-2">
+          Rising and falling this week
+        </Link>
+      )}
       <Section id="top" title="The most valuable cards right now" className="mt-10">
         <CardTiles cards={top} setNames={new Map(sets.map((s) => [s.slug, s.name]))} eager={5} />
       </Section>

@@ -25,6 +25,7 @@ export const CORE_SECTIONS: readonly string[] = [
   "deals",
   "cheapest-packs",
   "price-moves",
+  "box-value",
   "out-of-print",
   "in-stock-at-msrp",
   "missed-the-drawing",

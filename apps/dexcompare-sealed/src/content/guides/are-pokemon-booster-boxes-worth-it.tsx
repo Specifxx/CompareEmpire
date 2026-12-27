@@ -1,4 +1,4 @@
-// Guide: are Pokémon booster boxes worth it? No value or expected-value claim: the guide shows the arithmetic, within one set at a
+// Guide: are Pokémon booster boxes worth it? The value of the cards inside is /box-value's job, linked once: the guide shows the arithmetic, within one set at a
 // time (packs from different sets are priced differently), for the three newest released sets that have a booster box: the box
 // against a bundle, a sleeved booster and a loose pack of the same set, per pack, today. In the US, the MSRP identity 36 × pack.
 import Link from "next/link";
@@ -86,7 +86,8 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
                 <Link href={typeHref(r, "etb")}>Elite Trainer Box</Link>, alongside its {etbNow.packs} packs.
               </li>
               <li>
-                <strong>No particular card.</strong> The cards in each pack are random, and a box doesn’t promise any one card.
+                <strong>No particular card.</strong> The cards in each pack are random, and a box doesn’t promise any one card. We work out{" "}
+                <Link href={`/${r.region}/box-value`}>what the cards in an average box are worth</Link>, set by set.
               </li>
             </ul>
             <p>

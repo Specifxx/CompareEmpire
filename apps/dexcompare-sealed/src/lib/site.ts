@@ -46,6 +46,7 @@ export const SECTION_PATHS = {
   backInStock: "/back-in-stock",
   priceMoves: "/price-moves",
   outOfPrint: "/out-of-print",
+  boxValue: "/box-value",
   sealed: "/sealed",
   comparePrices: "/compare-pokemon-card-prices",
   boosterBoxes: "/type/booster-boxes",

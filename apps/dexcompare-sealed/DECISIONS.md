@@ -4654,7 +4654,7 @@ Owner: "we need to completely redesign it using Opus, as our current strat is no
 1,730 addresses in the sitemap were never shown in 90 days; of 59 Google clicks in the last week, 52 were on the home page and none came
 from a search without our name in it.
 
-- **A small site for Google (`lib/google-core.ts`).** Google is shown 167 addresses today: the US pages of the headline products of sets
+- **A small site for Google (`lib/google-core.ts`).** Google is shown 168 addresses today: the US pages of the headline products of sets
   released in the last 24 months, those sets, the guides, the main lists and tools, four country homes, and Australia's guides about
   Australia. One rule answers for the robots tag, the hreflang set and `/sitemap.xml`, so they cannot disagree.
 - **For Google alone.** Every other page stays live, linked and open to everyone else through `noindex: "google"`. A noindex for every
@@ -4667,3 +4667,21 @@ from a search without our name in it.
   costs little while Google sends 7 visits a week beyond the home page, and it is one switch.
 - **Undo:** `GOOGLE_CORE_ONLY = false`, then send `/sitemap.xml` to Google again. **Read** 10 January, 24 January and after the next core update:
   impressions a day, clicks without our name, and visits from Bing, ChatGPT and Brave (which must not fall).
+
+## 2026-12-27 · Is a Pokémon box worth opening, and which cards are rising
+
+The owner asked for a look at what competitors do and for the good parts on our sites. Two things that several Pokémon sites offer and we did not:
+
+- **`/<region>/box-value` and `/<region>/box-value/<set>`.** What an average box or bundle holds in cards against its cheapest US price, pulls per
+  box, 2,000 simulated boxes, and a field for the price a reader was offered. The model is MTG Compare's (`lib/box-ev`). Magic prints its odds
+  and Pokémon does not, so `content/box-odds.ts` holds COUNTS of opened packs, each with who counted, how many and where we read it. A rarity
+  nobody has counted enough of adds nothing and is named on the page. Fifteen sets have such a count; a set without one gets no page. Never a
+  guessed rate. On the first day no box paid for itself, and the page opens by saying so.
+- **Delta Reign rests on 252 packs**, so it is marked a small count and never carries the ranking's one-line answer. Its Special Illustration
+  Rares alone move the box by a third: their rate is from a second count of 2,152 packs. Replace both when a bigger count is out.
+- **Google sees the US ranking only.** The US set pages are held back from Google alone (it judges the whole site, so it gets few pages) and
+  stay open to every other engine. Every sum is in US dollars, so the other regions' pages differ by one line; they are noindex.
+- **`/card-prices/movers`.** The biggest TCGplayer market price moves over seven days and one, among sets of the last two years, US$5 and up, each
+  printing against itself (`lib/card-movers.ts`). Older cards were tried and left out: they sell so rarely that one sale doubles the price. The
+  daily card import keeps eight small snapshots in `data/card-history/`; the first seven were taken from TCG Singles DB's daily files (the same
+  TCGplayer prices). Held back from Google with the other card pages (`CARD_PAGES_IN_GOOGLE`); other engines may list it.

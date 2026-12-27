@@ -84,6 +84,8 @@ import { regionOrNotFound, REGION_LIST, type Market, type RegionInfo } from "@/l
 import { RRP_NOTE, usMsrpCents } from "@/lib/rrp";
 import { RIFT_REL, riftHistoryHref } from "@/lib/riftcompare";
 import { ChaseCards } from "@/components/ChaseCards";
+import { BoxValueLink } from "@/components/box-worth/BoxValueLink";
+import { boxKindOf, boxValueHref } from "@/lib/box-ev/links";
 import { chaseFor } from "@/lib/chase-cards";
 import { CompareOtherTcgs } from "@/components/CompareOtherTcgs";
 import { offerStock } from "@/lib/sealed-offers";
@@ -257,6 +259,7 @@ export default async function ProductPage({ params }: { params: { region: string
   const jaSet = jaSetOf(p.setCode);
   const jaHref = jaSet ? `/${r.region}/japanese#${jaSet.code}` : null;
   const type = TYPE_BY_LABEL.get(p.productType);
+  const boxKind = boxKindOf(p.setCode, p.productType);
   const pre = isPreorderProduct(p);
   // The product's own release day where it has one (lib/product-releases.ts), else its set's.
   const own = productRelease(p.slug);
@@ -1150,6 +1153,9 @@ export default async function ProductPage({ params }: { params: { region: string
       {/* The set's dearest cards (2026-12-07): what this box can hold, TCGplayer's market price and two paid links a card. Far below
           the price table, never above a price; no card pages of our own (DECISIONS.md, 2026-11-30 and 2026-12-07). */}
       {set && <ChaseCards on="product" setName={set.name} region={r.region} cards={chaseFor(set.slug)} setHref={`/${r.region}/sets/${set.slug}#chase-cards`} />}
+
+      {/* What an opened one holds (lib/box-ev, 2026-12-27), on the boxes and bundles we have counted pull rates for. */}
+      {set && boxKind && <BoxValueLink href={boxValueHref(r.region, set.slug, boxKind)} setName={set.name} kind={boxKind} />}
 
       <CompareOtherTcgs />
 

@@ -30,6 +30,7 @@ export function GET() {
     `- [Cheapest packs, per pack](${u(SECTION_PATHS.perPack)})`,
     `- [Deals](${u(SECTION_PATHS.deals)})`,
     `- [Price moves](${u(SECTION_PATHS.priceMoves)})`,
+    `- [Which Pokémon box is worth opening: card value against price, from counted pull rates](${u(SECTION_PATHS.boxValue)})`,
     `- [Sets](${u(SECTION_PATHS.sets)}) and [release dates and pre-orders](${u(SECTION_PATHS.releases)})`,
     `- [Pokémon sealed price report](${SITE_URL}/price-report): this month's prices of current booster boxes, Elite Trainer Boxes and bundles in the US against 30 and 60 days ago. Free to quote with a link. [CSV](${SITE_URL}/price-report.csv)`,
     `- [Every page of the site](${SITE_URL}/all-pages.xml)`,

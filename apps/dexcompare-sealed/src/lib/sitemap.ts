@@ -11,6 +11,7 @@ import type { MetadataRoute } from "next";
 import { guideIndexed, guidesFor } from "../content/guides";
 import { COUNTRY_GUIDE } from "../content/guides/country-prices";
 import { TOOLS, toolIndexed, toolsIndexIndexed } from "../content/tools";
+import { boxValuePaths } from "./box-ev/links";
 import { openPreorderGuides } from "./preorder-guides";
 import { REGION_LIST, REGIONS, regionOfMarket, type Region, type RegionInfo } from "./regions";
 import { JAPANESE_TYPES, PRODUCT_TYPES } from "./sealed-title";
@@ -117,6 +118,8 @@ export function staticSitemap(
     out.push(url(`/${r.region}/out-of-print`, m, "daily", 0.6));
     // The missed-drawing page (lib/drawings.ts, 2026-12-14): US only, both chains' drawings are US sales.
     if (r.region === "us") out.push(url("/us/missed-the-drawing", m, "daily", 0.6));
+    // Is a box worth opening (content/box-odds.ts, 2026-12-27): US only, every sum is in US dollars; the other regions' are noindex.
+    if (r.region === "us") for (const p of boxValuePaths()) out.push(url(p, m, "daily", 0.7));
     // In stock at MSRP (lib/near-retail.ts, 2026-12-19): US only, MSRP is TPCi's US list price.
     if (r.region === "us") out.push(url("/us/in-stock-at-msrp", m, "daily", 0.7));
     // The Price Duel (lib/daily.ts): a new puzzle a day.
