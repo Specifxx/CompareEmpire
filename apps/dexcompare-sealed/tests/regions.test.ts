@@ -31,13 +31,13 @@ test("xDefaultRegion prefers US, else the first advertised region, and never lea
   assert.equal(xDefaultRegion([]), "us");
 });
 
-test("regionAlternates: all regions by default, x-default → US; both call shapes agree", () => {
-  const alt = regionAlternates("au", "/sets") as { canonical: string; languages: Record<string, string> };
-  assert.equal(alt.canonical, `${SITE_URL}/au/sets`);
-  assert.equal(alt.languages["x-default"], `${SITE_URL}/us/sets`);
-  assert.equal(alt.languages["en-AU"], `${SITE_URL}/au/sets`);
-  assert.equal(Object.keys(alt.languages).length, REGION_LIST.length - 1 + EU_HREFLANGS.length + 1, "seven regions, the euro countries' keys for /eu, x-default");
-  assert.deepEqual(regionAlternates("/au/sets"), alt);
+test("regionAlternates: a home names the homes Google is shown; any other page only itself, or nothing outside the core (2026-12-27)", () => {
+  const home = regionAlternates("au", "") as { canonical: string; languages: Record<string, string> };
+  assert.equal(home.canonical, `${SITE_URL}/au`);
+  assert.deepEqual(Object.keys(home.languages).sort(), ["en-AU", "en-CA", "en-GB", "en-US", "x-default"]);
+  assert.deepEqual(regionAlternates("/au"), home, "both call shapes agree");
+  assert.deepEqual(regionAlternates("/us/sets"), { canonical: `${SITE_URL}/us/sets`, languages: { "en-US": `${SITE_URL}/us/sets`, "x-default": `${SITE_URL}/us/sets` } });
+  assert.deepEqual(regionAlternates("au", "/sets"), { canonical: `${SITE_URL}/au/sets` });
   assert.deepEqual(regionAlternates("/au/p/x", ["ca"]), regionAlternates("au", "/p/x", ["ca"]));
 });
 
@@ -60,29 +60,18 @@ test("pageMeta: ogType product leaves openGraph.type out and sets og:type throug
   assert.equal((w.openGraph as { type: string }).type, "website");
 });
 
-test("regionAlternates: advertises only the regions given, always the page's own, x-default never a region not advertised", () => {
-  const alt = regionAlternates("uk", "/p/x", ["ca", "eu"]) as { canonical: string; languages: Record<string, string> };
-  assert.equal(alt.canonical, `${SITE_URL}/uk/p/x`);
-  assert.deepEqual(Object.keys(alt.languages).sort(), ["en-CA", "en-GB", "en-IE", ...EU_HREFLANGS, "x-default"].sort());
-  assert.equal(alt.languages["x-default"], `${SITE_URL}/uk/p/x`);
-  const withUs = regionAlternates("uk", "/p/x", [{ ...REGION_LIST[0] }, { ...REGION_LIST[1] }]) as { languages: Record<string, string> };
-  assert.equal(withUs.languages["x-default"], `${SITE_URL}/us/p/x`);
+test("regionAlternates: advertises only the regions given, always the page's own", () => {
+  const alt = regionAlternates("uk", "", ["ca", "eu"]) as { canonical: string; languages: Record<string, string> };
+  assert.equal(alt.canonical, `${SITE_URL}/uk`);
+  assert.deepEqual(Object.keys(alt.languages).sort(), ["en-CA", "en-GB", "x-default"], "/eu is outside the Google core");
   for (const u of Object.values(alt.languages)) assert.ok(u.startsWith(`${SITE_URL}/`), u);
 });
 
-test("regionAlternates: the /eu copy is listed under en-IE and under each euro country's English (searchers in Germany are not en-IE)", () => {
+test("regionAlternates: a page outside the Google core names no other copy, and none names it", () => {
   assert.deepEqual([...EU_HREFLANGS], ["en-DE", "en-NL", "en-FR", "en-BE", "en-AT", "en-ES", "en-IT", "en-FI", "en-PT", "en-LU"]);
-  const alt = regionAlternates("eu", "/p/x") as { canonical: string; languages: Record<string, string> };
-  for (const h of ["en-IE", ...EU_HREFLANGS]) assert.equal(alt.languages[h], `${SITE_URL}/eu/p/x`, h);
-  // only where /eu is advertised: a page that is not indexable in the EU names none of them
-  const noEu = regionAlternates("au", "/p/x", ["us"]) as { languages: Record<string, string> };
-  for (const h of ["en-IE", ...EU_HREFLANGS]) assert.equal(noEu.languages[h], undefined, h);
-  // a region home: the same keys, and x-default stays the landing page
-  const home = regionAlternates("/eu") as { languages: Record<string, string> };
-  assert.equal(home.languages["en-DE"], `${SITE_URL}/eu`);
-  assert.equal(home.languages["x-default"], `${SITE_URL}/`);
-  // every key once, every URL on the site
-  for (const u of Object.values(home.languages)) assert.ok(u.startsWith(`${SITE_URL}/`), u);
+  assert.deepEqual(regionAlternates("/eu"), { canonical: `${SITE_URL}/eu` });
+  const us = regionAlternates("/us") as { languages: Record<string, string> };
+  for (const h of ["en-IE", ...EU_HREFLANGS]) assert.equal(us.languages[h], undefined, h);
   assert.equal(new Set(REGION_LIST.map((r) => r.hreflang).concat(EU_HREFLANGS)).size, REGION_LIST.length + EU_HREFLANGS.length, "no euro key collides with a region's own");
 });
 

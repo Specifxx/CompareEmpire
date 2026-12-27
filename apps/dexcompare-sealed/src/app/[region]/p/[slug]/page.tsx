@@ -75,6 +75,7 @@ import { TYPE_ABOUT } from "@/lib/type-about";
 import { inStockAlternatives, relatedWithFormats, sameTypeNeighbours } from "@/lib/product-data";
 import { caseFor } from "@/lib/case-link";
 import { caseLineFor } from "@/lib/case-line";
+import { productInGoogleCore } from "@/lib/google-core";
 import { detailIndexed, productNoindex } from "@/lib/index-tiers";
 import { productFaq } from "@/lib/product-faq";
 import { faqJsonLd } from "@/lib/hub-summary";
@@ -193,7 +194,9 @@ export async function generateMetadata({ params }: { params: { region: string; s
   // are themselves indexable.
   // NZ, SG and EU product pages are noindex whatever their stock (INDEXED_DETAIL_REGIONS, 2026-11-08). That rule is Google's, so one
   // with enough listings to compare stays open to every other engine (2026-12-22); a thin page is hidden from them all.
-  const noindex = !detailIndexed(r.region) || productNoindex(loaded.here, p.productType);
+  // Google's own list is shorter still (lib/google-core.ts, 2026-12-27): the US pages of current sets' headline products.
+  const forGoogle = detailIndexed(r.region) && productInGoogleCore(r.region, p, loaded.here);
+  const noindex = !forGoogle || productNoindex(loaded.here, p.productType);
   const path = `/${r.region}/p/${p.slug}`;
   const indexable = REGION_LIST.filter((x) => {
     if (x.region === r.region) return !noindex;
@@ -208,7 +211,7 @@ export async function generateMetadata({ params }: { params: { region: string; s
     path,
     alternates: noindex ? undefined : regionAlternates(r.region, `/p/${p.slug}`, indexable),
     image,
-    noindex: noindex && !productNoindex(loaded.here, p.productType) ? "google" : noindex,
+    noindex: productNoindex(loaded.here, p.productType) ? true : forGoogle ? false : "google",
   });
   // The product's own tags through `other` (Next's openGraph union has no
   // product type): og:type and the price a crawler can quote. Next 14 writes

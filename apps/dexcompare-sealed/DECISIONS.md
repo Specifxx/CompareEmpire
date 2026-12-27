@@ -4645,6 +4645,29 @@ PocketMonsters.net.
   own page showed "sold out" with no TCGplayer row. "Valentine's Day", "Valentine's" and "Valentines" now read as one word
   (`sealed-title.ts`, `tests/sealed-title.test.ts`), so the row lands on the page from the next import. The culled addresses still redirect.
 
+## 2026-12-27 · Google sees a small site, and a price report anybody can quote
+
+Owner: "we need to completely redesign it using Opus, as our current strat is not working" (SEO and AI answers).
+
+**What the numbers say.** Google does not drop our pages one by one. It takes the whole site out, and puts it back, within a day or two:
+604 impressions on 12 December, 34 on the 15th, 691 on the 18th, 24 on the 25th. No manual action, no technical fault found. 1,205 of the
+1,730 addresses in the sitemap were never shown in 90 days; of 59 Google clicks in the last week, 52 were on the home page and none came
+from a search without our name in it.
+
+- **A small site for Google (`lib/google-core.ts`).** Google is shown 168 addresses today: the US pages of the headline products of sets
+  released in the last 24 months, those sets, the guides, the main lists and tools, four country homes, and Australia's guides about
+  Australia. One rule answers for the robots tag, the hreflang set and `/sitemap.xml`, so they cannot disagree.
+- **For Google alone.** Every other page stays live, linked and open to everyone else through `noindex: "google"`. A noindex for every
+  engine halved TCG Prices' ChatGPT visits on 14 December. `/all-pages.xml` is the full list (1,732): IndexNow and the import's live check
+  read it, and `robots.txt` does not name it, because Google would read it there.
+- **`/price-report`, with a CSV.** What US shops asked for every current box, ETB, bundle and UPC, now against 30 and 60 days before, from our own
+  daily history. The assistants quote dated reports with a method; product pages they rarely cite. The figure is the middle of seven days'
+  cheapest in-stock price, two sellers or more; a pre-order is in no average; a figure we don't have is empty. Free to reuse with a link.
+- **It is a bet.** Shorter lists have not brought back any of our other sites so far, most of them tried for under two months. It
+  costs little while Google sends 7 visits a week beyond the home page, and it is one switch.
+- **Undo:** `GOOGLE_CORE_ONLY = false`, then send `/sitemap.xml` to Google again. **Read** 10 January, 24 January and after the next core update:
+  impressions a day, clicks without our name, and visits from Bing, ChatGPT and Brave (which must not fall).
+
 ## 2026-12-27 · Is a Pokémon box worth opening, and which cards are rising
 
 The owner asked for a look at what competitors do and for the good parts on our sites. Two things that several Pokémon sites offer and we did not:

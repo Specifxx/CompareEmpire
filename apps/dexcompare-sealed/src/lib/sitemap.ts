@@ -2,7 +2,7 @@
 // reads. Kept apart from the queries so tests/sitemap.test.ts can check every
 // URL is on SITE_URL without a database.
 //
-// Layout: /sitemap.xml is every URL in one file (flatSitemapXml, 2026-12-25). Its parts, which also answer on their own: /sitemap/0.xml
+// Layout: /all-pages.xml is every URL in one file (flatSitemapXml), /sitemap.xml the pages for Google (googleSitemap, 2026-12-27). The parts, which also answer on their own: /sitemap/0.xml
 // is the static pages and every store page; /sitemap/1.xml … /sitemap/7.xml
 // is one region each — its types, sets and comparable products.
 import { MERCH_CATEGORIES } from "../content/merch";
@@ -18,6 +18,7 @@ import { JAPANESE_TYPES, PRODUCT_TYPES } from "./sealed-title";
 import { SETS } from "./sets";
 import { SITE_URL } from "./site";
 import { STORES, storesInMarket } from "./stores";
+import { GOOGLE_CORE_ONLY, pathInGoogleCore } from "./google-core";
 import { detailIndexed, regionIndexed, storesHubIndexed } from "./index-tiers";
 import { readPriceHistory } from "./price-history";
 import { publishedWeeks } from "./weekly-chart";
@@ -80,6 +81,8 @@ export function staticSitemap(
     url("/privacy", null, "yearly", 0.1),
     url("/contact", null, "yearly", 0.1),
     url("/how-we-pick-stores", null, "monthly", 0.3),
+    // The dated price report (lib/price-report.ts, 2026-12-27): redone with each import.
+    url("/price-report", lastmod.US, "daily", 0.9),
     url("/methodology", null, "monthly", 0.3),
     url("/list-your-store", null, "monthly", 0.3),
     url("/advertise", null, "monthly", 0.2),
@@ -230,6 +233,19 @@ export function regionSitemap(r: RegionInfo, d: RegionSitemapData): MetadataRout
   }
   for (const slug of d.productSlugs) out.push(url(`/${r.region}/p/${slug}`, d.changed?.products.get(slug) ?? d.lastmod, "daily", 0.7));
   return out;
+}
+
+/**
+ * What /sitemap.xml keeps of the full list: the Google core (lib/google-core.ts). Its products are named by the caller, because the full
+ * list is capped by stock and a core product must never miss out; one the list lacks is added without a date.
+ */
+export function googleSitemap(entries: MetadataRoute.Sitemap, coreProducts: readonly string[], today?: string): MetadataRoute.Sitemap {
+  const products = new Set(coreProducts.map((p) => `${SITE_URL}${p}`));
+  const isProduct = (u: string) => /^\/[a-z]{2}\/p\//.test(u.slice(SITE_URL.length));
+  if (!GOOGLE_CORE_ONLY) return entries;
+  const kept = entries.filter((e) => (isProduct(e.url) ? products.has(e.url) : pathInGoogleCore(e.url.slice(SITE_URL.length) || "/", today)));
+  const have = new Set(kept.map((e) => e.url));
+  return [...kept, ...[...products].filter((u) => !have.has(u)).map((u) => ({ url: u, priority: 0.7 }))];
 }
 
 /** The most URLs one sitemap file may carry (sitemaps.org). */
