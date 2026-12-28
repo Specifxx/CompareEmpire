@@ -1,10 +1,10 @@
 // The loader behind /us/missed-the-drawing (lib/drawings.ts holds the drawings and the rules). For each product a recent Walmart or
-// Target drawing offered, ONE product read (public data files, at most ~16 reads, US only), and the cheapest offer a shopper can
+// Target drawing offered, ONE product read (public data files, at most ~25 reads, US only), and the cheapest offer a shopper can
 // order now (sealed-offers.ts headlineOffer: never a sold-out or stale row), with its link through offerLink like every buy link.
 // Server only.
 import { offerLink, offerRetailer, type Placement } from "@/lib/affiliate";
 import { productPage } from "@/lib/data";
-import { drawingPicks, latestDrawings, type Drawing, type DrawingRetailer } from "@/lib/drawings";
+import { drawingPicks, latestDrawings, upcomingDrawings, type Drawing, type DrawingRetailer } from "@/lib/drawings";
 import { isPreorderProduct } from "@/lib/product-releases";
 import { headlineOffer, openStoreCount } from "@/lib/sealed-offers";
 
@@ -31,10 +31,18 @@ export interface DrawingRow {
 export interface DrawingsData {
   drawings: Drawing[];
   rows: DrawingRow[];
+  /** The next drawing a source has announced, with today's cheapest store price of each product we track. Null when none is known. */
+  next: { drawing: Drawing; rows: DrawingRow[] } | null;
 }
 
 export async function drawingsData(now: number = Date.now()): Promise<DrawingsData> {
-  const drawings = latestDrawings();
+  const drawings = latestDrawings(undefined, undefined, now);
+  const upcoming = upcomingDrawings(now)[0] ?? null;
+  const [rows, nextRows] = await Promise.all([rowsOf(drawings, now), upcoming ? rowsOf([upcoming], now) : []]);
+  return { drawings, rows, next: upcoming ? { drawing: upcoming, rows: nextRows } : null };
+}
+
+async function rowsOf(drawings: readonly Drawing[], now: number): Promise<DrawingRow[]> {
   const rows: DrawingRow[] = [];
   for (const pick of drawingPicks(drawings)) {
     const page = await productPage(pick.slug, "US").catch(() => null);
@@ -62,5 +70,5 @@ export async function drawingsData(now: number = Date.now()): Promise<DrawingsDa
   }
   // In stock first, each group in the drawings' own order (newest drawing first).
   rows.sort((a, b) => Number(!a.best) - Number(!b.best));
-  return { drawings, rows };
+  return rows;
 }
