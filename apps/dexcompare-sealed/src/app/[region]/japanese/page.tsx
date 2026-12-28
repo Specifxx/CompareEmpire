@@ -1,3 +1,4 @@
+import { MoreRow } from "@/components/MoreRow";
 import Link from "next/link";
 import { cache } from "react";
 import type { Metadata } from "next";
@@ -135,16 +136,18 @@ export default async function JapanesePage({ params }: { params: { region: strin
 
       {groups.length > 0 && (
         <nav aria-label="Japanese sets" className="mt-4">
-          <ul className="scroller -mx-4 gap-2 px-4 scroll-px-4 sm:mx-0 sm:px-0">
-            {groups.map(({ set, products: ps }) => (
-              <li key={set.code}>
-                <a href={`#${set.code}`} className="chip min-h-10 whitespace-nowrap">
-                  {displayCode(set)} {set.name}
-                  <span className="text-xs text-muted">{ps.length}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <MoreRow>
+            <ul className="scroller -mx-4 gap-2 px-4 scroll-px-4 sm:mx-0 sm:px-0">
+              {groups.map(({ set, products: ps }) => (
+                <li key={set.code}>
+                  <a href={`#${set.code}`} className="chip min-h-10 whitespace-nowrap">
+                    {displayCode(set)} {set.name}
+                    <span className="text-xs text-muted">{ps.length}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </MoreRow>
         </nav>
       )}
 

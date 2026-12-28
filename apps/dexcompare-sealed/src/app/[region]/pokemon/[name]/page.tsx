@@ -1,3 +1,4 @@
+import { MoreRow } from "@/components/MoreRow";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
@@ -88,15 +89,17 @@ export default async function PokemonPage({ params }: { params: { region: string
       </p>
       {others.length > 0 && (
         <nav aria-label="Other Pokémon" className="mt-5">
-          <ul className="scroller -mx-4 gap-2 px-4 scroll-px-4 sm:mx-0 sm:px-0">
-            {others.map((x) => (
-              <li key={x.slug}>
-                <Link href={pokemonPath(r.region, x.slug)} prefetch={false} className="chip min-h-10 whitespace-nowrap">
-                  {x.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <MoreRow>
+            <ul className="scroller -mx-4 gap-2 px-4 scroll-px-4 sm:mx-0 sm:px-0">
+              {others.map((x) => (
+                <li key={x.slug}>
+                  <Link href={pokemonPath(r.region, x.slug)} prefetch={false} className="chip min-h-10 whitespace-nowrap">
+                    {x.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </MoreRow>
         </nav>
       )}
       <StockFilter
