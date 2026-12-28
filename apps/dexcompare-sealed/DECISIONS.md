@@ -4748,3 +4748,12 @@ the card only looked for buy buttons at the moment it opened, so a short scroll 
   (`CLEAR_BELOW`). The tab hides while it would lie on one. A card the visitor opened stays until they minimise it or, on a phone, scroll on.
 - After: no buy button covered at 390, 1280, 1440 or 1920px on RiftCompare, DexCompare, MTG Compare and TCG Prices. The price is that the
   card shows less on pages full of prices, on phones above all; sg1 counts both arms alike, so its result stays fair.
+
+## 2026-12-28 · Search: two versions at once, and the whole of a failed search
+
+From the weekly data loop. The search that found nothing most often in the week to 26 December was "30th celebration ultra premium
+collectio", 22 times: the report kept 40 characters, so the word that made it fail was cut off. We sell that product as two, Day and
+Night, and a search for both ("day and night", "day & night", "pair") found neither, only "the closest". Two words typed around an
+"and" are now read as two versions when each names a product with the rest of the words, and "pair" and "both" name no product
+(`lib/search-index.ts`, `lib/search-words.ts`). A version no product has still finds nothing. The report keeps 80 characters
+(`missWords`), so next week's list shows what was typed. That the 22 were asking for the pair is a likely reading, not a known one.

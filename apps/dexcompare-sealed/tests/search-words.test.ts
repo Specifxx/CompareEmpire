@@ -120,6 +120,15 @@ test("nothing has every word: the closest products, never counted as found", () 
   assert.deepEqual(findProducts(MARKET, "vivid voltage booster box").closest, [], "a search that finds something has no such list");
 });
 
+test("two versions asked for at once: both products, not a miss", () => {
+  const upc = [card("30th Celebration Ultra-Premium Collection (Day)", "Ultra-Premium Collection"), card("30th Celebration Ultra-Premium Collection (Night)", "Ultra-Premium Collection"), ...MARKET];
+  const both = upc.slice(0, 2).map((p) => p.name);
+  for (const q of ["30th celebration ultra premium collection day and night", "30th celebration ultra premium collection day & night", "30th celebration UPC day/night", "30th celebration upc pair", "30th celebration upc both"])
+    assert.deepEqual(searchCards(upc, q).map((p) => p.name), both, q);
+  assert.deepEqual(searchCards(upc, "30th celebration upc day").map((p) => p.name), both.slice(0, 1), "one version asked for is one product");
+  assert.deepEqual(searchCards(upc, "30th celebration upc day and dusk"), [], "a version nobody has is not made up");
+});
+
 test("the list's options: the closest, then the United States when only it has the product, then the full page", () => {
   const near = rankSearch(MARKET, "prismatic evolutions booster box", 8);
   const opts = searchOptions("sg", "prismatic evolutions booster box", { products: near.closest.slice(0, 2), total: 0, more: true }, { region: ABROAD, total: 2 });

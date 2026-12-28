@@ -147,7 +147,7 @@ export function amazonGa4Params(o: { product: string; pathname: string }): Recor
   return { product: clip(o.product), region: regionOfPath(o.pathname) ?? "none", page: pageTypeOf(o.pathname) };
 }
 
-/** A search's words, for the zero-result report: lower case, letters, digits and spaces only, 40 characters at most. */
+/** A search's words, for the zero-result report: lower case, letters, digits and spaces only, 80 characters at most. */
 export function searchWords(q: string): string {
   return missWords(q);
 }

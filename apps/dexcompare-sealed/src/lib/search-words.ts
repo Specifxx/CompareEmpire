@@ -59,7 +59,7 @@ export const FILLER = new Set(
     "a an at by for from in is it my of on or to with near online shop store stores available stock " +
     "authentic brand exclusive factory genuine new official original real unopened " +
     "best buy cheap cheapest cost deal deals discount low lowest msrp order orders preorder price prices rrp sale sales value " +
-    "count ct date edition gift gifts release series set " +
+    "both pair count ct date edition gift gifts release series set " +
     "australia canada europe uk usa"
   ).split(" "),
 );
