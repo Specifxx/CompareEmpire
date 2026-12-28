@@ -29,6 +29,8 @@ import {
 import { track as trackShare } from "@vercel/analytics";
 import { VAULT_SITE } from "./vault-config";
 import { cardLink, cardModel, drawCard, saveBlob } from "./collection-card";
+import { VaultWeekly } from "./VaultAccount";
+import { startVaultSync } from "@/lib/vault-sync";
 import { usePremium } from "@/components/premium/usePremium";
 import { MEMBER_HISTORY_DAYS } from "@/lib/premium-member";
 
@@ -93,6 +95,11 @@ export function VaultView() {
     return onVaultChange(sync);
   }, []);
 
+  // Signed in, the list is kept with the account too (lib/vault-sync.ts), so it is the same on every device.
+  useEffect(() => {
+    if (premium.status === "member" || premium.status === "free") startVaultSync();
+  }, [premium.status]);
+
   const valued = useMemo(() => (items ? valueItems(items, file) : []), [items, file]);
   const totals = useMemo(() => totalsByMarket(valued), [valued]);
 
@@ -107,8 +114,8 @@ export function VaultView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [file, member]);
 
-  // My collection needs an account (owner, 2026-11-19: "you can only use my collection if you are signed in"). The list itself still
-  // lives in this browser; signing in is what opens it.
+  // My collection needs an account (owner, 2026-11-19: "you can only use my collection if you are signed in"). The list is read from
+  // this browser and kept with the account (lib/vault-sync.ts).
   if (premium.status === "loading" || items == null) return <p className="ce-vault-muted">Loading your collection…</p>;
   if (premium.status === "out") return <CollectionSignIn />;
   if (!items.length)
@@ -118,7 +125,7 @@ export function VaultView() {
           <strong>Your collection is empty.</strong> Open any product and tap <em>I own this</em>. This page then shows what everything is worth at
           today&apos;s store prices, and how much it has moved since you added it.
         </p>
-        <p className="ce-vault-muted">It stays in this browser: no account, no sign-up, nothing sent to us.</p>
+        <p className="ce-vault-muted">It is saved to your account, so it is here on your phone and your computer.</p>
         <a className="ce-vault-btn" href="/">
           Find a product
         </a>
@@ -253,6 +260,7 @@ export function VaultView() {
           );
         })}
       </ul>
+      <VaultWeekly />
       <p className="ce-vault-muted">
         Values are the cheapest in-stock store price in each item&apos;s region today, the price you would pay to buy it again. They are not what a
         buyer would pay you. Prices are never converted between currencies.
