@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-28T00:46:52.317Z",
+ "generatedAt": "2026-12-28T11:08:56.514Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -100,13 +100,13 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "AU",
-   "title": "Mega Brave Japanese Booster Pack (M1L)",
-   "url": "https://dexcompare.io/au/p/mega-brave-m1l-japanese-booster-pack",
-   "cents": 400,
+   "title": "Black Bolt Japanese Booster Pack (SV11B)",
+   "url": "https://dexcompare.io/au/p/black-bolt-sv11b-japanese-booster-pack",
+   "cents": 1000,
    "currency": "AUD",
-   "store": "One Stop Poke Shop",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/647498_in_1000x1000.jpg",
-   "refCents": 599,
+   "store": "Hightide Tabletop Gaming",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/636736_in_1000x1000.jpg",
+   "refCents": 1500,
    "refLabel": "median store price",
    "savingPct": 33
   },
@@ -272,7 +272,7 @@
    "url": "https://dexcompare.io/us/p/inferno-x-m2-japanese-booster-box",
    "cents": 9999,
    "currency": "USD",
-   "store": "Phantomich",
+   "store": "Burbank Sportscards",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/655968_in_1000x1000.jpg",
    "refCents": 16499,
    "refLabel": "median store price",
@@ -291,20 +291,6 @@
    "refCents": 9495,
    "refLabel": "median store price",
    "savingPct": 49
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
-   "title": "30th Celebration Japanese Booster Pack (M6a)",
-   "url": "https://dexcompare.io/uk/p/30th-celebration-m6a-japanese-booster-pack",
-   "cents": 525,
-   "currency": "GBP",
-   "store": "Collectors Kingdom",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718621_in_1000x1000.jpg",
-   "refCents": 995,
-   "refLabel": "median store price",
-   "savingPct": 47
   },
   {
    "kind": "deal",
@@ -365,6 +351,20 @@
   {
    "kind": "deal",
    "cluster": "cards",
+   "region": "UK",
+   "title": "Ninja Spinner Japanese Booster Pack (M4)",
+   "url": "https://dexcompare.io/uk/p/ninja-spinner-m4-japanese-booster-pack",
+   "cents": 245,
+   "currency": "GBP",
+   "store": "Titan Cards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/683776_in_1000x1000.jpg",
+   "refCents": 400,
+   "refLabel": "median store price",
+   "savingPct": 39
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
    "region": "CA",
    "title": "V Battle Deck - Deoxys",
    "url": "https://dexcompare.io/ca/p/v-battle-deck-deoxys",
@@ -389,20 +389,6 @@
    "refCents": 1499,
    "refLabel": "median store price",
    "savingPct": 47
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "Pokémon GO Booster Pack",
-   "url": "https://dexcompare.io/ca/p/pokemon-go-booster-pack",
-   "cents": 1305,
-   "currency": "CAD",
-   "store": "Jeux AZ Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/274421_in_1000x1000.jpg",
-   "refCents": 2399,
-   "refLabel": "median store price",
-   "savingPct": 46
   },
   {
    "kind": "deal",
@@ -443,6 +429,20 @@
    "store": "Poke Gems MTL",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/625683_in_1000x1000.jpg",
    "refCents": 6995,
+   "refLabel": "median store price",
+   "savingPct": 43
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "Celebrations - Premium Figure Collection - Pikachu VMAX",
+   "url": "https://dexcompare.io/ca/p/celebrations-premium-figure-collection-pikachu-vmax",
+   "cents": 22995,
+   "currency": "CAD",
+   "store": "Rémi Card Trader",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/245139_in_1000x1000.jpg",
+   "refCents": 39999,
    "refLabel": "median store price",
    "savingPct": 43
   },
