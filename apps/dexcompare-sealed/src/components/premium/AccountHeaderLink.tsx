@@ -45,9 +45,9 @@ export function PremiumHeaderLink({ className = "" }: { className?: string }) {
   return (
     <a
       href="/premium"
-      className={`inline-flex h-9 shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 px-3.5 text-sm font-bold text-[#3b2400] shadow-sm transition-opacity hover:opacity-90 ${className}`}
+      className={`inline-flex h-9 shrink-0 items-center gap-1 px-1.5 text-sm font-semibold transition-opacity hover:opacity-75 ${className}`}
     >
-      <span aria-hidden>★</span> Premium
+      <span aria-hidden>☆</span> Premium
     </a>
   );
 }
