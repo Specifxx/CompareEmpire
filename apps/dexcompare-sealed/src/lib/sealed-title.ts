@@ -1191,6 +1191,8 @@ export function identify(title: string, opts: { strict?: boolean } = {}): Sealed
       .replace(/\bS\s*(?:&|and|\/)\s*V\b/gi, "Scarlet & Violet")
       .replace(/\bMega[\s-]*Evolutions\b/gi, "Mega Evolution")
       .replace(/\bEevee\s+Evolutions\b/gi, "Eevee Evolution")
+      // "Pokemon: Perfect Order - Booster: Box [ME03]" (meeplesandbeyond), before any rule on half, enhanced or 18-pack boxes reads it.
+      .replace(/\bbooster\s*:\s*(?=(?:box|display))/gi, "Booster ")
       // A Canadian shop's note on single mini tins: "Mini Tin - Espeon (No Sealed Displays)".
       .replace(/\(?\s*\bno\s+sealed\s+displays?\b\s*\)?/gi, " ")
       // A protective case thrown in with ONE box, which read as a case of ten: "Celebrations Elite Trainer Box (Free ETB Case)", "Lost
@@ -1311,6 +1313,21 @@ function vagueTokens(t: string, set: PokemonSet | null, type: TypeKey, tokens: s
   if (type === "collection" && !set && SPECIAL_AND_PREMIUM.has(tokens.join("-")) && !/\bpremium\b/i.test(t)) return "vague";
   if (!set && UNQUALIFIED.has(`${type}|${tokens.join("-")}`)) return "vague";
   return null;
+}
+
+/** The booster box of a booster pack's set, or null for any other product and for a set that has none. English only. */
+export function boxOfPack(id: SealedIdentity): SealedIdentity | null {
+  if (id.type !== "booster-pack" || !id.set || id.set.noBoosterBox) return null;
+  const { label } = TYPE_BY_KEY.get("booster-box")!;
+  return {
+    groupKey: `${id.set.code}|booster-box`,
+    type: "booster-box",
+    typeLabel: label,
+    set: id.set,
+    setCode: id.set.code,
+    name: `${id.set.name} ${label}`,
+    slugBase: slugify(`${id.set.slug} ${label}`),
+  };
 }
 
 export function isIdentity(x: SealedIdentity | Rejection): x is SealedIdentity {

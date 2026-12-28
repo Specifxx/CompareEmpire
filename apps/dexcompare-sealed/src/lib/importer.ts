@@ -47,7 +47,7 @@ import { pageStockVerdict, policyPostsNothing } from "./page-stock-check";
 import { get as getPage, RateLimitedError, REQUEST_DELAY_MS, robotsAllows, SCRAPE_HEADERS, sleep } from "./scrape-http";
 import { readHtmlCategory, type HtmlPlatform } from "./storefront-html";
 import { usMsrpCents } from "./rrp";
-import { canonicalName, cleanName, damagedByHandle, floorCents, foreignByHandle, identifyAny, isIdentity, roughUsdCents, slugify, type SealedIdentity, type TypeKey } from "./sealed-title";
+import { boxOfPack, canonicalName, cleanName, damagedByHandle, floorCents, foreignByHandle, identifyAny, isIdentity, roughUsdCents, slugify, type SealedIdentity, type TypeKey } from "./sealed-title";
 import { optionFaults, otherProducts, type OptionFault, type OptionProduct } from "./listing-options";
 import { headlineOffer, offerStock } from "./sealed-offers";
 import { closedHosts } from "./closed-shops";
@@ -75,6 +75,7 @@ export interface StoreRead {
   ok: boolean;
   error: string | null;
   rows: ImportRow[];
+  packs?: ImportRow[]; // every listing read as a booster pack, not only the cheapest of each (boxesTitledAsPacks)
   products: number; // feed products read, before identify()
   rediscovered: boolean;
   ms: number;
@@ -219,7 +220,7 @@ function better(a: ImportRow, b: ImportRow): boolean {
  * A store's rows, one per product: the cheapest listing it has of each. A listing prices the product its title names, and each other
  * product its options sell (listing-options.ts otherProducts): the pack beside the box, a case of six beside one.
  */
-export function rowsFromReads(store: StoreConfig, reads: CollectionRead[], leftOut: OptionTally = {}, underFloor: UnderFloor[] = []): ImportRow[] {
+export function rowsFromReads(store: StoreConfig, reads: CollectionRead[], leftOut: OptionTally = {}, underFloor: UnderFloor[] = [], packs: ImportRow[] = []): ImportRow[] {
   const best = new Map<string, ImportRow>();
   const seen = new Set<string>();
   const add = (p: FeedProduct, identity: SealedIdentity, more: Pick<ImportRow, "option"> = {}, tally?: OptionTally): boolean => {
@@ -234,6 +235,7 @@ export function rowsFromReads(store: StoreConfig, reads: CollectionRead[], leftO
     const url = priced.inStock && store.platform === "shopify" ? withShopifyVariant(p.url, variantId) : p.url;
     const row: ImportRow = { identity, title: p.title, url, imageUrl: p.imageUrl, ...priced, ...more };
     if (p.imageUrl && p.imageWidth && p.imageHeight) row.imageArea = p.imageWidth * p.imageHeight;
+    if (boxOfPack(identity)) packs.push(row);
     const prev = best.get(identity.groupKey);
     if (!prev || better(row, prev)) best.set(identity.groupKey, row);
     return true;
@@ -437,8 +439,9 @@ export async function readStore(store: StoreConfig): Promise<StoreRead> {
     const partial = cut ? `${CUT_OFF_ERROR} at page ${cut.truncatedAtPage} of ${cut.handle}` : undefined;
     const optionsLeftOut: OptionTally = {};
     const underFloor: UnderFloor[] = [];
-    const rows = rowsFromReads(store, reads, optionsLeftOut, underFloor);
-    const read: StoreRead = { store, ok: true, error: null, partial, rows, products, rediscovered, ms: Date.now() - t0, optionsLeftOut, underFloor };
+    const packs: ImportRow[] = [];
+    const rows = rowsFromReads(store, reads, optionsLeftOut, underFloor, packs);
+    const read: StoreRead = { store, ok: true, error: null, partial, rows, packs, products, rediscovered, ms: Date.now() - t0, optionsLeftOut, underFloor };
     if (photos?.length) read.photos = photosFromCatalogue(rows, photos);
     if (setTwins?.size) read.setTwins = setTwins;
     return read;
@@ -446,6 +449,71 @@ export async function readStore(store: StoreConfig): Promise<StoreRead> {
     const error = e instanceof RateLimitedError ? `rate limited: ${e.message}` : (e as Error).message || String(e);
     return { store, ok: false, error, rows: [], products: 0, rediscovered: false, ms: Date.now() - t0 };
   }
+}
+
+// When a booster's title is on the box (boxesTitledAsPacks): a price of at least this many of the set's packs, and between these shares
+// of what its box costs. A half box of 18 sits at half the box or a little over, so the lower share is well above that.
+const BOX_MIN_PACKS = 5;
+const BOX_PRICE_SHARE = { min: 0.65, max: 1.6 };
+// Titles that say one pack, or something that is neither the pack nor the set's plain box, whatever the price.
+const SAYS_NOT_THE_BOX = /\bpack(?:s|ages?|ets?)?\b|\bsingles?\b|\bsleeved?\b|\bblisters?\b|\b1\s*x\b|\bx\s*1\b|\bhalf\b|\btoppers?\b|(?<!\bnot\s)\benhanced\b|\bbun[dl]\w*|\blots?\b|\bcases?\b|\bloose\b|\blive\b|\brip(?:s|ped)?\b|\bopen(?:ed|ing)\b|\bbreaks?\b/i;
+// A count of two or three figures that is not a set's code or number ("SV10", "Scarlet & Violet 10"): "x24", "24ct", "(18)". A box holds 36;
+// a smaller lot never reaches a box's price.
+const COUNTS = /(?<![a-z\d.])(?<!\b(?:violet|shield|moon|evolutions?)\s)(?:x\s?)?([1-9]\d{1,2})(?!\d)/gi;
+
+/**
+ * Read a box that its shop titles as a booster as the box: "POKEMON ME06 DELTA REIGN BOOSTER" (heavenscollectibles, C$279.95), "Pokemon ME07
+ * Flowing Fists Booster" (ateliertcg), "… Delta Reign - Booster CDU". It reads as one pack, so in stock it was thrown away as a pack at 20 to
+ * 30 times the price (dropHighOutliers) and sold out it stood on the pack's page. The price says which it is: that of the set's box and of
+ * five or more of its packs, each against the other listings of every market (roughly in US$, in stock ones first). MTG Compare's rule of 22
+ * December 2026, for Dex's own titles. A title that says "pack", another product or another number of boosters keeps its reading. Runs
+ * before the price checks. Returns the listings it moved, one line each.
+ */
+export function boxesTitledAsPacks(reads: StoreRead[]): string[] {
+  const mayBeBox = (row: ImportRow): boolean =>
+    !!boxOfPack(row.identity) && !row.option && !SAYS_NOT_THE_BOX.test(row.title) && [...row.title.matchAll(COUNTS)].every(([, n]) => n === "36");
+  const asks = new Map<string, { all: number[]; inStock: number[] }>();
+  for (const r of reads) {
+    if (!r.ok || isMarketplace(r.store)) continue;
+    for (const row of r.rows) {
+      // Never a yardstick for the packs: where most shops title the box so, their middle price would be the box's.
+      if (mayBeBox(row)) continue;
+      const k = row.identity.groupKey;
+      const a = asks.get(k) ?? asks.set(k, { all: [], inStock: [] }).get(k)!;
+      const usd = roughUsdCents(row.priceCents, r.store.market);
+      a.all.push(usd);
+      if (row.inStock) a.inStock.push(usd);
+    }
+  }
+  const middles = (key: string) => {
+    const a = asks.get(key);
+    return a ? [a.inStock, a.all].filter((v) => v.length >= 3).map(median) : [];
+  };
+  const isBox = (row: ImportRow, market: string): boolean => {
+    if (!mayBeBox(row)) return false;
+    const usd = roughUsdCents(row.priceCents, market);
+    const packs = middles(row.identity.groupKey);
+    if (!packs.length || usd < Math.max(...packs) * BOX_MIN_PACKS) return false;
+    // In stock against the boxes in stock where there are three, else against them all.
+    const m = middles(boxOfPack(row.identity)!.groupKey)[0];
+    return m != null && usd >= m * BOX_PRICE_SHARE.min && usd <= m * BOX_PRICE_SHARE.max;
+  };
+  const moved: string[] = [];
+  for (const r of reads) {
+    if (!r.ok || isMarketplace(r.store) || !r.packs?.length) continue;
+    const boxes = new Set(r.packs.filter((row) => isBox(row, r.store.market)));
+    if (!boxes.size) continue;
+    // The shop's rows again, one per product: the packs without these listings, the boxes with them.
+    const best = new Map(r.rows.filter((row) => !boxOfPack(row.identity)).map((row) => [row.identity.groupKey, row]));
+    for (const p of r.packs) {
+      const row = boxes.has(p) ? { ...p, identity: boxOfPack(p.identity)! } : p;
+      const prev = best.get(row.identity.groupKey);
+      if (!prev || better(row, prev)) best.set(row.identity.groupKey, row);
+      if (boxes.has(p)) moved.push(`${r.store.market} ${r.store.key} "${p.title}" ${p.priceCents}${p.inStock ? "" : " sold out"}`);
+    }
+    r.rows = [...best.values()];
+  }
+  return moved;
 }
 
 const FLOOR_REPORT_LINES = 2_000;
@@ -1601,6 +1669,9 @@ export async function runImport(opts: { only?: string[]; concurrency?: number } 
   const placed = leftOut.get("placed") ?? 0;
   leftOut.delete("placed");
   if (leftOut.size) console.log(`options left out of the prices: ${[...leftOut].sort((a, b) => b[1] - a[1]).map(([why, n]) => `${n} ${why}`).join(", ")}; ${placed} of them priced as the product they are`);
+
+  const asBoxes = boxesTitledAsPacks(reads);
+  if (asBoxes.length) console.log([`  ${asBoxes.length} listings titled as a booster at the box's price read as the box:`, ...asBoxes.map((l) => `    ${l}`)].join("\n"));
 
   // Before the price checks, so their medians see each product's stores together.
   const twinRows = foldSetTwins(reads, readTcgTwins());

@@ -4904,3 +4904,17 @@ The owner's "we found this product on eBay for you for much cheaper", in the pan
   measured against the cheapest of two or more shops. The line under the title says "What you viewed, for less" only when the first find is that
   product. No "clearance" or "steal": a gap between two sellers is not a sale.
 - The choice is made in the browser, as /privacy promises. Clicks read as `suggest` {k: click, v: …:<place>-find}.
+
+## 2026-12-28 · A booster box that its shop titles as a "Booster" is priced as the box
+
+Shops such as heavenscollectibles, ateliertcg, hobbishack and mymintcards call their booster boxes "POKEMON ME06 DELTA REIGN BOOSTER". That reads as
+one pack, so an in-stock box was thrown away as a pack at 20 to 30 times the price, and a sold-out one stood on the pack's page at $170 to $4,700.
+`boxesTitledAsPacks` (`lib/importer.ts`), MTG Compare's rule of 22 December, files them on the box.
+
+- **The price decides, never the title alone:** at least five of the set's packs, and 65% to 160% of what its box costs across all markets (three or
+  more listings of each). MTG's lower share is 50%; here a half box of 18 sits at about 47%, so it is higher.
+- **Kept as they were:** a title that says pack, package, half, topper, enhanced (unless "not enhanced"), bundle, lot, case, loose, live or opened, one
+  with a count other than 36 ("x24", "(18)"), and any set without a booster box. Such titles are no yardstick for the pack's price either.
+- **Checked on the data of 28 December:** 31 listings move, 7 of them in stock, each read by eye. No box gets a lower cheapest price; Canada gains
+  its only Guardians Rising box in stock. The import prints each listing it moves.
+- "Booster: Box" (meeplesandbeyond) now reads as a booster box; of 64,733 stored titles no other changes.
