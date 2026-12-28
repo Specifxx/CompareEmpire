@@ -1,13 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { demotePlaceholderPrices, demoteSuspectStores, distrustRead, dormantStores, dropHighOutliers, dropLowOutliers, dropUnlistedOptions, floorReport, isBorrowedPhoto, joinedName, nextPhoto, offerRef, photoOwner, pickName, planMoves, priceOf, rankImages, refuseOtherCurrency, rowsFromReads, sourcesFor, tcgPhotoKeys, type StoreRead, type UnderFloor } from "../src/lib/importer";
+import { boxesTitledAsPacks, demotePlaceholderPrices, demoteSuspectStores, distrustRead, dormantStores, dropHighOutliers, dropLowOutliers, dropUnlistedOptions, floorReport, isBorrowedPhoto, joinedName, nextPhoto, offerRef, photoOwner, pickName, planMoves, priceOf, rankImages, refuseOtherCurrency, rowsFromReads, sourcesFor, tcgPhotoKeys, type ImportRow, type StoreRead, type UnderFloor } from "../src/lib/importer";
 import { readShopifyCollection } from "../src/lib/feeds";
 import { headlineOffer, offerStock, openStoreCount, rankOffers, OFFER_STALE_MS } from "../src/lib/sealed-offers";
 import type { FeedProduct } from "../src/lib/feeds";
 import { regionFromCountry } from "../src/lib/regions";
 import { feedCountry, STORES, STORE_BY_KEY, TCGPLAYER, type StoreConfig } from "../src/lib/stores";
-import { identify, isIdentity, type SealedIdentity } from "../src/lib/sealed-title";
+import { boxOfPack, identify, isIdentity, type SealedIdentity } from "../src/lib/sealed-title";
 
 const store: StoreConfig = { key: "s1", name: "Store One", base: "https://s1.example", market: "AU", platform: "shopify", country: "AU", collections: ["pokemon"] };
 
@@ -212,7 +212,9 @@ test("in-stock listings far below the market median are dropped", () => {
 function readOf(key: string, items: { title: string; cents: number; inStock?: boolean; market?: string }[]): StoreRead {
   const s = { ...store, key, market: (items[0]?.market ?? "AU") as StoreConfig["market"] };
   const products = items.map((it, i) => prod(`${key}-${i}`, it.title, [[it.cents, it.inStock ?? true]]));
-  return { store: s, ok: true, error: null, products: products.length, rediscovered: false, ms: 0, rows: rowsFromReads(s, [{ handle: "pokemon", ok: true, products }]) };
+  const packs: ImportRow[] = [];
+  const rows = rowsFromReads(s, [{ handle: "pokemon", ok: true, products }], {}, [], packs);
+  return { store: s, ok: true, error: null, products: products.length, rediscovered: false, ms: 0, rows, packs };
 }
 
 test("in-stock listings far above the market median are dropped: packs, blisters and bundles at 4x, boxes and ETBs of recent sets at 3x", () => {
@@ -772,4 +774,52 @@ test("a page that takes over another's product keeps its name, unless only the o
   assert.equal(joinedName(page(checklane), { name: single }), single);
   assert.equal(joinedName(page(single), { name: checklane }), single);
   assert.equal(joinedName(page(checklane), { name: "Destined Rivals Checklane Zarude" }), checklane);
+});
+
+test("a box that its shop titles as a booster is priced as the box; a lot, half a box, a pack and an enhanced box are not (2026-12-28)", () => {
+  const market = (key: string, pack: number, box: number) =>
+    readOf(key, [
+      { title: "Pokemon Delta Reign Booster Pack", cents: pack, market: "CA" },
+      { title: "Pokemon Delta Reign Booster Box", cents: box },
+      { title: "Pokemon Mega Evolution Booster Pack", cents: pack + 600 },
+      { title: "Pokemon Mega Evolution Booster Box", cents: box + 17000 },
+    ]);
+  const one = (key: string, title: string, cents: number, inStock = true) => readOf(key, [{ title, cents, inStock, market: "CA" }]);
+  const box = [
+    // The shops' own titles, 28 December 2026.
+    one("heavenscollectibles", "POKEMON ME06 DELTA REIGN BOOSTER", 27995),
+    one("bristolindependentgaming", "Pokemon TCG: Mega Evolution Delta Reign - Booster CDU", 25900, false),
+    one("ateliertcg", "Pok\u00e9mon ME01 Mega Evolution Booster Not Enhanced", 52250),
+    one("ozone", "Pokemon TCG: Mega Evolution Delta Reign - x36 Boosters SEALED", 27500),
+  ];
+  const both = readOf("both", [{ title: "POKEMON ME06 DELTA REIGN BOOSTER", cents: 27995, market: "CA" }, { title: "Pokemon Delta Reign Booster Pack", cents: 850 }]);
+  const kept = [
+    one("half", "Pokemon Mega Evolution Delta Reign Half Booster", 20000),
+    one("lot", "Mega Evolution Delta Reign Booster 24 Packs", 19999),
+    one("lot2", "Mega Evolution Delta Reign 24 Boosters", 19999),
+    one("np", "Delta Reign BOOSTER Package Pre-Order", 25999),
+    one("skafexpress", "Pokemon ME01 Mega Evolution Booster W/Topper  LIMIT 2", 49994),
+    one("says", "Pokemon Delta Reign Booster Pack", 27995),
+    one("dear", "Pokemon ME06 Delta Reign Booster", 2900), // under five packs
+    one("case", "Pokemon ME06 Delta Reign Booster", 160000), // six boxes' price
+    one("eighteen", "Pokemon ME06 Delta Reign Booster", 15500), // half a box's price
+    // No booster box exists of the set.
+    one("nobox", "Pokemon Prismatic Evolutions Booster", 27995),
+  ];
+  const shops = Array.from({ length: 24 }, (_, i) => market(`m${i}`, 850 + i * 5, 26900 + i * 90));
+  const reads = [...shops, ...box, both, ...kept];
+  const keys = (r: StoreRead) => r.rows.map((x) => `${x.identity.groupKey} ${x.priceCents}`).sort();
+  const before = kept.map(keys);
+  assert.equal(boxesTitledAsPacks(reads).length, 5);
+  assert.deepEqual(box.flatMap(keys), ["me6|booster-box 27995", "me6|booster-box 25900", "me1|booster-box 52250", "me6|booster-box 27500"]);
+  assert.equal(box[0].rows[0].identity.name, "Delta Reign Booster Box");
+  assert.deepEqual(keys(both), ["me6|booster-box 27995", "me6|booster-pack 850"]);
+  assert.deepEqual(kept.map(keys), before);
+});
+
+test("the box a pack's price is moved to is the very product its own title names", () => {
+  const pack = identify("Pokemon Surging Sparks Booster Pack") as SealedIdentity;
+  assert.deepEqual(boxOfPack(pack), BOOSTER_BOX);
+  assert.equal(boxOfPack(BOOSTER_BOX), null);
+  assert.equal(boxOfPack(identify("Prismatic Evolutions Booster Pack") as SealedIdentity), null);
 });

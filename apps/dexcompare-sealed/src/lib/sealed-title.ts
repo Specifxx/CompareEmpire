@@ -521,7 +521,8 @@ export function classify(title: string): TypeKey | null {
   const t = normalizeTitle(title).toLowerCase();
   const etb = /elite[\s-]*trainer[\s-]*box(?:es)?|\betbs?\b|\btrainer[\s-]*box\b/.test(t);
   const bundle = /booster\s*bundle/.test(t);
-  const box = /booster\s*(?:box|display)|display\s*box|\b36\s*(?:booster\s*)?packs?\b|\bbox\b.*\b36\s*boosters?\b/.test(t);
+  // ("Pokemon: Perfect Order - Booster: Box [ME03]" is a Canadian shop's.)
+  const box = /booster\s*:?\s*(?:box|display)|display\s*box|\b36\s*(?:booster\s*)?packs?\b|\bbox\b.*\b36\s*boosters?\b/.test(t);
   const caseWord = /\bcase\b|\bcases\b/.test(t);
 
   // Wholesale displays of small products (10 tins, 24 sleeved packs, …). Real
@@ -1311,6 +1312,21 @@ function vagueTokens(t: string, set: PokemonSet | null, type: TypeKey, tokens: s
   if (type === "collection" && !set && SPECIAL_AND_PREMIUM.has(tokens.join("-")) && !/\bpremium\b/i.test(t)) return "vague";
   if (!set && UNQUALIFIED.has(`${type}|${tokens.join("-")}`)) return "vague";
   return null;
+}
+
+/** The booster box of a booster pack's set, or null for any other product and for a set that has none. English only. */
+export function boxOfPack(id: SealedIdentity): SealedIdentity | null {
+  if (id.type !== "booster-pack" || !id.set || id.set.noBoosterBox) return null;
+  const { label } = TYPE_BY_KEY.get("booster-box")!;
+  return {
+    groupKey: `${id.set.code}|booster-box`,
+    type: "booster-box",
+    typeLabel: label,
+    set: id.set,
+    setCode: id.set.code,
+    name: `${id.set.name} ${label}`,
+    slugBase: slugify(`${id.set.slug} ${label}`),
+  };
 }
 
 export function isIdentity(x: SealedIdentity | Rejection): x is SealedIdentity {

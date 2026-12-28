@@ -1331,3 +1331,9 @@ test("the 2027 Valentine's Box is one product however a shop writes it (2026-12-
   for (const t of ["Pokemon TCG: Valentine’s Box (Pre-Order)", "Valentine's Day Box", "[PREORDER] Pokémon TCG - Valentine’s Collection Box - 2027-01-15", "Pokemon Valentine Day Box"]) assert.equal(key(t), "collection|-|valentine", t);
   assert.notEqual(key("Pokemon Day 2027 Collection"), "collection|-|valentine");
 });
+
+test("a colon inside 'Booster: Box' does not make a box a pack (2026-12-28)", () => {
+  // meeplesandbeyond's own title, C$169.99, read as a pack and thrown out for its price.
+  const id = identify("Pokemon: Perfect Order - Booster: Box [ME03]");
+  assert.ok(isIdentity(id) && id.groupKey === "me3|booster-box");
+});
