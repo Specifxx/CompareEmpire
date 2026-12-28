@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-27T19:45:55.558Z",
+ "generatedAt": "2026-12-28T00:46:52.317Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -176,9 +176,9 @@
    "currency": "NZD",
    "store": "Game Corner",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/672394_in_1000x1000.jpg",
-   "refCents": 35000,
+   "refCents": 35500,
    "refLabel": "median store price",
-   "savingPct": 14
+   "savingPct": 15
   },
   {
    "kind": "deal",
@@ -226,20 +226,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "V Forces Tin - Lucario V",
-   "url": "https://dexcompare.io/us/p/v-forces-tin-lucario-v",
-   "cents": 6899,
-   "currency": "USD",
-   "store": "OneStopTCG",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/230401_in_1000x1000.jpg",
-   "refCents": 13499,
-   "refLabel": "median store price",
-   "savingPct": 49
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "League Battle Deck - Mega Lucario ex",
    "url": "https://dexcompare.io/us/p/league-battle-deck-mega-lucario-ex",
    "cents": 1299,
@@ -249,6 +235,20 @@
    "refCents": 2499,
    "refLabel": "median store price",
    "savingPct": 48
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Delta Reign Checklane Blister",
+   "url": "https://dexcompare.io/us/p/delta-reign-checklane-blister",
+   "cents": 499,
+   "currency": "USD",
+   "store": "Double Infinity Gaming",
+   "image": "https://cdn.shopify.com/s/files/1/0936/4737/2569/files/220_d6961cd6-9b24-4cc2-9f55-ac87d8825e6e.png?v=1787724140",
+   "refCents": 949,
+   "refLabel": "median store price",
+   "savingPct": 47
   },
   {
    "kind": "deal",
