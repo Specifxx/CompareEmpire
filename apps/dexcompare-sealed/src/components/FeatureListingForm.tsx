@@ -91,7 +91,7 @@ export function FeatureListingForm({ defaultRegion = "ALL" }: { defaultRegion?: 
         <p role="alert" style={{ ...hint, opacity: 1, color: "#c0392b", fontSize: 14, marginTop: 10 }}>{state.message}</p>
       )}
       <p style={{ ...hint, marginTop: 12 }}>
-        Payments are taken by Stripe on our sister site RiftCompare (<a href={ADS_PRIVACY} style={{ color: "inherit" }}>privacy</a>). Your card is held, not charged, until we approve the listing.
+        Payments are taken by Stripe on our sister site RiftCompare (<a href={ADS_PRIVACY} rel="nofollow" style={{ color: "inherit" }}>privacy</a>). Your card is held, not charged, until we approve the listing.
       </p>
     </form>
   );

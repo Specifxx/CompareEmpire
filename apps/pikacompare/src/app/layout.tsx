@@ -80,7 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
           <p className="fine">
             Prices from the daily store read of{" "}
-            <a href="https://dexcompare.io/" rel="noopener">
+            <a href="https://dexcompare.io/" rel="noopener nofollow">
               DexCompare
             </a>
             , our sister site for Pokémon collectors: {c.storeCount} stores, updated {updated}. Prices change; the store&apos;s own
