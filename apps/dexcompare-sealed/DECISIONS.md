@@ -4737,3 +4737,12 @@ products and mostly link to each other, and Google has taken most of them out wh
 - **Links between our own sites are `nofollow`** (the sister row under the home hero, the footer cluster and `/our-sites`, "Compare other TCGs" and the store listing form). They look and work the same for people. Rift Compare's change waits for
   February (its release push). Undo: take `nofollow` off again; the tests that pin it say where.
 - This site is the one that shows Google Pokémon prices; its own short list (`lib/google-core.ts`) is unchanged.
+
+## 2026-12-28 · Search: two versions at once, and the whole of a failed search
+
+From the weekly data loop. The search that found nothing most often in the week to 26 December was "30th celebration ultra premium
+collectio", 22 times: the report kept 40 characters, so the word that made it fail was cut off. We sell that product as two, Day and
+Night, and a search for both ("day and night", "day & night", "pair") found neither, only "the closest". Two words typed around an
+"and" are now read as two versions when each names a product with the rest of the words, and "pair" and "both" name no product
+(`lib/search-index.ts`, `lib/search-words.ts`). A version no product has still finds nothing. The report keeps 80 characters
+(`missWords`), so next week's list shows what was typed. That the 22 were asking for the pair is a likely reading, not a known one.

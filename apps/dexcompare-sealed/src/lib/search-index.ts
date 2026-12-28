@@ -500,6 +500,13 @@ function find(cards: readonly ProductCardData[], q: string): Found {
     // "in stock", "pre order": nothing but empty words names every product, not the ones with a word that starts like one of them.
     if (typed.every((w) => FILLER.has(w) || STOP.has(w))) return found(everything(cards));
   }
+  // "ultra premium collection day and night": two versions of one thing, each its own product. Only words typed around the "and".
+  for (const [, a, b] of foldText(q).matchAll(/([a-z0-9]+)\s*(?:&|\+|\/|\band\b)\s*(?=([a-z0-9]+))/g)) {
+    const ws = tries[tries.length - 1];
+    if (!ws.includes(a) || !ws.includes(b)) continue;
+    const [first, second] = [b, a].map((other) => ws.filter((w) => w !== other)).map((one) => searchWith(cards, one, one.join(" ")).filter(ofYear));
+    if (first.length && second.length) return found([...first, ...second.filter((p) => !first.includes(p))]);
+  }
   for (const ws of tries) {
     const fixed = respell(cards, ws);
     const products = fixed ? searchWith(cards, queryWords(fixed), fixed).filter(ofYear) : [];
