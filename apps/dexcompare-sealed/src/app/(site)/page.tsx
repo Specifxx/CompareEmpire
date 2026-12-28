@@ -5,7 +5,6 @@ import { RailTilesProvider } from "@/components/RailTiles";
 import { GiveawayHomeBanner } from "@/components/giveaway/GiveawayHomeBanner";
 import { thumb } from "@/lib/images";
 import { giveawayState } from "@/lib/giveaway";
-import { Icon } from "@/components/Icon";
 import { SoftSideAds } from "@/components/SideAds";
 import { PHONE_TOP_ON, SoftInlineAds } from "@/components/InlineAds";
 import { SoftGutterAds } from "@/components/GutterAds";
@@ -33,6 +32,7 @@ import { HAND } from "@/components/home/HeroHand";
 import { SoftHeroHand } from "@/components/home/SoftHeroHand";
 import { HomeLine } from "@/components/home/HomeLine";
 import { SoftWaysIn } from "@/components/home/SoftWaysIn";
+import { SoftHeroSearchBox } from "@/components/HeaderNav";
 import { MsrpLink } from "@/components/home/MsrpLink";
 import { PopularPages } from "@/components/home/PopularPages";
 import { HubFaqSection, HubSummaryText } from "@/components/HubSummary";
@@ -149,7 +149,7 @@ export default async function Landing() {
       <Hero
         art={hotSingleTiles([]).slice(0, 4).map((t) => thumb(t.imageUrl, 400))}
         hand={<SoftHeroHand initial={picks.slice(0, HAND)} />}
-        ways={<SoftWaysIn formId="landing-search" links={HERO_LINKS} />}
+        ways={<SoftWaysIn links={HERO_LINKS} />}
         foot={<MsrpLink />}
       >
         <div className="max-md:hidden">
@@ -162,15 +162,9 @@ export default async function Landing() {
         <HomeLine initial={line}>
           {SITE_NAME} reads {STORES.length} stores in {REGION_LIST.length} regions. Free, no sign-up.
         </HomeLine>
-        {/* The 404's search markup: a plain GET form, so it works without script. SoftWaysIn points it at the visitor's region. */}
+        {/* The header's search with its suggestions, big, for the visitor's region (owner, 2026-12-28). Without script it is a plain GET form. */}
         <div className="hero-search rise" style={riseAt(2)}>
-          <form id="landing-search" action={`/${X_DEFAULT_REGION}/sealed`} method="get" role="search" className="flex items-center gap-2 border p-1.5">
-            <Icon name="search" size={20} className="shrink-0 text-faint" />
-            <input name="q" type="search" placeholder="Search a set or product" aria-label="Search sealed products" className="min-w-0 flex-1 bg-transparent py-1.5 outline-none placeholder:text-faint" />
-            <button type="submit" className="btn-primary min-h-11 px-6">
-              Search
-            </button>
-          </form>
+          <SoftHeroSearchBox />
         </div>
         {/* The region row, with flags (owner, 2026-11-02): picks in place, like the header's switcher. Phones get the title, the search
             and the ways in only (owner, 2026-12-21: "a search bar and 21 things I could click" before any product): Penny and the flags

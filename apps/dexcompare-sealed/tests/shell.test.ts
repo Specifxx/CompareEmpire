@@ -307,9 +307,11 @@ test("landing page: per request behind the CDN, short: a hero of words and a sea
   assert.doesNotMatch(hero, /HeroCards|SoftHeroCards|ProductCard|ProductGrid|HomeRegionGrid|\{picks\}/, "no products in the hero");
   for (const f of ["components/home/HeroCards.tsx", "components/home/SoftHeroCards.tsx", "components/HeroSparks.tsx"]) assert.ok(!existsSync(new URL(`../src/${f}`, import.meta.url)), `${f} is gone`);
   // No "Continue to <region>" step (owner, 2026-10-28): the search, then the shortcuts in the visitor's region.
-  assert.match(page, /<form\s+id="landing-search"\s+action=\{`\/\$\{X_DEFAULT_REGION\}\/sealed`\}\s+method="get"/);
-  assert.match(page, /<\/form>[\s\S]*<RegionChips [^>]*\/>/);
-  assert.match(page, /ways=\{<SoftWaysIn formId="landing-search" links=\{HERO_LINKS\} \/>\}/);
+  // The middle search box is the header's, suggestions and all (owner, 2026-12-28), and still a plain GET form without script.
+  assert.match(page, /<SoftHeroSearchBox \/>[\s\S]*<RegionChips [^>]*\/>/);
+  assert.match(src("components/HeaderNav.tsx"), /SoftHeroSearchBox\(\) \{\s*return <SearchBox region=\{useSoftRegion\(\)\} size="lg" \/>/);
+  assert.match(src("components/SearchBox.tsx"), /action=\{`\/\$\{region\}\/sealed`\}\s+method="get"[\s\S]*name="q"/);
+  assert.match(page, /ways=\{<SoftWaysIn links=\{HERO_LINKS\} \/>\}/);
   assert.match(page, /<HomeRegionGrid initial=\{picks\} \/>/);
   assert.ok(page.indexOf("</Hero>") < page.indexOf("<HomeRegionGrid"), "the products come after the hero, not in it");
   // What moved to /about, the guides index and the region homes stays off the landing page.
@@ -328,7 +330,6 @@ test("landing page: per request behind the CDN, short: a hero of words and a sea
   const soft = src("components/home/SoftWaysIn.tsx");
   assert.match(soft, /^"use client";/);
   assert.doesNotMatch(soft, /> Continue to \{|Choose your region <span/);
-  assert.match(soft, /setAttribute\("action", `\/\$\{region\}\/sealed`\)/);
   assert.match(soft, /retargetHref\(l\.href, region\)/);
   assert.match(src("components/RegionSuggest.tsx"), /href=\{`\/\$\{to\}\/type\/\$\{t\.slug\}`\}/);
 });

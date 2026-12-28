@@ -15,8 +15,9 @@ import { money } from "@/lib/format";
 import { deliveredTotal } from "@/lib/shipping-rank";
 import dynamic from "next/dynamic";
 import { REGIONS, type Region } from "@/lib/regions";
+import { SITE_NAME } from "@/lib/site";
 import { expandPoints } from "@/lib/price-history-days";
-import { MiniSealedAds, OfferRowsWithEbay, useEbayPick, type MiniTcgTile } from "./EbayStrip";
+import { MiniSealedAds, OfferRowsWithEbay, QuickTcgListings, useEbayPick, type MiniTcgTile } from "./EbayStrip";
 import { useRankedRows, type StoreRowData } from "./OfferRows";
 import { PriceAlert } from "./premium/PriceAlert";
 import { AmazonAccessories } from "./AmazonAccessories";
@@ -206,11 +207,10 @@ export function QuickView() {
             <path d="M6 6l12 12M18 6 6 18" />
           </svg>
         </button>
-        {/* What the first screen holds (2026-12-22): the eBay, TCGplayer and first store rows, each with its button in view. Under the
-            fold were every store's button on a phone and all but eBay's on a laptop. From lg the eBay strip sits under the photo, in
-            space that was empty, instead of above the rows; below it follows the rows (owner, 20 Dec: a quick view must show other
-            stores, never only eBay and TCGplayer above a fold). Below lg the two columns are one list (`contents`), put in order by
-            the `order` classes: beside a 300px photo a tablet's rows were too narrow, their buttons cut off at the edge. */}
+        {/* The order is the owner's sketch (2026-12-28): the photo with TCGplayer's listings under it on the left; eBay's live listings,
+            the price history, then the price rows on the right. The cheapest price stays beside the name, so nobody has to scroll for it.
+            Below lg the two columns are one list (`contents`), in the same order by the `order` classes: photo and cheapest price, eBay,
+            TCGplayer, the history, the rows. Beside a 300px photo a tablet's rows were too narrow, their buttons cut off at the edge. */}
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:grid lg:grid-cols-[300px_1fr]">
           <div className="contents lg:block lg:border-r lg:border-line lg:bg-raised/40">
             <div className="qv-head relative shrink-0 border-b border-line bg-raised/40 p-3 lg:border-b-0 lg:bg-transparent lg:p-5 lg:pb-4">
@@ -223,6 +223,7 @@ export function QuickView() {
               </div>
               {sub && <p className="mt-3 text-xs font-semibold text-muted">{sub}</p>}
               <h2 className="mt-0.5 font-display text-xl font-bold leading-snug">{name || <span className="qv-shimmer inline-block h-5 w-48 rounded" />}</h2>
+              {got && !got.preorder && <CheapestLine got={got} region={head.region} />}
               {got && (
                 <div className="mt-1 flex items-center gap-2">
                   {got.stores > 0 && (
@@ -235,16 +236,17 @@ export function QuickView() {
                 </div>
               )}
             </div>
+            {got && <QuickTcgListings region={head.region} tiles={got.ads?.tcg ?? []} searchHref={got.ads?.tcgSearch ?? ""} placement="tcgplayer-strip-quickview" className="order-2 shrink-0 px-4 pb-3 lg:px-5 lg:pb-4" />}
             {got && (
-              <div className="order-2 shrink-0 px-4 pb-4 empty:hidden lg:px-5">
+              <div className="order-5 shrink-0 px-4 pb-4 empty:hidden lg:px-5">
                 <CompareButton item={{ api: head.api, href: head.href, region: head.region, name, img }} />
               </div>
             )}
-            {/* The product page's small eBay strip (owner, 2026-11-03: "a tiny visual" with every quick view): the product's own eBay
-                listings, the same component as the page (EbayStrip.tsx MiniSealedAds) at the small size (owner, 2026-12-05); no Amazon
-                link in a pop-up. */}
-            {got && (
-              <div className="order-2 min-w-0 shrink-0 px-4 pb-4 lg:px-5 lg:pb-5 lg:[&_ul]:grid lg:[&_ul]:grid-cols-2 lg:[&_ul>li]:w-full lg:[&_ul_a]:w-full">
+          </div>
+          <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:p-5">
+            {/* eBay's live listings first, across the whole column (owner, 2026-12-28): the product's own feed, no Amazon in a pop-up. */}
+            {got ? (
+              <div className="qv-ebay order-1 min-w-0 shrink-0 px-4 pb-3 pt-3 lg:mb-4 lg:p-0">
                 <MiniSealedAds
                   region={head.region}
                   context={got.ebay.context ?? `item:${got.slug}`}
@@ -252,16 +254,26 @@ export function QuickView() {
                   ebayPlacement="listings-quickview-mini"
                   tcgPlacement="tcgplayer-strip-quickview"
                   ebayQuery={got.ebay.query}
+                  tcgSearchHref=""
                   floor={got.ebay.floor}
-                  tcgSearchHref={got.ads?.tcgSearch ?? ""}
+                  most={8}
+                  note={false}
+                />
+              </div>
+            ) : (
+              data === "loading" && <div className="qv-shimmer order-1 mx-4 my-3 h-40 shrink-0 rounded-xl lg:mx-0 lg:mb-4 lg:mt-0" aria-hidden="true" />
+            )}
+            {(got?.history || got?.tcgHistory) && (
+              <div className="order-3 shrink-0 max-lg:mx-4 max-lg:mb-3 lg:mb-4">
+                <PriceHistoryTwoLine
+                  values={got.history ? expandPoints(got.history.pts, got.history.through, 400) : []}
+                  tcg={got.tcgHistory ? expandPoints(got.tcgHistory.pts, got.tcgHistory.through, 400) : []}
+                  market={REGIONS[head.region].market}
+                  compact
                 />
               </div>
             )}
-          </div>
-          <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:p-5">
-            <div className="order-1 flex shrink-0 flex-col px-4 pb-4 pt-3 lg:p-0">
-              {/* The cheapest-price box leads; the price history sits below the rows (owner, 2026-11-17). */}
-              {got && !got.preorder && <CheapestBox got={got} region={head.region} />}
+            <div className="order-4 flex shrink-0 flex-col px-4 pb-4 pt-1 lg:p-0">
               <h3 className="mb-1.5 text-sm font-semibold max-sm:sr-only lg:mb-3 lg:text-base">Every store&rsquo;s price</h3>
               {data === "loading" ? (
                 <Skeleton />
@@ -272,21 +284,11 @@ export function QuickView() {
               ) : (
                 <p className="rounded-xl border border-line p-4 text-sm text-muted">Prices did not load. The full page has every store&rsquo;s price.</p>
               )}
+              {got && <p className="mt-2 text-xs leading-tight text-muted">Affiliate links: as an eBay Partner Network and TCGplayer affiliate, {SITE_NAME} earns from qualifying purchases, at no extra cost to you.</p>}
             </div>
             {/* Card-care picks on Amazon under the rows (owner, 2026-12-16: "more amazon links on ... quickviews"), as on the product
                 page: never on a pre-order. Placement amazon-accessory-quickview. */}
-            {got && !got.preorder && data && data !== "loading" && <AmazonAccessories region={head.region} variant="quickview" className="order-3 shrink-0 max-lg:mx-4 max-lg:mb-4 lg:mt-4" />}
-            {/* The price history sits below the rows (owner, 2026-11-17: moved from the top). */}
-            {(got?.history || got?.tcgHistory) && (
-              <div className="order-3 shrink-0 [min-height:13.5rem] max-lg:mx-4 max-lg:mb-4 lg:mt-4">
-                <PriceHistoryTwoLine
-                  values={got.history ? expandPoints(got.history.pts, got.history.through, 400) : []}
-                  tcg={got.tcgHistory ? expandPoints(got.tcgHistory.pts, got.tcgHistory.through, 400) : []}
-                  market={REGIONS[head.region].market}
-                  compact
-                />
-              </div>
-            )}
+            {got && !got.preorder && data && data !== "loading" && <AmazonAccessories region={head.region} variant="quickview" className="order-5 shrink-0 max-lg:mx-4 max-lg:mb-4 lg:mt-4" />}
           </div>
         </div>
         {/* The two buttons share a row (stacked they took 116px of a phone's sheet). An open alert form, and a member's alert with its
@@ -324,13 +326,13 @@ export function QuickView() {
 }
 
 /**
- * The cheapest-price box at the top of the quick view: the SAME winner the table below crowns (lib/best-price.ts
- * pickBestPrice, the table's own rule), so the box and the badge never disagree. eBay's listing when its delivered total
+ * The cheapest price, beside the product's name: the SAME winner the table below crowns (lib/best-price.ts
+ * pickBestPrice, the table's own rule), so the line and the badge never disagree. eBay's listing when its delivered total
  * beats every store (free shipping counts), TCGplayer when its price does, else the cheapest store — in either ranking.
- * Before the listing arrives the box names the cheapest store or TCGplayer, as the table does; it swaps when the listing
+ * Before the listing arrives it names the cheapest store or TCGplayer, as the table does; it swaps when the listing
  * does. None on a pre-order, where the table crowns no best price (the caller renders this only then).
  */
-function CheapestBox({ got, region }: { got: Data; region: Region }) {
+function CheapestLine({ got, region }: { got: Data; region: Region }) {
   const { mode, rows } = useRankedRows(got.rows);
   const { ref, item, cents, bestable } = useEbayPick({ region, slug: got.ebay.slug, floor: got.ebay.floor, packs: got.ebay.packs, placement: "listings-best-price" });
   const store = rows.find((r) => r.open) ?? null;
@@ -350,28 +352,13 @@ function CheapestBox({ got, region }: { got: Data; region: Region }) {
   const ship = item && top === "ebay" ? shipLabel(item.ship) : null;
   const delivered = top === "ebay" && cents != null ? ebayDeliveredCents(cents, ebayShipCents(item!.ship, item!.price.currency)) : null;
   return (
-    <div ref={ref} className="mb-3 grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-end gap-x-4 rounded-xl border border-line px-4 py-2.5 lg:mb-4 lg:py-3 lg:pr-14">
-      <div>
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">Cheapest price</p>
-        <p className="tabular text-3xl font-extrabold leading-9">{price}</p>
-      </div>
-      <div className="min-w-0 pb-0.5">
-        <p className="truncate text-sm font-semibold">{name}</p>
-        {/* Postage and the total it makes, when the checkout was measured (Fiverr review F2, 2026-11-17): the store's, or eBay's stated postage. */}
-        {top === "store" && store!.ship && store!.ship.max > 0 && (
-          <p className="text-xs text-muted">
-            {store!.ship.text}
-            {store!.ship.total && <> · <b className="font-semibold text-ink">{store!.ship.total}</b></>}
-          </p>
-        )}
-        {top === "ebay" && ship && (
-          <p className="text-xs text-muted">
-            {ship.text}
-            {delivered != null && delivered !== cents && <> · <b className="font-semibold text-ink">{money(delivered, market)} total</b></>}
-          </p>
-        )}
-        {top === "tcg" && <p className="text-xs text-muted">Shipping at checkout</p>}
-      </div>
+    <div ref={ref} className="mt-1 flex flex-wrap items-baseline gap-x-2">
+      <span className="text-xs text-muted">Cheapest price</span>
+      <span className="tabular text-xl font-extrabold leading-7">{price}</span>
+      <span className="text-sm font-semibold">{name}</span>
+      {top === "store" && store!.ship && store!.ship.max > 0 && <span className="text-xs text-muted">{store!.ship.text}</span>}
+      {top === "ebay" && ship && <span className="text-xs text-muted">{ship.text}{delivered != null && delivered !== cents && ` · ${money(delivered, market)} total`}</span>}
+      {top === "tcg" && <span className="text-xs text-muted">Shipping at checkout</span>}
     </div>
   );
 }
