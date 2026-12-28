@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 // Bump when what is collected changes, not for wording.
-const LAST_UPDATED = "23 December 2026";
+const LAST_UPDATED = "28 December 2026";
 
 export default function Privacy() {
   return (
@@ -22,7 +22,7 @@ export default function Privacy() {
       <p className="mt-2 text-sm text-faint">Last updated {LAST_UPDATED}</p>
       <div className="prose-dex mt-6">
         <p>
-          DexCompare has no accounts and asks for your email only if you set a price alert (below).{" "}
+          DexCompare asks for your email only if you set a price alert or choose to sign in (both below).{" "}
           {ADSENSE_CLIENT ? "We show ads from Google AdSense, which uses cookies (below)." : "It sets no advertising cookies."} Here is everything we collect.
         </p>
         <h2>Price alerts</h2>
@@ -30,6 +30,13 @@ export default function Privacy() {
           If you ask to be emailed when a price drops, the form sends your email address, the product, your region and your price to our
           shared alert service. It keeps them only for that alert, emails you once to confirm, and deletes them when
           you stop the alert (every email has a link) or after six months. DexCompare itself never stores them.
+        </p>
+        <h2>Accounts</h2>
+        <p>
+          An account is optional and is kept by our shared account service. If you sign in, it keeps your email address and, so your collection
+          follows you to your other devices, the products and quantities in your collection. If you switch on the weekly collection email, it
+          sends that email to your account&rsquo;s address once a week until you switch it off or use the stop link in it. It keeps these for as
+          long as you keep the account; ask us and we delete them.
         </p>
         <h2>Browser notifications</h2>
         <p>
@@ -94,9 +101,9 @@ export default function Privacy() {
         )}
         <h2>Kept in your browser</h2>
         <p>
-          The &ldquo;Recently viewed&rdquo; row remembers the last products you opened in each region. That list is kept only in this
-          browser (in its local storage, as product addresses and nothing else), is never sent to DexCompare, and is removed when you
-          clear this site&rsquo;s data in your browser or press &ldquo;Clear&rdquo; on the row. Search suggestions work the same way: your
+          The &ldquo;Recently viewed&rdquo; row remembers the last products you opened in each region, and the price each one showed, so your
+          account page can tell you what changed since. Both are kept only in this browser (in its local storage), are never sent to DexCompare, and
+          are removed when you clear this site&rsquo;s data in your browser or press &ldquo;Clear&rdquo; on the row. Search suggestions work the same way: your
           browser loads one list of products from DexCompare, the same list for every visitor, and matches what you type against it on
           your device, so the letters you type are not sent to us while you type (only the words of a search that found nothing are counted,
           as described under Analytics).
