@@ -1,10 +1,9 @@
 import { HomePeek } from "@/components/plans/HomePeek";
 import type { Metadata } from "next";
-import { SignInSlides } from "@/components/account/SignInSlides";
 import { RailTilesProvider } from "@/components/RailTiles";
-import { GiveawayHomeBanner } from "@/components/giveaway/GiveawayHomeBanner";
+import { GiveawaySign } from "@/components/giveaway/GiveawaySign";
+import { SoftBrowseAds, SoftHeroAd } from "@/components/HomeAds";
 import { thumb } from "@/lib/images";
-import { giveawayState } from "@/lib/giveaway";
 import { Icon } from "@/components/Icon";
 import { SoftSideAds } from "@/components/SideAds";
 import { PHONE_TOP_ON, SoftInlineAds } from "@/components/InlineAds";
@@ -28,7 +27,7 @@ import { SITE_NAME, SITE_URL, sectionHref } from "@/lib/site";
 import { STORES } from "@/lib/stores";
 import { ChristmasGifts } from "@/components/season/ChristmasGifts";
 import { FlagshipSisters } from "@/components/FlagshipSisters";
-import { Hero, riseAt, type Way } from "@/components/home/Hero";
+import { Hero, RAIN, riseAt, type Way } from "@/components/home/Hero";
 import { HAND } from "@/components/home/HeroHand";
 import { SoftHeroHand } from "@/components/home/SoftHeroHand";
 import { HomeLine } from "@/components/home/HomeLine";
@@ -147,7 +146,9 @@ export default async function Landing() {
       {/* Boxing Day at the very top (owner, 2026-12-25: "the Boxing Day stuff, it should go at the top"); its deals and ad tiles stay under the hero. */}
       {push && <SoftRegionSlot slots={boxingSlots("band", "page mt-3")} />}
       <Hero
-        art={hotSingleTiles([]).slice(0, 4).map((t) => thumb(t.imageUrl, 400))}
+        art={hotSingleTiles([]).slice(0, RAIN).map((t) => thumb(t.imageUrl, 400))}
+        sign={<GiveawaySign />}
+        ad={<SoftHeroAd tiles={railTiles} />}
         hand={<SoftHeroHand initial={picks.slice(0, HAND)} />}
         ways={<SoftWaysIn formId="landing-search" links={HERO_LINKS} />}
         foot={<MsrpLink />}
@@ -179,12 +180,10 @@ export default async function Landing() {
           <RegionChips className="hero-regions rise mt-6 justify-center" style={riseAt(3)} />
         </div>
       </Hero>
+      {/* The ads right under the hero, the page's full width (owner, 2026-12-28: "the very, very top … right under the hero"). */}
+      <SoftBrowseAds tiles={railTiles} />
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/FlagshipSisters.tsx). */}
       <FlagshipSisters className="mt-4 max-md:hidden" />
-      {/* The giveaway, while it is open (owner, 2026-11-22: "feature it on our homepage"). */}
-      <div className="home-give page">
-        {giveawayState() === "open" ? <GiveawayHomeBanner /> : <SignInSlides surface="home" variant="banner" />}
-      </div>
 
       {/* The owner's trim (2026-11-13): no Premium promo, no explainer paragraph and no guides list here; the space goes to
           products, ten of the region's most stocked. The explanation is on /about, Premium on /premium, the guides on

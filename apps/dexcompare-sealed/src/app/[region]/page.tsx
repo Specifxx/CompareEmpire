@@ -2,9 +2,8 @@ import { MerchGrid } from "@/components/merch/MerchGrid";
 import { MERCH_ITEMS } from "@/content/merch";
 import { orderMerch } from "@/lib/merch";
 import { merchClicks } from "@/lib/merch-data";
-import { SignInSlides } from "@/components/account/SignInSlides";
-import { GiveawayHomeBanner } from "@/components/giveaway/GiveawayHomeBanner";
-import { giveawayState } from "@/lib/giveaway";
+import { GiveawaySign } from "@/components/giveaway/GiveawaySign";
+import { BrowseAds, HeroAd } from "@/components/HomeAds";
 import { WeeklyDropsBox } from "@/components/WeeklyDropsBox";
 import { weeklyBoxLive } from "@/lib/weekly-box";
 import { ALERT_SITE_KEY } from "@/lib/alert-feed";
@@ -19,7 +18,7 @@ import { HubFaqSection, HubSummaryText } from "@/components/HubSummary";
 import { hubSummary } from "@/lib/hub-summary";
 import { ProductGrid } from "@/components/ProductGrid";
 import { SearchBox } from "@/components/SearchBox";
-import { Hero, HeroPill, riseAt, WaysIn, type Way } from "@/components/home/Hero";
+import { Hero, RAIN, HeroPill, riseAt, WaysIn, type Way } from "@/components/home/Hero";
 import { HeroHand } from "@/components/home/HeroHand";
 import { FlagshipSisters } from "@/components/FlagshipSisters";
 import { RegionChips } from "@/components/RegionChips";
@@ -280,7 +279,9 @@ export default async function RegionHome({ params }: { params: { region: string 
       {/* Boxing Day at the very top (owner, 2026-12-25: "the Boxing Day stuff, it should go at the top"); its deals and ad tiles stay under the hero. */}
       {push && <BoxingDayDeals part="band" r={r} push={push} deals={deals.length ? deals : allDeals.slice(0, 8)} total={allDeals.length} capped={allDeals.length >= 24} tiles={tcgTiles} href={`/${r.region}/boxing-day`} className="page mt-3" />}
       <Hero
-        art={hotSingleTiles([]).slice(0, 4).map((t) => thumb(t.imageUrl, 400))}
+        art={hotSingleTiles([]).slice(0, RAIN).map((t) => thumb(t.imageUrl, 400))}
+        sign={<GiveawaySign />}
+        ad={<HeroAd region={r.region} tiles={tcgTiles} />}
         hand={<HeroHand region={r.region} items={popular.map((p) => ({ slug: p.slug, name: p.name, img: p.imageUrl, cents: p.lowestPriceCents }))} />}
         ways={<WaysIn links={ways} label={`Popular pages in ${r.inName}`} />}
       >
@@ -350,6 +351,8 @@ export default async function RegionHome({ params }: { params: { region: string 
           </Link>
         </p>
       </Hero>
+      {/* The ads right under the hero, the page's full width (owner, 2026-12-28: "the very, very top … right under the hero"). */}
+      <BrowseAds region={r.region} tiles={tcgTiles} />
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/FlagshipSisters.tsx). */}
       <FlagshipSisters className="mt-3 max-md:hidden" />
       {/* Boxing Day (24-26 Dec; owner, 2026-12-25): the bold deals block with its TCGplayer row, under the hero. */}
@@ -372,12 +375,6 @@ export default async function RegionHome({ params }: { params: { region: string 
             <XpSeen id="d1" />
           </div>
         )}
-        {/* The giveaway, while it is open (owner, 2026-11-22: "feature it on our homepage"). */}
-        <div className="home-give">
-          {/* The giveaway itself, never one slide of four: signed-out visitors saw it a quarter of the time (owner, 2026-12-25: "the giveaways aren't showing on the homepage"). The sign-in slides come back between rounds. */}
-          {giveawayState() === "open" ? <GiveawayHomeBanner /> : <SignInSlides surface="home" variant="banner" />}
-        </div>
-
         {overview.products === 0 ? (
           <div className="home-shelf mt-10">
             <Empty actions={[{ href: `/${other.region}`, label: `DexCompare ${other.name}` }]}>We&rsquo;re still reading {r.adjective} stores for the first time. Check back shortly.</Empty>

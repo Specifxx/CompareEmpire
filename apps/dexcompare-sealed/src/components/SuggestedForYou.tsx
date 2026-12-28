@@ -1,19 +1,19 @@
 "use client";
-// DexCompare's tiles for "Suggested for you" (components/SuggestPanel.tsx; rules and test sg1 in lib/suggest-panel.ts, owner 2026-12-27).
-// The site's own ad pool (/api/ad-tiles, CDN-held, 1 single card to 2 sealed), the sets this visitor opened first, never the product
-// whose page this is. US: TCGplayer's own price through the usual tagged link. Elsewhere: a tagged search of the visitor's own eBay
-// for the same product, with no price of ours.
+// DexCompare's tiles for "Suggested for you" (components/SuggestPanel.tsx; rules in lib/suggest-panel.ts, owner 2026-12-27 and 28: every
+// visitor who isn't Premium, TCGplayer and eBay together). The sets this visitor opened first, never the product whose page this is.
+// TCGplayer: the site's own ad pool (/api/ad-tiles, CDN-held, 1 single card to 2 sealed), its US price, always in US$. eBay: the sealed
+// listings the daily import holds for the visitor's own eBay, with their prices; with none, tagged searches with no price of ours.
 import { usePathname } from "next/navigation";
 import { track } from "@vercel/analytics";
-import { REL_SPONSORED, TCGPLAYER_RETAILER, ebayRetailer, ebaySearchUrl, tcgplayerAffiliateUrl, tilePlacement } from "@/lib/affiliate";
+import { REL_SPONSORED, TCGPLAYER_RETAILER, ebayRetailerForHref, ebaySearchUrl, tcgplayerAffiliateUrl, tilePlacement } from "@/lib/affiliate";
 import { isSingleSlug, remix } from "@/lib/ad-singles";
 import { tcgAdPrice } from "@/lib/ad-price";
 import type { TcgplayerTile } from "@/lib/data";
-import { thumb } from "@/lib/images";
+import { acceptResponse, formatPrice, listingsUrl, type AcceptedItem } from "@/lib/ebay-context";
+import { shrinkImage, thumb } from "@/lib/images";
 import { claimPromptSlot } from "@/lib/prompt-slot";
 import { isRegion, type Region } from "@/lib/regions";
-import { suggestOrder, withoutThisPage } from "@/lib/suggest-panel";
-import { xpArm, xpSeen } from "@/lib/xp";
+import { mixStores, suggestOrder, withoutThisPage } from "@/lib/suggest-panel";
 import { NoPopupsForPremium } from "@/components/premium/NoPopupsForPremium";
 import { OutboundLink } from "./OutboundLink";
 import { useSoftRegion } from "./RegionSuggest";
@@ -28,7 +28,29 @@ function loadPool(): Promise<TcgplayerTile[]> {
   return pool;
 }
 
-const TEST = { arm: (id: string) => xpArm(id), seen: (id: string) => xpSeen(id, Date.now(), true) };
+/** The visitor's own eBay's sealed listings, as already imported: our CDN-held route, never eBay itself. */
+const listings = new Map<Region, Promise<AcceptedItem[]>>();
+function loadListings(region: Region): Promise<AcceptedItem[]> {
+  let p = listings.get(region);
+  if (!p) {
+    p = fetch(listingsUrl(region, "sealed"), { headers: { Accept: "application/json" } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((body) => acceptResponse(body, Date.now(), 3)?.items ?? [])
+      .catch(() => []);
+    listings.set(region, p);
+  }
+  return p;
+}
+/** A listing's title as a slug that starts with its set, so the sets a visitor opened can lead ("Pokemon TCG: Delta Reign ETB" → "delta-reign-etb"). */
+export function titleSlug(title: string): string {
+  return title
+    .normalize("NFD")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^(?:-|pokemon|pok-mon|tcg|trading|card|game|the|new|sealed|english|mega-evolution|scarlet-violet|sv|me)+(?=-)-*/, "")
+    .replace(/^-|-$/g, "");
+}
+
 // The region boot script may be about to move this visitor to their own region's page: that page is the landing.
 const settled = () => document.documentElement.getAttribute("data-geo") !== "pending";
 
@@ -37,47 +59,49 @@ function Suggested() {
   const seg = path.split("/")[1] ?? "";
   const soft = useSoftRegion();
   const region: Region = isRegion(seg) ? seg : soft;
-  const s = useSuggest(path, TEST, settled);
+  const s = useSuggest(path, settled);
   if (!s) return null;
-  const ebay = region !== "us";
-  const P = ebay ? "ebay-suggest" : "tcg-suggest";
   return (
     <SuggestPanel
       key={path}
       site="dex"
-      store={ebay ? "ebay" : "tcgplayer"}
       path={path}
       view={s.view}
       claim={() => claimPromptSlot("suggest")}
       load={async () => {
-        const rows = withoutThisPage(await loadPool(), path).map((t) => ({ ...t, set: t.setSlug }));
+        const [pool, live] = await Promise.all([loadPool(), loadListings(region)]);
+        const rows = withoutThisPage(pool, path).map((t) => ({ ...t, set: t.setSlug }));
         const sealed = suggestOrder(rows.filter((t) => t.kind !== "single"), s.seen);
-        // eBay's half is sealed only, as every eBay strip is (lib/ad-singles.ts).
-        const tiles = ebay ? sealed.items : remix(rows, () => sealed.items);
-        return {
-          personal: sealed.personal,
-          items: tiles.map((t) => ({
-            key: t.slug,
-            href: ebay ? ebaySearchUrl(t.name, region, P) : tcgplayerAffiliateUrl(t.url, region, tilePlacement(P, t)),
-            image: thumb(t.imageUrl, 200) ?? t.imageUrl,
-            name: t.name,
-            price: ebay ? null : tcgAdPrice(t.priceCents, region),
-          })),
-        };
+        const tcg = remix(rows, () => sealed.items).map((t) => ({
+          key: t.slug,
+          href: tcgplayerAffiliateUrl(t.url, region, tilePlacement("tcg-suggest", t)),
+          image: thumb(t.imageUrl, 400) ?? t.imageUrl,
+          name: t.name,
+          price: tcgAdPrice(t.priceCents, region) as string | null,
+        }));
+        const mine = suggestOrder(live.map((i) => ({ ...i, slug: titleSlug(i.title) })), s.seen);
+        // A search shows the product after the one TCGplayer's turn shows, so the pair is never the same box twice.
+        const ebay = mine.items.length
+          ? mine.items.map((i) => ({ key: `ebay-${i.id}`, href: i.href, image: shrinkImage(i.imageUrl), name: i.title, price: (region === "us" ? formatPrice(i.price).replace(/^US\$/, "$") : formatPrice(i.price)) as string | null }))
+          : sealed.items.slice(1).map((t) => ({ key: t.slug, href: ebaySearchUrl(t.name, region, "ebay-suggest"), image: thumb(t.imageUrl, 400) ?? t.imageUrl, name: t.name, price: null }));
+        return { personal: sealed.personal || mine.personal, items: mixStores(tcg, ebay) };
       }}
-      renderLink={(t, i, className, children) => (
-        <OutboundLink
-          href={t.href}
-          rel={REL_SPONSORED}
-          retailer={ebay ? ebayRetailer(region) : TCGPLAYER_RETAILER}
-          placement={!ebay && isSingleSlug(t.key) ? "tcg-suggest-single" : P}
-          item={{ product: t.key, store: ebay ? "ebay" : "tcgplayer", position: i + 1 }}
-          title={t.price ? `${t.name} · ${t.price}` : `${t.name} on eBay`}
-          className={className}
-        >
-          {children}
-        </OutboundLink>
-      )}
+      renderLink={(t, i, className, children) => {
+        const ebay = t.store === "ebay";
+        return (
+          <OutboundLink
+            href={t.href}
+            rel={REL_SPONSORED}
+            retailer={ebay ? ebayRetailerForHref(t.href, region) : TCGPLAYER_RETAILER}
+            placement={ebay ? "ebay-suggest" : isSingleSlug(t.key) ? "tcg-suggest-single" : "tcg-suggest"}
+            item={{ product: t.key, store: ebay ? "ebay" : "tcgplayer", position: i + 1 }}
+            title={t.price ? `${t.name} · ${t.price}` : `${t.name} on eBay`}
+            className={className}
+          >
+            {children}
+          </OutboundLink>
+        );
+      }}
       onEvent={(k, v) => {
         try {
           track("suggest", { k, v });
