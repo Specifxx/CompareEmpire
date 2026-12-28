@@ -4758,6 +4758,20 @@ Night, and a search for both ("day and night", "day & night", "pair") found neit
 (`lib/search-index.ts`, `lib/search-words.ts`). A version no product has still finds nothing. The report keeps 80 characters
 (`missWords`), so next week's list shows what was typed. That the 22 were asking for the pair is a likely reading, not a known one.
 
+## 2026-12-28 · A box for people who want our prices
+
+The owner's card, 28 Dec: "Yes, add the box". The paid data offer on TCG Prices had been seen by a few dozen people, while the real interest
+came from people who wrote to us first. So the four main card sites (RiftCompare, DexCompare, MTG Compare, OP Compare) now ask.
+
+- **Where:** one form at `/advertise#use-our-prices`, with a link from the footer and the contact page. No new page, no sitemap entry, no pop-up.
+- **What it offers:** a free sample for a visible credit link, or a price the person names (owner: "whatever price they want to pay"). The
+  owner approves any price before we answer; the form says nothing is agreed until then.
+- **What we may hand over:** only shop prices we collected ourselves. Never eBay, TCGplayer or Amazon figures, never visitor data.
+- **How:** it posts to RiftCompare's `/api/sister-ads/enquiry` with `kind: "data"` (same origins, limit and honeypot). Nothing is stored; the
+  company inbox gets it. `tests/use-our-prices.test.ts`.
+- The contact page's line that we keep no price history was out of date and is gone.
+- **Not linked from the box:** `/prices.json`. Its US price can be TCGplayer's (`lib/alert-feed.ts`), so it is not a shop-only sample.
+
 ## 2026-12-28 · Premium, quieter (owner)
 
 "i feel like premium has too much now and looks way too flashy. I want it more subtle and the same vibe as mtgstocks". Newer than, and in
