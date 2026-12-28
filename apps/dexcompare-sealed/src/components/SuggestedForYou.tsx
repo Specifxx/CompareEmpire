@@ -9,15 +9,16 @@ import { REL_SPONSORED, TCGPLAYER_RETAILER, ebayRetailerForHref, ebaySearchUrl, 
 import { isSingleSlug, remix } from "@/lib/ad-singles";
 import { tcgAdPrice } from "@/lib/ad-price";
 import type { TcgplayerTile } from "@/lib/data";
-import { acceptResponse, formatPrice, listingsUrl, type AcceptedItem } from "@/lib/ebay-context";
+import { acceptResponse, formatMoney, formatPrice, listingsUrl, type AcceptedItem } from "@/lib/ebay-context";
 import { shrinkImage, thumb } from "@/lib/images";
+import { findLine, loadFinds, orderFinds, withFinds } from "@/lib/cheaper-find";
 import { claimPromptSlot } from "@/lib/prompt-slot";
 import { isRegion, type Region } from "@/lib/regions";
 import { mixStores, suggestOrder, withoutThisPage } from "@/lib/suggest-panel";
 import { NoPopupsForPremium } from "@/components/premium/NoPopupsForPremium";
 import { OutboundLink } from "./OutboundLink";
 import { useSoftRegion } from "./RegionSuggest";
-import { SuggestPanel, useSuggest } from "./SuggestPanel";
+import { SuggestPanel, useSuggest, type SuggestItem } from "./SuggestPanel";
 
 let pool: Promise<TcgplayerTile[]> | null = null;
 function loadPool(): Promise<TcgplayerTile[]> {
@@ -59,6 +60,8 @@ function Suggested() {
   const seg = path.split("/")[1] ?? "";
   const soft = useSoftRegion();
   const region: Region = isRegion(seg) ? seg : soft;
+  // On the US site "$" is US$ already.
+  const usd = (price: string) => (region === "us" ? price.replace(/^US\$/, "$") : price);
   const s = useSuggest(path, settled);
   if (!s) return null;
   return (
@@ -69,7 +72,7 @@ function Suggested() {
       view={s.view}
       claim={() => claimPromptSlot("suggest")}
       load={async () => {
-        const [pool, live] = await Promise.all([loadPool(), loadListings(region)]);
+        const [pool, live, finds] = await Promise.all([loadPool(), loadListings(region), loadFinds(region)]);
         const rows = withoutThisPage(pool, path).map((t) => ({ ...t, set: t.setSlug }));
         const sealed = suggestOrder(rows.filter((t) => t.kind !== "single"), s.seen);
         const tcg = remix(rows, () => sealed.items).map((t) => ({
@@ -82,9 +85,20 @@ function Suggested() {
         const mine = suggestOrder(live.map((i) => ({ ...i, slug: titleSlug(i.title) })), s.seen);
         // A search shows the product after the one TCGplayer's turn shows, so the pair is never the same box twice.
         const ebay = mine.items.length
-          ? mine.items.map((i) => ({ key: `ebay-${i.id}`, href: i.href, image: shrinkImage(i.imageUrl), name: i.title, price: (region === "us" ? formatPrice(i.price).replace(/^US\$/, "$") : formatPrice(i.price)) as string | null }))
+          ? mine.items.map((i) => ({ key: `ebay-${i.id}`, href: i.href, image: shrinkImage(i.imageUrl), name: i.title, price: usd(formatPrice(i.price)) as string | null }))
           : sealed.items.slice(1).map((t) => ({ key: t.slug, href: ebaySearchUrl(t.name, region, "ebay-suggest"), image: thumb(t.imageUrl, 400) ?? t.imageUrl, name: t.name, price: null }));
-        return { personal: sealed.personal || mine.personal, items: mixStores(tcg, ebay) };
+        // A real listing under the shops' prices goes first, what this browser opened before anything else (lib/cheaper-find.ts).
+        const usual: SuggestItem[] = mixStores(tcg, ebay);
+        const led = withFinds(orderFinds(finds, s.seen, path, Date.now()), usual, (f) => ({
+          key: f.slug,
+          href: f.href,
+          image: thumb(f.imageUrl, 400) ?? f.imageUrl,
+          name: f.name,
+          store: f.venue,
+          price: usd(formatMoney((f.totalCents / 100).toFixed(2), f.currency)),
+          find: findLine(f),
+        }));
+        return { ...led, personal: sealed.personal || mine.personal };
       }}
       renderLink={(t, i, className, children) => {
         const ebay = t.store === "ebay";
