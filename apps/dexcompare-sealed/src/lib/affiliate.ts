@@ -145,6 +145,13 @@ export const PLACEMENTS = [
   "ebay-sale-popup", // the eBay arm of the pop-up advertiser test (lib/popup-ab.ts, 3-10 Dec 2026, owner 2026-12-03)
   "ebay-takeover", // the takeover test swapped to eBay (owner, 2026-12-15; lib/takeover.ts TAKEOVER_STORE)
   "tcg-bubble", // pb1 (lib/deals-bubble.ts, owner 2026-12-19): the phone deals bubble's sheet, tested against the takeover
+  // The home pages' ads right under the hero and inside it (components/HomeAds.tsx, owner 2026-12-28).
+  "home-browse-tcg",
+  "home-browse-tcg-single",
+  "home-browse-ebay",
+  "home-hero-tcg",
+  "home-hero-tcg-single",
+  "home-hero-ebay",
   "tcg-suggest", // sg1 (lib/suggest-panel.ts, owner 2026-12-27): the "Suggested for you" panel, US visitors
   "ebay-suggest", // the same panel outside the US: a search of the visitor's own eBay
   "ebay-bubble", // the deals bubble's eBay half (owner, 2026-12-21: 50/50 eBay and TCGplayer; lib/deals-bubble.ts bubbleStore)

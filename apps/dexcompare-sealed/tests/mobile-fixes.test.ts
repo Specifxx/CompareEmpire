@@ -92,6 +92,6 @@ test("ad pairs copy Rift Compare's EbayAdCarouselLive look (owner, 2026-12-06)",
   const big = render(React.createElement(MiniSealedAds, { ...props, large: true }));
   assert.match(big, /w-32/, "the item page's full tile (Rift's w-32)");
   const src = readFileSync(new URL("../src/components/EbayStrip.tsx", import.meta.url), "utf8");
-  assert.match(src, /filter\(sane\)\.slice\(0, 4\) : null/, "at most four eBay tiles");
+  assert.match(readFileSync(new URL("../src/components/EbayStrip.tsx", import.meta.url), "utf8"), /most = 4,[\s\S]*slice\(0, most\)/, "four eBay tiles unless the quick view asks for eight");
   assert.match(src, /tcg\.slice\(0, 4\)/, "at most four TCGplayer tiles");
 });
