@@ -1,8 +1,9 @@
-import { HomePeek } from "@/components/plans/HomePeek";
+import { HomeMoving } from "@/components/home/HomeMoving";
 import type { Metadata } from "next";
 import { RailTilesProvider } from "@/components/RailTiles";
 import { GiveawaySign } from "@/components/giveaway/GiveawaySign";
 import { SoftBrowseAds, SoftHeroAd } from "@/components/HomeAds";
+import { BROWSE_MAX } from "@/lib/home-ads";
 import { thumb } from "@/lib/images";
 import { Icon } from "@/components/Icon";
 import { SoftSideAds } from "@/components/SideAds";
@@ -96,18 +97,18 @@ export default async function Landing() {
   const us = REGIONS[X_DEFAULT_REGION];
   // Boxing Day (owner, 2026-12-25: "more fancy and more ads"): the same red band as the region homes, in the US.
   const push = boxingPush();
-  const [line, rails, overview, reports, boxingDeals] = await Promise.all([
+  const [line, rails, overview, reports, regionDeals] = await Promise.all([
     homeLine(us).catch(() => []),
     homeRails(us.market).catch(() => null),
     regionOverview(us.market).catch(() => null),
     Promise.all(REGION_LIST.map((x) => loadMarketReport(x.market))).catch(() => []),
-    push ? Promise.all(REGION_LIST.map((x) => dealsInMarket(x.market, { take: 24 }).catch(() => []))) : Promise.resolve([]),
+    Promise.all(REGION_LIST.map((x) => dealsInMarket(x.market, { take: 24 }).catch(() => []))),
   ]);
   // Boxing Day per region (owner, 2026-12-25: "the boxing day deals should also be region agnostic ... right now it says US for all
   // regions"): one band per region from its own stores, and the visitor's is shown (SoftRegionSlot). The dearer deals first; when fewer
   // than three clear the feature floor, the rest follow, so the band still shows.
   const boxingBy = REGION_LIST.map((x, i) => {
-    const all = boxingDeals[i] ?? [];
+    const all = regionDeals[i] ?? [];
     const worthy = all.filter((p) => featureWorthy(p.lowestPriceCents, x.market));
     const top = rankCards(priciestFirst(worthy.length >= 3 ? worthy : [...worthy, ...all.filter((p) => !worthy.includes(p))], x.market, (p) => (p.medianOpenCents ?? 0) - (p.lowestPriceCents ?? 0))).slice(0, 8);
     return { r: x, all, top };
@@ -185,16 +186,9 @@ export default async function Landing() {
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/FlagshipSisters.tsx). */}
       <FlagshipSisters className="mt-4 max-md:hidden" />
 
-      {/* The owner's trim (2026-11-13): no Premium promo, no explainer paragraph and no guides list here; the space goes to
-          products, ten of the region's most stocked. The explanation is on /about, Premium on /premium, the guides on
-          each region's guides index. Everything here is server-rendered. */}
-      <div className="home-shelf reveal mt-6 sm:mt-10">
-        <HomeRegionGrid initial={picks} />
-      </div>
-      {/* The look inside Premium: today's first rows readable, the rest blurred (owner, 2026-12-25), after the products. */}
-      <div className="page mb-16">
-        <HomePeek region={us.region} market={us.market} />
-      </div>
+      {/* The one section of moving prices, in the visitor's region (owner, 2026-12-28: "have all of that inside the see what's moving before you
+          buy"), in the place of the boxes grid (now below the ads) and the Premium block. */}
+      <HomeMoving data={Object.fromEntries(REGION_LIST.map((x, i) => [x.region, { deals: rankCards(regionDeals[i] ?? []) }]))} className="page mb-16 mt-8 sm:mt-10" />
       {push && (
         <div className="page mb-16">
           <SoftRegionSlot slots={boxingSlots("rest")} />
@@ -205,8 +199,15 @@ export default async function Landing() {
           the visitor came for, before the reading matter and the FAQ; never under the hero. Browser only, height reserved; labelled Ad. */}
       <div className="page mb-16">
         <RailTilesProvider tiles={gutterTiles}>
-          <SoftInlineAds tiles={railTiles} at="bottom" home={!push} />
+          <SoftInlineAds tiles={[...railTiles.slice(BROWSE_MAX), ...railTiles.slice(0, BROWSE_MAX)]} at="bottom" home={!push} />
         </RailTilesProvider>
+      </div>
+
+      {/* The owner's trim (2026-11-13): no Premium promo, no explainer paragraph and no guides list here; the space goes to
+          products, ten of the region's most stocked. The explanation is on /about, Premium on /premium, the guides on
+          each region's guides index. Everything here is server-rendered. */}
+      <div className="home-shelf reveal mb-16">
+        <HomeRegionGrid initial={picks} />
       </div>
 
       <PopularPages />
