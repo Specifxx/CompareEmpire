@@ -4913,8 +4913,8 @@ one pack, so an in-stock box was thrown away as a pack at 20 to 30 times the pri
 
 - **The price decides, never the title alone:** at least five of the set's packs, and 65% to 160% of what its box costs across all markets (three or
   more listings of each). MTG's lower share is 50%; here a half box of 18 sits at about 47%, so it is higher.
-- **Kept as they were:** a title that says pack, package, half, topper, enhanced (unless "not enhanced"), bundle, lot or case, one that counts a
-  number of boosters other than 36, and any set without a booster box.
-- **Checked on the data of 28 December:** 30 listings move, 7 of them in stock, each read by eye. No box gets a lower cheapest price; Canada gains
+- **Kept as they were:** a title that says pack, package, half, topper, enhanced (unless "not enhanced"), bundle, lot, case, loose, live or opened, one
+  with a count other than 36 ("x24", "(18)"), and any set without a booster box. Such titles are no yardstick for the pack's price either.
+- **Checked on the data of 28 December:** 31 listings move, 7 of them in stock, each read by eye. No box gets a lower cheapest price; Canada gains
   its only Guardians Rising box in stock. The import prints each listing it moves.
 - "Booster: Box" (meeplesandbeyond) now reads as a booster box; of 64,733 stored titles no other changes.

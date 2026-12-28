@@ -797,6 +797,7 @@ test("a box that its shop titles as a booster is priced as the box; a lot, half 
     one("half", "Pokemon Mega Evolution Delta Reign Half Booster", 20000),
     one("lot", "Mega Evolution Delta Reign Booster 24 Packs", 19999),
     one("lot2", "Mega Evolution Delta Reign 24 Boosters", 19999),
+    ...["x24 Boosters", "24ct Booster", "Boosters (24)", "Booster 24-count", "Booster 18 CDU", "36 Loose Boosters", "Booster (Live Rip)", "Booster Box Break - Booster"].map((t, i) => one(`t${i}`, `Pokemon Delta Reign ${t}`, 19999)),
     one("np", "Delta Reign BOOSTER Package Pre-Order", 25999),
     one("skafexpress", "Pokemon ME01 Mega Evolution Booster W/Topper  LIMIT 2", 49994),
     one("says", "Pokemon Delta Reign Booster Pack", 27995),
@@ -815,6 +816,12 @@ test("a box that its shop titles as a booster is priced as the box; a lot, half 
   assert.equal(box[0].rows[0].identity.name, "Delta Reign Booster Box");
   assert.deepEqual(keys(both), ["me6|booster-box 27995", "me6|booster-pack 850"]);
   assert.deepEqual(kept.map(keys), before);
+});
+
+test("most shops titling the box as a booster does not hide it: they are no yardstick for the pack", () => {
+  const plain = ["a", "b", "c"].map((k) => readOf(k, [{ title: "Pokemon Destined Rivals Booster Pack", cents: 900 }, { title: "Pokemon Destined Rivals Booster Box", cents: 30000 }]));
+  const odd = Array.from({ length: 6 }, (_, i) => readOf(`o${i}`, [{ title: "Pokemon Scarlet & Violet 10 Destined Rivals Booster SV10", cents: 31000, inStock: false }]));
+  assert.equal(boxesTitledAsPacks([...plain, ...odd]).length, 6);
 });
 
 test("the box a pack's price is moved to is the very product its own title names", () => {

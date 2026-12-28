@@ -456,8 +456,10 @@ export async function readStore(store: StoreConfig): Promise<StoreRead> {
 const BOX_MIN_PACKS = 5;
 const BOX_PRICE_SHARE = { min: 0.65, max: 1.6 };
 // Titles that say one pack, or something that is neither the pack nor the set's plain box, whatever the price.
-const SAYS_NOT_THE_BOX = /\bpack(?:s|ages?|ets?)?\b|\bsingles?\b|\bsleeved?\b|\bblisters?\b|\b1\s*x\b|\bx\s*1\b|\bhalf\b|\btoppers?\b|(?<!\bnot\s)\benhanced\b|\bbun[dl]\w*|\blots?\b|\bcases?\b/i;
-const COUNTED_BOOSTERS = /\b(\d+)\s*x?\s*boosters?\b/gi;
+const SAYS_NOT_THE_BOX = /\bpack(?:s|ages?|ets?)?\b|\bsingles?\b|\bsleeved?\b|\bblisters?\b|\b1\s*x\b|\bx\s*1\b|\bhalf\b|\btoppers?\b|(?<!\bnot\s)\benhanced\b|\bbun[dl]\w*|\blots?\b|\bcases?\b|\bloose\b|\blive\b|\brip(?:s|ped)?\b|\bopen(?:ed|ing)\b|\bbreaks?\b/i;
+// A count of two or three figures that is not a set's code or number ("SV10", "Scarlet & Violet 10"): "x24", "24ct", "(18)". A box holds 36;
+// a smaller lot never reaches a box's price.
+const COUNTS = /(?<![a-z\d.])(?<!\b(?:violet|shield|moon|evolutions?)\s)(?:x\s?)?([1-9]\d{1,2})(?!\d)/gi;
 
 /**
  * Read a box that its shop titles as a booster as the box: "POKEMON ME06 DELTA REIGN BOOSTER" (heavenscollectibles, C$279.95), "Pokemon ME07
@@ -468,10 +470,14 @@ const COUNTED_BOOSTERS = /\b(\d+)\s*x?\s*boosters?\b/gi;
  * before the price checks. Returns the listings it moved, one line each.
  */
 export function boxesTitledAsPacks(reads: StoreRead[]): string[] {
+  const mayBeBox = (row: ImportRow): boolean =>
+    !!boxOfPack(row.identity) && !row.option && !SAYS_NOT_THE_BOX.test(row.title) && [...row.title.matchAll(COUNTS)].every(([, n]) => n === "36");
   const asks = new Map<string, { all: number[]; inStock: number[] }>();
   for (const r of reads) {
     if (!r.ok || isMarketplace(r.store)) continue;
     for (const row of r.rows) {
+      // Never a yardstick for the packs: where most shops title the box so, their middle price would be the box's.
+      if (mayBeBox(row)) continue;
       const k = row.identity.groupKey;
       const a = asks.get(k) ?? asks.set(k, { all: [], inStock: [] }).get(k)!;
       const usd = roughUsdCents(row.priceCents, r.store.market);
@@ -484,15 +490,12 @@ export function boxesTitledAsPacks(reads: StoreRead[]): string[] {
     return a ? [a.inStock, a.all].filter((v) => v.length >= 3).map(median) : [];
   };
   const isBox = (row: ImportRow, market: string): boolean => {
-    const box = boxOfPack(row.identity);
-    if (!box || row.option || SAYS_NOT_THE_BOX.test(row.title)) return false;
-    // "Scarlet & Violet 1 Booster CDU" is the set's number; "24 Boosters" is a lot.
-    for (const [, n] of row.title.matchAll(COUNTED_BOOSTERS)) if (Number(n) > 1 && Number(n) !== 36) return false;
+    if (!mayBeBox(row)) return false;
     const usd = roughUsdCents(row.priceCents, market);
     const packs = middles(row.identity.groupKey);
     if (!packs.length || usd < Math.max(...packs) * BOX_MIN_PACKS) return false;
     // In stock against the boxes in stock where there are three, else against them all.
-    const m = middles(box.groupKey)[0];
+    const m = middles(boxOfPack(row.identity)!.groupKey)[0];
     return m != null && usd >= m * BOX_PRICE_SHARE.min && usd <= m * BOX_PRICE_SHARE.max;
   };
   const moved: string[] = [];

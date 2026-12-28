@@ -521,8 +521,7 @@ export function classify(title: string): TypeKey | null {
   const t = normalizeTitle(title).toLowerCase();
   const etb = /elite[\s-]*trainer[\s-]*box(?:es)?|\betbs?\b|\btrainer[\s-]*box\b/.test(t);
   const bundle = /booster\s*bundle/.test(t);
-  // ("Pokemon: Perfect Order - Booster: Box [ME03]" is a Canadian shop's.)
-  const box = /booster\s*:?\s*(?:box|display)|display\s*box|\b36\s*(?:booster\s*)?packs?\b|\bbox\b.*\b36\s*boosters?\b/.test(t);
+  const box = /booster\s*(?:box|display)|display\s*box|\b36\s*(?:booster\s*)?packs?\b|\bbox\b.*\b36\s*boosters?\b/.test(t);
   const caseWord = /\bcase\b|\bcases\b/.test(t);
 
   // Wholesale displays of small products (10 tins, 24 sleeved packs, …). Real
@@ -1192,6 +1191,8 @@ export function identify(title: string, opts: { strict?: boolean } = {}): Sealed
       .replace(/\bS\s*(?:&|and|\/)\s*V\b/gi, "Scarlet & Violet")
       .replace(/\bMega[\s-]*Evolutions\b/gi, "Mega Evolution")
       .replace(/\bEevee\s+Evolutions\b/gi, "Eevee Evolution")
+      // "Pokemon: Perfect Order - Booster: Box [ME03]" (meeplesandbeyond), before any rule on half, enhanced or 18-pack boxes reads it.
+      .replace(/\bbooster\s*:\s*(?=(?:box|display))/gi, "Booster ")
       // A Canadian shop's note on single mini tins: "Mini Tin - Espeon (No Sealed Displays)".
       .replace(/\(?\s*\bno\s+sealed\s+displays?\b\s*\)?/gi, " ")
       // A protective case thrown in with ONE box, which read as a case of ten: "Celebrations Elite Trainer Box (Free ETB Case)", "Lost
