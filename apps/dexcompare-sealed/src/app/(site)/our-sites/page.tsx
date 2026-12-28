@@ -24,7 +24,7 @@ export default function OurSites() {
       <ul className="mt-8 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface/60">
         {sites.map((s) => (
           <li key={s.id} className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3">
-            <a href={s.url} rel="noopener" className="font-semibold text-ink hover:underline">
+            <a href={s.url} rel="noopener nofollow" className="font-semibold text-ink hover:underline">
               {s.name}
             </a>
             <span className="text-sm text-muted">{s.label}</span>
@@ -32,7 +32,7 @@ export default function OurSites() {
         ))}
       </ul>
       <p className="mt-6 text-sm text-muted">
-        <a href={NETWORK_PAGE} rel="noopener" className="hover:text-ink">
+        <a href={NETWORK_PAGE} rel="noopener nofollow" className="hover:text-ink">
           Every Compare Empire site →
         </a>
       </p>

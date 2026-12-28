@@ -11,7 +11,8 @@ test("footer: one link to /our-sites, which lists every other site once by name 
   assert.doesNotMatch(footer, /footerSisters|NETWORK_PAGE|https?:\/\//, "no external site links in the footer");
   const page = src("src/app/(site)/our-sites/page.tsx");
   assert.match(page, /FAMILY_SITES\.filter\(\(s\) => s\.id !== "dex"\)/);
-  assert.match(page, /rel="noopener"/);
-  assert.doesNotMatch(page, /nofollow|sponsored/);
+  // One site per game (owner, 2026-12-28): links between our own sites are for people; Google does not count them.
+  assert.match(page, /rel="noopener nofollow"/);
+  assert.doesNotMatch(page, /rel="noopener"|sponsored/);
   assert.ok(footerSisters("dex").length > 0, "the shared helper still exists for the other sites");
 });

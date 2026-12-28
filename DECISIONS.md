@@ -965,3 +965,13 @@ next eight picks, so no gift shows twice. The red buttons are blue. Budgets, age
 
 All of the look is one block at the end of `globals.css` (`show:start` to `show:end`): delete it and the hero's markup to undo. Motion is
 CSS scroll timelines only: transforms, nothing fades in or hides, no script, and all of it is off for reduced motion.
+
+## 2026-12-28: Links to our other sites stop counting for Google
+
+The owner's card, 28 Dec: "Yes, one site per game" (YGO, SWU, Fab, Gundam cards and release-date product pages hidden from Google only;
+links between our sites stop counting; all stay open, and it can be undone). Why: a dozen of our sites carry the same prices of the same
+products and mostly link to each other, and Google has taken most of them out whole. That this is the cause is our best reading, not proven.
+
+- **Links between our own sites are `nofollow`** (DexCompare and PikaCompare). They look and work the same for people. Rift Compare's change waits for
+  February (its release push). Undo: take `nofollow` off again; the tests that pin it say where.
+- Details: `apps/dexcompare-sealed/DECISIONS.md`, same date.

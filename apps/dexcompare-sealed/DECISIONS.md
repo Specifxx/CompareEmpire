@@ -4727,3 +4727,13 @@ old products.
   today's cheapest store; after that it joins the missed list by itself. First use: Walmart, 29 Dec, 5-6 PM ET.
 - `DRAWINGS_SHOWN` 4 -> 7: the chains ran six rounds in eight days, so four covered under a week. About 20 product reads a render.
 - Address, title, description and headings are unchanged.
+
+## 2026-12-28 · Links to our other sites stop counting for Google
+
+The owner's card, 28 Dec: "Yes, one site per game" (YGO, SWU, Fab, Gundam cards and release-date product pages hidden from Google only;
+links between our sites stop counting; all stay open, and it can be undone). Why: a dozen of our sites carry the same prices of the same
+products and mostly link to each other, and Google has taken most of them out whole. That this is the cause is our best reading, not proven.
+
+- **Links between our own sites are `nofollow`** (the sister row under the home hero, the footer cluster and `/our-sites`, "Compare other TCGs" and the store listing form). They look and work the same for people. Rift Compare's change waits for
+  February (its release push). Undo: take `nofollow` off again; the tests that pin it say where.
+- This site is the one that shows Google Pokémon prices; its own short list (`lib/google-core.ts`) is unchanged.

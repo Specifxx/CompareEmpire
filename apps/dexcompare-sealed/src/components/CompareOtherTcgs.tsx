@@ -1,5 +1,5 @@
-// "Compare other TCGs": the owner's sister sites, each with an anchor that says what it compares (SEO sprint, 2026-10-23). Plain
-// followed links between the owner's own sites, server-rendered; the footer keeps its shorter "Also from us" list.
+// "Compare other TCGs": the owner's sister sites, each with an anchor that says what it compares (SEO sprint, 2026-10-23). Links
+// for people between the owner's own sites, which Google does not count (rel nofollow, 2026-12-28), server-rendered; the footer keeps its shorter "Also from us" list.
 export const OTHER_TCGS: readonly { url: string; anchor: string; site: string; blurb: string }[] = [
   { url: "https://riftcompare.com", anchor: "Riftbound card prices", site: "RiftCompare", blurb: "the Riftbound TCG, compared across stores." },
   { url: "https://opcompare.app", anchor: "One Piece Card Game prices", site: "OP Compare", blurb: "the One Piece Card Game, compared across stores." },
@@ -21,7 +21,7 @@ export function CompareOtherTcgs({ className = "mt-16 sm:mt-20" }: { className?:
       <ul className="flex flex-wrap gap-x-5 gap-y-2">
         {OTHER_TCGS.map((s) => (
           <li key={s.url}>
-            <a href={s.url} rel="noopener" title={`${s.site}: ${s.blurb}`} className="font-medium text-muted underline-offset-2 transition-colors hover:text-ink hover:underline">
+            <a href={s.url} rel="noopener nofollow" title={`${s.site}: ${s.blurb}`} className="font-medium text-muted underline-offset-2 transition-colors hover:text-ink hover:underline">
               {s.anchor}
             </a>
           </li>

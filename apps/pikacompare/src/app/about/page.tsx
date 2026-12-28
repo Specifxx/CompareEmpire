@@ -12,7 +12,7 @@ export default function About() {
       <p className="lede">A gift finder for people buying Pokémon cards for someone else: parents, grandparents, aunts, uncles and friends.</p>
       <h2>Where the prices come from</h2>
       <p>
-        PikaCompare is a sister site of <a href="https://dexcompare.io/">DexCompare</a>, the price comparison site for Pokémon collectors.
+        PikaCompare is a sister site of <a href="https://dexcompare.io/" rel="nofollow">DexCompare</a>, the price comparison site for Pokémon collectors.
         Both use the same daily read of {c.storeCount} independent card stores. DexCompare lists every product for collectors; PikaCompare
         picks the {c.products.length} English products a family would give and sorts them by budget and age.
       </p>
