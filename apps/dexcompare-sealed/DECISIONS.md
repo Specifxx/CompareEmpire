@@ -4728,6 +4728,15 @@ old products.
 - `DRAWINGS_SHOWN` 4 -> 7: the chains ran six rounds in eight days, so four covered under a week. About 20 product reads a render.
 - Address, title, description and headings are unchanged.
 
+## 2026-12-28: Filters are all in view on a phone
+
+A RiftCompare visitor on a phone could not get at the card filters ("il est plutôt difficile d'accéder aux différents filtres des cartes en
+haut"). Checked on every site at 360 and 390px: the rows of pills over the lists scrolled sideways with a hidden scrollbar, so only two or three of them showed and nothing said there were more (on a mouse, some could not be reached at all). Bill asked for the fix on every site at once.
+
+A row that does not fit now ends in a "More" button that opens all of it, wrapped (`src/components/MoreRow.tsx`); a row that fits has none.
+Nothing moves on load, every link stays in the HTML, headings and addresses are unchanged. Not chosen: wrapping every row from the start,
+which pushed the products down up to 400px. A new row of pills goes inside `MoreRow` (`tests/filters-in-view.test.ts`).
+
 ## 2026-12-28 · Links to our other sites stop counting for Google
 
 The owner's card, 28 Dec: "Yes, one site per game" (YGO, SWU, Fab, Gundam cards and release-date product pages hidden from Google only;

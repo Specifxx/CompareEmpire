@@ -1,3 +1,4 @@
+import { MoreRow } from "@/components/MoreRow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -102,22 +103,24 @@ export default async function InStockAtMsrpPage({ params }: { params: { region: 
       </header>
 
       {/* The groups below, one row that scrolls sideways on a phone: a link post leads here, and the first product belongs on its first screen. */}
-      <ul className="scroller mt-4 gap-2 text-sm sm:flex-wrap sm:[mask-image:none]">
-        {shown.map(({ group, rows }) => (
-          <li key={group.id}>
-            <a href={`#${group.id}`} className="chip min-h-10">
-              {group.title} <span className="tabular text-muted">{rows.length}</span>
-            </a>
-          </li>
-        ))}
-        {watch.length > 0 && (
-          <li>
-            <a href="#alerts" className="chip min-h-10">
-              Not near retail yet: get an email
-            </a>
-          </li>
-        )}
-      </ul>
+      <MoreRow>
+        <ul className="scroller mt-4 gap-2 text-sm sm:flex-wrap sm:[mask-image:none]">
+          {shown.map(({ group, rows }) => (
+            <li key={group.id}>
+              <a href={`#${group.id}`} className="chip min-h-10">
+                {group.title} <span className="tabular text-muted">{rows.length}</span>
+              </a>
+            </li>
+          ))}
+          {watch.length > 0 && (
+            <li>
+              <a href="#alerts" className="chip min-h-10">
+                Not near retail yet: get an email
+              </a>
+            </li>
+          )}
+        </ul>
+      </MoreRow>
 
       {shown.map(({ group, rows }, i) => (
         <Fragment key={group.id}>
