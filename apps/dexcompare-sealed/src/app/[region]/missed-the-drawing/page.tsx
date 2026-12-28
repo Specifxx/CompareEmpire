@@ -11,7 +11,7 @@ import { StockRow } from "@/components/StockRow";
 import { XpSeen, XpShow } from "@/components/Xp";
 import { lastCheckedAt, type ProductCardData } from "@/lib/data";
 import { fitTitle } from "@/lib/deals";
-import { drawingDay, vsDrawing, type Drawing } from "@/lib/drawings";
+import { drawingDay, drawingWindow, vsDrawing, type Drawing } from "@/lib/drawings";
 import { drawingsData, DRAWING_PLACEMENT, type DrawingRow } from "@/lib/drawings-data";
 import { money, timeAgo } from "@/lib/format";
 import { thumb } from "@/lib/images";
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: { params: { region: string } 
 
 export default async function MissedTheDrawingPage({ params }: { params: { region: string } }) {
   const r = usOnly(params.region);
-  const [{ drawings, rows }, checked] = await Promise.all([getData(), lastCheckedAt(r.market)]);
+  const [{ drawings, rows, next }, checked] = await Promise.all([getData(), lastCheckedAt(r.market)]);
   const open = rows.filter((x) => x.best);
   const below = open.filter((x) => x.drawingCents != null && x.best!.cents <= x.drawingCents);
   const latest = drawings[0] ?? null;
@@ -136,6 +136,33 @@ export default async function MissedTheDrawingPage({ params }: { params: { regio
       </Section>
 
       <Section id="next" title="When is the next drawing?">
+        {next?.drawing.window && (
+          <div className="mb-4 max-w-3xl text-sm">
+            <p>
+              <strong>
+                {next.drawing.retailer}: {drawingWindow(next.drawing.window)}.
+              </strong>{" "}
+              Lineup and prices as reported by{" "}
+              <a href={next.drawing.source.url} rel="nofollow noopener" target="_blank" className="underline underline-offset-2 hover:text-brand">
+                {next.drawing.source.name}
+              </a>
+              ; {next.drawing.retailer}&rsquo;s own drawing page is final. What each costs without winning, at the cheapest US store today:
+            </p>
+            <ul className="card mt-3 divide-y divide-line">
+              {next.rows.map((x) => (
+                <li key={x.slug} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-4 py-2.5">
+                  <Link href={`/us/p/${x.slug}`} prefetch={false} className="font-semibold hover:text-brand">
+                    {x.name}
+                  </Link>
+                  <span className="tabular text-muted">
+                    {x.drawingCents != null && <>drawing {money(x.drawingCents, r.market)} · </>}
+                    {x.best ? <>in stock from {money(x.best.cents, r.market)}</> : "sold out everywhere we check"}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <p className="max-w-3xl text-sm text-muted">
           Neither retailer announces drawings far ahead. This page lists each new drawing&rsquo;s products as soon as they are known. Until then, these show what is moving:
         </p>

@@ -10,6 +10,8 @@
 //     track is left out.
 //   • `drawingCents` only when the source printed the retailer's price for it. It is the price a winner paid, shown so a visitor can
 //     see how far today's cheapest store is above (or below) it. Never estimated.
+//   • A drawing known ahead goes in with its `window`: the page names it under "next drawing" and lists its products as missed only
+//     once entries have closed.
 //   • A source is a page that named the drawing's products; the page links it. No drawing date is ever invented.
 
 export type DrawingRetailer = "Walmart" | "Target";
@@ -24,14 +26,102 @@ export interface DrawingItem {
 export interface Drawing {
   id: string;
   retailer: DrawingRetailer;
-  /** The day the drawing ran (Walmart) or closed (Target), YYYY-MM-DD, US time. */
+  /** The day the drawing ran (Walmart), or closed or was reported open (Target), YYYY-MM-DD, US time. */
   day: string;
+  /** A drawing with a known entry window, both as UTC instants. Until it closes it is "next", never "missed" (upcomingDrawings). */
+  window?: { opens: string; closes: string };
   source: { name: string; url: string };
   items: readonly DrawingItem[];
 }
 
 // Newest first. Products the sources named that we do not track, or cannot tell apart, are left out on purpose.
 export const DRAWINGS: readonly Drawing[] = [
+  {
+    // Known ahead (read 27 Dec). The source: "one design at random" for the Ascended Heroes Mega Tin, so all three designs are here.
+    id: "walmart-2026-12-29",
+    retailer: "Walmart",
+    day: "2026-12-29",
+    window: { opens: "2026-12-29T22:00:00Z", closes: "2026-12-29T23:00:00Z" },
+    source: { name: "TrackaLacker", url: "https://www.trackalacker.com/articles/news/walmart-draw-system-guide" },
+    items: [
+      { slug: "destined-rivals-elite-trainer-box", drawingCents: 6997 },
+      { slug: "prismatic-evolutions-elite-trainer-box", drawingCents: 6900 },
+      { slug: "black-bolt-booster-bundle", drawingCents: 3998 },
+      { slug: "30th-celebration-binder-collection-wave-2", drawingCents: 3997 },
+      { slug: "mega-evolution-tin-ascended-heroes-mega-meganium-ex", drawingCents: 2986 },
+      { slug: "mega-evolution-tin-ascended-heroes-mega-emboar-ex", drawingCents: 2986 },
+      { slug: "mega-evolution-tin-ascended-heroes-mega-feraligatr-ex", drawingCents: 2986 },
+    ],
+  },
+  {
+    // Closed 23 Dec, 11 AM ET. The source printed no price.
+    id: "target-2026-12-23",
+    retailer: "Target",
+    day: "2026-12-23",
+    source: { name: "TrackaLacker", url: "https://www.trackalacker.com/articles/news/target-drawing-system" },
+    items: [{ slug: "mega-forces-tin-mega-zeraora-ex" }, { slug: "mega-forces-tin-mega-dragonite-ex" }, { slug: "mega-forces-tin-mega-darkrai-ex" }],
+  },
+  {
+    // Reported open 21 and 22 Dec with the same three products: one entry.
+    id: "target-2026-12-22",
+    retailer: "Target",
+    day: "2026-12-22",
+    source: { name: "Cardwire", url: "https://cardwire.com/article/pokemon-restock-tracker" },
+    items: [
+      { slug: "30th-celebration-ultra-premium-collection-night", drawingCents: 25000 },
+      { slug: "30th-celebration-mew-figure-collection", drawingCents: 4000 },
+      { slug: "hop-s-zacian-ex-box", drawingCents: 2500 },
+    ],
+  },
+  {
+    // The Mystery Power Box and the two-tin bundle left out: we do not track either.
+    id: "walmart-2026-12-21",
+    retailer: "Walmart",
+    day: "2026-12-21",
+    source: { name: "TrackaLacker", url: "https://www.trackalacker.com/articles/news/walmart-draw-system-guide" },
+    items: [
+      { slug: "destined-rivals-elite-trainer-box", drawingCents: 6997 },
+      { slug: "unova-heavy-hitters-premium-collection", drawingCents: 7997 },
+      { slug: "30th-celebration-binder-collection-wave-2", drawingCents: 3997 },
+    ],
+  },
+  {
+    // The Black Kyurem ex & Melmetal ex box is not in our catalogue by that name, and the source does not say which Ultra-Premium
+    // Collection (Day or Night) it was: both left out.
+    id: "target-2026-12-17",
+    retailer: "Target",
+    day: "2026-12-17",
+    source: { name: "Cardwire", url: "https://cardwire.com/article/pokemon-restock-tracker" },
+    items: [{ slug: "mega-forces-tin-mega-darkrai-ex", drawingCents: 2500 }],
+  },
+  {
+    // Sixteen products; these are the ones the source names and we track. The Ultra-Premium Collection was Day or Night at random. The
+    // mini tin display and the two-bundle pack left out: we track neither.
+    id: "walmart-2026-12-16",
+    retailer: "Walmart",
+    day: "2026-12-16",
+    source: { name: "TrackaLacker", url: "https://www.trackalacker.com/articles/news/walmart-draw-system-guide" },
+    items: [
+      { slug: "30th-celebration-ultra-premium-collection-day", drawingCents: 22497 },
+      { slug: "30th-celebration-ultra-premium-collection-night", drawingCents: 22497 },
+      { slug: "ascended-heroes-elite-trainer-box", drawingCents: 8499 },
+      { slug: "30th-celebration-elite-trainer-box", drawingCents: 7999 },
+      { slug: "30th-celebration-ditto-premium-collection", drawingCents: 4997 },
+      { slug: "white-flare-booster-bundle", drawingCents: 3998 },
+    ],
+  },
+  {
+    // Eleven drawings; the source names these three.
+    id: "target-2026-12-16",
+    retailer: "Target",
+    day: "2026-12-16",
+    source: { name: "Cardwire", url: "https://cardwire.com/article/pokemon-restock-tracker" },
+    items: [
+      { slug: "30th-celebration-ultra-premium-collection-day", drawingCents: 25000 },
+      { slug: "unova-heavy-hitters-premium-collection", drawingCents: 8000 },
+      { slug: "30th-celebration-ditto-premium-collection", drawingCents: 5000 },
+    ],
+  },
   {
     // Target's 10 Dec round (closed 11 Dec, 11 AM ET). One Piece Illustration Box Vol. 10 left out: not a Pokémon product.
     id: "target-2026-12-11",
@@ -75,7 +165,7 @@ export const DRAWINGS: readonly Drawing[] = [
 ];
 
 /** How many of the newest drawings the page lists. Older ones drop off by themselves as new ones are added. */
-export const DRAWINGS_SHOWN = 4;
+export const DRAWINGS_SHOWN = 7;
 
 export interface DrawingPick {
   slug: string;
@@ -87,9 +177,16 @@ export interface DrawingPick {
   drawingCents: number | null;
 }
 
-/** The newest `n` drawings, newest first. Pure. */
-export function latestDrawings(list: readonly Drawing[] = DRAWINGS, n = DRAWINGS_SHOWN): Drawing[] {
-  return [...list].sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : 0)).slice(0, n);
+const closed = (d: Drawing, now: number) => !d.window || now >= Date.parse(d.window.closes);
+
+/** Drawings whose entries have not closed yet, soonest first. Pure. */
+export function upcomingDrawings(now: number, list: readonly Drawing[] = DRAWINGS): Drawing[] {
+  return list.filter((d) => !closed(d, now)).sort((a, b) => a.window!.opens.localeCompare(b.window!.opens));
+}
+
+/** The newest `n` drawings whose entries have closed, newest first. Pure. */
+export function latestDrawings(list: readonly Drawing[] = DRAWINGS, n = DRAWINGS_SHOWN, now: number = Date.now()): Drawing[] {
+  return list.filter((d) => closed(d, now)).sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : 0)).slice(0, n);
 }
 
 /** Each product of the given drawings once, in the order of its newest drawing. Pure. */
@@ -118,4 +215,15 @@ export function vsDrawing(nowCents: number, drawingCents: number): number {
 export function drawingDay(day: string): string {
   const d = new Date(`${day}T12:00:00Z`);
   return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+}
+
+/** "Tue, Dec 29, 5–6 PM ET (2–3 PM PT)": an entry window of whole hours in US time. Pure. */
+export function drawingWindow(w: { opens: string; closes: string }): string {
+  const at = (iso: string, timeZone: string) => new Date(iso).toLocaleString("en-US", { hour: "numeric", timeZone }).replace(/\s/g, " ");
+  const span = (timeZone: string) => {
+    const [from, to] = [at(w.opens, timeZone), at(w.closes, timeZone)];
+    return from.slice(-2) === to.slice(-2) ? `${from.slice(0, -3)}–${to}` : `${from}–${to}`;
+  };
+  const day = new Date(w.opens).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "America/New_York" });
+  return `${day}, ${span("America/New_York")} ET (${span("America/Los_Angeles")} PT)`;
 }

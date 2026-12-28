@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { DRAWINGS, drawingDay, drawingPicks, latestDrawings, vsDrawing, type Drawing } from "../src/lib/drawings";
+import { DRAWINGS, drawingDay, drawingPicks, drawingWindow, latestDrawings, upcomingDrawings, vsDrawing, type Drawing } from "../src/lib/drawings";
 import { PLACEMENTS } from "../src/lib/affiliate";
 import { XP_TESTS } from "../src/lib/xp";
 import { popularLinks } from "../src/components/home/PopularPages";
@@ -62,4 +62,19 @@ test("the page: US only, its own placement, w1 drawn both ways, sequential windo
   assert.ok(Date.parse(w1!.end) - Date.parse(w1!.start) <= 14 * 864e5);
   assert.match(read("../src/lib/sitemap.ts"), /"\/us\/missed-the-drawing"/);
   assert.ok(popularLinks("2026-12-14").some((l) => l.href === "/us/missed-the-drawing"));
+});
+
+test("a drawing known ahead is next until its entries close, and only then missed", () => {
+  for (const d of DRAWINGS) {
+    if (!d.window) continue;
+    assert.ok(Date.parse(d.window.opens) < Date.parse(d.window.closes), d.id);
+    assert.equal(new Date(d.window.opens).toLocaleDateString("en-CA", { timeZone: "America/New_York" }), d.day, d.id);
+  }
+  const before = Date.parse("2026-12-29T22:30:00Z");
+  const after = Date.parse("2026-12-29T23:00:00Z");
+  assert.equal(upcomingDrawings(before)[0]?.id, "walmart-2026-12-29");
+  assert.ok(!latestDrawings(DRAWINGS, 99, before).some((d) => d.id === "walmart-2026-12-29"));
+  assert.ok(!upcomingDrawings(after).some((d) => d.id === "walmart-2026-12-29"));
+  assert.ok(latestDrawings(DRAWINGS, 99, after).some((d) => d.id === "walmart-2026-12-29"));
+  assert.equal(drawingWindow({ opens: "2026-12-29T22:00:00Z", closes: "2026-12-29T23:00:00Z" }), "Tue, Dec 29, 5–6 PM ET (2–3 PM PT)");
 });

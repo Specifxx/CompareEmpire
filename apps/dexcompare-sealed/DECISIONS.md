@@ -4715,3 +4715,15 @@ The owner, 27 Dec: "boxing day is now over so the sites should now go back to de
   right after the prices and their chart (product; the chart keeps it apart from the gw1 test's "Goes with this" row) or the products (set). Never above prices or content, never beside a buy button, never floating.
 - **Kept off:** the top banner, the side rails and the eBay strips. Tags are unchanged (`phone-tcg`), so clicks compare by date: before 27 Dec
   against after. No A/B test.
+
+## 2026-12-28 · Missed the drawing: the drawings since 11 Dec, and the next one before it opens
+
+The owner picked this from the daily ideas ("All"). The page stopped at Target's 11 Dec round, so visitors who lost a later one found
+old products.
+
+- Added Target's rounds of 16, 17, 22 and 23 Dec and Walmart's of 16 and 21 Dec, from the two trackers that named their products
+  (TrackaLacker, Cardwire). A product we do not track, or cannot tell apart, is left out as before.
+- **A drawing known ahead has a `window`.** Until entries close it is named under "When is the next drawing?" with the drawing price beside
+  today's cheapest store; after that it joins the missed list by itself. First use: Walmart, 29 Dec, 5-6 PM ET.
+- `DRAWINGS_SHOWN` 4 -> 7: the chains ran six rounds in eight days, so four covered under a week. About 20 product reads a render.
+- Address, title, description and headings are unchanged.
