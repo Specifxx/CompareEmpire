@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-29T17:24:54.923Z",
+ "generatedAt": "2026-12-29T22:10:38.174Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -246,7 +246,7 @@
    "currency": "USD",
    "store": "The Collection Realm",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/712110_in_1000x1000.jpg",
-   "refCents": 1614,
+   "refCents": 1619,
    "refLabel": "median store price",
    "savingPct": 44
   },
@@ -478,20 +478,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
-   "title": "Brilliant Stars Booster Pack",
-   "url": "https://dexcompare.io/eu/p/brilliant-stars-booster-pack",
-   "cents": 890,
-   "currency": "EUR",
-   "store": "Spielewelt Amberg",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/256124_in_1000x1000.jpg",
-   "refCents": 1595,
-   "refLabel": "median store price",
-   "savingPct": 44
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
    "title": "League Battle Deck - Mega Lucario ex",
    "url": "https://dexcompare.io/eu/p/league-battle-deck-mega-lucario-ex",
    "cents": 1995,
@@ -501,6 +487,20 @@
    "refCents": 3500,
    "refLabel": "median store price",
    "savingPct": 43
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "Brilliant Stars Booster Pack",
+   "url": "https://dexcompare.io/eu/p/brilliant-stars-booster-pack",
+   "cents": 890,
+   "currency": "EUR",
+   "store": "Spielewelt Amberg",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/256124_in_1000x1000.jpg",
+   "refCents": 1547,
+   "refLabel": "median store price",
+   "savingPct": 42
   },
   {
    "kind": "deal",
@@ -536,13 +536,13 @@
    "region": "SG",
    "title": "First Partner Illustration Collection (Series 2)",
    "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
-   "cents": 3150,
+   "cents": 3100,
    "currency": "SGD",
    "store": "TEFUDA",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
    "refCents": 6145,
    "refLabel": "median store price",
-   "savingPct": 49
+   "savingPct": 50
   },
   {
    "kind": "deal",
