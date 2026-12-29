@@ -1,6 +1,6 @@
 "use client";
 
-// /collection: the visitor's collection (src/lib/vault.ts), valued from this site's static /prices.json. One total per
+// /collection: the visitor's collection (src/lib/vault.ts), valued from this site's static /collection-prices.json. One total per
 // market (prices are never converted), the change since the items were added, the change since the last look, and a
 // share line with the real totals.
 import { useEffect, useMemo, useState } from "react";
@@ -88,7 +88,7 @@ export function VaultView() {
   useEffect(() => {
     const sync = () => setItems(readVault());
     sync();
-    fetch("/prices.json", { credentials: "omit" })
+    fetch("/collection-prices.json", { credentials: "omit" })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((j: PriceFile) => setFile(j))
       .catch(() => setFailed(true));

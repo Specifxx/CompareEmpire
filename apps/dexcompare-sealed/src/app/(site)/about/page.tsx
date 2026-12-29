@@ -19,7 +19,7 @@ const PRICE_DATASET = {
   "@type": "Dataset",
   "@id": `${SITE_URL}/prices.json#dataset`,
   name: "DexCompare sealed Pokémon TCG price file",
-  description: `The cheapest in-stock store price for each English-language Pokémon TCG sealed product DexCompare compares, per region (${REGION_LIST.map((r) => r.region.toUpperCase()).join(", ")}), in that region's own currency, with a link to each product's comparison page. Store prices only: never eBay and never converted between currencies. Rebuilt with each release.`,
+  description: `The cheapest in-stock store price for each English-language Pokémon TCG sealed product DexCompare compares, per region (${REGION_LIST.map((r) => r.region.toUpperCase()).join(", ")}), in that region's own currency, with a link to each product's comparison page. Independent store prices only: never TCGplayer, eBay or Amazon, and never converted between currencies. Rebuilt with each release.`,
   url: `${SITE_URL}/prices.json`,
   creator: { "@id": ORG_ID },
   publisher: { "@id": ORG_ID },
