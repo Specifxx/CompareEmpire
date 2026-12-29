@@ -1,4 +1,5 @@
 import { HomeMoving } from "@/components/home/HomeMoving";
+import { CompareTag } from "@/components/home/CompareTag";
 import type { Metadata } from "next";
 import { RailTilesProvider } from "@/components/RailTiles";
 import { GiveawaySign } from "@/components/giveaway/GiveawaySign";
@@ -157,8 +158,9 @@ export default async function Landing() {
         <div className="max-md:hidden">
           <ChristmasGifts />
         </div>
-        <h1 className="hero-h1 rise-solid">
-          Pokémon sealed, in stock, <span className="text-brand">cheapest first.</span>
+        <CompareTag>Price comparison site · {STORES.length} stores</CompareTag>
+        <h1 className="hero-h1 hero-h1-long rise-solid">
+          Compare Pokémon sealed prices, <span className="text-brand">cheapest first.</span>
         </h1>
         {/* Today's price first (lib/home-line.ts, 2026-12-22): the page an assistant opens most said how many stores, never a price. */}
         <HomeLine initial={line}>
