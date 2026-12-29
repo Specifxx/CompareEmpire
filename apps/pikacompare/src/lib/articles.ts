@@ -2,6 +2,7 @@
 // from today's data (never copied from DexCompare's guides). Every guide shows real product photos (network rule, 2026-12-18):
 // `photoKinds` picks today's most wanted in-stock product of each kind, TCGplayer's own photo, hotlinked.
 import type { Kind } from "./data";
+import type { StoryStop } from "./story";
 
 export type Block =
   | { p: string }
@@ -9,7 +10,13 @@ export type Block =
   | { list: string[] }
   | { live: "cheapest-by-kind" }
   | { live: "picks"; guide: string; n: number }
-  | { live: "deals"; n: number };
+  | { live: "deals"; n: number }
+  | { live: "pack-by-set" }
+  | { live: "pack-by-box" }
+  | { shelf: string[] } // product names, drawn with TCGplayer's own photos
+  | { figures: { show: string; label: string }[] }
+  | { timeline: StoryStop[] }
+  | { see: string; before: string }; // a line that ends in a link to another guide
 
 export interface Article {
   slug: string;
@@ -20,6 +27,58 @@ export interface Article {
 }
 
 export const ARTICLES: Article[] = [
+  {
+    slug: "how-much-is-a-pack-of-pokemon-cards",
+    title: "How much is a pack of Pokémon cards? What parents pay in 2027",
+    summary: "About $5 for 2026's regular sets, and $8 to $13 for the ones everybody wants. See today's cheapest pack of every recent set, and which box is cheaper per pack.",
+    photoKinds: ["pack", "bundle", "etb"],
+    blocks: [
+      { shelf: ["Delta Reign Booster Pack", "Pitch Black Booster Pack", "30th Celebration Booster Pack", "Prismatic Evolutions Booster Pack", "Ascended Heroes Booster Pack"] },
+      { p: "Two packs can hang side by side, look almost the same, and cost $5 and $13. Nobody has made a mistake. The price depends on which set the pack comes from, and that's the one thing the front of the shelf rarely explains." },
+      { figures: [
+        { show: "$4.95", label: "cheapest loose pack in the US from a regular 2026 set, 29 December" },
+        { show: "$13", label: "cheapest loose pack of Prismatic Evolutions, the same day" },
+        { show: "$4.17", label: "a pack of the newest set when you buy the box of six" },
+      ] },
+      { h: "What does one pack cost today?" },
+      { p: "This is the cheapest single pack of each recent set at a store in your country, as long as at least three stores have it. It's the number to keep in your head at the shop." },
+      { live: "pack-by-set" },
+      { h: "Why do some packs cost twice as much?" },
+      { p: "A regular set arrives every few months, comes in every kind of box, and sits on the shelf at dozens of stores. The four regular sets of 2026 up to November all had a pack for about $5 in the US on 29 December. Special sets such as Prismatic Evolutions, Ascended Heroes and 30th Celebration are never sold as a big booster box, and the cards in them are the ones collectors chase. More people want them, so stores ask more." },
+      { p: "Age matters too. Destined Rivals was a regular set in May 2025, and Phantasmal Flames came out that November. On the same day their cheapest US packs were $8 and $10.50. A set doesn't always get cheaper by waiting." },
+      { p: "For a child who just wants to open something, the $5 pack is as much fun as the $13 one. Spend more only if they've asked for that set by name." },
+      { h: "Is a box cheaper than single packs?" },
+      { p: "Often, but not always. Here's the newest set with enough stores to compare, with each box divided by the number of packs inside it: 6 in a booster bundle, 9 in an Elite Trainer Box, 4 in a Build & Battle Box and 36 in a booster box." },
+      { live: "pack-by-box" },
+      { p: "An Elite Trainer Box and a Build & Battle Box usually look dear on this list. That's because you're also paying for the other things in the box: sleeves, dice and a storage box in one, a ready-to-play deck in the other. If the packs are all your child cares about, look at the bundle first." },
+      { p: "Postage can undo all of this. One $5 pack with $5 delivery is a $10 pack, so buy a few things together or pick them up in store." },
+      { h: "How many packs should I buy?" },
+      { list: [
+        "A small treat: one or two packs of a regular set. About the price of a magazine.",
+        "A birthday from a friend: a booster bundle or a tin. Six packs is a good ten minutes of opening.",
+        "The main present: an Elite Trainer Box, so there's something to keep afterwards.",
+        "A party: one regular pack per child, plus a few spare. Count heads before you look at a booster box.",
+      ] },
+      { h: "When does the next set come out?" },
+      { p: "If your child is counting down to something in early 2027, it's probably one of these. The dates and US list prices come from ICv2's release calendar and the distributor PHD Games." },
+      { timeline: [
+        { when: "15 January 2027", title: "Valentine's Box", text: "A small seasonal box with a $14.99 list price." },
+        { when: "29 January 2027", title: "Pokémon Day 2027 Collection", text: "Also $14.99. It's made for Pokémon Day on 27 February and reaches shops four weeks before." },
+        { when: "6 February 2027", title: "Flowing Fists, the next set", text: "New packs, bundles and Elite Trainer Boxes. This is the one they'll be opening at school.", soon: true },
+        { when: "20 February 2027", title: "Flowing Fists Build & Battle Box", text: "Four packs and a 40-card deck, with a $21.99 list price.", soon: true },
+        { when: "6 March 2027", title: "New tins", text: "Stacking Tins at $14.99 with three packs, and Wonderful Waters Mini Tins with two.", soon: true },
+      ] },
+      { h: "What should make me walk away?" },
+      { list: [
+        "A regular pack at special-set money. If the list above says $5 and the shelf says $10, order it instead.",
+        "Loose packs at a market stall or from a private seller, with no way to return them.",
+        "A new, sealed pack far below every store on this page.",
+      ] },
+      { see: "avoid-fake-pokemon-cards", before: "Not sure a pack is real? Read" },
+      { h: "What we'd do" },
+      { p: "Ask which set they want. If they say \"any\", buy the newest regular set as a booster bundle and stop there. If they name a special set, compare the price above before you go to the shop, and don't pay for more packs than they'll open that day." },
+    ],
+  },
   {
     slug: "pokemon-cards-for-parents",
     title: "Pokémon cards for parents: what to buy, and what it all means",
@@ -37,6 +96,7 @@ export const ARTICLES: Article[] = [
         "Booster box: a big sealed box of packs from one set, for collectors or a family opening session.",
       ] },
       { live: "cheapest-by-kind" },
+      { see: "how-much-is-a-pack-of-pokemon-cards", before: "Prices differ a lot between sets, so check" },
       { h: "Which set?" },
       { p: "Each product belongs to a set (a collection of cards released together). If you are unsure, pick the newest set in stock: it is the one kids are opening at school. Every product on PikaCompare is English and already released, so it can be under the tree on time." },
       { h: "Where to buy" },
@@ -234,6 +294,7 @@ export const ARTICLES: Article[] = [
       ] },
       { h: "Budget" },
       { p: "Work out the number of children and packs first, then compare the boxes above against loose packs in the price tables. Bigger boxes usually cost less per pack, but only buy one if you will open it all." },
+      { see: "how-much-is-a-pack-of-pokemon-cards", before: "For the price of one pack of every recent set, see" },
     ],
   },
 ];
