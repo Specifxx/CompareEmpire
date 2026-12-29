@@ -4967,3 +4967,11 @@ slid sideways, tilted and blurred, one every 480 ms, and a fast scroll played ev
 - A tap, an arrow key or a sideways swipe goes straight to a board. Nothing is pinned under reduced motion or where the stage does not fit the
   window (short phones): plain tabs then. Without scripts every board shows. All rows stay real links in the server's HTML.
 - On a phone the four products are a list, so a whole board is in sight at once. `tests/home-moving.test.ts`.
+
+## 2026-12-29 · Amazon's API is shared out by buy clicks (owner)
+
+Bill: "We should give the API based on the ratio of buy clicks a site gets." Every site shares one Amazon allowance per country, and
+since about 8 December Amazon sizes it by what the API's links sell. The 28 days to 28 December set each site's share of about 3,300
+US calls and 1,000 calls in each other country (searches in one import plus price calls in one build). Here: US 1,420 searches and 100 price calls, 410 and 50 elsewhere (was 1,500/100 and 300/50). DexCompare has the most buy clicks of any site, so it keeps the largest share.
+The numbers are ceilings: an environment variable can only lower them, and prices, matching and links work as before. This replaces the
+splits of 2026-11-19 and later. To change it, take fresh buy-click totals for all sites and change every site together.
