@@ -1,4 +1,5 @@
 import { MerchGrid } from "@/components/merch/MerchGrid";
+import { CompareTag } from "@/components/home/CompareTag";
 import { MERCH_ITEMS } from "@/content/merch";
 import { orderMerch } from "@/lib/merch";
 import { merchClicks } from "@/lib/merch-data";
@@ -284,7 +285,7 @@ export default async function RegionHome({ params }: { params: { region: string 
         art={hotSingleTiles([]).slice(0, RAIN).map((t) => thumb(t.imageUrl, 400))}
         sign={<GiveawaySign />}
         ad={<HeroAd region={r.region} tiles={tcgTiles} />}
-        hand={<HeroHand region={r.region} items={popular.map((p) => ({ slug: p.slug, name: p.name, img: p.imageUrl, cents: p.lowestPriceCents }))} />}
+        hand={<HeroHand region={r.region} items={popular.map((p) => ({ slug: p.slug, name: p.name, img: p.imageUrl, cents: p.lowestPriceCents, stores: p.inStockStores }))} />}
         ways={<WaysIn links={ways} label={`Popular pages in ${r.inName}`} />}
       >
         {/* Where the page sits (and its BreadcrumbList), out of the centred column's way: the hero's top left corner. */}
@@ -309,6 +310,7 @@ export default async function RegionHome({ params }: { params: { region: string 
             </HeroPill>
           )
         )}
+        <CompareTag>Price comparison site · {plural(storeCount, `${r.adjective} store`)}</CompareTag>
         <h1 className="hero-h1 hero-h1-long rise-solid">
           Compare Pokémon booster box &amp; ETB prices in <span className="text-brand">{r.inName}</span>
         </h1>

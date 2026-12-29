@@ -301,7 +301,7 @@ test("landing page: per request behind the CDN, short: a hero of words and a sea
   assert.doesNotMatch(page, /prisma|@\/lib\/db"/, "no direct database client: the loaders only");
   // The hero (components/home/Hero.tsx, one full screen with the hand of products since 2026-12-25, owner): the headline, one line, the search,
   // the region row and six ways in. No product, no photo, no card in it.
-  assert.match(page, /<h1 className="hero-h1 rise-solid">\s*Pokémon sealed, in stock, <span className="text-brand">cheapest first\.<\/span>/);
+  assert.match(page, /<h1 className="hero-h1 hero-h1-long rise-solid">\s*Compare Pokémon sealed prices, <span className="text-brand">cheapest first\.<\/span>/);
   const hero = page.slice(page.indexOf("<Hero\n"), page.indexOf("</Hero>"));
   assert.ok(hero.length > 0, "the hero");
   assert.doesNotMatch(hero, /HeroCards|SoftHeroCards|ProductCard|ProductGrid|HomeRegionGrid|\{picks\}/, "no products in the hero");
