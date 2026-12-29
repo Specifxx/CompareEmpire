@@ -1,3 +1,5 @@
+import { heroTries, HomeStory, homeStories } from "@/components/home/HomeStory";
+import { SearchTries } from "@/components/home/SearchTries";
 import { MerchGrid } from "@/components/merch/MerchGrid";
 import { CompareTag } from "@/components/home/CompareTag";
 import { MERCH_ITEMS } from "@/content/merch";
@@ -144,6 +146,7 @@ export default async function RegionHome({ params }: { params: { region: string 
   // packs among equals, and take at most three of the eight so the boxes and ETBs that earn most keep the rest.
   const extras = new Set([...bundles, ...upcs].map((p) => p.slug));
   let extraSlots = 3;
+  const [tries, stories] = await Promise.all([heroTries(r.region), homeStories([r.region])]);
   const popular = rankCards([...boxes, ...etbs, ...packs, ...bundles, ...upcs].filter((p, i, all) => all.findIndex((q) => q.slug === p.slug) === i))
     .filter((p) => !extras.has(p.slug) || extraSlots-- > 0)
     .slice(0, 8);
@@ -330,6 +333,7 @@ export default async function RegionHome({ params }: { params: { region: string 
         </p>
         <div className="hero-search rise" style={riseAt(2)}>
           <SearchBox region={r.region} size="lg" />
+          <SearchTries words={tries} />
         </div>
         {/* Phones get the title, the search and the ways in only (owner, 2026-12-21: "a search bar and 21 things I could click" before
             any product): the gift line, Penny and the region flags are md and up; the header keeps the region switcher. */}
@@ -379,6 +383,8 @@ export default async function RegionHome({ params }: { params: { region: string 
             <XpSeen id="d1" />
           </div>
         )}
+        {/* What the site does, shown while the page scrolls (owner, 2026-12-29). */}
+        <HomeStory stories={stories} only={r.region} className="mt-8 sm:mt-10" />
         {/* The one section of moving prices (owner, 2026-12-28: "have all of that inside the see what's moving before you buy"), in the place
             of the boxes shelf, the Premium block and "What changed this week". */}
         <HomeMoving region={r.region} data={{ [r.region]: { deals: deals.length >= 2 ? deals : allDeals, drops: moves?.enough ? moves.down : [], backs: back?.enough ? back.items : [] } }} className="mt-8 sm:mt-10" />
