@@ -186,9 +186,6 @@ export default async function Landing() {
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/FlagshipSisters.tsx). */}
       <FlagshipSisters className="mt-4 max-md:hidden" />
 
-      {/* What the site does, shown while the page scrolls (owner, 2026-12-29). */}
-      <HomeStory stories={stories} className="page mt-8 sm:mt-10" />
-
       {/* The one section of moving prices, in the visitor's region (owner, 2026-12-28: "have all of that inside the see what's moving before you
           buy"), in the place of the boxes grid (now below the ads) and the Premium block. */}
       <HomeMoving data={Object.fromEntries(REGION_LIST.map((x, i) => [x.region, { deals: rankCards(regionDeals[i] ?? []) }]))} className="page mb-16 mt-8 sm:mt-10" />
@@ -212,6 +209,10 @@ export default async function Landing() {
       <div className="home-shelf reveal mb-16">
         <HomeRegionGrid initial={picks} />
       </div>
+
+      {/* What the site does, shown while the page scrolls: after the ads, the prices and the guides, which stay the page's
+          main focus (owner, 2026-12-29). */}
+      <HomeStory stories={stories} className="page mb-16" />
 
       <PopularPages />
 
