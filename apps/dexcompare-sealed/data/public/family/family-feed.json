@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-29T10:38:19.768Z",
+ "generatedAt": "2026-12-29T17:24:54.923Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -526,7 +526,7 @@
    "currency": "EUR",
    "store": "Spielewelt Amberg",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/501256_in_1000x1000.jpg",
-   "refCents": 999,
+   "refCents": 997,
    "refLabel": "median store price",
    "savingPct": 40
   },
