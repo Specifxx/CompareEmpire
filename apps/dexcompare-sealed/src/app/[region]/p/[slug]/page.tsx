@@ -910,7 +910,7 @@ export default async function ProductPage({ params }: { params: { region: string
               summary={here?.lowestPriceCents == null ? "Email me when a store has it at my price" : "Email me when the price drops"}
             />
           </div>
-          {/* My collection (lib/vault.ts): valued in this region from /prices.json, kept in the browser only. Under the price and the alert
+          {/* My collection (lib/vault.ts): valued in this region from /collection-prices.json, kept in the browser only. Under the price and the alert
               since 2026-12-22: on a phone it stood between the product's name and its price. */}
           <VaultAddButton id={p.id} name={heading} href={`/${r.region}/p/${p.slug}`} image={img?.small ?? null} market={r.market} currency={r.currency} addedCents={here?.lowestPriceCents ?? 0} className="mt-3" />
         </div>
