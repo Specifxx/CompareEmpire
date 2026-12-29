@@ -4944,3 +4944,13 @@ whenever TCGplayer was the cheapest. People reuse this file on their own sites, 
 - `/collection` and the profile read a new static `/collection-prices.json` with the prices our product pages show, so a member's total
   does not change. It is for our own pages: not open to other origins and not advertised.
 - The alert feed is unchanged. `tests/price-api.test.ts` checks every price in the file against a store's own listing.
+
+## 2026-12-29 · 2027 release dates, with moving blocks (owner)
+
+Bill asked for "2026 in review, what to look for in 2027" guides with scroll animations on every site.
+
+- `/us/guides/pokemon-tcg-2027-release-dates`: every dated 2027 release read from `lib/product-releases.ts` (each with its source), today's Flowing Fists
+  preorder prices, and what waiting did to Delta Reign's price. US only, so Google is shown one copy; it is in the short list through `pathInGoogleCore`.
+- Frozen prices are the cheapest independent US shop in `data/public/store-history.json`. Three short spells when one shop asked half of every other shop's
+  price for Delta Reign's box are left out, and the file says which days.
+- The moving blocks are `src/lib/story.ts` + `src/styles/story.css`: plain HTML and CSS scroll timelines, no script, readable with motion off.

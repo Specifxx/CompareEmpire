@@ -46,6 +46,7 @@ export type GuideSlug =
   | "how-to-check-pokemon-card-value"
   | "ebay-vs-australian-stores-pokemon-fees"
   | "pokemon-tcg-market-wrap"
+  | "pokemon-tcg-2027-release-dates"
   | "pokemon-tcg-2026-in-sets"
   | "cheapest-pokemon-booster-box"
   | "pokemon-booster-box-price-australia"
@@ -463,6 +464,18 @@ export const GUIDES: readonly Guide[] = [
     topic: { types: ["booster-box", "etb", "booster-bundle"] },
     ebay: { context: "sealed", heading: "Sealed Pokémon on eBay" },
     tools: ["value-checker", "trade-calculator"],
+  },
+  {
+    slug: "pokemon-tcg-2027-release-dates",
+    title: "Pokémon TCG 2027 release dates, and when to preorder",
+    description: "Every Pokémon TCG release dated for 2027 so far, today's Flowing Fists prices, and what waiting after release did to the price of the last set.",
+    kicker: "What is coming",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    regions: ["us"],
+    topic: { types: ["booster-box", "etb", "booster-bundle"], sets: ["flowing-fists", "delta-reign"] },
+    ebay: { context: "sealed", heading: "Sealed Pokémon on eBay" },
+    tools: ["value-checker"],
   },
   {
     slug: "pokemon-tcg-2026-in-sets",

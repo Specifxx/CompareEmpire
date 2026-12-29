@@ -208,6 +208,7 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
           <NextLinks
             links={[
               { href: `/${r.region}/releases`, label: "Release calendar", icon: "calendar" },
+              ...(r.region === "us" ? [{ href: guideHref(r, "pokemon-tcg-2027-release-dates"), label: "2027 release dates", icon: "arrow-right" as const }] : []),
               { href: typeHref(r, "booster-box"), label: `Booster boxes in ${r.inName}`, icon: "tag" },
               { href: guideHref(r, "pokemon-tcg-market-wrap"), label: "This week's market wrap", icon: "arrow-right" },
               { href: toolHref(r.region, "value-checker"), label: "Value checker", icon: "search" },

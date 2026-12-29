@@ -27,6 +27,7 @@ export const GUIDE_PHOTOS: Record<string, readonly number[]> = {
   "how-to-check-pokemon-card-value": [712094, 712102, 712097],
   "ebay-vs-australian-stores-pokemon-fees": [712094, 712102, 712097],
   "pokemon-tcg-market-wrap": [712094, 712102, 712097],
+  "pokemon-tcg-2027-release-dates": [735045, 712094, 735297],
   "pokemon-tcg-2026-in-sets": [712094, 712102, 712097],
   "cheapest-pokemon-booster-box": [712094],
   "pokemon-booster-box-price-australia": [712094],
