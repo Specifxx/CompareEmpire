@@ -1,3 +1,5 @@
+import { heroTries, HomeStory, homeStories } from "@/components/home/HomeStory";
+import { SearchTries } from "@/components/home/SearchTries";
 import { HomeMoving } from "@/components/home/HomeMoving";
 import { CompareTag } from "@/components/home/CompareTag";
 import type { Metadata } from "next";
@@ -96,6 +98,7 @@ export default async function Landing() {
   // (review of 19 Nov 2026: "/" was thin beside /au/): the US summary and FAQ (with its structured data) and the seven regions side
   // by side. Each read failing on its own leaves its block out, never the page.
   const us = REGIONS[X_DEFAULT_REGION];
+  const [tries, stories] = await Promise.all([heroTries(X_DEFAULT_REGION), homeStories(REGION_LIST.map((x) => x.region))]);
   // Boxing Day (owner, 2026-12-25: "more fancy and more ads"): the same red band as the region homes, in the US.
   const push = boxingPush();
   const [line, rails, overview, reports, regionDeals] = await Promise.all([
@@ -169,6 +172,7 @@ export default async function Landing() {
         {/* The header's search with its suggestions, big, for the visitor's region (owner, 2026-12-28). Without script it is a plain GET form. */}
         <div className="hero-search rise" style={riseAt(2)}>
           <SoftHeroSearchBox />
+          <SearchTries words={tries} />
         </div>
         {/* The region row, with flags (owner, 2026-11-02): picks in place, like the header's switcher. Phones get the title, the search
             and the ways in only (owner, 2026-12-21: "a search bar and 21 things I could click" before any product): Penny and the flags
@@ -181,6 +185,9 @@ export default async function Landing() {
       <SoftBrowseAds tiles={railTiles} />
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/FlagshipSisters.tsx). */}
       <FlagshipSisters className="mt-4 max-md:hidden" />
+
+      {/* What the site does, shown while the page scrolls (owner, 2026-12-29). */}
+      <HomeStory stories={stories} className="page mt-8 sm:mt-10" />
 
       {/* The one section of moving prices, in the visitor's region (owner, 2026-12-28: "have all of that inside the see what's moving before you
           buy"), in the place of the boxes grid (now below the ads) and the Premium block. */}
