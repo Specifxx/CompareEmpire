@@ -192,6 +192,8 @@ function fixture(slug: GuideSlug): GuideData {
         bySet: { [released[0]]: headline(released[0], 800).map((p) => ({ ...p, medianOpenCents: (p.lowestPriceCents ?? 0) + 1500 })) },
         deals: [card(released[1], "Booster Box", 19900, 9), card(released[2], "Elite Trainer Box", 5499, 6)].map((p) => ({ ...p, medianOpenCents: (p.lowestPriceCents ?? 0) + 2500 })),
       };
+    case "pokemon-tcg-2027-release-dates":
+      return { ...d, sets: ["me7"], bySet: { me7: headline("me7", 760) } };
     case "pokemon-tcg-2026-in-sets": {
       const codes = ["me2pt5", "me3", "me4", "me5", "cel30", "me6"];
       return { ...d, sets: codes, bySet: Object.fromEntries(codes.map((c, i) => [c, headline(c, 760 + i * 30)])) };
@@ -549,7 +551,7 @@ const PAIRS = GUIDES.filter((g) => !ONLY || ONLY.has(g.slug)).flatMap((g) => gui
 
 test("registry: unique slugs, ISO editorial dates (updated ≥ published), descriptions ≤ 160, titles that fit a <title>", () => {
   assert.equal(new Set(GUIDES.map((g) => g.slug)).size, GUIDES.length);
-  assert.equal(GUIDES.length, 72);
+  assert.equal(GUIDES.length, 73);
   for (const g of GUIDES) {
     assert.match(g.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     for (const d of [g.published, g.updated]) {
@@ -594,14 +596,14 @@ test("the MSRP guide is US-only, the five Australian guides AU-only, a ranked gu
     assert.ok(!guidesFor(r.region).some((g) => g.slug === "pokemon-tcg-msrp"), r.region);
     assert.equal(guidesFor(r.region).length, { au: 67, uk: 65, ca: 65, eu: 62, nz: 62, sg: 61, ae: 60 }[r.region as string], r.region);
   }
-  assert.equal(guidesFor("us").length, 66);
+  assert.equal(guidesFor("us").length, 67);
   // Boxing Day where people shop it; the US reads "after-Christmas" (boxing-day-sales.tsx).
   const BOXING = ["pokemon-boxing-day-sales-2026", "pokemon-after-christmas-sales-2026"];
   assert.deepEqual(BOXING.map((s) => [...guideRegions(GUIDE_BY_SLUG.get(s)!)].sort().join()), ["au,ca,nz,uk", "us"]);
   const RANKED = GUIDES.filter((g) => g.ranked).map((g) => g.slug);
   assert.deepEqual(RANKED, ["best-pokemon-booster-boxes-to-buy", "best-pokemon-elite-trainer-boxes-to-buy"]);
   assert.deepEqual(guideRegions(GUIDE_BY_SLUG.get("pokemon-tcg-christmas-gift-guide")!), ["us", "uk", "ca"]);
-  for (const g of GUIDES.filter((x) => x.slug !== "pokemon-tcg-msrp" && !AU_ONLY.includes(x.slug) && x.slug !== "pokemon-tcg-christmas-gift-guide" && x.slug !== "pokemon-tcg-stocking-stuffers" && !BOXING.includes(x.slug) && !x.ranked)) assert.equal(guideRegions(g).length, 8, g.slug);
+  for (const g of GUIDES.filter((x) => x.slug !== "pokemon-tcg-msrp" && x.slug !== "pokemon-tcg-2027-release-dates" && !AU_ONLY.includes(x.slug) && x.slug !== "pokemon-tcg-christmas-gift-guide" && x.slug !== "pokemon-tcg-stocking-stuffers" && !BOXING.includes(x.slug) && !x.ranked)) assert.equal(guideRegions(g).length, 8, g.slug);
   assert.equal(guideFor("no-such-guide", "au"), null);
 });
 

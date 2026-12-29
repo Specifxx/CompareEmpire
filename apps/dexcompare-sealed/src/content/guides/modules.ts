@@ -25,6 +25,7 @@ import * as checkValue from "./how-to-check-pokemon-card-value";
 import * as ebayVsAuStores from "./ebay-vs-australian-stores-pokemon-fees";
 import * as marketWrap from "./pokemon-tcg-market-wrap";
 import * as jensenHuang from "./jensen-huang-nvidia-pokemon-card-prices";
+import * as datesIn2027 from "./pokemon-tcg-2027-release-dates";
 import * as yearInSets from "./pokemon-tcg-2026-in-sets";
 import * as cheapestBox from "./cheapest-pokemon-booster-box";
 import * as boxPriceAu from "./pokemon-booster-box-price-australia";
@@ -98,6 +99,7 @@ export const GUIDE_MODULES: Record<GuideSlug, GuideModule> = {
   "how-to-check-pokemon-card-value": checkValue,
   "ebay-vs-australian-stores-pokemon-fees": ebayVsAuStores,
   "pokemon-tcg-market-wrap": marketWrap,
+  "pokemon-tcg-2027-release-dates": datesIn2027,
   "pokemon-tcg-2026-in-sets": yearInSets,
   "cheapest-pokemon-booster-box": cheapestBox,
   "pokemon-booster-box-price-australia": boxPriceAu,
