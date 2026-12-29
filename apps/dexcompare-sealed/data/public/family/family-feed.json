@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-28T20:13:17.133Z",
+ "generatedAt": "2026-12-29T00:40:15.696Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -176,9 +176,9 @@
    "currency": "NZD",
    "store": "Game Corner",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/672394_in_1000x1000.jpg",
-   "refCents": 35500,
+   "refCents": 35600,
    "refLabel": "median store price",
-   "savingPct": 15
+   "savingPct": 16
   },
   {
    "kind": "deal",
@@ -190,7 +190,7 @@
    "currency": "NZD",
    "store": "Game Corner",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/692939_in_1000x1000.jpg",
-   "refCents": 36000,
+   "refCents": 35999,
    "refLabel": "median store price",
    "savingPct": 14
   },
@@ -204,7 +204,7 @@
    "currency": "USD",
    "store": "Magnolia TCG Exchange",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/181267_in_1000x1000.jpg",
-   "refCents": 2999,
+   "refCents": 3000,
    "refLabel": "median store price",
    "savingPct": 50
   },
@@ -254,15 +254,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Inferno X Japanese Booster Box (M2)",
-   "url": "https://dexcompare.io/us/p/inferno-x-m2-japanese-booster-box",
-   "cents": 9999,
+   "title": "Shiny Treasure ex Japanese Booster Pack (SV4a)",
+   "url": "https://dexcompare.io/us/p/shiny-treasure-ex-sv4a-japanese-booster-pack",
+   "cents": 1195,
    "currency": "USD",
-   "store": "Burbank Sportscards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/655968_in_1000x1000.jpg",
-   "refCents": 16499,
+   "store": "Black Wolf Collectibles",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565233_in_1000x1000.jpg",
+   "refCents": 2000,
    "refLabel": "median store price",
-   "savingPct": 39
+   "savingPct": 40
   },
   {
    "kind": "deal",
@@ -422,20 +422,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Mega Evolution Checklane Blister",
-   "url": "https://dexcompare.io/ca/p/mega-evolution-premium-checklane-blister",
-   "cents": 1100,
-   "currency": "CAD",
-   "store": "L'Atelier TCG",
-   "image": "https://cdn.shopify.com/s/files/1/0562/6072/2884/files/IMG-2656.webp?v=1752484422",
-   "refCents": 1899,
-   "refLabel": "median store price",
-   "savingPct": 42
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
    "title": "Pokémon GO Booster Pack",
    "url": "https://dexcompare.io/ca/p/pokemon-go-booster-pack",
    "cents": 1305,
@@ -445,6 +431,20 @@
    "refCents": 2200,
    "refLabel": "median store price",
    "savingPct": 41
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "Paradox Rift Sleeved Booster",
+   "url": "https://dexcompare.io/ca/p/paradox-rift-sleeved-booster",
+   "cents": 896,
+   "currency": "CAD",
+   "store": "Shopverse",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/517210_in_1000x1000.jpg",
+   "refCents": 1495,
+   "refLabel": "median store price",
+   "savingPct": 40
   },
   {
    "kind": "deal",
