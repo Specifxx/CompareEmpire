@@ -212,7 +212,7 @@ export default async function Landing() {
 
       {/* What the site does, shown while the page scrolls: after the ads, the prices and the guides, which stay the page's
           main focus (owner, 2026-12-29). */}
-      <HomeStory stories={stories} className="page mb-16" />
+      <HomeStory stories={stories} className="page mb-16 mt-10 sm:mt-24" />
 
       <PopularPages />
 
