@@ -21,7 +21,7 @@ import { useSoftRegion } from "./RegionSuggest";
 import { SuggestPanel, useSuggest, type SuggestItem } from "./SuggestPanel";
 
 let pool: Promise<TcgplayerTile[]> | null = null;
-function loadPool(): Promise<TcgplayerTile[]> {
+export function loadPool(): Promise<TcgplayerTile[]> {
   pool ??= fetch("/api/ad-tiles")
     .then((r) => (r.ok ? r.json() : null))
     .then((j: { pool?: TcgplayerTile[]; rail?: TcgplayerTile[] } | null) => (j?.pool?.length ? j.pool : j?.rail ?? []).filter((t) => t.imageUrl && t.url))
@@ -31,7 +31,7 @@ function loadPool(): Promise<TcgplayerTile[]> {
 
 /** The visitor's own eBay's sealed listings, as already imported: our CDN-held route, never eBay itself. */
 const listings = new Map<Region, Promise<AcceptedItem[]>>();
-function loadListings(region: Region): Promise<AcceptedItem[]> {
+export function loadListings(region: Region): Promise<AcceptedItem[]> {
   let p = listings.get(region);
   if (!p) {
     p = fetch(listingsUrl(region, "sealed"), { headers: { Accept: "application/json" } })
@@ -48,7 +48,7 @@ export function titleSlug(title: string): string {
     .normalize("NFD")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^(?:-|pokemon|pok-mon|tcg|trading|card|game|the|new|sealed|english|mega-evolution|scarlet-violet|sv|me)+(?=-)-*/, "")
+    .replace(/^(?:-|pokemon|pok-mon|tcg|trading|card|game|the|new|sealed|english|mega-evolution|scarlet-violet|sv\d{0,2}|me\d{0,2})+(?=-)-*/, "")
     .replace(/^-|-$/g, "");
 }
 

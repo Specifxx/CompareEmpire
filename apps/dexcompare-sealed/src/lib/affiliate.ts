@@ -152,6 +152,8 @@ export const PLACEMENTS = [
   "home-hero-tcg",
   "home-hero-tcg-single",
   "home-hero-ebay",
+  "leaderboard-tcg", // lb1 (lib/xp.ts, owner 2026-12-29): the ad bar at the top of the shopping pages, its TCGplayer arm
+  "leaderboard-ebay", // the same bar, its eBay arm
   "tcg-suggest", // sg1 (lib/suggest-panel.ts, owner 2026-12-27): the "Suggested for you" panel, US visitors
   "ebay-suggest", // the same panel outside the US: a search of the visitor's own eBay
   "ebay-bubble", // the deals bubble's eBay half (owner, 2026-12-21: 50/50 eBay and TCGplayer; lib/deals-bubble.ts bubbleStore)

@@ -185,6 +185,15 @@ export const XP_TESTS: readonly XpTest[] = [
   //    per-box figure only from the case's own title. Rows and their order never change. Exposure: a box list that could draw the line.
   //    Goals: paid, then buy, then tcg; guard buy. SEQUENTIAL (TCGEmpire experiments.ts cm1). Starts after f1 and k1 end.
   { id: "cm1", arms: ["off", "line"], start: "2027-01-02T00:00:00Z", end: "2027-01-16T00:00:00Z" },
+  // lb1 REVENUE, A/B/C (owner, 2026-12-29: "a leaderboard ad to either eBay or TCGPlayer that's nicely designed and do some testing to see
+  //    if it actually earns money on tcgprices and dexcompare"): one wide ad bar at the top of the shopping pages (products, sets, types, sealed lists), under the header and
+  //    above the title. A third of visitors each: "off" (the holdout), "ebay", "tcg". The coin picks the shop, so the test answers both
+  //    "does a leaderboard add money?" and "which shop's?". CSS from <html data-xp-lb1> holds the bar's height before the first paint.
+  //    Exposure: a shopping page, counted the same in every arm (components/Leaderboard.tsx). Goal: paid clicks per visit, the WHOLE
+  //    visit and not the bar's own clicks; guard: buy; then tcg, ebay. Each bar is read against "off" at half the usual p bounds.
+  //    SEQUENTIAL (TCGEmpire experiments.ts lb1-ebay, lb1-tcg, pooled over DexCompare and TCG Prices). Remove rule: a bar that does not
+  //    raise the visit's estimated earnings goes.
+  { id: "lb1", arms: ["off", "ebay", "tcg"], start: "2026-12-31T00:00:00Z", end: "2027-01-14T00:00:00Z" },
 ];
 
 export const XP_BACK_DAYS = 14;
