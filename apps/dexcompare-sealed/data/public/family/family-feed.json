@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-29T03:48:30.425Z",
+ "generatedAt": "2026-12-29T10:38:19.768Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -184,13 +184,13 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
-   "title": "Pitch Black Booster Box",
-   "url": "https://dexcompare.io/nz/p/pitch-black-booster-box",
-   "cents": 31000,
+   "title": "Flowing Fists Booster Box",
+   "url": "https://dexcompare.io/nz/p/flowing-fists-booster-box",
+   "cents": 29999,
    "currency": "NZD",
-   "store": "Game Corner",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692939_in_1000x1000.jpg",
-   "refCents": 35999,
+   "store": "Poke Stash",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/735045_in_1000x1000.jpg",
+   "refCents": 34900,
    "refLabel": "median store price",
    "savingPct": 14
   },
