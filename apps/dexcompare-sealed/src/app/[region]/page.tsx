@@ -383,8 +383,6 @@ export default async function RegionHome({ params }: { params: { region: string 
             <XpSeen id="d1" />
           </div>
         )}
-        {/* What the site does, shown while the page scrolls (owner, 2026-12-29). */}
-        <HomeStory stories={stories} only={r.region} className="mt-8 sm:mt-10" />
         {/* The one section of moving prices (owner, 2026-12-28: "have all of that inside the see what's moving before you buy"), in the place
             of the boxes shelf, the Premium block and "What changed this week". */}
         <HomeMoving region={r.region} data={{ [r.region]: { deals: deals.length >= 2 ? deals : allDeals, drops: moves?.enough ? moves.down : [], backs: back?.enough ? back.items : [] } }} className="mt-8 sm:mt-10" />
@@ -430,6 +428,10 @@ export default async function RegionHome({ params }: { params: { region: string 
         {/* The weekly price-drops email, one field (components/WeeklyDropsBox.tsx, 2026-11-12). */}
         {weeklyBoxLive() && <WeeklyDropsBox site={ALERT_SITE_KEY} region={r.market} siteName="DexCompare" placement="home" className="reveal mx-auto mt-16 max-w-2xl sm:mt-24" buttonClassName="btn-primary" />}
 
+
+        {/* What the site does, shown while the page scrolls: after the ads, the prices and the guides, which stay the page's
+            main focus (owner, 2026-12-29). */}
+        <HomeStory stories={stories} only={r.region} className="mt-16 sm:mt-24" />
 
         {/* The reading matter: in the HTML for a crawler and for find-in-page, one line each until opened (components/Fold.tsx). */}
         <Folds label={`More about Pokémon sealed prices in ${r.inName}`}>
