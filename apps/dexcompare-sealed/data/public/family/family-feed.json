@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-29T00:40:15.696Z",
+ "generatedAt": "2026-12-29T03:48:30.425Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -128,6 +128,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
+   "title": "League Battle Deck - Mega Lucario ex",
+   "url": "https://dexcompare.io/nz/p/league-battle-deck-mega-lucario-ex",
+   "cents": 5188,
+   "currency": "NZD",
+   "store": "The Game Tree NZ",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
+   "refCents": 6750,
+   "refLabel": "median store price",
+   "savingPct": 23
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "NZ",
    "title": "30th Celebration Elite Trainer Box",
    "url": "https://dexcompare.io/nz/p/30th-celebration-elite-trainer-box",
    "cents": 26900,
@@ -137,20 +151,6 @@
    "refCents": 34999,
    "refLabel": "median store price",
    "savingPct": 23
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "NZ",
-   "title": "League Battle Deck - Mega Lucario ex",
-   "url": "https://dexcompare.io/nz/p/league-battle-deck-mega-lucario-ex",
-   "cents": 5188,
-   "currency": "NZD",
-   "store": "The Game Tree NZ",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
-   "refCents": 6500,
-   "refLabel": "median store price",
-   "savingPct": 20
   },
   {
    "kind": "deal",
@@ -198,20 +198,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Pokeball Tin",
-   "url": "https://dexcompare.io/us/p/pokeball-tin",
-   "cents": 1500,
-   "currency": "USD",
-   "store": "Magnolia TCG Exchange",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/181267_in_1000x1000.jpg",
-   "refCents": 3000,
-   "refLabel": "median store price",
-   "savingPct": 50
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Delta Reign Checklane Blister",
    "url": "https://dexcompare.io/us/p/delta-reign-checklane-blister",
    "cents": 499,
@@ -221,6 +207,20 @@
    "refCents": 949,
    "refLabel": "median store price",
    "savingPct": 47
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Pokeball Tin",
+   "url": "https://dexcompare.io/us/p/pokeball-tin",
+   "cents": 1500,
+   "currency": "USD",
+   "store": "Magnolia TCG Exchange",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/181267_in_1000x1000.jpg",
+   "refCents": 2750,
+   "refLabel": "median store price",
+   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -240,15 +240,29 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Terastal Festival ex Japanese Booster Pack (SV8a)",
-   "url": "https://dexcompare.io/us/p/terastal-festival-ex-sv8a-japanese-booster-pack",
-   "cents": 995,
+   "title": "Delta Reign Single Pack Blister (Target Exclusive) [Xerneas]",
+   "url": "https://dexcompare.io/us/p/delta-reign-single-pack-blister-target-exclusive-xerneas",
+   "cents": 899,
    "currency": "USD",
-   "store": "Black Wolf Collectibles",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/603429_in_1000x1000.jpg",
-   "refCents": 1699,
+   "store": "The Collection Realm",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/712110_in_1000x1000.jpg",
+   "refCents": 1614,
    "refLabel": "median store price",
-   "savingPct": 41
+   "savingPct": 44
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Journey Together - 3 Pack Blister - Scrafty",
+   "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-scrafty",
+   "cents": 1500,
+   "currency": "USD",
+   "store": "Devastation Store Miami",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610948_in_1000x1000.jpg",
+   "refCents": 2700,
+   "refLabel": "median store price",
+   "savingPct": 44
   },
   {
    "kind": "deal",
@@ -263,20 +277,6 @@
    "refCents": 2000,
    "refLabel": "median store price",
    "savingPct": 40
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Black Bolt Japanese Booster Box (SV11B)",
-   "url": "https://dexcompare.io/us/p/black-bolt-sv11b-japanese-booster-box",
-   "cents": 12999,
-   "currency": "USD",
-   "store": "Burbank Sportscards",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/637384_in_1000x1000.jpg",
-   "refCents": 20497,
-   "refLabel": "median store price",
-   "savingPct": 37
   },
   {
    "kind": "deal",
@@ -394,20 +394,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Celebrations - Premium Figure Collection - Pikachu VMAX",
-   "url": "https://dexcompare.io/ca/p/celebrations-premium-figure-collection-pikachu-vmax",
-   "cents": 22995,
-   "currency": "CAD",
-   "store": "Rémi Card Trader",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/245139_in_1000x1000.jpg",
-   "refCents": 39999,
-   "refLabel": "median store price",
-   "savingPct": 43
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
    "title": "Storm Emeralda Japanese Booster Pack (M6)",
    "url": "https://dexcompare.io/ca/p/storm-emeralda-m6-japanese-booster-pack",
    "cents": 350,
@@ -443,6 +429,20 @@
    "store": "Shopverse",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/517210_in_1000x1000.jpg",
    "refCents": 1495,
+   "refLabel": "median store price",
+   "savingPct": 40
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "League Battle Deck - Mega Lucario ex",
+   "url": "https://dexcompare.io/ca/p/league-battle-deck-mega-lucario-ex",
+   "cents": 1794,
+   "currency": "CAD",
+   "store": "Let's Play! Cards and Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
+   "refCents": 2999,
    "refLabel": "median store price",
    "savingPct": 40
   },
