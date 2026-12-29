@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { HolidayStrip } from "@/components/HolidayStrip";
 import { SideAds } from "@/components/SideAds";
 import { GutterAds } from "@/components/GutterAds";
+import { Leaderboard } from "@/components/Leaderboard";
 import { RailTilesProvider } from "@/components/RailTiles";
 import { AD_HEAVY } from "@/lib/ad-heavy";
 import { HeavyPopups } from "@/components/heavy/HeavyAds";
@@ -52,6 +53,8 @@ export default async function RegionLayout({ children, params }: { children: Rea
         <RailTilesProvider tiles={rail}>
         {/* The heavy test's banner pair at the TOP of every page is gone (owner, 2026-11-23 UX review, P0 6: about 200px of header
             before the title; ads below content). The pair stays below the content, as on every site. */}
+        {/* The leaderboard test lb1 (owner, 2026-12-29; lib/leaderboard.ts): one ad bar on the shopping pages, for two visitors in three. */}
+        <Leaderboard region={r.region} />
         {children}
         {/* The two ad banners sit BELOW the content of every region page without a spot of its own (owner, 2026-11-19: "all the ads
             that can negatively impact our indexing let's remove and have more strategically placed ads"). The server HTML holds empty

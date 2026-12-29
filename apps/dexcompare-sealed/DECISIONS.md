@@ -4975,3 +4975,22 @@ since about 8 December Amazon sizes it by what the API's links sell. The 28 days
 US calls and 1,000 calls in each other country (searches in one import plus price calls in one build). Here: US 1,420 searches and 100 price calls, 410 and 50 elsewhere (was 1,500/100 and 300/50). DexCompare has the most buy clicks of any site, so it keeps the largest share.
 The numbers are ceilings: an environment variable can only lower them, and prices, matching and links work as before. This replaces the
 splits of 2026-11-19 and later. To change it, take fresh buy-click totals for all sites and change every site together.
+
+## 2026-12-29 · The leaderboard ad, tested against none (lb1, owner)
+
+"Let's have a leaderboard ad to either eBay or TCGPlayer that's nicely designed and do some testing to see if it actually earns money on
+tcgprices and dexcompare"
+
+- One wide bar under the header, above the title of the shopping pages (`lib/leaderboard.ts` holds the list). Not on the home page, which has its
+  own ads, nor on a guide, a tool, Premium or an account page. A computer shows three products and a button; a phone shows one, and the whole
+  bar is its link.
+- Test `lb1`, 31 Dec 2026 to 13 Jan 2027: a third of visitors see none, a third eBay's, a third TCGplayer's. What decides is the paid clicks and
+  estimated earnings of the WHOLE visit, not the bar's own clicks, because an ad can take a click the price table would have had. A bar that does
+  not raise the visit's earnings is removed.
+- The bar's height is held before the first paint, only for visitors who get one, so nothing moves. It scrolls away with the page: not sticky, no
+  timer, nothing to close.
+- Products come from the page's own set first, then the most popular; never the product the page is about, and boxes before cases. TCGplayer's
+  prices stay in US$. eBay's are the sealed listings the daily import already holds, with no new eBay call; with none, searches with no price.
+- `titleSlug` also drops a set code ("ME06") at the start of an eBay title, so the set's own listings are recognised.
+- This replaces "no ad above the content" (2026-12-21) for this test only: on 28 December the owner asked for ads "at the very, very top".
+- `tests/leaderboard.test.ts`.
