@@ -264,6 +264,7 @@ const REVEAL_SETS: Partial<Record<GuideSlug, [string, string]>> = {
   "pitch-black-chase-cards": ["me5", "me4"],
   "flowing-fists-mega-lucario-z": ["me7", "me6"],
   "flowing-fists-booster-box-vs-etb": ["me7", "me6"],
+  "flowing-fists-card-gallery": ["me7", "me6"],
   "30th-celebration-chase-cards": ["cel30", "me5"],
   "chaos-rising-chase-cards": ["me4", "me3"],
   "perfect-order-chase-cards": ["me3", "me2pt5"],
@@ -593,6 +594,7 @@ export async function loadGuideData(slug: GuideSlug, r: RegionInfo, now: Date = 
     case "pitch-black-chase-cards":
     case "flowing-fists-mega-lucario-z":
     case "flowing-fists-booster-box-vs-etb":
+    case "flowing-fists-card-gallery":
     case "30th-celebration-chase-cards":
     case "chaos-rising-chase-cards":
     case "perfect-order-chase-cards":

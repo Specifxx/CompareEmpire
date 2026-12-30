@@ -77,6 +77,7 @@ export type GuideSlug =
   | "flowing-fists-vs-delta-reign"
   | "pokemon-case-vs-booster-boxes"
   | "flowing-fists-booster-box-vs-etb"
+  | "flowing-fists-card-gallery"
   | "pokemon-day-2027-collection"
   | "pokemon-valentines-box-where-to-buy"
   | "30th-celebration-chase-cards"
@@ -892,6 +893,18 @@ export const GUIDES: readonly Guide[] = [
     thumb: { src: "/guide-covers/pokemon-day-2027-collection.jpg", alt: "Pokémon Day 2027 collection: US pre-order price, MSRP and packs inside, 17 December 2026" },
   },
   {
+    slug: "flowing-fists-card-gallery",
+    title: "Flowing Fists card gallery: every Pokémon card so far",
+    description: "Every Pokémon TCG Flowing Fists card seen so far, large and sharp: Mega Lucario Z ex, the secret rares and the Japanese Aura Seeker cards behind the set.",
+    kicker: "Flowing Fists",
+    published: "2026-12-30",
+    updated: "2026-12-30",
+    regions: "all",
+    topic: { types: ["booster-box", "etb", "booster-bundle"], sets: ["flowing-fists"] },
+    ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
+    tools: ["value-checker", "trade-calculator"],
+  },
+  {
     slug: "flowing-fists-mega-lucario-z",
     title: "Pokémon Flowing Fists: Mega Lucario Z ex and what we know",
     description: "Pokémon TCG Flowing Fists, the first set of 2027 (6 February): Mega Lucario Z ex, its Japanese source set Aura Seeker, and how to pre-order.",
@@ -1159,3 +1172,6 @@ export function guidePageTitle(g: Pick<Guide, "title" | "ranked">, r: Pick<Regio
 export function guideMetaTitle(title: string): string | { absolute: string } {
   return title.length + " | DexCompare".length <= 65 ? title : { absolute: title };
 }
+
+/** A coming set's card gallery (data/launch/, lib/launches.ts), linked from its pre-order page. By set code. */
+export const SET_GALLERIES: Readonly<Record<string, GuideSlug>> = { me7: "flowing-fists-card-gallery" };

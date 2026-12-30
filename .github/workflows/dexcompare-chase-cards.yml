@@ -33,6 +33,11 @@ jobs:
       - name: Read chase cards
         working-directory: apps/dexcompare-sealed
         run: npx tsx scripts/chase-import.ts
+      # Every card listed so far of the sets about to come out (lib/launches.ts): the launch card galleries. Never stops the chase cards.
+      - name: Read the launch galleries' cards
+        continue-on-error: true
+        working-directory: apps/dexcompare-sealed
+        run: npx tsx scripts/launch-cards.ts
       - name: Commit to the branch it ran on
         env:
           BRANCH: ${{ github.ref_name }}
@@ -42,11 +47,14 @@ jobs:
           f=apps/dexcompare-sealed/data/cards/chase.json
           [ -f "$f" ] || { echo "::error::The import wrote no chase file."; exit 1; }
           cp "$f" "$RUNNER_TEMP/chase.json"
+          l=apps/dexcompare-sealed/data/launch
+          rm -rf "$RUNNER_TEMP/launch" && mkdir -p "$l" && cp -r "$l" "$RUNNER_TEMP/launch"
           for attempt in 1 2 3 4 5; do
             git fetch -q origin "$BRANCH"
             git reset -q --hard "origin/$BRANCH"
             mkdir -p "$(dirname "$f")" && cp "$RUNNER_TEMP/chase.json" "$f"
-            git add "$f"
+            rm -rf "$l" && cp -r "$RUNNER_TEMP/launch" "$l"
+            git add -A "$f" "$l"
             if git diff --cached --quiet; then echo "Unchanged."; exit 0; fi
             git commit -q -m "DexCompare chase cards: $(date -u +%Y-%m-%dT%H:%MZ) (dexcompare-chase-cards.yml run ${{ github.run_id }})"
             if git push -q origin "HEAD:$BRANCH"; then echo "Pushed on attempt $attempt."; exit 0; fi

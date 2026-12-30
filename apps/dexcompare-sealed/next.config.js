@@ -55,6 +55,8 @@ const nextConfig = {
         "./data/amazon-live/*.json",
         // The set page's chase cards table (lib/chase-cards.ts, 28 KB).
         "./data/cards/chase.json",
+        // The launch card galleries (lib/launch-data.ts): one small file per upcoming set.
+        "./data/launch/*.json",
         // The card price pages (lib/card-prices-data.ts), ~8 MB.
         "./data/card-prices/**/*.json",
       ],

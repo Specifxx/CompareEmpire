@@ -429,6 +429,7 @@ function fixture(slug: GuideSlug): GuideData {
     }
     case "flowing-fists-mega-lucario-z":
     case "flowing-fists-booster-box-vs-etb":
+    case "flowing-fists-card-gallery":
     case "30th-celebration-chase-cards":
     case "chaos-rising-chase-cards":
     case "perfect-order-chase-cards":
@@ -438,6 +439,7 @@ function fixture(slug: GuideSlug): GuideData {
       const [code, prev] = ({
         "flowing-fists-mega-lucario-z": ["me7", "me6"],
         "flowing-fists-booster-box-vs-etb": ["me7", "me6"],
+        "flowing-fists-card-gallery": ["me7", "me6"],
         "30th-celebration-chase-cards": ["cel30", "me5"],
         "chaos-rising-chase-cards": ["me4", "me3"],
         "perfect-order-chase-cards": ["me3", "me2pt5"],
@@ -551,7 +553,7 @@ const PAIRS = GUIDES.filter((g) => !ONLY || ONLY.has(g.slug)).flatMap((g) => gui
 
 test("registry: unique slugs, ISO editorial dates (updated ≥ published), descriptions ≤ 160, titles that fit a <title>", () => {
   assert.equal(new Set(GUIDES.map((g) => g.slug)).size, GUIDES.length);
-  assert.equal(GUIDES.length, 73);
+  assert.equal(GUIDES.length, 74);
   for (const g of GUIDES) {
     assert.match(g.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     for (const d of [g.published, g.updated]) {
@@ -594,9 +596,9 @@ test("the MSRP guide is US-only, the five Australian guides AU-only, a ranked gu
   for (const r of REGION_LIST.filter((x) => x.region !== "us")) {
     assert.equal(guideFor("pokemon-tcg-msrp", r.region), null, r.region);
     assert.ok(!guidesFor(r.region).some((g) => g.slug === "pokemon-tcg-msrp"), r.region);
-    assert.equal(guidesFor(r.region).length, { au: 67, uk: 65, ca: 65, eu: 62, nz: 62, sg: 61, ae: 60 }[r.region as string], r.region);
+    assert.equal(guidesFor(r.region).length, { au: 68, uk: 66, ca: 66, eu: 63, nz: 63, sg: 62, ae: 61 }[r.region as string], r.region);
   }
-  assert.equal(guidesFor("us").length, 67);
+  assert.equal(guidesFor("us").length, 68);
   // Boxing Day where people shop it; the US reads "after-Christmas" (boxing-day-sales.tsx).
   const BOXING = ["pokemon-boxing-day-sales-2026", "pokemon-after-christmas-sales-2026"];
   assert.deepEqual(BOXING.map((s) => [...guideRegions(GUIDE_BY_SLUG.get(s)!)].sort().join()), ["au,ca,nz,uk", "us"]);
@@ -730,6 +732,7 @@ test("how many packs: every count in the table is packsFor()'s", () => {
 const ANSWER_IN_WORDS: ReadonlySet<GuideSlug> = new Set<GuideSlug>([
   "ebay-vs-australian-stores-pokemon-fees",
   "every-mega-evolution-pokemon-ex",
+  "flowing-fists-card-gallery",
   "how-many-packs-in-pokemon-products",
   "how-to-avoid-resealed-pokemon-products",
   "how-to-check-pokemon-card-value",

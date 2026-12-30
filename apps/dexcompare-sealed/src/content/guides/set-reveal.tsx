@@ -140,11 +140,11 @@ export const REVEALS: Record<string, Reveal> = {
     extra:
       "Flowing Fists is the first English set of 2027. Its headline card is Mega Lucario Z ex, a new form of Mega Lucario that first appeared in the Mega Dimension download for Pokémon Legends: Z-A.",
     chase:
-      "The publisher has named the set and its date, but not its card list yet. Its Japanese source set, Aura Seeker (out in Japan on 27 November 2026), has revealed Mega Lucario Z ex and Sigilyph ex, and reports from it name Mega Absol Z ex and Mega Garchomp Z ex too. Cards from a Japanese set usually reach the English set, but not always all of them, so treat those as likely, not confirmed.",
+      "The Pokémon Company has announced over 110 cards: five Mega Evolution Pokémon ex, four other Pokémon ex, 11 illustration rares, 17 ultra rares and six special illustration rares. Mega Lucario Z ex, Mega Garchomp Z ex, Mega Absol Z ex and Mega Glimmora ex are confirmed. The rest should come mostly from Aura Seeker, out in Japan since 27 November 2026, but a Japanese set does not always cross over card for card.",
     features: [
       {
         name: "Mega Lucario Z ex",
-        text: "A Metal-type Mega ex with 210 HP. Its Ability, Aura Seeker, searches your deck for a Supporter card, and its 120-damage attack does double damage to an ex Pokémon that is weak to it (as Wargamer reported the Japanese card).",
+        text: "A Metal-type Stage 1 Mega ex with 330 HP. Once a turn from the Active Spot its Ability, Aura Seeker, searches your deck for a Supporter card, and its 120-damage attack does 120 more to a Pokémon ex (from the Japanese card, as TCGplayer lists it).",
       },
       {
         name: "Sigilyph ex",
@@ -153,6 +153,7 @@ export const REVEALS: Record<string, Reveal> = {
     ],
     japanese: "Aura Seeker, the Japanese set out on 27 November 2026, a smaller set of about 78 cards plus secret rares (Screen Rant, reporting PokéBeach's translation)",
     sources: [
+      { label: "PokéGuardian: Flowing Fists revealed, with The Pokémon Company's card counts (19 November 2026)", url: "https://www.pokeguardian.com/3456480_pokemon-tcg-mega-evolution-flowing-fists-revealed" },
       { label: "Wargamer: the Pokémon TCG's first 2027 release, Flowing Fists, is revealed (21 October 2026)", url: "https://www.wargamer.com/pokemon-trading-card-game/flowing-fists" },
       { label: "Screen Rant: Pokémon TCG confirms new set releasing November 27 (Aura Seeker)", url: "https://screenrant.com/pokemon-tcg-new-set-november-27-aura-seeker/" },
     ],
@@ -808,6 +809,7 @@ export function revealOutline(guide: Guide, angle: RevealAngle, rv: Reveal, r: R
           // Flowing Fists has its own box-vs-ETB guide (2026-12-17): its other reveal guide links it.
           ...(/^(flowing-fists|delta-reign)-/.test(guide.slug) ? [{ href: guideHref(r, "flowing-fists-vs-delta-reign"), label: "Flowing Fists vs Delta Reign" }] : []),
           ...(guide.slug === "flowing-fists-mega-lucario-z" ? [{ href: guideHref(r, "flowing-fists-booster-box-vs-etb"), label: "Flowing Fists box vs ETB" }] : []),
+          ...(rv.code === "me7" ? [{ href: guideHref(r, "flowing-fists-card-gallery"), label: "Flowing Fists card gallery: every card so far" }] : []),
           ...(guide.slug === "flowing-fists-booster-box-vs-etb" ? [{ href: guideHref(r, "flowing-fists-mega-lucario-z"), label: "Flowing Fists: what we know" }] : []),
         ],
       }),
