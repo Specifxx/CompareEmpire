@@ -5051,3 +5051,8 @@ well ... and same with the other card games."
   Japanese card gives way to the English one of the same name and rarity once TCGplayer lists it. Nothing here is a stolen file: both are on sale or shown.
 - One page in Google, the US copy (`guideHome`). No page per card (2026-11-30 stands): a card's link is TCGplayer, tagged `launch-gallery-tcgplayer`.
 - Next set: a line in `LAUNCHES`, a guide with `gallery`, and its code in `SET_GALLERIES` for the pre-order page's button. `tests/launch-cards.test.ts`.
+## 2026-12-30: Premium in the phone menu opens the page
+
+The live check after the Premium release found that on sites whose phone header has no Premium link, pressing "Premium" in the phone menu
+still only opened a list. The owner asked for the page ("if I click on it, it should take me to the page"), so the word is now a link to
+`/premium` and only the arrow beside it opens the list (`PremiumMenuList`, `tests/premium-menu-phone.test.ts`).
