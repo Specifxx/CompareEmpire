@@ -204,7 +204,7 @@ test("product intro: what it is, the set, packs and per pack, stores and the med
   assert.match(t, /Pokémon Pitch Black Elite Trainer Box is an Elite Trainer Box from Pitch Black, part of the Mega Evolution series/);
   assert.match(t, /released on 17 Jul 2026/);
   assert.match(t, /It holds 9 booster packs\./);
-  assert.match(t, /A\$89\.99 at Good Games, or A\$10\.00 a pack/);
+  assert.match(t, /A\$89\.99, or A\$10\.00 a pack/);
   assert.match(t, /12 Australian stores of the 20 stores we track/);
   assert.match(t, /The median of those stores is A\$99\.99/);
   assert.match(t, /4 other regions/);

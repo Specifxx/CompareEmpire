@@ -188,7 +188,7 @@ export default async function RegionHome({ params }: { params: { region: string 
               <Shelf
                 r={r}
                 heading={`Most popular in ${r.inName} right now`}
-                note="What shoppers here open and buy most, each at its cheapest in-stock store."
+                note="What shoppers here open and buy most, each at its lowest in-stock price."
                 products={popular}
                 href={`/${r.region}/sealed`}
                 all="All sealed products"

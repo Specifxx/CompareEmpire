@@ -90,7 +90,7 @@ test("what can be bought first, in the set's order, split where the sign-up boxe
 test("a row: the cheapest STORE and its price, how many stores, closed; a marketplace is never that store", () => {
   const html = draw([group("Flowing Fists Booster Box", "Booster Box", [tcg(15900), offer("cherry", 17000), offer("pokebox", 16200), offer("gone", 9000, false)])]);
   assert.doesNotMatch(html, /<details[^>]* open/, "closed: every store's price is one tap away");
-  assert.match(summary(html), /^Booster Box Pokebox \$4\.50 a pack.* \$162 2 stores$/);
+  assert.match(summary(html), /^Booster Box Pre-order open \$4\.50 a pack.* \$162 2 stores$/);
   assert.match(html, /alt="Flowing Fists Booster Box"/, "the photo says the whole name");
   // Opened: the paid rows, then every store by price, in the page's HTML from the server.
   const at = (s: string) => {
