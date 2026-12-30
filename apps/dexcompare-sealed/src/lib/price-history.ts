@@ -165,6 +165,10 @@ export function priceHistoryStats(values: readonly DayValue[]): PriceHistoryStat
   };
 }
 
+/** The stats a page shows everyone: the last 7 days. The 30-day and all-time figures are Premium's (owner, 2026-12-30; lib/history-access.ts). */
+export const freeStats = (s: PriceHistoryStats | null): PriceHistoryStats | null =>
+  s && { ...s, change30Pct: null, high30: null, low30: null, avg30: null, highAll: null, lowAll: null, avgAll: null };
+
 /** Days of snapshots the product has (its first point to the last day folded in). */
 export function daysOfHistory(h: PriceHistory, market: string, slug: string): number {
   const pts = h.series[market]?.[slug];

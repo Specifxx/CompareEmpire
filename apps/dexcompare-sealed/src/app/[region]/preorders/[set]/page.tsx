@@ -13,6 +13,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RevealedCards } from "@/components/RevealedCards";
 import { LaunchAlert } from "@/components/LaunchAlert";
 import { PriceHistoryTwoLine } from "@/components/PriceHistoryTwoLine";
+import { FREE_WINDOW } from "@/lib/history-access";
+import { storeDaysRecorded } from "@/lib/store-history";
 import { preorderMove, preorderMoveLine } from "@/lib/preorder-price";
 import { dailySeries, KEEP_DAYS, readPriceHistory } from "@/lib/price-history";
 import { readTcgHistory, TCG_SERIES } from "@/lib/tcg-market";
@@ -323,7 +325,7 @@ export default async function PreorderPage({ params }: Params) {
           </h2>
           {boxMsrp && <p className="mt-2 text-sm text-muted">US MSRP: {boxMsrp.text}. Both lines are pre-order prices.</p>}
           <div className="mt-3">
-            <PriceHistoryTwoLine values={storeDays} market={r.market} tcg={tcgDays} />
+            <PriceHistoryTwoLine values={storeDays.slice(-FREE_WINDOW)} market={r.market} tcg={tcgDays.slice(-FREE_WINDOW)} recorded={box ? storeDaysRecorded(r.market, box.slug) : 0} slug={box?.slug} />
           </div>
         </section>
       )}
