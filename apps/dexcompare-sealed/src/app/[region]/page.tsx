@@ -1,3 +1,4 @@
+import { DayBar } from "@/components/plans/DayBar";
 import { heroTries, HomeStory, homeStories } from "@/components/home/HomeStory";
 import { SearchTries } from "@/components/home/SearchTries";
 import { MerchGrid } from "@/components/merch/MerchGrid";
@@ -383,6 +384,8 @@ export default async function RegionHome({ params }: { params: { region: string 
             <XpSeen id="d1" />
           </div>
         )}
+        {/* A free day of Premium for coming back (owner, 2026-12-30; components/plans/DayBar.tsx): one slim row, as tall in every state. */}
+        <DayBar place="home" className="pl-daily-home pl-daily-gap" />
         {/* The one section of moving prices (owner, 2026-12-28: "have all of that inside the see what's moving before you buy"), in the place
             of the boxes shelf, the Premium block and "What changed this week". */}
         <HomeMoving region={r.region} data={{ [r.region]: { deals: deals.length >= 2 ? deals : allDeals, drops: moves?.enough ? moves.down : [], backs: back?.enough ? back.items : [] } }} className="mt-8 sm:mt-10" />
