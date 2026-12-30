@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import { MoreRow } from "@/components/MoreRow";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -99,6 +100,7 @@ export default async function InStockAtMsrpPage({ params }: { params: { region: 
             "Nothing is in stock at or near MSRP at a US store right now."
           )}
         </p>
+        <TitleAds />
       </header>
 
       {/* The groups below, one row that scrolls sideways on a phone: a link post leads here, and the first product belongs on its first screen. */}

@@ -10,9 +10,8 @@ import { SoftBrowseAds, SoftHeroAd } from "@/components/HomeAds";
 import { BROWSE_MAX } from "@/lib/home-ads";
 import { thumb } from "@/lib/images";
 import { SoftSideAds } from "@/components/SideAds";
-import { PHONE_TOP_ON, SoftInlineAds } from "@/components/InlineAds";
+import { SoftInlineAds } from "@/components/InlineAds";
 import { SoftGutterAds } from "@/components/GutterAds";
-import { AD_HEAVY } from "@/lib/ad-heavy";
 import { FEATURE_MIN_USD_CENTS, featureWorthy, priciestFirst } from "@/lib/feature-floor";
 import { dealsInMarket } from "@/lib/deals";
 import { rankCards } from "@/lib/home-demand";
@@ -48,7 +47,6 @@ import { hubSummary } from "@/lib/hub-summary";
 import { loadMarketReport } from "@/lib/market-report";
 import { REGIONS } from "@/lib/regions";
 import { storesInMarket } from "@/lib/stores";
-import { CORE_QUIET } from "@/lib/core-quiet";
 
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js CDN_PAGES), never at build: the page carries
 // the default region's ten most-stocked products (lib/picks.ts), read from the public data files, so a crawler's first fetch has them. It reads no cookie, header or session: one copy for all.
@@ -140,15 +138,6 @@ export default async function Landing() {
       {/* The hero (owner, 2026-11-13: "get rid of the products on the hero"; it reverses the 2026-11-08 featured cards): the words,
           the search, the region row and six ways in, centred. Same h1, same search form. Nothing else lives here: no creators badge,
           no stat chips, no product. The Christmas gift guide is its one small line, in season. */}
-      {/* Phones only: the compact TCGplayer strip at the very top, above the hero (owner, 2026-12-10: "It needs to be at the top"; under
-          the hero it sat 650px down, behind the bottom menu). */}
-      {PHONE_TOP_ON && !CORE_QUIET && (
-        <div className="page mt-3 md:hidden">
-          <RailTilesProvider tiles={gutterTiles}>
-            <SoftInlineAds tiles={railTiles} at="top" />
-          </RailTilesProvider>
-        </div>
-      )}
       {/* Boxing Day at the very top (owner, 2026-12-25: "the Boxing Day stuff, it should go at the top"); its deals and ad tiles stay under the hero. */}
       {push && <SoftRegionSlot slots={boxingSlots("band", "page mt-3")} />}
       <Hero
@@ -202,7 +191,7 @@ export default async function Landing() {
           the visitor came for, before the reading matter and the FAQ; never under the hero. Browser only, height reserved; labelled Ad. */}
       <div className="page mb-16">
         <RailTilesProvider tiles={gutterTiles}>
-          <SoftInlineAds tiles={[...railTiles.slice(BROWSE_MAX), ...railTiles.slice(0, BROWSE_MAX)]} at="bottom" home={!push} />
+          <SoftInlineAds tiles={[...railTiles.slice(BROWSE_MAX), ...railTiles.slice(0, BROWSE_MAX)]} home={!push} />
         </RailTilesProvider>
       </div>
 
@@ -236,7 +225,7 @@ export default async function Landing() {
           that shared the file were removed 2026-11-13; owner 2026-11-06: "the home page must have this as well"). */}
       <SoftSideAds tiles={railTiles} />
       {/* The gutter ads (owner, 2026-11-25): a labelled column in each empty side of a wide window, from 1440px. */}
-      <SoftGutterAds tiles={gutterTiles} sides={AD_HEAVY ? "both" : "right"} />
+      <SoftGutterAds tiles={gutterTiles} sides="both" />
     </div>
   );
 }

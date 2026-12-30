@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import { MoreRow } from "@/components/MoreRow";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -87,6 +88,7 @@ export default async function PokemonPage({ params }: { params: { region: string
         Every sealed product whose name features {hub.name}: collections, tins, premium boxes and blisters, compared across {r.adjective} stores
         {r.market === "US" ? " and TCGplayer" : ""}. <b className="text-ink">{openCount}</b> in stock{open[0]?.lowestPriceCents != null && <> from {money(open[0].lowestPriceCents, r.market)}</>}, cheapest first.
       </p>
+      <TitleAds />
       {others.length > 0 && (
         <nav aria-label="Other Pokémon" className="mt-5">
           <MoreRow>

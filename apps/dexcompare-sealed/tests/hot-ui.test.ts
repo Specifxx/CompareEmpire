@@ -185,7 +185,7 @@ test("the pages pass the highlight where the owner asked, and add no unit for it
   assert.match(product, /highlight=\{hot \? hotProductHighlight\(p\.name, ebayQ\) : undefined\}/);
   assert.equal((product.match(/<EbayStrip/g) ?? []).length, 1, "still one strip on a product page");
   assert.equal((home.match(/<EbayStrip/g) ?? []).length, 0, "no strip on the home page");
-  assert.equal((home.match(/<InlineAds/g) ?? []).length, 2, "the home page's one ad block per width (top on phones, bottom from md, 2026-12-10)");
+  assert.equal((home.match(/<InlineAds/g) ?? []).length, 1, "the home page's one ad block");
 });
 
 test("the page-level strip is off (owner, 22 Dec 2026): it draws nothing, and its boxes close up", () => {

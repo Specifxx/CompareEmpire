@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { AnswerLead } from "@/components/AnswerLine";
@@ -46,6 +47,7 @@ export default function HotCards({ params }: { params: { region: string } }) {
         <AnswerLead parts={line} />
         The dearest cards of the newest sets, newest set first. Market price: what each card has recently sold for, in US dollars.
       </p>
+      <TitleAds />
       {sets.length > 0 && (
         <nav aria-label="Sets on this page" className="mt-5 flex flex-wrap gap-2">
           {sets.map(({ set }) => (

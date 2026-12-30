@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import { WeeklyDropsBox } from "@/components/WeeklyDropsBox";
 import { weeklyBoxLive } from "@/lib/weekly-box";
 import { ALERT_SITE_KEY } from "@/lib/alert-feed";
@@ -259,6 +260,7 @@ export default async function PreorderPage({ params }: Params) {
           .
         </p>
       )}
+      <TitleAds />
 
       {box && move && (
         <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">

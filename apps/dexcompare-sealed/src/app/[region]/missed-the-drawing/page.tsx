@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -63,6 +64,7 @@ export default async function MissedTheDrawingPage({ params }: { params: { regio
           Walmart and Target now sell their hardest-to-find Pokémon product by drawing, and most people who enter don&rsquo;t win. Every product the latest drawings offered is
           below, with every US store that has it in stock today. Prices checked {checked ? <Ago iso={checked.toISOString()} initial={timeAgo(checked)} /> : "twice a day"}.
         </p>
+        <TitleAds />
       </header>
 
       {rows.length > 0 && (

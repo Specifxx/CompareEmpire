@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import type { Metadata } from "next";
 import { cache } from "react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -52,6 +53,7 @@ export default async function BudgetPage({ params }: { params: { region: string 
           Pick what you want to spend and how much price evidence you want behind it. We show up to five sealed products in stock at stores in {r.inName} at or
           under that budget. It is a place to start looking, not a checkout: each product page has the stores&apos; own prices and links.
         </p>
+        <TitleAds />
       </header>
       {items.length === 0 ? (
         <p className="mt-8 text-muted">Nothing is in stock at a store we track in {r.inName} right now.</p>

@@ -44,8 +44,8 @@ test("the block is placed once a page: the layout's copy skips the pages that pl
   assert.doesNotMatch(layout, /PreFooterStrip|PreFooterTcgplayer/);
   for (const f of ["app/[region]/page.tsx", "app/[region]/p/[slug]/page.tsx", "app/[region]/sets/[set]/page.tsx"]) {
     const t = src(f);
-    // One block a page. The region home still holds the switched-off top strip's mount (PHONE_TOP_ON).
-    assert.equal(t.match(/<InlineAds /g)?.length, f === "app/[region]/page.tsx" ? 2 : 1, `${f}: one block`);
+    // One block a page; a set page has its own set's strip under the title (TitleAds, owner 2026-12-30).
+    assert.equal(t.match(f.includes("/sets/") ? /<TitleAds /g : /<InlineAds /g)?.length, 1, `${f}: one block`);
     assert.doesNotMatch(t, /<TcgplayerStrip/, `${f}: the old strip is replaced`);
   }
   assert.ok(!existsSync(new URL("../src/components/TcgplayerStrip.tsx", import.meta.url)) && !existsSync(new URL("../src/components/PreFooterTcgplayer.tsx", import.meta.url)));
