@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CORE_SECTIONS, CORE_TYPES, pathInGoogleCore, productInGoogleCore } from "../src/lib/google-core";
+import { readFileSync } from "node:fs";
+import { CORE_PRODUCTS, CORE_SECTIONS, CORE_TYPES, pathInGoogleCore, productInGoogleCore } from "../src/lib/google-core";
 import { pageMeta } from "../src/lib/seo";
 import { PRODUCT_TYPES } from "../src/lib/sealed-title";
 import { SETS } from "../src/lib/sets";
@@ -26,6 +27,17 @@ test("a product: the US page of a current set's box, ETB, bundle or UPC that eno
   assert.equal(productInGoogleCore("us", { ...box, setCode: null }, strong, DAY), false);
   assert.equal(productInGoogleCore("us", box, { inStockStores: 0, listedStores: 1, marketplaceOpen: false }, DAY), false);
   assert.equal(productInGoogleCore("us", box, null, DAY), false);
+});
+
+test("a few products people search for by name are in without a set, and only while enough shops list them (2026-12-30)", () => {
+  const p = { slug: CORE_PRODUCTS[0], productType: "Collection", setCode: null };
+  assert.ok(CORE_PRODUCTS.length <= 6, "a handful, never a back door for the long tail");
+  assert.equal(productInGoogleCore("us", p, strong, DAY), true);
+  assert.equal(productInGoogleCore("au", p, strong, DAY), false);
+  assert.equal(productInGoogleCore("us", p, { inStockStores: 1, listedStores: 4, marketplaceOpen: true }, DAY), false);
+  assert.equal(productInGoogleCore("us", { ...p, slug: "some-other-collection" }, strong, DAY), false);
+  const slugs = new Set((JSON.parse(readFileSync("data/public/products.json", "utf8")) as { slug: string }[]).map((x) => x.slug));
+  for (const s of CORE_PRODUCTS) assert.ok(slugs.has(s), `${s} is a product of ours`);
 });
 
 test("a page outside the core is hidden from Google ALONE: Bing, ChatGPT and Brave still index it", () => {

@@ -869,11 +869,11 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "pokemon-valentines-box-where-to-buy",
-    title: "Pokémon Valentine's Box 2027: where to buy it near retail",
-    description: "The Pokémon Valentine's Box is out 15 January 2027 at US$14.99. Which stores have it today, what the sold-out ones asked, and what is inside.",
+    title: "Pokémon Valentine's Box 2027: card list and price",
+    description: "The Pokémon Valentine's Box is out 15 January 2027 at US$14.99. All the cards seen so far, the heart holofoils, and which stores have it today.",
     kicker: "Valentine's Box",
     published: "2026-12-27",
-    updated: "2026-12-27",
+    updated: "2026-12-30",
     regions: "all",
     topic: { types: ["collection"] },
     ebay: { context: "sealed", heading: "Pokémon boxes on eBay" },
@@ -894,7 +894,7 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "flowing-fists-card-gallery",
-    title: "Flowing Fists card gallery: every Pokémon card so far",
+    title: "Pokémon Flowing Fists card list and chase cards",
     description: "Every Pokémon TCG Flowing Fists card seen so far, large and sharp: Mega Lucario Z ex, the secret rares and the Japanese Aura Seeker cards behind the set.",
     kicker: "Flowing Fists",
     published: "2026-12-30",

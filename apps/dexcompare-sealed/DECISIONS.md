@@ -5140,3 +5140,14 @@ biggest rise or fall only with five shops behind it, and `CopyCredit` copies the
 Google counts a keyword-rich, followed link handed out inside a widget as link spam, and every snippet we gave away had one ("X price on
 DexCompare"). The line under each widget now names only DexCompare, with `rel="nofollow"`, and so does the store badge. It still brings readers; it no
 longer asks search engines for anything. Links worth having come from pages people quote, not from widgets.
+
+## 2026-12-30: pages follow what people are searching for (owner: "take a look at google trends and lets target some important keywords")
+
+Google Trends, US, read this day. Searches for the Valentine's Box went from 5 to 100 in two days, ten times those for Flowing Fists, the day its cards and
+heart holofoil were first shown. Unova Heavy Hitters was the steadiest riser of the month, and 54 US stores had it.
+
+- The Valentine's Box guide now holds the card list (from PokéBeach, off opened boxes, said so on the page) and what the big US retailers asked, with the day and
+  the source. We still read none of those retailers.
+- The Flowing Fists gallery is titled as the card list and chase cards people type. Its address is unchanged.
+- `CORE_PRODUCTS` (`lib/google-core.ts`): a handful of named products Google may see although the short list's rule leaves them out (no set, or a kind of box it
+  skips). Two today. Each still needs three shops with it in stock, and comes out when its search dies down. `tests/google-core.test.ts` caps it at six.
