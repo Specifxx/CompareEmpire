@@ -40,6 +40,13 @@ export const CORE_SECTIONS: readonly string[] = [
 /** The type pages (lib/sealed-title.ts slugs) of the products people search for by name. */
 export const CORE_TYPES: readonly string[] = ["booster-boxes", "elite-trainer-boxes", "pokemon-center-elite-trainer-boxes", "booster-bundles", "booster-packs"];
 
+/**
+ * Products people search for by name that the rule below cannot see (2026-12-30): they belong to no set, or are a kind of box it leaves out.
+ * Hand-picked from Google Trends' rising searches, a handful at most, and each still needs enough shops to compare. Take one out when its
+ * search has died down.
+ */
+export const CORE_PRODUCTS: readonly string[] = ["unova-heavy-hitters-premium-collection", "30th-celebration-binder-collection-wave-2"];
+
 /** A set counts as current this long after its release (and from the day it is announced). */
 export const CORE_SET_MONTHS = 24;
 
@@ -81,8 +88,10 @@ export function pathInGoogleCore(path: string, today = utcToday()): boolean {
 }
 
 /** A product page in the core: in the US, a headline product (box, ETB, bundle, UPC) of a current set that enough shops list to compare. */
-export function productInGoogleCore(region: string, p: { productType: string; setCode: string | null }, s: TierStat | null | undefined, today = utcToday()): boolean {
+export function productInGoogleCore(region: string, p: { slug?: string; productType: string; setCode: string | null }, s: TierStat | null | undefined, today = utcToday()): boolean {
   if (!GOOGLE_CORE_ONLY) return true;
-  if (region !== CORE_REGION || !s || !p.setCode || !HEADLINE_TYPES.includes(p.productType)) return false;
+  if (region !== CORE_REGION || !s) return false;
+  if (p.slug && CORE_PRODUCTS.includes(p.slug)) return productTier(s, p.productType) === "strong";
+  if (!p.setCode || !HEADLINE_TYPES.includes(p.productType)) return false;
   return productTier(s, p.productType) === "strong" && current(SET_BY_CODE.get(p.setCode)?.releaseDate, today);
 }

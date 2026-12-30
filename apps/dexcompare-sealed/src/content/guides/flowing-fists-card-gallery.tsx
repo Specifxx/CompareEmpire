@@ -107,7 +107,7 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
       },
       {
         id: "rares",
-        title: "How many rare cards are in Flowing Fists?",
+        title: "How many chase cards are in Flowing Fists?",
         body: (
           <>
             <StackTable

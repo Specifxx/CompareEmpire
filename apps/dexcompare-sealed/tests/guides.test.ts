@@ -768,6 +768,8 @@ test("the Valentine's Box guide: sold out says so with what shops asked, an open
   assert.match(say(open), /The cheapest one in the US on .{0,20}is \$101 ?\./);
   assert.match(say(open), /asked \$14\.99 to \$46\.99/);
   assert.match(say({ ...base, product: null }), /no store we check in the US had it/);
+  const cards = (text(render(slug, "us", base)).match(/Heart holofoil/g) ?? []).length;
+  assert.ok(cards >= 10, "the ten holos are in the card list");
 });
 
 test("a card guide says what the set's dearest cards sell for, only for a set that is out and only from the card file (2026-12-26)", () => {
