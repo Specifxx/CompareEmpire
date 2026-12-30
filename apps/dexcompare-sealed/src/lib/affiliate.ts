@@ -127,6 +127,7 @@ export const PLACEMENTS = [
   // wide window (from 1440px).
   "gutter-ebay",
   "gutter-tcg",
+  "title-ebay", // eBay's tiles in the strip under a page's title (components/TitleAds.tsx, owner 2026-12-30)
   "phone-tcg-top", // the same strip, compact, on the phone's first screen (InlineAds.tsx PhoneTopStrip, owner 2026-12-10)
   "phone-tcg", // the phone TCGplayer strip (components/InlineAds.tsx PhoneTcgAds, owner 2026-12-08): the rails' sealed picks under 1440px
   "tcgplayer-bf-mode", // the one-day Black Friday bar under the header (lib/bf-mode.ts, owner 2026-11-27)
