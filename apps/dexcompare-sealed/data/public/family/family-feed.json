@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-30T02:19:00.138Z",
+ "generatedAt": "2026-12-30T10:39:50.270Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -254,15 +254,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Delta Reign Single Pack Blister (Target Exclusive) [Xerneas]",
-   "url": "https://dexcompare.io/us/p/delta-reign-single-pack-blister-target-exclusive-xerneas",
-   "cents": 899,
+   "title": "Nihil Zero Japanese Booster Pack (M3)",
+   "url": "https://dexcompare.io/us/p/nihil-zero-m3-japanese-booster-pack",
+   "cents": 249,
    "currency": "USD",
-   "store": "The Collection Realm",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/712110_in_1000x1000.jpg",
-   "refCents": 1619,
+   "store": "Triad Cards and Gaming",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/674454_in_1000x1000.jpg",
+   "refCents": 424,
    "refLabel": "median store price",
-   "savingPct": 44
+   "savingPct": 41
   },
   {
    "kind": "deal",
@@ -590,20 +590,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
-   "title": "30th Celebration - 2-Pack Blister",
-   "url": "https://dexcompare.io/sg/p/30th-celebration-2-pack-blister",
-   "cents": 2500,
-   "currency": "SGD",
-   "store": "The TCG Alchemists",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704148_in_1000x1000.jpg",
-   "refCents": 3500,
-   "refLabel": "median store price",
-   "savingPct": 29
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "SG",
    "title": "Pitch Black Booster Bundle",
    "url": "https://dexcompare.io/sg/p/pitch-black-booster-bundle",
    "cents": 4500,
@@ -613,6 +599,20 @@
    "refCents": 6315,
    "refLabel": "median store price",
    "savingPct": 29
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "SG",
+   "title": "Silver Tempest Sleeved Booster",
+   "url": "https://dexcompare.io/sg/p/silver-tempest-sleeved-booster",
+   "cents": 1800,
+   "currency": "SGD",
+   "store": "Daimonji TCG",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/283397_in_1000x1000.jpg",
+   "refCents": 2500,
+   "refLabel": "median store price",
+   "savingPct": 28
   }
  ]
 }
