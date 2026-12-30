@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-29T22:10:38.174Z",
+ "generatedAt": "2026-12-30T02:19:00.138Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -156,6 +156,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
+   "title": "Ascended Heroes - Focused Fighters Premium Collection",
+   "url": "https://dexcompare.io/nz/p/ascended-heroes-focused-fighters-premium-collection",
+   "cents": 22500,
+   "currency": "NZD",
+   "store": "Animal Kingdoms",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/706959_in_1000x1000.jpg",
+   "refCents": 28450,
+   "refLabel": "median store price",
+   "savingPct": 21
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "NZ",
    "title": "Unova Heavy Hitters Premium Collection",
    "url": "https://dexcompare.io/nz/p/unova-heavy-hitters-premium-collection",
    "cents": 19999,
@@ -179,20 +193,6 @@
    "refCents": 35600,
    "refLabel": "median store price",
    "savingPct": 16
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "NZ",
-   "title": "Flowing Fists Booster Box",
-   "url": "https://dexcompare.io/nz/p/flowing-fists-booster-box",
-   "cents": 29999,
-   "currency": "NZD",
-   "store": "Poke Stash",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/735045_in_1000x1000.jpg",
-   "refCents": 34900,
-   "refLabel": "median store price",
-   "savingPct": 14
   },
   {
    "kind": "deal",
@@ -240,6 +240,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "30th Celebration - EX Box",
+   "url": "https://dexcompare.io/us/p/30th-celebration-ex-box",
+   "cents": 2799,
+   "currency": "USD",
+   "store": "Game Grid Key LLC",
+   "image": "https://cdn.shopify.com/s/files/1/0514/4854/5477/files/WebsitePNG-2026-07-08T100216.654.png?v=1783530392",
+   "refCents": 5100,
+   "refLabel": "median store price",
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Delta Reign Single Pack Blister (Target Exclusive) [Xerneas]",
    "url": "https://dexcompare.io/us/p/delta-reign-single-pack-blister-target-exclusive-xerneas",
    "cents": 899,
@@ -247,20 +261,6 @@
    "store": "The Collection Realm",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/712110_in_1000x1000.jpg",
    "refCents": 1619,
-   "refLabel": "median store price",
-   "savingPct": 44
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Journey Together - 3 Pack Blister - Scrafty",
-   "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-scrafty",
-   "cents": 1500,
-   "currency": "USD",
-   "store": "Devastation Store Miami",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610948_in_1000x1000.jpg",
-   "refCents": 2700,
    "refLabel": "median store price",
    "savingPct": 44
   },
