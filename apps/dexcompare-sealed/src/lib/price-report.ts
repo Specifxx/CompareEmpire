@@ -1,17 +1,18 @@
 // /price-report (2026-12-27): what current Pokémon sealed product costs in the US now, against 30 and 60 days before, in one dated table
 // anybody may quote. Assistants other than ChatGPT hardly ever cite a shop's product page: they cite dated reports, comparisons and
-// guides (DECISIONS.md, "Google sees a small site"). The daily price history (lib/price-history.ts) is ours alone, so this is a page no
+// guides (DECISIONS.md, "Google sees a small site"). The daily shop price history is ours alone, so this is a page no
 // other site can write.
 //
-// THE FIGURE is a typical price, not one day's: the MEDIAN over seven days of the cheapest in-stock price in the US each day (stores and
-// TCGplayer). One shop listing or selling out moves a single day's cheapest price; it does not move this. A product needs MIN_DAYS of
+// THE FIGURE is a typical price, not one day's: the MEDIAN over seven days of the cheapest in-stock price in the US each day from
+// independent shops alone (lib/store-history.ts): the table is a file anybody may take, and TCGplayer's price is not ours to give away. One shop listing or selling out moves a single day's cheapest price; it does not move this. A product needs MIN_DAYS of
 // the seven days with stock at two or more sellers, in every window it is given a figure for; otherwise that cell is empty, never guessed.
 // Pre-orders are shown apart and are in no average. Pure except loadPriceReport; every number is a fact of the snapshots, with no forecast.
 import { HEADLINE_TYPES } from "./index-tiers";
-import { dailySeries, isoOfDay, readPriceHistory, type DayValue, type PriceHistory } from "./price-history";
+import { dailySeries, isoOfDay, type DayValue, type PriceHistory } from "./price-history";
 import { statsInMarket } from "./public-data/joins";
 import { ensureLiveData } from "./public-data/live";
 import { SET_BY_CODE } from "./sets";
+import { readStoreHistory } from "./store-history";
 
 export const REPORT_MARKET = "US";
 /** Sets released in the last this many months, and the ones on pre-order. */
@@ -148,7 +149,7 @@ export function buildPriceReport(h: PriceHistory, products: readonly ReportProdu
 /** Today's report from the files the site serves; null with no history to read. */
 export async function loadPriceReport(): Promise<PriceReport | null> {
   await ensureLiveData();
-  const h = readPriceHistory();
+  const h = readStoreHistory();
   if (!h) return null;
   const products = statsInMarket(REPORT_MARKET).map(({ p }) => ({ slug: String(p.slug), name: String(p.name), productType: String(p.productType), setCode: (p.setCode as string | null) ?? null }));
   return buildPriceReport(h, products);
