@@ -33,6 +33,12 @@ test("matching: the item's own titles match; editions, bundles, used and fakes a
   assert.ok(merchTitleMatches(sleeves, "Ultra PRO Penny Sleeves 100 Count Soft Card Sleeves"));
   assert.ok(!merchTitleMatches(sleeves, "Ultra PRO Toploaders + Penny Sleeves 100"));
   assert.ok(!merchTitleMatches({ must: ["snorlax"] }, "Snorlax beanbag"), "no Pokémon context");
+  // Apostrophes fold away ("Let's" -> "lets"); eBay sellers also write "Lets Go" and "Let’s Go" (31 Dec read: both games had no row).
+  const pika = item("pokemon-lets-go-pikachu");
+  assert.ok(merchTitleMatches(pika, "Pokemon: Let's Go, Pikachu! - Nintendo Switch"));
+  assert.ok(merchTitleMatches(pika, "Pokemon Lets Go Pikachu Nintendo Switch NEW Sealed"));
+  assert.ok(merchTitleMatches(pika, "Pokémon: Let’s Go, Pikachu! Switch"));
+  assert.ok(!merchTitleMatches(pika, "Pokemon Lets Go Eevee Nintendo Switch"), "the other edition");
 });
 
 test("eBay rows: new, over the floor, postage stated; cheapest three by price + postage, outliers under half the median dropped", () => {
