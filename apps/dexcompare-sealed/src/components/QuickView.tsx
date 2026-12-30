@@ -331,10 +331,10 @@ export function QuickView() {
 }
 
 /**
- * The cheapest price, beside the product's name: the SAME winner the table below crowns (lib/best-price.ts
+ * "From $X" beside the product's name, no store named (owner, 2026-12-30: no best-price spotlight): the price of the SAME winner the table below crowns (lib/best-price.ts
  * pickBestPrice, the table's own rule), so the line and the badge never disagree. eBay's listing when its delivered total
  * beats every store (free shipping counts), TCGplayer when its price does, else the cheapest store — in either ranking.
- * Before the listing arrives it names the cheapest store or TCGplayer, as the table does; it swaps when the listing
+ * Before the listing arrives it is the cheapest store's or TCGplayer's price, as the table's; it swaps when the listing
  * does. None on a pre-order, where the table crowns no best price (the caller renders this only then).
  */
 function CheapestLine({ got, region }: { got: Data; region: Region }) {
@@ -353,14 +353,12 @@ function CheapestLine({ got, region }: { got: Data; region: Region }) {
   if (!top) return null;
   const market = REGIONS[region].market;
   const price = top === "ebay" ? money(cents!, market) : top === "tcg" ? tcg!.price : store!.price;
-  const name = top === "ebay" ? "eBay" : top === "tcg" ? "TCGplayer" : store!.name;
   const ship = item && top === "ebay" ? shipLabel(item.ship) : null;
   const delivered = top === "ebay" && cents != null ? ebayDeliveredCents(cents, ebayShipCents(item!.ship, item!.price.currency)) : null;
   return (
     <div ref={ref} className="mt-1 flex flex-wrap items-baseline gap-x-2">
-      <span className="text-xs text-muted">Cheapest price</span>
+      <span className="text-xs text-muted">From</span>
       <span className="tabular text-xl font-extrabold leading-7">{price}</span>
-      <span className="text-sm font-semibold">{name}</span>
       {top === "store" && store!.ship && store!.ship.max > 0 && <span className="text-xs text-muted">{store!.ship.text}</span>}
       {top === "ebay" && ship && <span className="text-xs text-muted">{ship.text}{delivered != null && delivered !== cents && ` · ${money(delivered, market)} total`}</span>}
       {top === "tcg" && <span className="text-xs text-muted">Shipping at checkout</span>}
