@@ -149,7 +149,9 @@ export const XP_TESTS: readonly XpTest[] = [
   //    (globals.css tg1 block): nothing moves, no row is called the cheapest, the Ad tag stays. Exposure: a price list with a TCGplayer
   //    row (OfferRowsWithEbay). Goal: TCGplayer clicks per visit (decides), guard paid. Same test on MTG Compare, TCG Prices and
   //    RiftCompare. SEQUENTIAL, first look 22 Dec.
-  { id: "tg1", arms: ["off", "glow"], start: "2026-12-19T00:00:00Z", end: "2027-01-02T00:00:00Z" },
+  //    ENDED 30 Dec, three days early (owner, 2026-12-30: "Why are we sending triple the buy clicks to TCGPlayer than eBay can we fix
+  //    that pls"): half of all visitors saw only TCGplayer's row lit up. Everyone gets "off": eBay's and TCGplayer's rows look alike.
+  { id: "tg1", arms: ["off", "glow"], start: "2026-12-19T00:00:00Z", end: "2026-12-30T07:00:00Z" },
   { id: "th1", arms: ["dark", "light"], start: "2026-12-19T00:00:00Z", end: "2027-01-02T00:00:00Z" },
   // pb1 REVENUE + RETENTION, PHONES ONLY (owner, 2026-12-19: "a little bubble in the bottom left ... it just says like TCG player
   //    deals ... the three dots and then dismiss ... it's either the pop-up ads or that"; lib/deals-bubble.ts, the same file on Rift, MTG
