@@ -7,8 +7,10 @@ import { barcodeOf, tcgplayerIdOf } from "@/lib/barcodes";
 import { gtinLabel } from "@/lib/gtin";
 import Link from "next/link";
 import { PriceHistoryTwoLine } from "@/components/PriceHistoryTwoLine";
+import { FREE_WINDOW } from "@/lib/history-access";
+import { storeDaysRecorded } from "@/lib/store-history";
 import { PriceHistoryStats } from "@/components/PriceHistoryStats";
-import { dailySeries, daysOfHistory, KEEP_DAYS, MIN_DAYS, priceHistoryStats, readPriceHistory } from "@/lib/price-history";
+import { dailySeries, daysOfHistory, freeStats, KEEP_DAYS, MIN_DAYS, priceHistoryStats, readPriceHistory } from "@/lib/price-history";
 import { convertUsd, readTcgHistory, readTcgMarket, TCG_SERIES, tcgMarketCents } from "@/lib/tcg-market";
 import { preorderPath } from "@/lib/preorder-guides";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
@@ -487,7 +489,7 @@ export default async function ProductPage({ params }: { params: { region: string
   // The daily price history (lib/price-history.ts): a chart once the product has MIN_DAYS of snapshots here, nothing before.
   const history = readPriceHistory();
   const historyDays = history && daysOfHistory(history, r.market, p.slug) >= MIN_DAYS ? dailySeries(history, r.market, p.slug, 90) : [];
-  // The chart's own series reaches further back, for its 30D / 90D / All pills.
+  // The chart gets the free 7 days only (owner, 2026-12-30; lib/history-access.ts): the page is one copy for everybody.
   const chartDays = historyDays.length >= MIN_DAYS && history ? dailySeries(history, r.market, p.slug, KEEP_DAYS) : [];
   // TCGplayer's market price, converted to the region's currency (lib/tcg-market.ts): the chart's dashed line, never a price row.
   const tcgHistory = readTcgHistory();
@@ -496,7 +498,7 @@ export default async function ProductPage({ params }: { params: { region: string
   const showHistory = historyDays.length >= MIN_DAYS || tcgDays.filter((v) => v.cents != null).length >= MIN_DAYS;
   // The above-fold market stats (PokePrice item 2, sealed adaptation): high/low/avg and % change from the same daily series as
   // the chart, only once the product has MIN_DAYS of snapshots. Null before then, and the stats card stays out.
-  const historyStats = chartDays.length ? priceHistoryStats(chartDays) : null;
+  const historyStats = chartDays.length ? freeStats(priceHistoryStats(chartDays)) : null;
   // Questions answered from the page's own data (lib/product-faq.ts): stock here, per pack, the last 30 days of snapshots, the other regions.
   const faq = productFaq({
     heading,
@@ -1049,7 +1051,7 @@ export default async function ProductPage({ params }: { params: { region: string
             Price history <span className="font-normal text-muted">· cheapest in {r.inName} and TCGplayer&rsquo;s market price</span>
           </h2>
           <div className="mt-3">
-            <PriceHistoryTwoLine values={chartDays} market={r.market} tcg={tcgDays} />
+            <PriceHistoryTwoLine values={chartDays.slice(-FREE_WINDOW)} market={r.market} tcg={tcgDays.slice(-FREE_WINDOW)} recorded={storeDaysRecorded(r.market, p.slug)} slug={p.slug} />
           </div>
         </section>
       )}
