@@ -16,11 +16,11 @@ import { OutboundLink } from "./OutboundLink";
 
 // The phone buy bar (the owner-approved exception to "no sticky", README "Always"; placement product-sticky). On a phone a product page
 // runs 4–10k px and the buy action scrolls away; this keeps the page's OWN top action within reach, and nothing else:
-//   • in stock: the best-price card's store, price and button (its href, rel and retailer), "affiliate link" when that is TCGplayer;
-//     eBay's listing only where the card itself shows it (the same useEbayPick, the same `cheaper` rule: never on a pre-order, NZ or SG),
+//   • in stock: the cheapest store, its price and button (its href, rel and retailer), "affiliate link" when that is TCGplayer;
+//     eBay's listing only when it is the best price (useEbayPick, the table's own rule: never on a pre-order, NZ or SG),
 //     then labelled "Ad", with data-ad;
 //   • sold out: the callout's eBay action (the product's own new listing when there is one, else the eBay search), labelled "Ad".
-// When it shows: only once #best (the card) or #soldout (the callout) has scrolled ABOVE the viewport. When it hides: while the price
+// When it shows: only once #product-head (the photo and name) or #soldout (the callout) has scrolled ABOVE the viewport. When it hides: while the price
 // table (#prices), any other unit ([data-ad]) or the footer is in view (so a phone screen never holds two units), and for the rest of
 // the session once dismissed. Fixed, 64 px plus the safe area, it slides on transform only: nothing on the page moves (CLS 0). Phones
 // only (lg:hidden; the observers do not run from lg). While it shows, the page's scroll-padding-bottom is its height, so a focused element
@@ -49,8 +49,8 @@ export interface BarStore {
 
 export interface StickyBuyBarProps {
   region: Region;
-  /** The element that must scroll away before the bar shows: the best-price card (in stock) or the sold-out callout. */
-  anchor: "best" | "soldout";
+  /** The element that must scroll away before the bar shows: the product's photo and name (in stock) or the sold-out callout. */
+  anchor: "product-head" | "soldout";
   /** In stock: the card's store action. */
   store?: BarStore | null;
   /** In stock: the card's "Price + shipping" top (cheapest delivered store, or TCGplayer by its price): the bar repeats it when that ranking is on. Null = the card has no delivered top, so the bar repeats the price top in either ranking. */
@@ -180,9 +180,7 @@ function Bar({ anchor, content, region }: StickyBuyBarProps & { content: Content
     const blockers = new Set<Element>();
     const update = () => setShown(past && blockers.size === 0 && !desk.matches);
 
-    // Phones show #best-phone (the page's first-screen price line) while #best is desktop-only: watch the one that is drawn.
-    const drawn = (el: HTMLElement | null) => (el && el.offsetParent !== null ? el : null);
-    const anchorEl = drawn(document.getElementById(`${anchor}-phone`)) ?? document.getElementById(anchor);
+    const anchorEl = document.getElementById(anchor);
     const anchorIo = new IntersectionObserver((entries) => {
       for (const e of entries) past = !e.isIntersecting && e.boundingClientRect.bottom <= 0;
       update();
