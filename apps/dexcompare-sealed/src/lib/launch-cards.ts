@@ -69,6 +69,7 @@ export function plainText(html: string): string {
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&amp;/g, "&")
+    .replace(/(\d)([A-Z]{4,})\b/g, "$1 $2") // "+2POWER": TCGplayer's name for an icon
     .replace(/[ \t]+/g, " ")
     .replace(/\s*\n\s*/g, "\n")
     .trim();

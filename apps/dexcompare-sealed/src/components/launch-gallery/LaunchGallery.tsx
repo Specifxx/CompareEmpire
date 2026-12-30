@@ -23,8 +23,8 @@ export interface LaunchCard {
   kind?: string;
   /** Not confirmed by the publisher. Always said beside the card, never left to a colour alone. */
   leaked?: boolean;
-  /** Tile picture (about 600 px) and full-screen picture. */
-  img: string;
+  /** Tile picture (about 600 px) and full-screen picture. No picture out yet: the card is drawn from its words, and says so. */
+  img?: string;
   full?: string;
   /** The card's own page here, if it has one. */
   href?: string;
@@ -58,6 +58,18 @@ export interface LaunchGalleryProps {
   buy?: (card: LaunchCard, className: string) => ReactNode;
   /** Tiles drawn before "Show all" (all of them stay in the HTML). */
   first?: number;
+}
+
+/** A card shown by name before a clean picture of it exists: its own facts, never made-up art. */
+function Words({ card, dot }: { card: LaunchCard; dot?: string }) {
+  return (
+    <span className={s.words} style={dot ? { borderTopColor: dot } : undefined}>
+      <span className={s.wordsName}>{card.name}</span>
+      {card.line && <span className={s.wordsLine}>{card.line}</span>}
+      {card.text && <span className={s.wordsText}>{card.text}</span>}
+      <span className={s.wordsFoot}>Picture to come</span>
+    </span>
+  );
 }
 
 const collate = (a: LaunchCard, b: LaunchCard) => (a.number ?? "").localeCompare(b.number ?? "", "en", { numeric: true });
@@ -121,7 +133,8 @@ export function LaunchGallery({ cards, colourLabel = "Colour", swatches = {}, al
     if (at < 0 || shown.length < 2) return;
     for (const by of [1, -1]) {
       const c = shown[(at + by + shown.length) % shown.length];
-      new Image().src = c.full ?? c.img;
+      const src = c.full ?? c.img;
+      if (src) new Image().src = src;
     }
   }, [at, shown]);
 
@@ -183,25 +196,29 @@ export function LaunchGallery({ cards, colourLabel = "Colour", swatches = {}, al
           <li key={c.id} hidden={n >= limit}>
             <a
               className={s.tile}
-              href={(!c.ad && c.href) || c.full || c.img}
+              href={(!c.ad && c.href) || c.full || c.img || `#${c.id}`}
               onClick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
                 e.preventDefault();
                 setOpen(c.id);
               }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                className={s.art}
-                src={c.img}
-                alt={`${c.name}${c.number ? ` ${c.number}` : ""}, ${c.leaked ? "leaked " : ""}${altSuffix}`}
-                width={600}
-                height={838}
-                loading={n < eager ? "eager" : "lazy"}
-                decoding="async"
-                {...(n < 2 ? { fetchPriority: "high" as const } : {})}
-              />
-              <span className={s.name}>{c.name}</span>
+              {c.img ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  className={s.art}
+                  src={c.img}
+                  alt={`${c.name}${c.number ? ` ${c.number}` : ""}, ${c.leaked ? "leaked " : ""}${altSuffix}`}
+                  width={600}
+                  height={838}
+                  loading={n < eager ? "eager" : "lazy"}
+                  decoding="async"
+                  {...(n < 2 ? { fetchPriority: "high" as const } : {})}
+                />
+              ) : (
+                <Words card={c} dot={swatches[c.colours?.[0] ?? ""]} />
+              )}
+              {c.img && <span className={s.name}>{c.name}</span>}
               <span className={s.meta}>
                 {c.leaked && <span className={s.leak}>Leaked</span>}
                 {[c.number, c.kind].filter(Boolean).join(" · ")}
@@ -244,19 +261,25 @@ export function LaunchGallery({ cards, colourLabel = "Colour", swatches = {}, al
               }}
             >
               {/* The tile's picture shows until the large one has loaded, or for good if it never does. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                key={card.id}
-                className={s.big}
-                src={card.full ?? card.img}
-                alt={`${card.name}, ${card.leaked ? "leaked " : ""}${altSuffix}`}
-                width={1200}
-                height={1676}
-                style={{ backgroundImage: `url("${card.img}")` }}
-                onError={(e) => {
-                  if (!e.currentTarget.src.endsWith(card.img)) e.currentTarget.src = card.img;
-                }}
-              />
+              {card.img ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={card.id}
+                  className={s.big}
+                  src={card.full ?? card.img}
+                  alt={`${card.name}, ${card.leaked ? "leaked " : ""}${altSuffix}`}
+                  width={1200}
+                  height={1676}
+                  style={{ backgroundImage: `url("${card.img}")` }}
+                  onError={(e) => {
+                    if (card.img && !e.currentTarget.src.endsWith(card.img)) e.currentTarget.src = card.img;
+                  }}
+                />
+              ) : (
+                <div className={s.bigWords}>
+                  <Words card={card} dot={swatches[card.colours?.[0] ?? ""]} />
+                </div>
+              )}
             </div>
             <div className={s.panel}>
               <p className={s.where}>
@@ -265,7 +288,7 @@ export function LaunchGallery({ cards, colourLabel = "Colour", swatches = {}, al
               <h2 className={s.title}>{card.name}</h2>
               {(card.number || card.line) && <p className={s.line}>{[card.number, card.line].filter(Boolean).join(" · ")}</p>}
               {card.leaked && <p className={s.warn}>Leaked, not confirmed. The final card can differ.</p>}
-              {card.text && <p className={s.text}>{card.text}</p>}
+              {card.text && card.img && <p className={s.text}>{card.text}</p>}
               {card.note && <p className={s.note}>{card.note}</p>}
               {card.credit && (
                 <p className={s.note}>
