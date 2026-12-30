@@ -62,3 +62,10 @@ test("the page says so when its earlier prices are Black Friday week's", () => {
   assert.equal(duringBlackFriday("2026-12-22"), false);
   assert.equal(duringBlackFriday("2027-12-26"), true, "Black Friday 2027 is 26 November");
 });
+
+test("the report is made of independent shops' prices alone: the file is free to take", async () => {
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync("src/lib/price-report.ts", "utf8");
+  assert.match(src, /readStoreHistory\(\)/);
+  assert.doesNotMatch(src, /readPriceHistory/);
+});

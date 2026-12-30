@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cache } from "react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CopyCredit } from "@/components/CopyCredit";
 import { Empty } from "@/components/Section";
 import { money, plural } from "@/lib/format";
 import { changeWords, duringBlackFriday, loadPriceReport, MIN_DAYS, MIN_SELLERS, monthOf, REPORT_MONTHS, WINDOW_DAYS, type PriceReport, type ReportGroup, type ReportRow } from "@/lib/price-report";
@@ -13,6 +14,9 @@ import { storesInMarket } from "@/lib/stores";
 // /price-report: one dated page anybody can quote (lib/price-report.ts says how each figure is made). US dollars, one address, redone with
 // each import: the month is in the title and the day in the first sentence. Kept by the CDN (next.config.js), never ISR; reads no cookie.
 export const dynamic = "force-dynamic";
+
+/** A product is named as the biggest rise or fall only with this many shops behind its price: two sellers of an old box are not news. */
+const NAMED_SELLERS = 5;
 
 const load = cache(() => loadPriceReport());
 const usd = (c: number) => money(c, "US");
@@ -50,7 +54,7 @@ export default async function PriceReportPage() {
       </div>
     );
   const month = monthOf(r.through);
-  const all = r.groups.flatMap((g) => g.rows).filter((x) => x.pct30 != null);
+  const all = r.groups.flatMap((g) => g.rows).filter((x) => x.pct30 != null && x.sellers >= NAMED_SELLERS);
   const up = [...all].sort((a, b) => b.pct30! - a.pct30!)[0];
   const down = [...all].sort((a, b) => a.pct30! - b.pct30!)[0];
   const ld = {
@@ -79,7 +83,7 @@ export default async function PriceReportPage() {
           {lead(r)}{" "}
           {up && up.pct30! > 0 && (
             <>
-              The biggest rise is {up.name}, up {up.pct30}% to {usd(up.now)}.{" "}
+              Of what is already out, the biggest rise is {up.name}, up {up.pct30}% to {usd(up.now)}.{" "}
             </>
           )}
           {down && down.pct30! < 0 && (
@@ -89,7 +93,7 @@ export default async function PriceReportPage() {
           )}
         </p>
         <p className="mt-3 text-sm text-muted">
-          {plural(r.products, "product")} from sets released since {formatRelease(minReleased(r))}, read every day at {storesInMarket("US").length} US stores and TCGplayer.{" "}
+          {plural(r.products, "product")} from sets released since {formatRelease(minReleased(r))}, read every day at {storesInMarket("US").length} US shops.{" "}
           <a href="/price-report.csv" className={link}>
             Download the table (CSV)
           </a>
@@ -149,19 +153,20 @@ export default async function PriceReportPage() {
         </h2>
         <div className="mt-3 space-y-3 text-[15px] leading-7 text-ink/90">
           <p>
-            Every day {SITE_NAME} records the cheapest in-stock price of each product at the US stores it reads and on TCGplayer. The price here is the middle one of {WINDOW_DAYS} days, so a price that stood
+            Every day {SITE_NAME} records the cheapest in-stock price of each product at the US shops it reads. The price here is the middle one of {WINDOW_DAYS} days, so a price that stood
             for a day or two does not move it. A day counts only with {MIN_SELLERS} or more sellers in stock, and a figure needs {MIN_DAYS} such days. Where we don&rsquo;t have that, the cell is empty.
           </p>
           <p>
-            Prices are in US dollars before shipping and tax. eBay and Amazon prices are not used. The report covers sets released in the last {REPORT_MONTHS} months. It says what shops asked, and nothing about where prices will go.
+            Prices are in US dollars before shipping and tax. TCGplayer, eBay and Amazon prices are not used. The report covers sets released in the last {REPORT_MONTHS} months. It says what shops asked, and nothing about where prices will go.
             More on how we read shops is in <Link href="/methodology" prefetch={false} className={link}>our methodology</Link>.
           </p>
         </div>
         <h2 className="mt-10 sec-h2">Quote it freely</h2>
         <p className="mt-3 text-[15px] leading-7 text-ink/90">
-          Use any figure, table or the <a href="/price-report.csv" className={link}>CSV file</a> anywhere, with a link to this page. Suggested credit: &ldquo;{SITE_NAME} price report, {formatRelease(r.through)}&rdquo;. The page is redone
+          Use any figure, table or the <a href="/price-report.csv" className={link}>CSV file</a> anywhere, with a link to this page. The page is redone
           every day, so give the date.
         </p>
+        <CopyCredit text={`${SITE_NAME} price report, ${formatRelease(r.through)}: ${SITE_URL}/price-report`} />
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
     </div>
@@ -184,7 +189,7 @@ function Product({ slug, name, sub }: { slug: string; name: string; sub: string 
 }
 
 function Change({ v, last, wide }: { v: number | null; last?: boolean; wide?: boolean }) {
-  return <td className={`px-2 py-2.5 sm:px-3 text-right font-semibold tabular-nums ${last ? "sm:pr-5" : ""} ${wide ? "hidden sm:table-cell" : ""}`}>{v == null ? <span className="font-normal text-faint">no figure</span> : signed(v)}</td>;
+  return <td className={`whitespace-nowrap px-2 py-2.5 sm:px-3 text-right font-semibold tabular-nums ${last ? "sm:pr-5" : ""} ${wide ? "hidden sm:table-cell" : ""}`}>{v == null ? <span className="font-normal text-faint">no figure</span> : signed(v)}</td>;
 }
 
 function GroupTable({ g, note }: { g: Pick<ReportGroup, "title" | "rows"> & { key: string }; note?: string }) {

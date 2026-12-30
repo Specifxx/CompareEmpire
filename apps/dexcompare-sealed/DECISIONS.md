@@ -5129,6 +5129,18 @@ Every feature was told twice before the plans, and the plans started more than s
 The no-best-price rule of this day covered the item pages, but the quick view still said "Cheapest price $X <store>" beside the photo. It now
 says "From $X" and the price rows name the stores, as on every sister site. `tests/quickview-no-hero-button.test.ts`.
 
+## 2026-12-30 · The price report uses shops' prices only
+
+`/price-report` and its CSV read the US history that includes TCGplayer's price, so the free file gave that price away, against the owner's
+29 December answer that free price files hold shops' own prices only. Both now read `store-history.json`. A product is named as the
+biggest rise or fall only with five shops behind it, and `CopyCredit` copies the page's name, date and address in one tap.
+
+## 2026-12-30 · Our widgets' credit line is our name, nofollow
+
+Google counts a keyword-rich, followed link handed out inside a widget as link spam, and every snippet we gave away had one ("X price on
+DexCompare"). The line under each widget now names only DexCompare, with `rel="nofollow"`, and so does the store badge. It still brings readers; it no
+longer asks search engines for anything. Links worth having come from pages people quote, not from widgets.
+
 ## 2026-12-30: pages follow what people are searching for (owner: "take a look at google trends and lets target some important keywords")
 
 Google Trends, US, read this day. Searches for the Valentine's Box went from 5 to 100 in two days, ten times those for Flowing Fists, the day its cards and
