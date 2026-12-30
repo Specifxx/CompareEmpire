@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-30T10:39:50.270Z",
+ "generatedAt": "2026-12-30T17:13:13.509Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -134,9 +134,9 @@
    "currency": "NZD",
    "store": "The Game Tree NZ",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
-   "refCents": 6750,
+   "refCents": 6999,
    "refLabel": "median store price",
-   "savingPct": 23
+   "savingPct": 26
   },
   {
    "kind": "deal",
@@ -284,13 +284,13 @@
    "region": "UK",
    "title": "Storm Emeralda Japanese Booster Box (M6)",
    "url": "https://dexcompare.io/uk/p/storm-emeralda-m6-japanese-booster-box",
-   "cents": 4795,
+   "cents": 5099,
    "currency": "GBP",
-   "store": "Collectors Kingdom",
+   "store": "Eterna Cards",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/709110_in_1000x1000.jpg",
-   "refCents": 9495,
+   "refCents": 9747,
    "refLabel": "median store price",
-   "savingPct": 49
+   "savingPct": 48
   },
   {
    "kind": "deal",
@@ -302,9 +302,9 @@
    "currency": "GBP",
    "store": "Eterna Cards",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/647499_in_1000x1000.jpg",
-   "refCents": 300,
+   "refCents": 299,
    "refLabel": "median store price",
-   "savingPct": 44
+   "savingPct": 43
   },
   {
    "kind": "deal",
@@ -380,6 +380,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "League Battle Deck [Mega Greninja ex]",
+   "url": "https://dexcompare.io/ca/p/league-battle-deck-mega-greninja-ex",
+   "cents": 1771,
+   "currency": "CAD",
+   "store": "Geek & Co.",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718643_in_1000x1000.jpg",
+   "refCents": 3200,
+   "refLabel": "median store price",
+   "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "League Battle Deck - Charizard ex",
    "url": "https://dexcompare.io/ca/p/league-battle-deck-charizard-ex",
    "cents": 10450,
@@ -422,29 +436,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Paradox Rift Sleeved Booster",
-   "url": "https://dexcompare.io/ca/p/paradox-rift-sleeved-booster",
-   "cents": 896,
+   "title": "30th Celebration - Mini Tin - Pikachu (Day)",
+   "url": "https://dexcompare.io/ca/p/30th-celebration-mini-tin-pikachu-day",
+   "cents": 2649,
    "currency": "CAD",
-   "store": "Shopverse",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/517210_in_1000x1000.jpg",
-   "refCents": 1495,
+   "store": "Toy Snowman",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704177_in_1000x1000.jpg",
+   "refCents": 4499,
    "refLabel": "median store price",
-   "savingPct": 40
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "League Battle Deck - Mega Lucario ex",
-   "url": "https://dexcompare.io/ca/p/league-battle-deck-mega-lucario-ex",
-   "cents": 1794,
-   "currency": "CAD",
-   "store": "Let's Play! Cards and Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684106_in_1000x1000.jpg",
-   "refCents": 2999,
-   "refLabel": "median store price",
-   "savingPct": 40
+   "savingPct": 41
   },
   {
    "kind": "deal",
@@ -470,7 +470,21 @@
    "currency": "EUR",
    "store": "Poke Planet (Mr Collect)",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/636737_in_1000x1000.jpg",
-   "refCents": 900,
+   "refCents": 898,
+   "refLabel": "median store price",
+   "savingPct": 44
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "Shiny Treasure ex Japanese Booster Pack (SV4a)",
+   "url": "https://dexcompare.io/eu/p/shiny-treasure-ex-sv4a-japanese-booster-pack",
+   "cents": 999,
+   "currency": "EUR",
+   "store": "Side7",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565233_in_1000x1000.jpg",
+   "refCents": 1775,
    "refLabel": "median store price",
    "savingPct": 44
   },
@@ -492,6 +506,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
+   "title": "Inferno X Japanese Booster Pack (M2)",
+   "url": "https://dexcompare.io/eu/p/inferno-x-m2-japanese-booster-pack",
+   "cents": 350,
+   "currency": "EUR",
+   "store": "Lotus Valley",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/655970_in_1000x1000.jpg",
+   "refCents": 600,
+   "refLabel": "median store price",
+   "savingPct": 42
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
    "title": "Brilliant Stars Booster Pack",
    "url": "https://dexcompare.io/eu/p/brilliant-stars-booster-pack",
    "cents": 890,
@@ -501,34 +529,6 @@
    "refCents": 1547,
    "refLabel": "median store price",
    "savingPct": 42
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
-   "title": "Shiny Treasure ex Japanese Booster Pack (SV4a)",
-   "url": "https://dexcompare.io/eu/p/shiny-treasure-ex-sv4a-japanese-booster-pack",
-   "cents": 999,
-   "currency": "EUR",
-   "store": "Side7",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565233_in_1000x1000.jpg",
-   "refCents": 1700,
-   "refLabel": "median store price",
-   "savingPct": 41
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
-   "title": "Obsidian Flames Booster Pack",
-   "url": "https://dexcompare.io/eu/p/obsidian-flames-booster-pack",
-   "cents": 599,
-   "currency": "EUR",
-   "store": "Spielewelt Amberg",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/501256_in_1000x1000.jpg",
-   "refCents": 997,
-   "refLabel": "median store price",
-   "savingPct": 40
   },
   {
    "kind": "deal",
