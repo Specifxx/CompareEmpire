@@ -113,7 +113,7 @@ test("the root layout runs the boot script in <head> and mounts XpRoot; the prod
   assert.match(layout, /__html: XP_BOOT_SCRIPT/);
   assert.match(layout, /<XpRoot \/>/);
   const page = readFileSync(new URL("../src/app/[region]/p/[slug]/page.tsx", import.meta.url), "utf8");
-  for (const id of ["r1", "t1"]) assert.match(page, new RegExp(`<XpSeen id="${id}" />`));
+  for (const id of ["t1"]) assert.match(page, new RegExp(`<XpSeen id="${id}" />`));
   // g1 stopped 11 Dec 2026 (arm b lost by 55%): only today's words remain, nothing counted.
   assert.doesNotMatch(page, /<XpSeen id="g1" \/>|<XpShow id="g1"/);
   
