@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { AnswerLead } from "@/components/AnswerLine";
@@ -96,6 +97,7 @@ export default async function ComparePokemonCardPricesPage({ params }: { params:
           </>
         )}
       </p>
+      <TitleAds />
 
       {data.popular.length > 0 && (
         <Section title="Most popular right now" href={`/${r.region}/sealed`} linkLabel="All sealed products" className="mt-10">

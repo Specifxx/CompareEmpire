@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import { titleIn } from "@/lib/regional-copy";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -124,6 +125,7 @@ export default async function UpcHub({ params }: { params: { region: string } })
         <b className="text-ink">{open.length}</b> in stock{from && <> from {m(from.lowestPriceCents)}</>}
         {sold.length > 0 && <> · {plural(sold.length, "box", "boxes")} sold out everywhere</>}
       </p>
+      <TitleAds />
 
       <Section id="30th-celebration" title="30th Celebration: Day vs Night" kicker="The newest UPCs">
         <div className="grid gap-4 sm:grid-cols-2">

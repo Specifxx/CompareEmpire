@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import { descriptionIn, titleIn } from "@/lib/regional-copy";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -64,6 +65,7 @@ export default function ToolPage({ params }: { params: { region: string; tool: s
         <div className="eyebrow">{t.kicker}</div>
         <h1 className="mt-2 ph-h1">{t.title}</h1>
         <p className="ph-lede">{t.lede}</p>
+        <TitleAds />
         {t.slug === "grading-value-calculator" && (
           // Job D (2026-11-29): the card in question usually came out of packs, and the scorecard asked for real prices on the page. Plain
           // links to the pages that price packs today; no price is claimed here.

@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import { MoreRow } from "@/components/MoreRow";
 import Link from "next/link";
 import { cache } from "react";
@@ -105,6 +106,7 @@ export default async function JapanesePage({ params }: { params: { region: strin
           </>
         )}
       </p>
+      <TitleAds />
 
       </div>
 

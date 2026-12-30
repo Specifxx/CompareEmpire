@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import { goAllowed } from "@/lib/go";
 import Link from "next/link";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
@@ -116,6 +117,7 @@ export async function StorePage({ r, s, page }: { r: RegionInfo; s: StoreConfig;
             {st?.lastOkAt ? <Ago iso={st.lastOkAt.toISOString()} initial={timeAgo(st.lastOkAt)} /> : "not yet"}
             {pages > 1 && ` · page ${page} of ${pages}`}
           </p>
+          <TitleAds />
           {st?.dormant && (
             <p className="mt-3 max-w-xl text-sm leading-6 text-muted">
               None of these listings is shown as in stock: the store had none in stock when we last read it, or its &ldquo;in stock&rdquo;

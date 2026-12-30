@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -49,6 +50,7 @@ export default function SetCardPrices({ params }: { params: { set: string } }) {
           </>
         )}
       </p>
+      <TitleAds />
       {top.length > 0 && (
         <Section id="top" title={`Most valuable ${set.name} cards`} className="mt-8">
           <CardTiles cards={top.map((c) => ({ set: set.slug, s: c.s, n: c.n, no: c.no, id: c.id, v: cardValue(c.p) ?? 0 }))} eager={5} />

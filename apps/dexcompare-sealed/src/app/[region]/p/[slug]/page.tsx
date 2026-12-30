@@ -659,11 +659,11 @@ export default async function ProductPage({ params }: { params: { region: string
         <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-5" data-item-left="">
           <div id="product-head" className="order-1 min-w-0">
             {/* The big photo: desktops only (a phone gets the thumbnail beside the name, so the listings are in the first screen). */}
-            <div className="plate pp-photo relative hidden aspect-square items-center justify-center !rounded-2xl lg:mb-4 lg:flex">
+            <div className="plate pp-photo relative hidden h-[220px] items-center justify-center !rounded-2xl lg:mb-4 lg:flex">
               {img ? (
                 <picture>
                   <source media="(max-width: 1023.98px)" srcSet={NOTHING} />
-                  <img src={img.big} alt={p.name} width={900} height={900} fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-contain p-6 mix-blend-multiply" />
+                  <img src={img.big} alt={p.name} width={900} height={900} fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-contain p-3 mix-blend-multiply" />
                 </picture>
               ) : (
                 <span className="font-display text-2xl font-bold text-[#5c606c]">{p.productType}</span>

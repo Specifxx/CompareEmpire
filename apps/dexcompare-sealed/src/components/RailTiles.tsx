@@ -7,7 +7,7 @@ import type { TcgplayerTile } from "@/lib/data";
 
 const Ctx = createContext<TcgplayerTile[] | null>(null);
 
-export function RailTilesProvider({ tiles, children }: { tiles: TcgplayerTile[]; children: ReactNode }) {
+export function RailTilesProvider({ tiles, children }: { tiles: TcgplayerTile[] | null; children: ReactNode }) {
   return <Ctx.Provider value={tiles}>{children}</Ctx.Provider>;
 }
 

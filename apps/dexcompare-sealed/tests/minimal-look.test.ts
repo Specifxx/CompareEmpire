@@ -98,7 +98,7 @@ test("Fold: reading matter stays in the HTML as a closed <details>, its heading 
 
 test("the region home in order: hero, its ads, the moving prices, the two ad banners, the guides, the shelf, the sets, the folds, the questions; nothing the owner cut", () => {
   const page = src("app/[region]/page.tsx");
-  const order = ["<Hero\n", "</Hero>", "<BrowseAds", "<HomeMoving", 'at="bottom"', "<FeaturedAds", "<HomeGuides", "<Tabs tabs={shelf}", 'title="Latest sets"', "<WeeklyDropsBox", "<Folds", "<RegionReport", "<RegionsCompared", "<SetIndex", "<HubSummaryText", "<HubFaqSection", "<CompareOtherTcgs", "<RecentlyViewed"];
+  const order = ["<Hero\n", "</Hero>", "<BrowseAds", "<HomeMoving", "<InlineAds", "<FeaturedAds", "<HomeGuides", "<Tabs tabs={shelf}", 'title="Latest sets"', "<WeeklyDropsBox", "<Folds", "<RegionReport", "<RegionsCompared", "<SetIndex", "<HubSummaryText", "<HubFaqSection", "<CompareOtherTcgs", "<RecentlyViewed"];
   let at = -1;
   for (const k of order) {
     const i = page.indexOf(k, at + 1);
@@ -114,11 +114,9 @@ test("the region home in order: hero, its ads, the moving prices, the two ad ban
   assert.doesNotMatch(page, /HypeNow|CreatorsCornerBadge|HeroCards|HeroSparks|SiteReviews|olderInStockData|<EbayStrip|PreorderBanner|PremiumSlides/);
   for (const f of ["components/HypeNow.tsx", "components/HeroSparks.tsx", "components/SideNav.tsx", "components/creators/CreatorsCornerBadge.tsx", "components/home/HeroCards.tsx", "components/home/SoftHeroCards.tsx"])
     assert.ok(!existsSync(new URL(`../src/${f}`, import.meta.url)), `${f} is deleted, not hidden`);
-  // One block per width (owner, 2026-12-10: phone ads "should appear without having to scroll"): the compact strip after the hero on
-  // phones (at="top", md:hidden), the block under the shelf from md up (at="bottom").
-  assert.equal((page.match(/<InlineAds/g) ?? []).length, 2, "one ad block per width");
-  assert.match(page, /<InlineAds [^>]*at="top"/);
-  assert.match(page, /<InlineAds [^>]*at="bottom"/);
+  // One block, narrower than the side rails (owner, 2026-12-30: at the sides of the home page); nothing above the hero.
+  assert.equal((page.match(/<InlineAds/g) ?? []).length, 1, "one ad block");
+  assert.ok(page.indexOf("<InlineAds ") > page.indexOf("<Hero\n"), "never above the hero");
   // What a crawler is told is the page's own business: untouched by the redesign.
   assert.match(page, /export async function generateMetadata/);
   assert.match(page, /const getOverview = cache\(/);

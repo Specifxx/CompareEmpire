@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CardSearchForm, CardTiles } from "@/components/CardPriceParts";
@@ -22,6 +23,7 @@ export default function CardSearch({ searchParams }: { searchParams?: { q?: stri
     <div className="page py-8">
       <Breadcrumbs items={[{ href: "/", label: SITE_NAME }, { href: CARDS_HUB, label: "Card prices" }, { label: "Search" }]} />
       <h1 className="ph-h1">{q ? `Card prices for “${q}”` : "Search Pokémon card prices"}</h1>
+      <TitleAds />
       <CardSearchForm q={q} className="mt-5 max-w-xl" />
       {q && (
         <p className="mb-6 mt-4 text-sm text-muted">

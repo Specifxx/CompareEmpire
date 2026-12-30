@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -47,6 +48,7 @@ export default function MerchCategoryPage({ params }: { params: { region: string
       <h1 className="ph-h1">
         {c.title} in {r.inName}
       </h1>
+      <TitleAds />
       {c.intro.map((p) => (
         <p key={p} className="ph-lede">
           {p}

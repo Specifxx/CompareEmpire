@@ -8,7 +8,6 @@ import { SideAds } from "@/components/SideAds";
 import { GutterAds } from "@/components/GutterAds";
 import { Leaderboard } from "@/components/Leaderboard";
 import { RailTilesProvider } from "@/components/RailTiles";
-import { AD_HEAVY } from "@/lib/ad-heavy";
 import { HeavyPopups } from "@/components/heavy/HeavyAds";
 import { regionOrNotFound } from "@/lib/regions";
 import { regionIndexed } from "@/lib/index-tiers";
@@ -63,7 +62,7 @@ export default async function RegionLayout({ children, params }: { children: Rea
           <LayoutInlineAds region={r.region} tiles={tcg} />
         </div>
         {/* The gutter ads (owner, 2026-11-25): a labelled eBay and TCGplayer column in each empty side of a wide window, from 1440px. */}
-        <GutterAds region={r.region} tiles={rail} sides={AD_HEAVY ? "both" : "right"} />
+        <GutterAds region={r.region} tiles={rail} sides="both" />
         {/* Advertisers' box (owner, 2026-12-07): approved company ads, drawn in the browser; nothing while there are none. */}
         <SponsorAds site="dex" />
         </RailTilesProvider>

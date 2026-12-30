@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import { titleIn } from "@/lib/regional-copy";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -41,6 +42,7 @@ export default function ToolsIndex({ params }: { params: { region: string } }) {
           Free calculators for buying, selling and trading Pokémon cards in {r.inName}. The value checker reads today’s prices at the stores we compare; the others work
           from the numbers you enter, in {r.currency}, and keep them in your own browser.
         </p>
+        <TitleAds />
       </header>
       <ul role="list" className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         {TOOLS.map((t) => (
