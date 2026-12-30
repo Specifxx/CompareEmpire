@@ -52,7 +52,7 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
         {low ? (
           <>
             The cheapest one in {r.inName}
-            <OnDay iso={data.checked} /> is <strong>{m(low.priceCents)}</strong> at {low.storeName}. US retail is {retail}.{" "}
+            <OnDay iso={data.checked} /> is <strong>{m(low.priceCents)}</strong>. US retail is {retail}.{" "}
           </>
         ) : (
           <>

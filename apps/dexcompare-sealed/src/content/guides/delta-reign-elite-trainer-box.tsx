@@ -150,7 +150,7 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
           <Prose>
             {now.length > 0 && (
               <p>
-                Today the cheapest is <strong>{m(now[0].priceCents)}</strong> at {now[0].storeName}
+                Today the cheapest is <strong>{m(now[0].priceCents)}</strong>
                 {packs ? <>, {per(now[0].priceCents)} a pack</> : null}. {plural(now.length, "store")} of the {plural(listed, `${r.adjective} store`)} that list it have it to
                 ship now{median != null && <>, and the middle price among them is {m(median)}</>}. Prices exclude shipping, so add delivery before you compare two stores.
               </p>
@@ -204,7 +204,7 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
           <Prose>
             {later.length > 0 && now.length > 0 && (
               <p>
-                The cheapest later-shipment listing is {m(later[0].priceCents)} at {later[0].storeName}, against {m(now[0].priceCents)} for stock that ships now. A wave
+                The cheapest later-shipment listing is {m(later[0].priceCents)}, against {m(now[0].priceCents)} for stock that ships now. A wave
                 pre-order can be the cheaper way in, at the cost of waiting.
               </p>
             )}

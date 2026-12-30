@@ -120,7 +120,7 @@ export function OfferTable({
       </div>
       {deliveredHeadline && (
         <p className="mb-2 text-sm text-muted" data-delivered-headline="">
-          Cheapest delivered: <b className="tabular font-semibold text-ink">{money(deliveredHeadline.total, r.market)}</b> total at {deliveredHeadline.row.name} (
+          Lowest delivered price: <b className="tabular font-semibold text-ink">{money(deliveredHeadline.total, r.market)}</b> total (
           {deliveredHeadline.row.price} + {deliveredHeadline.row.ship ? money(deliveredHeadline.row.ship.min, r.market) : ""} shipping, cheapest measured)
         </p>
       )}

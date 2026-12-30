@@ -33,11 +33,11 @@ export interface Ctx {
 const m = (r: RegionInfo, cents: number) => money(cents, r.market);
 const each = (r: RegionInfo, x: RankedRow) => m(r, Math.round(x.each));
 
-/** "$149.99 at Black Vault Gaming", or TCGplayer's price when it is the lowest, with the cheapest store's beside it. */
+/** "$149.99", or TCGplayer's price when it is the lowest, with the lowest store price beside it. No store is named (owner, 2026-12-30). */
 export function priceAt({ r, data }: Ctx, x: RankedRow): string {
   const { store, tcgplayer } = sellerOf(x, data, r.market);
-  const lowest = `${m(r, x.cents)}${tcgplayer ? " on TCGplayer" : store ? ` at ${store.name}` : ""}`;
-  return tcgplayer && store ? `${lowest}, ${m(r, store.cents)} at ${store.name}` : lowest;
+  const lowest = `${m(r, x.cents)}${tcgplayer ? " on TCGplayer" : ""}`;
+  return tcgplayer && store ? `${lowest}, ${m(r, store.cents)} at a store` : lowest;
 }
 
 /** "The first 5 on today’s list cost $149.99 to $184.99 in the US." */

@@ -54,10 +54,10 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               const off = Math.round(saving(v) * 100);
               return v?.cheapest ? (
                 <p className="headline">
-                  <span className="from">Cheapest in stock today</span> <b>{money(v.cheapest, r)}</b>
+                  <span className="from">In stock from</span> <b>{money(v.cheapest, r)}</b>
                   <span className="muted">
                     {" "}
-                    at {v.offers[0].storeName} · {v.offers.length} store{v.offers.length === 1 ? "" : "s"}
+                    · {v.offers.length} store{v.offers.length === 1 ? "" : "s"}
                   </span>
                   {off >= 8 ? <span className="save">{off}% under its usual price</span> : null}
                 </p>

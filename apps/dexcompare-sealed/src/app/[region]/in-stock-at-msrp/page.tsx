@@ -8,7 +8,6 @@ import { AnswerLead } from "@/components/AnswerLine";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { NearRetailAlert } from "@/components/NearRetailAlert";
 import { WebPushButton } from "@/components/WebPushButton";
-import { OutboundLink } from "@/components/OutboundLink";
 import { Empty, Section } from "@/components/Section";
 import { StockPill } from "@/components/StockPill";
 import { ALERT_SITE_KEY } from "@/lib/alert-feed";
@@ -18,7 +17,7 @@ import { fitTitle } from "@/lib/deals";
 import { money, timeAgo } from "@/lib/format";
 import { rankCards } from "@/lib/home-demand";
 import { thumb } from "@/lib/images";
-import { msrpGapText, NEAR_RETAIL_PATH, NEAR_RETAIL_PCT, NEAR_RETAIL_PLACEMENT } from "@/lib/near-retail";
+import { msrpGapText, NEAR_RETAIL_PATH, NEAR_RETAIL_PCT } from "@/lib/near-retail";
 import { nearRetailData, type NearRetailRow, type WatchRow } from "@/lib/near-retail-data";
 import { msrpPicks } from "@/lib/og/msrp-card";
 import { regionOrNotFound, type RegionInfo } from "@/lib/regions";
@@ -47,7 +46,7 @@ export async function generateMetadata({ params }: { params: { region: string } 
   const r = usOnly(params.region);
   const [{ groups, total }, checked] = await Promise.all([getData(), lastCheckedAt(r.market)]);
   const description = total
-    ? `${total} Pokémon booster boxes, ETBs, bundles and packs are in stock at a US store today at MSRP or no more than ${NEAR_RETAIL_PCT}% over it. The cheapest store for each, checked twice a day, and an email when the rest are back near retail.`
+    ? `${total} Pokémon booster boxes, ETBs, bundles and packs are in stock at a US store today at MSRP or no more than ${NEAR_RETAIL_PCT}% over it. The lowest price of each, checked twice a day, and an email when the rest are back near retail.`
     : `Which Pokémon booster boxes, ETBs and bundles are in stock at a US store at or near MSRP today, checked twice a day, and an email when one is.`;
   // The link's picture: four of today's rows with their photos and prices (app/og/msrp). The day keeps an old copy off a new post.
   const image = msrpPicks(groups.flatMap((g) => g.rows)).length ? `/og/msrp${checked ? `?d=${checked.toISOString().slice(0, 10)}` : ""}` : null;
@@ -246,24 +245,9 @@ function NearRow({ row, r, position }: { row: NearRetailRow; r: RegionInfo; posi
         </span>
       </div>
       {best ? (
-        <div className="mt-auto flex items-center gap-3">
-          <OutboundLink
-            href={best.href}
-            rel={best.rel}
-            retailer={best.retailer}
-            placement={NEAR_RETAIL_PLACEMENT}
-            go={{ region: r.region, store: best.storeKey }}
-            item={{ product: card.slug, store: best.storeKey, priceCents: best.cents, position }}
-            className="btn-primary flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 px-3 text-sm"
-            aria-label={`Buy ${card.name} at ${best.storeName} for ${money(best.cents, r.market)}`}
-          >
-            <span className="min-w-0 truncate">Buy at {best.storeName}</span>
-            <span className="tabular shrink-0">· {money(best.cents, r.market)}</span>
-          </OutboundLink>
-          <Link href={href} prefetch={false} className="shrink-0 text-xs font-semibold text-muted underline underline-offset-2 hover:text-ink">
-            Compare<span className="max-sm:sr-only"> {card.listedStores > 1 ? `${card.listedStores} stores` : "prices"}</span>
-          </Link>
-        </div>
+        <Link href={href} prefetch={false} className="btn-primary mt-auto flex min-h-11 items-center justify-center px-3 text-center text-sm">
+          From {money(best.cents, r.market)}: compare {card.listedStores > 1 ? `${card.listedStores} stores` : "prices"}
+        </Link>
       ) : (
         <Link href={href} prefetch={false} className="btn mt-auto min-h-11 text-center text-sm">
           From {money(cents, r.market)}: compare stores

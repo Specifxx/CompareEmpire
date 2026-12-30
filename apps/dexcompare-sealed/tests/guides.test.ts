@@ -765,7 +765,7 @@ test("the Valentine's Box guide: sold out says so with what shops asked, an open
   assert.match(say(base), /asked \$14\.99 to \$46\.99/);
   const tcg = { ...base.product!.offers[0], store: "tcgplayer", storeName: "TCGplayer", priceCents: 10100, inStock: true, marketplace: true };
   const open = { ...base, product: { ...base.product!, offers: [...base.product!.offers, tcg] } };
-  assert.match(say(open), /The cheapest one in the US on .{0,20}is \$101 at TCGplayer/);
+  assert.match(say(open), /The cheapest one in the US on .{0,20}is \$101 ?\./);
   assert.match(say(open), /asked \$14\.99 to \$46\.99/);
   assert.match(say({ ...base, product: null }), /no store we check in the US had it/);
 });

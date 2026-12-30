@@ -35,16 +35,16 @@ const card = (productType: string, cents: number | null, stores: number, marketp
 
 test("a pre-order page opens with the cheapest booster box and Elite Trainer Box, each with its store", () => {
   const open = [
-    { productType: "Booster Pack", cents: 499, store: "Pack Shop" },
-    { productType: "Elite Trainer Box", cents: 5524, store: "Pack Shop" },
-    { productType: "Booster Box", cents: 15999, store: "Dearer Shop" },
-    { productType: "Booster Box", cents: 14997, store: "Larry's Game Store" },
+    { productType: "Booster Pack", cents: 499 },
+    { productType: "Elite Trainer Box", cents: 5524 },
+    { productType: "Booster Box", cents: 15999 },
+    { productType: "Booster Box", cents: 14997 },
   ];
-  assert.equal(partsText(preorderAnswer("Flowing Fists", REGIONS.us, open, DAY)), "Cheapest Flowing Fists pre-orders in US stores on 22 Dec 2026: Booster Box $149.97 at Larry's Game Store, Elite Trainer Box $55.24 at Pack Shop.");
+  assert.equal(partsText(preorderAnswer("Flowing Fists", REGIONS.us, open, DAY)), "Cheapest Flowing Fists pre-orders in US stores on 22 Dec 2026: Booster Box $149.97, Elite Trainer Box $55.24.");
   // One type open: one price. Nothing open: it says so, never a price.
-  assert.equal(partsText(preorderAnswer("Flowing Fists", REGIONS.sg, [{ productType: "Booster Box", cents: 30000, store: "TEFUDA" }], DAY)), "Cheapest Flowing Fists pre-orders in Singapore stores on 22 Dec 2026: Booster Box S$300 at TEFUDA.");
+  assert.equal(partsText(preorderAnswer("Flowing Fists", REGIONS.sg, [{ productType: "Booster Box", cents: 30000 }], DAY)), "Cheapest Flowing Fists pre-orders in Singapore stores on 22 Dec 2026: Booster Box S$300.");
   // A shop whose own name ends in a full stop ends the sentence with it.
-  assert.match(partsText(preorderAnswer("Flowing Fists", REGIONS.sg, [{ productType: "Booster Box", cents: 30000, store: "Geek & Co." }], DAY)), / at Geek & Co\.$/);
+  assert.match(partsText(preorderAnswer("Flowing Fists", REGIONS.sg, [{ productType: "Booster Box", cents: 30000 }], DAY)), / S\$300\.$/);
   assert.equal(partsText(preorderAnswer("Flowing Fists", REGIONS.nz, [], DAY)), "No New Zealand store we check was taking Flowing Fists pre-orders on 22 Dec 2026.");
   // A check time we could not read is never guessed.
   assert.equal(partsText(preorderAnswer("Flowing Fists", REGIONS.nz, [], null)), "No New Zealand store we check was taking Flowing Fists pre-orders today.");
@@ -74,18 +74,18 @@ test("back in stock opens with the newest return and how many came back", () => 
 });
 
 test("the home pages and All sealed open with the box most people want, at its cheapest store, on the day we read that price", () => {
-  const box = { name: "Delta Reign Booster Box", cents: 14999, store: "Black Vault Gaming", seen: DAY };
-  assert.equal(partsText(wantedAnswer(REGIONS.us, box)), "Cheapest Delta Reign Booster Box in US stores on 22 Dec 2026: $149.99 at Black Vault Gaming.");
+  const box = { name: "Delta Reign Booster Box", cents: 14999, seen: DAY };
+  assert.equal(partsText(wantedAnswer(REGIONS.us, box)), "Cheapest Delta Reign Booster Box in US stores on 22 Dec 2026: $149.99.");
   // "stores", never the whole country: a TCGplayer seller may ask less, and is not a store.
-  assert.match(partsText(wantedAnswer(REGIONS.au, { ...box, cents: 29999 })), / in Australian stores on 22 Dec 2026: A\$299\.99 at /);
-  assert.match(partsText(wantedAnswer(REGIONS.sg, { ...box, store: "Geek & Co." })), / at Geek & Co\.$/);
+  assert.match(partsText(wantedAnswer(REGIONS.au, { ...box, cents: 29999 })), / in Australian stores on 22 Dec 2026: A\$299\.99\.$/);
+  assert.match(partsText(wantedAnswer(REGIONS.sg, { ...box })), /: S\$[\d.]+\.$/);
   assert.deepEqual(wantedAnswer(REGIONS.ae, null), []);
 });
 
 test("a product page opens with its cheapest store, and with TCGplayer's price beside it when that is lower", () => {
   const facts = { heading: "Pokémon Ascended Heroes Elite Trainer Box", pre: false, store: { name: "Flipside Gaming", cents: 11495, seen: DAY }, tcgplayer: null, open: 12, listed: 20 };
   const line = (extra: Partial<Parameters<typeof productAnswer>[1]> = {}, r = REGIONS.us) => partsText(productAnswer(r, { ...facts, ...extra }));
-  const said = "Cheapest in-stock price for Pokémon Ascended Heroes Elite Trainer Box in US stores (checked by DexCompare 22 Dec 2026): $114.95 at Flipside Gaming";
+  const said = "Cheapest in-stock price for Pokémon Ascended Heroes Elite Trainer Box in US stores (checked by DexCompare 22 Dec 2026): $114.95";
   assert.equal(line(), `${said}, 12 of 20 US stores in stock.`);
   // "in US stores", never "in the US": the page's own table shows TCGplayer's row, and calls it the best price when it asks less.
   assert.equal(line({ tcgplayer: { cents: 9900, seen: DAY } }), `${said} ($99.00 on TCGplayer), 12 of 20 US stores in stock.`);
@@ -100,7 +100,7 @@ test("a product page opens with its cheapest store, and with TCGplayer's price b
 test("a long name is left to the heading, so a product's price stays inside the 200 characters an index keeps", () => {
   const line = (heading: string, only = false) => partsText(productAnswer(REGIONS.us, { heading, pre: false, store: only ? null : { name: "Flipside Gaming", cents: 123495, seen: DAY }, tcgplayer: only ? { cents: 123495, seen: DAY } : null, open: 1, listed: 2 }));
   const long = "Pokémon Scarlet & Violet: Prismatic Evolutions Super-Premium Collection (Best Buy Exclusive) Case of Six Boxes";
-  assert.equal(line(long), "Cheapest in-stock price in US stores (checked by DexCompare 22 Dec 2026): $1,234.95 at Flipside Gaming, 1 of 2 US stores in stock.");
+  assert.equal(line(long), "Cheapest in-stock price in US stores (checked by DexCompare 22 Dec 2026): $1,234.95, 1 of 2 US stores in stock.");
   assert.equal(line(long, true), "On TCGplayer (checked by DexCompare 22 Dec 2026): $1,234.95. No US store we check has it in stock.");
   for (const heading of ["Pokémon Ascended Heroes Elite Trainer Box", long, "x".repeat(50), "x".repeat(54), "x".repeat(55), "x".repeat(56), "x".repeat(70), "x".repeat(105)])
     for (const only of [false, true]) assert.match(`${heading} ${line(heading, only)}`.slice(0, 200), /\$1,234\.95/, `${heading.length} characters`);
@@ -139,15 +139,15 @@ test("the cheapest packs page opens with the price of one pack, and what buying 
 
 test("in stock at MSRP opens with the most wanted box and Elite Trainer Box at MSRP or less, each with who has it", () => {
   const rows: MsrpFact[] = [
-    { productType: "Elite Trainer Box", name: "Ascended Heroes Elite Trainer Box", cents: 5499, msrp: 4999, store: "Dear Shop" },
+    { productType: "Elite Trainer Box", name: "Ascended Heroes Elite Trainer Box", cents: 5499, msrp: 4999, store: "Flipside Gaming" },
     { productType: "Elite Trainer Box", name: "Chaos Rising Elite Trainer Box", cents: 4999, msrp: 4999, store: "Flipside Gaming" },
-    { productType: "Elite Trainer Box", name: "Perfect Order Elite Trainer Box", cents: 4499, msrp: 4999, store: "Pack Shop" },
+    { productType: "Elite Trainer Box", name: "Perfect Order Elite Trainer Box", cents: 4499, msrp: 4999, store: "Flipside Gaming" },
     { productType: "Booster Box", name: "Chaos Rising Booster Box", cents: 15898, msrp: 16164, store: null },
   ];
   // The most wanted that is really at MSRP: over it is not "at MSRP", and a cheaper box fewer people want does not lead.
   assert.equal(
     partsText(msrpAnswer(REGIONS.us, rows, DAY)),
-    "At MSRP or less in the US on 22 Dec 2026: Chaos Rising Booster Box $158.98 on TCGplayer (MSRP $161.64), Chaos Rising Elite Trainer Box $49.99 at Flipside Gaming (MSRP $49.99).",
+    "At MSRP or less in the US on 22 Dec 2026: Chaos Rising Booster Box $158.98 on TCGplayer (MSRP $161.64), Chaos Rising Elite Trainer Box $49.99 (MSRP $49.99).",
   );
   assert.deepEqual(msrpAnswer(REGIONS.us, rows.slice(0, 1), DAY), []);
 });
@@ -157,13 +157,13 @@ test("a ranked guide opens with the box at the top, where it is cheapest and wha
   const boxes = [fact("Delta Reign", 14999, "Black Vault Gaming"), fact("Perfect Order", 14999, "Black Vault Gaming"), fact("Chaos Rising", 15999, null)];
   assert.equal(
     partsText(bestAnswer("booster box", REGIONS.us, boxes, DAY)),
-    "Best booster box in the US on 22 Dec 2026: Delta Reign, $149.99 at Black Vault Gaming ($4.17 a pack, 92 stores). Next: Perfect Order $149.99, Chaos Rising $159.99.",
+    "Best booster box in the US on 22 Dec 2026: Delta Reign, $149.99 ($4.17 a pack, 92 stores). Next: Perfect Order $149.99, Chaos Rising $159.99.",
   );
   // TCGplayer asks less than every store: its price is named as its own, with the cheapest store's beside it.
   const etb = fact("Chaos Rising", 5800, null, { perPack: 644, stores: 67, store: { name: "Time Travelers Online", cents: 6499 }, tcgplayer: true });
   assert.equal(
     partsText(bestAnswer("Elite Trainer Box", REGIONS.us, [etb], DAY)),
-    "Best Elite Trainer Box in the US on 22 Dec 2026: Chaos Rising, $58.00 on TCGplayer, $64.99 at Time Travelers Online ($6.44 a pack, 67 stores).",
+    "Best Elite Trainer Box in the US on 22 Dec 2026: Chaos Rising, $58.00 on TCGplayer, $64.99 at a store ($6.44 a pack, 67 stores).",
   );
   // No store known for the price: the price alone. Nothing to rank: no line.
   assert.equal(partsText(bestAnswer("booster box", REGIONS.uk, [fact("Delta Reign", 15000, null, { perPack: 417, stores: 1 })], null)), "Best booster box in the UK today: Delta Reign, £150 (£4.17 a pack, 1 store).");
@@ -212,8 +212,8 @@ test("the drawn line says who checked, how many stores and when, and nothing at 
 
 test("the price, the day and our name stand in the 200 characters an assistant keeps", () => {
   const set = partsText(setAnswer("Pokémon Phantasmal Flames", REGIONS.us, [card("Booster Box", 25505, 44), card("Elite Trainer Box", 9895, 51)], false, DAY));
-  const pre = partsText(preorderAnswer("Phantasmal Flames", REGIONS.au, [{ productType: "Booster Box", cents: 29900, store: "Spellroo Gaming" }, { productType: "Elite Trainer Box", cents: 16900, store: "Grailborne" }], DAY));
-  const home = `Every price. One look. ${partsText(wantedAnswer(REGIONS.nz, { name: "Phantasmal Flames Booster Box", cents: 35999, store: "Game Academia New Zealand", seen: DAY }))}`;
+  const pre = partsText(preorderAnswer("Phantasmal Flames", REGIONS.au, [{ productType: "Booster Box", cents: 29900 }, { productType: "Elite Trainer Box", cents: 16900 }], DAY));
+  const home = `Every price. One look. ${partsText(wantedAnswer(REGIONS.nz, { name: "Phantasmal Flames Booster Box", cents: 35999, seen: DAY }))}`;
   for (const line of [set, pre, home]) assert.ok(`${line} DexCompare checked`.length <= 200, `${line.length}: ${line}`);
 });
 
@@ -285,12 +285,11 @@ test("the landing page's line is a real store's price in every region, and none 
         continue;
       }
       said++;
-      const [, name, price, store] = partsText(parts).match(/^Cheapest (.+) in .+ stores on \d{1,2} [A-Z][a-z]{2} \d{4}: (\S+) at (.+?)\.?$/) ?? [];
+      const [, name, price] = partsText(parts).match(/^Cheapest (.+) in .+ stores on \d{1,2} [A-Z][a-z]{2} \d{4}: (\S+?)\.$/) ?? [];
       const product = wanted.find((p) => p.name === name);
       assert.ok(product, `${r.region}: ${partsText(parts)}`);
       const rows = (await productPage(product.slug, r.market))!.offers.filter((o) => o.inStock);
-      assert.ok(rows.some((o) => o.storeName.replace(/\.$/, "") === store && money(o.priceCents, r.market) === price), `${r.region}: ${price} at ${store} is not a row on that page`);
-      assert.doesNotMatch(store, /tcgplayer|ebay|amazon/i);
+      assert.ok(rows.some((o) => !o.marketplace && money(o.priceCents, r.market) === price), `${r.region}: ${price} is not a store row on that page`);
     }
     assert.ok(said >= 5, `only ${said} regions say a price`);
   } finally {

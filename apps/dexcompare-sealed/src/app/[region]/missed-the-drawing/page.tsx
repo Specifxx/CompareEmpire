@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 import { cache } from "react";
 import { Ago } from "@/components/Ago";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { OutboundLink } from "@/components/OutboundLink";
 import { Empty, Section } from "@/components/Section";
 import { StockPill } from "@/components/StockPill";
 import { StockRow } from "@/components/StockRow";
@@ -12,7 +11,7 @@ import { XpSeen, XpShow } from "@/components/Xp";
 import { lastCheckedAt, type ProductCardData } from "@/lib/data";
 import { fitTitle } from "@/lib/deals";
 import { drawingDay, drawingWindow, vsDrawing, type Drawing } from "@/lib/drawings";
-import { drawingsData, DRAWING_PLACEMENT, type DrawingRow } from "@/lib/drawings-data";
+import { drawingsData, type DrawingRow } from "@/lib/drawings-data";
 import { money, timeAgo } from "@/lib/format";
 import { thumb } from "@/lib/images";
 import { regionOrNotFound, type RegionInfo } from "@/lib/regions";
@@ -41,7 +40,7 @@ export async function generateMetadata({ params }: { params: { region: string } 
   const open = rows.filter((x) => x.best).length;
   const description = open
     ? `Lost the Walmart or Target Pokémon drawing? ${open} of the ${rows.length} products the latest drawings offered are in stock at a US store today. The cheapest price for each, checked twice a day.`
-    : "Lost the Walmart or Target Pokémon drawing? The products the latest drawings offered, and the cheapest US store with each in stock, checked twice a day.";
+    : "Lost the Walmart or Target Pokémon drawing? The products the latest drawings offered, and the lowest US price of each in stock, checked twice a day.";
   return { ...pageMeta({ title: TITLE, description, path: PATH }), title: fitTitle(TITLE) };
 }
 
@@ -62,7 +61,7 @@ export default async function MissedTheDrawingPage({ params }: { params: { regio
         <h1 className="mt-2 ph-h1">Missed the Walmart or Target Pokémon drawing? Here&rsquo;s the cheapest in stock now</h1>
         <p className="ph-lede">
           Walmart and Target now sell their hardest-to-find Pokémon product by drawing, and most people who enter don&rsquo;t win. Every product the latest drawings offered is
-          below, with the cheapest US store that has it in stock today. Prices checked {checked ? <Ago iso={checked.toISOString()} initial={timeAgo(checked)} /> : "twice a day"}.
+          below, with every US store that has it in stock today. Prices checked {checked ? <Ago iso={checked.toISOString()} initial={timeAgo(checked)} /> : "twice a day"}.
         </p>
       </header>
 
@@ -146,7 +145,7 @@ export default async function MissedTheDrawingPage({ params }: { params: { regio
               <a href={next.drawing.source.url} rel="nofollow noopener" target="_blank" className="underline underline-offset-2 hover:text-brand">
                 {next.drawing.source.name}
               </a>
-              ; {next.drawing.retailer}&rsquo;s own drawing page is final. What each costs without winning, at the cheapest US store today:
+              ; {next.drawing.retailer}&rsquo;s own drawing page is final. What each costs without winning, at US stores today:
             </p>
             <ul className="card mt-3 divide-y divide-line">
               {next.rows.map((x) => (
@@ -254,24 +253,9 @@ function DirectRow({ row, r, position }: { row: DrawingRow; r: RegionInfo; posit
         </span>
       </div>
       {row.best ? (
-        <div className="flex items-center gap-3">
-          <OutboundLink
-            href={row.best.href}
-            rel={row.best.rel}
-            retailer={row.best.retailer}
-            placement={DRAWING_PLACEMENT}
-            go={{ region: r.region, store: row.best.storeKey }}
-            item={{ product: row.slug, store: row.best.storeKey, priceCents: row.best.cents, position }}
-            className="btn-primary flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 px-3 text-sm"
-            aria-label={`Buy ${row.name} at ${row.best.storeName} for ${money(row.best.cents, r.market)}`}
-          >
-            <span className="min-w-0 truncate">Buy at {row.best.storeName}</span>
-            <span className="tabular shrink-0">· {money(row.best.cents, r.market)}</span>
-          </OutboundLink>
-          <Link href={href} prefetch={false} className="shrink-0 text-xs font-semibold text-muted underline underline-offset-2 hover:text-ink">
-            Compare {row.listedStores > 1 ? `${row.listedStores} stores` : "prices"}
-          </Link>
-        </div>
+        <Link href={href} prefetch={false} className="btn-primary mt-auto flex min-h-11 items-center justify-center px-3 text-center text-sm">
+          From {money(row.best.cents, r.market)}: compare {row.listedStores > 1 ? `${row.listedStores} stores` : "prices"}
+        </Link>
       ) : (
         <Link href={href} prefetch={false} className="btn min-h-11 text-center text-sm">
           Get a back-in-stock alert

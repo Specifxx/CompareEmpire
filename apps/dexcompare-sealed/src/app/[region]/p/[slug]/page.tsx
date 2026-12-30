@@ -50,7 +50,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { VaultAddButton } from "@/components/vault/VaultAddButton";
 import { StickyBuyBar } from "@/components/StickyBuyBar";
 import { RecentTracker } from "@/components/Recent";
-import { TCGPLAYER_KEY, ebaySearchUrl, offerLink, offerRetailer, tcgplayerAffiliateUrl, tcgplayerSearchUrl, tilePlacement } from "@/lib/affiliate";
+import { ebaySearchUrl, tcgplayerAffiliateUrl, tcgplayerSearchUrl, tilePlacement } from "@/lib/affiliate";
 import { productAdPlan, soldOutAdPlan } from "@/lib/ebay-ads";
 import { ebayFloorFor, rowPacks, tableShape } from "@/lib/ebay-offer-row";
 import { listedSlugs, productPage, setTcgplayerTiles, tcgplayerTiles, type ProductCardData } from "@/lib/data";
@@ -96,7 +96,6 @@ import { BlackFridayStrip } from "@/components/BlackFridayStrip";
 import { bfStripOn, lowCue, lowCueText } from "@/lib/bf-strip";
 import { saleStrip } from "@/lib/black-friday";
 import { isoOfDay } from "@/lib/price-history-days";
-import { rankRows } from "@/lib/shipping-rank";
 import { RememberSealed } from "@/components/ReturnCard";
 
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js, CDN_PAGES), never ISR: an ISR write
@@ -268,30 +267,9 @@ export default async function ProductPage({ params }: { params: { region: string
   // The split card's price (lib/box-split.ts): the cheapest in-stock STORE, never a marketplace row.
   const splitStore = open.find((o) => !o.marketplace) ?? null;
   const topPicks = accessoryTopLive();
-  const bestLink = best ? offerLink(best.store, best.url, r.region, "product-best") : null;
-  // "Price + shipping" (the table's switch): the in-stock offer cheapest with its cheapest measured shipping, for the phone's buy bar.
-  // Null when no in-stock store has a measurement (the bar then stays on the price top in either ranking).
-  const shipRows = open.map((o) => ({ o, open: true, cents: o.priceCents, ship: o.marketplace ? null : shippingCell(o.store, r.market, o.priceCents, (c) => money(c, r.market)) }));
-  const byTotal = rankRows(shipRows, "total")[0];
-  const totalBest = byTotal?.ship ? byTotal : null;
-  const totalLink = totalBest ? offerLink(totalBest.o.store, totalBest.o.url, r.region, "product-best") : null;
   const stores = p.offers.filter((o) => !o.marketplace);
   const openStores = open.filter((o) => !o.marketplace).length;
   const tcgOpen = open.some((o) => o.marketplace);
-  // TCGplayer's comparable open offer (the US only: elsewhere its US$ offer never enters the region's comparison): the
-  // buy bar's "Price + shipping" top compares it by its price, its shipping being at checkout (lib/best-price.ts).
-  const tcgOffer = r.market === "US" ? open.find((o) => o.marketplace) ?? null : null;
-  const tcgLink = tcgOffer ? offerLink(TCGPLAYER_KEY, tcgOffer.url, r.region, "product-best") : null;
-  // The buy bar's "Price + shipping" top: the cheapest delivered store, unless TCGplayer's price beats it and every
-  // store's own price (its shipping is at checkout) — the same winner the card shows in that ranking. Null when no store has measured shipping:
-  // the bar then repeats the price top, as the card does.
-  const totalDelivered = totalBest ? totalBest.o.priceCents + totalBest.ship!.min : null;
-  const totalStore =
-    tcgOffer && tcgLink && best?.marketplace && (totalDelivered == null || tcgOffer.priceCents < totalDelivered)
-      ? { cents: tcgOffer.priceCents, storeName: tcgOffer.storeName, href: tcgLink.href, rel: tcgLink.rel, retailer: offerRetailer(tcgOffer.store, tcgOffer.storeName, r.market), marketplace: true, storeKey: tcgOffer.store, product: p.slug }
-      : totalBest && totalLink
-        ? { cents: totalBest.o.priceCents, totalCents: totalDelivered!, storeName: totalBest.o.storeName, href: totalLink.href, rel: totalLink.rel, retailer: offerRetailer(totalBest.o.store, totalBest.o.storeName, r.market), marketplace: false, storeKey: totalBest.o.store, product: p.slug }
-        : null;
   // Headings name the buyer's choice (owner, 2026-11-30): "Where to buy it now" while something is open, the plain count when all is sold out.
   const lead = open.length ? (pre ? "Where to pre-order it now: " : "Where to buy it now: ") : "Prices at ";
   const tableTitle = !p.offers.length
@@ -584,7 +562,7 @@ export default async function ProductPage({ params }: { params: { region: string
           const cue = lowCue(days, here && (here.inStockStores > 0 || here.marketplaceOpen) ? here.lowestPriceCents : null, today);
           return {
             label: sale.name,
-            cheapest: `${money(best.priceCents, r.market)} ${best.marketplace ? "on" : "at"} ${best.storeName}`,
+            cheapest: `from ${money(best.priceCents, r.market)}${best.marketplace ? ` on ${best.storeName}` : ""}`,
             shipping: ship?.text ?? null,
             checked: best.lastSeen ?? null,
             checkedInitial: best.lastSeen ? timeAgo(best.lastSeen, now) : "",
@@ -900,10 +878,10 @@ export default async function ProductPage({ params }: { params: { region: string
             {splitStore && packs != null && packs >= 6 && (
               <>
                 <XpShow id="x1" arm="on">
-                  <BoxSplit name={p.name} path={`/${r.region}/p/${p.slug}`} market={r.market} packs={packs} cheapest={{ cents: splitStore.priceCents, store: splitStore.storeName }} className="mt-6 max-w-xl" />
+                  <BoxSplit name={p.name} path={`/${r.region}/p/${p.slug}`} market={r.market} packs={packs} cheapest={{ cents: splitStore.priceCents }} className="mt-6 max-w-xl" />
                 </XpShow>
                 <XpShow id="x1" arm="off">
-                  <BoxSplit arrivalOnly name={p.name} path={`/${r.region}/p/${p.slug}`} market={r.market} packs={packs} cheapest={{ cents: splitStore.priceCents, store: splitStore.storeName }} className="mt-6 max-w-xl" />
+                  <BoxSplit arrivalOnly name={p.name} path={`/${r.region}/p/${p.slug}`} market={r.market} packs={packs} cheapest={{ cents: splitStore.priceCents }} className="mt-6 max-w-xl" />
                 </XpShow>
                 <XpSeen id="x1" />
               </>
@@ -1075,15 +1053,8 @@ export default async function ProductPage({ params }: { params: { region: string
         </>
       )}
 
-      {best && bestLink ? (
-        <StickyBuyBar
-          region={r.region}
-          anchor="product-head"
-          preorder={pre}
-          store={{ cents: best.priceCents, storeName: best.storeName, href: bestLink.href, rel: bestLink.rel, retailer: offerRetailer(best.store, best.storeName, r.market), marketplace: best.marketplace, storeKey: best.store, product: p.slug }}
-          totalStore={totalStore}
-          pick={ebayPick}
-        />
+      {best ? (
+        <StickyBuyBar region={r.region} anchor="product-head" preorder={pre} store={{ cents: best.priceCents }} openStores={openStores} />
       ) : (
         <StickyBuyBar region={r.region} anchor="soldout" pick={ebayPick} search={{ href: ebaySearchUrl(ebayQ, r.region, "product-sticky"), line: `Sold out at ${r.adjective} stores` }} />
       )}
