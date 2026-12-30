@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-30T17:13:13.509Z",
+ "generatedAt": "2026-12-30T21:27:09.404Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -268,15 +268,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Shiny Treasure ex Japanese Booster Pack (SV4a)",
-   "url": "https://dexcompare.io/us/p/shiny-treasure-ex-sv4a-japanese-booster-pack",
-   "cents": 1195,
+   "title": "Inferno X Japanese Booster Box (M2)",
+   "url": "https://dexcompare.io/us/p/inferno-x-m2-japanese-booster-box",
+   "cents": 9999,
    "currency": "USD",
-   "store": "Black Wolf Collectibles",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565233_in_1000x1000.jpg",
-   "refCents": 2000,
+   "store": "Burbank Sportscards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/655968_in_1000x1000.jpg",
+   "refCents": 15498,
    "refLabel": "median store price",
-   "savingPct": 40
+   "savingPct": 35
   },
   {
    "kind": "deal",
