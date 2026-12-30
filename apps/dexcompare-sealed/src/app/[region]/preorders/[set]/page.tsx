@@ -5,6 +5,7 @@ import { WebPushButton } from "@/components/WebPushButton";
 import { PriceAlertForm } from "@/components/PriceAlertForm";
 import { setAlertLabel, setAlertPick } from "@/lib/set-alert";
 import Link from "next/link";
+import { SET_GALLERIES } from "@/content/guides";
 import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
 import type { Metadata } from "next";
@@ -353,6 +354,14 @@ export default async function PreorderPage({ params }: Params) {
 
       {/* A blank guide (an automatic page, lib/preorder-guides.ts) has no announced contents: no section. */}
       {reveals.length > 0 && <RevealedCards setName={set.name} region={r.region} cards={reveals} today={today} />}
+
+      {SET_GALLERIES[set.code] && (
+        <p className="mt-8">
+          <Link href={`/${r.region}/guides/${SET_GALLERIES[set.code]}`} prefetch={false} className="btn-primary inline-flex min-h-11 items-center">
+            See every {set.name} card so far, full size
+          </Link>
+        </p>
+      )}
 
       {guide.products.length > 0 && (
       <Section title={`What each ${set.name} product is`} kicker={guide.cardCount ? `${guide.cardCount}${guide.headliners[0] ? ` · headlined by ${guide.headliners[0]}` : ""}` : undefined}>

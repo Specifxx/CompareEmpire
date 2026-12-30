@@ -170,6 +170,7 @@ export const PLACEMENTS = [
   "merch-chase-ebay", // the same table: eBay search link
   "preorder-reveal-tcgplayer", // an upcoming set's pre-order page: its revealed cards (components/RevealedCards.tsx, 2026-12-19)
   "preorder-reveal-chase-tcgplayer", // the same block: the dearest revealed cards picked out
+  "launch-gallery-tcgplayer", // a card opened in a launch card gallery guide (components/GuideGallery.tsx, 2026-12-30)
   // SINGLES IN THE ADS (owner, 2026-12-19; lib/ad-singles.ts): a single card's tile in a TCGplayer ad reads apart from the sealed
   // tiles beside it, so its earnings are attributable. Each is the "-single" twin of the surface's own placement (tilePlacement).
   "gutter-tcg-single",

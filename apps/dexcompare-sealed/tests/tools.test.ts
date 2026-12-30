@@ -316,6 +316,8 @@ test("grading calculator: question-first title, eBay's dated rates in the copy, 
 
 test("a guide's robots tag, canonical and hreflang: one home copy, or each indexed copy its own (2026-12-25)", async () => {
   const { guideHome, GUIDES, guideIndexed, guideRegions } = await import("../src/content/guides");
+  // The page draws the card gallery, whose styles are a CSS module: Node reads it as an empty one.
+  (await import("node:module")).default.createRequire(import.meta.url).extensions[".css"] = (m) => void (m.exports = {});
   const { generateMetadata: guideMeta } = await import("../src/app/[region]/guides/[slug]/page");
   const robots = (m: { robots?: unknown }) => JSON.stringify(m.robots ?? null);
   for (const g of GUIDES) {

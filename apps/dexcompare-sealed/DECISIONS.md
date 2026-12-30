@@ -5039,6 +5039,18 @@ watches. It doesn't have any details there."
   Premium follows a set alert (and the deals list, where there is one). No new pop-up.
 - The collection is free, so it is no longer sold as a Premium feature. `tests/premium-open.test.ts`.
 
+## 2026-12-30 · A card gallery for the next set: Flowing Fists (owner)
+
+"we got to have like a card gallery that has pretty much all the leaks that is formatted in a much nicer way ... and those have to be indexed as
+well ... and same with the other card games."
+
+- `/us/guides/flowing-fists-card-gallery`: one guide, the full-width gallery (`components/launch-gallery/`, the same file as Rift's and MTG's)
+  under its heading, every tile a real 716 x 1000 picture, filters by type and rarity, a full-screen viewer with the card's text.
+- The cards are read daily from TCGCSV by `scripts/launch-cards.ts` (in the chase cards job) into `data/launch/`. The set is `lib/launches.ts`.
+- The English list is not out, so Japan's Aura Seeker stands in, every card marked "Japanese print" and the page's first line saying so. A
+  Japanese card gives way to the English one of the same name and rarity once TCGplayer lists it. Nothing here is a stolen file: both are on sale or shown.
+- One page in Google, the US copy (`guideHome`). No page per card (2026-11-30 stands): a card's link is TCGplayer, tagged `launch-gallery-tcgplayer`.
+- Next set: a line in `LAUNCHES`, a guide with `gallery`, and its code in `SET_GALLERIES` for the pre-order page's button. `tests/launch-cards.test.ts`.
 ## 2026-12-30: Premium in the phone menu opens the page
 
 The live check after the Premium release found that on sites whose phone header has no Premium link, pressing "Premium" in the phone menu
