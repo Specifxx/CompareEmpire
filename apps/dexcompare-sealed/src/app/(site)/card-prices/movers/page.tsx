@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -91,6 +92,7 @@ export default function CardMoversPage() {
         )}
         TCGplayer&rsquo;s market price, which follows recent sales.
       </p>
+      <TitleAds />
       {m.d7.since ? pair("week", m.d7, "Rising this week", "Falling this week", 20, 4) : null}
       {m.d1.since ? pair("day", m.d1, `Rising since ${shortDate(m.d1.since)}`, `Falling since ${shortDate(m.d1.since)}`, 10) : null}
       <p className="mt-8 max-w-3xl text-sm text-muted">

@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { AnswerLine } from "@/components/AnswerLine";
@@ -68,6 +69,7 @@ export default async function BackInStockPage({ params }: { params: { region: st
         <p className="mt-2 text-sm text-muted">
           {data.days > 0 ? `From DexCompare's daily snapshots: ${data.days} ${data.days === 1 ? "day" : "days"} so far${latest ? `, the latest ${latest}` : ""}.` : "DexCompare's daily snapshots are not available right now."}
         </p>
+        <TitleAds />
       </header>
 
       <Section id="back" title="Back in stock" kicker={data.enough ? `Last ${BACK_DAYS} days` : undefined}>

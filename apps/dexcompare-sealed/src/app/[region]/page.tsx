@@ -32,7 +32,7 @@ import { NEAR_RETAIL_PATH } from "@/lib/near-retail";
 import { Tabs, type Tab } from "@/components/Tabs";
 import { Fold, Folds } from "@/components/Fold";
 import { homeRails, hotSingleTiles, regionOverview, tcgplayerTiles, withSingles, type ProductCardData } from "@/lib/data";
-import { InlineAds, PHONE_TOP_ON } from "@/components/InlineAds";
+import { InlineAds } from "@/components/InlineAds";
 import { dealsCopy, dealsInMarket, fitTitle, homeCopy, nearestRegion } from "@/lib/deals";
 import { cardOpen } from "@/lib/compact";
 import { dayMonthYear, money, plural, timeAgo } from "@/lib/format";
@@ -63,7 +63,6 @@ import { homeLine } from "@/lib/home-line";
 import { SITE_NAME } from "@/lib/site";
 import { guideThumbs } from "@/content/guides/thumbs";
 import { rankCards } from "@/lib/home-demand";
-import { CORE_QUIET } from "@/lib/core-quiet";
 import { BoxingDayDeals } from "@/components/BoxingDayDeals";
 import { boxingPush } from "@/lib/boxing-push";
 import { DuelTeaser } from "@/components/DuelTeaser";
@@ -276,13 +275,6 @@ export default async function RegionHome({ params }: { params: { region: string 
   const lowerTiles = [...tcgTiles.slice(BROWSE_MAX), ...tcgTiles.slice(0, BROWSE_MAX)];
   return (
     <div>
-      {/* Phones only: the compact TCGplayer strip at the very top, above the hero (owner, 2026-12-10: "It needs to be at the top"; under
-          the hero it sat 650px down, behind the bottom menu). */}
-      {PHONE_TOP_ON && !CORE_QUIET && (
-        <div className="page mt-3 md:hidden">
-          <InlineAds region={r.region} tiles={tcgTiles} at="top" />
-        </div>
-      )}
       {/* Boxing Day at the very top (owner, 2026-12-25: "the Boxing Day stuff, it should go at the top"); its deals and ad tiles stay under the hero. */}
       {push && <BoxingDayDeals part="band" r={r} push={push} deals={deals.length ? deals : allDeals.slice(0, 8)} total={allDeals.length} capped={allDeals.length >= 24} tiles={tcgTiles} href={`/${r.region}/boxing-day`} className="page mt-3" />}
       <Hero
@@ -391,7 +383,7 @@ export default async function RegionHome({ params }: { params: { region: string 
         <HomeMoving region={r.region} data={{ [r.region]: { deals: deals.length >= 2 ? deals : allDeals, drops: moves?.enough ? moves.down : [], backs: back?.enough ? back.items : [] } }} className="mt-8 sm:mt-10" />
 
         {/* The second pair of banners, under the section above. */}
-        <InlineAds region={r.region} tiles={lowerTiles} className="mt-10" at="bottom" home={!push} />
+        <InlineAds region={r.region} tiles={lowerTiles} className="mt-10" home={!push} />
         {/* Paid featured listings (lib/featured-ads.ts): drawn in the browser from RiftCompare's feed, nothing when there are none. */}
         <FeaturedAds region={r.market} className="mt-2" />
 

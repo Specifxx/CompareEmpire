@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -40,6 +41,7 @@ export default function CardPricesHub() {
       <p className="mt-3 max-w-3xl text-muted">
         {total.toLocaleString("en-US")} English cards in {sets.length} sets, at TCGplayer in US dollars and Cardmarket in euros. Updated {shortDate(generatedAt.slice(0, 10))}.
       </p>
+      <TitleAds />
       <CardSearchForm className="mt-5 max-w-xl" />
       {movers && (
         <Link href={`${CARDS_HUB}/movers`} prefetch={false} className="chip mt-4 inline-flex py-2">

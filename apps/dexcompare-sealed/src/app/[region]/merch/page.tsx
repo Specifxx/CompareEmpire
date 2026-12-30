@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -52,6 +53,7 @@ export default function MerchHub({ params }: { params: { region: string } }) {
       <Breadcrumbs items={[{ href: `/${r.region}`, label: r.name }, { label: "Merch & games" }]} />
       <h1 className="ph-h1">Pokémon merch, games and LEGO in {r.inName}</h1>
       <p className="ph-lede">The Pokémon things people buy beyond the cards: Switch games, LEGO sets, plush, figures and card accessories, with Amazon and eBay side by side.</p>
+      <TitleAds />
       <nav aria-label="Merch categories" className="mt-5 flex flex-wrap gap-2">
         {MERCH_CATEGORIES.map((c) => (
           <Link key={c.slug} href={merchPath(r.region, c.slug)} prefetch={false} className="chip">

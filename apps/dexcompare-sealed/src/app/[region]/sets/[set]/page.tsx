@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import { PageFan } from "@/components/home/PageFan";
 import { ReleaseWatch } from "@/components/premium/ReleaseWatch";
 import { WeeklyDropsBox } from "@/components/WeeklyDropsBox";
@@ -14,7 +15,6 @@ import { AnswerLine } from "@/components/AnswerLine";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { NoPreFooter, setSealedHighlight } from "@/components/Ebay";
 import { EbayStrip } from "@/components/EbayStrip";
-import { InlineAds } from "@/components/InlineAds";
 import { ChaseCards } from "@/components/ChaseCards";
 import { BoxValueLink } from "@/components/box-worth/BoxValueLink";
 import { boxValueHref, boxValueKinds } from "@/lib/box-ev/links";
@@ -196,6 +196,7 @@ export default async function SetPage({ params }: { params: { region: string; se
           </ul>
         </div>
         </div>
+        <TitleAds tiles={tcgTiles} about={s} />
         {headline && headline.lowestPriceCents != null && headline.slug !== way?.p.slug && (
           <Link prefetch={false} href={`/${r.region}/p/${headline.slug}`}
             className="mt-3 inline-flex min-h-11 flex-wrap items-center gap-x-2 rounded-lg text-sm font-semibold text-ink hover:underline">
@@ -326,9 +327,6 @@ export default async function SetPage({ params }: { params: { region: string; se
       </Section>
       {/* Chase cards (lib/chase-cards.ts, 2026-11-30): below the sealed products, never above a price; no card pages of our own. */}
       <ChaseCards setName={s.name} region={r.region} cards={chaseFor(s.slug)} />
-      {/* The page's one TCGplayer block, after the products and chase cards and before the reading matter (owner, 2026-12-27: "smarter ad
-          placements"), this set's own products first. It sat at the very end of the page until then. */}
-      <InlineAds region={r.region} tiles={tcgTiles} className="mt-10" about={s} />
       {boxValueKinds(s.code).length > 0 && <BoxValueLink href={boxValueHref(r.region, s.slug)} setName={s.name} kind={boxValueKinds(s.code)[0]} />}
       {perPack.length > 0 && (
         <Section id="per-pack" title={perPackHeading(perPack)} kicker={`Per booster pack, ${pre ? "cheapest pre-order" : "in stock now"}`}>

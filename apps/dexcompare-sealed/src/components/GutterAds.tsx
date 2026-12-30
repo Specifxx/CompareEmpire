@@ -20,6 +20,7 @@ import type { TcgplayerTile } from "@/lib/data";
 import { tcgAdPrice } from "@/lib/ad-price";
 import { thumb } from "@/lib/images";
 import type { Region } from "@/lib/regions";
+import { useRailTop } from "@/lib/use-rail-top";
 import { OutboundLink } from "./OutboundLink";
 import { useSoftRegion } from "./RegionSuggest";
 
@@ -63,9 +64,9 @@ function useWide(): boolean {
   return wide;
 }
 
-/** ON since 2026-12-06 (owner: side rails on the empty wide-screen sides). Was OFF 2026-12-03 (the eBay column, no clicks). */
-// Side rails OFF (owner, 2026-12-21: "too much of us, repels people"; 6-20 Dec they earned A$128 tagged). Flip to true to restore.
-export const GUTTER_ADS_ON = false;
+/** OFF 21 to 30 Dec 2026 ("too much of us, repels people"). ON again (owner, 2026-12-30: "Why are the TCGPlayer ads listings at the bottom of
+ *  every page. They should be higher up or on the sides"; "for pages like the homepage … put it on the sides"). */
+export const GUTTER_ADS_ON: boolean = true;
 
 export function GutterAds(props: { region: Region; tiles: TcgplayerTile[]; sides?: "both" | "right" }) {
   if (!GUTTER_ADS_ON) return null;
@@ -75,7 +76,8 @@ export function GutterAds(props: { region: Region; tiles: TcgplayerTile[]; sides
 function GutterAdsOn({ region, tiles, sides = "both" }: { region: Region; tiles: TcgplayerTile[]; sides?: "both" | "right" }) {
   const wide = useWide();
   const pathname = usePathname();
-  if (!wide) return null;
+  const top = useRailTop(wide, pathname);
+  if (!wide || top === null) return null;
   // Boxes and cases (owner, 2026-12-18; lib/sealed-rank.ts): on a set's page that set's case, then box, take the first tiles.
   const set = /\/sets\/([^/?#]+)/.exec(pathname ?? "")?.[1] ?? null;
   // One in three a single card (owner, 2026-12-19; lib/ad-singles.ts): the pin reorders the sealed tiles only, then the split is dealt
@@ -84,8 +86,8 @@ function GutterAdsOn({ region, tiles, sides = "both" }: { region: Region; tiles:
   const { left, right } = splitSides(ordered.slice(0, GUTTER_TILES), sides);
   return (
     <>
-      {sides === "both" && left.length >= PER_SIDE && <Rail side="left" tiles={toItems(left, region)} />}
-      {right.length >= PER_SIDE && <Rail side="right" tiles={toItems(right, region)} />}
+      {sides === "both" && left.length >= PER_SIDE && <Rail side="left" tiles={toItems(left, region)} top={top} />}
+      {right.length >= PER_SIDE && <Rail side="right" tiles={toItems(right, region)} top={top} />}
     </>
   );
 }
@@ -107,9 +109,9 @@ function toItems(tiles: TcgplayerTile[], region: Region): Tile[] {
   }));
 }
 
-function Rail({ side, tiles }: { side: "left" | "right"; tiles: Tile[] }) {
+function Rail({ side, tiles, top }: { side: "left" | "right"; tiles: Tile[]; top: number }) {
   return (
-    <div className={`gutter-ads gutter-ads-${side}`} data-ad={TCG}>
+    <div className={`gutter-ads gutter-ads-${side}`} data-ad={TCG} style={top ? { top } : undefined}>
       <p className="gutter-ad-label">Ad</p>
       <ul role="list" className="gutter-list">
         {tiles.map((t) => (

@@ -4,7 +4,7 @@ import { Header } from "@/components/Header";
 import { HolidayStrip } from "@/components/HolidayStrip";
 import { SoftRegionSlot } from "@/components/SoftRegionSlot";
 import { REGION_LIST } from "@/lib/regions";
-import { SiteAdsBelow, SiteAdsFixed } from "@/components/SiteAds";
+import { SiteAdsBelow, SiteAdsFixed, SiteAdsProvider } from "@/components/SiteAds";
 
 // The pages with no region of their own (the landing page, About, the blog, the legal pages) get the whole header too (owner,
 // 2026-10-28), for the visitor's region (built for the default one on the server). ONE navigation since 2026-11-13 (owner: "we're
@@ -19,7 +19,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       {/* Each region's bar, the visitor's shown (owner, 2026-12-25: "it says US for all regions"); the US one in the server's HTML. */}
       <SoftRegionSlot slots={Object.fromEntries(REGION_LIST.map((r) => [r.region, <HolidayStrip key={r.region} region={r.region} />]))} />
       <main id="main" className="relative min-h-[100svh] min-w-0 flex-1">
-        {children}
+        <SiteAdsProvider>{children}</SiteAdsProvider>
         <SiteAdsBelow />
         {/* Advertisers' box (owner, 2026-12-07): approved company ads, drawn in the browser; nothing while there are none. */}
         <SponsorAds site="dex" />
