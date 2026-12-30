@@ -1,3 +1,4 @@
+import { PremiumLine } from "@/components/plans/PremiumLine";
 import { MoreRow } from "@/components/MoreRow";
 import { WeeklyDropsBox } from "@/components/WeeklyDropsBox";
 import { weeklyBoxLive } from "@/lib/weekly-box";
@@ -237,6 +238,7 @@ export default async function DealsPage({ params }: { params: { region: string }
 
       {/* The weekly price-drops email, one field (components/WeeklyDropsBox.tsx, 2026-11-12). */}
       {weeklyBoxLive() && <WeeklyDropsBox site={ALERT_SITE_KEY} region={r.market} siteName="DexCompare" placement="deals" className="mt-12 max-w-2xl" buttonClassName="btn-primary" />}
+      <PremiumLine at="deals" region={r.region} />
       <FamilyCluster kind="deal" region={r.region} />
 
       <aside className="mt-14 rounded-xl border border-line bg-raised p-5 text-sm leading-6 text-muted sm:p-6" aria-labelledby="how-deals">
