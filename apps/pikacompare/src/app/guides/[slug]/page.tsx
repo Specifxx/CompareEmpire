@@ -6,7 +6,9 @@ import { TileBody } from "@/components/ProductTile";
 import { ARTICLE_BY_SLUG, ARTICLES, type Block } from "@/lib/articles";
 import { catalogue, KIND_LABEL, type Kind } from "@/lib/data";
 import { GUIDE_BY_SLUG, guidePicks, picksFor, saving } from "@/lib/gifts";
-import { money } from "@/lib/regions";
+import { packByBox, packBySet, type PackPrice } from "@/lib/pack-prices";
+import { money, type Region } from "@/lib/regions";
+import { storyBars, storyFigures, storyShelf, storyTimeline } from "@/lib/story";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -22,6 +24,25 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 
 const NOW = Date.now();
 const KINDS: Kind[] = ["mini-tin", "tin", "collection", "etb", "bundle", "build-battle", "box"];
+
+const Html = ({ html }: { html: string }) => <div dangerouslySetInnerHTML={{ __html: html }} />;
+
+/** Bars of the price of one pack, one list per region; a region without three to compare says so instead. */
+function PackBars({ rows, caption, bar }: { rows: (r: Region) => PackPrice[]; caption: (x: PackPrice[]) => string; bar: (x: PackPrice, r: Region) => { label: string; show: string; note: string } }) {
+  return (
+    <PerRegion>
+      {(r) => {
+        const list = rows(r);
+        return list.length >= 3 ? (
+          <Html html={storyBars(caption(list), list.map((x) => ({ ...bar(x, r), value: x.perPack })))} />
+        ) : (
+          <p className="muted">Too few stores in your country have these in stock today to compare them fairly.</p>
+        );
+      }}
+    </PerRegion>
+  );
+}
+const linked = (x: PackPrice, text: string) => `<a href="/p/${x.product.slug}">${text}</a>`;
 
 function Live({ b }: { b: Block }) {
   const { products } = catalogue();
@@ -70,6 +91,24 @@ function Live({ b }: { b: Block }) {
       </PerRegion>
     );
   }
+  if (b.live === "pack-by-set") {
+    return (
+      <PackBars
+        rows={(r) => packBySet(products, r)}
+        caption={() => "Cheapest single pack in stock today, before delivery"}
+        bar={(x, r) => ({ label: linked(x, x.set), show: money(x.cents, r), note: `${x.stores} stores have it` })}
+      />
+    );
+  }
+  if (b.live === "pack-by-box") {
+    return (
+      <PackBars
+        rows={(r) => packByBox(products, r)}
+        caption={(l) => `${l[0].set}: what one pack works out at in each box today`}
+        bar={(x, r) => ({ label: linked(x, x.kind === "pack" ? "A single pack" : KIND_LABEL[x.kind]), show: `${money(x.perPack, r)} a pack`, note: x.packs === 1 ? "bought on its own" : `${money(x.cents, r)} for ${x.packs} packs` })}
+      />
+    );
+  }
   const g = GUIDE_BY_SLUG.get(b.guide);
   if (!g) return null;
   return (
@@ -82,6 +121,14 @@ function Live({ b }: { b: Block }) {
   );
 }
 
+function shelfPhotos(names: string[]) {
+  const { products } = catalogue();
+  return names.flatMap((n) => {
+    const p = products.find((x) => x.name === n && x.image);
+    return p ? [{ src: p.image!, alt: p.name, href: `/p/${p.slug}` }] : [];
+  });
+}
+
 export default function Article({ params }: { params: { slug: string } }) {
   const a = ARTICLE_BY_SLUG.get(params.slug);
   if (!a) notFound();
@@ -92,7 +139,7 @@ export default function Article({ params }: { params: { slug: string } }) {
       </nav>
       <h1>{a.title}</h1>
       <p className="lede">{a.summary}</p>
-      <ArticleThumb slug={a.slug} />
+      {a.blocks.some((b) => "shelf" in b) ? null : <ArticleThumb slug={a.slug} />}
       {a.blocks.map((b, i) =>
         "p" in b ? (
           <p key={i}>{b.p}</p>
@@ -104,6 +151,16 @@ export default function Article({ params }: { params: { slug: string } }) {
               <li key={x}>{x}</li>
             ))}
           </ul>
+        ) : "shelf" in b ? (
+          <Html key={i} html={storyShelf(shelfPhotos(b.shelf))} />
+        ) : "figures" in b ? (
+          <Html key={i} html={storyFigures(b.figures)} />
+        ) : "timeline" in b ? (
+          <Html key={i} html={storyTimeline(b.timeline)} />
+        ) : "see" in b ? (
+          <p key={i}>
+            {b.before} <a href={`/guides/${b.see}`}>{ARTICLE_BY_SLUG.get(b.see)!.title}</a>
+          </p>
         ) : (
           <Live key={i} b={b} />
         ),

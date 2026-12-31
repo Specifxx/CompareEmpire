@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
+import "./story.css";
 import RegionPicker from "@/components/RegionPicker";
 import OutboundLink from "@/components/OutboundLink";
 import { REGION_BOOT } from "@/lib/regions";

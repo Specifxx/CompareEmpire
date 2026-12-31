@@ -976,6 +976,17 @@ products and mostly link to each other, and Google has taken most of them out wh
   February (its release push). Undo: take `nofollow` off again; the tests that pin it say where.
 - Details: `apps/dexcompare-sealed/DECISIONS.md`, same date.
 
+## 2026-12-29: PikaCompare's new-year guide is about the price of one pack
+
+The owner asked for a guide on every site. DexCompare already covers 2027's releases for collectors, so PikaCompare answers a parent's
+question: `/guides/how-much-is-a-pack-of-pokemon-cards`.
+
+- Two live lists, one per region (`src/lib/pack-prices.ts`): the cheapest loose pack of each set since 2025, and the newest set's price
+  per pack in each kind of box. A product needs three stores in that region; a region with fewer than three rows says so.
+- Pack counts (6, 9, 4 and 36) are DexCompare's sourced ones. The typed figures are US store prices of 29 December 2026 and say so.
+- The moving blocks (`src/lib/story.ts`, `src/app/story.css`) are scroll-driven CSS with no script: transforms only, off for reduced motion.
+- `tests/pack-guide.test.ts`.
+
 ## 2026-12-29 · The home page shows what the site does while you scroll, and the search box can be tried with a tap (owner)
 
 "when you scroll down, it visually like shows you like what our website does ... like the price rows and everything in a very, very like very cool
