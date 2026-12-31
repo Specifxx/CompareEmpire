@@ -181,12 +181,8 @@ export const XP_TESTS: readonly XpTest[] = [
   //    Goal: paid clicks per visit, then tcg; guard: buy. SEQUENTIAL (TCGEmpire experiments.ts gw1, pooled with MTG Compare). Replaces
   //    the OP under-table test planned for 11 Jan. Remove rule: paid not up or buy down, the row goes; else it ships.
   { id: "gw1", arms: ["off", "on"], start: "2026-12-21T00:00:00Z", end: "2027-01-04T00:00:00Z" },
-  // cm1 REVENUE (boxes and cases W2, owner 2026-12-18: "yes we need boxes and cases everywhere"; pooled with MTG Compare). A box's price
-  //    list (product page and quick view) carries one line under the paid rows, "Case of N: $X at TCGplayer (≈ $Y a box) · Ad", straight
-  //    to TCGplayer's listing of the same set's case (lib/case-line.ts, components/CaseLine.tsx), against none (off). The count and the
-  //    per-box figure only from the case's own title. Rows and their order never change. Exposure: a box list that could draw the line.
-  //    Goals: paid, then buy, then tcg; guard buy. SEQUENTIAL (TCGEmpire experiments.ts cm1). Starts after f1 and k1 end.
-  { id: "cm1", arms: ["off", "line"], start: "2027-01-02T00:00:00Z", end: "2027-01-16T00:00:00Z" },
+  // cm1 (one line to the set's case at TCGplayer for half of visitors, 2-15 Jan 2027) was CLOSED before it started: since 31 Dec 2026 every
+  //    visitor gets the fuller block, eBay and TCGplayer (owner: "More booster boxes and cases need buy click links pls"; lib/case-buy.ts).
   // lb1 REVENUE, A/B/C (owner, 2026-12-29: "a leaderboard ad to either eBay or TCGPlayer that's nicely designed and do some testing to see
   //    if it actually earns money on tcgprices and dexcompare"): one wide ad bar at the top of the shopping pages (products, sets, types, sealed lists), under the header and
   //    above the title. A third of visitors each: "off" (the holdout), "ebay", "tcg". The coin picks the shop, so the test answers both

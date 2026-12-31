@@ -18,7 +18,7 @@ import { rankCards } from "@/lib/home-demand";
 import { boxingPush } from "@/lib/boxing-push";
 import { BoxingDayDeals } from "@/components/BoxingDayDeals";
 import { SoftRegionSlot } from "@/components/SoftRegionSlot";
-import { boxFirstTiles, hotSingleTiles, railTcgplayerTiles, tcgplayerTiles, withSingles, type TcgplayerTile } from "@/lib/data";
+import { homeAdTiles, boxFirstTiles, hotSingleTiles, railTcgplayerTiles, tcgplayerTiles, withSingles, type TcgplayerTile } from "@/lib/data";
 import { HomeRegionGrid } from "@/components/HomeRegionGrid";
 import { RegionChips } from "@/components/RegionChips";
 import { regionPicks } from "@/lib/picks";
@@ -84,6 +84,7 @@ const HERO_LINKS: Way[] = [
 export default async function Landing() {
   // The phone dock's TCGplayer tiles, as on the region pages (this page is force-dynamic: read per request, never at build).
   // One tile in three a hot single card (owner, 2026-12-19; lib/ad-singles.ts).
+  const adTiles = await homeAdTiles().catch(() => []);
   const [railTiles, gutterTiles] = await Promise.all([
     tcgplayerTiles({ minCents: FEATURE_MIN_USD_CENTS }).then((t) => withSingles(t, hotSingleTiles([]))).catch((): TcgplayerTile[] => []),
     railTcgplayerTiles(30).then((t) => withSingles(boxFirstTiles(t, 20), hotSingleTiles(t))).catch((): TcgplayerTile[] => []),
@@ -143,7 +144,7 @@ export default async function Landing() {
       <Hero
         art={hotSingleTiles([]).slice(0, RAIN).map((t) => thumb(t.imageUrl, 400))}
         sign={<GiveawaySign />}
-        ad={<SoftHeroAd tiles={railTiles} />}
+        ad={<SoftHeroAd tiles={adTiles} />}
         hand={<SoftHeroHand initial={picks.slice(0, HAND)} />}
         ways={<SoftWaysIn links={HERO_LINKS} />}
         foot={<MsrpLink />}
@@ -172,7 +173,7 @@ export default async function Landing() {
         </div>
       </Hero>
       {/* The ads right under the hero, the page's full width (owner, 2026-12-28: "the very, very top … right under the hero"). */}
-      <SoftBrowseAds tiles={railTiles} />
+      <SoftBrowseAds tiles={adTiles} />
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/FlagshipSisters.tsx). */}
       <FlagshipSisters className="mt-4 max-md:hidden" />
 

@@ -141,7 +141,11 @@ export const PLACEMENTS = [
   "product-tcg-also", // the test kit's r1 (lib/xp.ts, 5-19 Dec 2026): "Also on TCGplayer" under the best-price card
   "goes-with", // gw1 (lib/xp.ts, owner 2026-12-21): "Goes with this" under the price table, this set's case, box or bundle on TCGplayer
   "guide-box", // boxes and cases W6 (owner, 2026-12-18): a set guide's "Open the set" box, the set's case and box on TCGplayer
-  "case-line", // cm1 (boxes and cases W2, 2 Jan 2027): a box price list's "Case of N at TCGplayer" line under the paid rows
+  // The sealed case above a box's price rows, on its page and in its quick view (components/CaseBuy.tsx, owner 2026-12-31).
+  "item-case-ebay",
+  "item-case-tcg",
+  "quickview-case-ebay",
+  "quickview-case-tcg",
   "tile-tcg", // the test kit's tt1 (lib/xp.ts, 18 Dec 2026 - 1 Jan 2027): "or TCGplayer US$…" under a product tile's View deals button
   "ebay-sale-popup", // the eBay arm of the pop-up advertiser test (lib/popup-ab.ts, 3-10 Dec 2026, owner 2026-12-03)
   "ebay-takeover", // the takeover test swapped to eBay (owner, 2026-12-15; lib/takeover.ts TAKEOVER_STORE)
