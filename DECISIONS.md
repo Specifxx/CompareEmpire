@@ -1001,3 +1001,20 @@ dynamic visual way", and "some suggestions in the search bar for people to click
 - `HomeStory` moves from right under the hero to below the ads, the moving prices, the product rows and the guides, just above the page's closing
   text and questions. This replaces the place given in the entry above. The story itself and the searches under the search box are unchanged.
 - Never put it above an ad, a price row or a product row again. `tests/home-story-place.test.ts`.
+
+## 2026-12-31 · A fast scroll speeds the home page's scroll animations up and skips none (owner)
+
+"if I scroll relatively or moderately fast then it skips a lot of the animations which sucks - it should just speed it up but not skip them".
+Measured: even a steady 500 pixels a second showed step 1 and then nothing until the scroll rested, because a passing scroll was kept from
+changing anything (2026-12-29) and then went straight to the last. That rule is gone.
+
+- `components/home/use-moving-stage.ts` (the same file on every site): the steps follow the scroll one after another, up or down, none left out.
+  When the scroll is quicker than they are, every animation on the stage runs quicker (its playback rate, at most 6 times, no step under 240 ms)
+  and is back at its calm pace once it has caught up. A tap still goes straight there; reduced motion is unchanged.
+- The stage stands still a little longer (56% of a screen for a step of the story, was 42; 44% for a board of moving prices where there is one,
+  was 38), so that a quick scroll has room for all of them.
+- The story's search results had been there before the search was typed (the CSS variable they wait for was out of their reach). They now arrive as
+  it is typed, and the typing is a fifth quicker.
+- Checked at 500 to 5,000 pixels a second, with thumb flicks on a slowed phone and with a wheel: every step shows up to about 1,500 a second and
+  on repeated flicks. A single sweep of three or more screens a second can carry the stage off the screen before its last step.
+  `tests/price-story.test.ts`.
