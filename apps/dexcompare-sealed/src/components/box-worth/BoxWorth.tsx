@@ -5,15 +5,25 @@
 // Everything is worked out from the counted pull rates and TCGplayer's US$ market prices that the server sent (lib/box-ev): the
 // average, 2,000 simulated boxes (seeded, so the server's HTML and the browser agree and nothing moves on load), what a box holds and
 // the best pulls. The reader's controls (box or bundle; which cards count; the price they were offered) only re-run the sums. No
-// prompt, nothing stored, no request.
+// prompt. "Edit values" (components/rip, 2026-12-31) lets them type their own pull rates, packs, price and cut-off: kept in their
+// browser only, per set, and shared with the pack opener under the answer. Ours stay the defaults, one press away.
 import { useEffect, useId, useMemo, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
+import { track } from "@vercel/analytics";
+import { OpenPacks } from "@/components/box-worth/OpenPacks";
+import { EditValues } from "@/components/rip/EditValues";
+import { change, edited, type Edits } from "@/components/rip/kit";
+import { useEdits } from "@/components/rip/use-edits";
 import { cardImage } from "@/lib/card-prices";
 import { boxEv, histogram, quantile, shareAtLeast, simulate } from "@/lib/box-ev/model";
+import { DEX_ODDS_SOURCE, viewSource, withEdits } from "@/lib/box-ev/rip";
 import { asBooster, boxOdds, KIND_LABEL, KIND_WORD, perBoxText, typedPrice, type BoxView } from "@/lib/box-ev/shared";
 import type { BoxKind } from "@/lib/box-ev/types";
 
 export interface BoxWorthProps {
+  setSlug: string;
+  /** The set page, for a box no store has. */
+  setHref: string;
   setName: string;
   boxes: BoxView[];
   /** Per kind: the cheapest in-stock US price the verdict opens on, and the reader's own market's when that isn't the US (never converted). */
@@ -125,26 +135,45 @@ function Distribution({ sorted, price, ev, kind }: { sorted: number[]; price: nu
   );
 }
 
-export function BoxWorth({ setName, boxes, prices, smallCount }: BoxWorthProps) {
+export function BoxWorth({ setSlug, setHref, setName, boxes, prices, smallCount }: BoxWorthProps) {
   const id = useId();
   const kinds = boxes.map((b) => b.kind);
   const [kind, setKind] = useState<BoxKind>(kinds[0]);
-  const [floor, setFloor] = useState<number>(DEFAULT_FLOOR);
-  const [typed, setTyped] = useState("");
   // A product page links its own kind: "#bundle" opens on the bundle (the page is one cached copy, so the choice rides in the hash).
   useEffect(() => {
-    const h = window.location.hash.slice(1);
-    if ((h === "box" || h === "bundle") && kinds.includes(h)) setKind(h);
+    const [k, open] = window.location.hash.slice(1).split("-") as [BoxKind, string | undefined];
+    if (kinds.includes(k)) setKind(k);
+    // "#box-open": straight to the pack opener.
+    if (open) document.getElementById("open")?.scrollIntoView();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const view = boxes.find((b) => b.kind === kind) ?? boxes[0];
-  const booster = useMemo(() => asBooster(view), [view]);
-  const ev = useMemo(() => boxEv(booster, floor), [booster, floor]);
-  const evAll = useMemo(() => boxEv(booster, 0), [booster]);
-  const sim = useMemo(() => simulate(booster, SIM_BOXES, SEED, floor), [booster, floor]);
+  const ours = boxes.find((b) => b.kind === kind) ?? boxes[0];
   const store = prices[kind]?.us ?? null;
+  const products = useMemo(() => boxes.map((b) => ({ kind: b.kind, packs: b.packs, price: prices[b.kind]?.us?.cents ?? null })), [boxes, prices]);
+  const base = useMemo(() => viewSource(setSlug, setName, ours, products), [setSlug, setName, ours, products]);
+  const [edits, save] = useEdits(base.src);
+  const mine = edited(edits);
+  const floor = edits?.floor ?? DEFAULT_FLOOR;
+  const sell = edits?.sell ?? 1;
+  const view = useMemo(() => withEdits(ours, base, edits), [ours, base, edits]);
+  const booster = useMemo(() => asBooster(view), [view]);
+  const ev = useMemo(() => boxEv(booster, floor) * sell, [booster, floor, sell]);
+  const evAll = useMemo(() => boxEv(booster, 0) * sell, [booster, sell]);
+  const sim = useMemo(() => simulate(booster, SIM_BOXES, SEED, floor).map((v) => v * sell), [booster, floor, sell]);
+  const setFloor = (f: number) => {
+    const n: Edits = { ...edits, floor: f };
+    if (f === DEFAULT_FLOOR) delete n.floor;
+    save(edited(n) ? n : null);
+  };
+  // The price box: what is being typed stays as typed; what it reads to is this visitor's own price, here and in the sheet.
+  const [draft, setDraft] = useState<string | null>(null);
+  const own = edits?.price?.[kind] ?? null;
+  const typed = draft ?? (own != null ? (own / 100).toFixed(2) : "");
+  const setTyped = (t: string) => {
+    setDraft(t);
+    save(change(edits, "price", kind, typedPrice(t)));
+  };
   const local = prices[kind]?.local ?? null;
-  const own = typedPrice(typed);
   const price = own ?? store?.cents ?? null;
   const beat = price != null ? shareAtLeast(sim, price) : null;
   const diff = price != null ? ev - price : null;
@@ -161,7 +190,7 @@ export function BoxWorth({ setName, boxes, prices, smallCount }: BoxWorthProps) 
           options={kinds.map((k) => ({ value: k, label: KIND_LABEL[k] }))}
           onChange={(k) => {
             setKind(k);
-            setTyped("");
+            setDraft(null);
             try {
               history.replaceState(null, "", `#${k}`);
             } catch {
@@ -196,6 +225,10 @@ export function BoxWorth({ setName, boxes, prices, smallCount }: BoxWorthProps) 
               )}
             </p>
             {smallCount && <p className="mt-2 max-w-prose text-sm text-muted">{smallCount}</p>}
+            <div className="rip mt-5 flex flex-wrap items-center gap-3">
+              <EditValues src={base.src} product={kind} edits={edits} onChange={save} money={(c) => usd(c)} sign="$" source={DEX_ODDS_SOURCE} onOpen={() => track("pack_open", { k: "edit" })} />
+              <span className="text-xs text-muted">{mine ? "Every number here uses your values." : "Set your own pull odds, packs and price."}</span>
+            </div>
             <div className="mt-5">
               <div aria-hidden="true" className="mb-2 text-xs font-semibold text-muted">
                 Count cards worth
@@ -213,6 +246,7 @@ export function BoxWorth({ setName, boxes, prices, smallCount }: BoxWorthProps) 
                 <input
                   value={typed}
                   onChange={(e) => setTyped(e.target.value)}
+                  onBlur={() => setDraft(null)}
                   inputMode="decimal"
                   autoComplete="off"
                   placeholder={store ? (store.cents / 100).toFixed(2) : "0.00"}
@@ -253,7 +287,9 @@ export function BoxWorth({ setName, boxes, prices, smallCount }: BoxWorthProps) 
         )}
       </section>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <OpenPacks setSlug={setSlug} setName={setName} kind={kind} products={products} buyHref={(k) => prices[k]?.local?.href ?? prices[k]?.us?.href ?? setHref} />
+
+      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <section aria-labelledby={`${id}-dist`} className="card min-w-0 p-5 sm:p-6">
           <h2 id={`${id}-dist`} className="text-xl font-bold">
             {SIM_BOXES.toLocaleString("en-US")} {many(kind)}, opened
