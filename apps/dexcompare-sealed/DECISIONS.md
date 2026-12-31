@@ -5188,3 +5188,18 @@ first and a box between each, then the most popular in the same order; past US$4
 in the same release, a day into a fourteen-day test, and TCG Prices' bar already did the same: the arms stay comparable.
 TCGplayer's ad pool (the 36 most looked-at products) held no case at all, so the bar and "Suggested for you" could only show eBay's:
 `/api/ad-tiles` now also answers `cases`, the popular sets' own. `tests/leaderboard.test.ts`.
+
+## 2026-12-31 · Edit values, and a pack that opens like a pack (owner)
+
+"There should be like a little button where it says like edit values, like where you can edit like the odds and stuff, and adjust the calculators based on
+people's own odds. Even though we have the defaults"; "make it feel like a real pack opening experience."
+
+- `components/rip/` is ONE kit, the same files on every site with a pack opener (first copy: `compare-empire/ripthebox`; change it there first). This site's part is
+  `lib/box-ev/rip.ts` (rates, cards, prices) and the colours on `.rip` in `globals.css`.
+- `/box-value/<set>`: "Open virtual packs" under the answer. A box of packs, a foil pack you tear by swiping, cards turned one by one, a hit kept face down until pressed.
+  Sound, Fast and Motion are switches; reduced motion turns the 3D off. The wrapper is our own drawing, never The Pokémon Company's art. A game: nothing to pay, nothing to win.
+  Its cards load only when it comes near the screen (`/api/opener/<set>`, held by the CDN).
+- **Edit values** on the same page: the rate of each rarity, packs, price paid, smallest card worth counting, what cards sell for. The counted rates stay the defaults, sit
+  beside every changed value and come back with one press. Kept in the visitor's browser per set, one set of odds for the box and the bundle. The defaults did not change.
+- A rarity nobody has counted still adds nothing and is still named as left out; it is not offered as a value to edit, because we have no rate to start from.
+- `tests/pack-opener.test.ts` (the opener's average is the page's own, for every box and bundle), `tests/rip-kit.test.ts` (the same file on every site).
