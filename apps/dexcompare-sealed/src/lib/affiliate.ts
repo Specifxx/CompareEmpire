@@ -146,6 +146,11 @@ export const PLACEMENTS = [
   "item-case-tcg",
   "quickview-case-ebay",
   "quickview-case-tcg",
+  // Cases with buy buttons at the top of a cases page and of a set page's products (CaseShelf, the same day).
+  "cases-case-ebay",
+  "cases-case-tcg",
+  "set-case-ebay",
+  "set-case-tcg",
   "tile-tcg", // the test kit's tt1 (lib/xp.ts, 18 Dec 2026 - 1 Jan 2027): "or TCGplayer US$…" under a product tile's View deals button
   "ebay-sale-popup", // the eBay arm of the pop-up advertiser test (lib/popup-ab.ts, 3-10 Dec 2026, owner 2026-12-03)
   "ebay-takeover", // the takeover test swapped to eBay (owner, 2026-12-15; lib/takeover.ts TAKEOVER_STORE)

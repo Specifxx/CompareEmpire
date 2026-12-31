@@ -56,7 +56,7 @@ test("the landing page: the region grid's server HTML has every region link and 
   // The minimal look (2026-11-13): this block is the products and nothing else. Its "Jump to" shortcuts and its second region row
   // are gone; the hero has the region row and six ways in, and what is not there is one click away in the header on the same page.
   assert.doesNotMatch(grid, /data-hot-button|Jump to/);
-  for (const k of ["/us/deals", "/us/type/booster-boxes", "/us/type/elite-trainer-boxes", "/us/type/booster-bundles", "/us/sets"]) assert.match(html, new RegExp(`href="${k}"`), k);
+  for (const k of ["/us/deals", "/us/type/booster-boxes", "/us/type/elite-trainer-boxes", "/us/type/booster-bundles", "/us/type/booster-box-cases"]) assert.match(html, new RegExp(`href="${k}"`), k);
   const header = headerNavItems("us").flatMap((n) => [n.href, ...(n.menu ?? []).flatMap((c) => c.links.map((l) => l.href))]);
   for (const k of ["/us/back-in-stock", "/us/out-of-print", "/us/guides", "/us/stores", "/us/charts"]) assert.ok(header.includes(k), `${k} is in the header's menus`);
   for (const f of ["src/middleware.ts", "src/app/api/geo/route.ts", "src/components/HomeRegionGrid.tsx", "src/components/RegionSuggest.tsx"])

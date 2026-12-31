@@ -2,6 +2,7 @@ import { DayBar } from "@/components/plans/DayBar";
 import { heroTries, HomeStory, homeStories } from "@/components/home/HomeStory";
 import { SearchTries } from "@/components/home/SearchTries";
 import { HomeMoving } from "@/components/home/HomeMoving";
+import { homeCases } from "@/lib/home-cases";
 import { CompareTag } from "@/components/home/CompareTag";
 import type { Metadata } from "next";
 import { RailTilesProvider } from "@/components/RailTiles";
@@ -74,11 +75,11 @@ export const metadata: Metadata = {
 // The hero's ways in, built for the default region (SoftWaysIn moves them to the visitor's): six tiles, never products.
 const HERO_LINKS: Way[] = [
   { href: sectionHref(X_DEFAULT_REGION, "boosterBoxes"), label: "Booster boxes", icon: "box" },
+  { href: sectionHref(X_DEFAULT_REGION, "cases"), label: "Cases", icon: "sets" },
   { href: sectionHref(X_DEFAULT_REGION, "etbs"), label: "Elite Trainer Boxes", icon: "etb" },
   { href: sectionHref(X_DEFAULT_REGION, "bundles"), label: "Booster bundles", icon: "bundle" },
   { href: sectionHref(X_DEFAULT_REGION, "japanese"), label: "Japanese boxes", icon: "japan" },
   { href: sectionHref(X_DEFAULT_REGION, "deals"), label: "Deals", icon: "tag" },
-  { href: sectionHref(X_DEFAULT_REGION, "sets"), label: "All sets", icon: "sets" },
 ];
 
 export default async function Landing() {
@@ -101,6 +102,7 @@ export default async function Landing() {
   const [tries, stories] = await Promise.all([heroTries(X_DEFAULT_REGION), homeStories(REGION_LIST.map((x) => x.region))]);
   // Boxing Day (owner, 2026-12-25: "more fancy and more ads"): the same red band as the region homes, in the US.
   const push = boxingPush();
+  const cases = await Promise.all(REGION_LIST.map((x) => homeCases(x.market).catch(() => [])));
   const [line, rails, overview, reports, regionDeals] = await Promise.all([
     homeLine(us).catch(() => []),
     homeRails(us.market).catch(() => null),
@@ -181,7 +183,7 @@ export default async function Landing() {
       <div className="page"><DayBar place="home" className="pl-daily-home pl-daily-gap" /></div>
       {/* The one section of moving prices, in the visitor's region (owner, 2026-12-28: "have all of that inside the see what's moving before you
           buy"), in the place of the boxes grid (now below the ads) and the Premium block. */}
-      <HomeMoving data={Object.fromEntries(REGION_LIST.map((x, i) => [x.region, { deals: rankCards(regionDeals[i] ?? []) }]))} className="page mb-16 mt-8 sm:mt-10" />
+      <HomeMoving data={Object.fromEntries(REGION_LIST.map((x, i) => [x.region, { cases: cases[i], deals: rankCards(regionDeals[i] ?? []) }]))} className="page mb-16 mt-8 sm:mt-10" />
       {push && (
         <div className="page mb-16">
           <SoftRegionSlot slots={boxingSlots("rest")} />
