@@ -5180,3 +5180,11 @@ those items."
 - **Round two, the same day (owner: "the big push for this shouldn't just be for TCG prices, but for all of our TCG websites"):** "Cases" is a way in under
   the home search and, where three real cases can be bought, the first board of "See what's moving"; the cases list and a set's page open with sealed cases, each
   with its own eBay and TCGplayer button and tag. US$600 and up first, then what most stores have; none past US$4,000; with none to buy, nothing is drawn.
+
+## 2026-12-31 · The leaderboard bar follows "cases first" too (test lb1, day one)
+
+The "one rule for every shop ad" above left one ad behind: the leaderboard bar still put cases last. It now leads with the page's own set, its case
+first and a box between each, then the most popular in the same order; past US$4,000 waits, and a case's tile says "Case". Both of lb1's shops change
+in the same release, a day into a fourteen-day test, and TCG Prices' bar already did the same: the arms stay comparable.
+TCGplayer's ad pool (the 36 most looked-at products) held no case at all, so the bar and "Suggested for you" could only show eBay's:
+`/api/ad-tiles` now also answers `cases`, the popular sets' own. `tests/leaderboard.test.ts`.
