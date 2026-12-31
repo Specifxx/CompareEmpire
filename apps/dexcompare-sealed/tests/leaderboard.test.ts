@@ -18,19 +18,21 @@ test("three arms, the first one none", () => {
   assert.deepEqual(XP_TESTS.find((x) => x.id === "lb1")?.arms, ["off", "ebay", "tcg"]);
 });
 
-test("the page's set first, never its own product, boxes before cases", () => {
+test("the page's set first, never its own product, cases first with a box between (owner, 2026-12-31)", () => {
   const pool = [t("pitch-black-booster-box-case", "pitch-black"), t("chaos-rising-booster-box", "chaos-rising"), t("delta-reign-booster-box-case", "delta-reign"), t("delta-reign-booster-box", "delta-reign"), t("delta-reign-elite-trainer-box", "delta-reign")];
   const set = leaderboardTiles(pool, "/us/sets/delta-reign");
-  assert.deepEqual(set.items.map((x) => x.slug), ["delta-reign-booster-box", "delta-reign-elite-trainer-box", "delta-reign-booster-box-case"]);
+  assert.deepEqual(set.items.map((x) => x.slug), ["delta-reign-booster-box-case", "delta-reign-booster-box", "delta-reign-elite-trainer-box"]);
   assert.equal(set.near, true);
   const product = leaderboardTiles(pool, "/us/p/delta-reign-booster-box");
-  assert.deepEqual(product.items.map((x) => x.slug), ["delta-reign-elite-trainer-box", "delta-reign-booster-box-case", "chaos-rising-booster-box"]);
+  assert.deepEqual(product.items.map((x) => x.slug), ["delta-reign-booster-box-case", "delta-reign-elite-trainer-box", "pitch-black-booster-box-case"]);
   assert.equal(product.near, false, "one of another set: the words don't claim the set");
   const listing = leaderboardTiles([t("delta-reign-booster-box-factory-sealed"), t("delta-reign-booster-bundle-new")], "/us/p/delta-reign-booster-box");
   assert.deepEqual(listing.items.map((x) => x.slug), ["delta-reign-booster-bundle-new"], "a listing of the page's own product");
   const list = leaderboardTiles(pool, "/us/deals");
   assert.equal(list.items.length, LB_TILES);
-  assert.equal(list.items[0].slug, "chaos-rising-booster-box");
+  assert.equal(list.items[0].slug, "pitch-black-booster-box-case");
+  const dear = leaderboardTiles(pool, "/us/deals", (x) => (x.slug.startsWith("pitch") ? 500_000 : null));
+  assert.equal(dear.items[0].slug, "delta-reign-booster-box-case", "a case past US$4,000 waits");
   assert.deepEqual(leaderboardTiles([], "/us/deals"), { items: [], near: false });
 });
 
@@ -43,4 +45,9 @@ test("the box is held by CSS from the boot script's stamp, and every arm is coun
   const code = src.replace(/^\s*\/\/.*$/gm, "");
   assert.doesNotMatch(code, /amazon|setInterval|setTimeout|window\.open|fixed|sticky/i);
   assert.match(code, /REL_SPONSORED/);
+});
+
+test("TCGplayer's pool carries cases of its own, so both shops can lead with one (owner, 2026-12-31)", () => {
+  assert.match(read("src/app/api/ad-tiles/route.ts"), /Response\.json\(\{ tiles, rail, pool, cases \}/);
+  assert.match(read("src/components/SuggestedForYou.tsx"), /\.\.\.\(j\?\.cases \?\? \[\]\)/);
 });

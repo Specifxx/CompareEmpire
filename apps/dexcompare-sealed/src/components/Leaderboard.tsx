@@ -15,6 +15,7 @@ import { shrinkImage, thumb } from "@/lib/images";
 import { leaderboardOn, leaderboardTiles } from "@/lib/leaderboard";
 import type { Region } from "@/lib/regions";
 import { xpArm, xpSeen } from "@/lib/xp";
+import { CaseTag } from "./CaseTag";
 import { OutboundLink } from "./OutboundLink";
 import { loadListings, loadPool, titleSlug } from "./SuggestedForYou";
 
@@ -32,11 +33,11 @@ export function Leaderboard({ region }: { region: Region }) {
 async function tilesFor(shop: Shop, region: Region, path: string): Promise<{ tiles: Tile[]; near: boolean }> {
   const [pool, live] = await Promise.all([loadPool(), shop === "ebay" ? loadListings(region) : []]);
   if (live.length) {
-    const { items, near } = leaderboardTiles(live.map((i) => ({ ...i, slug: titleSlug(i.title), name: i.title })), path);
+    const { items, near } = leaderboardTiles(live.map((i) => ({ ...i, slug: titleSlug(i.title), name: i.title })), path, (i) => Math.round(Number(i.price.value) * 100) || null);
     const usd = (price: string) => (region === "us" ? price.replace(/^US\$/, "$") : price);
     return { near, tiles: items.map((i) => ({ key: i.id, href: i.href, image: shrinkImage(i.imageUrl), name: i.title, price: usd(formatPrice(i.price)) })) };
   }
-  const { items, near } = leaderboardTiles(pool.filter((t) => t.kind !== "single").map((t) => ({ ...t, set: t.setSlug })), path);
+  const { items, near } = leaderboardTiles(pool.filter((t) => t.kind !== "single").map((t) => ({ ...t, set: t.setSlug })), path, (t) => t.priceCents);
   return {
     near,
     tiles: items.map((t) => ({
@@ -98,6 +99,7 @@ function Bar({ path, region }: { path: string; region: Region }) {
                 <span className="lb-plate">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={t.image} alt={t.name} width={72} height={72} decoding="async" />
+                  <CaseTag name={t.name} />
                 </span>
                 <span className="lb-words">
                   <span className="lb-on">

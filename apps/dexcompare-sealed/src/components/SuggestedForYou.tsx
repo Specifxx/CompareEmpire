@@ -25,7 +25,7 @@ let pool: Promise<TcgplayerTile[]> | null = null;
 export function loadPool(): Promise<TcgplayerTile[]> {
   pool ??= fetch("/api/ad-tiles")
     .then((r) => (r.ok ? r.json() : null))
-    .then((j: { pool?: TcgplayerTile[]; rail?: TcgplayerTile[] } | null) => (j?.pool?.length ? j.pool : j?.rail ?? []).filter((t) => t.imageUrl && t.url))
+    .then((j: { pool?: TcgplayerTile[]; rail?: TcgplayerTile[]; cases?: TcgplayerTile[] } | null) => [...(j?.pool?.length ? j.pool : j?.rail ?? []), ...(j?.cases ?? [])].filter((t) => t.imageUrl && t.url))
     .catch(() => []);
   return pool;
 }
