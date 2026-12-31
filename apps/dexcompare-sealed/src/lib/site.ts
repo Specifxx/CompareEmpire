@@ -49,6 +49,7 @@ export const SECTION_PATHS = {
   boxValue: "/box-value",
   sealed: "/sealed",
   comparePrices: "/compare-pokemon-card-prices",
+  cases: "/type/booster-box-cases",
   boosterBoxes: "/type/booster-boxes",
   etbs: "/type/elite-trainer-boxes",
   bundles: "/type/booster-bundles",

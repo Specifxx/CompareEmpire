@@ -5157,3 +5157,26 @@ heart holofoil were first shown. Unova Heavy Hitters was the steadiest riser of 
 Found by the weekly catalogue check. "3-pack Checklane Blister Wimpod" is the 3-pack blister: a checklane holds one pack, so the count decides.
 "Armarouge & Charcadet" and "Silvally & Type: Null" are the blisters other shops call by the last of the line (`FAMILIES`). Run over every title in
 `data/public/offers.json`: those three changed and nothing else. The old addresses redirect to the joined page (`lib/focus.ts`).
+
+## 2026-12-31 · Cases first, and a push for items at US$600 and up (owner)
+
+"More booster boxes and cases need buy click links pls. We need to advertise those. Cases first as well. Big ticket items. One case purchase can reach
+out entire day target." Then: "we need a big push for big ticket items worth $600+ like cases and try to get the buy_clicks there and users to purchase
+those items."
+
+- **One rule for every shop ad** (`lib/case-first.ts`, the same file on every card site): sealed items at US$600 and up lead, then cheaper cases, a box or
+  another product between each; anything past US$4,000 waits at the end. The home page's ads show a case in one shop and a box in the other. "Suggested for
+  you" and the browse row follow the same order. It replaces "nobody is met by a US$1,000 case first".
+- **"Get the sealed case"** (`components/CaseBuy.tsx`): on a box's page and in its quick view, one slim band between the price history and the price rows, with
+  a buy button at eBay and one at TCGplayer. Everyone sees it. The same set's case only; each price is that shop's own, in its own currency, or "See price".
+  A price per box appears only when the case's own title says how many boxes it holds. Tagged Ad; never a store row, "the cheapest", an alert or the feed.
+- Every case's ad tile says "Case" on the photo, because the name under it is cut off and a US$700 case read as a dear box.
+- "Booster Display Case" was read as a storage case, so those cases ranked as boxes (`lib/sealed-rank.ts`). Fixed. So is
+  the count: "Vol.2 - Booster Box Case" read as two boxes, and the box price came out wrong.
+- eBay's general sealed feed held no case at all, while the cases' own listings were already stored: `lib/ebay-cases.ts` joins them.
+- The one-line test cm1, due to start on 2 January for half of visitors, is replaced by the band and never ran.
+- No eBay call was added and no price changed. Read it by `buy_click` / placement `case-buy` and tier `case`, mid-January.
+- `tests/case-first.test.ts`, `tests/case-buy.test.ts`.
+- **Round two, the same day (owner: "the big push for this shouldn't just be for TCG prices, but for all of our TCG websites"):** "Cases" is a way in under
+  the home search and, where three real cases can be bought, the first board of "See what's moving"; the cases list and a set's page open with sealed cases, each
+  with its own eBay and TCGplayer button and tag. US$600 and up first, then what most stores have; none past US$4,000; with none to buy, nothing is drawn.

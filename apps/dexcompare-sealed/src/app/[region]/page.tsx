@@ -31,7 +31,7 @@ import { Empty, Section, type EmptyAction } from "@/components/Section";
 import { NEAR_RETAIL_PATH } from "@/lib/near-retail";
 import { Tabs, type Tab } from "@/components/Tabs";
 import { Fold, Folds } from "@/components/Fold";
-import { homeRails, hotSingleTiles, regionOverview, tcgplayerTiles, withSingles, type ProductCardData } from "@/lib/data";
+import { homeRails, hotSingleTiles, regionOverview, homeAdTiles, tcgplayerTiles, withSingles, type ProductCardData } from "@/lib/data";
 import { InlineAds } from "@/components/InlineAds";
 import { dealsCopy, dealsInMarket, fitTitle, homeCopy, nearestRegion } from "@/lib/deals";
 import { cardOpen } from "@/lib/compact";
@@ -56,6 +56,7 @@ import { setCountsGrouped, typeLabelsInMarket } from "@/lib/hub-data";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FeaturedAds } from "@/components/FeaturedAds";
 import { HomeMoving } from "@/components/home/HomeMoving";
+import { homeCases } from "@/lib/home-cases";
 import { HomeGuides } from "@/components/home/HomeGuides";
 import { backInStockData, priceMovesData } from "@/lib/stock-data";
 import { homeGuides } from "@/content/guides/home";
@@ -107,7 +108,8 @@ export default async function RegionHome({ params }: { params: { region: string 
   const r = regionOrNotFound(params.region);
   // The guides shelf (2026-12-20): four guides and one scoped read for their product photos (thumbs.ts).
   const guides = homeGuides(r.region);
-  const [{ boxes, etbs, packs, bundles, upcs, preorders, latestSets: bySet }, overview, allDeals, report, setCounts, listedTypes, tcgTiles, guidePhotos, moves, back] = await Promise.all([
+  const adTiles = await homeAdTiles().catch(() => []);
+  const [{ boxes, etbs, packs, bundles, upcs, preorders, latestSets: bySet }, overview, allDeals, report, setCounts, listedTypes, tcgTiles, guidePhotos, moves, back, cases] = await Promise.all([
     homeRails(r.market),
     getOverview(r.market),
     dealsInMarket(r.market, { take: 24 }),
@@ -119,6 +121,7 @@ export default async function RegionHome({ params }: { params: { region: string 
     // The price drops and restocks of "See what's moving" (components/home/HomeMoving.tsx): the same reads as /price-moves and /back-in-stock.
     priceMovesData(r.market).catch(() => null),
     backInStockData(r.market, 12).catch(() => null),
+    homeCases(r.market).catch(() => []),
   ]);
   // The hero's line: the most wanted box here at its cheapest store, from the shelf's own ranking.
   const line = await homeLine(r, boxes).catch(() => []);
@@ -171,11 +174,11 @@ export default async function RegionHome({ params }: { params: { region: string 
   // The hero's ways in: the six pages most visitors want next. Never products.
   const ways: Way[] = [
     { href: `/${r.region}/type/booster-boxes`, label: "Booster boxes", icon: "box" },
+    ...(listedTypes.has("Booster Box Case") ? [{ href: `/${r.region}/type/booster-box-cases`, label: "Cases", icon: "sets" } as Way] : [{ href: `/${r.region}/sets`, label: "All sets", icon: "sets" } as Way]),
     { href: `/${r.region}/type/elite-trainer-boxes`, label: "Elite Trainer Boxes", icon: "etb" },
     { href: `/${r.region}/type/booster-bundles`, label: "Booster bundles", icon: "bundle" },
     { href: `/${r.region}/type/booster-packs`, label: "Booster packs", icon: "box" },
     { href: `/${r.region}/deals`, label: "Deals", icon: "tag" },
-    { href: `/${r.region}/sets`, label: "All sets", icon: "sets" },
   ];
   // The one shelf (components/Tabs.tsx): every list is server-rendered and stays in the HTML; a tab only chooses which is shown.
   const shelf: Tab[] = [
@@ -280,7 +283,7 @@ export default async function RegionHome({ params }: { params: { region: string 
       <Hero
         art={hotSingleTiles([]).slice(0, RAIN).map((t) => thumb(t.imageUrl, 400))}
         sign={<GiveawaySign />}
-        ad={<HeroAd region={r.region} tiles={tcgTiles} />}
+        ad={<HeroAd region={r.region} tiles={adTiles} />}
         hand={<HeroHand region={r.region} items={popular.map((p) => ({ slug: p.slug, name: p.name, img: p.imageUrl, cents: p.lowestPriceCents, stores: p.inStockStores }))} />}
         ways={<WaysIn links={ways} label={`Popular pages in ${r.inName}`} />}
       >
@@ -353,7 +356,7 @@ export default async function RegionHome({ params }: { params: { region: string 
         </p>
       </Hero>
       {/* The ads right under the hero, the page's full width (owner, 2026-12-28: "the very, very top … right under the hero"). */}
-      <BrowseAds region={r.region} tiles={tcgTiles} />
+      <BrowseAds region={r.region} tiles={adTiles} />
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/FlagshipSisters.tsx). */}
       <FlagshipSisters className="mt-3 max-md:hidden" />
       {/* Boxing Day (24-26 Dec; owner, 2026-12-25): the bold deals block with its TCGplayer row, under the hero. */}
@@ -380,7 +383,7 @@ export default async function RegionHome({ params }: { params: { region: string 
         <DayBar place="home" className="pl-daily-home pl-daily-gap" />
         {/* The one section of moving prices (owner, 2026-12-28: "have all of that inside the see what's moving before you buy"), in the place
             of the boxes shelf, the Premium block and "What changed this week". */}
-        <HomeMoving region={r.region} data={{ [r.region]: { deals: deals.length >= 2 ? deals : allDeals, drops: moves?.enough ? moves.down : [], backs: back?.enough ? back.items : [] } }} className="mt-8 sm:mt-10" />
+        <HomeMoving region={r.region} data={{ [r.region]: { cases, deals: deals.length >= 2 ? deals : allDeals, drops: moves?.enough ? moves.down : [], backs: back?.enough ? back.items : [] } }} className="mt-8 sm:mt-10" />
 
         {/* The second pair of banners, under the section above. */}
         <InlineAds region={r.region} tiles={lowerTiles} className="mt-10" home={!push} />

@@ -2,6 +2,7 @@ import { DayBar } from "@/components/plans/DayBar";
 import { heroTries, HomeStory, homeStories } from "@/components/home/HomeStory";
 import { SearchTries } from "@/components/home/SearchTries";
 import { HomeMoving } from "@/components/home/HomeMoving";
+import { homeCases } from "@/lib/home-cases";
 import { CompareTag } from "@/components/home/CompareTag";
 import type { Metadata } from "next";
 import { RailTilesProvider } from "@/components/RailTiles";
@@ -18,7 +19,7 @@ import { rankCards } from "@/lib/home-demand";
 import { boxingPush } from "@/lib/boxing-push";
 import { BoxingDayDeals } from "@/components/BoxingDayDeals";
 import { SoftRegionSlot } from "@/components/SoftRegionSlot";
-import { boxFirstTiles, hotSingleTiles, railTcgplayerTiles, tcgplayerTiles, withSingles, type TcgplayerTile } from "@/lib/data";
+import { homeAdTiles, boxFirstTiles, hotSingleTiles, railTcgplayerTiles, tcgplayerTiles, withSingles, type TcgplayerTile } from "@/lib/data";
 import { HomeRegionGrid } from "@/components/HomeRegionGrid";
 import { RegionChips } from "@/components/RegionChips";
 import { regionPicks } from "@/lib/picks";
@@ -74,16 +75,17 @@ export const metadata: Metadata = {
 // The hero's ways in, built for the default region (SoftWaysIn moves them to the visitor's): six tiles, never products.
 const HERO_LINKS: Way[] = [
   { href: sectionHref(X_DEFAULT_REGION, "boosterBoxes"), label: "Booster boxes", icon: "box" },
+  { href: sectionHref(X_DEFAULT_REGION, "cases"), label: "Cases", icon: "sets" },
   { href: sectionHref(X_DEFAULT_REGION, "etbs"), label: "Elite Trainer Boxes", icon: "etb" },
   { href: sectionHref(X_DEFAULT_REGION, "bundles"), label: "Booster bundles", icon: "bundle" },
   { href: sectionHref(X_DEFAULT_REGION, "japanese"), label: "Japanese boxes", icon: "japan" },
   { href: sectionHref(X_DEFAULT_REGION, "deals"), label: "Deals", icon: "tag" },
-  { href: sectionHref(X_DEFAULT_REGION, "sets"), label: "All sets", icon: "sets" },
 ];
 
 export default async function Landing() {
   // The phone dock's TCGplayer tiles, as on the region pages (this page is force-dynamic: read per request, never at build).
   // One tile in three a hot single card (owner, 2026-12-19; lib/ad-singles.ts).
+  const adTiles = await homeAdTiles().catch(() => []);
   const [railTiles, gutterTiles] = await Promise.all([
     tcgplayerTiles({ minCents: FEATURE_MIN_USD_CENTS }).then((t) => withSingles(t, hotSingleTiles([]))).catch((): TcgplayerTile[] => []),
     railTcgplayerTiles(30).then((t) => withSingles(boxFirstTiles(t, 20), hotSingleTiles(t))).catch((): TcgplayerTile[] => []),
@@ -100,6 +102,7 @@ export default async function Landing() {
   const [tries, stories] = await Promise.all([heroTries(X_DEFAULT_REGION), homeStories(REGION_LIST.map((x) => x.region))]);
   // Boxing Day (owner, 2026-12-25: "more fancy and more ads"): the same red band as the region homes, in the US.
   const push = boxingPush();
+  const cases = await Promise.all(REGION_LIST.map((x) => homeCases(x.market).catch(() => [])));
   const [line, rails, overview, reports, regionDeals] = await Promise.all([
     homeLine(us).catch(() => []),
     homeRails(us.market).catch(() => null),
@@ -143,7 +146,7 @@ export default async function Landing() {
       <Hero
         art={hotSingleTiles([]).slice(0, RAIN).map((t) => thumb(t.imageUrl, 400))}
         sign={<GiveawaySign />}
-        ad={<SoftHeroAd tiles={railTiles} />}
+        ad={<SoftHeroAd tiles={adTiles} />}
         hand={<SoftHeroHand initial={picks.slice(0, HAND)} />}
         ways={<SoftWaysIn links={HERO_LINKS} />}
         foot={<MsrpLink />}
@@ -172,7 +175,7 @@ export default async function Landing() {
         </div>
       </Hero>
       {/* The ads right under the hero, the page's full width (owner, 2026-12-28: "the very, very top … right under the hero"). */}
-      <SoftBrowseAds tiles={railTiles} />
+      <SoftBrowseAds tiles={adTiles} />
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/FlagshipSisters.tsx). */}
       <FlagshipSisters className="mt-4 max-md:hidden" />
 
@@ -180,7 +183,7 @@ export default async function Landing() {
       <div className="page"><DayBar place="home" className="pl-daily-home pl-daily-gap" /></div>
       {/* The one section of moving prices, in the visitor's region (owner, 2026-12-28: "have all of that inside the see what's moving before you
           buy"), in the place of the boxes grid (now below the ads) and the Premium block. */}
-      <HomeMoving data={Object.fromEntries(REGION_LIST.map((x, i) => [x.region, { deals: rankCards(regionDeals[i] ?? []) }]))} className="page mb-16 mt-8 sm:mt-10" />
+      <HomeMoving data={Object.fromEntries(REGION_LIST.map((x, i) => [x.region, { cases: cases[i], deals: rankCards(regionDeals[i] ?? []) }]))} className="page mb-16 mt-8 sm:mt-10" />
       {push && (
         <div className="page mb-16">
           <SoftRegionSlot slots={boxingSlots("rest")} />
