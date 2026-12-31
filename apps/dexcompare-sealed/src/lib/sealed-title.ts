@@ -872,6 +872,8 @@ function signatureTokens(title: string, set: PokemonSet | null, type: TypeKey): 
   // rest. One product, so one key, and the same when no Pokemon is named. A "Premium Checklane Blister" with none is the other kind, with
   // two or three promo cards and at up to twice the price. (One that names its Pokemon needs no mark: no Pokemon is on both kinds.)
   if (type === "blister") {
+    // "3-pack Checklane Blister Wimpod" (blockhousegames, EUR 19.90): a checklane holds one pack, so the count says which blister it is.
+    if (words.has("checklane") && /\b3\s*-?\s*(?:booster\s*)?packs?\s*checklane\b/.test(t)) words.delete("checklane");
     if (markers.includes("1pack")) markers[markers.indexOf("1pack")] = "checklane";
     const names = [...words].some((w) => !DESCRIPTORS.has(w) && !BLISTER_CARD.has(w));
     if (!names && saysPremiumBlister(title) && (words.has("checklane") || markers.includes("checklane")) && !markers.includes("2pack")) markers.push("premium");
@@ -889,8 +891,10 @@ const ONE_WORD = new Map([
 ]);
 const FAMILIES = [
   ["ampharos", "mareep", "flaaffy"],
+  ["armarouge", "charcadet"],
   ["delphox", "fennekin", "braixen"],
   ["vileplume", "oddish", "gloom"],
+  ["silvally", "type", "null"],
   ["wooper", "paldean"],
 ];
 // ... but for a title that is refused as it stands (UNQUALIFIED), and the collections of 2014 and 2015, which are not the ex ones of 2026:

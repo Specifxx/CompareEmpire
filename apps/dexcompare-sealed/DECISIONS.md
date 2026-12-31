@@ -5151,3 +5151,9 @@ heart holofoil were first shown. Unova Heavy Hitters was the steadiest riser of 
 - The Flowing Fists gallery is titled as the card list and chase cards people type. Its address is unchanged.
 - `CORE_PRODUCTS` (`lib/google-core.ts`): a handful of named products Google may see although the short list's rule leaves them out (no set, or a kind of box it
   skips). Two today. Each still needs three shops with it in stock, and comes out when its search dies down. `tests/google-core.test.ts` caps it at six.
+
+## 2026-12-31 · Three Flowing Fists blisters had two pages each
+
+Found by the weekly catalogue check. "3-pack Checklane Blister Wimpod" is the 3-pack blister: a checklane holds one pack, so the count decides.
+"Armarouge & Charcadet" and "Silvally & Type: Null" are the blisters other shops call by the last of the line (`FAMILIES`). Run over every title in
+`data/public/offers.json`: those three changed and nothing else. The old addresses redirect to the joined page (`lib/focus.ts`).
