@@ -77,7 +77,7 @@ export default async function BoxValueSetPage({ params }: { params: { region: st
         <TitleAds />
       </header>
 
-      <BoxWorth setName={set.name} boxes={d.boxes} prices={d.prices} smallCount={small} />
+      <BoxWorth setSlug={set.slug} setHref={`/${r.region}/sets/${set.slug}`} setName={set.name} boxes={d.boxes} prices={d.prices} smallCount={small} />
 
       <section aria-labelledby="how" className="mt-12 max-w-3xl">
         <h2 id="how" className="text-2xl font-bold">
