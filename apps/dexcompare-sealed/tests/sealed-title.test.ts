@@ -1346,3 +1346,16 @@ test("a colon inside 'Booster: Box' does not make a box a pack (2026-12-28)", ()
     assert.notEqual(key(`Pokemon Delta Reign ${t}`), "me6|booster-box", t);
   }
 });
+
+test("a blister joins its product however the card's family or its hanger is written (2026-12-31)", () => {
+  const key = (t: string) => {
+    const id = identify(t);
+    return isIdentity(id) ? id.groupKey : id;
+  };
+  // blockhousegames, EUR 19.90: three packs, so never the one-pack checklane.
+  assert.equal(key("Pokemon TCG: Flowing Fists - 3-pack Checklane Blister Wimpod"), key("Flowing Fists 3-Pack Blister [Wimpod]"));
+  assert.notEqual(key("Pokemon TCG: Flowing Fists - Checklane Blister Wimpod"), key("Flowing Fists 3-Pack Blister [Wimpod]"));
+  // bangerpack names both cards of the line, collectorsedge the last.
+  assert.equal(key("Pokémon Flowing Fists – Armarouge & Charcadet Checklane Blister"), key("Pokemon TCG: Flowing Fists - Checklane Blister - Armarouge"));
+  assert.equal(key("Pokémon Flowing Fists – Silvally & Type: Null Checklane Blister"), key("Pokemon TCG: Flowing Fists - Checklane Blister - Silvally"));
+});
