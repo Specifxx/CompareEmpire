@@ -22,7 +22,7 @@
   "ja-s12a": ["AU","CA","EU","NZ","SG","UK","US"],
   "ja-s1a": ["EU","NZ","UK","US"],
   "ja-s1h": ["EU","UK","US"],
-  "ja-s1w": ["EU","UK","US"],
+  "ja-s1w": ["UK","US"],
   "ja-s2": ["EU","NZ","UK","US"],
   "ja-s2a": ["AU","CA","EU","NZ","UK","US"],
   "ja-s3": ["AU","EU","NZ","UK","US"],

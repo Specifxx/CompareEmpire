@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-31T10:38:38.261Z",
+ "generatedAt": "2026-12-31T17:18:58.242Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -190,9 +190,9 @@
    "currency": "NZD",
    "store": "Game Corner",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/672394_in_1000x1000.jpg",
-   "refCents": 35600,
+   "refCents": 35999,
    "refLabel": "median store price",
-   "savingPct": 16
+   "savingPct": 17
   },
   {
    "kind": "deal",
@@ -408,6 +408,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "V Battle Deck - Lycanroc Vs Corviknight",
+   "url": "https://dexcompare.io/ca/p/v-battle-deck-lycanroc-vs-corviknight",
+   "cents": 1995,
+   "currency": "CAD",
+   "store": "New Realm Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/263542_in_1000x1000.jpg",
+   "refCents": 3499,
+   "refLabel": "median store price",
+   "savingPct": 43
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Storm Emeralda Japanese Booster Pack (M6)",
    "url": "https://dexcompare.io/ca/p/storm-emeralda-m6-japanese-booster-pack",
    "cents": 350,
@@ -429,20 +443,6 @@
    "store": "Jeux AZ Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/274421_in_1000x1000.jpg",
    "refCents": 2200,
-   "refLabel": "median store price",
-   "savingPct": 41
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "30th Celebration - Mini Tin - Pikachu (Day)",
-   "url": "https://dexcompare.io/ca/p/30th-celebration-mini-tin-pikachu-day",
-   "cents": 2649,
-   "currency": "CAD",
-   "store": "Toy Snowman",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704177_in_1000x1000.jpg",
-   "refCents": 4499,
    "refLabel": "median store price",
    "savingPct": 41
   },
