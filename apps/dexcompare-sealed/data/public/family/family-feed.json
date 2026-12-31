@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-30T21:27:09.404Z",
+ "generatedAt": "2026-12-31T02:06:58.906Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -212,6 +212,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "Pitch Black Checklane Blister",
+   "url": "https://dexcompare.io/us/p/pitch-black-premium-checklane-blister",
+   "cents": 499,
+   "currency": "USD",
+   "store": "Card Boyz",
+   "image": "https://cdn.shopify.com/s/files/1/0562/6072/2884/files/IMG-8833.png?v=1781169924",
+   "refCents": 949,
+   "refLabel": "median store price",
+   "savingPct": 47
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Pokeball Tin",
    "url": "https://dexcompare.io/us/p/pokeball-tin",
    "cents": 1500,
@@ -233,20 +247,6 @@
    "store": "Devastation Store Miami",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610940_in_1000x1000.jpg",
    "refCents": 2747,
-   "refLabel": "median store price",
-   "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "30th Celebration - EX Box",
-   "url": "https://dexcompare.io/us/p/30th-celebration-ex-box",
-   "cents": 2799,
-   "currency": "USD",
-   "store": "Game Grid Key LLC",
-   "image": "https://cdn.shopify.com/s/files/1/0514/4854/5477/files/WebsitePNG-2026-07-08T100216.654.png?v=1783530392",
-   "refCents": 5100,
    "refLabel": "median store price",
    "savingPct": 45
   },
@@ -382,13 +382,13 @@
    "region": "CA",
    "title": "League Battle Deck [Mega Greninja ex]",
    "url": "https://dexcompare.io/ca/p/league-battle-deck-mega-greninja-ex",
-   "cents": 1771,
+   "cents": 1799,
    "currency": "CAD",
-   "store": "Geek & Co.",
+   "store": "Yume Cards Inc.",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/718643_in_1000x1000.jpg",
    "refCents": 3200,
    "refLabel": "median store price",
-   "savingPct": 45
+   "savingPct": 44
   },
   {
    "kind": "deal",

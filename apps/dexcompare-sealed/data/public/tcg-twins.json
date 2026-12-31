@@ -1,5 +1,5 @@
 {
- "day": 20817,
+ "day": 20818,
  "twins": {
   "blister|-|2pack-dragon-trio": {
    "set": "xy1",
@@ -89,10 +89,6 @@
    "set": "me1",
    "title": "Mega Evolution Premium Checklane Blister [Meowscarada]"
   },
-  "blister|-|checklane-null-silvally-type": {
-   "set": "swsh1",
-   "title": "Sword & Shield Single Blister Pack [Type:Null & Silvally]"
-  },
   "blister|-|checklane-salamence": {
    "set": "xy1",
    "title": "XY Single Pack Blister [Salamence]"
@@ -100,6 +96,10 @@
   "blister|-|checklane-sandaconda-silicobra": {
    "set": "swsh3",
    "title": "Sword & Shield Single Blister Pack [Silicobra & Sandaconda]"
+  },
+  "blister|-|checklane-silvally": {
+   "set": "swsh1",
+   "title": "Sword & Shield Single Blister Pack [Type:Null & Silvally]"
   },
   "blister|-|checklane-spidops": {
    "set": "sv1",
