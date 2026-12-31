@@ -986,3 +986,46 @@ question: `/guides/how-much-is-a-pack-of-pokemon-cards`.
 - Pack counts (6, 9, 4 and 36) are DexCompare's sourced ones. The typed figures are US store prices of 29 December 2026 and say so.
 - The moving blocks (`src/lib/story.ts`, `src/app/story.css`) are scroll-driven CSS with no script: transforms only, off for reduced motion.
 - `tests/pack-guide.test.ts`.
+
+## 2026-12-29 · The home page shows what the site does while you scroll, and the search box can be tried with a tap (owner)
+
+"when you scroll down, it visually like shows you like what our website does ... like the price rows and everything in a very, very like very cool
+dynamic visual way", and "some suggestions in the search bar for people to click on ... it kind of auto fills it".
+
+- `components/home/PriceStory.tsx`, right after the ads under the hero: one still stage, four steps set by the scroll (`use-moving-stage.ts`). A
+  search is typed, the shops' prices arrive, they fall into order with the cheapest on top, then the price line draws. It answers "is this a shop?"
+  by showing: you buy from the store, never from us.
+- Every figure is real and in the shop's own currency: a product four or more independent shops have in stock today, five of them spread from the
+  cheapest up (none over 1.6 times it, so the gap is not flattering), and its recorded daily prices. No eBay, TCGplayer or Amazon price is in it. No
+  such product in a market: no section.
+- Only opacity and transform move (the line is revealed by a clip). Nothing is pinned under reduced motion or in a window it does not fit: the steps
+  are buttons then. The scene is hidden from screen readers; the four steps and the link to all the prices are words in the HTML.
+- `components/home/SearchTries.tsx`: up to four searches under the hero's box. A tap types one letter by letter, as keys would, so the box's own list
+  opens. It never sends the search. On a phone the box is not focused, because the keyboard would cover the list.
+- Counted as `home_moving` `story:step:N`, `story:open` and `story:try:N`. The shared files are the same on every site; `story-site.tsx` and
+  `HomeStory.tsx` are each site's own. `tests/price-story.test.ts`.
+
+## 2026-12-29 · The scroll story sits after the ads and the products (owner)
+
+"the scroll through demo should come after and all the ads and everything should still be the main focus on the homepage"
+
+- `HomeStory` moves from right under the hero to below the ads, the moving prices, the product rows and the guides, just above the page's closing
+  text and questions. This replaces the place given in the entry above. The story itself and the searches under the search box are unchanged.
+- Never put it above an ad, a price row or a product row again. `tests/home-story-place.test.ts`.
+
+## 2026-12-31 · A fast scroll speeds the home page's scroll animations up and skips none (owner)
+
+"if I scroll relatively or moderately fast then it skips a lot of the animations which sucks - it should just speed it up but not skip them".
+Measured: even a steady 500 pixels a second showed step 1 and then nothing until the scroll rested, because a passing scroll was kept from
+changing anything (2026-12-29) and then went straight to the last. That rule is gone.
+
+- `components/home/use-moving-stage.ts` (the same file on every site): the steps follow the scroll one after another, up or down, none left out.
+  When the scroll is quicker than they are, every animation on the stage runs quicker (its playback rate, at most 6 times, no step under 240 ms)
+  and is back at its calm pace once it has caught up. A tap still goes straight there; reduced motion is unchanged.
+- The stage stands still a little longer (56% of a screen for a step of the story, was 42; 44% for a board of moving prices where there is one,
+  was 38), so that a quick scroll has room for all of them.
+- The story's search results had been there before the search was typed (the CSS variable they wait for was out of their reach). They now arrive as
+  it is typed, and the typing is a fifth quicker.
+- Checked at 500 to 5,000 pixels a second, with thumb flicks on a slowed phone and with a wheel: every step shows up to about 1,500 a second and
+  on repeated flicks. A single sweep of three or more screens a second can carry the stage off the screen before its last step.
+  `tests/price-story.test.ts`.

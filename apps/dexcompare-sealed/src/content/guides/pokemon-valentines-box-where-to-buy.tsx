@@ -2,7 +2,9 @@
 // out of it at about its US$14.99 retail price weeks before release, and it resells for several times that: the reader's question is
 // "is anyone selling it at retail, and if not, what do I do?". Stock and prices are the region's own rows for the one product
 // (data.ts: productPage). Date and US retail price: product-releases.ts (ICv2's calendar); contents: the product's listing as quoted by
-// PocketMonsters.net. The promo cards going round are a leak, so the guide says that no card list is out. No forecast of any price.
+// PocketMonsters.net. Cards (30 December 2026, when searches for the box jumped tenfold in two days): PokéBeach's list of 29 December, read
+// off opened boxes; The Pokémon Company has printed none, and the guide says so. The big retailers' own prices are the ones named pages
+// read on 27 and 28 December: we do not read those shops. No forecast of any price.
 import Link from "next/link";
 import { ALERT_SITE_KEY } from "@/lib/alert-feed";
 import type { OfferView } from "@/lib/data";
@@ -19,6 +21,49 @@ import { Checklist, GuideBody, guideHref, Lede, LiveBlock, NextLinks, Note, OnDa
 const GUIDE = GUIDE_BY_SLUG.get("pokemon-valentines-box-where-to-buy")!;
 const RELEASE = PRODUCT_RELEASES.find((p) => p.key === "valentines-box-2027")!;
 const LINK = "font-semibold text-brand hover:underline";
+const CARDS_SOURCE = { label: "PokéBeach", url: "https://www.pokebeach.com/2026/12/pokemon-tcg-valentines-box-cards-to-feature-new-heart-holofoils-full-product-details" };
+const RETAIL_SOURCE = { label: "FlipFlip", url: "https://flipflip.com/news/pokemon-valentines-box-2027-price-where-to-buy" };
+
+/** The cards as PokéBeach listed them on 29 December 2026: name, the set it is reprinted from, and whether it is one of the ten holos. */
+export const VALENTINE_CARDS: readonly { name: string; from: string; holo?: true }[] = [
+  { name: "Pikachu", from: "Ascended Heroes", holo: true },
+  { name: "Eevee", from: "Delta Reign", holo: true },
+  { name: "Sylveon", from: "Prismatic Evolutions", holo: true },
+  { name: "Jigglypuff", from: "Phantasmal Flames", holo: true },
+  { name: "Togekiss", from: "Ascended Heroes", holo: true },
+  { name: "Tapu Lele", from: "Surging Sparks", holo: true },
+  { name: "Latias", from: "Temporal Forces", holo: true },
+  { name: "Latios", from: "Surging Sparks", holo: true },
+  { name: "Zacian", from: "Phantasmal Flames", holo: true },
+  { name: "Enamorus", from: "Delta Reign", holo: true },
+  { name: "Roselia", from: "Temporal Forces" },
+  { name: "Roserade", from: "Temporal Forces" },
+  { name: "Shaymin", from: "Destined Rivals" },
+  { name: "Sprigatito", from: "Delta Reign" },
+  { name: "Fuecoco", from: "Surging Sparks" },
+  { name: "Quaxly", from: "Surging Sparks" },
+  { name: "Alomomola", from: "Black Bolt" },
+  { name: "Clefairy", from: "Perfect Order" },
+  { name: "Togepi", from: "Ascended Heroes" },
+  { name: "Smoochum", from: "Surging Sparks" },
+  { name: "Spritzee", from: "Perfect Order" },
+  { name: "Oricorio", from: "Surging Sparks" },
+  { name: "Alcremie", from: "Phantasmal Flames" },
+  { name: "Diancie", from: "Stellar Crown" },
+  { name: "Falinks", from: "Stellar Crown" },
+  { name: "Tinkaton", from: "Mega Evolution" },
+  { name: "Jangmo-o", from: "Delta Reign" },
+  { name: "Stufful", from: "Mega Evolution" },
+  { name: "Tandemaus", from: "Surging Sparks" },
+];
+
+/** US retailers' own prices as FlipFlip read them on 27 December 2026. */
+const BIG_RETAILERS: readonly [string, string, string][] = [
+  ["Target", "US$14.99", "Out of stock"],
+  ["Best Buy", "US$14.99", "Coming soon"],
+  ["Walmart", "US$15.97", "Out of stock"],
+  ["GameStop", "US$69.99", "Pre-order"],
+];
 const CONTENTS = { label: "PocketMonsters.net", url: "https://pocketmonsters.net/news/9677" };
 
 /** Pure: who has it now (stores and TCGplayer, cheapest first) and what the sold-out shops asked for it (cheapest first). */
@@ -52,7 +97,7 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
         {low ? (
           <>
             The cheapest one in {r.inName}
-            <OnDay iso={data.checked} /> is <strong>{m(low.priceCents)}</strong> at {low.storeName}. US retail is {retail}.{" "}
+            <OnDay iso={data.checked} /> is <strong>{m(low.priceCents)}</strong>. US retail is {retail}.{" "}
           </>
         ) : (
           <>
@@ -61,7 +106,7 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
           </>
         )}
         The box {soon ? "comes" : "came"} out on <strong>15 January 2027</strong>
-        {asked ? <>, and the stores that sold out asked {asked}</> : null}. {soon ? "Do not pay a reseller’s price before then." : ""}{" "}
+        {asked ? <>, and the stores that sold out asked {asked}</> : null}. {soon ? "Do not pay a reseller’s price before then." : ""} Opened boxes show 30 different cards, ten of them in a new heart holofoil.{" "}
         {href ? (
           <Link href={href} className={LINK}>
             Every store’s price →
@@ -122,10 +167,57 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
         ),
       },
       {
+        id: "card-list",
+        title: "Card list: 30 cards, ten heart holofoils",
+        body: (
+          <>
+            <Prose>
+              <p>
+                Every card is a reprint with a heart-eyed Pikachu stamp, and the ten holos have a new foil pattern of heart outlines. Each three-card pack is said to hold one holo, so one box of 20 packs should
+                come close to the full list. Buy it for the packs to give away: these are commons, uncommons and rares from sets you may already have, not chase cards.
+              </p>
+            </Prose>
+            <StackTable
+              caption="Pokémon Valentine’s Box 2027 card list: the cards seen so far, holos first"
+              head={["Card", "Reprinted from", "Finish"]}
+              rows={VALENTINE_CARDS.map((c) => ({
+                key: c.name,
+                highlight: c.holo === true,
+                th: <span className="font-semibold">{c.name}</span>,
+                cells: [c.from, c.holo ? "Heart holofoil" : "Not foil"],
+              }))}
+            />
+            <Note>
+              From opened boxes, as listed by{" "}
+              <a href={CARDS_SOURCE.url} rel="noopener">
+                {CARDS_SOURCE.label}
+              </a>{" "}
+              on 29 December 2026. That is {VALENTINE_CARDS.length} of the 30: the last one could not be made out and may be Togetic. The Pokémon Company has not printed a list of its own.
+            </Note>
+          </>
+        ),
+      },
+      {
         id: "at-retail",
         title: "How to get one near retail",
         body: (
           <>
+            {us && soon ? (
+              <>
+                <StackTable
+                  caption="Pokémon Valentine’s Box at the big US retailers on 27 December 2026"
+                  head={["Retailer", "Price", "Stock that day"]}
+                  rows={BIG_RETAILERS.map(([name, price, stock]) => ({ key: name, th: <span className="font-semibold">{name}</span>, cells: [price, stock] }))}
+                />
+                <Note>
+                  As read by{" "}
+                  <a href={RETAIL_SOURCE.url} rel="noopener">
+                    {RETAIL_SOURCE.label}
+                  </a>
+                  . We compare independent stores and do not read these four, so check them yourself.
+                </Note>
+              </>
+            ) : null}
             <Checklist
               items={[
                 <>
@@ -136,7 +228,7 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
                   <strong>Ask your local card shop.</strong> Some sell a small box like this over the counter and never list it online.
                 </>,
                 <>
-                  <strong>Look at the big retailers yourself.</strong> We compare independent stores and do not read stock at Pokémon Center, Target or Walmart.
+                  <strong>Check who the seller is.</strong> On Walmart and Amazon, other sellers list the same box on the same page at their own price.
                 </>,
                 <>
                   <strong>Know your limit first.</strong> {asked ? `In ${r.inName}, shops asked ${asked} before they sold out.` : `The US retail price is ${retail}.`}
@@ -164,8 +256,7 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
                 </li>
               </ul>
               <p>
-                These are not normal booster packs from a set, so do not work out a price per pack against a <Link href={typeHref(r, "booster-bundle")}>booster bundle</Link>. We have not found an official list of the cards inside.
-                Lists going round are from a leak, so do not pay extra for a card you have only seen there.
+                These are not normal booster packs from a set, so do not work out a price per pack against a <Link href={typeHref(r, "booster-bundle")}>booster bundle</Link>.
               </p>
             </Prose>
             <Note>

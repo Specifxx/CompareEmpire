@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { AnswerLead } from "@/components/AnswerLine";
@@ -12,7 +13,6 @@ import { homeLine } from "@/lib/home-line";
 import { faqJsonLd, type HubFaq } from "@/lib/hub-summary";
 import { regionOrNotFound } from "@/lib/regions";
 import { breadcrumbJsonLd, itemListJsonLd, jsonLd, pageMeta, regionAlternates } from "@/lib/seo";
-import { storesInMarket } from "@/lib/stores";
 
 // The "Compare Pokémon Card Prices" landing page: the search intent the home
 // page's H1 already names, as its own page. One route per region, the US copy
@@ -97,10 +97,11 @@ export default async function ComparePokemonCardPricesPage({ params }: { params:
           </>
         )}
       </p>
+      <TitleAds />
 
       {data.popular.length > 0 && (
         <Section title="Most popular right now" href={`/${r.region}/sealed`} linkLabel="All sealed products" className="mt-10">
-          <p className="-mt-1 mb-5 text-sm text-muted">What shoppers here open and buy most, each at its cheapest in-stock store.</p>
+          <p className="-mt-1 mb-5 text-sm text-muted">What shoppers here open and buy most, each at its lowest in-stock price.</p>
           <ProductGrid products={data.popular.slice(0, 8)} region={r.region} />
         </Section>
       )}

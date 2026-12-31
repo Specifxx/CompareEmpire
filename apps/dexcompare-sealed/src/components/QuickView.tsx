@@ -4,7 +4,7 @@
 // price rows from /api/quick/<region>/<slug> (CDN-cached for a day), drawn by the table's own OfferRowsWithEbay: eBay first, then
 // TCGplayer and Amazon, then the stores, as on the page. The card stays a real link: crawlers, new tabs and modified clicks go to the
 // product page, whose server HTML keeps every price.
-import type { CaseLineData } from "@/lib/case-line";
+import type { CaseBuyData } from "@/lib/case-buy";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { PriceFloor } from "@/lib/ebay-offer-row";
@@ -16,7 +16,9 @@ import { deliveredTotal } from "@/lib/shipping-rank";
 import dynamic from "next/dynamic";
 import { REGIONS, type Region } from "@/lib/regions";
 import { SITE_NAME } from "@/lib/site";
+import { FREE_WINDOW } from "@/lib/history-access";
 import { expandPoints } from "@/lib/price-history-days";
+import { CaseBuy } from "./CaseBuy";
 import { MiniSealedAds, OfferRowsWithEbay, QuickTcgListings, useEbayPick, type MiniTcgTile } from "./EbayStrip";
 import { useRankedRows, type StoreRowData } from "./OfferRows";
 import { PriceAlert } from "./premium/PriceAlert";
@@ -37,8 +39,8 @@ interface Head {
 }
 interface Data {
   slug: string;
-  /** cm1 (lib/case-line.ts): this box's case at TCGplayer, under the paid rows for the test's "line" arm. */
-  caseLine?: CaseLineData | null;
+  /** The same set's sealed case, above the price rows (lib/case-buy.ts); null = none. */
+  kase?: CaseBuyData | null;
   stores: number;
   /** the share message (lib/share-link.ts) */
   share?: string;
@@ -52,6 +54,8 @@ interface Data {
   preorder: boolean;
   /** The price history (change-points) when the product has MIN_DAYS of it here; absent in a response the CDN kept from before. */
   history?: { through: number; pts: [number, number | null, number][] } | null;
+  /** Days of the shops\' own prices we hold: which Premium ranges exist (lib/history-access.ts). */
+  recorded?: number;
   /** TCGplayer's market price as change-points, converted to the region's currency (the chart's dashed line); absent in an older response. */
   tcgHistory?: { through: number; pts: [number, number | null, number][] } | null;
   /** The product page's price alert (2026-11-13); absent in a response the CDN kept from before. */
@@ -266,20 +270,23 @@ export function QuickView() {
             {(got?.history || got?.tcgHistory) && (
               <div className="order-3 shrink-0 max-lg:mx-4 max-lg:mb-3 lg:mb-4">
                 <PriceHistoryTwoLine
-                  values={got.history ? expandPoints(got.history.pts, got.history.through, 400) : []}
-                  tcg={got.tcgHistory ? expandPoints(got.tcgHistory.pts, got.tcgHistory.through, 400) : []}
+                  values={got.history ? expandPoints(got.history.pts, got.history.through, FREE_WINDOW) : []}
+                  tcg={got.tcgHistory ? expandPoints(got.tcgHistory.pts, got.tcgHistory.through, FREE_WINDOW) : []}
                   market={REGIONS[head.region].market}
                   compact
+                  recorded={got.recorded}
+                  slug={got.ebay.slug}
                 />
               </div>
             )}
             <div className="order-4 flex shrink-0 flex-col px-4 pb-4 pt-1 lg:p-0">
+              {got?.kase && <CaseBuy data={got.kase} region={head.region} page="quickview" className="mb-3" />}
               <h3 className="mb-1.5 text-sm font-semibold max-sm:sr-only lg:mb-3 lg:text-base">Every store&rsquo;s price</h3>
               {data === "loading" ? (
                 <Skeleton />
               ) : data ? (
                 <div className="card shrink-0 overflow-hidden">
-                  <OfferRowsWithEbay rows={data.rows} tcg={data.tcg} amazon={data.amazon} region={head.region} slug={data.ebay.slug} query={data.ebay.query} floor={data.ebay.floor} packs={data.ebay.packs} allowBest={!data.preorder} preorder={data.preorder} maxRows={10} caseLine={data.caseLine ?? null} />
+                  <OfferRowsWithEbay rows={data.rows} tcg={data.tcg} amazon={data.amazon} region={head.region} slug={data.ebay.slug} query={data.ebay.query} floor={data.ebay.floor} packs={data.ebay.packs} allowBest={!data.preorder} preorder={data.preorder} maxRows={10} />
                 </div>
               ) : (
                 <p className="rounded-xl border border-line p-4 text-sm text-muted">Prices did not load. The full page has every store&rsquo;s price.</p>
@@ -326,10 +333,10 @@ export function QuickView() {
 }
 
 /**
- * The cheapest price, beside the product's name: the SAME winner the table below crowns (lib/best-price.ts
+ * "From $X" beside the product's name, no store named (owner, 2026-12-30: no best-price spotlight): the price of the SAME winner the table below crowns (lib/best-price.ts
  * pickBestPrice, the table's own rule), so the line and the badge never disagree. eBay's listing when its delivered total
  * beats every store (free shipping counts), TCGplayer when its price does, else the cheapest store — in either ranking.
- * Before the listing arrives it names the cheapest store or TCGplayer, as the table does; it swaps when the listing
+ * Before the listing arrives it is the cheapest store's or TCGplayer's price, as the table's; it swaps when the listing
  * does. None on a pre-order, where the table crowns no best price (the caller renders this only then).
  */
 function CheapestLine({ got, region }: { got: Data; region: Region }) {
@@ -348,14 +355,12 @@ function CheapestLine({ got, region }: { got: Data; region: Region }) {
   if (!top) return null;
   const market = REGIONS[region].market;
   const price = top === "ebay" ? money(cents!, market) : top === "tcg" ? tcg!.price : store!.price;
-  const name = top === "ebay" ? "eBay" : top === "tcg" ? "TCGplayer" : store!.name;
   const ship = item && top === "ebay" ? shipLabel(item.ship) : null;
   const delivered = top === "ebay" && cents != null ? ebayDeliveredCents(cents, ebayShipCents(item!.ship, item!.price.currency)) : null;
   return (
     <div ref={ref} className="mt-1 flex flex-wrap items-baseline gap-x-2">
-      <span className="text-xs text-muted">Cheapest price</span>
+      <span className="text-xs text-muted">From</span>
       <span className="tabular text-xl font-extrabold leading-7">{price}</span>
-      <span className="text-sm font-semibold">{name}</span>
       {top === "store" && store!.ship && store!.ship.max > 0 && <span className="text-xs text-muted">{store!.ship.text}</span>}
       {top === "ebay" && ship && <span className="text-xs text-muted">{ship.text}{delivered != null && delivered !== cents && ` · ${money(delivered, market)} total`}</span>}
       {top === "tcg" && <span className="text-xs text-muted">Shipping at checkout</span>}

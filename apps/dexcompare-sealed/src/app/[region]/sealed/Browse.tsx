@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Ago } from "@/components/Ago";
@@ -5,7 +6,6 @@ import { AnswerParts } from "@/components/AnswerLine";
 import { BrowseGrid } from "@/components/BrowseGrid";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageFan } from "@/components/home/PageFan";
-import { InlineAds } from "@/components/InlineAds";
 import { EbayStrip } from "@/components/EbayStrip";
 import { WeeklyDropsBox } from "@/components/WeeklyDropsBox";
 import { ALERT_SITE_KEY } from "@/lib/alert-feed";
@@ -78,6 +78,7 @@ export async function BrowsePage({ r, page }: { r: RegionInfo; page: number }) {
         {total.toLocaleString("en")} products across {storesInMarket(r.market).length} {r.adjective} stores
         {r.market === "US" && " and TCGplayer"}, in {r.currency} before shipping.
       </p>
+      <TitleAds />
       {/* A line of its own that never wraps: <Ago> corrects the cached "3 hours ago" in the browser, and a longer or shorter phrase
           inside the paragraph above could change its line count and move the whole page. */}
       {checked && (
@@ -103,8 +104,6 @@ export async function BrowsePage({ r, page }: { r: RegionInfo; page: number }) {
           strip={page === 1 ? <EbayStrip region={r.region} context="sealed" placement="listings-browse" search={{ kind: "sealed", query: "" }} /> : undefined}
         />
       </div>
-      {/* One TCGplayer block under the list, never above the results (owner, 2026-12-27); this list had none at any width. */}
-      <InlineAds region={r.region} tiles={[]} className="mt-10" />
       {/* The weekly price-drops email under the list, page 1 only (site loop Job C, 2026-11-23): All sealed is the second most-read
           US hub (/us/sealed 278 views in 7 days, /ca/sealed 384) and the one hub without any alert or sign-up. Same box as the
           home, deals and set pages (components/WeeklyDropsBox.tsx): inline, below the products, never a pop-up. */}

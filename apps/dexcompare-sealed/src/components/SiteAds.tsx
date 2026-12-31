@@ -4,7 +4,7 @@
 // pages had NO ads at all, only the sale bar). The same set the region pages carry, in the visitor's suggested region: the banners
 // below the content, the gutter columns on a wide window, the phone dock after a scroll, and the once-a-visit pop-up. The landing page
 // mounts its own banners, dock and gutters (app/(site)/page.tsx), so here it only gets the pop-up, which no layout gave it before.
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import type { TcgplayerTile } from "@/lib/data";
 import { SoftGutterAds } from "./GutterAds";
@@ -12,7 +12,6 @@ import { SoftInlineAds } from "./InlineAds";
 import { RailTilesProvider } from "./RailTiles";
 import { SoftSideAds } from "./SideAds";
 import { SoftHeavyPopups } from "./heavy/HeavyAds";
-import { AD_HEAVY } from "@/lib/ad-heavy";
 
 /** The TCGplayer tiles (and the side rails' own, most popular first), asked of /api/ad-tiles once per page load (the CDN keeps the answer
  * six hours); none until they arrive. */
@@ -34,6 +33,16 @@ function useAdTiles(): AdTiles {
   return tiles;
 }
 
+/** Hands the side rails' tiles to the strip under a page's title (TitleAds), null until they are here. */
+export function SiteAdsProvider({ children }: { children: ReactNode }) {
+  const [rail, setRail] = useState<TcgplayerTile[] | null>(null);
+  const all = useAdTiles();
+  useEffect(() => {
+    if (all !== NONE) setRail(all.rail);
+  }, [all]);
+  return <RailTilesProvider tiles={rail}>{children}</RailTilesProvider>;
+}
+
 export function SiteAdsBelow() {
   const { tiles, rail } = useAdTiles();
   if (usePathname() === "/") return null;
@@ -45,7 +54,7 @@ export function SiteAdsBelow() {
         </RailTilesProvider>
       </div>
       {/* Inside <main> (relative), as on the region pages: the gutter columns are positioned against it. */}
-      <SoftGutterAds tiles={rail} sides={AD_HEAVY ? "both" : "right"} />
+      <SoftGutterAds tiles={rail} sides="both" />
     </>
   );
 }

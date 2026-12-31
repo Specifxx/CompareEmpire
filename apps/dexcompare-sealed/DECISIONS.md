@@ -4954,3 +4954,264 @@ Bill asked for "2026 in review, what to look for in 2027" guides with scroll ani
 - Frozen prices are the cheapest independent US shop in `data/public/store-history.json`. Three short spells when one shop asked half of every other shop's
   price for Delta Reign's box are left out, and the file says which days.
 - The moving blocks are `src/lib/story.ts` + `src/styles/story.css`: plain HTML and CSS scroll timelines, no script, readable with motion off.
+
+## 2026-12-29 · "See what's moving" changes calmly, in place (owner)
+
+"the scoll animation that swaps the tabs from deals to movers etc is way too crazy and shifts way too fast and doesnt look modern." The boards
+slid sideways, tilted and blurred, one every 480 ms, and a fast scroll played every one of them.
+
+- The boards now lie on one stage that stands still while the page scrolls a stretch below it (38% of a screen a board). One fades into the
+  next where it is, over about a second, with a short upward drift; the pictures follow a beat apart. Only opacity and transform move.
+- `components/home/use-moving-stage.ts` (the same file on every site that has the section) decides: at least 0.9 s between two changes, none
+  while the page is only passing through, straight to the board the scroll rests on. The line under the chosen tab fills with the scroll.
+- A tap, an arrow key or a sideways swipe goes straight to a board. Nothing is pinned under reduced motion or where the stage does not fit the
+  window (short phones): plain tabs then. Without scripts every board shows. All rows stay real links in the server's HTML.
+- On a phone the four products are a list, so a whole board is in sight at once. `tests/home-moving.test.ts`.
+
+## 2026-12-29 · Amazon's API is shared out by buy clicks (owner)
+
+Bill: "We should give the API based on the ratio of buy clicks a site gets." Every site shares one Amazon allowance per country, and
+since about 8 December Amazon sizes it by what the API's links sell. The 28 days to 28 December set each site's share of about 3,300
+US calls and 1,000 calls in each other country (searches in one import plus price calls in one build). Here: US 1,420 searches and 100 price calls, 410 and 50 elsewhere (was 1,500/100 and 300/50). DexCompare has the most buy clicks of any site, so it keeps the largest share.
+The numbers are ceilings: an environment variable can only lower them, and prices, matching and links work as before. This replaces the
+splits of 2026-11-19 and later. To change it, take fresh buy-click totals for all sites and change every site together.
+
+## 2026-12-29 · The leaderboard ad, tested against none (lb1, owner)
+
+"Let's have a leaderboard ad to either eBay or TCGPlayer that's nicely designed and do some testing to see if it actually earns money on
+tcgprices and dexcompare"
+
+- One wide bar under the header, above the title of the shopping pages (`lib/leaderboard.ts` holds the list). Not on the home page, which has its
+  own ads, nor on a guide, a tool, Premium or an account page. A computer shows three products and a button; a phone shows one, and the whole
+  bar is its link.
+- Test `lb1`, 31 Dec 2026 to 13 Jan 2027: a third of visitors see none, a third eBay's, a third TCGplayer's. What decides is the paid clicks and
+  estimated earnings of the WHOLE visit, not the bar's own clicks, because an ad can take a click the price table would have had. A bar that does
+  not raise the visit's earnings is removed.
+- The bar's height is held before the first paint, only for visitors who get one, so nothing moves. It scrolls away with the page: not sticky, no
+  timer, nothing to close.
+- Products come from the page's own set first, then the most popular; never the product the page is about, and boxes before cases. TCGplayer's
+  prices stay in US$. eBay's are the sealed listings the daily import already holds, with no new eBay call; with none, searches with no price.
+- `titleSlug` also drops a set code ("ME06") at the start of an eBay title, so the set's own listings are recognised.
+- This replaces "no ad above the content" (2026-12-21) for this test only: on 28 December the owner asked for ads "at the very, very top".
+- `tests/leaderboard.test.ts`.
+
+## 2026-12-30 · Price charts: 1 and 7 days free, the full history is Premium (owner)
+
+Bill: "for non-premium accounts, they can only see like a 1-day change and a 7-day change. Whereas for premium users, they get the full
+price history data. So the site should default to a 7-day change", and a press on 30 days, 3 months or All should "show like, get premium now".
+
+- Every chart opens on 7 days, for members too. 30D, 3M and All are shown with a small padlock; a press opens one quiet line in place with a
+  link to `/premium?from=price_history`. It never opens by itself. A range the record cannot fill yet is not offered (3M needs more than 91
+  recorded days), and a product with a week or less has nothing locked. Rules: `src/lib/history-access.ts`, `components/premium/HistoryGate.tsx`.
+- Pages and the quick view's data are one CDN copy for everyone, so they carry only the last week and the number of recorded days. A member's
+  browser asks for the rest from its own CDN-cached route. The lock is on the page, like the Gold tools: the record itself is no secret.
+- **The paid ranges draw the shops' own prices only.** TCGplayer's line stays in the free 1 and 7 days: its terms do not let us sell its data.
+  A product with no shop price recorded therefore has no locked range.
+- Market index charts, a member's own collection chart and guide texts are not changed.
+
+## 2026-12-30 · The product page follows the quick view (owner)
+
+Bill: "I really like that change for the quick view open. I think we need to have that change for the card or the item pages as well, for all of
+our websites ... Right now we have the best price on the item page. I don't like that. We don't need to have that there. Yeah, have the same format."
+
+- Left column: the photo, the name and the first lines, TCGplayer's listings (`QuickTcgListings`), then the price alert. Right column: eBay's live
+  listings (`MiniSealedAds`), the price history, then the price rows. A block with nothing in it is not drawn.
+- A phone draws the same blocks in one column: product, eBay, TCGplayer, price history, alert, price rows.
+- The best-price box, the phone's price-and-button block and the row of jump links are gone. The price is in the first sentence, the price rows and
+  the buy bar, which now appears once the photo and name have scrolled away. "See every store's price" jumps to the rows.
+- Unchanged: every price row and its order, the h1, title, description, structured data, tests still running and every tracking tag. The eBay and
+  TCGplayer blocks use the retired product page tags `listings-product-mini` and `tcgplayer-strip-mini`, so their clicks read from today.
+- `BestPriceCard`, `TcgAlso` and (Dex) `PriceHistoryStats` are kept in the repo and drawn nowhere. `tests/item-page-order.test.ts`.
+
+## 2026-12-30 · Premium opens at once, a dashboard anyone can see, and a 7-day trial (owner)
+
+"if I hover over it, it should have the drop down, yes, but if I click on it, it should take me to the page"; "Let's give people a 7-day trial ...
+we can just say like $0 today"; "a premium dashboard that even non-premium users can see ... a really cool scroll animation"; "it just says my
+watches. It doesn't have any details there."
+
+- The header's Premium is a plain link to `/premium` for everyone. A mouse over it still shows the list; a visitor's Silver lines there open that
+  feature on the dashboard, which says what it does and how to get it.
+- `/premium` opens with the trial button, then every feature with its icon, then the scroll show (`components/plans/PremiumShow.tsx`): one feature
+  at a time on a still stage, moved by opacity and transform (soft focus on a computer only), drawn plainly under reduced motion. Its figures are the shops' own prices.
+- The trial is 7 days, card required, one per person, on Silver and Gold, given by RiftCompare's shared checkout, which also tells us when an
+  account has had it. This replaces "no trials" (11 December).
+- Locked controls lead straight to `/premium`. The signed-out alerts page says what alerts do, what is free and both ways in. One line about
+  Premium follows a set alert (and the deals list, where there is one). No new pop-up.
+- The collection is free, so it is no longer sold as a Premium feature. `tests/premium-open.test.ts`.
+
+## 2026-12-30 · A card gallery for the next set: Flowing Fists (owner)
+
+"we got to have like a card gallery that has pretty much all the leaks that is formatted in a much nicer way ... and those have to be indexed as
+well ... and same with the other card games."
+
+- `/us/guides/flowing-fists-card-gallery`: one guide, the full-width gallery (`components/launch-gallery/`, the same file as Rift's and MTG's)
+  under its heading, every tile a real 716 x 1000 picture, filters by type and rarity, a full-screen viewer with the card's text.
+- The cards are read daily from TCGCSV by `scripts/launch-cards.ts` (in the chase cards job) into `data/launch/`. The set is `lib/launches.ts`.
+- The English list is not out, so Japan's Aura Seeker stands in, every card marked "Japanese print" and the page's first line saying so. A
+  Japanese card gives way to the English one of the same name and rarity once TCGplayer lists it. Nothing here is a stolen file: both are on sale or shown.
+- One page in Google, the US copy (`guideHome`). No page per card (2026-11-30 stands): a card's link is TCGplayer, tagged `launch-gallery-tcgplayer`.
+- Next set: a line in `LAUNCHES`, a guide with `gallery`, and its code in `SET_GALLERIES` for the pre-order page's button. `tests/launch-cards.test.ts`.
+## 2026-12-30: Premium in the phone menu opens the page
+
+The live check after the Premium release found that on sites whose phone header has no Premium link, pressing "Premium" in the phone menu
+still only opened a list. The owner asked for the page ("if I click on it, it should take me to the page"), so the word is now a link to
+`/premium` and only the arrow beside it opens the list (`PremiumMenuList`, `tests/premium-menu-phone.test.ts`).
+
+## 2026-12-30: A free day of Premium for coming back (owner)
+
+Bill: "we need a better loyalty system [...] there should be like a progress bar towards like 1 day of premium, and they can claim it".
+
+- One slim row (`components/plans/DayBar.tsx`) shows the points toward a day of Premium, today's check-in and the claim: on the home page under the
+  ads, on the account page and on the Premium pages. 28 points is a day (seven check-ins in a row), one a week at most. The rules live with
+  the shared account service (TCGEmpire `lib/loyalty.ts`, DECISIONS.md same date); this site only draws them and keeps no balance.
+- `DayBar.tsx` and `day-bar.css` are the same file on every site with accounts; only `day-bar-adapter.ts` differs. Change all of them.
+- Nothing opens by itself and nothing is checked in without a press. The page is served with the signed-out row, and every state is as tall.
+  The answer is kept in the browser for an hour, so it costs at most one request an hour and only for someone signed in. A dot on the
+  account link says today's check-in is waiting.
+- Points are never given for pressing an eBay, Amazon or TCGplayer link: Amazon's programme bans it and eBay has not approved it.
+- `tests/day-bar.test.ts`.
+
+## 2026-12-30 · No page spotlights the best price or the store that has it (owner)
+
+"we should not have like an area saying like just specifically spotlighting the best price, like buy from, like cheapest at this site [...] It should be like
+a non-biased price row where you have all the price rows, and we still just have eBay and TCG Play at the very top [...] I think it should be like global
+standard."
+
+- Gone everywhere: a box, sticky bar, button, tile line, answer sentence, FAQ answer, share text or link picture that names one store as the cheapest.
+- In their place: "From $X · N stores" and a link to the price rows. On a phone the bar at the bottom says "See all prices" and goes to the rows.
+- Kept: the rows themselves with the small Best price tag, paid rows on top, lists of deals on several products, carts and basket plans, price alerts.
+- Expect fewer one-tap clicks to stores from the release date: the short cuts to one store are gone. It is not a fault.
+- `tests/no-price-spotlight.test.ts`.
+
+## 2026-12-30 · TCGplayer's listings lead every page: down the sides on computers, under the title elsewhere (owner)
+
+"Why are the TCGPlayer ads listings at the bottom of every page. They should be higher up or on the sides." And: "for pages like the homepage where we
+already have the ads we should probably put it on the sides."
+
+- **Why they were at the bottom:** on 21 December the side rails and the top banner went off ("too much of us, repels people"), which left only the block
+  under each page's content. This entry reverses the rails half of that day; the banner above the title stays gone, and its code with it.
+- **Computers with room beside the page: both side rails** are on again, on every page. They stand still (never follow the scroll). On a home page
+  they start under the hero and its two shop ads, which already carry the listings there (`lib/use-rail-top.ts`).
+- **Narrower (phones, tablets, small laptops): one compact strip right under the page's title** (`TitleAds.tsx`), and no second block below that page's
+  content. A set page's strip leads with the set's own products.
+- **Item pages on computers:** a smaller photo, so TCGplayer's own listings under it are in the first screen.
+- Watch: people leaving after one page, and TCGplayer clicks per 100 visits, against 21-30 December. Undo: `GUTTER_ADS_ON` and `TITLE_ADS_ON`.
+- `tests/phone-tcg-ads.test.ts`.
+
+## 2026-12-30 · The Premium page has one order (owner: "the scroll organisation is messy")
+
+Every feature was told twice before the plans, and the plans started more than six screens down on a computer. The page is now, on every site:
+
+- The offer with the price note; "What Premium does"; the four plans; "Not ready for a plan?" (the ways in without one); "Every feature, by plan" with the
+  folded comparison under it; the questions. One heading each, one gap between them.
+- The scroll show keeps the list of its features in view and changes only what is inside one still card. One feature leaves before the next arrives, and each
+  takes about half a screen of scroll. A screen under 620px high, no scripts or reduced motion: plain cards one under the other.
+- `PremiumShow.tsx` and `show.css` are the same files on every site (OP Compare's import differs). `tests/premium-open.test.ts` pins the order.
+
+## 2026-12-30 · eBay's ads get the attention TCGplayer's had (owner)
+
+"Why are we sending triple the buy clicks to TCGPlayer than eBay can we fix that pls - get more eBay ads more attention"
+
+- eBay's row was already first in every price list, and most boxes have an eBay listing, so neither was the cause. What was: TCGplayer's listings came first
+  in the home page's ads and the "Suggested for you" panel, and eBay's tiles in the quick view and on product pages had no button.
+- Each eBay tile there now shows its name, price and a solid "View on eBay" button (`EbayStrip.tsx`).
+- eBay comes first in the home page's ads and in "Suggested for you" (`mixStores`, the same file on every card site); the two still take turns.
+- The tg1 test ended on 30 December, three days early: half of all visitors saw TCGplayer's row lit up in blue, and eBay's never was.
+- No row moved, no price changed, no eBay call was added, and nothing names a cheapest shop. TCGplayer keeps every spot it has: the aim is more eBay
+  clicks, not fewer TCGplayer ones. Read both together two weeks after release.
+- **The new side rails and the strip under the title carry both shops:** eBay on the left with a solid button, TCGplayer on the right; in the strip they take
+  turns, eBay first, and each tile names its shop. eBay's tiles are the listings the daily import holds, with their own prices; with too few, or on a set's own page, the same products as eBay
+  searches with no price (`components/ebay-tiles.ts`). No eBay call added, and the strip keeps its height, so nothing moves.
+- `tests/ebay-attention.test.ts`.
+
+## 2026-12-30: the quick view says "From $X" too
+
+The no-best-price rule of this day covered the item pages, but the quick view still said "Cheapest price $X <store>" beside the photo. It now
+says "From $X" and the price rows name the stores, as on every sister site. `tests/quickview-no-hero-button.test.ts`.
+
+## 2026-12-30 · The price report uses shops' prices only
+
+`/price-report` and its CSV read the US history that includes TCGplayer's price, so the free file gave that price away, against the owner's
+29 December answer that free price files hold shops' own prices only. Both now read `store-history.json`. A product is named as the
+biggest rise or fall only with five shops behind it, and `CopyCredit` copies the page's name, date and address in one tap.
+
+## 2026-12-30 · Our widgets' credit line is our name, nofollow
+
+Google counts a keyword-rich, followed link handed out inside a widget as link spam, and every snippet we gave away had one ("X price on
+DexCompare"). The line under each widget now names only DexCompare, with `rel="nofollow"`, and so does the store badge. It still brings readers; it no
+longer asks search engines for anything. Links worth having come from pages people quote, not from widgets.
+
+## 2026-12-30: pages follow what people are searching for (owner: "take a look at google trends and lets target some important keywords")
+
+Google Trends, US, read this day. Searches for the Valentine's Box went from 5 to 100 in two days, ten times those for Flowing Fists, the day its cards and
+heart holofoil were first shown. Unova Heavy Hitters was the steadiest riser of the month, and 54 US stores had it.
+
+- The Valentine's Box guide now holds the card list (from PokéBeach, off opened boxes, said so on the page) and what the big US retailers asked, with the day and
+  the source. We still read none of those retailers.
+- The Flowing Fists gallery is titled as the card list and chase cards people type. Its address is unchanged.
+- `CORE_PRODUCTS` (`lib/google-core.ts`): a handful of named products Google may see although the short list's rule leaves them out (no set, or a kind of box it
+  skips). Two today. Each still needs three shops with it in stock, and comes out when its search dies down. `tests/google-core.test.ts` caps it at six.
+
+## 2026-12-31 · Three Flowing Fists blisters had two pages each
+
+Found by the weekly catalogue check. "3-pack Checklane Blister Wimpod" is the 3-pack blister: a checklane holds one pack, so the count decides.
+"Armarouge & Charcadet" and "Silvally & Type: Null" are the blisters other shops call by the last of the line (`FAMILIES`). Run over every title in
+`data/public/offers.json`: those three changed and nothing else. The old addresses redirect to the joined page (`lib/focus.ts`).
+
+## 2026-12-31 · Cases first, and a push for items at US$600 and up (owner)
+
+"More booster boxes and cases need buy click links pls. We need to advertise those. Cases first as well. Big ticket items. One case purchase can reach
+out entire day target." Then: "we need a big push for big ticket items worth $600+ like cases and try to get the buy_clicks there and users to purchase
+those items."
+
+- **One rule for every shop ad** (`lib/case-first.ts`, the same file on every card site): sealed items at US$600 and up lead, then cheaper cases, a box or
+  another product between each; anything past US$4,000 waits at the end. The home page's ads show a case in one shop and a box in the other. "Suggested for
+  you" and the browse row follow the same order. It replaces "nobody is met by a US$1,000 case first".
+- **"Get the sealed case"** (`components/CaseBuy.tsx`): on a box's page and in its quick view, one slim band between the price history and the price rows, with
+  a buy button at eBay and one at TCGplayer. Everyone sees it. The same set's case only; each price is that shop's own, in its own currency, or "See price".
+  A price per box appears only when the case's own title says how many boxes it holds. Tagged Ad; never a store row, "the cheapest", an alert or the feed.
+- Every case's ad tile says "Case" on the photo, because the name under it is cut off and a US$700 case read as a dear box.
+- "Booster Display Case" was read as a storage case, so those cases ranked as boxes (`lib/sealed-rank.ts`). Fixed. So is
+  the count: "Vol.2 - Booster Box Case" read as two boxes, and the box price came out wrong.
+- eBay's general sealed feed held no case at all, while the cases' own listings were already stored: `lib/ebay-cases.ts` joins them.
+- The one-line test cm1, due to start on 2 January for half of visitors, is replaced by the band and never ran.
+- No eBay call was added and no price changed. Read it by `buy_click` / placement `case-buy` and tier `case`, mid-January.
+- `tests/case-first.test.ts`, `tests/case-buy.test.ts`.
+- **Round two, the same day (owner: "the big push for this shouldn't just be for TCG prices, but for all of our TCG websites"):** "Cases" is a way in under
+  the home search and, where three real cases can be bought, the first board of "See what's moving"; the cases list and a set's page open with sealed cases, each
+  with its own eBay and TCGplayer button and tag. US$600 and up first, then what most stores have; none past US$4,000; with none to buy, nothing is drawn.
+
+## 2026-12-31 · The leaderboard bar follows "cases first" too (test lb1, day one)
+
+The "one rule for every shop ad" above left one ad behind: the leaderboard bar still put cases last. It now leads with the page's own set, its case
+first and a box between each, then the most popular in the same order; past US$4,000 waits, and a case's tile says "Case". Both of lb1's shops change
+in the same release, a day into a fourteen-day test, and TCG Prices' bar already did the same: the arms stay comparable.
+TCGplayer's ad pool (the 36 most looked-at products) held no case at all, so the bar and "Suggested for you" could only show eBay's:
+`/api/ad-tiles` now also answers `cases`, the popular sets' own. `tests/leaderboard.test.ts`.
+
+## 2026-12-31 · Edit values, and a pack that opens like a pack (owner)
+
+"There should be like a little button where it says like edit values, like where you can edit like the odds and stuff, and adjust the calculators based on
+people's own odds. Even though we have the defaults"; "make it feel like a real pack opening experience."
+
+- `components/rip/` is ONE kit, the same files on every site with a pack opener (first copy: `compare-empire/ripthebox`; change it there first). This site's part is
+  `lib/box-ev/rip.ts` (rates, cards, prices) and the colours on `.rip` in `globals.css`.
+- `/box-value/<set>`: "Open virtual packs" under the answer. A box of packs, a foil pack you tear by swiping, cards turned one by one, a hit kept face down until pressed.
+  Sound, Fast and Motion are switches; reduced motion turns the 3D off. The wrapper is our own drawing, never The Pokémon Company's art. A game: nothing to pay, nothing to win.
+  Its cards load only when it comes near the screen (`/api/opener/<set>`, held by the CDN).
+- **Edit values** on the same page: the rate of each rarity, packs, price paid, smallest card worth counting, what cards sell for. The counted rates stay the defaults, sit
+  beside every changed value and come back with one press. Kept in the visitor's browser per set, one set of odds for the box and the bundle. The defaults did not change.
+- A rarity nobody has counted still adds nothing and is still named as left out; it is not offered as a value to edit, because we have no rate to start from.
+- `tests/pack-opener.test.ts` (the opener's average is the page's own, for every box and bundle), `tests/rip-kit.test.ts` (the same file on every site).
+
+## 2026-12-31 · The collection opens as a binder (owner)
+
+Bill: "for the collection as well, I kind of want it to like, feel like a binder ... You can kind of like click on a button and it opens it as a
+binder and like makes it look nice." `/collection` has an "Open my binder" button: a cover that opens, pages that turn by drag, arrow or key, nine card
+pockets or four box pockets a page, set tabs, and a card that comes out of its pocket with its links. The list below is unchanged.
+
+- `components/binder/Binder.tsx`, `binder.css` and `lib/binder.ts` are the same files on all 11 card sites with a collection: change every copy. `binderItem` in `components/vault/VaultView.tsx` hands it the list the page already drew;
+  the binder fetches and prices nothing of its own.
+- It never opens by itself. Motion is transforms only, no blur or mask (they lag phones), and off for reduced motion. The phone's Back button closes it.
+- A sheet's `z-index` is React's: a drag must put its own value back, never "", or a sheet let go half way drops under the pile.
+- Event `binder_open` (items). `tests/binder.test.ts`.

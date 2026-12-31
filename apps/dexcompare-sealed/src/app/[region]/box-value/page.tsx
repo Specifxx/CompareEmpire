@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AnswerLead } from "@/components/AnswerLine";
@@ -60,6 +61,7 @@ export default async function BoxValueIndex({ params }: { params: { region: stri
             </>
           )}
         </p>
+        <TitleAds />
       </header>
 
       <ol className="mt-8 grid gap-3 lg:grid-cols-2">

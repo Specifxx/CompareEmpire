@@ -2,11 +2,8 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ebayRetailer, ebayRetailerForHref, REL_SPONSORED, type Placement } from "@/lib/affiliate";
-import { isCheckoutLink } from "@/lib/checkout-link";
 import { shipLabel } from "@/lib/ebay-context";
-import { EBAY_CAN_BE_BEST, type PriceFloor } from "@/lib/ebay-offer-row";
-import { ebayDeliveredCents, ebayShipCents } from "@/lib/best-price";
-import { useShipMode } from "@/lib/ship-mode";
+import { type PriceFloor } from "@/lib/ebay-offer-row";
 import { money } from "@/lib/format";
 import { REGIONS, type Region } from "@/lib/regions";
 import { useEbayPick } from "./EbayStrip";
@@ -16,11 +13,10 @@ import { OutboundLink } from "./OutboundLink";
 
 // The phone buy bar (the owner-approved exception to "no sticky", README "Always"; placement product-sticky). On a phone a product page
 // runs 4–10k px and the buy action scrolls away; this keeps the page's OWN top action within reach, and nothing else:
-//   • in stock: the best-price card's store, price and button (its href, rel and retailer), "affiliate link" when that is TCGplayer;
-//     eBay's listing only where the card itself shows it (the same useEbayPick, the same `cheaper` rule: never on a pre-order, NZ or SG),
-//     then labelled "Ad", with data-ad;
+//   • in stock: where the prices start and how many stores have it, and a button to the price rows (#prices). It named the cheapest store
+//     and linked to it until 2026-12-30 (owner: no page spotlights one store as the place to buy; eBay and TCGplayer lead the rows);
 //   • sold out: the callout's eBay action (the product's own new listing when there is one, else the eBay search), labelled "Ad".
-// When it shows: only once #best (the card) or #soldout (the callout) has scrolled ABOVE the viewport. When it hides: while the price
+// When it shows: only once #product-head (the photo and name) or #soldout (the callout) has scrolled ABOVE the viewport. When it hides: while the price
 // table (#prices), any other unit ([data-ad]) or the footer is in view (so a phone screen never holds two units), and for the rest of
 // the session once dismissed. Fixed, 64 px plus the safe area, it slides on transform only: nothing on the page moves (CLS 0). Phones
 // only (lg:hidden; the observers do not run from lg). While it shows, the page's scroll-padding-bottom is its height, so a focused element
@@ -32,30 +28,14 @@ export interface BarPick {
   packs: number | null;
 }
 
-export interface BarStore {
-  cents: number;
-  /** The store's delivered total (price + cheapest measured shipping) where the card measured one: the bar's "Price + shipping" comparison. Absent: compared by price (a TCGplayer store, whose shipping is at checkout, has none). */
-  totalCents?: number;
-  storeName: string;
-  href: string;
-  rel: string;
-  retailer: string;
-  /** TCGplayer (a marketplace, an affiliate link), not a store. */
-  marketplace: boolean;
-  /** The store's key and the product's slug: the button goes through /go (lib/click-events.ts). */
-  storeKey?: string;
-  product?: string;
-}
-
 export interface StickyBuyBarProps {
   region: Region;
-  /** The element that must scroll away before the bar shows: the best-price card (in stock) or the sold-out callout. */
-  anchor: "best" | "soldout";
-  /** In stock: the card's store action. */
-  store?: BarStore | null;
-  /** In stock: the card's "Price + shipping" top (cheapest delivered store, or TCGplayer by its price): the bar repeats it when that ranking is on. Null = the card has no delivered top, so the bar repeats the price top in either ranking. */
-  totalStore?: BarStore | null;
-  /** The card's (in stock) or the callout's (sold out) eBay pick, or null where the page shows none (pre-order, NZ, SG). */
+  /** The element that must scroll away before the bar shows: the product's photo and name (in stock) or the sold-out callout. */
+  anchor: "product-head" | "soldout";
+  /** In stock: the lowest price, and how many stores have it. */
+  store?: { cents: number } | null;
+  openStores?: number;
+  /** Sold out: the callout's eBay pick, or null where the page shows none (pre-order, NZ, SG). */
   pick?: BarPick | null;
   /** Sold out: the callout's eBay search, and the line the bar says above it ("Sold out at UK stores"). */
   search?: { href: string; line: string } | null;
@@ -66,29 +46,14 @@ const placement: Placement = "product-sticky";
 const DISMISS_KEY = "dex-buybar-off";
 
 export function StickyBuyBar(props: StickyBuyBarProps) {
-  return props.pick ? <WithPick {...props} pick={props.pick} /> : <Bar {...props} content={staticContent(props)} />;
+  return !props.store && props.pick ? <WithPick {...props} pick={props.pick} /> : <Bar {...props} content={staticContent(props)} />;
 }
 
+/** Sold out: the callout's own new eBay listing, when there is one. */
 function WithPick(props: StickyBuyBarProps & { pick: BarPick }) {
-  const { region, pick, store } = props;
-  const mode = useShipMode();
+  const { region, pick } = props;
   const { item, cents, bestable, age } = useEbayPick({ region, slug: pick.slug, floor: pick.floor, packs: pick.packs, placement });
-  // In stock: BestPriceCard's rule to the letter (the bar repeats the card). Under "Price" the bar repeats the price top and
-  // eBay wins by price; under "Price + shipping" it repeats the delivered top (`totalStore`: the cheapest delivered store, or
-  // TCGplayer by its price) and eBay wins by delivered total — its stated postage (free shipping is a known $0) against that
-  // top's delivered total (a TCGplayer top, whose shipping is at checkout, by its price). Sold out: the callout's (any new
-  // listing of its own).
-  const base = mode === "total" ? (props.totalStore ?? store ?? null) : (store ?? null);
-  const baseValue = base ? (mode === "total" ? (base.totalCents ?? base.cents) : base.cents) : null;
-  const show = store
-    ? EBAY_CAN_BE_BEST &&
-      bestable &&
-      item != null &&
-      cents != null &&
-      baseValue != null &&
-      (mode === "total" ? (ebayDeliveredCents(cents, ebayShipCents(item.ship, item.price.currency)) ?? cents) < baseValue : cents < store.cents)
-    : bestable && item != null && cents != null;
-  const content = show && item && cents != null ? listingContent(region, item, cents, age, !store) : staticContent({ ...props, store: base ?? props.store });
+  const content = bestable && item && cents != null ? listingContent(region, item, cents, age) : staticContent(props);
   return <Bar {...props} content={content} />;
 }
 
@@ -96,31 +61,24 @@ interface Content {
   ad: boolean;
   top: ReactNode;
   bottom: ReactNode;
-  link: { href: string; rel: string; retailer: string; label: string; className: string; storeKey?: string; product?: string; cents?: number };
+  /** Null: the button opens the page's own price rows (#prices). */
+  link: { href: string; rel: string; retailer: string; label: string; className: string; } | null;
 }
 
-function staticContent({ region, store, search, preorder }: StickyBuyBarProps): Content {
+function staticContent({ region, store, search, preorder, openStores }: StickyBuyBarProps): Content {
   const r = REGIONS[region];
   if (store) {
+    // Owner, 2026-12-30: no page spotlights one store as the place to buy. The bar says where the prices start and opens the rows.
     return {
       ad: false,
       top: (
         <>
+          <span className="text-sm font-semibold text-muted">From</span>
           <b className="tabular font-display text-lg font-extrabold leading-6">{money(store.cents, r.market)}</b>
-          <span className="truncate text-sm font-semibold"> · {store.storeName}</span>
         </>
       ),
-      bottom: store.marketplace ? "Marketplace · affiliate link" : `${preorder ? "Cheapest pre-order" : "Best price in stock"} · excl. shipping`,
-      link: {
-        href: store.href,
-        rel: store.rel,
-        retailer: store.retailer,
-        label: store.marketplace ? "View offer" : isCheckoutLink(store.href) ? "Go to checkout" : "Go to store",
-        className: "btn-primary",
-        storeKey: store.storeKey,
-        product: store.product,
-        cents: store.cents,
-      },
+      bottom: `${openStores ? `${openStores} ${openStores === 1 ? "store" : "stores"} ${preorder ? "taking pre-orders" : "in stock"}` : "On TCGplayer"} · excl. shipping`,
+      link: null,
     };
   }
   return {
@@ -135,7 +93,7 @@ function staticContent({ region, store, search, preorder }: StickyBuyBarProps): 
   };
 }
 
-function listingContent(region: Region, item: { href: string; ship?: Parameters<typeof shipLabel>[0] }, cents: number, age: string, soldOut: boolean): Content {
+function listingContent(region: Region, item: { href: string; ship?: Parameters<typeof shipLabel>[0] }, cents: number, age: string): Content {
   const ship = shipLabel(item.ship);
   return {
     ad: true,
@@ -143,8 +101,7 @@ function listingContent(region: Region, item: { href: string; ship?: Parameters<
       <>
         <EbayMark className="text-base" />
         <b className="tabular font-display text-lg font-extrabold leading-6">
-          {soldOut ? "from " : ""}
-          {money(cents, REGIONS[region].market)}
+          from {money(cents, REGIONS[region].market)}
         </b>
       </>
     ),
@@ -157,7 +114,7 @@ function listingContent(region: Region, item: { href: string; ship?: Parameters<
   };
 }
 
-function Bar({ anchor, content, region }: StickyBuyBarProps & { content: Content }) {
+function Bar({ anchor, content }: StickyBuyBarProps & { content: Content }) {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -180,9 +137,7 @@ function Bar({ anchor, content, region }: StickyBuyBarProps & { content: Content
     const blockers = new Set<Element>();
     const update = () => setShown(past && blockers.size === 0 && !desk.matches);
 
-    // Phones show #best-phone (the page's first-screen price line) while #best is desktop-only: watch the one that is drawn.
-    const drawn = (el: HTMLElement | null) => (el && el.offsetParent !== null ? el : null);
-    const anchorEl = drawn(document.getElementById(`${anchor}-phone`)) ?? document.getElementById(anchor);
+    const anchorEl = document.getElementById(anchor);
     const anchorIo = new IntersectionObserver((entries) => {
       for (const e of entries) past = !e.isIntersecting && e.boundingClientRect.bottom <= 0;
       update();
@@ -274,16 +229,20 @@ function Bar({ anchor, content, region }: StickyBuyBarProps & { content: Content
           <div className="flex h-6 min-w-0 items-center gap-1.5 whitespace-nowrap">{content.top}</div>
           <div className="flex h-5 min-w-0 items-center gap-1.5 whitespace-nowrap text-[11px] text-muted">{content.bottom}</div>
         </div>
-        <OutboundLink
-          href={link.href}
-          rel={link.rel}
-          retailer={link.retailer}
-          placement={placement}
-          item={link.storeKey ? { product: link.product, store: link.storeKey, priceCents: link.cents, position: 1 } : undefined}
-          go={link.storeKey ? { region, store: link.storeKey } : undefined}
-          className={`${link.className} min-h-11 shrink-0 whitespace-nowrap px-4`}>
-          {link.label} <span aria-hidden="true">↗</span>
-        </OutboundLink>
+        {link ? (
+          <OutboundLink
+            href={link.href}
+            rel={link.rel}
+            retailer={link.retailer}
+            placement={placement}
+            className={`${link.className} min-h-11 shrink-0 whitespace-nowrap px-4`}>
+            {link.label} <span aria-hidden="true">↗</span>
+          </OutboundLink>
+        ) : (
+          <a href="#prices" className="btn-primary min-h-11 shrink-0 whitespace-nowrap px-4">
+            See all prices
+          </a>
+        )}
         <button
           type="button"
           onClick={dismiss}

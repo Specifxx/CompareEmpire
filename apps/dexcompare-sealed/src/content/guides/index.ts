@@ -77,6 +77,7 @@ export type GuideSlug =
   | "flowing-fists-vs-delta-reign"
   | "pokemon-case-vs-booster-boxes"
   | "flowing-fists-booster-box-vs-etb"
+  | "flowing-fists-card-gallery"
   | "pokemon-day-2027-collection"
   | "pokemon-valentines-box-where-to-buy"
   | "30th-celebration-chase-cards"
@@ -868,11 +869,11 @@ export const GUIDES: readonly Guide[] = [
   },
   {
     slug: "pokemon-valentines-box-where-to-buy",
-    title: "Pokémon Valentine's Box 2027: where to buy it near retail",
-    description: "The Pokémon Valentine's Box is out 15 January 2027 at US$14.99. Which stores have it today, what the sold-out ones asked, and what is inside.",
+    title: "Pokémon Valentine's Box 2027: card list and price",
+    description: "The Pokémon Valentine's Box is out 15 January 2027 at US$14.99. All the cards seen so far, the heart holofoils, and which stores have it today.",
     kicker: "Valentine's Box",
     published: "2026-12-27",
-    updated: "2026-12-27",
+    updated: "2026-12-30",
     regions: "all",
     topic: { types: ["collection"] },
     ebay: { context: "sealed", heading: "Pokémon boxes on eBay" },
@@ -890,6 +891,18 @@ export const GUIDES: readonly Guide[] = [
     ebay: { context: "sealed", heading: "Pokémon Day collections on eBay" },
     tools: ["value-checker"],
     thumb: { src: "/guide-covers/pokemon-day-2027-collection.jpg", alt: "Pokémon Day 2027 collection: US pre-order price, MSRP and packs inside, 17 December 2026" },
+  },
+  {
+    slug: "flowing-fists-card-gallery",
+    title: "Pokémon Flowing Fists card list and chase cards",
+    description: "Every Pokémon TCG Flowing Fists card seen so far, large and sharp: Mega Lucario Z ex, the secret rares and the Japanese Aura Seeker cards behind the set.",
+    kicker: "Flowing Fists",
+    published: "2026-12-30",
+    updated: "2026-12-30",
+    regions: "all",
+    topic: { types: ["booster-box", "etb", "booster-bundle"], sets: ["flowing-fists"] },
+    ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
+    tools: ["value-checker", "trade-calculator"],
   },
   {
     slug: "flowing-fists-mega-lucario-z",
@@ -1159,3 +1172,6 @@ export function guidePageTitle(g: Pick<Guide, "title" | "ranked">, r: Pick<Regio
 export function guideMetaTitle(title: string): string | { absolute: string } {
   return title.length + " | DexCompare".length <= 65 ? title : { absolute: title };
 }
+
+/** A coming set's card gallery (data/launch/, lib/launches.ts), linked from its pre-order page. By set code. */
+export const SET_GALLERIES: Readonly<Record<string, GuideSlug>> = { me7: "flowing-fists-card-gallery" };

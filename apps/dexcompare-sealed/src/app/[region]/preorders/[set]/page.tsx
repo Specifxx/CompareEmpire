@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import { WeeklyDropsBox } from "@/components/WeeklyDropsBox";
 import { weeklyBoxLive } from "@/lib/weekly-box";
 import { ALERT_SITE_KEY } from "@/lib/alert-feed";
@@ -5,6 +6,7 @@ import { WebPushButton } from "@/components/WebPushButton";
 import { PriceAlertForm } from "@/components/PriceAlertForm";
 import { setAlertLabel, setAlertPick } from "@/lib/set-alert";
 import Link from "next/link";
+import { SET_GALLERIES } from "@/content/guides";
 import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
 import type { Metadata } from "next";
@@ -13,6 +15,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RevealedCards } from "@/components/RevealedCards";
 import { LaunchAlert } from "@/components/LaunchAlert";
 import { PriceHistoryTwoLine } from "@/components/PriceHistoryTwoLine";
+import { FREE_WINDOW } from "@/lib/history-access";
+import { storeDaysRecorded } from "@/lib/store-history";
 import { preorderMove, preorderMoveLine } from "@/lib/preorder-price";
 import { dailySeries, KEEP_DAYS, readPriceHistory } from "@/lib/price-history";
 import { readTcgHistory, TCG_SERIES } from "@/lib/tcg-market";
@@ -152,7 +156,7 @@ export default async function PreorderPage({ params }: Params) {
   const storeDays = box && storeHistory ? dailySeries(storeHistory, r.market, box.slug, KEEP_DAYS) : [];
   const move = preorderMove(tcgDays);
   const boxMsrp = launchMsrp("Booster Box");
-  // The FAQ's live answers and the summary strip: the cheapest open STORE pre-order of each type and who has it, from the price lists
+  // The FAQ's live answers and the summary strip: the cheapest open STORE pre-order of each type at a store, from the price lists
   // this page renders (no extra read). TCGplayer is a marketplace row, never the "cheapest store".
   const FAQS = preorderFaqs(set, guide, r, cheapestStoreByType(listed, now), pre);
   const summary = preorderSummary(listed, storesInMarket(r.market).length, set, today, now);
@@ -238,7 +242,7 @@ export default async function PreorderPage({ params }: Params) {
             r,
             listed.flatMap((g) => {
               const best = cheapestStoreOffer(g.offers, now);
-              return best ? [{ productType: g.product.productType, cents: best.priceCents, store: best.storeName }] : [];
+              return best ? [{ productType: g.product.productType, cents: best.priceCents }] : [];
             }),
             checked,
           )}
@@ -249,13 +253,14 @@ export default async function PreorderPage({ params }: Params) {
         />
       ) : (
         <p className="ph-lede">
-          {set.name} is out.{board.length > 0 ? " Below: the cheapest store that has each product in stock. " : " "}
+          {set.name} is out.{board.length > 0 ? " Below: every price for each product in stock. " : " "}
           <Link href={`/${r.region}/sets/${set.slug}`} prefetch={false} className="font-semibold text-brand hover:underline">
             All {set.name} prices in {r.name}
           </Link>
           .
         </p>
       )}
+      <TitleAds />
 
       {box && move && (
         <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">
@@ -275,7 +280,7 @@ export default async function PreorderPage({ params }: Params) {
           className="mt-8"
         >
           <p className="-mt-3 mb-4 max-w-3xl text-sm text-muted">
-            The cheapest store for each product, before shipping. Open one to see every store.
+            The lowest price of each product, before shipping. Open one to see every store.
             {!pre && " Stock moves fast at launch, so check the store before you pay."}
           </p>
           <SetPriceList {...priceList} groups={list.lead} head />
@@ -323,7 +328,7 @@ export default async function PreorderPage({ params }: Params) {
           </h2>
           {boxMsrp && <p className="mt-2 text-sm text-muted">US MSRP: {boxMsrp.text}. Both lines are pre-order prices.</p>}
           <div className="mt-3">
-            <PriceHistoryTwoLine values={storeDays} market={r.market} tcg={tcgDays} />
+            <PriceHistoryTwoLine values={storeDays.slice(-FREE_WINDOW)} market={r.market} tcg={tcgDays.slice(-FREE_WINDOW)} recorded={box ? storeDaysRecorded(r.market, box.slug) : 0} slug={box?.slug} />
           </div>
         </section>
       )}
@@ -351,6 +356,14 @@ export default async function PreorderPage({ params }: Params) {
 
       {/* A blank guide (an automatic page, lib/preorder-guides.ts) has no announced contents: no section. */}
       {reveals.length > 0 && <RevealedCards setName={set.name} region={r.region} cards={reveals} today={today} />}
+
+      {SET_GALLERIES[set.code] && (
+        <p className="mt-8">
+          <Link href={`/${r.region}/guides/${SET_GALLERIES[set.code]}`} prefetch={false} className="btn-primary inline-flex min-h-11 items-center">
+            See every {set.name} card so far, full size
+          </Link>
+        </p>
+      )}
 
       {guide.products.length > 0 && (
       <Section title={`What each ${set.name} product is`} kicker={guide.cardCount ? `${guide.cardCount}${guide.headliners[0] ? ` · headlined by ${guide.headliners[0]}` : ""}` : undefined}>
@@ -546,7 +559,7 @@ function ReleaseGlance({ set, facts, today }: { set: PokemonSet; facts: GlanceFa
 
 /**
  * The strip under the intro: the comparison in four numbers (stores checked in the market, how many take pre-orders, the cheapest booster
- * box pre-order and who has it, days to release), then the set's reach across every market. Every number is the page's own data or the
+ * box pre-order at a store, days to release), then the set's reach across every market. Every number is the page's own data or the
  * store registry (lib/preorder-copy.ts preorderSummary): it is what a link post quotes. Not on a phone, where it stood between a visitor
  * and the prices and the answer line and the list's own heading say the same.
  */
@@ -558,7 +571,7 @@ function SummaryStrip({ r, s, reach }: { r: RegionInfo; s: PreorderSummary; reac
       key: "box",
       value: s.cheapestBox ? money(s.cheapestBox.cents, r.market) : "—",
       label: s.cheapestBox
-        ? `cheapest booster box, at ${s.cheapestBox.store}${s.cheapestBox.perPack != null ? ` (${money(s.cheapestBox.perPack, r.market)} a pack)` : ""}`
+        ? `lowest booster box price${s.cheapestBox.perPack != null ? ` (${money(s.cheapestBox.perPack, r.market)} a pack)` : ""}`
         : "no booster box pre-order open yet",
     },
     { key: "days", value: String(Math.max(0, s.days)), label: s.days === 1 ? "day to release" : "days to release" },

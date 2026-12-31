@@ -18,6 +18,7 @@ import { THEME_BOOT_SCRIPT, THEME_COLOR, TH1_IN } from "@/lib/theme";
 import { REGION_BOOT_SCRIPT } from "@/lib/regions";
 import "./globals.css";
 import "@/components/home-ads.css";
+import "@/components/leaderboard.css";
 import "@/components/plans/plans.css";
 import "@/components/plans/member.css";
 // The cart list's styles (components/cart): imported here, never from a component, so node tests can load them.
@@ -26,6 +27,7 @@ import "@/components/cart/cart-drawer.css";
 import "@/components/store-vote.css";
 import "@/components/vault/vault.css";
 import "@/components/site-reviews/site-reviews.css";
+import "@/components/plans/day-bar.css";
 import { ReturnBeacon } from "@/components/ReturnBeacon";
 import { VisitSignals } from "@/components/VisitSignals";
 import { AiReferralTracker } from "@/components/AiReferralTracker";

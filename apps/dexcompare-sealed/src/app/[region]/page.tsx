@@ -1,3 +1,6 @@
+import { DayBar } from "@/components/plans/DayBar";
+import { heroTries, HomeStory, homeStories } from "@/components/home/HomeStory";
+import { SearchTries } from "@/components/home/SearchTries";
 import { MerchGrid } from "@/components/merch/MerchGrid";
 import { CompareTag } from "@/components/home/CompareTag";
 import { MERCH_ITEMS } from "@/content/merch";
@@ -28,8 +31,8 @@ import { Empty, Section, type EmptyAction } from "@/components/Section";
 import { NEAR_RETAIL_PATH } from "@/lib/near-retail";
 import { Tabs, type Tab } from "@/components/Tabs";
 import { Fold, Folds } from "@/components/Fold";
-import { homeRails, hotSingleTiles, regionOverview, tcgplayerTiles, withSingles, type ProductCardData } from "@/lib/data";
-import { InlineAds, PHONE_TOP_ON } from "@/components/InlineAds";
+import { homeRails, hotSingleTiles, regionOverview, homeAdTiles, tcgplayerTiles, withSingles, type ProductCardData } from "@/lib/data";
+import { InlineAds } from "@/components/InlineAds";
 import { dealsCopy, dealsInMarket, fitTitle, homeCopy, nearestRegion } from "@/lib/deals";
 import { cardOpen } from "@/lib/compact";
 import { dayMonthYear, money, plural, timeAgo } from "@/lib/format";
@@ -53,6 +56,7 @@ import { setCountsGrouped, typeLabelsInMarket } from "@/lib/hub-data";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FeaturedAds } from "@/components/FeaturedAds";
 import { HomeMoving } from "@/components/home/HomeMoving";
+import { homeCases } from "@/lib/home-cases";
 import { HomeGuides } from "@/components/home/HomeGuides";
 import { backInStockData, priceMovesData } from "@/lib/stock-data";
 import { homeGuides } from "@/content/guides/home";
@@ -60,7 +64,6 @@ import { homeLine } from "@/lib/home-line";
 import { SITE_NAME } from "@/lib/site";
 import { guideThumbs } from "@/content/guides/thumbs";
 import { rankCards } from "@/lib/home-demand";
-import { CORE_QUIET } from "@/lib/core-quiet";
 import { BoxingDayDeals } from "@/components/BoxingDayDeals";
 import { boxingPush } from "@/lib/boxing-push";
 import { DuelTeaser } from "@/components/DuelTeaser";
@@ -105,7 +108,8 @@ export default async function RegionHome({ params }: { params: { region: string 
   const r = regionOrNotFound(params.region);
   // The guides shelf (2026-12-20): four guides and one scoped read for their product photos (thumbs.ts).
   const guides = homeGuides(r.region);
-  const [{ boxes, etbs, packs, bundles, upcs, preorders, latestSets: bySet }, overview, allDeals, report, setCounts, listedTypes, tcgTiles, guidePhotos, moves, back] = await Promise.all([
+  const adTiles = await homeAdTiles().catch(() => []);
+  const [{ boxes, etbs, packs, bundles, upcs, preorders, latestSets: bySet }, overview, allDeals, report, setCounts, listedTypes, tcgTiles, guidePhotos, moves, back, cases] = await Promise.all([
     homeRails(r.market),
     getOverview(r.market),
     dealsInMarket(r.market, { take: 24 }),
@@ -117,6 +121,7 @@ export default async function RegionHome({ params }: { params: { region: string 
     // The price drops and restocks of "See what's moving" (components/home/HomeMoving.tsx): the same reads as /price-moves and /back-in-stock.
     priceMovesData(r.market).catch(() => null),
     backInStockData(r.market, 12).catch(() => null),
+    homeCases(r.market).catch(() => []),
   ]);
   // The hero's line: the most wanted box here at its cheapest store, from the shelf's own ranking.
   const line = await homeLine(r, boxes).catch(() => []);
@@ -144,6 +149,7 @@ export default async function RegionHome({ params }: { params: { region: string 
   // packs among equals, and take at most three of the eight so the boxes and ETBs that earn most keep the rest.
   const extras = new Set([...bundles, ...upcs].map((p) => p.slug));
   let extraSlots = 3;
+  const [tries, stories] = await Promise.all([heroTries(r.region), homeStories([r.region])]);
   const popular = rankCards([...boxes, ...etbs, ...packs, ...bundles, ...upcs].filter((p, i, all) => all.findIndex((q) => q.slug === p.slug) === i))
     .filter((p) => !extras.has(p.slug) || extraSlots-- > 0)
     .slice(0, 8);
@@ -168,11 +174,11 @@ export default async function RegionHome({ params }: { params: { region: string 
   // The hero's ways in: the six pages most visitors want next. Never products.
   const ways: Way[] = [
     { href: `/${r.region}/type/booster-boxes`, label: "Booster boxes", icon: "box" },
+    ...(listedTypes.has("Booster Box Case") ? [{ href: `/${r.region}/type/booster-box-cases`, label: "Cases", icon: "sets" } as Way] : [{ href: `/${r.region}/sets`, label: "All sets", icon: "sets" } as Way]),
     { href: `/${r.region}/type/elite-trainer-boxes`, label: "Elite Trainer Boxes", icon: "etb" },
     { href: `/${r.region}/type/booster-bundles`, label: "Booster bundles", icon: "bundle" },
     { href: `/${r.region}/type/booster-packs`, label: "Booster packs", icon: "box" },
     { href: `/${r.region}/deals`, label: "Deals", icon: "tag" },
-    { href: `/${r.region}/sets`, label: "All sets", icon: "sets" },
   ];
   // The one shelf (components/Tabs.tsx): every list is server-rendered and stays in the HTML; a tab only chooses which is shown.
   const shelf: Tab[] = [
@@ -184,7 +190,7 @@ export default async function RegionHome({ params }: { params: { region: string 
               <Shelf
                 r={r}
                 heading={`Most popular in ${r.inName} right now`}
-                note="What shoppers here open and buy most, each at its cheapest in-stock store."
+                note="What shoppers here open and buy most, each at its lowest in-stock price."
                 products={popular}
                 href={`/${r.region}/sealed`}
                 all="All sealed products"
@@ -272,19 +278,12 @@ export default async function RegionHome({ params }: { params: { region: string 
   const lowerTiles = [...tcgTiles.slice(BROWSE_MAX), ...tcgTiles.slice(0, BROWSE_MAX)];
   return (
     <div>
-      {/* Phones only: the compact TCGplayer strip at the very top, above the hero (owner, 2026-12-10: "It needs to be at the top"; under
-          the hero it sat 650px down, behind the bottom menu). */}
-      {PHONE_TOP_ON && !CORE_QUIET && (
-        <div className="page mt-3 md:hidden">
-          <InlineAds region={r.region} tiles={tcgTiles} at="top" />
-        </div>
-      )}
       {/* Boxing Day at the very top (owner, 2026-12-25: "the Boxing Day stuff, it should go at the top"); its deals and ad tiles stay under the hero. */}
       {push && <BoxingDayDeals part="band" r={r} push={push} deals={deals.length ? deals : allDeals.slice(0, 8)} total={allDeals.length} capped={allDeals.length >= 24} tiles={tcgTiles} href={`/${r.region}/boxing-day`} className="page mt-3" />}
       <Hero
         art={hotSingleTiles([]).slice(0, RAIN).map((t) => thumb(t.imageUrl, 400))}
         sign={<GiveawaySign />}
-        ad={<HeroAd region={r.region} tiles={tcgTiles} />}
+        ad={<HeroAd region={r.region} tiles={adTiles} />}
         hand={<HeroHand region={r.region} items={popular.map((p) => ({ slug: p.slug, name: p.name, img: p.imageUrl, cents: p.lowestPriceCents, stores: p.inStockStores }))} />}
         ways={<WaysIn links={ways} label={`Popular pages in ${r.inName}`} />}
       >
@@ -330,6 +329,7 @@ export default async function RegionHome({ params }: { params: { region: string 
         </p>
         <div className="hero-search rise" style={riseAt(2)}>
           <SearchBox region={r.region} size="lg" />
+          <SearchTries words={tries} />
         </div>
         {/* Phones get the title, the search and the ways in only (owner, 2026-12-21: "a search bar and 21 things I could click" before
             any product): the gift line, Penny and the region flags are md and up; the header keeps the region switcher. */}
@@ -356,7 +356,7 @@ export default async function RegionHome({ params }: { params: { region: string 
         </p>
       </Hero>
       {/* The ads right under the hero, the page's full width (owner, 2026-12-28: "the very, very top … right under the hero"). */}
-      <BrowseAds region={r.region} tiles={tcgTiles} />
+      <BrowseAds region={r.region} tiles={adTiles} />
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/FlagshipSisters.tsx). */}
       <FlagshipSisters className="mt-3 max-md:hidden" />
       {/* Boxing Day (24-26 Dec; owner, 2026-12-25): the bold deals block with its TCGplayer row, under the hero. */}
@@ -379,12 +379,14 @@ export default async function RegionHome({ params }: { params: { region: string 
             <XpSeen id="d1" />
           </div>
         )}
+        {/* A free day of Premium for coming back (owner, 2026-12-30; components/plans/DayBar.tsx): one slim row, as tall in every state. */}
+        <DayBar place="home" className="pl-daily-home pl-daily-gap" />
         {/* The one section of moving prices (owner, 2026-12-28: "have all of that inside the see what's moving before you buy"), in the place
             of the boxes shelf, the Premium block and "What changed this week". */}
-        <HomeMoving region={r.region} data={{ [r.region]: { deals: deals.length >= 2 ? deals : allDeals, drops: moves?.enough ? moves.down : [], backs: back?.enough ? back.items : [] } }} className="mt-8 sm:mt-10" />
+        <HomeMoving region={r.region} data={{ [r.region]: { cases, deals: deals.length >= 2 ? deals : allDeals, drops: moves?.enough ? moves.down : [], backs: back?.enough ? back.items : [] } }} className="mt-8 sm:mt-10" />
 
         {/* The second pair of banners, under the section above. */}
-        <InlineAds region={r.region} tiles={lowerTiles} className="mt-10" at="bottom" home={!push} />
+        <InlineAds region={r.region} tiles={lowerTiles} className="mt-10" home={!push} />
         {/* Paid featured listings (lib/featured-ads.ts): drawn in the browser from RiftCompare's feed, nothing when there are none. */}
         <FeaturedAds region={r.market} className="mt-2" />
 
@@ -424,6 +426,10 @@ export default async function RegionHome({ params }: { params: { region: string 
         {/* The weekly price-drops email, one field (components/WeeklyDropsBox.tsx, 2026-11-12). */}
         {weeklyBoxLive() && <WeeklyDropsBox site={ALERT_SITE_KEY} region={r.market} siteName="DexCompare" placement="home" className="reveal mx-auto mt-16 max-w-2xl sm:mt-24" buttonClassName="btn-primary" />}
 
+
+        {/* What the site does, shown while the page scrolls: after the ads, the prices and the guides, which stay the page's
+            main focus (owner, 2026-12-29). */}
+        <HomeStory stories={stories} only={r.region} className="mt-16 sm:mt-24" />
 
         {/* The reading matter: in the HTML for a crawler and for find-in-page, one line each until opened (components/Fold.tsx). */}
         <Folds label={`More about Pokémon sealed prices in ${r.inName}`}>

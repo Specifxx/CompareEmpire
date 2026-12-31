@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -63,6 +64,7 @@ export default async function GuidesIndex({ params }: { params: { region: string
           Plain-English answers to what people ask before they buy Pokémon TCG sealed product in {r.inName}. Pack counts come from the publisher’s product listings, as
           recorded in our data, and prices from today’s listings at the stores we compare.
         </p>
+        <TitleAds />
       </header>
 
       <section aria-labelledby="quick" className="note mt-8 p-4 sm:mt-10 sm:p-6">

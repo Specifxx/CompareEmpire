@@ -735,8 +735,7 @@ import { bestHint } from "@/lib/best-tag";
 import { StockPill } from "./StockPill";
 import { StoreVote } from "./StoreVote";
 import { CartAddButton } from "./cart/CartAddButton";
-import { CaseLine } from "./CaseLine";
-import type { CaseLineData } from "@/lib/case-line";
+import { CaseTag } from "./CaseTag";
 
 /**
  * A product's price table with eBay, TCGplayer and Amazon as rows at the TOP of the one table, eBay first, then TCGplayer, then Amazon, then the
@@ -768,7 +767,6 @@ export function OfferRowsWithEbay({
   allowBest: allowGiven = true,
   preorder = false,
   maxRows,
-  caseLine = null,
 }: {
   rows: StoreRowData[];
   /** The TCGplayer row, pinned third, under eBay and Amazon (owner, 2026-11-06; OfferTable builds it); null = none. */
@@ -784,8 +782,6 @@ export function OfferRowsWithEbay({
   preorder?: boolean;
   /** The quick view lists at most this many rows (owner, 2026-11-17: 10), the paid rows first and then the cheapest; the product page lists all. */
   maxRows?: number;
-  /** cm1 (lib/case-line.ts): this box's case at TCGplayer, a line under the paid rows for the test's "line" arm; null = none. */
-  caseLine?: CaseLineData | null;
 }) {
   const placement: Placement = "listings-offer-row";
   const { ref, item, cents, bestable, stale: ebayStale, age } = useEbayPick({ region, slug, floor, packs, placement });
@@ -892,7 +888,6 @@ export function OfferRowsWithEbay({
         {view ? (
           <>
             <ul className="divide-y divide-line">{list(shown.slice(0, pinSlots.length))}</ul>
-            {caseLine && !preorder && <CaseLine data={caseLine} />}
             <div ref={anchor} className="f1-rest scroll-mt-32" data-open={restOpen}>
               <RowTools filter={filter} setFilter={setFilter} view={view} total={rows.length} preorder={preorder} range={openRange(tcg && !tcg.search && tcg.comparable !== false ? [tcg, ...given] : given)} />
             </div>
@@ -905,15 +900,7 @@ export function OfferRowsWithEbay({
           </>
         ) : (
           <>
-            {caseLine && !preorder ? (
-              <>
-                <ul className="divide-y divide-line">{list(shown.slice(0, pinSlots.length))}</ul>
-                <CaseLine data={caseLine} />
-                {lead.length > 0 && <ul className="divide-y divide-line">{list(lead)}</ul>}
-              </>
-            ) : (
-              <ul className="divide-y divide-line">{list([...shown.slice(0, pinSlots.length), ...lead])}</ul>
-            )}
+            <ul className="divide-y divide-line">{list([...shown.slice(0, pinSlots.length), ...lead])}</ul>
             {more}
             {rest.length > 0 && (
               <ul className="f1-rest divide-y divide-line" data-open={restOpen}>
@@ -1036,6 +1023,11 @@ export interface MiniTcgTile {
 const miniTile = (large: boolean) =>
   `flex shrink-0 flex-col rounded-lg border border-line bg-surface p-2 transition-colors hover:border-[#0064d2]/60 hover:bg-raised ${large ? "w-32" : "w-28"}`;
 
+/** An eBay tile (owner, 2026-12-30: "get more eBay ads more attention"): photo, name, price, postage and a solid "View on eBay" button. The
+ * placeholder has the same height, so nothing moves when the listings arrive. */
+const EBAY_TILE = `${miniTile(true)} h-[15.25rem]`;
+const EBAY_CTA = "flex items-center justify-center whitespace-nowrap rounded-md bg-[#0064d2] font-bold text-[#ffffff]";
+
 function MiniRow({ brand, all, large, children }: { brand: ReactNode; all: ReactNode; large: boolean; children: ReactNode }) {
   return (
     <div className="min-w-0">
@@ -1111,21 +1103,22 @@ export function MiniSealedAds({
         {items && items.length
           ? items.map((i) => (
               <li key={i.id}>
-                <OutboundLink href={i.href} rel={REL_SPONSORED} retailer={ebayRetailerForHref(i.href, region)} placement={ebayPlacement} className={miniTile(large)} title={`${i.title} · ${formatPrice(i.price)}`}>
-                  <span className="block aspect-[3/4] w-full overflow-hidden rounded bg-raised">
-                    <img src={i.imageUrl} alt={i.title} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+                <OutboundLink href={i.href} rel={REL_SPONSORED} retailer={ebayRetailerForHref(i.href, region)} placement={ebayPlacement} className={EBAY_TILE} title={`${i.title} · ${formatPrice(i.price)}`}>
+                  <span className="block aspect-square w-full overflow-hidden rounded bg-white">
+                    <img src={i.imageUrl} alt={i.title} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-full w-full object-contain" />
                   </span>
-                  {large && <span className="mt-1.5 line-clamp-2 text-[11px] leading-tight text-muted">{i.title}</span>}
-                  <span className="mt-1 whitespace-nowrap text-[13px] leading-5 font-extrabold tabular text-ink">{formatPrice(i.price)}</span>
-                  <span className="sr-only">{i.title}, on eBay</span>
+                  <span className="mt-1.5 line-clamp-2 h-8 text-xs leading-4 text-muted">{i.title}</span>
+                  <span className="mt-0.5 whitespace-nowrap text-sm leading-5 font-extrabold tabular text-ink">{formatPrice(i.price)}</span>
+                  <span className="h-4 truncate text-xs leading-4 text-muted">{shipFor(region, i.ship).text}</span>
+                  <span className={`mt-auto h-8 text-xs ${EBAY_CTA}`}>View on eBay</span>
                 </OutboundLink>
               </li>
             ))
           : state.status === "idle"
-            ? Array.from({ length: 4 }, (_, n) => <li key={n} aria-hidden="true" className={`${miniTile(large)} aspect-[3/5] bg-raised`} />)
+            ? Array.from({ length: 4 }, (_, n) => <li key={n} aria-hidden="true" className={`${EBAY_TILE} bg-raised`} />)
             : (
                 <li className="flex items-center">
-                  <OutboundLink href={searchAll} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={ebayPlacement} className="btn-soft px-3 py-1.5 text-xs">
+                  <OutboundLink href={searchAll} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={ebayPlacement} className={`${EBAY_CTA} h-11 px-4 text-sm`}>
                     Search this on {ebayLabel(region)} <Arrow />
                   </OutboundLink>
                 </li>
@@ -1204,8 +1197,9 @@ export function QuickTcgListings({ region, tiles, searchHref, placement, classNa
               title={`${t.name} · ${usd(t.priceCents)}`}
               className="flex h-full items-center gap-2.5 rounded-lg border border-line bg-surface p-1.5 pr-2.5 transition-colors hover:border-[#1f6fe5]/60 hover:bg-raised"
             >
-              <span className="block h-12 w-12 shrink-0 overflow-hidden rounded bg-white">
+              <span className="relative block h-12 w-12 shrink-0 overflow-hidden rounded bg-white">
                 <img src={t.imageUrl} alt={t.name} loading="lazy" decoding="async" className="h-full w-full object-contain" />
+                <CaseTag name={t.name} />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="line-clamp-2 text-xs leading-tight text-muted">{t.name}</span>

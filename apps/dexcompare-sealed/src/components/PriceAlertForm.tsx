@@ -14,6 +14,7 @@
 // passes its own button class. The same file is copied into every site.
 import { useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { track } from "@vercel/analytics";
+import { planClick, usePlan } from "@/components/plans/plan-adapter";
 import { xpSignup } from "@/components/Xp";
 import { followsRestock } from "@/lib/follow";
 
@@ -40,6 +41,17 @@ export function parseAmount(s: string): number | null {
   if (!/^\d+(\.\d{1,2})?$/.test(t)) return null;
   const c = Math.round(Number(t) * 100);
   return c > 0 && c < 100_000_000 ? c : null;
+}
+
+/** After an alert is set: the next step up, one line (owner, 2026-12-30: "a couple more promotions"). A member never sees it. */
+function MoreAlerts() {
+  const { level } = usePlan();
+  if (level) return null;
+  return (
+    <p style={{ ...hint, opacity: 1 }}>
+      Watching more than one? <a href="/premium?from=alerts" style={{ textDecoration: "underline", fontWeight: 600 }} onClick={() => planClick("line:alert")}>Watch 200 with Premium, free for 7 days</a>
+    </p>
+  );
 }
 
 type State = { status: "idle" | "sending" } | { status: "done"; confirm: boolean; weekly: boolean; restock?: boolean } | { status: "error"; message: string };
@@ -143,6 +155,7 @@ export function PriceAlertForm({
           {state.restock ? " And once if it sells out and comes back in stock." : ""}
           {state.weekly ? " The weekly price drops email starts within about a week." : ""}
         </p>
+        <MoreAlerts />
       </div>
     );
   }

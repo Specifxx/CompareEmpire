@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -73,9 +74,10 @@ export default async function BoxValueSetPage({ params }: { params: { region: st
           <AnswerLead parts={boxWorthAnswer(`${set.name} ${KIND_LABEL[main]}`, d.ev[main] ?? 0, d.prices[main]?.us?.cents ?? null, d.pricesAt)} />
           From {odds.packs} counted packs, cards under {usd(RANK_FLOOR)} left out.
         </p>
+        <TitleAds />
       </header>
 
-      <BoxWorth setName={set.name} boxes={d.boxes} prices={d.prices} smallCount={small} />
+      <BoxWorth setSlug={set.slug} setHref={`/${r.region}/sets/${set.slug}`} setName={set.name} boxes={d.boxes} prices={d.prices} smallCount={small} />
 
       <section aria-labelledby="how" className="mt-12 max-w-3xl">
         <h2 id="how" className="text-2xl font-bold">

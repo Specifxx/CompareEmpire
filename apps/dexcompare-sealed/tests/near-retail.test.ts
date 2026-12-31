@@ -80,7 +80,7 @@ test("the page: US only, CDN-held, its own placement, alerts through the shared 
   assert.match(page, /r\.region !== "us"\) redirect\(NEAR_RETAIL_PATH\)/);
   assert.match(page, /export const dynamic = "force-dynamic"/);
   assert.doesNotMatch(page, /revalidate|generateStaticParams|cookies\(|headers\(/);
-  assert.match(page, /placement=\{NEAR_RETAIL_PLACEMENT\}/);
+  assert.doesNotMatch(page, /OutboundLink/, "a card opens the product's price rows, never one store (owner, 2026-12-30)");
   assert.doesNotMatch(page, /amazon/i, "no Amazon price on this page");
   assert.ok((PLACEMENTS as readonly string[]).includes(NEAR_RETAIL_PLACEMENT));
   const alert = read("../src/components/NearRetailAlert.tsx");

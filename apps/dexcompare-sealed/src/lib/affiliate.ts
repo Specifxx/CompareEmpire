@@ -127,6 +127,7 @@ export const PLACEMENTS = [
   // wide window (from 1440px).
   "gutter-ebay",
   "gutter-tcg",
+  "title-ebay", // eBay's tiles in the strip under a page's title (components/TitleAds.tsx, owner 2026-12-30)
   "phone-tcg-top", // the same strip, compact, on the phone's first screen (InlineAds.tsx PhoneTopStrip, owner 2026-12-10)
   "phone-tcg", // the phone TCGplayer strip (components/InlineAds.tsx PhoneTcgAds, owner 2026-12-08): the rails' sealed picks under 1440px
   "tcgplayer-bf-mode", // the one-day Black Friday bar under the header (lib/bf-mode.ts, owner 2026-11-27)
@@ -140,7 +141,16 @@ export const PLACEMENTS = [
   "product-tcg-also", // the test kit's r1 (lib/xp.ts, 5-19 Dec 2026): "Also on TCGplayer" under the best-price card
   "goes-with", // gw1 (lib/xp.ts, owner 2026-12-21): "Goes with this" under the price table, this set's case, box or bundle on TCGplayer
   "guide-box", // boxes and cases W6 (owner, 2026-12-18): a set guide's "Open the set" box, the set's case and box on TCGplayer
-  "case-line", // cm1 (boxes and cases W2, 2 Jan 2027): a box price list's "Case of N at TCGplayer" line under the paid rows
+  // The sealed case above a box's price rows, on its page and in its quick view (components/CaseBuy.tsx, owner 2026-12-31).
+  "item-case-ebay",
+  "item-case-tcg",
+  "quickview-case-ebay",
+  "quickview-case-tcg",
+  // Cases with buy buttons at the top of a cases page and of a set page's products (CaseShelf, the same day).
+  "cases-case-ebay",
+  "cases-case-tcg",
+  "set-case-ebay",
+  "set-case-tcg",
   "tile-tcg", // the test kit's tt1 (lib/xp.ts, 18 Dec 2026 - 1 Jan 2027): "or TCGplayer US$…" under a product tile's View deals button
   "ebay-sale-popup", // the eBay arm of the pop-up advertiser test (lib/popup-ab.ts, 3-10 Dec 2026, owner 2026-12-03)
   "ebay-takeover", // the takeover test swapped to eBay (owner, 2026-12-15; lib/takeover.ts TAKEOVER_STORE)
@@ -152,6 +162,8 @@ export const PLACEMENTS = [
   "home-hero-tcg",
   "home-hero-tcg-single",
   "home-hero-ebay",
+  "leaderboard-tcg", // lb1 (lib/xp.ts, owner 2026-12-29): the ad bar at the top of the shopping pages, its TCGplayer arm
+  "leaderboard-ebay", // the same bar, its eBay arm
   "tcg-suggest", // sg1 (lib/suggest-panel.ts, owner 2026-12-27): the "Suggested for you" panel, US visitors
   "ebay-suggest", // the same panel outside the US: a search of the visitor's own eBay
   "ebay-bubble", // the deals bubble's eBay half (owner, 2026-12-21: 50/50 eBay and TCGplayer; lib/deals-bubble.ts bubbleStore)
@@ -168,6 +180,7 @@ export const PLACEMENTS = [
   "merch-chase-ebay", // the same table: eBay search link
   "preorder-reveal-tcgplayer", // an upcoming set's pre-order page: its revealed cards (components/RevealedCards.tsx, 2026-12-19)
   "preorder-reveal-chase-tcgplayer", // the same block: the dearest revealed cards picked out
+  "launch-gallery-tcgplayer", // a card opened in a launch card gallery guide (components/GuideGallery.tsx, 2026-12-30)
   // SINGLES IN THE ADS (owner, 2026-12-19; lib/ad-singles.ts): a single card's tile in a TCGplayer ad reads apart from the sealed
   // tiles beside it, so its earnings are attributable. Each is the "-single" twin of the surface's own placement (tilePlacement).
   "gutter-tcg-single",

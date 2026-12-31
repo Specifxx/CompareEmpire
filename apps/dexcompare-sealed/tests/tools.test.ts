@@ -204,7 +204,7 @@ test("product intro: what it is, the set, packs and per pack, stores and the med
   assert.match(t, /Pokémon Pitch Black Elite Trainer Box is an Elite Trainer Box from Pitch Black, part of the Mega Evolution series/);
   assert.match(t, /released on 17 Jul 2026/);
   assert.match(t, /It holds 9 booster packs\./);
-  assert.match(t, /A\$89\.99 at Good Games, or A\$10\.00 a pack/);
+  assert.match(t, /A\$89\.99, or A\$10\.00 a pack/);
   assert.match(t, /12 Australian stores of the 20 stores we track/);
   assert.match(t, /The median of those stores is A\$99\.99/);
   assert.match(t, /4 other regions/);
@@ -316,6 +316,8 @@ test("grading calculator: question-first title, eBay's dated rates in the copy, 
 
 test("a guide's robots tag, canonical and hreflang: one home copy, or each indexed copy its own (2026-12-25)", async () => {
   const { guideHome, GUIDES, guideIndexed, guideRegions } = await import("../src/content/guides");
+  // The page draws the card gallery, whose styles are a CSS module: Node reads it as an empty one.
+  (await import("node:module")).default.createRequire(import.meta.url).extensions[".css"] = (m) => void (m.exports = {});
   const { generateMetadata: guideMeta } = await import("../src/app/[region]/guides/[slug]/page");
   const robots = (m: { robots?: unknown }) => JSON.stringify(m.robots ?? null);
   for (const g of GUIDES) {

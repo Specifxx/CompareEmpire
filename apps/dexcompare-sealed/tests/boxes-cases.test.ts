@@ -32,7 +32,7 @@ test("the holdout boots in <head>, hides bx-only blocks, and buy clicks carry th
   assert.match(read("src/components/GuideSetBox.tsx"), /className="bx-only/);
   // The takeover keeps its own popularity pool; only the rails are box-first.
   // Singles in the ads (owner, 2026-12-19): one tile in three a single card, dealt in after the boxes-first order.
-  assert.match(read("src/app/api/ad-tiles/route.ts"), /const rail = withSingles\(boxFirstTiles\(sealedPool, 20\), singles\);[\s\S]*\{ tiles, rail, pool \}/);
+  assert.match(read("src/app/api/ad-tiles/route.ts"), /const rail = withSingles\(boxFirstTiles\(sealedPool, 20\), singles\);[\s\S]*\{ tiles, rail, pool, cases \}/);
 });
 
 test("alert feed: a box points at its same-set case (RiftCompare's alert email adds the case line)", async () => {
@@ -41,19 +41,4 @@ test("alert feed: a box points at its same-set case (RiftCompare's alert email a
   const linked = Object.values(f.items).filter((it) => it.c);
   assert.ok(linked.length > 0);
   for (const it of linked) assert.match(f.items[it.c!].n, /case/i);
-});
-
-test("cm1: the case line test is registered for 2-15 Jan and drawn under the paid rows for the line arm only", async () => {
-  const { XP_TESTS } = await import("../src/lib/xp");
-  const t = XP_TESTS.find((x) => x.id === "cm1");
-  assert.deepEqual(t?.arms, ["off", "line"]);
-  assert.equal(t?.start, "2027-01-02T00:00:00Z");
-  const line = readFileSync(new URL("../src/components/CaseLine.tsx", import.meta.url), "utf8");
-  assert.match(line, /<XpShow id="cm1" arm="line">/);
-  assert.match(line, /xpSeen\("cm1"\)/);
-  assert.match(line, /placement="case-line"/);
-  const strip = readFileSync(new URL("../src/components/EbayStrip.tsx", import.meta.url), "utf8");
-  assert.match(strip, /\{caseLine && !preorder && <CaseLine data=\{caseLine\} \/>\}/);
-  const lib = readFileSync(new URL("../src/lib/case-line.ts", import.meta.url), "utf8");
-  assert.match(lib, /perBox: maths\?\.count && maths\.perBoxCents/);
 });

@@ -1,3 +1,6 @@
+import { CaseShelf } from "@/components/CaseBuy";
+import { caseBuysOf } from "@/lib/case-buy";
+import { TitleAds } from "@/components/TitleAds";
 import { MoreRow } from "@/components/MoreRow";
 import { isPreorderProduct } from "@/lib/product-releases";
 import Link from "next/link";
@@ -116,6 +119,7 @@ export default async function TypePage({ params }: { params: { region: string; t
   // A Japanese type's siblings are the other Japanese type (an English box is not an alternative to a Japanese one).
   const japanese = JAPANESE_TYPES.some((x) => x.slug === t.slug);
   const siblings = (japanese ? JAPANESE_TYPES : PRODUCT_TYPES).filter((x) => x.slug !== t.slug && (!isCase(x) || isCase(t)) && listedTypes.has(x.label));
+  const caseShelf = isCase(t) ? await caseBuysOf(open, r.region, "cases") : [];
   // The type's own listings (cascade: generic sealed Pokémon) as an image strip; with none to list, the compact CTA row. It sits on a row of
   // its own after the first products (ProductGrid `strip`), so the products come first.
   const strip = (
@@ -188,6 +192,7 @@ export default async function TypePage({ params }: { params: { region: string; t
           </>
         )}
       </p>
+      <TitleAds />
       {perPack.length >= 2 && perPack[0].p.slug !== open[0]?.slug && (
         <Link prefetch={false} href={`/${r.region}/p/${perPack[0].p.slug}`}
           className="mt-2 inline-flex min-h-11 flex-wrap items-center gap-x-2 text-sm font-semibold text-ink hover:underline">
@@ -231,6 +236,8 @@ export default async function TypePage({ params }: { params: { region: string; t
           </ul>
         </MoreRow>
       </nav>
+      {/* Cases with their buy buttons before the list (owner, 2026-12-31: "a big push for big ticket items worth $600+ like cases"). */}
+      <CaseShelf title="Popular cases to buy today" cases={caseShelf} region={r.region} page="cases" className="mt-6" />
 
       {/* "In stock only", on by default (components/StockFilter): the sold-out list is in the HTML, hidden until the filter is off. */}
       <StockFilter

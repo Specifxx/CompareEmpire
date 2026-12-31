@@ -10,6 +10,7 @@ import { isSingleSlug, remix } from "@/lib/ad-singles";
 import { tcgAdPrice } from "@/lib/ad-price";
 import type { TcgplayerTile } from "@/lib/data";
 import { acceptResponse, formatMoney, formatPrice, listingsUrl, type AcceptedItem } from "@/lib/ebay-context";
+import { casesFirst } from "@/lib/case-first";
 import { shrinkImage, thumb } from "@/lib/images";
 import { findLine, loadFinds, orderFinds, withFinds } from "@/lib/cheaper-find";
 import { claimPromptSlot } from "@/lib/prompt-slot";
@@ -21,17 +22,17 @@ import { useSoftRegion } from "./RegionSuggest";
 import { SuggestPanel, useSuggest, type SuggestItem } from "./SuggestPanel";
 
 let pool: Promise<TcgplayerTile[]> | null = null;
-function loadPool(): Promise<TcgplayerTile[]> {
+export function loadPool(): Promise<TcgplayerTile[]> {
   pool ??= fetch("/api/ad-tiles")
     .then((r) => (r.ok ? r.json() : null))
-    .then((j: { pool?: TcgplayerTile[]; rail?: TcgplayerTile[] } | null) => (j?.pool?.length ? j.pool : j?.rail ?? []).filter((t) => t.imageUrl && t.url))
+    .then((j: { pool?: TcgplayerTile[]; rail?: TcgplayerTile[]; cases?: TcgplayerTile[] } | null) => [...(j?.pool?.length ? j.pool : j?.rail ?? []), ...(j?.cases ?? [])].filter((t) => t.imageUrl && t.url))
     .catch(() => []);
   return pool;
 }
 
 /** The visitor's own eBay's sealed listings, as already imported: our CDN-held route, never eBay itself. */
 const listings = new Map<Region, Promise<AcceptedItem[]>>();
-function loadListings(region: Region): Promise<AcceptedItem[]> {
+export function loadListings(region: Region): Promise<AcceptedItem[]> {
   let p = listings.get(region);
   if (!p) {
     p = fetch(listingsUrl(region, "sealed"), { headers: { Accept: "application/json" } })
@@ -48,7 +49,7 @@ export function titleSlug(title: string): string {
     .normalize("NFD")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^(?:-|pokemon|pok-mon|tcg|trading|card|game|the|new|sealed|english|mega-evolution|scarlet-violet|sv|me)+(?=-)-*/, "")
+    .replace(/^(?:-|pokemon|pok-mon|tcg|trading|card|game|the|new|sealed|english|mega-evolution|scarlet-violet|sv\d{0,2}|me\d{0,2})+(?=-)-*/, "")
     .replace(/^-|-$/g, "");
 }
 
@@ -74,7 +75,9 @@ function Suggested() {
       load={async () => {
         const [pool, live, finds] = await Promise.all([loadPool(), loadListings(region), loadFinds(region)]);
         const rows = withoutThisPage(pool, path).map((t) => ({ ...t, set: t.setSlug }));
-        const sealed = suggestOrder(rows.filter((t) => t.kind !== "single"), s.seen);
+        const ranked = suggestOrder(rows.filter((t) => t.kind !== "single"), s.seen);
+        // Cases first, a box between each (owner, 2026-12-31; lib/case-first.ts), the sets this visitor opened leading both.
+        const sealed = { ...ranked, items: casesFirst(ranked.items, (t) => t.name, (t) => t.priceCents) };
         const tcg = remix(rows, () => sealed.items).map((t) => ({
           key: t.slug,
           href: tcgplayerAffiliateUrl(t.url, region, tilePlacement("tcg-suggest", t)),
@@ -82,7 +85,8 @@ function Suggested() {
           name: t.name,
           price: tcgAdPrice(t.priceCents, region) as string | null,
         }));
-        const mine = suggestOrder(live.map((i) => ({ ...i, slug: titleSlug(i.title) })), s.seen);
+        const listed = suggestOrder(live.map((i) => ({ ...i, slug: titleSlug(i.title) })), s.seen);
+        const mine = { ...listed, items: casesFirst(listed.items, (i) => i.title) };
         // A search shows the product after the one TCGplayer's turn shows, so the pair is never the same box twice.
         const ebay = mine.items.length
           ? mine.items.map((i) => ({ key: `ebay-${i.id}`, href: i.href, image: shrinkImage(i.imageUrl), name: i.title, price: usd(formatPrice(i.price)) as string | null }))

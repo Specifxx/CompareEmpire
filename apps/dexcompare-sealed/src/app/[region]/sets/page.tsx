@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import { MoreRow } from "@/components/MoreRow";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -52,6 +53,7 @@ export default async function SetsPage({ params }: { params: { region: string } 
           How it works
         </Link>
       </p>
+      <TitleAds />
       {next && (
         <p className="mt-4">
           <Link href={`/${r.region}/releases`} prefetch={false} className="chip min-h-10">

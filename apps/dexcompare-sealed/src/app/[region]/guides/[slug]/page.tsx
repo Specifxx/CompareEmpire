@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import { PageFan } from "@/components/home/PageFan";
 import { guidePhotoUrls } from "@/content/guides/photos";
 import { descriptionIn } from "@/lib/regional-copy";
@@ -16,6 +17,7 @@ import { Icon } from "@/components/Icon";
 import { loadGuideData } from "@/content/guides/data";
 import { GUIDE_BY_SLUG, guideAuthors, guideFor, guideHome, guideIndexed, guideMetaTitle, guidePageTitle, guideRegions } from "@/content/guides";
 import { MoreGuides, Toc, TocDisclosure, typeHref } from "@/content/guides/kit";
+import { GuideGallery } from "@/components/GuideGallery";
 import { GUIDE_MODULES } from "@/content/guides/modules";
 import { TOOL_BY_SLUG, toolHref } from "@/content/tools";
 import { timeAgo } from "@/lib/format";
@@ -87,6 +89,7 @@ export default async function GuidePage({ params }: { params: { region: string; 
   });
   const boxLinkable = boxTiles.length ? await listedSlugs(r.market, boxTiles.map((t) => t.slug)).catch(() => new Set<string>()) : new Set<string>();
   const outline = mod.outline(r, data);
+  const gallery = outline.gallery;
   const toc = outline.sections.map(({ id, title }) => ({ id, title }));
   const path = `/${r.region}/guides/${g.slug}`;
   // A ranked guide is redone at every read of the prices: its heading says the month of the last one and "Updated" its day, and its
@@ -112,6 +115,7 @@ export default async function GuidePage({ params }: { params: { region: string; 
         <div className="eyebrow">{g.kicker}</div>
         <ShareButton title={g.title} path={`/${r.region}/guides/${g.slug}`} kind="guide" deal={`/${r.region}/deals`} className="float-right ml-2" />
         <h1 className="mt-2 ph-h1">{heading}</h1>
+        <TitleAds />
         {/* The answer comes before the byline and the contents: they were all an assistant's index kept of a guide (2026-12-26). */}
         {answer.length ? (
           <AnswerLine parts={answer} stores={storesInMarket(r.market).length} adjective={r.adjective} checked={data.checked ? new Date(data.checked) : null} />
@@ -141,6 +145,12 @@ export default async function GuidePage({ params }: { params: { region: string; 
           )}
         </p>
       </header>
+      {gallery && (
+        <section id="gallery" aria-label={gallery.label} className="mb-12 mt-8">
+          <GuideGallery cards={gallery.cards} colourLabel={gallery.colourLabel} swatches={gallery.swatches} altSuffix={gallery.altSuffix} givenLabel={gallery.givenLabel} kindLabel={gallery.kindLabel} />
+          <p className="mt-4 text-sm text-muted">{gallery.note}</p>
+        </section>
+      )}
       <div className="lg:grid lg:grid-cols-[minmax(0,68ch)_14rem] lg:gap-x-12 xl:gap-x-20">
         <article className="min-w-0 max-w-[68ch]">
           <TocDisclosure sections={toc} />

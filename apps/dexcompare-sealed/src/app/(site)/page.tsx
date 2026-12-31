@@ -1,4 +1,8 @@
+import { DayBar } from "@/components/plans/DayBar";
+import { heroTries, HomeStory, homeStories } from "@/components/home/HomeStory";
+import { SearchTries } from "@/components/home/SearchTries";
 import { HomeMoving } from "@/components/home/HomeMoving";
+import { homeCases } from "@/lib/home-cases";
 import { CompareTag } from "@/components/home/CompareTag";
 import type { Metadata } from "next";
 import { RailTilesProvider } from "@/components/RailTiles";
@@ -7,16 +11,15 @@ import { SoftBrowseAds, SoftHeroAd } from "@/components/HomeAds";
 import { BROWSE_MAX } from "@/lib/home-ads";
 import { thumb } from "@/lib/images";
 import { SoftSideAds } from "@/components/SideAds";
-import { PHONE_TOP_ON, SoftInlineAds } from "@/components/InlineAds";
+import { SoftInlineAds } from "@/components/InlineAds";
 import { SoftGutterAds } from "@/components/GutterAds";
-import { AD_HEAVY } from "@/lib/ad-heavy";
 import { FEATURE_MIN_USD_CENTS, featureWorthy, priciestFirst } from "@/lib/feature-floor";
 import { dealsInMarket } from "@/lib/deals";
 import { rankCards } from "@/lib/home-demand";
 import { boxingPush } from "@/lib/boxing-push";
 import { BoxingDayDeals } from "@/components/BoxingDayDeals";
 import { SoftRegionSlot } from "@/components/SoftRegionSlot";
-import { boxFirstTiles, hotSingleTiles, railTcgplayerTiles, tcgplayerTiles, withSingles, type TcgplayerTile } from "@/lib/data";
+import { homeAdTiles, boxFirstTiles, hotSingleTiles, railTcgplayerTiles, tcgplayerTiles, withSingles, type TcgplayerTile } from "@/lib/data";
 import { HomeRegionGrid } from "@/components/HomeRegionGrid";
 import { RegionChips } from "@/components/RegionChips";
 import { regionPicks } from "@/lib/picks";
@@ -45,7 +48,6 @@ import { hubSummary } from "@/lib/hub-summary";
 import { loadMarketReport } from "@/lib/market-report";
 import { REGIONS } from "@/lib/regions";
 import { storesInMarket } from "@/lib/stores";
-import { CORE_QUIET } from "@/lib/core-quiet";
 
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js CDN_PAGES), never at build: the page carries
 // the default region's ten most-stocked products (lib/picks.ts), read from the public data files, so a crawler's first fetch has them. It reads no cookie, header or session: one copy for all.
@@ -73,16 +75,17 @@ export const metadata: Metadata = {
 // The hero's ways in, built for the default region (SoftWaysIn moves them to the visitor's): six tiles, never products.
 const HERO_LINKS: Way[] = [
   { href: sectionHref(X_DEFAULT_REGION, "boosterBoxes"), label: "Booster boxes", icon: "box" },
+  { href: sectionHref(X_DEFAULT_REGION, "cases"), label: "Cases", icon: "sets" },
   { href: sectionHref(X_DEFAULT_REGION, "etbs"), label: "Elite Trainer Boxes", icon: "etb" },
   { href: sectionHref(X_DEFAULT_REGION, "bundles"), label: "Booster bundles", icon: "bundle" },
   { href: sectionHref(X_DEFAULT_REGION, "japanese"), label: "Japanese boxes", icon: "japan" },
   { href: sectionHref(X_DEFAULT_REGION, "deals"), label: "Deals", icon: "tag" },
-  { href: sectionHref(X_DEFAULT_REGION, "sets"), label: "All sets", icon: "sets" },
 ];
 
 export default async function Landing() {
   // The phone dock's TCGplayer tiles, as on the region pages (this page is force-dynamic: read per request, never at build).
   // One tile in three a hot single card (owner, 2026-12-19; lib/ad-singles.ts).
+  const adTiles = await homeAdTiles().catch(() => []);
   const [railTiles, gutterTiles] = await Promise.all([
     tcgplayerTiles({ minCents: FEATURE_MIN_USD_CENTS }).then((t) => withSingles(t, hotSingleTiles([]))).catch((): TcgplayerTile[] => []),
     railTcgplayerTiles(30).then((t) => withSingles(boxFirstTiles(t, 20), hotSingleTiles(t))).catch((): TcgplayerTile[] => []),
@@ -96,8 +99,10 @@ export default async function Landing() {
   // (review of 19 Nov 2026: "/" was thin beside /au/): the US summary and FAQ (with its structured data) and the seven regions side
   // by side. Each read failing on its own leaves its block out, never the page.
   const us = REGIONS[X_DEFAULT_REGION];
+  const [tries, stories] = await Promise.all([heroTries(X_DEFAULT_REGION), homeStories(REGION_LIST.map((x) => x.region))]);
   // Boxing Day (owner, 2026-12-25: "more fancy and more ads"): the same red band as the region homes, in the US.
   const push = boxingPush();
+  const cases = await Promise.all(REGION_LIST.map((x) => homeCases(x.market).catch(() => [])));
   const [line, rails, overview, reports, regionDeals] = await Promise.all([
     homeLine(us).catch(() => []),
     homeRails(us.market).catch(() => null),
@@ -136,21 +141,12 @@ export default async function Landing() {
       {/* The hero (owner, 2026-11-13: "get rid of the products on the hero"; it reverses the 2026-11-08 featured cards): the words,
           the search, the region row and six ways in, centred. Same h1, same search form. Nothing else lives here: no creators badge,
           no stat chips, no product. The Christmas gift guide is its one small line, in season. */}
-      {/* Phones only: the compact TCGplayer strip at the very top, above the hero (owner, 2026-12-10: "It needs to be at the top"; under
-          the hero it sat 650px down, behind the bottom menu). */}
-      {PHONE_TOP_ON && !CORE_QUIET && (
-        <div className="page mt-3 md:hidden">
-          <RailTilesProvider tiles={gutterTiles}>
-            <SoftInlineAds tiles={railTiles} at="top" />
-          </RailTilesProvider>
-        </div>
-      )}
       {/* Boxing Day at the very top (owner, 2026-12-25: "the Boxing Day stuff, it should go at the top"); its deals and ad tiles stay under the hero. */}
       {push && <SoftRegionSlot slots={boxingSlots("band", "page mt-3")} />}
       <Hero
         art={hotSingleTiles([]).slice(0, RAIN).map((t) => thumb(t.imageUrl, 400))}
         sign={<GiveawaySign />}
-        ad={<SoftHeroAd tiles={railTiles} />}
+        ad={<SoftHeroAd tiles={adTiles} />}
         hand={<SoftHeroHand initial={picks.slice(0, HAND)} />}
         ways={<SoftWaysIn links={HERO_LINKS} />}
         foot={<MsrpLink />}
@@ -169,6 +165,7 @@ export default async function Landing() {
         {/* The header's search with its suggestions, big, for the visitor's region (owner, 2026-12-28). Without script it is a plain GET form. */}
         <div className="hero-search rise" style={riseAt(2)}>
           <SoftHeroSearchBox />
+          <SearchTries words={tries} />
         </div>
         {/* The region row, with flags (owner, 2026-11-02): picks in place, like the header's switcher. Phones get the title, the search
             and the ways in only (owner, 2026-12-21: "a search bar and 21 things I could click" before any product): Penny and the flags
@@ -178,13 +175,15 @@ export default async function Landing() {
         </div>
       </Hero>
       {/* The ads right under the hero, the page's full width (owner, 2026-12-28: "the very, very top … right under the hero"). */}
-      <SoftBrowseAds tiles={railTiles} />
+      <SoftBrowseAds tiles={adTiles} />
       {/* Our other flagship card sites, one thin row (owner, 2026-12-17; components/FlagshipSisters.tsx). */}
       <FlagshipSisters className="mt-4 max-md:hidden" />
 
+      {/* A free day of Premium for coming back (owner, 2026-12-30; components/plans/DayBar.tsx): one slim row, as tall in every state. */}
+      <div className="page"><DayBar place="home" className="pl-daily-home pl-daily-gap" /></div>
       {/* The one section of moving prices, in the visitor's region (owner, 2026-12-28: "have all of that inside the see what's moving before you
           buy"), in the place of the boxes grid (now below the ads) and the Premium block. */}
-      <HomeMoving data={Object.fromEntries(REGION_LIST.map((x, i) => [x.region, { deals: rankCards(regionDeals[i] ?? []) }]))} className="page mb-16 mt-8 sm:mt-10" />
+      <HomeMoving data={Object.fromEntries(REGION_LIST.map((x, i) => [x.region, { cases: cases[i], deals: rankCards(regionDeals[i] ?? []) }]))} className="page mb-16 mt-8 sm:mt-10" />
       {push && (
         <div className="page mb-16">
           <SoftRegionSlot slots={boxingSlots("rest")} />
@@ -195,7 +194,7 @@ export default async function Landing() {
           the visitor came for, before the reading matter and the FAQ; never under the hero. Browser only, height reserved; labelled Ad. */}
       <div className="page mb-16">
         <RailTilesProvider tiles={gutterTiles}>
-          <SoftInlineAds tiles={[...railTiles.slice(BROWSE_MAX), ...railTiles.slice(0, BROWSE_MAX)]} at="bottom" home={!push} />
+          <SoftInlineAds tiles={[...railTiles.slice(BROWSE_MAX), ...railTiles.slice(0, BROWSE_MAX)]} home={!push} />
         </RailTilesProvider>
       </div>
 
@@ -205,6 +204,10 @@ export default async function Landing() {
       <div className="home-shelf reveal mb-16">
         <HomeRegionGrid initial={picks} />
       </div>
+
+      {/* What the site does, shown while the page scrolls: after the ads, the prices and the guides, which stay the page's
+          main focus (owner, 2026-12-29). */}
+      <HomeStory stories={stories} className="page mb-16 mt-10 sm:mt-24" />
 
       <PopularPages />
 
@@ -225,7 +228,7 @@ export default async function Landing() {
           that shared the file were removed 2026-11-13; owner 2026-11-06: "the home page must have this as well"). */}
       <SoftSideAds tiles={railTiles} />
       {/* The gutter ads (owner, 2026-11-25): a labelled column in each empty side of a wide window, from 1440px. */}
-      <SoftGutterAds tiles={gutterTiles} sides={AD_HEAVY ? "both" : "right"} />
+      <SoftGutterAds tiles={gutterTiles} sides="both" />
     </div>
   );
 }

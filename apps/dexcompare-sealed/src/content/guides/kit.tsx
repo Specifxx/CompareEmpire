@@ -26,6 +26,7 @@ import { packsForLabel, perPackCents } from "@/lib/packs";
 import type { RegionInfo } from "@/lib/regions";
 import { formatRelease } from "@/lib/release";
 import { thumb, thumbSet } from "@/lib/images";
+import type { LaunchGalleryProps } from "@/components/launch-gallery/LaunchGallery";
 import { RRP_NOTE } from "@/lib/rrp";
 import { TYPE_BY_KEY, TYPE_BY_LABEL, TYPE_BY_SLUG, type TypeKey } from "@/lib/sealed-title";
 import { SET_BY_CODE, type PokemonSet } from "@/lib/sets";
@@ -54,6 +55,8 @@ export interface GuideOutline {
    */
   intro: ReactNode;
   sections: GuideSection[];
+  /** A card gallery the guide is about, drawn by the page the full width under the heading (flowing-fists-card-gallery). */
+  gallery?: LaunchGalleryProps & { label: string; note: ReactNode };
   /** The "In this guide" tiles, when the guide picks them itself (a comparison: each side's headline products, side by side). */
   products?: ProductCardData[];
 }

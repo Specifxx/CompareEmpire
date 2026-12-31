@@ -86,7 +86,7 @@ test("ad pairs copy Rift Compare's EbayAdCarouselLive look (owner, 2026-12-06)",
   };
   const html = render(React.createElement(MiniSealedAds, props));
   assert.match(html, /Ad · live listings on eBay/, "Rift's header line");
-  assert.match(html, /w-28/, "Rift's compact tile, one step wider since 2026-12-22 so a four-figure price fits");
+  assert.match(html, /w-32/, "wide enough for the name, a four-figure price and the button (owner, 2026-12-30)");
   assert.match(readFileSync(new URL("../src/components/EbayStrip.tsx", import.meta.url), "utf8"), /aspect-\[3\/4\]/, "Rift's 3:4 photo");
   assert.doesNotMatch(html, /w-\[56px\]/, "no tiny 56px tiles");
   const big = render(React.createElement(MiniSealedAds, { ...props, large: true }));

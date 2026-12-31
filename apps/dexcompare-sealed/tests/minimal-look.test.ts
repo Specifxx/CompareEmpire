@@ -98,7 +98,7 @@ test("Fold: reading matter stays in the HTML as a closed <details>, its heading 
 
 test("the region home in order: hero, its ads, the moving prices, the two ad banners, the guides, the shelf, the sets, the folds, the questions; nothing the owner cut", () => {
   const page = src("app/[region]/page.tsx");
-  const order = ["<Hero\n", "</Hero>", "<BrowseAds", "<HomeMoving", 'at="bottom"', "<FeaturedAds", "<HomeGuides", "<Tabs tabs={shelf}", 'title="Latest sets"', "<WeeklyDropsBox", "<Folds", "<RegionReport", "<RegionsCompared", "<SetIndex", "<HubSummaryText", "<HubFaqSection", "<CompareOtherTcgs", "<RecentlyViewed"];
+  const order = ["<Hero\n", "</Hero>", "<BrowseAds", "<HomeMoving", "<InlineAds", "<FeaturedAds", "<HomeGuides", "<Tabs tabs={shelf}", 'title="Latest sets"', "<WeeklyDropsBox", "<Folds", "<RegionReport", "<RegionsCompared", "<SetIndex", "<HubSummaryText", "<HubFaqSection", "<CompareOtherTcgs", "<RecentlyViewed"];
   let at = -1;
   for (const k of order) {
     const i = page.indexOf(k, at + 1);
@@ -114,11 +114,9 @@ test("the region home in order: hero, its ads, the moving prices, the two ad ban
   assert.doesNotMatch(page, /HypeNow|CreatorsCornerBadge|HeroCards|HeroSparks|SiteReviews|olderInStockData|<EbayStrip|PreorderBanner|PremiumSlides/);
   for (const f of ["components/HypeNow.tsx", "components/HeroSparks.tsx", "components/SideNav.tsx", "components/creators/CreatorsCornerBadge.tsx", "components/home/HeroCards.tsx", "components/home/SoftHeroCards.tsx"])
     assert.ok(!existsSync(new URL(`../src/${f}`, import.meta.url)), `${f} is deleted, not hidden`);
-  // One block per width (owner, 2026-12-10: phone ads "should appear without having to scroll"): the compact strip after the hero on
-  // phones (at="top", md:hidden), the block under the shelf from md up (at="bottom").
-  assert.equal((page.match(/<InlineAds/g) ?? []).length, 2, "one ad block per width");
-  assert.match(page, /<InlineAds [^>]*at="top"/);
-  assert.match(page, /<InlineAds [^>]*at="bottom"/);
+  // One block, narrower than the side rails (owner, 2026-12-30: at the sides of the home page); nothing above the hero.
+  assert.equal((page.match(/<InlineAds/g) ?? []).length, 1, "one ad block");
+  assert.ok(page.indexOf("<InlineAds ") > page.indexOf("<Hero\n"), "never above the hero");
   // What a crawler is told is the page's own business: untouched by the redesign.
   assert.match(page, /export async function generateMetadata/);
   assert.match(page, /const getOverview = cache\(/);
@@ -135,7 +133,8 @@ test("the region home as a crawler reads it: one h1, every shelf list and every 
     assert.doesNotMatch(hero, /pc-link|data-ad/, `${region}: no ad in the hero`);
     assert.ok((hero.match(new RegExp(`class="show-card" href="/${region}/p/`, "g")) ?? []).length >= 3, `${region}: the hand of products`);
     assert.match(hero, /role="search"/);
-    for (const k of ["/type/booster-boxes", "/type/elite-trainer-boxes", "/type/booster-bundles", "/type/booster-packs", "/deals", "/sets"]) assert.match(hero, new RegExp(`class="way flex-1" href="/${region}${k}"`), `${region}: ${k} is a way in`);
+    // Cases took "All sets" place (owner, 2026-12-31: the push for US$600+ items); every set is in the header and under "Latest sets".
+    for (const k of ["/type/booster-boxes", "/type/elite-trainer-boxes", "/type/booster-bundles", "/type/booster-packs", "/deals", "/type/booster-box-cases"]) assert.match(hero, new RegExp(`class="way flex-1" href="/${region}${k}"`), `${region}: ${k} is a way in`);
     // The shelf: at least the two product lines, all of their products in the HTML whichever tab is chosen.
     const tabs = [...html.matchAll(/role="tab"[^>]*>([^<]+)/g)].map((m) => m[1]);
     // The moving prices' boards come first (owner, 2026-12-28; home-moving.test.ts), then the shelf's lists.
@@ -152,6 +151,8 @@ test("the region home as a crawler reads it: one h1, every shelf list and every 
     const h2 = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => text(m[1]).replace(/&#x27;/g, "'").trim());
     assert.deepEqual(h2.slice(0, 4), [MOVING, "Guides & price analysis", "In stock today", "Latest sets"], region);
     assert.ok((html.match(new RegExp(`data-home-guides[\\s\\S]*?href="/${region}/guides/`)) ?? []).length === 1, `${region}: the guides shelf links guides`);
+    // What the site does, shown while the page scrolls, comes after the products (owner, 2026-12-29; home-story-place.test.ts).
+    assert.ok(h2.indexOf("One search. Every store. Cheapest first.") > h2.indexOf("Latest sets"), `${region}: the scroll story comes after the products`);
     assert.equal(h2.at(-1), "Questions about these prices");
     const folds = [...html.matchAll(/<details class="fold" data-fold="([^"]+)"/g)].map((m) => m[1]);
     for (const id of ["report-h", "regions-compared-h", "every-set-h", "today-h"]) assert.ok(folds.includes(id), `${region}: the ${id} fold`);

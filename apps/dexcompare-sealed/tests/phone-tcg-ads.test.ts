@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -41,20 +41,33 @@ test("it hands over to the rails at exactly their width, is TCGplayer only, labe
   assert.match(read("src/app/[region]/layout.tsx"), /<RailTilesProvider tiles=\{rail\}>/);
 });
 
-test("on phones the strip is on the first screen: compact, phones only, its own placement, and the lower block skips phones", () => {
-  const s = read("src/components/InlineAds.tsx");
-  const top = s.slice(s.indexOf("function PhoneTopStrip"));
-  assert.match(top, /md:hidden/);
-  assert.match(top, /ad-pill">Ad</);
-  assert.match(top, /height: PHONE_TOP_H/, "height reserved (CLS 0)");
-  assert.match(top, /PHONE_TOP/);
-  assert.doesNotMatch(top, /amazon|ebay|\bfixed\b|sticky/i);
-  assert.match(s, /if \(at === "bottom" && PHONE_TOP_ON && !CORE_QUIET\) className = `\$\{className\} max-md:hidden`/); // core-quiet (2026-12-11): phones get the lower block while the top strip is off
+// 30 Dec 2026 (owner: "Why are the TCGPlayer ads listings at the bottom of every page. They should be higher up or on the sides").
+test("the strip leads the page: under the title below the rails' width, compact, its own placement, height reserved", async () => {
+  const s = read("src/components/TitleAds.tsx");
+  assert.match(s, /PHONE_TCG_HIDE/, "hidden where the side rails show");
+  assert.match(s, /ad-pill">Ad</);
+  assert.equal(s.match(/height: TITLE_ADS_H/g)?.length, 3, "the same height before, while eBay's listings load and after it draws (CLS 0)");
+  assert.match(s, /CORE_QUIET/);
+  assert.doesNotMatch(s.replace(/\/\/.*$/gm, ""), /amazon|\bfixed\b|sticky/i);
   assert.match(read("src/lib/affiliate.ts"), /"phone-tcg-top"/);
-  // Core update quiet mode: the two home pages drop the strip's wrapper too, so no empty 12px box sits above the hero (review, 2026-12-11).
-  for (const f of ["src/app/[region]/page.tsx", "src/app/(site)/page.tsx"]) assert.match(read(f), /\{PHONE_TOP_ON && !CORE_QUIET && \(\s*<div className="page mt-3 md:hidden">/, `${f}: no wrapper in quiet mode`);
-  for (const f of ["src/app/[region]/page.tsx", "src/app/(site)/page.tsx"])
-    assert.match(read(f), /at="top"/, `${f} has the phone's top strip`);
+  const { TITLE_ADS_ON } = await import("../src/components/TitleAds");
+  const { GUTTER_ADS_ON } = await import("../src/components/GutterAds");
+  assert.ok(TITLE_ADS_ON && GUTTER_ADS_ON);
+});
+
+test("every list, set, guide and tool page has the strip once, never above its title; the layouts' lower block then stays away", () => {
+  const found = readdirSync(new URL("../src/app/", import.meta.url), { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".tsx") && read(`src/app/${f}`).includes("<TitleAds"));
+  assert.ok(found.length >= 36, `${found.length} pages`);
+  for (const f of found) {
+    const t = read(`src/app/${f}`);
+    const at = t.indexOf("<TitleAds");
+    const h1 = t.search(/<h1|<ListHead|<PageHead|<HubHead|<ToolIntro/);
+    assert.ok(h1 === -1 || h1 < at, `${f}: under the title`);
+  }
+  for (const f of ["src/app/[region]/page.tsx", "src/app/(site)/page.tsx", "src/app/[region]/p/[slug]/page.tsx"]) assert.doesNotMatch(read(f), /<TitleAds/, `${f} has its own places`);
+  const s = read("src/components/InlineAds.tsx");
+  assert.equal(s.match(/useTitleAds\(/g)?.length, 3, "both layout blocks ask");
+  assert.match(read("src/app/(site)/layout.tsx"), /<SiteAdsProvider>\{children\}/);
 });
 
 test("the set page's title row wraps, so the long share button never squeezes the title and pushes the top strip off the first screen", () => {
@@ -62,31 +75,22 @@ test("the set page's title row wraps, so the long share button never squeezes th
   assert.match(src, /flex flex-wrap items-start justify-between[^"]*">\s*<h1 id="set-title" className="min-w-0 flex-1 basis-40/);
 });
 
-test("the top banner ad is gone for good (owner, 2026-12-21)", async () => {
-  const { PHONE_TOP_ON } = await import("../src/components/InlineAds");
-  assert.equal(PHONE_TOP_ON, false);
+test("no ad above a title or a hero (owner, 2026-12-21: the top banner is gone for good)", () => {
+  for (const f of ["src/app/[region]/page.tsx", "src/app/(site)/page.tsx"]) {
+    const t = read(f);
+    assert.ok(t.indexOf("InlineAds ") === -1 || t.indexOf("InlineAds tiles") > t.indexOf("<Hero") || t.indexOf("<InlineAds ") > t.indexOf("<Hero"));
+    assert.doesNotMatch(t, /PHONE_TOP_ON/);
+  }
 });
 
-// 27 Dec 2026 (owner: "smarter ad placements"): the one block sits where people decide, with the page's own set first, at every width.
-test("the one block draws at every width while the rails and the top strip are off, and hides only where one of them shows", () => {
-  const s = read("src/components/InlineAds.tsx");
-  assert.match(s, /at === "bottom" && PHONE_TOP_ON && !CORE_QUIET/);
-  assert.match(s, /GUTTER_ADS_ON \? "min-\[1440px\]:hidden" : ""/);
-});
-
-test("product pages put it right after the prices and their chart, set pages after the products, the sealed list under its results", () => {
+test("product pages keep one block after the prices and their chart; the sealed list has none under its results", () => {
   const p = read("src/app/[region]/p/[slug]/page.tsx");
   assert.equal(p.match(/<InlineAds /g)?.length, 1, "one block");
   const at = p.indexOf("<InlineAds ");
-  assert.ok(at > p.indexOf('id="history"') && at < p.indexOf('aria-labelledby="about-h"'), "after the prices and the chart, before the reading matter");
+  assert.ok(at > p.indexOf('id="history"') && at > p.indexOf('<Section id="prices"') && at < p.indexOf('aria-labelledby="about-h"'), "after the prices and the chart, before the reading matter");
   assert.match(p, /<InlineAds [^>]*about=\{set\}/);
-  const s = read("src/app/[region]/sets/[set]/page.tsx");
-  assert.equal(s.match(/<InlineAds /g)?.length, 1, "one block");
-  assert.ok(s.indexOf("<InlineAds ") > s.indexOf('<Section id="products"') && s.indexOf("<InlineAds ") < s.indexOf('aria-labelledby="about-set"'));
-  assert.match(s, /<InlineAds [^>]*about=\{s\}/);
-  const b = read("src/app/[region]/sealed/Browse.tsx");
-  assert.equal(b.match(/<InlineAds /g)?.length, 1, "one block");
-  assert.ok(b.indexOf("<InlineAds ") > b.indexOf("<BrowseGrid"), "never above the results");
+  assert.match(read("src/app/[region]/sets/[set]/page.tsx"), /<TitleAds tiles=\{tcgTiles\} about=\{s\}/);
+  assert.doesNotMatch(read("src/app/[region]/sealed/Browse.tsx"), /<InlineAds /);
 });
 
 test("the headline names the set only when at least three of its tiles really are from it", async () => {
