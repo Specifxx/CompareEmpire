@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-31T02:06:58.906Z",
+ "generatedAt": "2026-12-31T10:38:38.261Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -58,6 +58,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "AU",
+   "title": "Pokemon Day 2026 Collection",
+   "url": "https://dexcompare.io/au/p/pokemon-day-2026-collection",
+   "cents": 6000,
+   "currency": "AUD",
+   "store": "Mana Market",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/668590_in_1000x1000.jpg",
+   "refCents": 9900,
+   "refLabel": "median store price",
+   "savingPct": 39
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
    "title": "Journey Together Booster Bundle",
    "url": "https://dexcompare.io/au/p/journey-together-booster-bundle",
    "cents": 8000,
@@ -67,20 +81,6 @@
    "refCents": 12948,
    "refLabel": "median store price",
    "savingPct": 38
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
-   "title": "Triple Whammy Tin - Assorted",
-   "url": "https://dexcompare.io/au/p/triple-whammy-tin-assorted",
-   "cents": 4100,
-   "currency": "AUD",
-   "store": "Collectors Colosseum",
-   "image": "https://cdn.shopify.com/s/files/1/0611/7759/4102/files/triplewhammy.jpg?v=1778127340",
-   "refCents": 6200,
-   "refLabel": "median store price",
-   "savingPct": 34
   },
   {
    "kind": "deal",
@@ -226,34 +226,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Pokeball Tin",
-   "url": "https://dexcompare.io/us/p/pokeball-tin",
-   "cents": 1500,
-   "currency": "USD",
-   "store": "Magnolia TCG Exchange",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/181267_in_1000x1000.jpg",
-   "refCents": 2750,
-   "refLabel": "median store price",
-   "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Journey Together - 3 Pack Blister - Yanmega",
-   "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-yanmega",
-   "cents": 1500,
-   "currency": "USD",
-   "store": "Devastation Store Miami",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610940_in_1000x1000.jpg",
-   "refCents": 2747,
-   "refLabel": "median store price",
-   "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Nihil Zero Japanese Booster Pack (M3)",
    "url": "https://dexcompare.io/us/p/nihil-zero-m3-japanese-booster-pack",
    "cents": 249,
@@ -263,6 +235,34 @@
    "refCents": 424,
    "refLabel": "median store price",
    "savingPct": 41
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Destined Rivals - 3 Pack Blister - Kangaskhan",
+   "url": "https://dexcompare.io/us/p/destined-rivals-3-pack-blister-kangaskhan",
+   "cents": 3000,
+   "currency": "USD",
+   "store": "Littleroot Games - Dublin",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/625683_in_1000x1000.jpg",
+   "refCents": 5000,
+   "refLabel": "median store price",
+   "savingPct": 40
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Shiny Treasure ex Japanese Booster Pack (SV4a)",
+   "url": "https://dexcompare.io/us/p/shiny-treasure-ex-sv4a-japanese-booster-pack",
+   "cents": 1300,
+   "currency": "USD",
+   "store": "Lucky Hits Inc",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565233_in_1000x1000.jpg",
+   "refCents": 2100,
+   "refLabel": "median store price",
+   "savingPct": 38
   },
   {
    "kind": "deal",
@@ -450,6 +450,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
+   "title": "Super Electric Breaker Japanese Booster Pack (SV8)",
+   "url": "https://dexcompare.io/eu/p/super-electric-breaker-sv8-japanese-booster-pack",
+   "cents": 450,
+   "currency": "EUR",
+   "store": "Relic",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/587727_in_1000x1000.jpg",
+   "refCents": 899,
+   "refLabel": "median store price",
+   "savingPct": 50
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
    "title": "Mask of Change Japanese Booster Pack (SV6)",
    "url": "https://dexcompare.io/eu/p/mask-of-change-sv6-japanese-booster-pack",
    "cents": 250,
@@ -459,6 +473,20 @@
    "refCents": 490,
    "refLabel": "median store price",
    "savingPct": 49
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "Paradise Dragona Japanese Booster Pack (SV7a)",
+   "url": "https://dexcompare.io/eu/p/paradise-dragona-sv7a-japanese-booster-pack",
+   "cents": 299,
+   "currency": "EUR",
+   "store": "Gem Cards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/580710_in_1000x1000.jpg",
+   "refCents": 547,
+   "refLabel": "median store price",
+   "savingPct": 45
   },
   {
    "kind": "deal",
@@ -501,34 +529,6 @@
    "refCents": 3500,
    "refLabel": "median store price",
    "savingPct": 43
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
-   "title": "Inferno X Japanese Booster Pack (M2)",
-   "url": "https://dexcompare.io/eu/p/inferno-x-m2-japanese-booster-pack",
-   "cents": 350,
-   "currency": "EUR",
-   "store": "Lotus Valley",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/655970_in_1000x1000.jpg",
-   "refCents": 600,
-   "refLabel": "median store price",
-   "savingPct": 42
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
-   "title": "Brilliant Stars Booster Pack",
-   "url": "https://dexcompare.io/eu/p/brilliant-stars-booster-pack",
-   "cents": 890,
-   "currency": "EUR",
-   "store": "Spielewelt Amberg",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/256124_in_1000x1000.jpg",
-   "refCents": 1547,
-   "refLabel": "median store price",
-   "savingPct": 42
   },
   {
    "kind": "deal",
