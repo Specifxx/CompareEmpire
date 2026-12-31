@@ -5188,3 +5188,15 @@ first and a box between each, then the most popular in the same order; past US$4
 in the same release, a day into a fourteen-day test, and TCG Prices' bar already did the same: the arms stay comparable.
 TCGplayer's ad pool (the 36 most looked-at products) held no case at all, so the bar and "Suggested for you" could only show eBay's:
 `/api/ad-tiles` now also answers `cases`, the popular sets' own. `tests/leaderboard.test.ts`.
+
+## 2026-12-31 · The collection opens as a binder (owner)
+
+Bill: "for the collection as well, I kind of want it to like, feel like a binder ... You can kind of like click on a button and it opens it as a
+binder and like makes it look nice." `/collection` has an "Open my binder" button: a cover that opens, pages that turn by drag, arrow or key, nine card
+pockets or four box pockets a page, set tabs, and a card that comes out of its pocket with its links. The list below is unchanged.
+
+- `components/binder/Binder.tsx`, `binder.css` and `lib/binder.ts` are the same files on all 11 card sites with a collection: change every copy. `binderItem` in `components/vault/VaultView.tsx` hands it the list the page already drew;
+  the binder fetches and prices nothing of its own.
+- It never opens by itself. Motion is transforms only, no blur or mask (they lag phones), and off for reduced motion. The phone's Back button closes it.
+- A sheet's `z-index` is React's: a drag must put its own value back, never "", or a sheet let go half way drops under the pile.
+- Event `binder_open` (items). `tests/binder.test.ts`.

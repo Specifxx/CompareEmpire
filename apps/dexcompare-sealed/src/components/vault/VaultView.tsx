@@ -24,15 +24,33 @@ import {
   type DayTotal,
   type MarketTotal,
   type PriceFile,
+  type ValuedItem,
   type VaultItem,
 } from "@/lib/vault";
 import { track as trackShare } from "@vercel/analytics";
+import { BinderButton } from "@/components/binder/Binder";
+import { sealedGroup, type BinderItem } from "@/lib/binder";
 import { VAULT_SITE } from "./vault-config";
 import { cardLink, cardModel, drawCard, saveBlob } from "./collection-card";
 import { VaultWeekly } from "./VaultAccount";
 import { startVaultSync } from "@/lib/vault-sync";
 import { usePremium } from "@/components/premium/usePremium";
 import { MEMBER_HISTORY_DAYS } from "@/lib/premium-member";
+
+/** The same list as pockets of the binder (components/binder/Binder.tsx): what this page shows, with this page's prices and links. */
+const binderItem = (i: ValuedItem): BinderItem => ({
+  id: itemKey(i),
+  name: i.name,
+  sub: `${i.market} stores`,
+  image: i.image,
+  group: sealedGroup(i.name),
+  kind: "sealed",
+  qty: i.qty,
+  value: i.nowCents != null ? formatMoney(i.nowCents, i.currency) : null,
+  cents: i.nowCents,
+  market: i.market,
+  links: [{ label: "See prices", href: i.href }],
+});
 
 function Change({ from, to, currency, label }: { from: number; to: number; currency: string; label: string }) {
   const pct = pctChange(from, to);
@@ -102,6 +120,7 @@ export function VaultView() {
 
   const valued = useMemo(() => (items ? valueItems(items, file) : []), [items, file]);
   const totals = useMemo(() => totalsByMarket(valued), [valued]);
+  const binder = useMemo(() => valued.map(binderItem), [valued]);
 
   // The previous look, read once before today's totals are recorded over it.
   const [prevDays] = useState<DayTotal[]>(() => (typeof window === "undefined" ? [] : readDays()));
@@ -185,6 +204,12 @@ export function VaultView() {
   return (
     <div className="ce-vault">
       {failed && <p className="ce-vault-muted">Today&apos;s prices didn&apos;t load. Your list is safe; try again in a moment.</p>}
+      <BinderButton
+        items={binder}
+        totals={totals.filter((t) => t.nowCents > 0).map((t) => formatMoney(t.nowCents, t.currency))}
+        site={VAULT_SITE.name}
+        onOpen={(n) => trackShare("binder_open", { items: n })}
+      />
       {file &&
         totals.map((t) => {
           const since = sinceAdded(valued, t.market);
