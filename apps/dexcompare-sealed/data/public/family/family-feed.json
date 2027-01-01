@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2027-01-01T10:57:33.208Z",
+ "generatedAt": "2027-01-01T17:37:06.223Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -232,7 +232,7 @@
    "currency": "USD",
    "store": "Devastation Store Miami",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/610940_in_1000x1000.jpg",
-   "refCents": 2747,
+   "refCents": 2725,
    "refLabel": "median store price",
    "savingPct": 45
   },
@@ -254,6 +254,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "Shiny Treasure ex Japanese Booster Pack (SV4a)",
+   "url": "https://dexcompare.io/us/p/shiny-treasure-ex-sv4a-japanese-booster-pack",
+   "cents": 1195,
+   "currency": "USD",
+   "store": "Black Wolf Collectibles",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565233_in_1000x1000.jpg",
+   "refCents": 2000,
+   "refLabel": "median store price",
+   "savingPct": 40
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Destined Rivals - 3 Pack Blister - Kangaskhan",
    "url": "https://dexcompare.io/us/p/destined-rivals-3-pack-blister-kangaskhan",
    "cents": 3000,
@@ -263,20 +277,6 @@
    "refCents": 5000,
    "refLabel": "median store price",
    "savingPct": 40
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Inferno X Japanese Booster Box (M2)",
-   "url": "https://dexcompare.io/us/p/inferno-x-m2-japanese-booster-box",
-   "cents": 9999,
-   "currency": "USD",
-   "store": "Phantomich",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/655968_in_1000x1000.jpg",
-   "refCents": 15995,
-   "refLabel": "median store price",
-   "savingPct": 37
   },
   {
    "kind": "deal",
@@ -394,6 +394,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "Kanto Power Mini Tin",
+   "url": "https://dexcompare.io/ca/p/kanto-power-mini-tin",
+   "cents": 4495,
+   "currency": "CAD",
+   "store": "Rémi Card Trader",
+   "image": "https://cdn.shopify.com/s/files/1/0620/7658/4128/files/P5376_699-16946_03.jpg?v=1745876137",
+   "refCents": 7995,
+   "refLabel": "median store price",
+   "savingPct": 44
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "V Battle Deck - Lycanroc Vs Corviknight",
    "url": "https://dexcompare.io/ca/p/v-battle-deck-lycanroc-vs-corviknight",
    "cents": 1995,
@@ -417,20 +431,6 @@
    "refCents": 599,
    "refLabel": "median store price",
    "savingPct": 42
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "Pokémon GO Booster Pack",
-   "url": "https://dexcompare.io/ca/p/pokemon-go-booster-pack",
-   "cents": 1305,
-   "currency": "CAD",
-   "store": "Jeux AZ Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/274421_in_1000x1000.jpg",
-   "refCents": 2200,
-   "refLabel": "median store price",
-   "savingPct": 41
   },
   {
    "kind": "deal",
