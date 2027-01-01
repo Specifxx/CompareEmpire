@@ -8,6 +8,7 @@ import { ebayPopClick } from "@/lib/ebay-pop";
 import { applyLinkArm } from "@/lib/ebay-link-arm";
 import { mktOrderClick } from "@/lib/mkt-order";
 import { buyEvents, goHref, type BuyItem } from "@/lib/click-events";
+import { memberClick } from "@/lib/has-account";
 import { xpBuy } from "@/lib/xp";
 import { bxClick } from "@/lib/bx";
 import { tierName } from "@/lib/sealed-rank";
@@ -95,6 +96,7 @@ export function OutboundLink({
     }
     try {
       for (const [name, props] of buyEvents({ retailer, placement, rel, pathname: window.location.pathname, item })) track(name, props);
+      track(...memberClick(placement));
       const extra = campaignEvent(readCampaign(), retailer);
       if (extra) track(extra[0], extra[1]);
     } catch {
