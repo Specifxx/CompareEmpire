@@ -5253,3 +5253,15 @@ Owner: "On mobile phone we should include the region switcher on the home page t
 - `globals.css` `region-strip` is the same block on every site; the header keeps its own region menu. Nothing changes at 640px and up.
   `tests/phone-region-row.test.ts`.
 - The UAE's tiles had no flag: drawn now (`Flag.tsx`).
+
+## 2027-01-01: Shops and TCGplayer are read eight times a day, not four
+
+Owner: "can we update our price that are not ebay prices twice as frequently as currently pls? expecially tcgplayer".
+
+- `dexcompare-sealed-import.yml` gains four runs (05:47, 11:47, 17:47, 23:47 UTC) between the four it had. TCGplayer's own search is read live each time.
+- The added runs put prices live and never release: one build a day stays (20:47 UTC). They skip Amazon's search and the Discord feed, whose
+  limits are counted by the day. No eBay call is added: this job holds no eBay key.
+- eBay's import shares the concurrency group and only one run can wait, so a waiting eBay run can now and then be replaced; the next one catches up.
+- The pages' own words about how often prices are read stay as they are (they promise less than this) until a week of runs shows what GitHub's
+  late scheduler really delivers.
+- Undo: delete the one cron line. Watch Vercel's cost: each price change makes the CDN draw the pages again.
