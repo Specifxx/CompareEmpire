@@ -48,7 +48,10 @@ export default function SetCardPrices({ params }: { params: { set: string } }) {
               Compare {sealed.name} booster boxes and ETBs
             </Link>
           </>
-        )}
+        )}{" "}
+        <a href={`/us/tools/set-checklist#${set.slug}`} className="font-semibold text-brand hover:underline">
+          Checklist and cost to complete
+        </a>
       </p>
       <TitleAds />
       {top.length > 0 && (

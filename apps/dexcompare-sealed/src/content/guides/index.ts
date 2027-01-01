@@ -440,7 +440,7 @@ export const GUIDES: readonly Guide[] = [
     regions: "all",
     topic: { types: ["booster-box", "etb", "booster-bundle"] },
     ebay: { context: "sealed", heading: "Sealed Pokémon on eBay" },
-    tools: ["value-checker", "trade-calculator", "grading-value-calculator"],
+    tools: ["card-value", "value-checker", "trade-calculator", "grading-value-calculator"],
   },
   {
     slug: "ebay-vs-australian-stores-pokemon-fees",

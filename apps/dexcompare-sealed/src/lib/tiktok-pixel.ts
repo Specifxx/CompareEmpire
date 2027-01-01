@@ -13,7 +13,7 @@
 // The steps come from lib/visit-signals.ts visitStep(), which every buy link, quick view and search box already calls.
 // Off while TIKTOK_PIXEL_ID is empty. The id is public (it is in the page of every site that uses one).
 
-export const TIKTOK_PIXEL_ID: string = "";
+export const TIKTOK_PIXEL_ID: string = "DCS2HQ3C77UB8VN21V6G";
 
 const KEY = "ce_ttad";
 

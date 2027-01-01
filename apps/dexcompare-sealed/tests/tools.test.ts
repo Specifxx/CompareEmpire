@@ -23,10 +23,10 @@ import ToolsIndex, { generateMetadata as toolsIndexMeta } from "../src/app/[regi
 (globalThis as unknown as { React: typeof React }).React = React;
 const text = (html: string) => html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ").replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ");
 
-test("registry: six tools, unique slugs, descriptions ≤ 160, titles that fit a <title>, an FAQ of four or more, guides that exist, no banned copy", () => {
+test("registry: eight tools, unique slugs, descriptions ≤ 160, titles that fit a <title>, an FAQ of four or more, guides that exist, no banned copy", () => {
   assert.deepEqual(
     TOOLS.map((t) => t.slug),
-    ["is-this-a-good-price", "value-checker", "trade-calculator", "selling-fee-calculator", "grading-value-calculator", "deck-builder"],
+    ["card-value", "set-checklist", "is-this-a-good-price", "value-checker", "trade-calculator", "selling-fee-calculator", "grading-value-calculator", "deck-builder"],
   );
   for (const t of TOOLS) {
     assert.ok(t.description.length <= 160, `${t.slug}: description ${t.description.length}`);
@@ -237,6 +237,8 @@ test("one indexed copy of each tool (2026-11-24): the US, plus AU for the fee ca
   assert.deepEqual(
     Object.fromEntries(TOOLS.map((t) => [t.slug, REGION_LIST.filter((r) => toolIndexed(r.region, t)).map((r) => r.region)])),
     {
+      "card-value": ["us"],
+      "set-checklist": ["us"],
       "is-this-a-good-price": ["us"],
       "value-checker": ["us", "au"],
       "trade-calculator": ["us"],
