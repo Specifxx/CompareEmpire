@@ -1029,3 +1029,13 @@ changing anything (2026-12-29) and then went straight to the last. That rule is 
 - Checked at 500 to 5,000 pixels a second, with thumb flicks on a slowed phone and with a wheel: every step shows up to about 1,500 a second and
   on repeated flicks. A single sweep of three or more screens a second can carry the stage off the screen before its last step.
   `tests/price-story.test.ts`.
+
+## 2027-01-01 · A case priced by the box on pre-order pages, and TCGplayer's shipping abroad on card pages (owner: "All")
+
+Both from the daily ideas.
+
+- `/<region>/preorders/<set>` says what a booster box case comes to a box, beside one box on its own, both the cheapest open pre-order at a store
+  and before shipping (`casePerBox`, `lib/preorder-price.ts`; six boxes a case from `lib/packs.ts`). It links the case's own page, names no store
+  and claims no saving: the reader sees both prices. Nothing shows without an open case pre-order in that market.
+- Single-card pages tell a visitor in Canada, the UK or Australia what TCGplayer Direct charges to ship there (`lib/tcg-direct.ts`,
+  `components/TcgDirectRow.tsx`). Browser only, one shared id per country (`dex-<region>-card-tcgplayer-direct`). Singles only, never sealed.

@@ -6,6 +6,7 @@ import { CardTiles, MarketPrices } from "@/components/CardPriceParts";
 import { CHASE_GRADED_MIN_CENTS } from "@/components/ChaseCards";
 import { OutboundLink } from "@/components/OutboundLink";
 import { Section } from "@/components/Section";
+import { TcgDirectRow } from "@/components/TcgDirectRow";
 import { AFFILIATE_NOTE_SHORT, REL_SPONSORED, TCGPLAYER_RETAILER, ebayCardSearchUrl, ebayGradedCardUrl, ebayRetailer, tcgplayerAffiliateUrl } from "@/lib/affiliate";
 import { CARDS_HUB, CARD_PAGES_IN_GOOGLE, cardImage, cardPath, cardValue, cmFresh, headline, money, tcgplayerCardUrl } from "@/lib/card-prices";
 import { readSet, readSets, setBySlug } from "@/lib/card-prices-data";
@@ -73,7 +74,7 @@ export default function CardPricePage({ params }: Props) {
           <MarketPrices card={c} tcgHref={tcgplayerAffiliateUrl(tcg, "us", "card-ref")} cm={cmFresh(cardmarketAt) ? c.cm : undefined} />
 
           <ul className="mt-6 grid max-w-xl gap-2" aria-label="Where to buy">
-            {buy.map((b) => (
+            {buy.map((b) => b.placement === "card-tcgplayer" ? <TcgDirectRow key={b.name} href={b.href} what={b.what} card={c.n} /> : (
               <li key={b.name} className="card flex items-center justify-between gap-3 px-4 py-3">
                 <span className="min-w-0">
                   <span className="block font-semibold">
