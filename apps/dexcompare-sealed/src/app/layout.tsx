@@ -4,6 +4,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { ShareArrival } from "@/components/ShareArrival";
 import { PaidVisitTagger } from "@/components/PaidVisitTagger";
+import { TikTokPixel } from "@/components/TikTokPixel";
 import { QuickView } from "@/components/QuickView";
 import { BottomNav } from "@/components/BottomNav";
 import { RateCard } from "@/components/site-reviews/RateCard";
@@ -140,6 +141,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {BOTTOM_NAV !== "off" && <BottomNav mode={BOTTOM_NAV} />}
         <SiteAnalytics />
         <PaidVisitTagger />
+        {/* Loads nothing unless the visit came from our own TikTok ad (lib/tiktok-pixel.ts). */}
+        <TikTokPixel />
         <ShareArrival />
         {/* Vercel Speed Insights: real visitors' Core Web Vitals, per page (Speed Insights must be enabled on the project). */}
         <SpeedInsights />
