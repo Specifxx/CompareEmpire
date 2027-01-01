@@ -5,9 +5,12 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Icon } from "@/components/Icon";
+import { CardValue } from "@/components/tools/CardValue";
 import { DeckBuilder } from "@/components/tools/DeckBuilder";
 import { FeeCalculator } from "@/components/tools/FeeCalculator";
 import { GradingCalculator } from "@/components/tools/GradingCalculator";
+import { SetChecklist } from "@/components/tools/SetChecklist";
+import { SetCostTable } from "@/components/tools/SetCostTable";
 import { TradeCalculator } from "@/components/tools/TradeCalculator";
 import { LinkChecker } from "@/components/tools/LinkChecker";
 import { ValueChecker } from "@/components/tools/ValueChecker";
@@ -16,12 +19,14 @@ import { newestReleased } from "@/content/guides/facts";
 import { guideHref, setHref, typeHref } from "@/content/guides/kit";
 import { TOOL_BY_SLUG, TOOLS, toolHref, toolIndexed, toolMetaTitle, toolRegions, toolTitleIn, type Tool } from "@/content/tools";
 import { FEES_CHECKED, gradingSellFeeStart, schedulesFor, scheduleText } from "@/lib/fees";
+import { readChecklist, readSetCosts, readSets } from "@/lib/card-prices-data";
+import { plainSetName } from "@/lib/set-cost";
 import { money } from "@/lib/format";
 import { regionOrNotFound, type RegionInfo } from "@/lib/regions";
 import { jsonLd, pageMeta, regionAlternates, toolJsonLd } from "@/lib/seo";
 
 // A tool: its own copy, steps and FAQ in the server HTML, and the calculator itself as a client island (src/components/tools). No
-// database read: the value checker loads the region's CDN-cached browse index in the browser, like the header's search box.
+// database read (the set checklist reads the committed card price files): the value checker loads the region's CDN-cached browse index in the browser, like the header's search box.
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js, CDN_PAGES), like every page under [region].
 export const dynamic = "force-dynamic";
 
@@ -108,6 +113,8 @@ export default function ToolPage({ params }: { params: { region: string; tool: s
         )}
       </header>
 
+      {t.slug === "card-value" && <CardValue region={r.region} />}
+      {t.slug === "set-checklist" && <SetTools today={today} />}
       {t.slug === "is-this-a-good-price" && <LinkChecker region={r.region} />}
       {t.slug === "value-checker" && (
         <ValueChecker region={r.region} market={r.market} place={r.inName} examples={sets.slice(0, 3).flatMap((s, i) => (i === 0 ? [`${s.name} booster box`, `${s.name} elite trainer box`] : [`${s.name} booster bundle`]))} />
@@ -261,5 +268,18 @@ export default function ToolPage({ params }: { params: { region: string; tool: s
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(toolJsonLd({ title: t.title, description: t.description, path, faq: t.faq })) }} />
     </div>
+  );
+}
+
+/** The checklist opens on the newest set that is out and nearly fully priced; the table under it has every numbered set. */
+function SetTools({ today }: { today: string }) {
+  const { sets, generatedAt } = readSets();
+  const costs = readSetCosts().filter((c) => c.released && c.released <= today);
+  const first = costs[0]?.slug ?? sets[0]?.slug ?? "";
+  return (
+    <>
+      <SetChecklist first={first} firstRows={readChecklist(first)} sets={sets.filter((s) => s.cards > 0).map((s) => ({ slug: s.slug, name: plainSetName(s.name), year: s.released?.slice(0, 4) ?? "Other" }))} />
+      <SetCostTable costs={costs} at={generatedAt} />
+    </>
   );
 }

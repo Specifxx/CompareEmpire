@@ -8,7 +8,7 @@
 import type { Region } from "../../lib/regions";
 import { REGION_LIST } from "../../lib/regions";
 
-export type ToolSlug = "is-this-a-good-price" | "value-checker" | "trade-calculator" | "selling-fee-calculator" | "grading-value-calculator" | "deck-builder";
+export type ToolSlug = "card-value" | "set-checklist" | "is-this-a-good-price" | "value-checker" | "trade-calculator" | "selling-fee-calculator" | "grading-value-calculator" | "deck-builder";
 
 export interface ToolFaq {
   q: string;
@@ -48,6 +48,62 @@ export interface Tool {
 }
 
 export const TOOLS: readonly Tool[] = [
+  {
+    slug: "card-value",
+    title: "What is my Pokémon card worth?",
+    metaTitle: "Pokémon card value lookup: what is my card worth?",
+    description: "Type the number on your Pokémon card, such as 199/165, match the picture and see its market price today. Add the whole pile and get a total.",
+    kicker: "Card value",
+    lede: "Type the number printed on the card, pick the picture that matches, and see what it sells for today. Keep adding cards and the total adds up.",
+    about: [
+      "Every modern Pokémon card has a number in a bottom corner, such as 199/165. The first half is the card, the second half is the set it belongs to, so the two together usually point to one or two cards. That is quicker and safer than the name: there are dozens of Charizards, and they are worth very different amounts.",
+      "The price is TCGplayer's market price in US dollars, worked out from what buyers recently paid there. Many cards come in more than one printing, such as holofoil and reverse holofoil, so each printing has its own price: look at whether the picture or the card around it shines.",
+      "Market prices are for cards in near mint shape. Whitened edges, scratches, dents and creases all bring a card down, sometimes by more than half. Selling also costs fees and postage, so what reaches you is less than the total shown.",
+    ],
+    steps: [
+      "Find the number in a bottom corner of the card, such as 4/102 or TG05/TG30, and type it in.",
+      "Match the picture. If two cards share the number, add the name.",
+      "Press the price of the printing you have to add it to your list.",
+      "Repeat for the pile, then copy the list with its total.",
+    ],
+    faq: [
+      { q: "How do I find out what my Pokémon card is worth?", a: "Type the number printed in its bottom corner, such as 199/165, and match the picture. The price shown is TCGplayer's market price today, which follows recent sales there." },
+      { q: "My card has no number with a slash. What now?", a: "Promo cards often carry a code such as SWSH062 and some older cards have no total. Type the code or the card's name instead, and match the picture." },
+      { q: "Which printing do I have?", a: "On a holofoil the picture shines. On a reverse holofoil the card around the picture shines. A normal card shines nowhere. Cards from 1999 may also carry a first edition stamp, which has its own price." },
+      { q: "Does it cover Japanese cards?", a: "Not yet. The prices are for English cards, and the Japanese card with the same art sells for a different amount." },
+      { q: "Is this what a shop would pay me?", a: "No. Shops pay less than market price because they have to resell the card. Selling it yourself brings you closer to the market price, before fees and postage." },
+    ],
+    guides: ["how-to-check-pokemon-card-value", "is-pokemon-card-grading-worth-it"],
+    updated: "2027-01-01",
+  },
+  {
+    slug: "set-checklist",
+    title: "Pokémon set checklist and cost to complete",
+    metaTitle: "Pokémon set checklists and what each set costs",
+    description: "What every Pokémon set costs to complete today, and a checklist to tick off, print or copy that adds up the price of the cards you still need.",
+    kicker: "Set checklist",
+    lede: "Tick the cards you have and see what the rest of the set costs today. Print the list for your binder, or compare what every set costs to finish.",
+    about: [
+      "Collectors mean three things by a complete set. The main set is every card numbered up to the total printed on it, so 1 to 165 in a set numbered out of 165. Secret rares are numbered past that total and usually cost far more than everything else together. A master set adds every printing, such as the reverse holofoil of each common.",
+      "Each price is TCGplayer's market price in US dollars for one near mint card. The totals are those prices added up, before shipping, and change with the day's prices. Where a card comes in several printings, the main and secret rare totals count the cheapest one. A card with no recent sale is left out of the total and counted beside it, never guessed.",
+      "Buying single cards is the predictable way to finish a set: you know the cost before you start. Opening packs is for the fun of it, and the doubles can be traded. Most collectors open a little, then buy the cards they are missing.",
+    ],
+    steps: [
+      "Pick your set and what you collect: the main set, secret rares too, or every printing.",
+      "Tick the cards you have. Your ticks are kept in this browser.",
+      "Read what the rest costs, and press Only what I need to see it card by card.",
+      "Print the checklist, or copy the cards you need to share with a trade partner.",
+    ],
+    faq: [
+      { q: "How much does it cost to complete a Pokémon set?", a: "It depends mostly on the secret rares. The main set of a recent expansion often costs less than one booster box as single cards, while adding the secret rares can take it into the hundreds or thousands. The table on this page shows today's figure for each set." },
+      { q: "What is a master set?", a: "One of every card in every printing: the normal card, its holofoil or reverse holofoil and, in some sets, special ball patterns. Collectors differ on promos; this list holds the cards TCGplayer files under the set itself." },
+      { q: "Can I print the checklist?", a: "Yes. Press Print and only the list goes to paper, in three columns, with your ticks. Choose Only what I need first to print a shopping list." },
+      { q: "Is it cheaper to open boxes or buy the cards?", a: "For finishing a set, buying the single cards is nearly always the cheaper and surer way. A box gives you doubles and no promise of any card." },
+      { q: "Where are my ticks saved?", a: "In this browser only. They stay when you come back on the same device, and go if you clear the site's data. Nothing is sent to us." },
+    ],
+    guides: ["how-to-check-pokemon-card-value", "cheapest-way-to-buy-pokemon-packs"],
+    updated: "2027-01-01",
+  },
   {
     slug: "is-this-a-good-price",
     title: "Is this a good price? Pokémon sealed link checker",
@@ -232,6 +288,8 @@ export function toolRegions(_t: Tool): Region[] {
  * the sitemap and out of hreflang. Always a subset of INDEXED_DETAIL_REGIONS.
  */
 export const TOOL_INDEX_REGIONS: Readonly<Record<ToolSlug, readonly Region[]>> = {
+  "card-value": ["us"],
+  "set-checklist": ["us"],
   "is-this-a-good-price": ["us"],
   "value-checker": ["us", "au"],
   "trade-calculator": ["us"],

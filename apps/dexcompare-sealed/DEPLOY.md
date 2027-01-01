@@ -454,6 +454,7 @@ compact "search" CTA and the in-feed tile report under the strip's own placement
 | `merch-tcgplayer` | the merch item page and quick view of a card accessory: TCGplayer's supplies search (`tcgplayerSuppliesSearchUrl`) |
 | `merch-chase-tcgplayer`, `merch-chase-ebay` | `/[region]/merch`: the newest set's chase cards table (`ChaseCards on="merch"`), its TCGplayer and eBay links |
 | `preorder-reveal-tcgplayer`, `preorder-reveal-chase-tcgplayer` | `/[region]/preorders/[set]`: an upcoming set's revealed cards (`RevealedCards`, 2026-12-19), each card's TCGplayer link; the second for the "Most valuable so far" row |
+| `card-value`, `set-checklist` | `/[region]/tools/card-value` and `/[region]/tools/set-checklist` (2027-01-01): each card's TCGplayer link |
 | `launch-gallery-tcgplayer` | `/[region]/guides/flowing-fists-card-gallery`: a card opened full screen in a launch card gallery (`GuideGallery`, 2026-12-30), its TCGplayer link |
 | `tcgplayer-gift-popup` | `src/components/HolidayStrip.tsx`, `src/components/TcgSalePopup.tsx`: the four Christmas gift ideas (stocking stuffers, the big gift, under the tree, for a new player) in TCGplayer's card (owner, 2026-12-01), each a tagged TCGplayer sealed search |
 | `store-offer-bar` | `src/components/StoreOfferBar.tsx`: a partner store's own dated sale, in its market only and only between its dates (`lib/store-offers.ts`, owner 2026-12-25), our referral links, labelled Ad |

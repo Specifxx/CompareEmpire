@@ -22,8 +22,6 @@ export const CARD_PING_MIN_CENTS = 10000;
 export const cardHidden = (p: Prices): boolean | "google" => ((cardValue(p) ?? 0) >= CARD_OPEN_MIN_CENTS ? (CARD_PAGES_IN_GOOGLE ? false : "google") : true);
 /** A crawler follows links to the open cards only; people follow them all. */
 export const cardLinkRel = (cents: number | null): "nofollow" | undefined => ((cents ?? 0) >= CARD_OPEN_MIN_CENTS ? undefined : "nofollow");
-/** "SV08: Surging Sparks" without TCGplayer's own code: what people call the set. */
-export const plainSetName = (name: string): string => name.replace(/^[A-Za-z]{1,4}\d{0,2}[a-z]?\s*:\s*/, "");
 
 /** US cents per printing as TCGplayer names it ("Normal", "Holofoil", "Reverse Holofoil", "1st Edition"…). */
 export type Prices = Record<string, number>;

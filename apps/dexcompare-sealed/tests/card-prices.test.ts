@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { CARD_OPEN_MIN_CENTS, CARD_PAGES_IN_GOOGLE, cardHidden, cardLinkRel, plainSetName, cardsOfGroup, cmFresh, cmRef, finishesOf, headline, idPairs, mainFinish, mergeSet, money, oneToOne, releaseDates, searchCards, type SearchRow } from "../src/lib/card-prices";
+import { CARD_OPEN_MIN_CENTS, CARD_PAGES_IN_GOOGLE, cardHidden, cardLinkRel, cardsOfGroup, cmFresh, cmRef, finishesOf, headline, idPairs, mainFinish, mergeSet, money, oneToOne, releaseDates, searchCards, type SearchRow } from "../src/lib/card-prices";
+import { plainSetName } from "../src/lib/set-cost";
 import { cardAnswer, partsText } from "../src/lib/answer-lines";
 import { cardListHref, cardPricePaths, readSets } from "../src/lib/card-prices-data";
 

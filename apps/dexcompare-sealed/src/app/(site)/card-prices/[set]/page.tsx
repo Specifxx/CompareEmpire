@@ -7,7 +7,8 @@ import { CardTiles } from "@/components/CardPriceParts";
 import { Section } from "@/components/Section";
 import { AnswerLead } from "@/components/AnswerLine";
 import { chaseAnswer } from "@/lib/answer-lines";
-import { CARDS_HUB, CARD_PAGES_IN_GOOGLE, cardLinkRel, cardPath, cardValue, cmFresh, headline, money, plainSetName } from "@/lib/card-prices";
+import { CARDS_HUB, CARD_PAGES_IN_GOOGLE, cardLinkRel, cardPath, cardValue, cmFresh, headline, money } from "@/lib/card-prices";
+import { plainSetName } from "@/lib/set-cost";
 import { readSet, readSets, setBySlug } from "@/lib/card-prices-data";
 import { groupTitle } from "@/lib/chase-cards";
 import { shortDate } from "@/lib/hub-copy";
@@ -52,7 +53,10 @@ export default function SetCardPrices({ params }: { params: { set: string } }) {
               Compare {sealed.name} booster boxes and ETBs
             </Link>
           </>
-        )}
+        )}{" "}
+        <a href={`/us/tools/set-checklist#${set.slug}`} className="font-semibold text-brand hover:underline">
+          Checklist and cost to complete
+        </a>
       </p>
       <TitleAds />
       {top.length > 0 && (

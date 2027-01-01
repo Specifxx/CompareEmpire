@@ -5336,6 +5336,18 @@ of the rest (a link, not proof). DexCompare's part:
 - Not done on purpose: no email to the quiet accounts, no reward for pressing a shop link.
 - Read at the end of January and February: half of new accounts with something saved, and 250 active a week (162 on 1 January). `tests/member-plan.test.ts`.
 
+## 2027-01-01 · Two collector tools: what is my card worth, and set checklists with the cost to complete (owner)
+
+Owner: "Like we need to be offering more valuable resources for Pokemon".
+
+- `/<region>/tools/card-value`: the number printed on the card finds it (`byPrintedNumber`, `lib/set-cost.ts`). BOTH halves must match: the card
+  search ignores the total, so "4/102" gave every card numbered 4. The photo confirms it, each printing has its own price, and a list adds up.
+- `/<region>/tools/set-checklist`: tick, print or copy a set's cards, with what the rest costs, and a table of what every numbered set costs.
+  Three totals: the main set, secret rares too (one of each, the cheapest printing), and a master set. A card with no recent sale is counted
+  beside the total, never given a price. Promo lists, trainer kits and the Classic box (several decks numbered from 1) are not in the table.
+- Prices are TCGplayer's market price in US dollars, never converted. Lists stay in the visitor's browser. The set is picked by a hash, so the CDN
+  keeps one page. The set files and answers are `/api/cards/set/<slug>` and `/api/cards/find`, kept a day by the CDN. `tests/card-tools.test.ts`.
+
 ## 2027-01-01: Card price pages open to ChatGPT, Bing and the rest; still closed to Google
 
 Owner: "I think we aren't doing much in terms of Pokemon" and "Keep growing it still". The 28,848 card price pages (25 Dec) were `noindex` for every engine and
