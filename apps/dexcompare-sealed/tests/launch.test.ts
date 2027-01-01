@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { ALERT_SITE_KEY, buildAlertFeed } from "../src/lib/alert-feed";
-import { inLaunchWindow, launchAlertId, launchAlertMet, LAUNCH_WINDOW_DAYS } from "../src/lib/launch";
+import { guideLaunchSet, HOME_ROW_DAYS, inLaunchWindow, launchAlertId, launchAlertMet, launchRowSet, LAUNCH_WINDOW_DAYS } from "../src/lib/launch";
 import { LAUNCH_SITE_KEY } from "../src/components/LaunchAlert";
 import type { PokemonSet } from "../src/lib/sets";
 
@@ -47,4 +47,22 @@ test("after release the alert is offered only while what it waits for is not alr
   assert.equal(launchAlertMet(6995, 4999), false, "in stock, still over MSRP");
   assert.equal(launchAlertMet(4999, 4999), true);
   assert.equal(launchAlertMet(6995, null), true, "no MSRP published here: any store with it in stock is what the alert promises");
+});
+
+test("the sign-up row stands on the home page, a coming set's guides and its set page, until release day", () => {
+  const day = (n: number) => new Date(Date.parse("2027-02-06T00:00:00Z") - n * 86_400_000);
+  for (const place of ["home", "guide", "set"] as const) {
+    assert.equal(launchRowSet("me7", place, day(20))?.code, "me7");
+    assert.equal(launchRowSet("me7", place, day(0)), null, "the pre-order page has it from release day");
+  }
+  assert.equal(launchRowSet("me7", "home", day(HOME_ROW_DAYS + 2)), null, "too far off for the home page");
+  assert.equal(launchRowSet(null, "home", day(20)), null);
+  assert.equal(guideLaunchSet("flowing-fists-card-gallery", day(20), [SET]), "me7");
+  assert.equal(guideLaunchSet("flowing-fists-card-gallery", day(0), [SET]), null);
+  assert.equal(guideLaunchSet("best-boxes-to-buy", day(20), [SET]), null);
+  const src = (f: string) => fs.readFileSync(f, "utf8");
+  const home = src("src/app/[region]/page.tsx");
+  assert.ok(home.indexOf("<LaunchAlertRow") > home.indexOf("<HomeMoving"), "under the prices, never above them");
+  assert.match(src("src/app/[region]/guides/[slug]/page.tsx"), /<LaunchAlertRow setCode=\{guideLaunchSet\(g\.slug\)\} r=\{r\} place="guide"/);
+  assert.match(src("src/app/[region]/sets/[set]/page.tsx"), /<LaunchAlertRow setCode=\{s\.code\} r=\{r\} place="set"/);
 });
