@@ -218,7 +218,7 @@ export default async function PreorderPage({ params }: Params) {
   const signUp = (
     <>
       {launchSignupOpen(set.code) && (pre || !alertMet) && (
-        <LaunchAlert setCode={set.code} setName={set.name} region={r.market} regionName={r.name} msrp={msrp} released={!pre} className="mt-4" />
+        <LaunchAlert setCode={set.code} setName={set.name} region={r.market} regionName={r.inName} msrp={msrp} released={!pre} className="mt-4" />
       )}
       {r.region === "us" && pre && (
         <div className="mt-4">

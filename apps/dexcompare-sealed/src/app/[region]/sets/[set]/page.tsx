@@ -54,6 +54,7 @@ import { setCountsGrouped, setIndexedMarkets } from "@/lib/hub-data";
 import { SITE_URL } from "@/lib/site";
 import { guidesFor } from "@/content/guides";
 import { toolHref } from "@/content/tools";
+import { LaunchAlertRow } from "@/components/LaunchAlertRow";
 
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js, CDN_PAGES), never ISR: an ISR write
 // costs about twenty renders, and the data only changes with a release, which empties the CDN anyway.
@@ -304,6 +305,7 @@ export default async function SetPage({ params }: { params: { region: string; se
       <ReleaseWatch key={path} item={{ path, name: s.name, date: s.releaseDate }}
         launch={launch}
         listings={products.map(p => [p.slug, p.name, cardOpen(p) ? p.lowestPriceCents : null])} />
+      <LaunchAlertRow setCode={s.code} r={r} place="set" className="mt-4" />
       <Section id="products" title={`${s.name} sealed products`} kicker={products.length ? `${products.length} listed in ${r.inName}` : undefined} className="mt-10 sm:mt-12">
         <CaseShelf title={`Buy ${s.name} by the case`} cases={caseShelf} region={r.region} page="set" className="mb-6" />
         {products.length ? (
