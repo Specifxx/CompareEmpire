@@ -5335,3 +5335,13 @@ of the rest (a link, not proof). DexCompare's part:
   open it. Their notes arrive as `/feedback/regular`.
 - Not done on purpose: no email to the quiet accounts, no reward for pressing a shop link.
 - Read at the end of January and February: half of new accounts with something saved, and 250 active a week (162 on 1 January). `tests/member-plan.test.ts`.
+
+## 2027-01-02: TikTok's tracking code, for visitors from our TikTok ad only (owner)
+
+The first TikTok ad (1 January, A$39.84 spent) aimed at page loads and got them: of 120 sampled phone visits 9 scrolled or tapped, against about three in four
+normally, and no buy click carried a TikTok referrer. Owner picked "Pause and aim at buyers": TikTok can only look for buyers if it hears which of its visitors pressed a buy button.
+
+- `lib/tiktok-pixel.ts` loads TikTok's script only in a tab that landed from a paid TikTok link. Everyone else's page is the same as before: no request, no
+  cookie. Off under Global Privacy Control and in European time zones. The privacy page says so while it is on.
+- TikTok optimises for its standard events only, so a buy button is sent as `InitiateCheckout` and an opened product as `ViewContent`. No price, name or search words.
+- Undo: empty `TIKTOK_PIXEL_ID`. Take it out if we stop advertising on TikTok. `tests/tiktok-pixel.test.ts`.

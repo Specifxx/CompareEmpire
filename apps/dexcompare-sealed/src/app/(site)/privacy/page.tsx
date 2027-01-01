@@ -1,3 +1,4 @@
+import { TIKTOK_PIXEL_ID } from "@/lib/tiktok-pixel";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 // Bump when what is collected changes, not for wording.
-const LAST_UPDATED = "28 December 2026";
+const LAST_UPDATED = "2 January 2027";
 
 export default function Privacy() {
   return (
@@ -23,7 +24,7 @@ export default function Privacy() {
       <div className="prose-dex mt-6">
         <p>
           DexCompare asks for your email only if you set a price alert or choose to sign in (both below).{" "}
-          {ADSENSE_CLIENT ? "We show ads from Google AdSense, which uses cookies (below)." : "It sets no advertising cookies."} Here is everything we collect.
+          {ADSENSE_CLIENT ? "We show ads from Google AdSense, which uses cookies (below)." : TIKTOK_PIXEL_ID ? "It sets no advertising cookies, unless you came here from one of our TikTok ads (below)." : "It sets no advertising cookies."} Here is everything we collect.
         </p>
         <h2>Price alerts</h2>
         <p>
@@ -65,6 +66,18 @@ export default function Privacy() {
               agree in the consent message. Google&rsquo;s use of this data is described at{" "}
               <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" className="break-words">policies.google.com/technologies/partner-sites</a>, and you can
               opt out with Google&rsquo;s <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener noreferrer">browser add-on</a>.
+            </p>
+          </>
+        )}
+        {TIKTOK_PIXEL_ID && (
+          <>
+            <h2 id="tiktok">If you came from our TikTok ad</h2>
+            <p>
+              When you open DexCompare from one of our ads on TikTok, and only then, we load TikTok&rsquo;s tracking code for that visit. It tells TikTok the pages you
+              open here, and that you opened a product, used the search box or pressed a buy button, together with your IP address, your browser type and the ad you came from, so
+              TikTok can show the ad to people who are likely to shop. It sets TikTok cookies. We never send it your name, email or what you
+              typed. It stays off if your browser sends a Global Privacy Control signal, and in Europe. How TikTok uses it:{" "}
+              <a href="https://www.tiktok.com/legal/page/us/privacy-policy/en" rel="noopener noreferrer" className="break-words">TikTok&rsquo;s privacy policy</a>.
             </p>
           </>
         )}
