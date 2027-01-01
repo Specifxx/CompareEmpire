@@ -1,7 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { CARD_PAGES_IN_GOOGLE, cardsOfGroup, cmFresh, cmRef, finishesOf, headline, idPairs, mainFinish, mergeSet, money, oneToOne, releaseDates, searchCards, type SearchRow } from "../src/lib/card-prices";
+import { CARD_OPEN_MIN_CENTS, CARD_PAGES_IN_GOOGLE, cardHidden, cardLinkRel, cardsOfGroup, cmFresh, cmRef, finishesOf, headline, idPairs, mainFinish, mergeSet, money, oneToOne, releaseDates, searchCards, type SearchRow } from "../src/lib/card-prices";
+import { plainSetName } from "../src/lib/set-cost";
+import { cardAnswer, partsText } from "../src/lib/answer-lines";
+import { cardListHref, cardPricePaths, readSets } from "../src/lib/card-prices-data";
 
 test("each figure names its own currency", () => {
   assert.equal(money(48999, "USD"), "US$489.99");
@@ -64,16 +67,57 @@ test("search: a name with its number, and the row's TCGplayer id", () => {
   assert.equal(searchCards(rows, sets, "charizard").total, 2);
 });
 
-test("the pages: held from Google, out of the sitemap, on the CDN, never prerendered", () => {
+test("the pages: held from Google alone (cards under US$20 from every engine), on the CDN, never prerendered", () => {
   assert.equal(CARD_PAGES_IN_GOOGLE, false);
   const dir = "src/app/(site)/card-prices";
-  for (const f of ["page.tsx", "[set]/page.tsx", "[set]/[card]/page.tsx", "search/page.tsx"]) {
+  const tag: Record<string, RegExp> = {
+    "page.tsx": /noindex: CARD_PAGES_IN_GOOGLE \? false : "google"/,
+    "[set]/page.tsx": /noindex: CARD_PAGES_IN_GOOGLE \? false : "google"/,
+    "[set]/[card]/page.tsx": /noindex: cardHidden\(c\.p\)/,
+    "search/page.tsx": /noindex: true/,
+  };
+  for (const f of Object.keys(tag)) {
     const src = fs.readFileSync(`${dir}/${f}`, "utf8");
-    assert.match(src, /noindex: (?:!CARD_PAGES_IN_GOOGLE|true)/, f);
+    assert.match(src, tag[f], f);
     assert.match(src, /dynamic = "force-dynamic"/, f);
     assert.doesNotMatch(src, /generateStaticParams|cookies\(|headers\(/, f);
   }
   const config = fs.readFileSync("next.config.js", "utf8");
   assert.match(config, /"\/card-prices\/:path\*"/);
   assert.match(config, /data\/card-prices\/\*\*\/\*\.json/);
+});
+
+test("a card is open to the other engines from US$20, and only then do crawlers get a link to follow", () => {
+  assert.equal(cardHidden({ Holofoil: CARD_OPEN_MIN_CENTS, Normal: 5 }), "google");
+  assert.equal(cardHidden({ Holofoil: CARD_OPEN_MIN_CENTS - 1 }), true);
+  assert.equal(cardHidden({}), true);
+  assert.equal(cardLinkRel(CARD_OPEN_MIN_CENTS), undefined);
+  assert.equal(cardLinkRel(0), "nofollow");
+  assert.equal(cardLinkRel(null), "nofollow");
+});
+
+test("the card pages are named to the other engines in /all-pages.xml and never in Google's sitemap", () => {
+  const paths = cardPricePaths();
+  assert.equal(paths[0], "/card-prices");
+  assert.equal(new Set(paths).size, paths.length);
+  const sets = readSets().sets;
+  assert.ok(sets.every((s) => paths.includes(`/card-prices/${s.slug}`)));
+  // IndexNow sends 1,000 pages a run, new ones first: a few days' worth, not the whole catalogue.
+  assert.ok(paths.length < 4000, String(paths.length));
+  assert.match(fs.readFileSync("src/app/all-pages.xml/route.ts", "utf8"), /cardPricePaths\(\)/);
+  for (const f of ["src/app/sitemap.xml/route.ts", "src/app/sitemap.ts", "src/lib/sitemap.ts"]) assert.doesNotMatch(fs.readFileSync(f, "utf8"), /cardPricePaths|\/card-prices/, f);
+});
+
+test("a sealed set's page finds its own card list by the exact name, or has no link", () => {
+  assert.equal(plainSetName("SV08: Surging Sparks"), "Surging Sparks");
+  assert.equal(plainSetName("Battle Academy 2024"), "Battle Academy 2024");
+  assert.equal(cardListHref("Delta Reign"), "/card-prices/me06-delta-reign");
+  assert.equal(cardListHref("No Such Set"), undefined);
+});
+
+test("a card's page says its name, number, set, price and day in its first sentence", () => {
+  const text = partsText(cardAnswer({ name: "Charizard ex", no: "199/165", set: "151", finish: "Holofoil", price: "US$300.00" }, "2027-01-01"));
+  assert.equal(text, "Charizard ex (151, 199/165) is worth US$300.00 at TCGplayer's market price (holofoil) on 1 Jan 2027.");
+  const src = fs.readFileSync("src/app/(site)/card-prices/[set]/[card]/page.tsx", "utf8");
+  assert.match(src.slice(src.indexOf("</h1>") + 5), /^\s*\{h \? \(\s*<>\s*<p className="[^"]*" data-answer="">\s*<AnswerLead/);
 });

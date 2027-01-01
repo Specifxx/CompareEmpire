@@ -252,7 +252,7 @@ export function olderAnswer(r: R, items: readonly AnswerCard[], checked: Day): P
   return [`Older sets most ${r.adjective} stores still have`, ...onDay(checked), ": ", ...list(top.map((x) => [`${x.name} `, { price: money(x.lowestPriceCents, r.market) }, ` (${openAt(x)})`])), "."];
 }
 
-/** /<region>/chase-cards: the newest set's dearest cards at TCGplayer's market price, in US dollars in every region. */
+/** /<region>/chase-cards, /card-prices and /card-prices/<set>: the dearest cards at TCGplayer's market price, in US dollars in every region. */
 export function chaseAnswer(setName: string, cards: readonly { name: string; price: string }[], read: Day): Part[] {
   if (!cards.length) return [];
   return [`Most valuable ${setName} cards`, ...onDay(read), " (TCGplayer market price): ", ...list(cards.slice(0, 3).map((c) => [`${c.name} `, { price: c.price }])), "."];
@@ -283,4 +283,10 @@ export function boxWorthAnswer(name: string, ev: number, price: number | null, d
   const lead: Part[] = [price ? (ev >= price ? "On average, yes: " : "On average, no: ") : "", `an average ${name} holds `, { price: usd(ev) }, " of cards"];
   if (!price) return [...lead, ...onDay(day), "."];
   return [...lead, " and the cheapest US price is ", { price: usd(price) }, ...onDay(day), "."];
+}
+
+/** /card-prices/<set>/<card>: the card by name, number and set, its TCGplayer market price and the day we read it. Never an ask, never a shop. */
+export function cardAnswer(c: { name: string; no: string; set: string; finish: string; price: string }, read: Day): Part[] {
+  const which = [c.set, c.no].filter(Boolean).join(", ");
+  return [`${c.name}${which ? ` (${which})` : ""} is worth `, { price: c.price }, " at TCGplayer's market price", c.finish === "Normal" ? "" : ` (${c.finish.toLowerCase()})`, ...onDay(read), "."];
 }

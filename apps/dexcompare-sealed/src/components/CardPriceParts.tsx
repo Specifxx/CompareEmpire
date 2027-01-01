@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { OutboundLink } from "@/components/OutboundLink";
 import { REL_SPONSORED, REL_STORE, TCGPLAYER_RETAILER } from "@/lib/affiliate";
-import { CARDS_HUB, cardImage, cardPath, cardmarketUrl, finishesOf, mainFinish, money, type CardLite, type CardRow } from "@/lib/card-prices";
+import { CARDS_HUB, cardImage, cardLinkRel, cardPath, cardmarketUrl, finishesOf, mainFinish, money, type CardLite, type CardRow } from "@/lib/card-prices";
 
 // The pieces of the card price pages (/card-prices, DECISIONS.md 2026-12-25). Server HTML, data only.
 
@@ -24,7 +24,7 @@ export function CardTiles({ cards, setNames, eager = 0 }: { cards: readonly Card
     <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
       {cards.map((c, i) => (
         <li key={c.id}>
-          <Link href={cardPath(c.set, c.s)} prefetch={false} rel="nofollow" className="card flex h-full flex-col p-3 hover:border-brand">
+          <Link href={cardPath(c.set, c.s)} prefetch={false} rel={cardLinkRel(c.v)} className="card flex h-full flex-col p-3 hover:border-brand">
             <img src={cardImage(c.id)} alt={c.n} width={200} height={279} loading={i < eager ? "eager" : "lazy"} decoding="async" className="aspect-[5/7] w-full rounded-lg bg-raised object-contain" />
             <span className="mt-3 line-clamp-2 font-semibold leading-snug">{c.n}</span>
             <span className="mt-0.5 truncate text-xs text-muted">{[setNames?.get(c.set), c.no && `#${c.no}`].filter(Boolean).join(" · ")}</span>
