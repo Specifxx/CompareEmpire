@@ -128,6 +128,17 @@ export const FLAGS: Record<string, { box: string; body: () => ReactElement }> = 
       </>
     ),
   },
+  AE: {
+    box: "0 0 30 20",
+    body: () => (
+      <>
+        <rect width="30" height="20" fill="#fff" />
+        <rect width="30" height="6.67" fill="#00732F" />
+        <rect y="13.33" width="30" height="6.67" fill="#000" />
+        <rect width="7.5" height="20" fill="#FF0000" />
+      </>
+    ),
+  },
   SG: {
     box: "0 0 30 20",
     body: () => (
@@ -145,7 +156,7 @@ export const FLAGS: Record<string, { box: string; body: () => ReactElement }> = 
   },
 };
 
-/** True when there is a drawn flag for this region code (US, UK/GB, CA, AU, NZ, EU, SG, JP). */
+/** True when there is a drawn flag for this region code (US, UK/GB, CA, AU, NZ, EU, SG, AE, JP). */
 export function hasFlag(code: string): boolean {
   return code.toUpperCase() in FLAGS;
 }

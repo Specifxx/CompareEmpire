@@ -5243,3 +5243,13 @@ Owner: "are the ads on the sides doing anything? if not we can get rid of them".
 - `GUTTER_ADS_ON` is false on every card site (`components/GutterAds.tsx`). The strip under a page's title (`TitleAds`), eBay and TCGplayer taking
   turns, now shows at every width, where wide windows used to hide it. Home pages keep their hero and browse ads.
 - The rail's code stays, unused, so the switch can go back. `tests/phone-tcg-ads.test.ts` pins it off.
+
+## 2027-01-01: The region row is on the phone home page (owner)
+
+Owner: "On mobile phone we should include the region switcher on the home page to pick a region".
+
+- It replaces the phone rule that hid the row (26 November and 21 December, to cut clutter above the products): one line under the
+  search, flag and code, every region in view, no second row and no sideways scroll.
+- `globals.css` `region-strip` is the same block on every site; the header keeps its own region menu. Nothing changes at 640px and up.
+  `tests/phone-region-row.test.ts`.
+- The UAE's tiles had no flag: drawn now (`Flag.tsx`).

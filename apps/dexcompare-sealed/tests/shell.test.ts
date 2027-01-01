@@ -243,7 +243,7 @@ test("the phone menu: every group of lib/nav.ts under the region, then the regio
   for (const l of groups.flatMap((g) => g.links)) assert.ok(hrefs(sheet).includes(l.href), l.href);
   for (const p of ["/deals", "/this-week", "/back-in-stock", "/price-moves", "/out-of-print", "/sealed", "/type/booster-boxes", "/type/elite-trainer-boxes", "/type/booster-bundles", "/type/tins", "/japanese", "/cheapest-packs", "/sets", "/releases", "/guides", "/tools", "/stores"])
     assert.ok(hrefs(sheet).includes(`/ca${p}`), p);
-  assert.equal(sheet.match(/class="flag text-2xl"/g)?.length, 7, "seven flag tiles (a region with no priced stores yet, AE, is left out)");
+  assert.equal(sheet.match(/class="flag text-2xl"/g)?.length, REGION_LIST.length, "a flag on every region's tile, the UAE's too");
   assert.ok(hrefs(sheet).includes("/uk/stores"), "a region tile goes to the same page there");
   // a soft sheet (a page with no region): every tile to the region's home
   const soft = render(React.createElement(MenuSheet, { region: "au", groups: navGroups("au", "2026-10-28"), pathname: "/about", onClose() {}, soft: true }));

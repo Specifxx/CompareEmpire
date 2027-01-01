@@ -12,6 +12,7 @@ import { money, REGION_LIST, type Region } from "@/lib/regions";
 import { ARTICLES } from "@/lib/articles";
 import GuidePhoto from "@/components/GuidePhoto";
 import ArticleThumb from "@/components/ArticleThumb";
+import { RegionStrip } from "@/components/RegionStrip";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -54,6 +55,8 @@ export default function Home() {
             Pick a budget or an age. We show the gifts kids actually want, with today&apos;s cheapest in-stock price from real stores near
             you, plus eBay, TCGplayer and Amazon.
           </p>
+          {/* The region row, phones only (owner, 2027-01-01): one line under the search, globals.css `region-strip`. */}
+          <RegionStrip />
           <div className="hero-cta">
             <a className="btn" href="/find">
               Open the gift finder
