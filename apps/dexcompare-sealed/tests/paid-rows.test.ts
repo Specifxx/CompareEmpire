@@ -12,7 +12,7 @@ test("Amazon (priced or the unpriced Check row) is an affiliated row at the top 
   const e = readFileSync(new URL("../src/components/EbayStrip.tsx", import.meta.url), "utf8");
   assert.match(e, /\.\.\.\(amazon \? \[\{ key: amazon\.key/);
   assert.doesNotMatch(e, /amazon && !amazon\.live &&/);
-  assert.match(e, /const pinSlots: Slot\[\] = \[\s+\{ key: EBAY_ROW_KEY/);
+  assert.match(e, /\.\.\.tcgSlot,\s+\{ key: EBAY_ROW_KEY, open: true, node: ebayRow \},\s+\.\.\.amazonSlot,/);
 });
 
 test("the product page no longer carries a separate below-table Amazon line (the row replaces it)", () => {
