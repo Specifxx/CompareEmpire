@@ -1039,3 +1039,14 @@ Both from the daily ideas.
   and claims no saving: the reader sees both prices. Nothing shows without an open case pre-order in that market.
 - Single-card pages tell a visitor in Canada, the UK or Australia what TCGplayer Direct charges to ship there (`lib/tcg-direct.ts`,
   `components/TcgDirectRow.tsx`). Browser only, one shared id per country (`dex-<region>-card-tcgplayer-direct`). Singles only, never sealed.
+
+## 2027-01-01: 20% off the first year of Premium until 10 January (owner)
+
+Owner: "lets give a new year discount for premium".
+
+- 20% off the first 12 months of a new Silver or Gold plan, monthly or yearly, after the free trial. Silver US$4.79 a month or US$39.99 a
+  year, Gold US$7.99 or US$63.99, then the normal price. Not Diamond, not passes, not a member's change of plan.
+- It ends at midnight US Pacific after 10 January 2027 and switches itself off (`lib/premium-sale.ts`, the same file on every site). Pages
+  are stored for hours, so the browser reads the clock (`components/plans/sale.tsx`).
+- Why 20%: it brings back last year's yearly price without going under what members who joined before 1 January pay.
+- RiftCompare's checkout takes it off for this site, so this must not go live before RiftCompare's. `tests/premium-sale.test.ts`.
