@@ -254,14 +254,14 @@ test("a tool page's robots tag and hreflang follow toolIndexed; the tools index 
   for (const r of REGION_LIST) {
     for (const t of TOOLS) {
       const m = toolMeta({ params: { region: r.region, tool: t.slug } });
-      assert.equal(robots(m).includes('"index":false'), !toolIndexed(r.region, t) || r.region !== "us", `${r.region}/${t.slug}: Google sees the US copy only (lib/google-core.ts)`);
+      assert.equal(/"index":false|"googleBot":"none"/.test(robots(m)), !toolIndexed(r.region, t) || r.region !== "us", `${r.region}/${t.slug}: Google sees the US copy only (lib/google-core.ts)`);
       assert.equal(robots(m).startsWith('{"index":false'), !toolIndexed(r.region, t), `${r.region}/${t.slug}: the other engines see what they saw`);
       const langs = Object.values((m.alternates?.languages ?? {}) as Record<string, string>);
       for (const u of langs) assert.ok(TOOL_INDEX_REGIONS[t.slug].some((x) => u === `${SITE_URL}/${x}/tools/${t.slug}`), `${r.region}/${t.slug}: ${u}`);
       assert.equal(m.alternates?.canonical, `${SITE_URL}/${r.region}/tools/${t.slug}`, "its own canonical everywhere");
     }
     const im = toolsIndexMeta({ params: { region: r.region } });
-    assert.equal(robots(im).includes('"index":false'), !toolsIndexIndexed(r.region) || r.region !== "us", `${r.region}/tools`);
+    assert.equal(/"index":false|"googleBot":"none"/.test(robots(im)), !toolsIndexIndexed(r.region) || r.region !== "us", `${r.region}/tools`);
   }
 });
 
@@ -323,7 +323,7 @@ test("a guide's robots tag, canonical and hreflang: one home copy, or each index
   for (const g of GUIDES) {
     for (const region of guideRegions(g)) {
       const m = await guideMeta({ params: { region, slug: g.slug } });
-      assert.equal(robots(m).includes('"index":false'), !guideHome(g) && (!guideIndexed(region, g) || !pathInGoogleCore(`/${region}/guides/${g.slug}`)), `${region}/${g.slug}`);
+      assert.equal(/"index":false|"googleBot":"none"/.test(robots(m)), !guideHome(g) && (!guideIndexed(region, g) || !pathInGoogleCore(`/${region}/guides/${g.slug}`)), `${region}/${g.slug}`);
       assert.equal(m.alternates?.canonical, `${SITE_URL}/${guideHome(g) ?? region}/guides/${g.slug}`, "the home copy, or its own");
       if (guideHome(g)) assert.equal(m.alternates?.languages, undefined, "one page, so no hreflang");
       const langs = Object.values((m.alternates?.languages ?? {}) as Record<string, string>);
