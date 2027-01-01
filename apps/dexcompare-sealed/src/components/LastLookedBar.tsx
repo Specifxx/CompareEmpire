@@ -80,6 +80,17 @@ export async function lookAt(region: Region, slug: string, data: Promise<LookDat
   }
 }
 
+/** Counts this page in the visit; true from its second page. Without storage every page is the first. */
+function pastLanding(): boolean {
+  try {
+    const n = (Number(sessionStorage.getItem("llk-views")) || 0) + 1;
+    sessionStorage.setItem("llk-views", String(n));
+    return n > 1;
+  } catch {
+    return false;
+  }
+}
+
 const settled = () => document.documentElement.getAttribute("data-geo") !== "pending";
 
 function Bar() {
@@ -89,6 +100,7 @@ function Bar() {
   const region: Region = isRegion(seg) ? seg : soft;
   const left = useRef<string | null>(null);
   const [back, setBack] = useState<LookedItem | null>(null);
+  const [later, setLater] = useState(false);
 
   useEffect(() => {
     const onBuy = () => {
@@ -105,6 +117,7 @@ function Bar() {
   useEffect(() => {
     if (!settled()) return;
     noteSeen(path);
+    setLater(pastLanding());
     const from = left.current ? PRODUCT.exec(left.current) : null;
     left.current = PRODUCT.test(path) ? path : null;
     if (from && !left.current && isRegion(from[1])) {
@@ -114,7 +127,7 @@ function Bar() {
   }, [path]);
 
   // A product opened on an earlier visit that a listing now sells clearly under the shops (owner, 2026-12-28: "we found this product on
-  // eBay for you for much cheaper"). Only browsers that opened something ask for the list.
+  // eBay for you for much cheaper"), never on a visit's first page. Only browsers that opened something ask for the list.
   useEffect(() => {
     const seen = readSeen();
     if (!seen.length || !settled()) return;
@@ -133,7 +146,7 @@ function Bar() {
     <LastLooked
       site="dex"
       path={path}
-      fallback={back}
+      fallback={later ? back : null}
       renderLink={(t, l, className, children) => (
         <OutboundLink
           href={l.href}
