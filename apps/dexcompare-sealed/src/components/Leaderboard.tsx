@@ -17,7 +17,7 @@ import type { Region } from "@/lib/regions";
 import { xpArm, xpSeen } from "@/lib/xp";
 import { CaseTag } from "./CaseTag";
 import { OutboundLink } from "./OutboundLink";
-import { loadListings, loadPool, titleSlug } from "./SuggestedForYou";
+import { loadListings, loadPool, titleSlug } from "@/lib/ad-pool";
 
 type Shop = "tcg" | "ebay";
 interface Tile { key: string; href: string; image: string; name: string; price: string | null }

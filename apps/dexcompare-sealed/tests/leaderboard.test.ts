@@ -49,5 +49,5 @@ test("the box is held by CSS from the boot script's stamp, and every arm is coun
 
 test("TCGplayer's pool carries cases of its own, so both shops can lead with one (owner, 2026-12-31)", () => {
   assert.match(read("src/app/api/ad-tiles/route.ts"), /Response\.json\(\{ tiles, rail, pool, cases \}/);
-  assert.match(read("src/components/SuggestedForYou.tsx"), /\.\.\.\(j\?\.cases \?\? \[\]\)/);
+  assert.match(read("src/lib/ad-pool.ts"), /\.\.\.\(j\?\.cases \?\? \[\]\)/);
 });
