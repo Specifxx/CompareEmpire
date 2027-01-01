@@ -17,7 +17,7 @@ import { LaunchAlert } from "@/components/LaunchAlert";
 import { PriceHistoryTwoLine } from "@/components/PriceHistoryTwoLine";
 import { FREE_WINDOW } from "@/lib/history-access";
 import { storeDaysRecorded } from "@/lib/store-history";
-import { preorderMove, preorderMoveLine } from "@/lib/preorder-price";
+import { casePerBox, casePerBoxLine, preorderMove, preorderMoveLine } from "@/lib/preorder-price";
 import { dailySeries, KEEP_DAYS, readPriceHistory } from "@/lib/price-history";
 import { readTcgHistory, TCG_SERIES } from "@/lib/tcg-market";
 import { priceListParts, SetPriceList } from "@/components/SetPriceList";
@@ -159,6 +159,9 @@ export default async function PreorderPage({ params }: Params) {
   // The FAQ's live answers and the summary strip: the cheapest open STORE pre-order of each type at a store, from the price lists
   // this page renders (no extra read). TCGplayer is a marketplace row, never the "cheapest store".
   const FAQS = preorderFaqs(set, guide, r, cheapestStoreByType(listed, now), pre);
+  // What a case comes to a box, beside one box (owner, 2027-01-01): both from the lists below, in this market's own money.
+  const perBox = casePerBox(cheapestStoreByType(listed, now), set.code);
+  const kase = perBox && listed.find((g) => g.product.productType === "Booster Box Case")?.product;
   const summary = preorderSummary(listed, storesInMarket(r.market).length, set, today, now);
   const reachText = reachLine(set, reach);
   const msrpRows = msrpPerPack(set, guide, r);
@@ -268,6 +271,15 @@ export default async function PreorderPage({ params }: Params) {
           <a href="#price-history" className="whitespace-nowrap font-semibold text-brand hover:underline">
             See the chart
           </a>
+        </p>
+      )}
+
+      {perBox && kase && (
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-muted" data-case-per-box="">
+          <Link href={`/${r.region}/p/${kase.slug}`} prefetch={false} className="font-semibold text-brand hover:underline">
+            {kase.name}
+          </Link>
+          : {casePerBoxLine(perBox, r.market)}
         </p>
       )}
 
