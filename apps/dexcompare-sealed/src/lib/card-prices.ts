@@ -3,7 +3,7 @@
 // the cheapest: TCGplayer's market price (US$) and Cardmarket's trend price (€).
 //
 // The card engine is TCG Singles DB's (Specifxx/tcgsinglesdb, lib/cards.ts), without its release-to-Google part: these pages are live
-// for visitors and noindex, in no sitemap (CARD_PAGES_IN_GOOGLE). Data: scripts/card-prices-import.ts (GitHub Actions) → data/card-prices/.
+// for visitors and for every engine but Google (CARD_PAGES_IN_GOOGLE, cardHidden), and in no sitemap Google reads. Data: scripts/card-prices-import.ts (GitHub Actions) → data/card-prices/.
 //
 // CARDMARKET is matched by id only: TCGdex's open card database (MIT, github.com/tcgdex/cards-database) names each card's TCGplayer and
 // Cardmarket product. A pair is used only when it is one to one. Pure: no fs, no network.
@@ -11,6 +11,19 @@
 /** Off since the start: thin reference pages wait for the owner's go (the sealed pages are the site in Google). */
 export const CARD_PAGES_IN_GOOGLE = false;
 export const CARDS_HUB = "/card-prices";
+/**
+ * A card worth this much (US cents) or more may be listed by every engine but Google (2027-01-02): about 6,000 of 28,800. The rest stay
+ * out of all of them, so crawlers are not sent down the cents-a-card tail (each page they open is a render we pay for).
+ */
+export const CARD_OPEN_MIN_CENTS = 2000;
+/** A card worth this much or more is also named in /all-pages.xml, which IndexNow (Bing) reads: about 1,800. */
+export const CARD_PING_MIN_CENTS = 10000;
+/** What the page's robots tag says: hidden from Google alone, or from every engine. */
+export const cardHidden = (p: Prices): boolean | "google" => ((cardValue(p) ?? 0) >= CARD_OPEN_MIN_CENTS ? (CARD_PAGES_IN_GOOGLE ? false : "google") : true);
+/** A crawler follows links to the open cards only; people follow them all. */
+export const cardLinkRel = (cents: number | null): "nofollow" | undefined => ((cents ?? 0) >= CARD_OPEN_MIN_CENTS ? undefined : "nofollow");
+/** "SV08: Surging Sparks" without TCGplayer's own code: what people call the set. */
+export const plainSetName = (name: string): string => name.replace(/^[A-Za-z]{1,4}\d{0,2}[a-z]?\s*:\s*/, "");
 
 /** US cents per printing as TCGplayer names it ("Normal", "Holofoil", "Reverse Holofoil", "1st Edition"…). */
 export type Prices = Record<string, number>;

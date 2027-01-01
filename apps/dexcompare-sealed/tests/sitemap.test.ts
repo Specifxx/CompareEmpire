@@ -172,7 +172,7 @@ test("/sitemap.xml is ONE flat list, never an index of files (2026-12-25: Google
   assert.throws(() => flatSitemapXml(Array.from({ length: MAX_SITEMAP_URLS + 1 }, (_, i) => ({ url: `https://x.test/${i}` }))), /one file may carry/);
   const file = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
   assert.match(file("src/app/sitemap.xml/route.ts"), /flatSitemapXml\(googleSitemap\(parts\.flat\(\), products\)\)/, "Google's short list (2026-12-27)");
-  assert.match(file("src/app/all-pages.xml/route.ts"), /flatSitemapXml\(parts\.flat\(\)\)/, "every address, for the other engines");
+  assert.match(file("src/app/all-pages.xml/route.ts"), /flatSitemapXml\(\[\.\.\.parts\.flat\(\), \.\.\.cards\]\)/, "every address, for the other engines");
   // Shrinking Google's list must never shrink what Bing is told, nor may Google be handed the long one.
   assert.match(file("scripts/indexnow-submit.ts"), /sitemapUrls\(`\$\{site\}\/all-pages\.xml`, get\)/);
   assert.doesNotMatch(file("src/app/robots.ts").replace(/^\/\/.*$/gm, ""), /all-pages/);

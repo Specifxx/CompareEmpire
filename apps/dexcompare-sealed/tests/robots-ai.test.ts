@@ -13,6 +13,15 @@ test("no AI answer engine's crawler is blocked from the whole site", () => {
   assert.ok(blocked.includes("Bytespider"));
 });
 
+test("the heaviest crawlers read everything but the single card pages; ChatGPT, Claude and Bing read those too", () => {
+  const rules = [robots().rules].flat();
+  const heavy = rules.find((r) => [r.userAgent].flat().includes("ExaSearchBot"))!;
+  const all = rules.find((r) => r.userAgent === "*")!;
+  assert.deepEqual(heavy.disallow, [...[all.disallow].flat(), "/card-prices/*/*"]);
+  assert.deepEqual(heavy.allow, all.allow);
+  for (const bot of ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "PerplexityBot", "Bingbot"]) assert.ok(![heavy.userAgent].flat().includes(bot), bot);
+});
+
 test("every assistant's referrer is counted", () => {
   const cases: [string, string][] = [
     ["https://gemini.google.com/app", "gemini"], ["https://claude.ai/", "claude"], ["https://www.meta.ai/", "meta-ai"],

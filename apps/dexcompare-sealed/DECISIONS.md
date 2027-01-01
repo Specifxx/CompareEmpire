@@ -5335,3 +5335,18 @@ of the rest (a link, not proof). DexCompare's part:
   open it. Their notes arrive as `/feedback/regular`.
 - Not done on purpose: no email to the quiet accounts, no reward for pressing a shop link.
 - Read at the end of January and February: half of new accounts with something saved, and 250 active a week (162 on 1 January). `tests/member-plan.test.ts`.
+
+## 2027-01-01: Card price pages open to ChatGPT, Bing and the rest; still closed to Google
+
+Owner: "I think we aren't doing much in terms of Pokemon" and "Keep growing it still". The 28,848 card price pages (25 Dec) were `noindex` for every engine and
+no AI assistant sent them a visitor from 26 Dec to 1 Jan, while TCG Prices' equal pages, open to other engines since 22 Dec, got 9 to 20 a day.
+
+- **Who sees what** (`cardHidden`, `lib/card-prices.ts`): the hub, the set lists and a card worth US$20 or more (about 6,000) are hidden from Google by name
+  only. A cheaper card stays `noindex` for everyone, and a list's link to it is nofollow. `CARD_PAGES_IN_GOOGLE` stays false and `/sitemap.xml` lists none.
+- **Who is told:** `/all-pages.xml` (IndexNow: Bing, which Copilot reads) lists the hub, every set list and cards of US$100 or more (about 1,800), last in line.
+- **What they read first:** one sentence under the title with the card, set, number, TCGplayer's market price and the day (`cardAnswer`); an assistant's
+  index keeps about 200 characters after the title.
+- **Ways in:** a sealed set's page and the chase-card tables link to "Every card's price", matched by the set's exact name or not at all.
+- **Cost:** ExaSearchBot and Meta's crawlers keep off the single cards (`app/robots.ts`), as on TCG Prices.
+- **Read 11 to 15 January:** AI visits to `/card-prices` (0 a week before). If Vercel's cost rises and no one comes, raise `CARD_OPEN_MIN_CENTS`.
+  `tests/card-prices.test.ts`, `tests/robots-ai.test.ts`.
