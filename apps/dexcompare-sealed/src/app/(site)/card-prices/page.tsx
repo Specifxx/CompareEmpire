@@ -43,11 +43,19 @@ export default function CardPricesHub() {
       </p>
       <TitleAds />
       <CardSearchForm className="mt-5 max-w-xl" />
-      {movers && (
-        <Link href={`${CARDS_HUB}/movers`} prefetch={false} className="chip mt-4 inline-flex py-2">
-          Rising and falling this week
+      <div className="mt-4 flex flex-wrap gap-2">
+        {movers && (
+          <Link href={`${CARDS_HUB}/movers`} prefetch={false} className="chip min-h-11">
+            Rising and falling this week
+          </Link>
+        )}
+        <Link href="/us/tools/card-value" prefetch={false} className="chip min-h-11">
+          Add up your cards
         </Link>
-      )}
+        <Link href="/us/tools/set-checklist" prefetch={false} className="chip min-h-11">
+          Set checklists and costs
+        </Link>
+      </div>
       <Section id="top" title="The most valuable cards right now" className="mt-10">
         <CardTiles cards={top} setNames={new Map(sets.map((s) => [s.slug, s.name]))} eager={5} />
       </Section>
