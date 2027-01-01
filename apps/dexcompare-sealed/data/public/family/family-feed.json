@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2026-12-31T21:38:34.285Z",
+ "generatedAt": "2027-01-01T02:22:02.377Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -394,20 +394,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "League Battle Deck - Charizard ex",
-   "url": "https://dexcompare.io/ca/p/league-battle-deck-charizard-ex",
-   "cents": 10450,
-   "currency": "CAD",
-   "store": "L'Atelier TCG",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/575294_in_1000x1000.jpg",
-   "refCents": 18499,
-   "refLabel": "median store price",
-   "savingPct": 44
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
    "title": "V Battle Deck - Lycanroc Vs Corviknight",
    "url": "https://dexcompare.io/ca/p/v-battle-deck-lycanroc-vs-corviknight",
    "cents": 1995,
@@ -443,6 +429,20 @@
    "store": "Jeux AZ Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/274421_in_1000x1000.jpg",
    "refCents": 2200,
+   "refLabel": "median store price",
+   "savingPct": 41
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "Ninetales ex or Zapdos ex Deluxe Battle Deck (One Deck)",
+   "url": "https://dexcompare.io/ca/p/deluxe-battle-decks-ninetales-zapdos-ex",
+   "cents": 2400,
+   "currency": "CAD",
+   "store": "Enter the Battlefield",
+   "image": "https://cdn.shopify.com/s/files/1/0699/8736/9247/files/pokemon-deluxe-battle-decks-ninetales-zapdos-ex-pokemon-820650856006-753184.jpg?v=1772388866",
+   "refCents": 4049,
    "refLabel": "median store price",
    "savingPct": 41
   },
