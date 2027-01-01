@@ -18,6 +18,7 @@ import { ebayRetailerForHref } from "@/lib/affiliate";
 import { acceptResponse, listingsUrl, parseRegion } from "@/lib/ebay-context";
 import { track } from "@vercel/analytics";
 import { buyEvents } from "@/lib/click-events";
+import { memberClick } from "./has-account";
 import { MAX_TILES, type PopupTile } from "@/lib/popup-arm";
 
 export { MIN_TILES, POPUP_ARM_KEY, POPUP_TEST, popupArm, popupTestOn, type PopupArm, type PopupTile } from "@/lib/popup-arm";
@@ -71,6 +72,7 @@ export function popupClick(arm: string, a: HTMLAnchorElement | null, market: str
   const href = a?.href ?? "";
   if (arm === "ebay" && a?.hasAttribute("data-retailer") && /ebay\./i.test(href)) {
     for (const [name, props] of buyEvents({ retailer: ebayRetailerForHref(href, parseRegion(market) ?? "us"), placement: "ebay-sale-popup", rel: "sponsored", pathname: location.pathname })) send(name, props as Record<string, string>);
+    send(...memberClick("ebay-sale-popup"));
     xpBuy("eBay", true);
   }
 }

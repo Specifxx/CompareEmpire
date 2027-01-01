@@ -7,6 +7,7 @@ import { abClick, useAb } from "@/lib/ab-client";
 import { AMAZON_REL, amazonLabel, type AmazonPlacement } from "@/lib/amazon";
 import type { Region } from "@/lib/regions";
 import { amazonClickEvent, amazonGa4Params, buyEvents } from "@/lib/click-events";
+import { memberClick } from "@/lib/has-account";
 import { xpBuy } from "@/lib/xp";
 import { campaignEvent, readCampaign } from "@/lib/campaign";
 
@@ -34,6 +35,7 @@ export function AmazonLink({ region, href, product, placement, className, childr
     try {
       const pathname = window.location.pathname;
       for (const [name, props] of buyEvents({ retailer: amazonLabel(region), placement, rel: AMAZON_REL, pathname, item: { product, store: region === "nz" ? "amazon-au" : `amazon-${region}` } })) track(name, props);
+      track(...memberClick(placement));
       const extra = campaignEvent(readCampaign(), amazonLabel(region));
       if (extra) track(extra[0], extra[1]);
       const [name, props] = amazonClickEvent({ product, pathname });
