@@ -167,10 +167,9 @@ export default async function Landing() {
           <SoftHeroSearchBox />
           <SearchTries words={tries} />
         </div>
-        {/* The region row, with flags (owner, 2026-11-02): picks in place, like the header's switcher. Phones get the title, the search
-            and the ways in only (owner, 2026-12-21: "a search bar and 21 things I could click" before any product): Penny and the flags
-            are md and up; the header keeps the region switcher. */}
-        <div className="max-md:hidden">
+        {/* The region row, with flags (owner, 2026-11-02): picks in place, like the header's switcher. On phones it is
+            one line (owner, 2027-01-01), globals.css `region-strip`; Penny stays md and up. */}
+        <div className="region-strip">
           <RegionChips className="hero-regions rise mt-6 justify-center" style={riseAt(3)} />
         </div>
       </Hero>
