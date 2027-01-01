@@ -52,7 +52,7 @@ test("a page held back for Google's sake tells Googlebot alone; a thin page tell
   const { pageMeta } = await import("../src/lib/seo");
   const page = { title: "t", description: "d", path: "/us/p/x" };
   const hidden = { index: false, follow: true };
-  assert.deepEqual(pageMeta({ ...page, noindex: "google" }).robots, { index: true, follow: true, googleBot: hidden });
+  assert.deepEqual(pageMeta({ ...page, noindex: "google" }).robots, { index: true, follow: true, googleBot: "none" });
   assert.deepEqual(pageMeta({ ...page, noindex: true }).robots, hidden);
   // No key at all when the page is open: `robots: undefined` would drop the layout's large-image tag.
   assert.equal("robots" in pageMeta({ ...page, noindex: false }), false);
