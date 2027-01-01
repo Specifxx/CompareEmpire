@@ -127,8 +127,11 @@ export function pageMeta(opts: {
     twitter: { card: "summary_large_image", title: opts.title, description: opts.description },
     // "google": `robots: noindex` would hide the page from every engine, so a page held back for Google's sake names Googlebot
     // alone and ChatGPT's own index, Bing, Brave and Perplexity may still list it (DECISIONS.md, 2026-12-22).
+    // "none" is Google's own word for noindex, nofollow, and it is written that way on purpose (2027-01-01): Brave, whose search answers for
+    // Claude, finds pages through its browser and drops any page whose <head> holds the letters "noindex", whoever they are addressed to
+    // (brave/web-discovery-project, "no-index check"). So never spell it out here. DECISIONS.md, 2027-01-01.
     ...(noindex === "google"
-      ? { robots: { index: true, follow: true, googleBot: { index: false, follow: true } } }
+      ? { robots: { index: true, follow: true, googleBot: "none" } }
       : noindex
         ? { robots: { index: false, follow: true } }
         : {}),

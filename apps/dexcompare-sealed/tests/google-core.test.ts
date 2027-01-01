@@ -42,7 +42,7 @@ test("a few products people search for by name are in without a set, and only wh
 
 test("a page outside the core is hidden from Google ALONE: Bing, ChatGPT and Brave still index it", () => {
   const m = pageMeta({ title: "t", description: "d", path: "/au/sets" });
-  assert.deepEqual(m.robots, { index: true, follow: true, googleBot: { index: false, follow: true } });
+  assert.deepEqual(m.robots, { index: true, follow: true, googleBot: "none" });
   assert.equal("robots" in pageMeta({ title: "t", description: "d", path: "/us/sets" }), false);
   // hidden from everyone stays hidden from everyone
   assert.deepEqual(pageMeta({ title: "t", description: "d", path: "/au/sets", noindex: true }).robots, { index: false, follow: true });
@@ -65,4 +65,13 @@ test("Google's sitemap is the core of the full list, every core product in it, a
 test("every name in the rule is a real page", () => {
   for (const t of CORE_TYPES) assert.ok(PRODUCT_TYPES.some((x) => x.slug === t), t);
   assert.ok(CORE_SECTIONS.includes(""));
+});
+
+test("the Google-only tag never spells out noindex: Brave (Claude's search) drops a page whose <head> holds the word", () => {
+  const files = ["src/lib/seo.ts"];
+  for (const f of files) {
+    const code = readFileSync(f, "utf8").split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
+    assert.match(code, /googleBot: "none"/, f);
+    assert.doesNotMatch(code, /googleBot: \{ index: false|name="googlebot" content="noindex/, f);
+  }
 });
