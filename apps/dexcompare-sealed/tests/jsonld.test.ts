@@ -4,6 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import "./helpers/no-css";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { breadcrumbJsonLd, itemListJsonLd, productJsonLd, siteJsonLd, toolJsonLd } from "../src/lib/seo";
