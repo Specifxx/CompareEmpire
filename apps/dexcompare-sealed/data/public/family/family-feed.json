@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2027-01-01T02:22:02.377Z",
+ "generatedAt": "2027-01-01T10:57:33.208Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -142,20 +142,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "NZ",
-   "title": "30th Celebration Elite Trainer Box",
-   "url": "https://dexcompare.io/nz/p/30th-celebration-elite-trainer-box",
-   "cents": 26900,
-   "currency": "NZD",
-   "store": "TCG Mana Vault",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704143_in_1000x1000.jpg",
-   "refCents": 34999,
-   "refLabel": "median store price",
-   "savingPct": 23
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "NZ",
    "title": "Ascended Heroes - Focused Fighters Premium Collection",
    "url": "https://dexcompare.io/nz/p/ascended-heroes-focused-fighters-premium-collection",
    "cents": 22500,
@@ -193,6 +179,20 @@
    "refCents": 35999,
    "refLabel": "median store price",
    "savingPct": 17
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "NZ",
+   "title": "30th Celebration Elite Trainer Box",
+   "url": "https://dexcompare.io/nz/p/30th-celebration-elite-trainer-box",
+   "cents": 29900,
+   "currency": "NZD",
+   "store": "TCG Mana Vault",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704143_in_1000x1000.jpg",
+   "refCents": 34999,
+   "refLabel": "median store price",
+   "savingPct": 15
   },
   {
    "kind": "deal",
@@ -272,11 +272,11 @@
    "url": "https://dexcompare.io/us/p/inferno-x-m2-japanese-booster-box",
    "cents": 9999,
    "currency": "USD",
-   "store": "Burbank Sportscards",
+   "store": "Phantomich",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/655968_in_1000x1000.jpg",
-   "refCents": 15498,
+   "refCents": 15995,
    "refLabel": "median store price",
-   "savingPct": 35
+   "savingPct": 37
   },
   {
    "kind": "deal",
@@ -534,20 +534,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "SG",
-   "title": "First Partner Illustration Collection (Series 2)",
-   "url": "https://dexcompare.io/sg/p/first-partner-illustration-collection-series-2-2",
-   "cents": 3100,
-   "currency": "SGD",
-   "store": "TEFUDA",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/688712_in_1000x1000.jpg",
-   "refCents": 6145,
-   "refLabel": "median store price",
-   "savingPct": 50
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "SG",
    "title": "30th Celebration - Tech Sticker Collection - Alolan Exeggutor",
    "url": "https://dexcompare.io/sg/p/30th-celebration-tech-sticker-collection-alolan-exeggutor",
    "cents": 3290,
@@ -611,6 +597,20 @@
    "store": "Daimonji TCG",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/283397_in_1000x1000.jpg",
    "refCents": 2500,
+   "refLabel": "median store price",
+   "savingPct": 28
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "SG",
+   "title": "Ninja Spinner Japanese Booster Box (M4)",
+   "url": "https://dexcompare.io/sg/p/ninja-spinner-m4-japanese-booster-box",
+   "cents": 7900,
+   "currency": "SGD",
+   "store": "Jiggle TCG",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/683774_in_1000x1000.jpg",
+   "refCents": 10900,
    "refLabel": "median store price",
    "savingPct": 28
   }
