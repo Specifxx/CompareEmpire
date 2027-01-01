@@ -15,8 +15,8 @@ export const dynamic = "force-dynamic";
 export function generateMetadata({ params }: { params: { region: string } }): Metadata {
   const r = regionOrNotFound(params.region);
   return pageMeta({
-    title: titleIn("Pokémon TCG tools: value, trades, fees, grading, decks", r),
-    description: `Free Pokémon TCG tools for ${r.inName}: a sealed value checker, trade calculator, selling-fee calculator, grading calculator and deck builder.`,
+    title: titleIn("Pokémon TCG tools: card value, set checklists, trades", r),
+    description: `Free Pokémon TCG tools for ${r.inName}: card value by number, set checklists with the cost to complete, and trade, fee, grading and deck tools.`,
     path: `/${r.region}/tools`,
     // Indexed where at least one tool is (US, AU; 2026-11-24): elsewhere noindex, its own canonical and no hreflang.
     alternates: toolsIndexIndexed(r.region) ? regionAlternates(r.region, "/tools", REGION_LIST.filter((x) => toolsIndexIndexed(x.region))) : undefined,
@@ -39,8 +39,8 @@ export default function ToolsIndex({ params }: { params: { region: string } }) {
         <div className="eyebrow">Tools</div>
         <h1 className="mt-2 ph-h1">Pokémon TCG tools</h1>
         <p className="ph-lede">
-          Free calculators for buying, selling and trading Pokémon cards in {r.inName}. The value checker reads today’s prices at the stores we compare; the others work
-          from the numbers you enter, in {r.currency}, and keep them in your own browser.
+          Free calculators for buying, selling and trading Pokémon cards in {r.inName}. The card lookup and set checklists use today’s market prices, the
+          value checker reads the stores we compare, and the calculators work from the numbers you enter. Your lists stay in your own browser.
         </p>
         <TitleAds />
       </header>

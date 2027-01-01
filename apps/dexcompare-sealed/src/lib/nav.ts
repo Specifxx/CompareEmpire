@@ -38,6 +38,8 @@ export function navGroups(region: Region, today: string = new Date().toISOString
         // Single cards (owner, 2026-12-19: singles back): the newest sets' chase cards, on paid links; every card's reference price (2026-12-25).
         { href: "/card-prices", label: "Card prices (every set)" },
         { href: "/card-prices/movers", label: "Rising and falling cards" },
+        { href: `/${region}/tools/card-value`, label: "What is my card worth?" },
+        { href: `/${region}/tools/set-checklist`, label: "Set checklists and costs" },
         { href: `/${region}/chase-cards`, label: "Chase cards (singles)" },
         s("sealed", "All sealed"),
         s("merch", "Merch, games & LEGO"),
