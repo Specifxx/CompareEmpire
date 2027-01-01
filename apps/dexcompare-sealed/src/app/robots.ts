@@ -13,6 +13,13 @@ const BLOCKED_BOTS = [
   "MJ12bot", "DotBot", "PetalBot", "DataForSeoBot", "BLEXBot", "Barkrowler", "serpstatbot", "SeekportBot", "ImagesiftBot", "Timpibot",
 ];
 
+// THE HEAVY CRAWLERS STAY OFF THE SINGLE CARDS (2027-01-01, with the card pages' opening to ChatGPT and Bing): on TCG Prices these made most
+// of the billed card renders (ExaSearchBot 75k requests in a day, meta-webindexer 18k in 12 hours, 21 Dec 2026). The same rule as there:
+// they read everything else, the hub and each set's card list included. A crawler that matches its own group ignores "*", so the group
+// repeats the "*" rules.
+export const LONG_TAIL_BOTS = ["meta-externalagent", "Meta-ExternalAgent", "meta-webindexer", "ExaSearchBot"];
+export const CARD_PAGES = "/card-prices/*/*";
+
 // QUERY-STRING URLS ARE NOT CRAWLED (2026-10-16). No page reads a query string
 // and no sitemap URL carries one, so a ?utm_ / ?ref= variant is the same page
 // fetched again. The Allows keep what a crawler needs that does carry a query:
@@ -28,6 +35,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       // /go is the first-party click redirect (src/app/go/route.ts): never a page to crawl.
       { userAgent: "*", allow: ["/", ...QUERY_ALLOWS], disallow: ["/api/", "/go", "/*?"] },
+      { userAgent: LONG_TAIL_BOTS, allow: ["/", ...QUERY_ALLOWS], disallow: ["/api/", "/go", "/*?", CARD_PAGES] },
       { userAgent: BLOCKED_BOTS, disallow: "/" },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

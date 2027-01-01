@@ -8,10 +8,13 @@ import { OutboundLink } from "@/components/OutboundLink";
 import { Section } from "@/components/Section";
 import { TcgDirectRow } from "@/components/TcgDirectRow";
 import { AFFILIATE_NOTE_SHORT, REL_SPONSORED, TCGPLAYER_RETAILER, ebayCardSearchUrl, ebayGradedCardUrl, ebayRetailer, tcgplayerAffiliateUrl } from "@/lib/affiliate";
-import { CARDS_HUB, CARD_PAGES_IN_GOOGLE, cardImage, cardPath, cardValue, cmFresh, headline, money, tcgplayerCardUrl } from "@/lib/card-prices";
+import { AnswerLead } from "@/components/AnswerLine";
+import { cardAnswer } from "@/lib/answer-lines";
+import { CARDS_HUB, cardHidden, cardImage, cardLinkRel, cardPath, cardValue, cmFresh, headline, money, tcgplayerCardUrl } from "@/lib/card-prices";
+import { plainSetName } from "@/lib/set-cost";
 import { readSet, readSets, setBySlug } from "@/lib/card-prices-data";
 import { groupTitle } from "@/lib/chase-cards";
-import { shortDate } from "@/lib/hub-copy";
+import { fitTitle60, titleText } from "@/lib/hub-copy";
 import { pageMeta } from "@/lib/seo";
 import { SETS } from "@/lib/sets";
 import { SITE_NAME } from "@/lib/site";
@@ -26,13 +29,18 @@ export function generateMetadata({ params }: Props): Metadata {
   const c = set && readSet(set.slug).find((x) => x.s === params.card);
   if (!set || !c) return {};
   const h = headline(c.p);
-  return pageMeta({
-    title: `${c.n}${c.no ? ` ${c.no}` : ""} price`,
-    description: `${c.n} from ${set.name}${h ? `: ${money(h[1], "USD")} at TCGplayer's market price` : ""}. Compare TCGplayer and Cardmarket, updated daily.`,
+  const name = plainSetName(set.name);
+  const id = [c.n, c.no].filter(Boolean).join(" ");
+  // The set is in the title: an assistant's index keeps the title whole, and a card's name alone is a dozen cards.
+  const title = fitTitle60([`${id} ${name} card price`, `${id} ${name} price`, `${id} price`, `${c.n} price`]);
+  const meta = pageMeta({
+    title: titleText(title),
+    description: `${c.n} from ${name}${h ? `: ${money(h[1], "USD")} at TCGplayer's market price` : ""}. Compare TCGplayer and Cardmarket, updated daily.`,
     path: cardPath(set.slug, c.s),
     image: cardImage(c.id, 400),
-    noindex: !CARD_PAGES_IN_GOOGLE,
+    noindex: cardHidden(c.p),
   });
+  return { ...meta, title };
 }
 
 export default function CardPricePage({ params }: Props) {
@@ -64,10 +72,12 @@ export default function CardPricePage({ params }: Props) {
           <div className="eyebrow">{[set.name, c.no && `#${c.no}`, c.r].filter(Boolean).join(" · ")}</div>
           <h1 className="ph-h1 mt-1">{c.n} price</h1>
           {h ? (
-            <p className="mt-3">
-              <span className="tabular text-3xl font-extrabold">{money(h[1], "USD")}</span>{" "}
-              <span className="text-sm text-muted">TCGplayer market price{h[0] !== "Normal" ? ` (${h[0].toLowerCase()})` : ""}, {shortDate(generatedAt.slice(0, 10))}</span>
-            </p>
+            <>
+              <p className="mt-2 max-w-xl text-muted" data-answer="">
+                <AnswerLead parts={cardAnswer({ name: c.n, no: c.no, set: plainSetName(set.name), finish: h[0], price: money(h[1], "USD") }, generatedAt.slice(0, 10))} />
+              </p>
+              <p className="tabular mt-3 text-3xl font-extrabold">{money(h[1], "USD")}</p>
+            </>
           ) : (
             <p className="mt-3 text-muted">No recent TCGplayer sales of this card. Check the listings below.</p>
           )}
@@ -93,7 +103,7 @@ export default function CardPricePage({ params }: Props) {
           <nav aria-label="Next and previous card" className="mt-6 flex flex-wrap gap-2 text-sm">
             {[cards[i - 1], cards[i + 1]].map((o, k) =>
               o ? (
-                <Link key={o.id} href={cardPath(set.slug, o.s)} prefetch={false} rel="nofollow" className="btn-ghost min-h-10">
+                <Link key={o.id} href={cardPath(set.slug, o.s)} prefetch={false} rel={cardLinkRel(cardValue(o.p))} className="btn-ghost min-h-10">
                   {k === 0 ? `← ${o.n}` : `${o.n} →`}
                 </Link>
               ) : null,
@@ -102,7 +112,7 @@ export default function CardPricePage({ params }: Props) {
         </div>
       </div>
       {others.length > 0 && (
-        <Section id="more" title={`Most valuable ${set.name} cards`} href={`${CARDS_HUB}/${set.slug}`} linkLabel="Every card">
+        <Section id="more" title={`Most valuable ${plainSetName(set.name)} cards`} href={`${CARDS_HUB}/${set.slug}`} linkLabel="Every card">
           <CardTiles cards={others.map((o) => ({ set: set.slug, s: o.s, n: o.n, no: o.no, id: o.id, v: cardValue(o.p) ?? 0 }))} />
         </Section>
       )}

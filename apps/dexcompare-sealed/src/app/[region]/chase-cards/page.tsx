@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { AnswerLead } from "@/components/AnswerLine";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ChaseCards } from "@/components/ChaseCards";
+import { cardListHref } from "@/lib/card-prices-data";
 import { chaseAnswer } from "@/lib/answer-lines";
 import { chaseUsd, hotCardSets } from "@/lib/chase-cards";
 import { hubTitle, titleText } from "@/lib/hub-copy";
@@ -66,6 +67,7 @@ export default function HotCards({ params }: { params: { region: string } }) {
           region={r.region}
           cards={cards}
           on="hot"
+          setHref={cardListHref(set.name)}
         />
       ))}
       {sets.length === 0 && <p className="mt-8 text-muted">Card prices are being refreshed. Check back in a few hours.</p>}

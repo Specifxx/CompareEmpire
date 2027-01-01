@@ -5,7 +5,10 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CardTiles } from "@/components/CardPriceParts";
 import { Section } from "@/components/Section";
-import { CARDS_HUB, CARD_PAGES_IN_GOOGLE, cardPath, cardValue, cmFresh, headline, money } from "@/lib/card-prices";
+import { AnswerLead } from "@/components/AnswerLine";
+import { chaseAnswer } from "@/lib/answer-lines";
+import { CARDS_HUB, CARD_PAGES_IN_GOOGLE, cardLinkRel, cardPath, cardValue, cmFresh, headline, money } from "@/lib/card-prices";
+import { plainSetName } from "@/lib/set-cost";
 import { readSet, readSets, setBySlug } from "@/lib/card-prices-data";
 import { groupTitle } from "@/lib/chase-cards";
 import { shortDate } from "@/lib/hub-copy";
@@ -20,10 +23,10 @@ export function generateMetadata({ params }: { params: { set: string } }): Metad
   const set = setBySlug(params.set);
   if (!set) return {};
   return pageMeta({
-    title: `${withPokemon(set.name)} card prices`,
-    description: `${withPokemon(set.name)} price list: all ${set.cards} cards at TCGplayer in US dollars and Cardmarket in euros, updated daily.`,
+    title: `${withPokemon(plainSetName(set.name))} card prices`,
+    description: `${withPokemon(plainSetName(set.name))} price list: all ${set.cards} cards at TCGplayer in US dollars and Cardmarket in euros, updated daily.`,
     path: `${CARDS_HUB}/${set.slug}`,
-    noindex: !CARD_PAGES_IN_GOOGLE,
+    noindex: CARD_PAGES_IN_GOOGLE ? false : "google",
   });
 }
 
@@ -31,6 +34,7 @@ export default function SetCardPrices({ params }: { params: { set: string } }) {
   const set = setBySlug(params.set);
   const cards = set ? readSet(set.slug) : [];
   if (!set || !cards.length) notFound();
+  const name = plainSetName(set.name);
   const { generatedAt, cardmarketAt } = readSets();
   const euros = cmFresh(cardmarketAt);
   const sealed = SETS.find((s) => groupTitle(s.name) === groupTitle(set.name));
@@ -38,8 +42,9 @@ export default function SetCardPrices({ params }: { params: { set: string } }) {
   return (
     <div className="page py-8">
       <Breadcrumbs items={[{ href: "/", label: SITE_NAME }, { href: CARDS_HUB, label: "Card prices" }, { label: set.name }]} />
-      <h1 className="ph-h1">{withPokemon(set.name)} card prices</h1>
-      <p className="mt-3 max-w-3xl text-muted">
+      <h1 className="ph-h1">{withPokemon(name)} card prices</h1>
+      <p className="mt-3 max-w-3xl text-muted" data-answer="">
+        <AnswerLead parts={chaseAnswer(name, top.map((c) => ({ name: [c.n, c.no.split("/")[0]].filter(Boolean).join(" "), price: money(cardValue(c.p)!, "USD") })), generatedAt.slice(0, 10))} />
         All {cards.length} cards.{set.released ? ` Released ${shortDate(set.released)}.` : ""} Prices updated {shortDate(generatedAt.slice(0, 10))}.
         {sealed && (
           <>
@@ -55,7 +60,7 @@ export default function SetCardPrices({ params }: { params: { set: string } }) {
       </p>
       <TitleAds />
       {top.length > 0 && (
-        <Section id="top" title={`Most valuable ${set.name} cards`} className="mt-8">
+        <Section id="top" title={`Most valuable ${name} cards`} className="mt-8">
           <CardTiles cards={top.map((c) => ({ set: set.slug, s: c.s, n: c.n, no: c.no, id: c.id, v: cardValue(c.p) ?? 0 }))} eager={5} />
         </Section>
       )}
@@ -79,7 +84,7 @@ export default function SetCardPrices({ params }: { params: { set: string } }) {
                 <tr key={c.id} className="border-b border-line">
                   <td className="tabular py-1.5 pr-3 text-muted">{c.no.split("/")[0]}</td>
                   <td className="py-1.5 pr-3">
-                    <Link href={cardPath(set.slug, c.s)} prefetch={false} rel="nofollow" className="inline-flex min-h-8 items-center font-medium hover:text-brand hover:underline">
+                    <Link href={cardPath(set.slug, c.s)} prefetch={false} rel={cardLinkRel(cardValue(c.p))} className="inline-flex min-h-8 items-center font-medium hover:text-brand hover:underline">
                       {c.n}
                     </Link>
                   </td>

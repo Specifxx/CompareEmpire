@@ -31,8 +31,8 @@ export function ChaseCards({ setName, region, cards, on = "set", setHref, title,
       id={id}
       title={title ?? (on === "merch" ? `The cards everyone is chasing: ${setName}` : product ? `The cards worth pulling from ${setName}` : `${setName} chase cards`)}
       kicker="TCGplayer market price, US$"
-      href={product && cards.length > rows.length ? setHref : undefined}
-      linkLabel="All chase cards"
+      href={!product || (product && cards.length > rows.length) ? setHref : undefined}
+      linkLabel={!product ? "Every card's price" : "All chase cards"}
     >
       <div className="card overflow-x-auto">
         <table className="w-full min-w-[26rem] text-sm">

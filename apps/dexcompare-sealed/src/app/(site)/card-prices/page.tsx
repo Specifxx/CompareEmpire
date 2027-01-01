@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CardSearchForm, CardTiles } from "@/components/CardPriceParts";
 import { Section } from "@/components/Section";
-import { CARDS_HUB, CARD_PAGES_IN_GOOGLE } from "@/lib/card-prices";
+import { AnswerLead } from "@/components/AnswerLine";
+import { chaseAnswer } from "@/lib/answer-lines";
+import { CARDS_HUB, CARD_PAGES_IN_GOOGLE, money } from "@/lib/card-prices";
 import { readMovers, readSets } from "@/lib/card-prices-data";
 import { shortDate } from "@/lib/hub-copy";
 import { pageMeta } from "@/lib/seo";
@@ -20,7 +22,7 @@ export function generateMetadata(): Metadata {
     title: "Pokémon Card Prices: Every Card by Set",
     description: "Pokémon card prices for every set: TCGplayer's market price in US dollars and Cardmarket's trend price in euros, updated daily.",
     path: CARDS_HUB,
-    noindex: !CARD_PAGES_IN_GOOGLE,
+    noindex: CARD_PAGES_IN_GOOGLE ? false : "google",
   });
 }
 
@@ -38,7 +40,8 @@ export default function CardPricesHub() {
     <div className="page py-8">
       <Breadcrumbs items={[{ href: "/", label: SITE_NAME }, { label: "Card prices" }]} />
       <h1 className="ph-h1">Pokémon card prices</h1>
-      <p className="mt-3 max-w-3xl text-muted">
+      <p className="mt-3 max-w-3xl text-muted" data-answer="">
+        <AnswerLead parts={chaseAnswer("Pokémon", top.map((c) => ({ name: [c.n, c.no].filter(Boolean).join(" "), price: money(c.v, "USD") })), generatedAt.slice(0, 10))} />
         {total.toLocaleString("en-US")} English cards in {sets.length} sets, at TCGplayer in US dollars and Cardmarket in euros. Updated {shortDate(generatedAt.slice(0, 10))}.
       </p>
       <TitleAds />

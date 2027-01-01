@@ -20,6 +20,7 @@ import { EbayStrip } from "@/components/EbayStrip";
 import { ChaseCards } from "@/components/ChaseCards";
 import { BoxValueLink } from "@/components/box-worth/BoxValueLink";
 import { boxValueHref, boxValueKinds } from "@/lib/box-ev/links";
+import { cardListHref } from "@/lib/card-prices-data";
 import { chaseFor } from "@/lib/chase-cards";
 import { Icon } from "@/components/Icon";
 import { OutboundLink } from "@/components/OutboundLink";
@@ -333,7 +334,7 @@ export default async function SetPage({ params }: { params: { region: string; se
         )}
       </Section>
       {/* Chase cards (lib/chase-cards.ts, 2026-11-30): below the sealed products, never above a price; no card pages of our own. */}
-      <ChaseCards setName={s.name} region={r.region} cards={chaseFor(s.slug)} />
+      <ChaseCards setName={s.name} region={r.region} cards={chaseFor(s.slug)} setHref={cardListHref(s.name)} />
       {boxValueKinds(s.code).length > 0 && <BoxValueLink href={boxValueHref(r.region, s.slug)} setName={s.name} kind={boxValueKinds(s.code)[0]} />}
       {perPack.length > 0 && (
         <Section id="per-pack" title={perPackHeading(perPack)} kicker={`Per booster pack, ${pre ? "cheapest pre-order" : "in stock now"}`}>
