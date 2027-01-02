@@ -1,5 +1,6 @@
 import { readGold } from "@/lib/gold-file";
-import { movingBoards, type MovingData } from "@/lib/home-moving";
+import { readMovers, readSetNames } from "@/lib/card-prices-data";
+import { movingBoards, MOVING_ROWS, type MovingData } from "@/lib/home-moving";
 import { REGIONS, type Region } from "@/lib/regions";
 import { MovingBoards } from "./MovingBoards";
 
@@ -9,8 +10,10 @@ import { MovingBoards } from "./MovingBoards";
  * under the ads. Prepared files and what the page already read, no query of its own. The landing page passes every region's data and the
  * browser picks one.
  */
-export function HomeMoving({ data, region, className }: { data: Partial<Record<Region, Omit<MovingData, "gold">>>; region?: Region; className?: string }) {
-  const byRegion = Object.fromEntries((Object.keys(data) as Region[]).map((k) => [k, movingBoards(REGIONS[k], { gold: readGold(REGIONS[k].market), ...data[k]! })]));
+export function HomeMoving({ data, region, className }: { data: Partial<Record<Region, Omit<MovingData, "gold" | "cards">>>; region?: Region; className?: string }) {
+  const names = readSetNames();
+  const cards = (readMovers()?.d7.up ?? []).slice(0, MOVING_ROWS).map((c) => ({ ...c, setName: names.get(c.set) ?? "" }));
+  const byRegion = Object.fromEntries((Object.keys(data) as Region[]).map((k) => [k, movingBoards(REGIONS[k], { gold: readGold(REGIONS[k].market), cards, ...data[k]! })]));
   return (
     <div className={className}>
       <MovingBoards byRegion={byRegion} region={region} />

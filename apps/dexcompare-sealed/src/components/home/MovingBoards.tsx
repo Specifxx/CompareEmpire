@@ -18,7 +18,7 @@ function Row({ row, n, faded, region }: { row: MovingRow; n: number; faded: bool
   const img = row.img ? thumb(row.img, 400) : null;
   return (
     <li style={{ "--i": n } as React.CSSProperties} className={faded ? "mv-item is-faded" : "mv-item"} aria-hidden={faded || undefined}>
-      <Link href={`/${region}/p/${row.slug}`} prefetch={false} tabIndex={faded ? -1 : undefined} data-qv={row.slug} data-qv-region={region} data-qv-name={row.title} data-qv-img={img ?? undefined}>
+      <Link href={row.href ?? `/${region}/p/${row.slug}`} prefetch={false} tabIndex={faded ? -1 : undefined} data-qv={row.href ? undefined : row.slug} data-qv-region={region} data-qv-name={row.title} data-qv-img={img ?? undefined}>
         <span className="mv-pic">
           {img && <img src={img} alt={row.title} width={200} height={200} loading="lazy" decoding="async" />}
           <span className="mv-badge" data-tone={row.tone}>
@@ -65,7 +65,7 @@ export function MovingBoards({ byRegion, region: fixed }: { byRegion: Partial<Re
         <div ref={stage} className="mv-stage">
           <div className="mv-head">
             <h2 id="mv-h">See what&apos;s moving before you buy</h2>
-            <p>From today&apos;s store prices in {place}</p>
+            <p>From today&apos;s prices in {place}</p>
           </div>
           <div ref={tabs} className="mv-tabs" role="tablist" aria-label="What's moving" onKeyDown={onKey}>
             {boards.map((b, i) => (

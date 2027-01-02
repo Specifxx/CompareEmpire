@@ -71,8 +71,8 @@ test("the pages: held from Google alone (cards under US$20 from every engine), o
   assert.equal(CARD_PAGES_IN_GOOGLE, false);
   const dir = "src/app/(site)/card-prices";
   const tag: Record<string, RegExp> = {
-    "page.tsx": /noindex: CARD_PAGES_IN_GOOGLE \? false : "google"/,
-    "[set]/page.tsx": /noindex: CARD_PAGES_IN_GOOGLE \? false : "google"/,
+    "page.tsx": /noindex: CARD_LISTS_IN_GOOGLE \? false : "google"/,
+    "[set]/page.tsx": /noindex: cardSetInGoogle\(set\) \? false : "google"/,
     "[set]/[card]/page.tsx": /noindex: cardHidden\(c\.p\)/,
     "search/page.tsx": /noindex: true/,
   };
@@ -96,7 +96,7 @@ test("a card is open to the other engines from US$20, and only then do crawlers 
   assert.equal(cardLinkRel(null), "nofollow");
 });
 
-test("the card pages are named to the other engines in /all-pages.xml and never in Google's sitemap", () => {
+test("the card pages are named to the other engines in /all-pages.xml and only the short batch of lists is in Google's sitemap (card-pokemon.test.ts)", () => {
   const paths = cardPricePaths();
   assert.equal(paths[0], "/card-prices");
   assert.equal(new Set(paths).size, paths.length);
@@ -105,7 +105,7 @@ test("the card pages are named to the other engines in /all-pages.xml and never 
   // IndexNow sends 1,000 pages a run, new ones first: a few days' worth, not the whole catalogue.
   assert.ok(paths.length < 4000, String(paths.length));
   assert.match(fs.readFileSync("src/app/all-pages.xml/route.ts", "utf8"), /cardPricePaths\(\)/);
-  for (const f of ["src/app/sitemap.xml/route.ts", "src/app/sitemap.ts", "src/lib/sitemap.ts"]) assert.doesNotMatch(fs.readFileSync(f, "utf8"), /cardPricePaths|\/card-prices/, f);
+  for (const f of ["src/app/sitemap.xml/route.ts", "src/app/sitemap.ts", "src/lib/sitemap.ts"]) assert.doesNotMatch(fs.readFileSync(f, "utf8"), /cardPricePaths|"\/card-prices/, f);
 });
 
 test("a sealed set's page finds its own card list by the exact name, or has no link", () => {

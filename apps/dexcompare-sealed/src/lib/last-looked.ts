@@ -69,7 +69,7 @@ export function stillLooked(s: { at: number; now: number; closes: number }): boo
 }
 
 /** Product pages (their own rows do this job) and pages where no ad belongs: paying us, accounts, the cart, writing to us, admin. */
-const PRODUCT = /^\/(?:[a-z]{2}\/p|card|sealed|card-prices\/[^/]+|pokemon\/sealed)\/[^/]+\/?$/;
+const PRODUCT = /^\/(?:[a-z]{2}\/p|card|sealed|card-prices\/(?!pokemon\/)[^/]+|pokemon\/sealed)\/[^/]+\/?$/;
 const NEVER =
   /^\/(?:[a-z]{2}\/)?(?:premium|pricing|account|login|sign-?in|signup|auth|cart|basket|checkout|advertise|list-your-store|contact|feedback|report|watches|watching|collection|portfolio|vault|profile|dashboard|giveaway|admin|embed|go|out|api|alerts?\/action)(?:\/|$)/;
 export function lookedPathAllowed(path: string): boolean {

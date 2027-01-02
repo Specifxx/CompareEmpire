@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { OutboundLink } from "@/components/OutboundLink";
 import { REL_SPONSORED, REL_STORE, TCGPLAYER_RETAILER } from "@/lib/affiliate";
+import { pokemonCardsPath, type PokemonCount } from "@/lib/card-pokemon";
 import { CARDS_HUB, cardImage, cardLinkRel, cardPath, cardmarketUrl, finishesOf, mainFinish, money, type CardLite, type CardRow } from "@/lib/card-prices";
 
 // The pieces of the card price pages (/card-prices, DECISIONS.md 2026-12-25). Server HTML, data only.
@@ -33,6 +34,25 @@ export function CardTiles({ cards, setNames, eager = 0 }: { cards: readonly Card
         </li>
       ))}
     </ol>
+  );
+}
+
+/** A Pokémon as a tile: its dearest card's photo, how many cards it has and the top price. Links to its card list. */
+export function PokemonTiles({ list, eager = 0 }: { list: readonly PokemonCount[]; eager?: number }) {
+  return (
+    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+      {list.map((p, i) => (
+        <li key={p.slug}>
+          <Link href={pokemonCardsPath(p.slug)} prefetch={false} className="card flex h-full flex-col p-3 hover:border-brand">
+            <img src={cardImage(p.top.id)} alt={p.top.n} width={200} height={279} loading={i < eager ? "eager" : "lazy"} decoding="async" className="aspect-[5/7] w-full rounded-lg bg-raised object-contain" />
+            <span className="mt-3 truncate font-semibold leading-snug">{p.name}</span>
+            <span className="tabular mt-0.5 text-xs text-muted">
+              {p.cards} {p.cards === 1 ? "card" : "cards"}, up to {money(p.top.v, "USD")}
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 

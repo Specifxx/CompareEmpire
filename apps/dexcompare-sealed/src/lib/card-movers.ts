@@ -3,7 +3,7 @@
 // bundles it; the last HISTORY_KEEP_DAYS stay, git keeps the rest) and writes data/card-prices/movers.json: the biggest moves over one
 // day and seven, compared PRINTING BY PRINTING (a reverse holo getting its first price is not a rise). TCGplayer's market prices only.
 // Pure: tests/card-movers.test.ts.
-import { type CardLite, type CardRow, type Prices } from "./card-prices";
+import { headline, type CardLite, type CardRow, type Prices } from "./card-prices";
 
 export const HISTORY_KEEP_DAYS = 8;
 /** Kept in a snapshot: a little under the list's own floor, so a card that rose past it still has a before. */
@@ -46,6 +46,30 @@ export interface MoversFile {
   day: string;
   d1: MoverLists;
   d7: MoverLists;
+}
+
+/** An older card worth this much is in the snapshot too, for its own page's week; the movers lists never read it (RECENT_DAYS). */
+export const SNAPSHOT_OLDER_MIN_CENTS = 2000;
+/** data/card-prices/week.json: TCGplayer id → last week's price of the printing the card's page leads with. */
+export interface WeekFile {
+  since: string;
+  day: string;
+  was: Record<string, number>;
+}
+/** Only cards with a price both days, and never a jump a single odd sale makes (MOVER_MAX_RATIO). */
+export function weekFile(cards: readonly CardRow[], day: string, since: string, then: PriceSnapshot | null): WeekFile {
+  const was: Record<string, number> = {};
+  for (const c of then ? cards : []) {
+    const h = headline(c.p);
+    const from = h && then![c.id]?.[h[0]];
+    if (h && from && Math.max(from / h[1], h[1] / from) <= MOVER_MAX_RATIO) was[c.id] = from;
+  }
+  return { since: then ? since : "", day, was };
+}
+/** The week's move as a card's page says it, or null when there is no fair comparison. */
+export function weekMove(w: WeekFile | null, id: number, now: number): { pct: number; from: number; since: string } | null {
+  const from = w?.was[id];
+  return w?.since && from ? { pct: Math.round(((now - from) / from) * 100), from, since: w.since } : null;
 }
 
 export function snapshotOf(cards: readonly CardRow[]): PriceSnapshot {
