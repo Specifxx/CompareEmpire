@@ -165,7 +165,7 @@ export function MarketplacePanel({
               <span className="min-w-0">{tcgText}</span>
               <span className="ml-auto flex shrink-0 items-center gap-3">
                 <span className="font-semibold text-brand-strong">
-                  {tcgplayer ? "View on TCGplayer" : "Search TCGplayer"} <span aria-hidden="true">↗</span>
+                  {tcgplayer ? "View deal" : "Check on TCGplayer"} <span aria-hidden="true">↗</span>
                 </span>
               </span>
             </OutboundLink>
@@ -178,8 +178,8 @@ export function MarketplacePanel({
                 <b>{amazon.label}</b> <span className="text-muted">— {amazon.host.replace(/^www\./, "")}, in {amazon.currency}</span>
               </span>
               <span className="ml-auto flex shrink-0 items-center gap-3">
-                <span className="btn-soft min-h-9 px-3 py-1.5">
-                  Check price on {amazon.label} <span aria-hidden="true">↗</span>
+                <span className="btn-buy min-h-9 px-3 py-1.5">
+                  Check on Amazon <span aria-hidden="true">↗</span>
                 </span>
               </span>
             </AmazonLink>
@@ -236,9 +236,9 @@ export function SoldOutCallout({
   const tcgOpen = !us && tcgplayer && offerStock(tcgplayer) === "open";
   const amazon = amazonFor(region);
   const tcgBtn = (
-    <OutboundLink href={tcg.href} rel={tcg.rel} retailer={TCGPLAYER_RETAILER} placement="product-soldout" className="btn-soft mt-2 min-h-11 w-full px-4 py-2.5 text-center">
+    <OutboundLink href={tcg.href} rel={tcg.rel} retailer={TCGPLAYER_RETAILER} placement="product-soldout" className="btn-buy mt-2 min-h-11 w-full px-4 py-2.5 text-center">
       <span className="tabular">
-        {tcgOpen ? `${usd(tcgplayer!.priceCents)} on TCGplayer (US)` : `${tcgplayer ? "Check" : "Search"} TCGplayer${us ? "" : " (US)"}`} <span aria-hidden="true">↗</span>
+        {tcgOpen ? `View deal · ${usd(tcgplayer!.priceCents)} on TCGplayer` : "Check on TCGplayer"} <span aria-hidden="true">↗</span>
       </span>
     </OutboundLink>
   );
@@ -267,8 +267,8 @@ export function SoldOutCallout({
           <SoldOutEbay region={region} searchHref={ebaySearchUrl(query, region, "soldout-ebay")} pick={pick} />
         </div>
         {amazon && (
-          <AmazonLink region={region} href={amazonHref(region, productSlug ?? "", productName, "amazon-soldout")!} product={productSlug ?? "unknown"} placement="amazon-soldout" className="btn-soft mt-2 min-h-11 w-full px-4 py-2.5 text-center">
-            Check price on {amazon.label} <span aria-hidden="true">↗</span>
+          <AmazonLink region={region} href={amazonHref(region, productSlug ?? "", productName, "amazon-soldout")!} product={productSlug ?? "unknown"} placement="amazon-soldout" className="btn-buy mt-2 min-h-11 w-full px-4 py-2.5 text-center">
+            Check on Amazon <span aria-hidden="true">↗</span>
           </AmazonLink>
         )}
         <p className={`mt-2.5 ${NOTE}`}>
@@ -329,11 +329,8 @@ export function PreorderMarketplaces({ region, productName, productSlug, tcgplay
             )}
             {!us && <span className="text-[11px] text-muted">US marketplace, prices in US$</span>}
           </span>
-          <OutboundLink href={tcg.href} rel={tcg.rel} retailer={TCGPLAYER_RETAILER} placement="preorders-tcgplayer" className="btn-soft min-h-11 shrink-0 whitespace-nowrap px-4 sm:min-h-10">
-            <span>
-              {tcgplayer ? "View" : "Search"}
-              <span className="sr-only sm:not-sr-only"> on TCGplayer</span>
-            </span>{" "}
+          <OutboundLink href={tcg.href} rel={tcg.rel} retailer={TCGPLAYER_RETAILER} placement="preorders-tcgplayer" className="btn-buy min-h-11 shrink-0 whitespace-nowrap px-4 sm:min-h-10">
+            <span>{tcgplayer ? "View deal" : "Check on TCGplayer"}</span>{" "}
             <span aria-hidden="true">↗</span>
           </OutboundLink>
         </li>
@@ -350,9 +347,9 @@ export function PreorderMarketplaces({ region, productName, productSlug, tcgplay
             rel={REL_SPONSORED}
             retailer={ebayRetailer(region)}
             placement="preorders-ebay"
-            className="btn-soft min-h-11 shrink-0 whitespace-nowrap px-4 sm:min-h-10"
+            className="btn-buy min-h-11 shrink-0 whitespace-nowrap px-4 sm:min-h-10"
           >
-            Search eBay <span aria-hidden="true">↗</span>
+            Check on eBay <span aria-hidden="true">↗</span>
           </OutboundLink>
         </li>
         {amazon && (
@@ -363,9 +360,9 @@ export function PreorderMarketplaces({ region, productName, productSlug, tcgplay
                 <span className="hidden sm:inline">{preorder ? "pre-order availability varies" : "stock varies"}, </span>not a price we checked
               </span>
             </span>
-            <AmazonLink region={region} href={amazonHref(region, productSlug ?? "", productName, "amazon-preorder")!} product={productSlug ?? "unknown"} placement="amazon-preorder" className="btn-soft min-h-11 shrink-0 whitespace-nowrap px-4 sm:min-h-10">
+            <AmazonLink region={region} href={amazonHref(region, productSlug ?? "", productName, "amazon-preorder")!} product={productSlug ?? "unknown"} placement="amazon-preorder" className="btn-buy min-h-11 shrink-0 whitespace-nowrap px-4 sm:min-h-10">
               <span>
-                Check price<span className="sr-only sm:not-sr-only"> on {amazon.label}</span>
+                Check on Amazon
               </span>{" "}
               <span aria-hidden="true">↗</span>
             </AmazonLink>
@@ -395,11 +392,11 @@ export function MarketplaceSearch({ region, query, placement }: { region: Region
       </div>
       <p className="mt-2 font-display text-lg font-bold leading-snug text-ink">No store we track matches. Search for it on TCGplayer or eBay?</p>
       <div className="mt-4 flex flex-wrap justify-center gap-2">
-        <OutboundLink href={tcgplayerSearchUrl(query, region, placement)} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={placement} className="btn-soft px-5 py-3 text-base">
-          Search TCGplayer{us ? "" : " (US)"} <span aria-hidden="true">↗</span>
+        <OutboundLink href={tcgplayerSearchUrl(query, region, placement)} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={placement} className="btn-buy px-5 py-3 text-base">
+          Check on TCGplayer <span aria-hidden="true">↗</span>
         </OutboundLink>
-        <OutboundLink href={ebaySearchUrl(query, region, placement)} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={placement} className="btn-soft max-w-full px-6 py-3 text-base">
-          <span className="truncate">Search eBay for &ldquo;{query}&rdquo;</span> <span aria-hidden="true">↗</span>
+        <OutboundLink href={ebaySearchUrl(query, region, placement)} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={placement} className="btn-buy max-w-full px-6 py-3 text-base">
+          <span className="truncate">Check on eBay</span> <span aria-hidden="true">↗</span>
         </OutboundLink>
       </div>
       <p className={`mt-3 ${NOTE}`}>{AFFILIATE_NOTE}</p>

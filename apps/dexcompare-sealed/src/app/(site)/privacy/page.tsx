@@ -85,7 +85,7 @@ export default function Privacy() {
         <p>
           When you follow a link to a store, eBay or TCGplayer, that site&rsquo;s own privacy policy applies. eBay links carry an eBay Partner
           Network tag, and TCGplayer links pass through TCGplayer&rsquo;s affiliate network (Impact), so they can credit us for the referral.
-          Store links are plain links. In Australia and New Zealand, &ldquo;Check price on Amazon AU&rdquo; links go straight to amazon.com.au with our Amazon
+          Store links are plain links. In Australia and New Zealand, &ldquo;Check on Amazon&rdquo; links go straight to amazon.com.au with our Amazon
           Associates tag, so Amazon can credit us; Amazon may set its own cookies once you are on its site. We load nothing from Amazon on our pages.{" "}
           <Link href="/affiliate-disclosure">Our affiliate disclosure</Link>. The eBay units on the site are advertisements, marked &ldquo;Ad&rdquo;; they load no ad script,
           tracking pixel or cookie from eBay.

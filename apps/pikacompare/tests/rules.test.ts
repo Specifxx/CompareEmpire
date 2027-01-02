@@ -68,7 +68,7 @@ test("TCGplayer through Impact, Amazon tagged and price-free", () => {
   assert.equal(a.pathname, "/dp/B0ABCDEFGH");
   assert.equal(a.searchParams.get("tag"), "dexcompare-22");
   assert.equal(a.searchParams.get("ascsubtag"), "pika-au-product-table");
-  assert.match(src("src/components/PriceTable.tsx"), /price="Check price"/, "the Amazon row never shows a number");
+  assert.match(src("src/components/PriceTable.tsx"), /price="" check="Amazon"/, "the Amazon row never shows a number");
 });
 
 test("one link to another Compare Empire site, in the footer", () => {

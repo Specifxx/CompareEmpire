@@ -6,6 +6,8 @@ import { CardTiles, MarketPrices } from "@/components/CardPriceParts";
 import { CHASE_GRADED_MIN_CENTS } from "@/components/ChaseCards";
 import { CardOwnButton } from "@/components/vault/CardOwnButton";
 import { OutboundLink } from "@/components/OutboundLink";
+import { AmazonLink } from "@/components/AmazonLink";
+import { amazonUrl } from "@/lib/amazon";
 import { Section } from "@/components/Section";
 import { TcgDirectRow } from "@/components/TcgDirectRow";
 import { AFFILIATE_NOTE_SHORT, REL_SPONSORED, TCGPLAYER_RETAILER, ebayCardSearchUrl, ebayGradedCardUrl, ebayRetailer, tcgplayerAffiliateUrl } from "@/lib/affiliate";
@@ -67,6 +69,7 @@ export default function CardPricePage({ params }: Props) {
   const buy = [
     { name: "TCGplayer", what: h ? `${h[0]} market price ${money(h[1], "USD")}` : "See listings", href: tcgplayerAffiliateUrl(tcg, "us", "card-tcgplayer"), retailer: TCGPLAYER_RETAILER, placement: "card-tcgplayer" as const },
     { name: "eBay", what: "Listings for this card", href: ebayCardSearchUrl(query, "us", "card-ebay"), retailer: ebayRetailer("us"), placement: "card-ebay" as const },
+    { name: "Amazon", what: "Search for this card", href: amazonUrl("us", { name: `${c.n} ${set.name}` }, "amazon-table")!, retailer: "Amazon", placement: "amazon-table" as const },
     ...(h && h[1] >= CHASE_GRADED_MIN_CENTS ? [{ name: "PSA 10 copies", what: "Graded listings on eBay", href: ebayGradedCardUrl(query, "us", "card-ebay-graded"), retailer: ebayRetailer("us"), placement: "card-ebay-graded" as const }] : []),
   ];
   return (
@@ -107,7 +110,19 @@ export default function CardPricePage({ params }: Props) {
           <MarketPrices card={c} tcgHref={tcgplayerAffiliateUrl(tcg, "us", "card-ref")} cm={cmFresh(cardmarketAt) ? c.cm : undefined} />
 
           <ul className="mt-6 grid max-w-xl gap-2" aria-label="Where to buy">
-            {buy.map((b) => b.placement === "card-tcgplayer" ? <TcgDirectRow key={b.name} href={b.href} what={b.what} card={c.n} /> : (
+            {buy.map((b) => b.placement === "amazon-table" ? (
+              <li key={b.name} className="card flex items-center justify-between gap-3 px-4 py-3">
+                <span className="min-w-0">
+                  <span className="block font-semibold">
+                    Amazon <span className="text-xs font-normal text-muted">Ad</span>
+                  </span>
+                  <span className="block truncate text-xs text-muted">{b.what}</span>
+                </span>
+                <AmazonLink region="us" href={b.href} product={`card:${c.s}`} placement="amazon-table" className="btn-buy min-h-11 shrink-0">
+                  Check on Amazon
+                </AmazonLink>
+              </li>
+            ) : b.placement === "card-tcgplayer" ? <TcgDirectRow key={b.name} href={b.href} what={b.what} card={c.n} /> : (
               <li key={b.name} className="card flex items-center justify-between gap-3 px-4 py-3">
                 <span className="min-w-0">
                   <span className="block font-semibold">
@@ -115,8 +130,8 @@ export default function CardPricePage({ params }: Props) {
                   </span>
                   <span className="block truncate text-xs text-muted">{b.what}</span>
                 </span>
-                <OutboundLink href={b.href} rel={REL_SPONSORED} retailer={b.retailer} placement={b.placement} className="btn-primary min-h-11 shrink-0" aria-label={`${c.n}: ${b.name}`}>
-                  Check price
+                <OutboundLink href={b.href} rel={REL_SPONSORED} retailer={b.retailer} placement={b.placement} className="btn-buy min-h-11 shrink-0" aria-label={`${c.n}: ${b.name}`}>
+                  Check on eBay
                 </OutboundLink>
               </li>
             ))}

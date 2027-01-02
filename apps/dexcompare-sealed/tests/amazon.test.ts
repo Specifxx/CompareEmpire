@@ -92,7 +92,7 @@ test("a region's link: its own Amazon host and tag, ascsubtag dex-<region>-<plac
   assert.equal(amazonUrl("us", { name: "x", asin: "B0ABCDEF12" }, undefined), "https://www.amazon.com/dp/B0ABCDEF12?tag=riftcompare-20");
 });
 
-test("the product page panels: Amazon in every region but Singapore (sponsored nofollow noopener, new tab, 'Check price', no price, the statement), none elsewhere", () => {
+test("the product page panels: Amazon in every region but Singapore (sponsored nofollow noopener, new tab, 'Check on Amazon', no price, the statement), none elsewhere", () => {
   for (const r of REGION_LIST) {
     const panel = render(React.createElement(MarketplacePanel, { region: r.region, productName: "Phantasmal Flames Elite Trainer Box", productSlug: "phantasmal-flames-elite-trainer-box", preorder: false, tcgplayer: null }));
     const sold = render(
@@ -116,7 +116,7 @@ test("the product page panels: Amazon in every region but Singapore (sponsored n
       assert.equal(AMAZON_REL, "sponsored nofollow noopener");
       assert.equal(a.target, "_blank");
       const store = amazonFor(r.region)!;
-      assert.match(a.text, new RegExp(`Check price on ${store.label}`));
+      assert.match(a.text, new RegExp("Check on Amazon"));
       assert.equal(new URL(a.href).searchParams.get("tag"), store.tag);
       assert.equal(new URL(a.href).hostname, store.host);
       assert.match(new URL(a.href).searchParams.get("ascsubtag") ?? "", new RegExp(`^dex-${r.region}-amazon-`));
@@ -169,7 +169,7 @@ test("GA4: off unless a measurement ID is set; consent defaults to denied in the
 
 test("in stock, Amazon is a search row pinned in the price table right under eBay (owner, 2026-11-06): no price, never the best price", () => {
   const table = src("components/OfferTable.tsx");
-  assert.match(table, /const amazon = pin && !pin\.noAmazon \? amazonRow\(/);
+  assert.match(table, /const amazon = pin \? amazonRow\(/);
   assert.match(table, /amazonHref\(region, product \?\? "", productName, "amazon-table"\)/);
   assert.match(table, /search: true,/);
   const strip = src("components/EbayStrip.tsx");
