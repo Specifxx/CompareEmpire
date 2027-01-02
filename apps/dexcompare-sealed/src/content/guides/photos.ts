@@ -86,6 +86,11 @@ export const GUIDE_PHOTOS: Record<string, readonly number[]> = {
   "mega-evolution-chase-cards": [644298, 644279, 644362],
   "pokemon-legendary-stadium-cards": [712094, 712102, 712097],
   "every-mega-evolution-pokemon-ex": [644298, 644279, 644362],
+  // Three guides about single cards: real cards, by the TCGplayer id in data/card-prices.
+  "pokemon-card-rarity-symbols": [662184, 662185, 517045],
+  "how-to-spot-fake-pokemon-cards": [662184, 590027, 517045],
+  "pokemon-card-condition-guide": [517045, 662183, 590027],
+  "pokemon-sealed-prices-december-2026": [647501, 709110, 718620],
   "jensen-huang-nvidia-pokemon-card-prices": [712094, 712102, 712099],
   "pokemon-booster-box-prices-by-country": [712094],
 };

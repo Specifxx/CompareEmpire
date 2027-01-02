@@ -11,7 +11,7 @@ import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { ProductCardData } from "../src/lib/data";
 import { partsText } from "../src/lib/answer-lines";
-import { setBySlug } from "../src/lib/card-prices-data";
+import { readSet, setBySlug } from "../src/lib/card-prices-data";
 import { findBannedCopy } from "../src/lib/copy-rules";
 import { money } from "../src/lib/format";
 import { packsFor, perPackCents } from "../src/lib/packs";
@@ -193,6 +193,10 @@ function fixture(slug: GuideSlug): GuideData {
       };
     }
     case "jensen-huang-nvidia-pokemon-card-prices":
+    case "pokemon-card-rarity-symbols":
+    case "how-to-spot-fake-pokemon-cards":
+    case "pokemon-card-condition-guide":
+    case "pokemon-sealed-prices-december-2026":
     case "is-pokemon-card-grading-worth-it":
       return { ...fixture("cheapest-way-to-buy-pokemon-packs") };
     case "how-to-check-pokemon-card-value":
@@ -532,6 +536,10 @@ const SEO_GUIDES: GuideSlug[] = [
   "30th-celebration-price-per-pack",
   "will-30th-celebration-etb-triple",
   "best-pokemon-booster-boxes-to-buy",
+  "pokemon-card-rarity-symbols",
+  "how-to-spot-fake-pokemon-cards",
+  "pokemon-card-condition-guide",
+  "pokemon-sealed-prices-december-2026",
   "best-pokemon-elite-trainer-boxes-to-buy",
 ];
 
@@ -563,7 +571,7 @@ const PAIRS = GUIDES.filter((g) => !ONLY || ONLY.has(g.slug)).flatMap((g) => gui
 
 test("registry: unique slugs, ISO editorial dates (updated ≥ published), descriptions ≤ 160, titles that fit a <title>", () => {
   assert.equal(new Set(GUIDES.map((g) => g.slug)).size, GUIDES.length);
-  assert.equal(GUIDES.length, 83);
+  assert.equal(GUIDES.length, 87);
   for (const g of GUIDES) {
     assert.match(g.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     for (const d of [g.published, g.updated]) {
@@ -606,9 +614,9 @@ test("the MSRP guide is US-only, the five Australian guides AU-only, a retailer 
   for (const r of REGION_LIST.filter((x) => x.region !== "us")) {
     assert.equal(guideFor("pokemon-tcg-msrp", r.region), null, r.region);
     assert.ok(!guidesFor(r.region).some((g) => g.slug === "pokemon-tcg-msrp"), r.region);
-    assert.equal(guidesFor(r.region).length, { au: 68, uk: 70, ca: 67, eu: 63, nz: 63, sg: 62, ae: 61 }[r.region as string], r.region);
+    assert.equal(guidesFor(r.region).length, { au: 72, uk: 74, ca: 71, eu: 67, nz: 67, sg: 66, ae: 65 }[r.region as string], r.region);
   }
-  assert.equal(guidesFor("us").length, 74);
+  assert.equal(guidesFor("us").length, 78);
   // Boxing Day where people shop it; the US reads "after-Christmas" (boxing-day-sales.tsx).
   const BOXING = ["pokemon-boxing-day-sales-2026", "pokemon-after-christmas-sales-2026"];
   assert.deepEqual(BOXING.map((s) => [...guideRegions(GUIDE_BY_SLUG.get(s)!)].sort().join()), ["au,ca,nz,uk", "us"]);
@@ -651,9 +659,9 @@ test("no guide draws an eBay strip (off since 22 Dec 2026, EBAY_STRIPS_ON) and, 
       assert.doesNotMatch(html, /tcgplayer\.com/i);
     }
     // every outbound paid link is sponsored
-    // (eBay's own fee pages, lib/fees.ts sources, are references, not affiliate links.)
+    // (eBay's own fee pages, lib/fees.ts sources, and both sites' card condition pages are references, not affiliate links.)
     for (const m of html.matchAll(/<a [^>]*href="https:\/\/[^"]*(?:ebay|tcgplayer)\.[^"]*"[^>]*>/g))
-      if (!/href="https:\/\/www\.ebay\.com(?:\.au)?\/(?:help|sellercenter)\//.test(m[0])) assert.match(m[0], /rel="sponsored/, `${g.slug}/${region}`);
+      if (!/href="https:\/\/(?:www\.ebay\.com(?:\.au)?\/(?:help|sellercenter)|pages\.ebay\.com\/cardconditions|help\.tcgplayer\.com)\//.test(m[0])) assert.match(m[0], /rel="sponsored/, `${g.slug}/${region}`);
   }
 });
 
@@ -705,6 +713,7 @@ test("every guide links at least three product, set or type pages, and every typ
       if ((m = /^\/([a-z]{2})\/guides\/([^/#?]+)/.exec(h))) assert.ok(guideFor(m[2], m[1] as Region), `${g.slug}/${region}: links guide ${m[2]}, which ${m[1]} doesn't offer`);
       // The card price pages have one address for every country (/card-prices).
       if ((m = /^\/card-prices(?:\/([^/#?]+))?$/.exec(h))) assert.ok(!m[1] || setBySlug(m[1]), `${g.slug}: card list ${m[1]}`);
+      else if ((m = /^\/card-prices\/([^/#?]+)\/([^/#?]+)$/.exec(h))) assert.ok(readSet(m[1]).some((c) => c.s === m![2]), `${g.slug}: card ${h}`);
       else if (h.startsWith("/")) assert.ok(h.startsWith(`/${region}/`) || h === `/${region}`, `${g.slug}/${region}: an internal link leaves the region: ${h}`);
     }
   }
@@ -747,6 +756,10 @@ const ANSWER_IN_WORDS: ReadonlySet<GuideSlug> = new Set<GuideSlug>([
   "how-to-avoid-resealed-pokemon-products",
   "how-to-check-pokemon-card-value",
   "is-pokemon-card-grading-worth-it",
+  "pokemon-card-rarity-symbols",
+  "how-to-spot-fake-pokemon-cards",
+  "pokemon-card-condition-guide",
+  "pokemon-sealed-prices-december-2026",
   "jensen-huang-nvidia-pokemon-card-prices",
   "pokemon-legendary-stadium-cards",
   "where-to-buy-pokemon-cards-australia",

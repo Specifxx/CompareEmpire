@@ -325,6 +325,9 @@ export function outline(r: RegionInfo, data: GuideData): GuideOutline {
                 { href: tool(r, "value-checker"), label: "Value checker", icon: "search" },
                 { href: tool(r, "trade-calculator"), label: "Trade calculator", icon: "arrow-right" },
                 { href: tool(r, "grading-value-calculator"), label: "Grading value calculator", icon: "arrow-right" },
+                { href: `/${r.region}/guides/pokemon-card-rarity-symbols`, label: "What the rarity symbol means", icon: "arrow-right" },
+                { href: `/${r.region}/guides/pokemon-card-condition-guide`, label: "Judge its condition", icon: "arrow-right" },
+                { href: `/${r.region}/guides/how-to-spot-fake-pokemon-cards`, label: "Check it is real", icon: "arrow-right" },
               ]}
             />
           </>
