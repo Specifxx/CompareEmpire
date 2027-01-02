@@ -5,7 +5,7 @@ export type Listing = [slug: string, name: string, cents: number | null];
 
 export function isRelease(v: unknown): v is Release {
   const r = v as Release;
-  return typeof r?.path === "string" && /^\/(us|ca|uk|au|nz|sg|eu)\/sets\/[a-z0-9-]+$/.test(r.path)
+  return typeof r?.path === "string" && /^\/(us|ca|uk|au|nz|sg|eu|ae|kr)\/sets\/[a-z0-9-]+$/.test(r.path)
     && typeof r.name === "string" && typeof r.date === "string" && /^\d{4}-\d\d-\d\d$/.test(r.date) && Number.isFinite(Date.parse(r.date));
 }
 

@@ -6,7 +6,7 @@ import { GiveawayWatchPicks } from "@/components/giveaway/GiveawayWatchPicks";
 import { loadWatches, PREMIUM_SIGN_IN, readStored, writeStored, type Watch } from "@/lib/premium-member";
 import { AlertsIntro } from "@/components/plans/PremiumLine";
 
-const SYMBOL: Record<string, string> = { US: "US$", CA: "CA$", AU: "A$", NZ: "NZ$", SG: "S$", UK: "£", EU: "€" };
+const SYMBOL: Record<string, string> = { US: "US$", KR: "US$", CA: "CA$", AU: "A$", NZ: "NZ$", SG: "S$", UK: "£", EU: "€" };
 const money = (c: number, region: string) => `${SYMBOL[region] ?? ""}${(c / 100).toFixed(2)}`;
 
 /** The badge on a watch (UI pass 2026-12-16): has it reached the member's price, how far off is it, is it in stock? From the

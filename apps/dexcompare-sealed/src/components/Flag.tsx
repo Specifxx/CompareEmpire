@@ -139,6 +139,26 @@ export const FLAGS: Record<string, { box: string; body: () => ReactElement }> = 
       </>
     ),
   },
+  // Taegeukgi, simplified for 27 px: the taegeuk at its slant and the four trigrams as bars.
+  KR: {
+    box: "0 0 30 20",
+    body: () => (
+      <>
+        <rect width="30" height="20" fill="#fff" />
+        <g transform="rotate(33.7 15 10)">
+          <circle cx="15" cy="10" r="5" fill="#0047A0" />
+          <path d="M10 10a5 5 0 0 1 10 0a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 0-5 0z" fill="#CD2E3A" />
+        </g>
+        {([[6.5, 4.33, -56.3, [0, 0, 0]], [23.5, 15.67, -56.3, [1, 1, 1]], [23.5, 4.33, 56.3, [1, 0, 1]], [6.5, 15.67, 56.3, [0, 1, 0]]] as const).map(([x, y, a, split]) => (
+          <g key={`${x}-${y}`} transform={`translate(${x} ${y}) rotate(${a})`}>
+            {split.map((s, i) => (
+              <path key={i} d={s ? `M-2.5 ${(i - 1) * 1.25}h2.2M.3 ${(i - 1) * 1.25}h2.2` : `M-2.5 ${(i - 1) * 1.25}h5`} stroke="#000" strokeWidth=".85" />
+            ))}
+          </g>
+        ))}
+      </>
+    ),
+  },
   SG: {
     box: "0 0 30 20",
     body: () => (
@@ -156,7 +176,7 @@ export const FLAGS: Record<string, { box: string; body: () => ReactElement }> = 
   },
 };
 
-/** True when there is a drawn flag for this region code (US, UK/GB, CA, AU, NZ, EU, SG, AE, JP). */
+/** True when there is a drawn flag for this region code (US, UK/GB, CA, AU, NZ, EU, SG, AE, KR, JP). */
 export function hasFlag(code: string): boolean {
   return code.toUpperCase() in FLAGS;
 }

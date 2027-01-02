@@ -7,6 +7,7 @@
 // store".
 import raw from "@/data/stores.json";
 import { regionFromCountry, regionOfMarket, type Market } from "./regions";
+import { mirrorStores } from "./ships-abroad";
 import { isBlockedStore } from "./blocked-stores";
 
 export interface StoreConfig {
@@ -32,6 +33,8 @@ export interface StoreConfig {
   // a title need not say "Pokémon", every other rule still applies (another game named outright is still refused). Set
   // only after a probe of the collection's own titles found no other game in it (DECISIONS.md, 2026-11-21).
   pokemonCollections?: string[];
+  /** A US store shown in Korea because it posts there (lib/ships-abroad.ts): the registry key of the store it is. Never read by the importer. */
+  mirrorOf?: string;
 }
 
 // The independent stores: what every "N stores" claim, the store directory and
@@ -65,14 +68,16 @@ export const TCGPLAYER: StoreConfig = {
 
 /** Everything the importer reads: the stores, then the marketplaces. */
 export const SOURCES: StoreConfig[] = [...STORES, TCGPLAYER];
-export const STORE_BY_KEY = new Map(SOURCES.map((s) => [s.key, s]));
+/** The US stores that post to Korea, as Korea's stores (lib/ships-abroad.ts). Not in STORES or SOURCES: they are not read, and not counted, twice. */
+export const MIRRORS: StoreConfig[] = mirrorStores(STORES);
+export const STORE_BY_KEY = new Map([...SOURCES, ...MIRRORS].map((s) => [s.key, s]));
 
 export function isMarketplace(s: Pick<StoreConfig, "platform">): boolean {
   return s.platform === "tcgplayer";
 }
 
 export function storesInMarket(market: string): StoreConfig[] {
-  return STORES.filter((s) => s.market === market);
+  return [...STORES, ...MIRRORS].filter((s) => s.market === market);
 }
 
 /** The currency a store charges in: its market's. The probe verified it; the importer re-checks it. */

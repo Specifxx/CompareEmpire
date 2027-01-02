@@ -13,7 +13,7 @@ import { AmazonAccessories } from "../src/components/AmazonAccessories";
 const src = (p: string) => readFileSync(new URL(`../src/${p}`, import.meta.url), "utf8");
 
 test("only the US, the UK and Canada", () => {
-  for (const r of ["us", "au", "uk", "ca", "nz", "eu", "sg", "ae"] as const) assert.equal(accessoryEligible(r), ["us", "uk", "ca"].includes(r), r);
+  for (const r of ["us", "au", "uk", "ca", "nz", "eu", "sg", "ae", "kr"] as const) assert.equal(accessoryEligible(r), ["us", "uk", "ca"].includes(r), r);
   assert.equal(AMAZON_PICKS_ON, false, "picks switched off 21 Dec");
   assert.equal(showsAccessories("us"), false);
 });

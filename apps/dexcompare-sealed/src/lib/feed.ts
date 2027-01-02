@@ -17,7 +17,7 @@ import { DEAL_MAX_RATIO, DEAL_MIN_RATIO, DEAL_MIN_STORES } from "./deals";
 import { money, plural } from "./format";
 import { isHotSet } from "./popular";
 import type { PriceHistory } from "./price-history";
-import { REGION_LIST, regionOfMarket } from "./regions";
+import { OWN_PRICE_REGIONS, regionOfMarket } from "./regions";
 import { SITE_URL } from "./site";
 
 export const FEED_STATE_FILE = "feed-state.json";
@@ -75,7 +75,7 @@ export function feedConfig(env: Record<string, string | undefined>): FeedConfig 
     .split(",")
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean)
-    .map((r) => REGION_LIST.find((x) => x.region === r)?.market)
+    .map((r) => OWN_PRICE_REGIONS.find((x) => x.region === r)?.market)
     .filter((m): m is NonNullable<typeof m> => !!m);
   const discord = env.DISCORD_WEBHOOK_URL?.trim() || null;
   const tgToken = env.TELEGRAM_BOT_TOKEN?.trim();
@@ -85,7 +85,7 @@ export function feedConfig(env: Record<string, string | undefined>): FeedConfig 
   const max = Number(env.FEED_MAX_POSTS);
   return {
     enabled: env.FEED_ENABLED === "1" && !!(discord?.startsWith("https://discord.com/api/webhooks/") || telegram),
-    markets: markets.length ? markets : REGION_LIST.map((r) => r.market),
+    markets: markets.length ? markets : OWN_PRICE_REGIONS.map((r) => r.market),
     maxPosts: Number.isInteger(max) && max > 0 ? Math.min(max, 20) : MAX_POSTS,
     discordWebhook: discord?.startsWith("https://discord.com/api/webhooks/") ? discord : null,
     telegram,

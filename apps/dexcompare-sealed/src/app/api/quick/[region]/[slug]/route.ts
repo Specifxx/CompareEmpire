@@ -5,7 +5,7 @@ import { productPage, setTcgplayerTiles } from "@/lib/data";
 import { tcgplayerAffiliateUrl, tcgplayerSearchUrl, tilePlacement } from "@/lib/affiliate";
 import { thumb } from "@/lib/images";
 import { SET_BY_CODE } from "@/lib/sets";
-import { marketplaceOf } from "@/lib/ebay-context";
+import { ebayComparableIn } from "@/lib/ebay-context";
 import { ebayFloorFor, rowPacks } from "@/lib/ebay-offer-row";
 import { packsFor } from "@/lib/packs";
 import { REGIONS, isRegion } from "@/lib/regions";
@@ -47,7 +47,7 @@ export async function GET(_req: Request, { params }: { params: { region: string;
   const tcgplayer = p.offers.find((o) => o.marketplace) ?? p.usMarketplace;
   const best = p.offers.find((o) => offerStock(o) === "open");
   const cheapestCents = best?.priceCents ?? p.offers.reduce<number | null>((m, o) => (m == null || o.priceCents < m ? o.priceCents : m), null);
-  const ebayComparable = marketplaceOf(region).currency === r.currency;
+  const ebayComparable = ebayComparableIn(region);
   const here = p.stats.find((s) => s.market === r.market) ?? null;
   const floor = ebayComparable ? ebayFloorFor(cheapestCents, r.currency, here?.medianOpenCents, here?.inStockStores ?? 0, tcgMarketCents(p.slug, r.currency)) : null;
   // The small eBay + TCGplayer pair the pop-up shows above the rows (owner, 2026-11-03), the product page's MiniSealedAds: the set's
