@@ -5503,6 +5503,18 @@ The rival Pokémon sites win collector questions (rarity symbols, fakes, conditi
 - Guides may link a grading or condition help page without `sponsored`; `tests/guides.test.ts` lists the two allowed.
 - No card pages were added to Google. That waits for the 24 January read.
 
+## 2027-01-02: 88 more UK and EU shops
+
+Owner: "can we get some more eu and UK stores on our websitre please?"
+
+DexCompare gains 40 UK and 48 EU shops (`src/data/stores.json`), from one sweep of about 1,500 shops for all the card sites. Each was asked through this site's own
+reader and had at least three products of ours in stock, in pounds or euros.
+
+- Left out: shops under three months old, under a year old with no second sign of life, with no contact details, that take crypto only, that only hand
+  over at a counter, or that are a second address of a shop we list. A shop that refused us was not asked again.
+- English product only, as before. A euro-priced shop whose unmarked titles mostly mean German, French, Spanish or Italian boxes was left out of this
+  site: our readers can't tell those from English ones. No matching rule was changed.
+
 ## 2027-01-02: Korea, a four-week test region made of US stores that post there
 
 Bill asked for China, Japan and Korea regions, then picked "Trim Singapore and test Korea". Korea had 134 buy clicks from 25 people in the four weeks to 1 January, all
