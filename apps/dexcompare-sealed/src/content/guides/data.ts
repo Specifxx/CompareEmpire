@@ -411,6 +411,21 @@ export async function loadGuideData(slug: GuideSlug, r: RegionInfo, now: Date = 
       const upcoming = upcomingSets(today).map((s) => s.code);
       return done({ cards: await cheapestPerPackByType(r.market, upcoming) });
     }
+    case "pokemon-cards-at-target":
+    case "pokemon-cards-at-walmart":
+    case "pokemon-cards-at-best-buy":
+    case "pokemon-cards-at-gamestop":
+    case "pokemon-cards-at-costco-and-sams-club":
+    case "how-to-buy-from-pokemon-center":
+    case "pokemon-cards-at-smyths":
+    case "pokemon-cards-at-argos":
+    case "pokemon-cards-amazon-uk-invitations": {
+      // The newest released set with a box, ETB or bundle in stock here (calendarProducts, ≤ 27 rows).
+      const codes = newestReleased(today, 3).map((s) => s.code);
+      const cal = await calendarProducts(r.market, codes);
+      const pick = codes.find((c) => cal.get(c)?.length);
+      return done({ sets: pick ? [pick] : [], bySet: pick ? { [pick]: cal.get(pick)! } : {} });
+    }
     case "where-to-buy-pokemon-cards-online": {
       const upcoming = upcomingSets(today).map((s) => s.code);
       const [stores, types] = await Promise.all([topStores(r.market), typeSummary(r.market, upcoming)]);
