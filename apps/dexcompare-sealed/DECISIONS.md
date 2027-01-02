@@ -5430,6 +5430,19 @@ compares shouldn't just be like a sealed product website ... and also get those 
 - **Overlap to settle then:** TCG Prices' `/singles` also shows Google Pokémon cards. Under "one site per game" one of the two should stop.
 - The card search box and `/card-prices/search` are a separate change (another branch).
 
+## 2027-01-02: Retailer guides, a release timeline and a market page
+
+Owner, about cardwatch.com.au and cardwatch.net: "it has the product releases, like a timeline that's really really cool ... market intelligence ... Like we don't
+have the retailer guides ... mainly for the UK, and mainly for the the US ... copy whatever they're doing well and integrate it into our websites, and improve our SEO as well."
+
+- **Nine retailer guides** (`src/content/guides/retailers.ts`, `retailer-kit.tsx`), first on /guides: how each chain sells Pokémon cards, step by step, then what
+  other shops have in stock today. Every rule carries the page it came from. A rule without a checkable source is left out, and so is any rumour of a drop day.
+- Each guide exists only in the countries the chain sells in, and Google is asked to read one address of each (the UK ones on /uk).
+- **/releases is a timeline:** sets and boxes together by month, with photos, a countdown to the next set and jump links.
+- **/market is new:** what got cheaper or dearer in a week, set by set. It counts shops' own prices only, never TCGplayer's, eBay's or Amazon's, and only the free
+  seven days. It says what prices did, never where they go. Hidden from search in a country with fewer than three sets to show (`MARKET_THIN`).
+- The text and design are ours: nothing was copied from CardWatch, and no chain's logo is used. `tests/market-timeline.test.ts`, `tests/guides.test.ts`.
+
 ## 2027-01-02: The search box finds sets and card numbers
 
 Owner, on mydextcg.com's search bar: "if you like search a set or a card number, like the search bar should also still work as well."

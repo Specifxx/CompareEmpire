@@ -18,7 +18,9 @@ import { calendarProducts, CALENDAR_TYPES, cardsBySlug, lastCheckedAt, type Prod
 import { cardOpen } from "@/lib/compact";
 import { money, plural, relativeDay } from "@/lib/format";
 import { isoDay, nextSet, releaseYears, releasesTitle, setsOfYear, shortDate, titleText } from "@/lib/hub-copy";
-import { setCountsGrouped, type SetCount } from "@/lib/hub-data";
+import { setCountsGrouped, setPhotos, type SetCount } from "@/lib/hub-data";
+import { thumb } from "@/lib/images";
+import { daysUntil, timelineItems, timelineMonths, type TimelineMonth } from "@/lib/release-timeline";
 import { formatRelease, isPreorderSet } from "@/lib/release";
 import { productCalendar, type ProductRelease } from "@/lib/product-releases";
 import { jsonLd, pageMeta, regionAlternates, withPokemon } from "@/lib/seo";
@@ -73,6 +75,10 @@ export default async function ReleasesPage({ params }: { params: { region: strin
   // The same rule as every other page (release.ts): a set is upcoming until its release day.
   const upcoming = sets.filter((s) => isPreorderSet(s.code, now));
   const recent = sets.filter((s) => !isPreorderSet(s.code, now));
+  const photos = setPhotos(r.market);
+  // One timeline (owner, 2027-01-02): sets and products with a day of their own, month by month, soonest first; then what is just out.
+  const ahead = timelineMonths(timelineItems(upcoming, products.upcoming));
+  const out = timelineItems(recent, products.recent, true);
   const next = nextSet(now);
   const nextCount = next ? counts.get(next.code) : undefined;
   // The next set, its day and its cheapest pre-orders: what the page is asked, in its first line.
@@ -98,17 +104,7 @@ export default async function ReleasesPage({ params }: { params: { region: strin
     const picks = cheapest.get(s.code) ?? [];
     const available = !!c?.inStock;
     return (
-      <li className="note flex flex-col gap-4 p-5 md:flex-row md:items-start md:gap-6">
-        <div className="md:w-56 md:shrink-0">
-          <div className="eyebrow">
-            {relativeDay(s.releaseDate, today).replace(/^./, (ch) => ch.toUpperCase())}
-          </div>
-          <time dateTime={s.releaseDate} className="mt-0.5 block font-display text-xl font-bold">
-            {formatRelease(s.releaseDate)}
-          </time>
-          <div className="mt-1 text-xs text-muted">{s.series}</div>
-        </div>
-        <div className="min-w-0 flex-1">
+      <Entry date={s.releaseDate} today={today} kind={`Set · ${s.series}`} alt={`Pokémon ${s.name} sealed product`} image={photos.get(s.code)}>
           <h3 className="font-display text-xl font-bold leading-tight sm:text-2xl">
             {available ? <Link href={`/${r.region}/sets/${s.slug}`} prefetch={false} className="inline-flex min-h-11 items-center hover:text-brand">
               {s.name}
@@ -153,10 +149,15 @@ export default async function ReleasesPage({ params }: { params: { region: strin
               {future && <AddToCalendar code={s.code} name={s.name} date={s.releaseDate} slug={s.slug} url={available ? `${SITE_URL}/${r.region}/sets/${s.slug}` : `${SITE_URL}/${r.region}/releases`} when={shortDate(s.releaseDate)} />}
             </div>
           )}
-        </div>
-      </li>
+      </Entry>
     );
   };
+
+  const Timeline = ({ items, future }: { items: TimelineMonth["items"]; future: boolean }) => (
+    <ol className="tl">
+      {items.map((x) => (x.kind === "set" ? <Row key={x.set.code} s={x.set} future={future} /> : <ProductEntry key={x.product.key} x={x.product} r={r} cards={cards} today={today} />))}
+    </ol>
+  );
 
   return (
     <div className="page py-8">
@@ -170,39 +171,45 @@ export default async function ReleasesPage({ params }: { params: { region: strin
 
       <NextSetBox r={r} next={next} c={nextCount} today={today} />
 
-      <section className="mt-12 sm:mt-14" aria-labelledby="upcoming">
-        <h2 id="upcoming" className="mb-4 sec-h2">
+      {/* Plain links with their counts: a jump, not a filter, so every date stays on the page. */}
+      <nav aria-label="Jump to a month" className="scroller mt-8 flex gap-2 overflow-x-auto pb-1 text-sm">
+        {ahead.map((m) => (
+          <a key={m.id} href={`#${m.id}`} className="chip min-h-11 shrink-0">
+            {m.label} <span className="tabular text-muted">{m.items.length}</span>
+          </a>
+        ))}
+        {out.length > 0 && (
+          <a href="#recent" className="chip min-h-11 shrink-0">
+            Just released <span className="tabular text-muted">{out.length}</span>
+          </a>
+        )}
+        <Link href="/events" prefetch={false} className="chip min-h-11 shrink-0">
+          Events near you
+        </Link>
+      </nav>
+
+      <section className="mt-10 sm:mt-12" aria-labelledby="upcoming">
+        <h2 id="upcoming" className="sec-h2">
           Upcoming
         </h2>
-        {upcoming.length ? (
-          <ol className="grid gap-3">
-            {[...upcoming].reverse().map((s) => (
-              <Row key={s.code} s={s} future />
-            ))}
-          </ol>
+        {ahead.length ? (
+          ahead.map((m) => (
+            <div key={m.id} id={m.id} className="mt-6">
+              <h3 className="mb-3 font-display text-lg font-bold text-ink">{m.label}</h3>
+              <Timeline items={m.items} future />
+            </div>
+          ))
         ) : (
           <Empty>No announced set is left to release. New ones appear here as soon as they are added.</Empty>
         )}
       </section>
 
-      <ProductDates id="products" title="Boxes, tins and collections on the way" r={r} items={products.upcoming} cards={cards} today={today} />
-
       <section className="mt-12" aria-labelledby="recent">
         <h2 id="recent" className="mb-4 sec-h2">
           Just released
         </h2>
-        {recent.length ? (
-          <ol className="grid gap-3">
-            {recent.map((s) => (
-              <Row key={s.code} s={s} future={false} />
-            ))}
-          </ol>
-        ) : (
-          <Empty>Nothing released in the last {RECENT_DAYS} days.</Empty>
-        )}
+        {out.length ? <Timeline items={out} future={false} /> : <Empty>Nothing released in the last {RECENT_DAYS} days.</Empty>}
       </section>
-
-      <ProductDates id="recent-products" title="Boxes, tins and collections just out" r={r} items={products.recent} cards={cards} today={today} />
 
       <YearTable id={`sets-${year}`} title={`All ${year} sets`} r={r} sets={thisYear} counts={counts} now={now} empty={`No ${year} set is announced yet.`} />
       <YearTable id={`sets-${year - 1}`} title={`${year - 1} sets`} r={r} sets={lastYear} counts={counts} now={now} empty={`No ${year - 1} set is on the list.`} />
@@ -243,63 +250,62 @@ export default async function ReleasesPage({ params }: { params: { region: strin
   );
 }
 
+/** One stop on the timeline: its day, its photo (the shops' own product photo) and what it is. The line and the dot are .tl (globals.css). */
+function Entry({ date, today, kind, image, alt, children }: { date: string; alt: string; today: string; kind: string; image?: string | null; children: React.ReactNode }) {
+  const img = thumb(image, 200);
+  return (
+    <li className="note flex gap-4 p-4 sm:gap-6 sm:p-5">
+      <span className="plate flex h-20 w-20 shrink-0 items-center justify-center sm:h-32 sm:w-32">
+        {img ? <img src={img} alt={alt} width={128} height={128} loading="lazy" decoding="async" className="h-full w-full object-contain p-1.5 mix-blend-multiply" /> : <Icon name="calendar" size={28} className="text-faint" />}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-semibold text-ink">
+          <time dateTime={date}>{formatRelease(date)}</time> <span className="font-normal text-muted">· {relativeDay(date, today)}</span>
+        </p>
+        <p className="text-xs text-muted">{kind}</p>
+        {children}
+      </div>
+    </li>
+  );
+}
+
 /**
- * Products with a release day of their own (lib/product-releases.ts): the day, what is in the box, this region's cheapest open price,
+ * A product with a release day of its own (lib/product-releases.ts): the day, what is in the box, this region's cheapest open price,
  * and in the US the list price beside it, so a pre-order asking twice the list price shows as one. Each date names its source.
  */
-function ProductDates({ id, title, r, items, cards, today }: { id: string; title: string; r: RegionInfo; items: ProductRelease[]; cards: Map<string, ProductCardData>; today: string }) {
-  if (!items.length) return null;
+function ProductEntry({ x, r, cards, today }: { x: ProductRelease; r: RegionInfo; cards: Map<string, ProductCardData>; today: string }) {
+  const p = x.slugs.map((s) => cards.get(s)).find(Boolean);
+  const open = p && cardOpen(p) && p.lowestPriceCents != null ? p : null;
+  const future = x.releaseDate > today;
   return (
-    <section className="mt-12" aria-labelledby={id}>
-      <h2 id={id} className="mb-4 sec-h2">
-        {title}
-      </h2>
-      <ol className="grid gap-3">
-        {items.map((x) => {
-          const p = x.slugs.map((s) => cards.get(s)).find(Boolean);
-          const open = p && cardOpen(p) && p.lowestPriceCents != null ? p : null;
-          const future = x.releaseDate > today;
-          return (
-            <li key={x.key} className="note flex flex-col gap-3 p-5 md:flex-row md:items-start md:gap-6">
-              <div className="md:w-56 md:shrink-0">
-                <div className="eyebrow">{relativeDay(x.releaseDate, today).replace(/^./, (ch) => ch.toUpperCase())}</div>
-                <time dateTime={x.releaseDate} className="mt-0.5 block font-display text-xl font-bold">
-                  {formatRelease(x.releaseDate)}
-                </time>
-                <a href={x.source.url} rel="nofollow noopener" target="_blank" className="mt-1 inline-block py-1 text-xs text-muted underline">
-                  Source: {x.source.label}
-                </a>
-              </div>
-              <div className="min-w-0 flex-1">
-                <h3 className="font-display text-xl font-bold leading-tight">
-                  {p ? (
-                    <Link href={`/${r.region}/p/${p.slug}`} prefetch={false} className="inline-flex min-h-11 items-center hover:text-brand">
-                      {x.name}
-                    </Link>
-                  ) : (
-                    x.name
-                  )}
-                </h3>
-                {x.contents && <p className="mt-1 text-sm text-muted">{x.contents}.</p>}
-                <p className="mt-2 text-sm">
-                  {open ? (
-                    <>
-                      <span className="tabular font-semibold">{money(open.lowestPriceCents, r.market)}</span> {future ? "to pre-order" : "in stock"} at the cheapest of{" "}
-                      {open.inStockStores ? plural(open.inStockStores, "store") : "TCGplayer’s sellers"}
-                    </>
-                  ) : p ? (
-                    `Listed in ${r.inName}, not open ${future ? "for pre-order" : "to buy"} right now`
-                  ) : (
-                    `No ${r.adjective} store we track lists it yet`
-                  )}
-                  {r.market === "US" && x.msrpCents != null && <span className="text-muted"> · US list price {money(x.msrpCents, r.market)}</span>}
-                </p>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-    </section>
+    <Entry date={x.releaseDate} today={today} kind="Box, tin or collection" alt={x.name} image={p?.imageUrl}>
+      <h3 className="font-display text-lg font-bold leading-tight sm:text-xl">
+        {p ? (
+          <Link href={`/${r.region}/p/${p.slug}`} prefetch={false} className="inline-flex min-h-11 items-center hover:text-brand">
+            {x.name}
+          </Link>
+        ) : (
+          x.name
+        )}
+      </h3>
+      {x.contents && <p className="mt-1 text-sm text-muted">{x.contents}.</p>}
+      <p className="mt-2 text-sm">
+        {open ? (
+          <>
+            From <span className="tabular font-semibold">{money(open.lowestPriceCents, r.market)}</span> {future ? "to pre-order" : "in stock"} ·{" "}
+            {open.inStockStores ? plural(open.inStockStores, "store") : "TCGplayer"}
+          </>
+        ) : p ? (
+          `Listed in ${r.inName}, not open ${future ? "for pre-order" : "to buy"} right now`
+        ) : (
+          `No ${r.adjective} store we track lists it yet`
+        )}
+        {r.market === "US" && x.msrpCents != null && <span className="text-muted"> · US list price {money(x.msrpCents, r.market)}</span>}
+      </p>
+      <a href={x.source.url} rel="nofollow noopener" target="_blank" className="mt-1 inline-block py-1 text-xs text-muted underline">
+        Source: {x.source.label}
+      </a>
+    </Entry>
   );
 }
 
@@ -307,9 +313,11 @@ function ProductDates({ id, title, r, items, cards, today }: { id: string; title
 function NextSetBox({ r, next, c, today }: { r: RegionInfo; next: PokemonSet | null; c: SetCount | undefined; today: string }) {
   if (!next) return null;
   const available = !!c?.inStock;
+  const days = daysUntil(next.releaseDate, today);
   const path = available ? `/${r.region}/sets/${next.slug}` : `/${r.region}/releases`;
   return (
-    <section aria-labelledby="next-set" className="note mt-8 p-5 sm:p-7">
+    <section aria-labelledby="next-set" className="note mt-8 flex flex-col-reverse gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:p-7">
+      <div className="min-w-0">
       <div className="eyebrow">Next set</div>
       <p id="next-set" className="mt-1 font-display text-2xl font-bold leading-tight text-ink sm:text-3xl">
         {available ? <Link href={path} prefetch={false} className="hover:underline">
@@ -333,6 +341,12 @@ function NextSetBox({ r, next, c, today }: { r: RegionInfo; next: PokemonSet | n
           Compare {next.name} prices <Icon name="arrow-right" size={18} />
         </Link>}
       </div>
+      </div>
+      {/* The countdown: the page's copy is redrawn with each day's prices, so the number is the day's. */}
+      <p className="shrink-0 text-left sm:text-center">
+        <span className="tabular block font-display text-5xl font-bold leading-none text-ink sm:text-7xl">{days}</span>
+        <span className="mt-1 block text-sm text-muted">{days === 1 ? "day to go" : "days to go"}</span>
+      </p>
     </section>
   );
 }

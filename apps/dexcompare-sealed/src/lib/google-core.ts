@@ -25,6 +25,7 @@ export const CORE_SECTIONS: readonly string[] = [
   "deals",
   "cheapest-packs",
   "price-moves",
+  "market",
   "box-value",
   "out-of-print",
   "in-stock-at-msrp",
@@ -60,6 +61,8 @@ const current = (releaseDate: string | undefined, today: string): boolean => !!r
 
 /** A guide about Australia's shops: Australia's copy is the one for Google, every other guide's is the US one. */
 const AUSTRALIAN = /austral/;
+/** A guide to a British chain (content/guides/retailers.ts): offered in the UK alone. */
+const BRITISH = /^pokemon-cards-(at-smyths|at-argos|amazon-uk-invitations)$/;
 
 /**
  * Is the page at `path` ("/us/sets/delta-reign") in the core? A path does not say which set or type a product is, so every US product page
@@ -70,7 +73,7 @@ export function pathInGoogleCore(path: string, today = utcToday()): boolean {
   const [region = "", section = "", slug = "", ...rest] = path.split(/[?#]/)[0].split("/").filter(Boolean);
   if (!/^[a-z]{2}$/.test(region)) return true;
   if (!section) return CORE_HOMES.includes(region);
-  if (section === "guides" && slug) return AUSTRALIAN.test(slug) ? region === "au" : region === CORE_REGION;
+  if (section === "guides" && slug) return region === (AUSTRALIAN.test(slug) ? "au" : BRITISH.test(slug) ? "uk" : CORE_REGION);
   if (region !== CORE_REGION || rest.length) return false;
   if (!slug) return CORE_SECTIONS.includes(section);
   switch (section) {

@@ -6,7 +6,7 @@
 // The writing rules (tests/guides.test.ts checks what can be checked):
 //   • Facts come only from packs.ts (pack counts, attributed as "pack counts from the publisher's product listings, as recorded
 //     in our data"), rrp.ts (US MSRP, always with RRP_NOTE), sets.ts (names, release dates, the sets sold without a booster box),
-//     type-about.ts (what a product holds) and the live loaders.
+//     type-about.ts (what a product holds) and the live loaders. A retailer guide's come from retailers.ts: one source a claim.
 //   • No pull rates, expected value, investment, trend or "best time to buy" claims, no quotes, no invented dates or numbers.
 //   • Live numbers say "today" or "right now", with when the prices were checked. Nothing may match BANNED_COPY.
 //   • `published` and `updated` are editorial dates, set by hand when a guide is written or substantively edited. They are never
@@ -21,8 +21,10 @@ import { REGION_LIST, X_DEFAULT_REGION } from "../../lib/regions";
 import { titleIn } from "../../lib/regional-copy";
 import { detailIndexed } from "../../lib/index-tiers";
 import type { TypeKey } from "../../lib/sealed-title";
+import type { RetailerSlug } from "./retailers";
 
 export type GuideSlug =
+  | RetailerSlug
   | "pokemon-black-friday-2026"
   | "pokemon-boxing-day-sales-2026"
   | "pokemon-after-christmas-sales-2026"
@@ -119,6 +121,8 @@ export interface Guide {
   indexRegions?: readonly Region[];
   /** What the guide is about: the types (TypeKey) and sets (sets.ts slugs) its Related block links to. */
   topic: { types?: readonly TypeKey[]; sets?: readonly string[] };
+  /** How one big chain sells Pokémon cards (retailers.ts): grouped first on the guides index. The chain's name there. */
+  retailer?: string;
   /** About one moment (a sale, a holiday, a piece of news): not offered as the next thing to read (nearGuides). */
   dated?: true;
   /** The guide's one eBay strip: the feed it asks for (type:<type slug> cascades to sealed) and its heading. */
@@ -1078,6 +1082,115 @@ export const GUIDES: readonly Guide[] = [
     ebay: { context: "type:elite-trainer-boxes", heading: "Elite Trainer Boxes on eBay" },
     tools: ["value-checker"],
     authors: ["Bill", "George"],
+  },
+  // How the big chains sell Pokémon cards (owner, 2027-01-02): one layout (retailer-kit.tsx), sourced facts (retailers.ts).
+  {
+    slug: "pokemon-cards-at-target",
+    title: "How to Buy Pokémon Cards at Target: Drawings and Limits",
+    description: "How Target’s Pokémon drawings work, what winners have to do in 24 hours, purchase limits, and which stores have the boxes in stock today.",
+    kicker: "Retailer guide",
+    retailer: "Target",
+    published: "2027-01-02",
+    updated: "2027-01-02",
+    regions: ["us"],
+    topic: { types: ["etb", "booster-bundle", "tin"] },
+    ebay: { context: "type:elite-trainer-boxes", heading: "Elite Trainer Boxes on eBay" },
+  },
+  {
+    slug: "pokemon-cards-at-walmart",
+    title: "How to Buy Pokémon Cards at Walmart: Drawings and Queue",
+    description: "Walmart’s one-hour Pokémon drawings and evening queue drops, step by step, the limit of five, and what the same boxes cost elsewhere today.",
+    kicker: "Retailer guide",
+    retailer: "Walmart",
+    published: "2027-01-02",
+    updated: "2027-01-02",
+    regions: ["us"],
+    topic: { types: ["etb", "booster-bundle", "booster-box"] },
+    ebay: { context: "type:elite-trainer-boxes", heading: "Elite Trainer Boxes on eBay" },
+  },
+  {
+    slug: "pokemon-cards-at-best-buy",
+    title: "How to Buy Pokémon Cards at Best Buy: Invites and Tickets",
+    description: "How Best Buy’s booster box invitations and launch-day tickets work, the limit on each product, and today’s prices at other US stores.",
+    kicker: "Retailer guide",
+    retailer: "Best Buy",
+    published: "2027-01-02",
+    updated: "2027-01-02",
+    regions: ["us"],
+    topic: { types: ["booster-box", "etb", "booster-bundle"] },
+    ebay: { context: "type:elite-trainer-boxes", heading: "Elite Trainer Boxes on eBay" },
+  },
+  {
+    slug: "pokemon-cards-at-gamestop",
+    title: "How to Buy Pokémon Cards at GameStop: Prices and Returns",
+    description: "When GameStop takes Pokémon pre-orders, why cards can’t go back, what Pro changes, and how its prices compare with other stores today.",
+    kicker: "Retailer guide",
+    retailer: "GameStop",
+    published: "2027-01-02",
+    updated: "2027-01-02",
+    regions: ["us"],
+    topic: { types: ["etb", "upc", "booster-box"] },
+    ebay: { context: "type:elite-trainer-boxes", heading: "Elite Trainer Boxes on eBay" },
+  },
+  {
+    slug: "pokemon-cards-at-costco-and-sams-club",
+    title: "How to Buy Pokémon Cards at Costco and Sam’s Club",
+    description: "How Costco’s random line and Sam’s Club’s Plus drops work, the limits on each, and how to tell if a two-pack beats two single boxes.",
+    kicker: "Retailer guide",
+    retailer: "Costco and Sam’s Club",
+    published: "2027-01-02",
+    updated: "2027-01-02",
+    regions: ["us"],
+    topic: { types: ["upc", "collection", "etb"] },
+    ebay: { context: "type:elite-trainer-boxes", heading: "Elite Trainer Boxes on eBay" },
+  },
+  {
+    slug: "how-to-buy-from-pokemon-center",
+    title: "How to Buy From Pokémon Center: Queue and Invitations",
+    description: "How the Pokémon Center queue and email invitations work, when a pre-order charges your card, and what the standard boxes cost elsewhere today.",
+    kicker: "Retailer guide",
+    retailer: "Pokémon Center",
+    published: "2027-01-02",
+    updated: "2027-01-02",
+    regions: ["us", "uk", "ca"],
+    topic: { types: ["pc-etb", "etb"] },
+    ebay: { context: "type:elite-trainer-boxes", heading: "Elite Trainer Boxes on eBay" },
+  },
+  {
+    slug: "pokemon-cards-at-smyths",
+    title: "How to Buy Pokémon Cards at Smyths: Limits and Launches",
+    description: "How Smyths sells Pokémon cards in the UK: launch mornings, one-per-person limits, pre-order charges, and today’s prices at other UK shops.",
+    kicker: "Retailer guide",
+    retailer: "Smyths",
+    published: "2027-01-02",
+    updated: "2027-01-02",
+    regions: ["uk"],
+    topic: { types: ["etb", "booster-bundle", "booster-pack"] },
+    ebay: { context: "type:elite-trainer-boxes", heading: "Elite Trainer Boxes on eBay" },
+  },
+  {
+    slug: "pokemon-cards-at-argos",
+    title: "How to Buy Pokémon Cards at Argos: Argos Drop Explained",
+    description: "How the Argos Drop draw works in the app, who can enter, the 24 hours to buy if you win, and today’s prices at other UK shops.",
+    kicker: "Retailer guide",
+    retailer: "Argos",
+    published: "2027-01-02",
+    updated: "2027-01-02",
+    regions: ["uk"],
+    topic: { types: ["etb", "booster-bundle", "collection"] },
+    ebay: { context: "type:elite-trainer-boxes", heading: "Elite Trainer Boxes on eBay" },
+  },
+  {
+    slug: "pokemon-cards-amazon-uk-invitations",
+    title: "Amazon UK Pokémon Card Invitations: How They Work",
+    description: "How to request an Amazon UK invitation for Pokémon cards, how long you have to buy, who the seller is, and what other UK shops ask today.",
+    kicker: "Retailer guide",
+    retailer: "Amazon UK",
+    published: "2027-01-02",
+    updated: "2027-01-02",
+    regions: ["uk"],
+    topic: { types: ["etb", "booster-bundle", "collection"] },
+    ebay: { context: "type:elite-trainer-boxes", heading: "Elite Trainer Boxes on eBay" },
   },
 ];
 
