@@ -623,7 +623,7 @@ test("the MSRP guide is US-only, the five Australian guides AU-only, a retailer 
   const RANKED = GUIDES.filter((g) => g.ranked).map((g) => g.slug);
   assert.deepEqual(RANKED, ["best-pokemon-booster-boxes-to-buy", "best-pokemon-elite-trainer-boxes-to-buy"]);
   assert.deepEqual(guideRegions(GUIDE_BY_SLUG.get("pokemon-tcg-christmas-gift-guide")!), ["us", "uk", "ca"]);
-  for (const g of GUIDES.filter((x) => x.slug !== "pokemon-tcg-msrp" && x.slug !== "pokemon-tcg-2027-release-dates" && !AU_ONLY.includes(x.slug) && x.slug !== "pokemon-tcg-christmas-gift-guide" && x.slug !== "pokemon-tcg-stocking-stuffers" && !BOXING.includes(x.slug) && !x.ranked && !x.retailer)) assert.equal(guideRegions(g).length, 8, g.slug);
+  for (const g of GUIDES.filter((x) => x.slug !== "pokemon-tcg-msrp" && x.slug !== "pokemon-tcg-2027-release-dates" && !AU_ONLY.includes(x.slug) && x.slug !== "pokemon-tcg-christmas-gift-guide" && x.slug !== "pokemon-tcg-stocking-stuffers" && !BOXING.includes(x.slug) && !x.ranked && !x.retailer)) assert.equal(guideRegions(g).length, 9, g.slug);
   assert.equal(guideFor("no-such-guide", "au"), null);
 });
 

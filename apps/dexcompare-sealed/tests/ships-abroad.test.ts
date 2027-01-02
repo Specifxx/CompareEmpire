@@ -32,7 +32,7 @@ test("only stores whose checkout quoted postage to Seoul for every item asked", 
   }
   const m = MIRRORS[0];
   const [item, post] = SHIPS_ABROAD.KR.stores[m.mirrorOf!].points[0];
-  assert.ok(JSON.stringify(shippingQuote(m.key, item, Date.parse("2027-01-03"))).includes(String(post)), "its rows show that postage");
+  assert.ok(JSON.stringify(shippingQuote(m.key, "KR", item)).includes(String(post)), "its rows show that postage");
 });
 
 test("the export copies each store's rows at the same price, counts them alone, and twice over changes nothing", () => {

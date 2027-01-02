@@ -32,7 +32,7 @@ test("sitemap ids: 0 = static, 1..9 = REGION_LIST order", () => {
   assert.equal(sitemapIdOf("us"), 2);
   assert.equal(regionOfSitemapId(3)?.region, "uk");
   assert.equal(regionOfSitemapId(0), null);
-  assert.equal(regionOfSitemapId(9), null);
+  assert.equal(regionOfSitemapId(10), null);
   for (const r of REGION_LIST) assert.equal(regionOfSitemapId(sitemapIdOf(r.region))?.region, r.region);
 });
 
