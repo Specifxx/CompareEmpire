@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2027-01-02T02:20:27.719Z",
+ "generatedAt": "2027-01-02T04:06:10.118Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -394,20 +394,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Kanto Power Mini Tin",
-   "url": "https://dexcompare.io/ca/p/kanto-power-mini-tin",
-   "cents": 4495,
-   "currency": "CAD",
-   "store": "Rémi Card Trader",
-   "image": "https://cdn.shopify.com/s/files/1/0620/7658/4128/files/P5376_699-16946_03.jpg?v=1745876137",
-   "refCents": 7995,
-   "refLabel": "median store price",
-   "savingPct": 44
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
    "title": "V Battle Deck - Lycanroc Vs Corviknight",
    "url": "https://dexcompare.io/ca/p/v-battle-deck-lycanroc-vs-corviknight",
    "cents": 1995,
@@ -431,6 +417,20 @@
    "refCents": 599,
    "refLabel": "median store price",
    "savingPct": 42
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "Pokémon GO Booster Pack",
+   "url": "https://dexcompare.io/ca/p/pokemon-go-booster-pack",
+   "cents": 1305,
+   "currency": "CAD",
+   "store": "Jeux AZ Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/274421_in_1000x1000.jpg",
+   "refCents": 2200,
+   "refLabel": "median store price",
+   "savingPct": 41
   },
   {
    "kind": "deal",

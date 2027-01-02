@@ -5,6 +5,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CardTiles, MarketPrices } from "@/components/CardPriceParts";
 import { CHASE_GRADED_MIN_CENTS } from "@/components/ChaseCards";
+import { CardOwnButton } from "@/components/vault/CardOwnButton";
 import { OutboundLink } from "@/components/OutboundLink";
 import { AmazonLink } from "@/components/AmazonLink";
 import { amazonUrl } from "@/lib/amazon";
@@ -137,6 +138,7 @@ export default function CardPricePage({ params }: Props) {
             ))}
           </ul>
           <p className="mt-2 text-xs text-muted">{AFFILIATE_NOTE_SHORT}</p>
+          <CardOwnButton id={c.id} name={[c.n, c.no].filter(Boolean).join(" ")} setSlug={set.slug} setName={plainSetName(set.name)} href={cardPath(set.slug, c.s)} image={cardImage(c.id)} prices={c.p} />
 
           <nav aria-label="Next and previous card" className="mt-6 flex flex-wrap gap-2 text-sm">
             {[cards[i - 1], cards[i + 1]].map((o, k) =>

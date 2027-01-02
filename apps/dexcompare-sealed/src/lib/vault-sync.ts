@@ -9,7 +9,7 @@
 // on the laptop both survive, a quantity changed on one side only takes that side's number, and a quantity changed on both keeps the
 // larger (never a sum: a sync never doubles a box). Pure apart from the guarded storage and fetch helpers at the bottom.
 import { currencyOfMarket } from "./regions";
-import { itemKey, parseVault, readVault, writeVault, VAULT_MAX_ITEMS, type VaultItem } from "./vault";
+import { isCardItem, itemKey, parseVault, readVault, writeVault, VAULT_MAX_ITEMS, type VaultItem } from "./vault";
 import { PREMIUM_SERVICE, readStored } from "./premium-member";
 
 export const STASH_API = `${PREMIUM_SERVICE}/api/sister-premium/stash`;
@@ -44,6 +44,8 @@ export function toWire(i: VaultItem): WireItem {
 export function fromWire(w: WireItem): VaultItem | null {
   const currency = SYNC_MARKETS.has(w.m) ? currencyOfMarket(w.m) : null;
   if (!currency || typeof w.id !== "string" || !(w.q > 0)) return null;
+  // A single card's prices are read by set (lib/vault.ts cardSets); the set is in its page's address, so it is not sent on its own.
+  const set = isCardItem(w) ? /^\/card-prices\/([a-z0-9-]+)\//.exec(w.h ?? "")?.[1] : undefined;
   return {
     id: w.id,
     name: w.n || "A product you own",
@@ -54,6 +56,7 @@ export function fromWire(w: WireItem): VaultItem | null {
     addedCents: w.a > 0 ? w.a : 0,
     qty: w.q,
     addedAt: w.at || new Date(0).toISOString(),
+    ...(set ? { set } : {}),
   };
 }
 
@@ -76,7 +79,7 @@ export function mergeThreeWay(base: VaultItem[], local: VaultItem[], remote: Vau
         ...r,
         ...l,
         qty,
-        addedCents: b && l.addedCents === b.addedCents && r.addedCents ? r.addedCents : l.addedCents || r.addedCents,
+        addedCents: b ? (l.addedCents === b.addedCents ? r.addedCents : l.addedCents) : l.addedCents || r.addedCents,
         addedAt: l.addedAt < r.addedAt ? l.addedAt : r.addedAt,
         image: l.image ?? r.image ?? null,
       };
@@ -103,11 +106,12 @@ export function mergeThreeWay(base: VaultItem[], local: VaultItem[], remote: Vau
   return out.slice(0, VAULT_MAX_ITEMS);
 }
 
-/** Same items, same quantities (order and display fields aside): nothing to write. */
+/** Same items, same quantities, same price paid (order and display fields aside): nothing to write. */
 export function sameList(a: VaultItem[], b: VaultItem[]): boolean {
   if (a.length !== b.length) return false;
-  const m = new Map(a.map((i) => [itemKey(i), i.qty]));
-  return b.every((i) => m.get(itemKey(i)) === i.qty);
+  // The price paid counts too: a member can change it (VaultBoard.tsx), and it must reach their other devices.
+  const m = new Map(a.map((i) => [itemKey(i), `${i.qty}:${i.addedCents}`]));
+  return b.every((i) => m.get(itemKey(i)) === `${i.qty}:${i.addedCents}`);
 }
 
 export interface SyncState {
