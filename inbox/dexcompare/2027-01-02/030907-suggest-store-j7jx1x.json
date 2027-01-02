@@ -1,0 +1,17 @@
+{
+ "v": 1,
+ "at": "2027-01-02T03:09:07Z",
+ "site": "dexcompare",
+ "kind": "suggest-store",
+ "page": "/list-your-store",
+ "product": null,
+ "store": "Topdeck Hero",
+ "storeUrl": "topdeckhero.com",
+ "region": "CA",
+ "shown": null,
+ "actual": null,
+ "issue": "owner",
+ "note": "Store owner request. Platform: other. Has membership programe and multiple discount",
+ "key": "suggest-store|topdeckhero.com||ca",
+ "ref": "J7JX1X"
+}
