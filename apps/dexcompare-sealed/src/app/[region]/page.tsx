@@ -57,6 +57,7 @@ import { setCountsGrouped, typeLabelsInMarket } from "@/lib/hub-data";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FeaturedAds } from "@/components/FeaturedAds";
 import { LaunchAlertRow } from "@/components/LaunchAlertRow";
+import { HomeCards } from "@/components/home/HomeCards";
 import { HomeMoving } from "@/components/home/HomeMoving";
 import { homeCases } from "@/lib/home-cases";
 import { HomeGuides } from "@/components/home/HomeGuides";
@@ -179,7 +180,7 @@ export default async function RegionHome({ params }: { params: { region: string 
     ...(listedTypes.has("Booster Box Case") ? [{ href: `/${r.region}/type/booster-box-cases`, label: "Cases", icon: "sets" } as Way] : [{ href: `/${r.region}/sets`, label: "All sets", icon: "sets" } as Way]),
     { href: `/${r.region}/type/elite-trainer-boxes`, label: "Elite Trainer Boxes", icon: "etb" },
     { href: `/${r.region}/type/booster-bundles`, label: "Booster bundles", icon: "bundle" },
-    { href: `/${r.region}/type/booster-packs`, label: "Booster packs", icon: "box" },
+    { href: "/card-prices", label: "Single cards", icon: "card" },
     { href: `/${r.region}/deals`, label: "Deals", icon: "tag" },
   ];
   // The one shelf (components/Tabs.tsx): every list is server-rendered and stays in the HTML; a tab only chooses which is shown.
@@ -313,7 +314,7 @@ export default async function RegionHome({ params }: { params: { region: string 
         )}
         <CompareTag>Price comparison site · {plural(storeCount, `${r.adjective} store`)}</CompareTag>
         <h1 className="hero-h1 hero-h1-long rise-solid">
-          Compare Pokémon booster box &amp; ETB prices in <span className="text-brand">{r.inName}</span>
+          Compare Pokémon card, booster box &amp; ETB prices in <span className="text-brand">{r.inName}</span>
         </h1>
         {/* Today's price straight after the slogan (lib/home-line.ts, 2026-12-22). With no box in stock at a store: how many we check. */}
         <p className="hero-sub rise sm:max-w-3xl" style={riseAt(1)} data-answer="">
@@ -389,6 +390,7 @@ export default async function RegionHome({ params }: { params: { region: string 
         {/* The one section of moving prices (owner, 2026-12-28: "have all of that inside the see what's moving before you buy"), in the place
             of the boxes shelf, the Premium block and "What changed this week". */}
         <HomeMoving region={r.region} data={{ [r.region]: { cases, deals: deals.length >= 2 ? deals : allDeals, drops: moves?.enough ? moves.down : [], backs: back?.enough ? back.items : [] } }} className="mt-8 sm:mt-10" />
+        <HomeCards className="mt-14 sm:mt-20" />
         {/* The next set out: one email when it is in stock (components/LaunchAlertRow.tsx, 2027-01-01). Under the prices, never above them. */}
         <LaunchAlertRow setCode={preorderGuide?.set.code} r={r} place="home" className="mt-8" />
 

@@ -503,7 +503,7 @@ export const digestCopy = {
 export const homeCopy = {
   title: (r: R) => `Compare Pokémon card prices in ${r.inName}`,
   description: (r: R, stores: number, inStock: number) =>
-    `Compare Pokémon booster boxes, ETBs, bundles and collections across ${plural(stores, `${r.adjective} store`)}${tcg(r) ? " and TCGplayer" : ""}: ${inStock.toLocaleString("en")} in stock today, prices in ${r.currency}.`,
+    `Compare Pokémon booster box, ETB and single card prices across ${plural(stores, `${r.adjective} store`)}${tcg(r) ? " and TCGplayer" : ""}: ${inStock.toLocaleString("en")} in stock today, prices in ${r.currency}.`,
 };
 
 /** Where a product can be bought today, in a few words: "5 stores", "5 stores + TCGplayer", "TCGplayer", "Pre-order · 3 stores". */

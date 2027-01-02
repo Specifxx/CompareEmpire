@@ -168,7 +168,7 @@ function SetBoard({ r, rows, now }: { r: RegionInfo; rows: SetRow[]; now: Date }
                   <span className="flex items-center gap-3">
                     {img && (
                       <span className="plate flex h-12 w-12 shrink-0 items-center justify-center">
-                        <img src={img} alt="" width={48} height={48} loading="lazy" decoding="async" className="h-full w-full object-contain p-1 mix-blend-multiply" />
+                        <img src={img} alt={`Pokémon ${set.name} sealed product`} width={48} height={48} loading="lazy" decoding="async" className="h-full w-full object-contain p-1 mix-blend-multiply" />
                       </span>
                     )}
                     <span>

@@ -1,3 +1,5 @@
+import { googleCardPaths } from "@/lib/card-prices-data";
+import { SITE_URL } from "@/lib/site";
 import { coreProductPaths } from "@/lib/google-core-data";
 import { flatSitemapXml, googleSitemap, SITEMAP_IDS } from "@/lib/sitemap";
 import sitemap from "../sitemap";
@@ -9,5 +11,7 @@ export const revalidate = 86400;
 
 export async function GET() {
   const [products, ...parts] = await Promise.all([coreProductPaths(), ...SITEMAP_IDS.map(({ id }) => sitemap({ id }))]);
-  return new Response(flatSitemapXml(googleSitemap(parts.flat(), products)), { headers: { "content-type": "application/xml; charset=utf-8" } });
+  // The first card lists for Google (2027-01-02, lib/card-google.ts): about 40, never a single card.
+  const cards = googleCardPaths().map((p) => ({ url: `${SITE_URL}${p}`, priority: 0.5 }));
+  return new Response(flatSitemapXml([...googleSitemap(parts.flat(), products), ...cards]), { headers: { "content-type": "application/xml; charset=utf-8" } });
 }

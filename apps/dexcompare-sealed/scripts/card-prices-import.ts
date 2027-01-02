@@ -1,5 +1,5 @@
 // Every Pokémon card's reference prices (lib/card-prices.ts, DECISIONS.md 2026-12-25), read once a day by dexcompare-card-prices.yml in
-// GitHub Actions, never by a page → data/card-prices/ (sets.json, sets/<set>.json, search.json, movers.json) and
+// GitHub Actions, never by a page → data/card-prices/ (sets.json, sets/<set>.json, search.json, movers.json, week.json) and
 // data/card-history/ (one snapshot a day, for the movers):
 //   • TCGplayer's cards and market prices, as TCGCSV mirrors its public price files (category 3, no key, a quarter of a second apart).
 //   • Cardmarket's public price guide (one file, euros), matched by the ids in TCGdex's open card database (TCGDEX_DIR, its checkout).
@@ -10,7 +10,7 @@ import {
   cardValue, cardsOfGroup, cmRef, idPairs, mergeSet, oneToOne, releaseDates, skipGroup, slugify,
   type CardLite, type CardRow, type CardSet, type CmGuideRow, type SearchRow, type SetsFile, type TcgcsvGroup, type TcgcsvPrice, type TcgcsvProduct,
 } from "../src/lib/card-prices";
-import { HISTORY_KEEP_DAYS, moversFile, recentSets, snapshotOf, type PriceSnapshot } from "../src/lib/card-movers";
+import { compareDays, HISTORY_KEEP_DAYS, moversFile, recentSets, SNAPSHOT_OLDER_MIN_CENTS, snapshotOf, weekFile, type PriceSnapshot } from "../src/lib/card-movers";
 
 const BASE = "https://tcgcsv.com/tcgplayer/3";
 const CARDMARKET_GUIDE = "https://downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_6.json"; // 6 = Pokémon
@@ -19,7 +19,7 @@ const DIR = process.env.CARD_PRICES_DIR || path.join(process.cwd(), "data", "car
 /** One price snapshot a day (lib/card-movers.ts), beside the card files, never inside them. */
 const HISTORY = process.env.CARD_HISTORY_DIR || path.join(process.cwd(), "data", "card-history");
 /** Slugs a set may never take: pages that live beside the sets. */
-const RESERVED = ["search", "movers", "sets"];
+const RESERVED = ["search", "movers", "sets", "pokemon"];
 const TOP = 20;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -119,7 +119,9 @@ async function main(): Promise<void> {
   const day = now.slice(0, 10);
   const fresh = all.filter((x) => !failed.some((f) => f.startsWith(`${x.set.name} (`))).map((x) => ({ set: x.set.slug, released: x.set.released, cards: x.cards }));
   fs.mkdirSync(HISTORY, { recursive: true });
-  fs.writeFileSync(path.join(HISTORY, `${day}.json`), JSON.stringify(snapshotOf(recentSets(fresh, day).flatMap((x) => x.cards))));
+  const recent = new Set(recentSets(fresh, day).map((x) => x.set));
+  const watched = fresh.flatMap((x) => (recent.has(x.set) ? x.cards : x.cards.filter((c) => (cardValue(c.p) ?? 0) >= SNAPSHOT_OLDER_MIN_CENTS)));
+  fs.writeFileSync(path.join(HISTORY, `${day}.json`), JSON.stringify(snapshotOf(watched)));
   const days = fs.readdirSync(HISTORY).filter((f) => /^\d{4}-\d\d-\d\d\.json$/.test(f)).map((f) => f.slice(0, 10)).sort();
   for (const d of days.slice(0, Math.max(0, days.length - HISTORY_KEEP_DAYS))) fs.rmSync(path.join(HISTORY, `${d}.json`));
   const snap = (d: string): PriceSnapshot | null => {
@@ -130,6 +132,8 @@ async function main(): Promise<void> {
     }
   };
   fs.writeFileSync(path.join(tmp, "movers.json"), JSON.stringify(moversFile(fresh, day, days, snap)));
+  const { d7 } = compareDays(days, day);
+  fs.writeFileSync(path.join(tmp, "week.json"), JSON.stringify(weekFile(watched, day, d7, d7 ? snap(d7) : null)));
   fs.rmSync(DIR, { recursive: true, force: true });
   fs.renameSync(tmp, DIR);
 

@@ -11,10 +11,12 @@ import { AFFILIATE_NOTE_SHORT, REL_SPONSORED, TCGPLAYER_RETAILER, ebayCardSearch
 import { AnswerLead } from "@/components/AnswerLine";
 import { cardAnswer } from "@/lib/answer-lines";
 import { CARDS_HUB, cardHidden, cardImage, cardLinkRel, cardPath, cardValue, cmFresh, headline, money, tcgplayerCardUrl } from "@/lib/card-prices";
+import { weekMove } from "@/lib/card-movers";
+import { otherCards, pokemonCardsPath, pokemonOfCard, SPECIES_BY_SLUG } from "@/lib/card-pokemon";
 import { plainSetName } from "@/lib/set-cost";
-import { readSet, readSets, setBySlug } from "@/lib/card-prices-data";
+import { readPokemonCards, readSet, readSetNames, readSets, readWeek, setBySlug } from "@/lib/card-prices-data";
 import { groupTitle } from "@/lib/chase-cards";
-import { fitTitle60, titleText } from "@/lib/hub-copy";
+import { fitTitle60, shortDate, titleText } from "@/lib/hub-copy";
 import { pageMeta } from "@/lib/seo";
 import { SETS } from "@/lib/sets";
 import { SITE_NAME } from "@/lib/site";
@@ -56,9 +58,14 @@ export default function CardPricePage({ params }: Props) {
   const sealed = SETS.find((s) => groupTitle(s.name) === groupTitle(set.name));
   const others = cards.filter((o) => o.id !== c.id && cardValue(o.p)).sort((a, b) => cardValue(b.p)! - cardValue(a.p)! || a.id - b.id).slice(0, 5);
   const tcg = tcgplayerCardUrl(c.id);
+  const week = h && weekMove(readWeek(), c.id, h[1]);
+  // The Pokémon on the card, and its other cards: the same card's other printings first (owner, 2027-01-02).
+  const species = SPECIES_BY_SLUG.get(pokemonOfCard(c.n)[0] ?? "");
+  const same = species ? otherCards(c, readPokemonCards().get(species.slug) ?? [], 5) : [];
+  // TCGplayer first, eBay second (owner, 2027-01-02).
   const buy = [
-    { name: "eBay", what: "Listings for this card", href: ebayCardSearchUrl(query, "us", "card-ebay"), retailer: ebayRetailer("us"), placement: "card-ebay" as const },
     { name: "TCGplayer", what: h ? `${h[0]} market price ${money(h[1], "USD")}` : "See listings", href: tcgplayerAffiliateUrl(tcg, "us", "card-tcgplayer"), retailer: TCGPLAYER_RETAILER, placement: "card-tcgplayer" as const },
+    { name: "eBay", what: "Listings for this card", href: ebayCardSearchUrl(query, "us", "card-ebay"), retailer: ebayRetailer("us"), placement: "card-ebay" as const },
     ...(h && h[1] >= CHASE_GRADED_MIN_CENTS ? [{ name: "PSA 10 copies", what: "Graded listings on eBay", href: ebayGradedCardUrl(query, "us", "card-ebay-graded"), retailer: ebayRetailer("us"), placement: "card-ebay-graded" as const }] : []),
   ];
   return (
@@ -77,6 +84,21 @@ export default function CardPricePage({ params }: Props) {
                 <AnswerLead parts={cardAnswer({ name: c.n, no: c.no, set: plainSetName(set.name), finish: h[0], price: money(h[1], "USD") }, generatedAt.slice(0, 10))} />
               </p>
               <p className="tabular mt-3 text-3xl font-extrabold">{money(h[1], "USD")}</p>
+              {week && (
+                <p className="tabular mt-1 text-sm text-muted">
+                  {week.pct ? (
+                    <>
+                      <span className={`font-bold ${week.pct > 0 ? "text-open" : "text-ink"}`}>
+                        <span aria-hidden="true">{week.pct > 0 ? "▲" : "▼"} </span>
+                        {week.pct > 0 ? "Up" : "Down"} {Math.abs(week.pct)}%
+                      </span>{" "}
+                      from {money(week.from, "USD")} on {shortDate(week.since)}
+                    </>
+                  ) : (
+                    <>Steady since {shortDate(week.since)}</>
+                  )}
+                </p>
+              )}
             </>
           ) : (
             <p className="mt-3 text-muted">No recent TCGplayer sales of this card. Check the listings below.</p>
@@ -111,6 +133,11 @@ export default function CardPricePage({ params }: Props) {
           </nav>
         </div>
       </div>
+      {species && same.length > 0 && (
+        <Section id="pokemon" title={`Other ${species.name} cards`} href={pokemonCardsPath(species.slug)} linkLabel={`Every ${species.name} card`}>
+          <CardTiles cards={same} setNames={readSetNames()} />
+        </Section>
+      )}
       {others.length > 0 && (
         <Section id="more" title={`Most valuable ${plainSetName(set.name)} cards`} href={`${CARDS_HUB}/${set.slug}`} linkLabel="Every card">
           <CardTiles cards={others.map((o) => ({ set: set.slug, s: o.s, n: o.n, no: o.no, id: o.id, v: cardValue(o.p) ?? 0 }))} />

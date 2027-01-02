@@ -111,7 +111,7 @@ export default async function GuidesIndex({ params }: { params: { region: string
               <li key={g.slug}>
                 <Link href={guideHref(r, g.slug)} prefetch={false} className="group flex h-full items-center gap-4 tile p-3">
                   <span className="plate flex h-20 w-20 shrink-0 items-center justify-center">
-                    <img src={thumb(thumbs.get(g.slug)?.imageUrl, 200) ?? guidePhotoUrls(g.slug)[0]} alt="" width={80} height={80} loading="lazy" decoding="async" className="h-full w-full object-contain p-1.5 mix-blend-multiply" />
+                    <img src={thumb(thumbs.get(g.slug)?.imageUrl, 200) ?? guidePhotoUrls(g.slug)[0]} alt={`Pokémon TCG box for the guide to buying at ${g.retailer}`} width={80} height={80} loading="lazy" decoding="async" className="h-full w-full object-contain p-1.5 mix-blend-multiply" />
                   </span>
                   <span className="min-w-0">
                     <h3 className="font-display text-base font-bold leading-snug group-hover:text-brand">How to buy at {g.retailer}</h3>

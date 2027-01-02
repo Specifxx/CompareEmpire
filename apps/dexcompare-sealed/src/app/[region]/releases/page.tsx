@@ -104,7 +104,7 @@ export default async function ReleasesPage({ params }: { params: { region: strin
     const picks = cheapest.get(s.code) ?? [];
     const available = !!c?.inStock;
     return (
-      <Entry date={s.releaseDate} today={today} kind={`Set · ${s.series}`} image={photos.get(s.code)}>
+      <Entry date={s.releaseDate} today={today} kind={`Set · ${s.series}`} alt={`Pokémon ${s.name} sealed product`} image={photos.get(s.code)}>
           <h3 className="font-display text-xl font-bold leading-tight sm:text-2xl">
             {available ? <Link href={`/${r.region}/sets/${s.slug}`} prefetch={false} className="inline-flex min-h-11 items-center hover:text-brand">
               {s.name}
@@ -251,12 +251,12 @@ export default async function ReleasesPage({ params }: { params: { region: strin
 }
 
 /** One stop on the timeline: its day, its photo (the shops' own product photo) and what it is. The line and the dot are .tl (globals.css). */
-function Entry({ date, today, kind, image, children }: { date: string; today: string; kind: string; image?: string | null; children: React.ReactNode }) {
+function Entry({ date, today, kind, image, alt, children }: { date: string; alt: string; today: string; kind: string; image?: string | null; children: React.ReactNode }) {
   const img = thumb(image, 200);
   return (
     <li className="note flex gap-4 p-4 sm:gap-6 sm:p-5">
       <span className="plate flex h-20 w-20 shrink-0 items-center justify-center sm:h-32 sm:w-32">
-        {img ? <img src={img} alt="" width={128} height={128} loading="lazy" decoding="async" className="h-full w-full object-contain p-1.5 mix-blend-multiply" /> : <Icon name="calendar" size={28} className="text-faint" />}
+        {img ? <img src={img} alt={alt} width={128} height={128} loading="lazy" decoding="async" className="h-full w-full object-contain p-1.5 mix-blend-multiply" /> : <Icon name="calendar" size={28} className="text-faint" />}
       </span>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-ink">
@@ -278,7 +278,7 @@ function ProductEntry({ x, r, cards, today }: { x: ProductRelease; r: RegionInfo
   const open = p && cardOpen(p) && p.lowestPriceCents != null ? p : null;
   const future = x.releaseDate > today;
   return (
-    <Entry date={x.releaseDate} today={today} kind="Box, tin or collection" image={p?.imageUrl}>
+    <Entry date={x.releaseDate} today={today} kind="Box, tin or collection" alt={x.name} image={p?.imageUrl}>
       <h3 className="font-display text-lg font-bold leading-tight sm:text-xl">
         {p ? (
           <Link href={`/${r.region}/p/${p.slug}`} prefetch={false} className="inline-flex min-h-11 items-center hover:text-brand">
