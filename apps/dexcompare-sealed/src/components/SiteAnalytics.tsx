@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { Analytics, type BeforeSendEvent } from "@vercel/analytics/react";
+import type { BeforeSendEvent } from "@vercel/analytics/react";
+import { HumanAnalytics } from "@/components/HumanAnalytics";
 import { readCampaign } from "@/lib/campaign";
 import { isAutomatedBrowser } from "@/lib/automated-browser";
 
@@ -62,5 +63,5 @@ export function SiteAnalytics() {
     window.addEventListener("error", onError, true);
     return () => window.removeEventListener("error", onError, true);
   }, []);
-  return <Analytics beforeSend={stripQuery} />;
+  return <HumanAnalytics beforeSend={stripQuery} />;
 }
