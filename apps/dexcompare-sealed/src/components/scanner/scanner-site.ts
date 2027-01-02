@@ -22,7 +22,7 @@ export const SCANNER: ScannerSite = {
   ],
   cardsTitle: "Every finish has its own price",
   cardsBody: "Normal, holo, reverse holo and 1st Edition are priced apart. You pick the one in your hand.",
-  free: ["Unlimited scans", "No account and no subscription", "A nine-pocket binder, with its value", "Progress on more than 200 sets", "Spreadsheet export", "Cards are read on your phone, and pictures never leave it"],
+  free: ["Unlimited scans", "No account and no subscription", "A nine-pocket binder, with its value", "Progress on more than 200 sets", "Spreadsheet export", "Cards are read on your phone; a picture is sent for a second look only if you say yes"],
   faq: [
     ["When can I get it?", "The iPhone app is built and is not in the App Store yet. The download button will show on this page the day it is. It is for iPhone only for now."],
     ["Where do the prices come from?", "They are TCGplayer market prices in US dollars: what a card has been selling for lately. The app gets a fresh list from DexCompare."],
