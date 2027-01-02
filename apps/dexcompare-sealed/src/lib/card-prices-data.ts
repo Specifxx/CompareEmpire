@@ -1,10 +1,11 @@
 // Server-side reads of the card price files (scripts/card-prices-import.ts → data/card-prices/). No network, no database.
 import fs from "node:fs";
 import path from "node:path";
+import { findSets, fixQuery, nameWords, type SetHit } from "./card-find";
 import { cardSetInGoogle, CARD_LISTS_IN_GOOGLE, pokemonInGoogle } from "./card-google";
 import type { MoversFile, WeekFile } from "./card-movers";
-import { cardsByPokemon, pokemonCardsPath, pokemonCounts, pokemonListOpen, POKEMON_CARDS, type PokemonCount } from "./card-pokemon";
-import { CARDS_HUB, CARD_PING_MIN_CENTS, cardPath, cardValue, searchCards, type CardLite, type CardRow, type CardSet, type SearchRow, type SetsFile } from "./card-prices";
+import { cardsByPokemon, pokemonCardsPath, pokemonCounts, pokemonListOpen, POKEMON_CARDS, SPECIES_BY_SLUG, type PokemonCount } from "./card-pokemon";
+import { CARDS_HUB, CARD_PING_MIN_CENTS, cardPath, cardValue, normalise, searchCards, type CardLite, type CardRow, type CardSet, type SearchHit, type SearchRow, type SetsFile } from "./card-prices";
 import { byPrintedNumber, checkRow, plainSetName, setCost, type CheckRow, type SetCost } from "./set-cost";
 
 const DIR = () => process.env.CARD_PRICES_DIR || path.join(process.cwd(), "data", "card-prices");
@@ -55,8 +56,46 @@ export function cardPricePaths(): string[] {
   return [CARDS_HUB, POKEMON_CARDS, ...sets.map((s) => `${CARDS_HUB}/${s.slug}`), ...pokemon, ...cards.sort((a, b) => b.v - a.v || a.path.localeCompare(b.path)).map((c) => c.path)];
 }
 export const readMovers = (): MoversFile | null => read<MoversFile | null>("movers.json", null);
-export function search(q: string, limit: number) {
-  return searchCards(read<SearchRow[]>("search.json", []), new Map(readSets().sets.map((s) => [s.slug, s])), q, limit);
+const plainSearch = (q: string, limit: number) => searchCards(read<SearchRow[]>("search.json", []), new Map(readSets().sets.map((s) => [s.slug, s])), q, limit);
+let words: Map<string, number> | null = null;
+
+export interface CardAnswer {
+  hits: SearchHit[];
+  total: number;
+  /** The sets the query names, best first. */
+  sets: SetHit[];
+  /** What the query was read as, when nothing matched it as typed ("charzard" is "charizard"). */
+  fixed: string | null;
+}
+/** "charizard", "mr mime cards": the list of that Pokémon's cards (/card-prices/pokemon/<name>), as a row beside the sets. None for a list too short to be worth a page. */
+function pokemonNamed(q: string): SetHit[] {
+  const slug = normalise(q).replace(/\b(?:pokemon|cards?|prices?|list)\b/g, " ").trim().replace(/ +/g, "-");
+  const cards = SPECIES_BY_SLUG.has(slug) ? readPokemonCards().get(slug) : undefined;
+  return cards && pokemonListOpen(cards) ? [{ slug: `pokemon/${slug}`, name: `${SPECIES_BY_SLUG.get(slug)!.name} cards`, cards: cards.length, released: null, exact: true }] : [];
+}
+/** Cards for a query, in this order: the number as printed ("199/165"), a set's whole name (its dearest cards), a name, set code or number, then the name a mistyped word meant. */
+export function search(q: string, limit: number): CardAnswer {
+  const rows = read<SearchRow[]>("search.json", []);
+  const named = findSets(readSets().sets, q);
+  const hit = (r: SearchRow): SearchHit => ({ set: r[0], s: r[1], n: r[2], no: r[3], v: r[4], id: r[5] });
+  const exact = byPrintedNumber(rows, q);
+  if (exact?.length) return { hits: exact.slice(0, limit).map(hit), total: exact.length, sets: named, fixed: null };
+  const found = plainSearch(q, limit);
+  // "pikachu" is the card, not a promo set with that word in its name.
+  const called = found.hits.some((h) => normalise(h.n) === normalise(q));
+  const sets = named.filter((s) => s.exact || !called);
+  // A set's whole name: its dearest cards, not the few cards with that word in their name, unless one is called exactly that.
+  if (sets[0]?.exact && !called) {
+    const all = rows.filter((r) => r[0] === sets[0].slug).sort((a, b) => b[4] - a[4]);
+    return { hits: all.slice(0, limit).map(hit), total: all.length, sets, fixed: null };
+  }
+  if (!found.total && !sets.length) {
+    words ??= nameWords(rows.map((r) => r[2]));
+    const fixed = fixQuery(words, q);
+    const again = fixed ? search(fixed, limit) : null;
+    if (again?.total) return { ...again, fixed };
+  }
+  return { ...found, sets: [...pokemonNamed(q), ...sets].slice(0, 2), fixed: null };
 }
 
 /** A card found by name or by the number printed on it, with every printing's price (/api/cards/find). */
@@ -71,8 +110,7 @@ export interface FoundCard {
 }
 export function findCards(q: string, limit: number): { cards: FoundCard[]; total: number } {
   const names = new Map(readSets().sets.map((s) => [s.slug, s.name]));
-  const exact = byPrintedNumber(read<SearchRow[]>("search.json", []), q);
-  const found = exact?.length ? { total: exact.length, hits: exact.slice(0, limit).map((r) => ({ set: r[0], id: r[5] })) } : search(q, limit);
+  const found = search(q, limit);
   const cards = found.hits.flatMap((h): FoundCard[] => {
     const c = readSet(h.set).find((x) => x.id === h.id);
     return c ? [{ id: c.id, n: c.n, no: c.no, set: h.set, setName: plainSetName(names.get(h.set) ?? ""), s: c.s, p: c.p }] : [];

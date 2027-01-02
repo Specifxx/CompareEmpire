@@ -1,5 +1,6 @@
 "use client";
 
+import { cardImage, usd } from "@/lib/cards-client";
 import { searchEvent, searchMissEvent } from "@/lib/click-events";
 import { send } from "@/lib/track-client";
 import { track } from "@vercel/analytics";
@@ -12,7 +13,7 @@ import { createPortal } from "react-dom";
 import type { ProductCardData } from "@/lib/data";
 import { money, plural } from "@/lib/format";
 import { thumb } from "@/lib/images";
-import { BROWSE_QUERY_EVENT, isBrowsePath, loadIndex, peekIndex, searchHref, searchOptions, type LoadedIndex, type SearchOption } from "@/lib/index-client";
+import { BROWSE_QUERY_EVENT, cardSearchHref, isBrowsePath, loadIndex, peekIndex, searchHref, searchOptions, type CardHit, type CardSetHit, type LoadedIndex, type SearchOption } from "@/lib/index-client";
 import { REGIONS, type Region } from "@/lib/regions";
 import { ABROAD, useAbroad } from "@/lib/use-abroad";
 import { Icon } from "./Icon";
@@ -35,8 +36,18 @@ import { StockPill } from "./StockPill";
 // just under the header (top: var(--hdr)); anywhere else it hangs under the box, as wide as the box (the header's, at least 420px).
 //
 // Analytics: one search_select { kind } per choice, and the words of a search that found nothing or only with a typo put right, once
-// they have stood still (search_zero, search_fixed; /privacy says so). Nothing else that is typed leaves the browser.
+// they have stood still (search_zero, search_fixed; /privacy says so). The words are also asked of the site's own card
+// search (/api/cards/suggest, one CDN copy per query) for single cards and sets. Nothing else that is typed leaves the browser.
 
+/** What the card search answered for the words `q`: single cards, how many there are, the sets the words name and a typo put right. */
+interface CardsFound {
+  q: string;
+  hits: CardHit[];
+  total: number;
+  sets: CardSetHit[];
+  fixed: string | null;
+}
+const NO_CARDS: CardsFound = { q: "", hits: [], total: 0, sets: [], fixed: null };
 const LIMIT = 8;
 /** How many of the closest products a search without a match lists. */
 const CLOSEST = 5;
@@ -152,22 +163,51 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
     if (!r.total || bxArmNow() !== "on") return r;
     return { ...r, products: boxFirstProducts(r.products, ix.cards, term, LIMIT).products };
   }, [engine, ix, term]);
-  const closest = ranked.closest.length > 0;
-  // No match and nothing close: the most widely stocked products instead of a dead end (owner, 2026-11-23 UX review, P0 5 and P2 18).
+  // Single cards (DECISIONS.md "Card prices: every card"): asked from three characters, 300 ms after the last keystroke, from the
+  // CDN-cached /api/cards/suggest; up to four, under the products. A stale answer (the words changed since) is dropped, and a failed
+  // one counts as none.
+  const [cardHits, setCardHits] = useState<CardsFound>(NO_CARDS);
+  useEffect(() => {
+    if (!open || term.length < 3) return;
+    const ctl = new AbortController();
+    const answer = (j: Partial<CardsFound> | null) => {
+      if (!ctl.signal.aborted) setCardHits(Array.isArray(j?.hits) ? { q: term, hits: j.hits.slice(0, 4), total: j.total ?? 0, sets: j.sets ?? [], fixed: j.fixed ?? null } : { ...NO_CARDS, q: term });
+    };
+    const t = setTimeout(() => {
+      fetch(`/api/cards/suggest?q=${encodeURIComponent(term.toLowerCase())}`, { signal: ctl.signal })
+        .then((r) => (r.ok ? r.json() : null))
+        .then(answer, () => answer(null));
+    }, 300);
+    return () => {
+      clearTimeout(t);
+      ctl.abort();
+    };
+  }, [open, term]);
+  const found = cardHits.q === term ? cardHits : NO_CARDS;
+  const cards = found.hits;
+  const productRoom = Math.max(MIN_FIT, fit - cards.length - found.sets.length);
+  // No sealed product matches. The card search is waited for before saying more: "sol ring" is four cards, not what is closest to them.
+  const asking = term.length >= 3 && cardHits.q !== term;
+  const miss = !!ix && !!term && ranked.total === 0 && !cards.length && !asking;
+  const closest = miss && ranked.closest.length > 0;
+  // Nothing close either: the most widely stocked products instead of a dead end (owner's UX review, 2026-11-23, P0 5 and P2 18).
   const popular = useMemo(
-    () => (ix && term && ranked.total === 0 && !closest ? [...ix.cards].filter((c) => c.inStockStores > 0).sort((a, b) => b.inStockStores - a.inStockStores).slice(0, 4) : []),
-    [ix, term, ranked.total, closest],
+    () => (ix && miss && !closest ? [...ix.cards].filter((c) => c.inStockStores > 0).sort((a, b) => b.inStockStores - a.inStockStores).slice(0, 4) : []),
+    [ix, miss, closest],
   );
-  const abroad = useAbroad(region, term, !!ix && !!term && ranked.total === 0);
+  const abroad = useAbroad(region, term, miss);
   const options = useMemo(
     () =>
       searchOptions(
         region,
         term,
-        { products: (ranked.total ? ranked.products : closest ? ranked.closest.slice(0, CLOSEST) : popular).slice(0, fit), total: ranked.total, more: ranked.closest.length > CLOSEST },
+        { products: (ranked.total ? ranked.products : closest ? ranked.closest.slice(0, CLOSEST) : popular).slice(0, productRoom), total: ranked.total, more: closest && ranked.closest.length > CLOSEST },
+        cards,
         { region: ABROAD, total: abroad },
+        found.sets,
+        found.total,
       ),
-    [region, term, ranked, closest, popular, fit, abroad],
+    [region, term, ranked, closest, popular, productRoom, cards, abroad, found],
   );
   // "Did you mean" (owner, 2026-11-23 UX review, P0 5): the typo-tolerant search already ranked the corrected words; say so.
   const fixed = useMemo(() => (engine && ix && term ? engine.suggestQuery(ix.cards, term) : null), [engine, ix, term]);
@@ -177,7 +217,7 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
   const reported = useRef("");
   useEffect(() => {
     if (!ix || !term || term.length < 3) return;
-    const miss = ranked.total === 0;
+    const miss = ranked.total === 0 && cards.length === 0;
     if (!miss && !fixed) return;
     const t = window.setTimeout(() => {
       const key = `${term}|${miss}`;
@@ -186,7 +226,7 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
       send(searchMissEvent(region ?? null, term, window.location.pathname, !miss));
     }, 1500);
     return () => window.clearTimeout(t);
-  }, [ix, term, ranked.total, fixed, region]);
+  }, [ix, term, ranked.total, cards.length, fixed, region]);
   const act = active < options.length ? active : -1;
 
   const close = useCallback(() => {
@@ -271,6 +311,11 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
       router.push(`/${region}/tools/is-this-a-good-price#link=${encodeURIComponent(t.trim())}`);
       return;
     }
+    if (t && t === term && ranked.total === 0 && cards.length) {
+      send(searchEvent(region, "submit"));
+      router.push(cardSearchHref(t));
+      return;
+    }
     if (t && isBrowsePath(pathname, region)) {
       window.dispatchEvent(new CustomEvent(BROWSE_QUERY_EVENT, { detail: t }));
       return;
@@ -341,9 +386,13 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
         ? "Loading suggestions…"
         : ranked.total
           ? `${plural(ranked.total, "product")} found`
-          : closest
-            ? "No exact match. The closest products are listed."
-            : "No products found";
+          : asking
+            ? "Searching…"
+            : cards.length
+              ? `No sealed products. ${plural(cards.length, "single card")} listed.`
+              : closest
+                ? "No exact match. The closest products are listed."
+                : "No products found";
   const market = REGIONS[region].market;
   const today = new Date().toISOString().slice(0, 10);
 
@@ -372,12 +421,22 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
             Showing results for &ldquo;<b className="text-ink">{fixed}</b>&rdquo;
           </p>
         )}
+        {load === "ready" && ranked.total === 0 && asking && (
+          <p className="flex items-center gap-2 px-4 pt-3 text-xs text-muted">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-faint" aria-hidden="true" /> Searching…
+          </p>
+        )}
+        {load === "ready" && ranked.total === 0 && cards.length > 0 && (
+          <p className="break-words px-4 pt-3 text-sm text-muted">
+            Single cards for &ldquo;<b className="text-ink">{found.fixed ?? term}</b>&rdquo;
+          </p>
+        )}
         {load === "ready" && closest && (
           <p className="break-words px-4 pt-3 text-sm text-muted">
             No exact match for &ldquo;<b className="text-ink">{term}</b>&rdquo; in {REGIONS[region].inName}. The closest:
           </p>
         )}
-        {load === "ready" && ranked.total === 0 && !closest && (
+        {load === "ready" && miss && !closest && (
           <p className="break-words px-4 pt-3 text-sm text-muted">
             No product names match &ldquo;{term}&rdquo; in {REGIONS[region].inName}. Try a set name, or a type like &ldquo;ETB&rdquo;, or one of the popular products below.
           </p>
@@ -407,7 +466,7 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
                 </Link>
               );
             }
-            if (o.kind === "all") {
+            if (o.kind === "all" || o.kind === "cards") {
               return (
                 <Link
                   key={o.key}
@@ -417,19 +476,78 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
                   id={optionId(i)}
                   aria-selected={selected}
                   tabIndex={-1}
-                  data-option="all"
+                  data-option={o.kind}
                   onClick={(e) => choose(o, "click", e)}
                   onMouseMove={() => setActive(i)}
                   className={`mt-1 flex min-h-12 items-center justify-between gap-3 border-t border-line px-4 py-2.5 text-sm font-semibold text-brand-strong ${selected ? "bg-raised" : ""}`}
                 >
                   <span className="min-w-0 truncate">{o.label}</span>
                   <span className="flex shrink-0 items-center gap-2 text-muted">
-                    {o.total > options.length - 1 && (
+                    {o.kind === "all" && o.total > options.length - 1 && (
                       <span className="tabular text-xs font-medium" aria-hidden="true">
                         {o.total.toLocaleString("en")}
                       </span>
                     )}
                     <Icon name="arrow-right" size={16} />
+                  </span>
+                </Link>
+              );
+            }
+            if (o.kind === "set") {
+              const s = o.set;
+              return (
+                <Link
+                  key={o.key}
+                  href={o.href}
+                  prefetch={false}
+                  role="option"
+                  id={optionId(i)}
+                  aria-selected={selected}
+                  tabIndex={-1}
+                  data-option="set"
+                  onClick={(e) => choose(o, "click", e)}
+                  onMouseMove={() => setActive(i)}
+                  className={`flex items-center gap-3 px-3 py-2 sm:px-4 ${selected ? "bg-raised" : ""}`}
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded bg-raised text-brand">
+                    <Icon name="grid" size={18} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="line-clamp-1 text-sm font-semibold leading-snug text-ink">{s.name}</span>
+                    <span className="mt-0.5 block truncate text-xs text-muted">
+                      {s.slug.startsWith("pokemon/") ? "Every printing" : "Set"} · {s.cards === 1 ? "1 card" : `all ${s.cards.toLocaleString("en")} cards`} with prices{s.released ? ` · ${s.released.slice(0, 4)}` : ""}
+                    </span>
+                  </span>
+                  <Icon name="arrow-right" size={16} className="shrink-0 text-faint" />
+                </Link>
+              );
+            }
+            if (o.kind === "card") {
+              const h = o.hit;
+              return (
+                <Link
+                  key={o.key}
+                  href={o.href}
+                  prefetch={false}
+                  role="option"
+                  id={optionId(i)}
+                  aria-selected={selected}
+                  tabIndex={-1}
+                  data-option="card"
+                  onClick={(e) => choose(o, "click", e)}
+                  onMouseMove={() => setActive(i)}
+                  className={`flex items-center gap-3 px-3 py-2 sm:px-4 ${selected ? "bg-raised" : ""} ${i > 0 && options[i - 1].kind !== "card" ? "border-t border-line" : ""}`}
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded bg-raised">
+                    <img src={cardImage(h.id)} alt={h.n} width={29} height={40} loading="lazy" decoding="async" className="h-10 w-auto object-contain" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="line-clamp-1 text-sm leading-snug text-ink">{h.n}</span>
+                    <span className="mt-0.5 block truncate text-xs text-muted">
+                      Card · {h.setName}
+                      {h.no ? ` #${h.no}` : ""}
+                      {h.v > 0 ? ` · ${usd(h.v)}` : ""}
+                    </span>
                   </span>
                 </Link>
               );
@@ -492,14 +610,14 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
       action={`/${region}/sealed`}
       method="get"
       role="search"
-      aria-label={big ? "Search sealed products" : "Header search"}
+      aria-label={big ? "Search cards, sets and sealed products" : "Header search"}
       onSubmit={(e) => {
         e.preventDefault();
         if (visible && act >= 0) return choose(options[act], "key");
         if (term) trackSelect("all");
         goAll(term);
       }}
-      className={`relative flex w-full items-center gap-2 rounded-full border border-line bg-surface transition-shadow focus-within:border-brand focus-within:ring-4 focus-within:ring-brand/15 ${big ? "p-1.5 pl-5 shadow-lift" : "h-11 px-3.5 lg:h-10"}`}
+      className={`relative flex w-full items-center gap-2 rounded-full bg-surface transition-shadow focus-within:border-brand focus-within:ring-4 focus-within:ring-brand/15 ${big ? "border-2 border-brand/50 p-1.5 pl-5 shadow-lift" : "h-11 border border-line px-3.5 lg:h-10"}`}
     >
       <Icon name="search" size={big ? 20 : 16} className="text-faint" />
       <input
@@ -533,8 +651,8 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
         aria-activedescendant={visible && act >= 0 ? optionId(act) : undefined}
         // Header box on phones (design pass 2026-12-16): the pill is 20-50px wide beside the icons, so "Search" showed
         // as "S" or "Sear"; below sm the placeholder is transparent and the magnifier says it alone (aria-label unchanged).
-        placeholder={big ? "Search a set or product" : "Search"}
-        aria-label="Search sealed products"
+        placeholder={big ? "Set, card or card number" : "Search"}
+        aria-label="Search by set, card name, card number or product"
         className={`min-w-0 flex-1 bg-transparent outline-none placeholder:text-faint focus-visible:outline-none ${big ? "py-2 text-base" : "text-base max-sm:placeholder:text-transparent lg:text-sm"}`}
       />
       {big && (
