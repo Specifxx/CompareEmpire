@@ -27,13 +27,15 @@ export interface VaultItem {
   /** the market it was added in (US, AU…): the one it is valued in */
   market: string;
   currency: string;
+  /** A single card (lib/card-prices.ts): its set slug, so /collection asks /api/cards/prices/<set>. Its id is cardItemId(). */
+  set?: string;
   /** the market price when added, in the smallest unit of `currency` (0 = unknown) */
   addedCents: number;
   qty: number;
   addedAt: string;
 }
 
-export type PriceFile = { currency?: Record<string, string>; products?: { id: string; prices?: Record<string, { cents: number; url?: string }> }[] };
+export type PriceFile = { currency?: Record<string, string>; products?: { id: string; /** its page, after the market: what the search finds it by */ u?: string; prices?: Record<string, { cents: number; url?: string; /** the price a week ago, on the same basis */ w?: number }> }[] };
 
 export interface ValuedItem extends VaultItem {
   /** today's price per unit in its market, or null when no store has it in stock */
@@ -84,6 +86,26 @@ export function addItem(items: VaultItem[], item: Omit<VaultItem, "qty" | "added
   if (found) return items.map((i) => (itemKey(i) === key ? { ...i, qty: clampQty(i.qty + (item.qty ?? 1)) || 1 } : i));
   const next: VaultItem = { ...item, qty: clampQty(item.qty ?? 1) || 1, addedAt: item.addedAt ?? new Date().toISOString(), addedCents: item.addedCents > 0 ? Math.round(item.addedCents) : 0 };
   return [next, ...items].slice(0, VAULT_MAX_ITEMS);
+}
+
+/** A single card's id in the collection: one entry per TCGplayer product and printing ("Reverse Holofoil"). */
+export const cardItemId = (tcgId: number, printing: string) => `card:${tcgId}:${printing.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+export const isCardItem = (i: Pick<VaultItem, "id">) => i.id.startsWith("card:");
+
+/** The sets whose card prices /collection must fetch. */
+export function cardSets(items: VaultItem[]): string[] {
+  return [...new Set(items.filter((i) => isCardItem(i) && typeof i.set === "string" && /^[a-z0-9-]+$/.test(i.set)).map((i) => i.set!))].sort();
+}
+
+/** Card prices (one /api/cards/prices/<set> answer per set, by cardItemId) folded into the price file, as US-dollar prices in the US market. */
+export function withCardPrices(file: PriceFile | null, sets: { p?: Record<string, { cents: number; w?: number }> }[]): PriceFile {
+  return { ...(file ?? {}), products: [...(file?.products ?? []), ...sets.flatMap((s) => Object.entries(s.p ?? {}).map(([id, US]) => ({ id, prices: { US } })))] };
+}
+
+/** What the member says they paid for one: it replaces the price when added (0 clears it back to unknown). */
+export function setItemCost(items: VaultItem[], key: string, cents: number): VaultItem[] {
+  const c = Number.isFinite(cents) && cents > 0 && cents < 1e9 ? Math.round(cents) : 0;
+  return items.map((i) => (itemKey(i) === key ? { ...i, addedCents: c } : i));
 }
 
 /** qty 0 removes the item. */
@@ -193,7 +215,7 @@ export function shareText(site: string, what: string, t: MarketTotal, since: { f
   const n = t.units === 1 ? "1 item" : `${t.units} items`;
   const pct = since ? pctChange(since.from, since.to) : null;
   const move = pct == null || pct === 0 ? "" : ` (${pct > 0 ? "up" : "down"} ${Math.abs(pct)}% since I added them)`;
-  return `My ${what} collection on ${site}: ${n} worth ${formatMoney(t.nowCents, t.currency)} at today's store prices${move}. Track yours free:`;
+  return `My ${what} collection on ${site}: ${n} worth ${formatMoney(t.nowCents, t.currency)} at today's prices${move}. Track yours free:`;
 }
 
 // ── Browser storage (guarded: blocked storage just means nothing persists) ─────────────────────────────────────────

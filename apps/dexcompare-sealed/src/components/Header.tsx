@@ -12,6 +12,7 @@ import { dealsMenuColumns, guidesMenuColumns, pokemonMenuColumns, setsMenuColumn
 import { ThemeToggle } from "./ThemeToggle";
 import { HeaderPremium } from "./premium/HeaderPremium";
 import { AccountHeaderLink } from "./premium/AccountHeaderLink";
+import { CollectionHeaderLink } from "./vault/CollectionHeaderLink";
 import { CartHeaderLink } from "./cart/CartHeaderLink";
 
 /**
@@ -74,7 +75,7 @@ export function Header({ region, listed }: { region: Region | null; listed?: Rea
   const groups = navGroups(built, undefined, listed);
   return (
     <header className="hdr sticky top-0 z-40 h-[var(--hdr)] border-b border-line bg-bg/80 backdrop-blur-xl">
-      <div className="page flex h-full items-center gap-2 sm:gap-3 lg:gap-2 xl:gap-4">
+      <div className="page flex h-full items-center gap-2 sm:gap-3 lg:gap-1 xl:gap-3">
         <Link href={home} className="flex h-11 shrink-0 items-center rounded-lg" aria-label={`DexCompare${region ? ` ${REGIONS[region].name}` : ""} home`}>
           <Logo wordmark="hidden sm:inline lg:hidden xl:inline" />
         </Link>
@@ -83,6 +84,9 @@ export function Header({ region, listed }: { region: Region | null; listed?: Rea
         </nav>
         {/* The search has the row's spare room (it was a 192px box beside nine nav entries): finding a product is the header's main job. */}
         <div className="hdr-search min-w-0 flex-1 lg:ml-auto lg:min-w-[7rem] lg:max-w-sm">{region ? <SearchBox region={region} size="sm" /> : <SoftSearchBox />}</div>
+        {/* My collection, one tap from every page (owner, 2027-01-02: "quickly navigate to it as well like in riftcompare"). Phones have its tab
+            in the bottom bar. */}
+        <CollectionHeaderLink />
         {/* Premium (owner, 2026-12-25: a drop-down with every feature, on every site): with its word from lg, the star alone below it.
             The phone menu has the same list too (MobileMenu.tsx). */}
         <HeaderPremium region={region} className="hidden lg:block" />
