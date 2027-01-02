@@ -20,7 +20,6 @@ import {
   type FeedKind,
 } from "@/lib/ebay-context";
 import { EBAY_STRIPS_ON, FEED_FIRST_INDEX } from "@/lib/ebay-ads";
-import { mktOrderSeen, type MktArm } from "@/lib/mkt-order";
 import { listingCents, pickListing, type PriceFloor, ebayMayBeBest } from "@/lib/ebay-offer-row";
 import { ebayDeliveredCents, ebayShipCents, pickBestPrice } from "@/lib/best-price";
 import { deliveredTotal } from "@/lib/shipping-rank";
@@ -738,7 +737,7 @@ import { CartAddButton } from "./cart/CartAddButton";
 import { CaseTag } from "./CaseTag";
 
 /**
- * A product's price table with eBay, TCGplayer and Amazon as rows at the TOP of the one table, eBay first, then TCGplayer, then Amazon, then the
+ * A product's price table with eBay, TCGplayer and Amazon as rows at the TOP of the one table, TCGplayer first, then eBay, then Amazon (owner, 2027-01-02: "number 1 TCG Player, number 2 would be eBay, and then number 3 would be Amazon"), then the
  * stores, cheapest first (owner, 2026-12-02: "eBay and TCGplayer should behave exactly like the other store prices … except they have an
  * extra best price tag, are always shown on top, and have coloured buttons"; this reverses the 2026-12-02 Marketplaces block, BUG-02). Every row has the store rows' layout; only the button tells them apart: eBay blue, TCGplayer ink, the cheapest
  * store red, the others soft.
@@ -769,9 +768,9 @@ export function OfferRowsWithEbay({
   maxRows,
 }: {
   rows: StoreRowData[];
-  /** The TCGplayer row, pinned third, under eBay and Amazon (owner, 2026-11-06; OfferTable builds it); null = none. */
+  /** The TCGplayer row, pinned first (owner, 2027-01-02; OfferTable builds it); null = none. */
   tcg?: StoreRowData | null;
-  /** The Amazon row, pinned second, right under eBay (owner, 2026-11-06; OfferTable builds it where the region has an Amazon tag); null = none. Never the best price. */
+  /** The Amazon row, pinned third, under TCGplayer and eBay (owner, 2027-01-02; OfferTable builds it where the region has an Amazon tag); null = none. Never the best price. */
   amazon?: StoreRowData | null;
   region: Region;
   slug: string;
@@ -805,20 +804,14 @@ export function OfferRowsWithEbay({
   const marketBest = top === "tcg" || top === "ebay";
   const ebayRow = <EbayOfferRow key={EBAY_ROW_KEY} region={region} placement={placement} query={query} item={item} cents={cents} age={age} stale={ebayStale} best={top === "ebay"} />;
   type Slot = { key: string; open: boolean; node: ReactNode };
-  // Owner, 2026-11-17 (final): eBay first, then TCGplayer, then Amazon (priced, or the unpriced "Check on Amazon" row), all above the
+  // Owner, 2027-01-02: TCGplayer first, then eBay, then Amazon (priced, or the unpriced "Check on Amazon" row), all above the
   // stores, in the quick view too (they are slots, so a row cap never pushes them below "more listings on the full page").
-  // The marketplace order test (lib/mkt-order.ts, from 8 Dec 2026): outside the US, on the product page (never the quick view or a
-  // pre-order table), where both TCGplayer and Amazon are pinned, arm "local" lists the region's own Amazon above TCGplayer.
-  const mktEligible = region !== "us" && maxRows == null && !preorder && tcg != null && amazon != null;
-  const [mktArm, setMktArm] = useState<MktArm | null>(null);
-  useEffect(() => {
-    if (mktEligible) setMktArm(mktOrderSeen());
-  }, [mktEligible]);
   const tcgSlot: Slot[] = [...(tcg ? [{ key: tcg.key, open: tcg.open, node: <StoreRow key={tcg.key} d={tcg} preorder={preorder} top={top === "tcg"} hint={hint} /> }] : [])];
   const amazonSlot: Slot[] = [...(amazon ? [{ key: amazon.key, open: true, node: <StoreRow key={amazon.key} d={amazon} preorder={preorder} top={false} /> }] : [])];
   const pinSlots: Slot[] = [
+    ...tcgSlot,
     { key: EBAY_ROW_KEY, open: true, node: ebayRow },
-    ...(mktEligible && mktArm === "local" ? [...amazonSlot, ...tcgSlot] : [...tcgSlot, ...amazonSlot]),
+    ...amazonSlot,
   ];
   // The product page's long lists (lib/row-filter.ts, owner 2026-12-09): from FOLD_FROM store rows the cheapest ten stores show under
   // the pinned rows, with "Show all N", a store search and the In stock / Free shipping chips. The pinned rows are never filtered.
@@ -1205,7 +1198,7 @@ export function QuickTcgListings({ region, tiles, searchHref, placement, classNa
                 <span className="line-clamp-2 text-xs leading-tight text-muted">{t.name}</span>
                 <span className="mt-0.5 block whitespace-nowrap text-sm font-extrabold tabular text-ink">{usd(t.priceCents)}</span>
               </span>
-              <span className="shrink-0 text-xs font-semibold text-[#1f6fe5]" aria-hidden>
+              <span className="shrink-0 rounded-md bg-[#1f6fe5] px-3 py-1.5 text-xs font-bold text-white" aria-hidden>
                 View
               </span>
               <span className="sr-only">, on TCGplayer</span>

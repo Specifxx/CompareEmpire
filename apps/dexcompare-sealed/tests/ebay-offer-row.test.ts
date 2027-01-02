@@ -139,20 +139,20 @@ test("the server table: the stores cheapest first, then the eBay row as a search
   assert.ok(!(PLACEMENTS as readonly string[]).includes("listings-price-rows"), "the old block above the table is gone");
 });
 
-test("pinned TCGplayer: fifth, under the stores, eBay and Amazon (owner, 2026-11-06), its own ink button; in the US its offer (the best price when cheapest), elsewhere US$ and never compared, else a search", () => {
+test("pinned TCGplayer: first, above eBay and Amazon (owner, 2027-01-02), its own ink button; in the US its offer (the best price when cheapest), elsewhere US$ and never compared, else a search", () => {
   const tcgOffer = offer("tcgplayer", 4500, true, { storeName: "TCGplayer", storeHost: "tcgplayer.com", url: "https://www.tcgplayer.com/product/1", marketplace: true });
   const offers = [tcgOffer, offer("alpha", 5000), offer("beta", 6000)];
   const us = render(React.createElement(OfferTable, { offers, region: "us", preorder: false, ebay: { slug: "x", query: "X", floor: null, packs: null }, pinned: { productName: "X", tcgplayer: null } }));
   const rows = [...us.matchAll(/<li data-offer-row=""([^>]*)>/g)].map((m) => m[1]);
   assert.equal(rows.length, 5, "eBay, Check on Amazon, TCGplayer and two stores");
-  // Owner, 2026-12-02: eBay, TCGplayer, Amazon are the first rows of the one table, then the stores.
+  // Owner, 2027-01-02: TCGplayer, eBay, Amazon are the first rows of the one table, then the stores.
   assert.ok(us.indexOf('data-ad="listings-offer-row"') < us.indexOf("alpha"), "the marketplaces come before the stores");
   assert.ok(us.indexOf("alpha") < us.indexOf("beta"), "cheapest store first");
-  assert.match(rows[0], /data-ad="listings-offer-row"/, "eBay is the first row");
-  assert.match(rows[1], /data-row="tcgplayer"/, "TCGplayer right under eBay");
-  assert.match(rows[2], /data-row="amazon"/, "Amazon right under TCGplayer");
+  assert.match(rows[0], /data-row="tcgplayer"/, "TCGplayer is the first row");
+  assert.match(rows[1], /data-ad="listings-offer-row"/, "eBay right under TCGplayer");
+  assert.match(rows[2], /data-row="amazon"/, "Amazon right under eBay");
   assert.match(us, /Check Amazon/);
-  assert.doesNotMatch(rows[1], /or-hl/, "a paid row is never tinted (owner, 2026-12-05): the Best price tag alone");
+  assert.doesNotMatch(rows[0], /or-hl/, "a paid row is never tinted (owner, 2026-12-05): the Best price tag alone");
   assert.match(us, /<span class="or-badge">Best price<\/span>/);
   assert.match(us, /data-best="tcg"/);
   assert.doesNotMatch(us, /Best store price|Best deal/, "no store says best store price or best deal when TCGplayer holds the best price (owner, 2026-12-02)");
