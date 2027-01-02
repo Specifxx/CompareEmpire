@@ -10,8 +10,8 @@ test("the Amazon row's button: the stores' own style on the price table (BUG-02,
   assert.match(css, /\.btn-amazon \{[^}]*bg-\[#F5A524\][^}]*text-\[#111\][^}]*hover:bg-\[#DC8A0B\]/s);
   const rows = read("src/components/OfferRows.tsx");
   // one button for the priced "View deal" and the unpriced "Check Amazon" row
-  assert.match(rows, /placement="amazon-table" className=\{`btn-soft /);
-  assert.match(rows, /d\.live \? "View deal" : "Check Amazon"/);
+  assert.match(rows, /"btn-buy" : "btn-store"/);
+  assert.match(rows, /Check on Amazon/);
 });
 
 test("the quick view has a tall, labelled See full page button to the product page", () => {

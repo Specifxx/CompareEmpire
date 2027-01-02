@@ -123,7 +123,7 @@ test("the server table: the stores cheapest first, then the eBay row as a search
   assert.equal(u.searchParams.get("customid"), "dex-us-listings-offer-row");
   assert.equal(u.searchParams.get("_nkw"), "Pokemon Surging Sparks Elite Trainer Box sealed");
   assert.equal(/rel="([^"]*)"/.exec(a[1])![1], REL_SPONSORED);
-  assert.match(a[1], /class="btn-soft /, "the paid row's button is a store's own neutral button (owner, 2026-12-05)");
+  assert.match(a[1], /class="btn-buy /, "the green button (owner, 2027-01-02)");
   assert.match(ebay, /class="ad-pill">Ad</);
   assert.match(html, /Search Surging Sparks Elite Trainer Box on ebay\.com/);
   // no listing yet: the cheapest store is the best price (tint, badge, the one red button)
@@ -151,12 +151,12 @@ test("pinned TCGplayer: first, above eBay and Amazon (owner, 2027-01-02), its ow
   assert.match(rows[0], /data-row="tcgplayer"/, "TCGplayer is the first row");
   assert.match(rows[1], /data-ad="listings-offer-row"/, "eBay right under TCGplayer");
   assert.match(rows[2], /data-row="amazon"/, "Amazon right under eBay");
-  assert.match(us, /Check Amazon/);
+  assert.match(us, /Check on Amazon/);
   assert.doesNotMatch(rows[0], /or-hl/, "a paid row is never tinted (owner, 2026-12-05): the Best price tag alone");
   assert.match(us, /<span class="or-badge">Best price<\/span>/);
   assert.match(us, /data-best="tcg"/);
   assert.doesNotMatch(us, /Best store price|Best deal/, "no store says best store price or best deal when TCGplayer holds the best price (owner, 2026-12-02)");
-  assert.equal([...us.matchAll(/class="btn-primary/g)].length, 1, "one filled button: the best price's, whichever row holds it");
+  assert.equal([...us.matchAll(/class="btn-primary/g)].length, 0, "no button for the cheapest row alone (owner, 2027-01-02)");
   assert.equal([...us.matchAll(/class="btn-tcg/g)].length, 0, "TCGplayer's row wears a store's button (owner, 2026-12-05)");
   assert.equal([...us.matchAll(/class="btn-ad/g)].length, 0, "eBay's row wears a store's button, not the blue ad button (owner, 2026-12-05)");
   assert.match(us, /View deal <span aria-hidden="true">↗<\/span><span class="sr-only"> on TCGplayer<\/span>/, "a store row's label; only the colour differs");
@@ -176,7 +176,7 @@ test("pinned TCGplayer: first, above eBay and Amazon (owner, 2027-01-02), its ow
   assert.match(uk, /data-row="amazon"/, "the unpriced Check on Amazon row is the last row (owner, 2026-11-17)");
   // no match: a TCGplayer search
   const none = render(React.createElement(OfferTable, { offers: [offer("alpha", 5000)], region: "uk", preorder: false, ebay: { slug: "x", query: "X", floor: null, packs: null }, pinned: { productName: "X", tcgplayer: null } }));
-  assert.match(none, />Search <span aria-hidden="true">↗<\/span><span class="sr-only"> on TCGplayer/);
+  assert.match(none, />Check on TCGplayer <span aria-hidden="true">↗<\/span>/);
   assert.match(none, /tcgplayer\.com%2Fsearch%2F/);
 });
 
@@ -308,7 +308,7 @@ test("the product page gives the buy bar the same eBay pick as the table (same f
   assert.match(product, /const ebayPick = ebayBest \? \{ slug: p\.slug, floor: ebayFloor, packs: rowPacks\(type\?\.key, packs\) \} : null;/);
   assert.match(product, /const ebayComparable = marketplaceOf\(r\.region\)\.currency === r\.currency;/);
   assert.match(product, /const ebayBest = ebayComparable && !pre;/, "never on a pre-order");
-  assert.match(product, /pinned=\{\{ productName: p\.name, tcgplayer, amazon: amazonLiveFor\(p\.slug, r\.region\), noAmazon: [^}]*\}\}/, "TCGplayer pinned under eBay in the table, Amazon with this build's price");
+  assert.match(product, /pinned=\{\{ productName: p\.name, tcgplayer, amazon: amazonLiveFor\(p\.slug, r\.region\) \}\}/, "TCGplayer pinned above eBay in the table, Amazon with this build's price");
   const strip = readFileSync(new URL("../src/components/EbayStrip.tsx", import.meta.url), "utf8");
   assert.match(strip, /const bestable = item != null && cents != null && !conditionLabel\(item\.condition\) && ebayMayBeBest\(cents, floor\);/, "only a new listing, not far under the median, can be the best price");
   assert.match(strip, /ebay: EBAY_CAN_BE_BEST && allowGiven && bestable && cents != null && item \? \{ cents, totalCents: ebayDeliveredCents\(cents, ebayShipCents\(item\.ship, item\.price\.currency\)\) \} : null,/, "the table's badge: eBay wins by delivered total where its postage is stated, in either ranking (owner, 2026-12-02)");

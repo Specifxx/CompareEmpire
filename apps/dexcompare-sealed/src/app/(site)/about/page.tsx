@@ -247,7 +247,7 @@ export default function About() {
 
         <h3 id="amazon" className="mb-2 mt-6 font-display text-base font-bold text-ink">Amazon AU</h3>
         <p>
-          On Australian and New Zealand pages, product, set and type pages, pre-orders and the guides carry a &ldquo;Check price on Amazon AU&rdquo;
+          On Australian and New Zealand pages, product, set and type pages, pre-orders and the guides carry a &ldquo;Check on Amazon&rdquo;
           link to amazon.com.au. We show no Amazon price, rating or stock: we don&rsquo;t read Amazon, so the link opens Amazon&rsquo;s own page
           (or its search for the product) and Amazon&rsquo;s page is final. Amazon is never ranked with the stores.
         </p>

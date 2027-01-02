@@ -63,6 +63,9 @@ h2 { font-size: 24px; margin: 36px 0 10px; color: var(--navy); }
 .hero-art img:nth-child(3) { rotate: 5deg; translate: -14% 6%; }
 @media (max-width: 760px) { .hero { grid-template-columns: 1fr; padding: 20px; } .hero-art { display: none; } }
 .btn { display: inline-block; background: var(--spark); color: #fff; font-weight: 900; padding: 12px 20px; border-radius: 999px; text-decoration: none; border: 0; font: inherit; font-weight: 900; cursor: pointer; }
+.btn-buy, .btn-store { display: inline-block; white-space: nowrap; font-size: 14px; font-weight: 800; padding: 8px 12px; border-radius: 999px; text-decoration: none; }
+.btn-buy { background: #15803d; color: #fff; }
+.btn-store { background: #eceff6; color: var(--ink); border: 1px solid var(--line); }
 .btn.ghost { background: #fff; color: var(--navy); border: 2px solid var(--navy); }
 
 /* Cards (budgets, ages, guides) */
@@ -124,7 +127,6 @@ table.prices { width: 100%; border-collapse: separate; border-spacing: 0; backgr
 .prices .amt { width: 1%; font-weight: 900; color: var(--navy); white-space: nowrap; }
 .prices .go { text-align: right; width: 1%; }
 .prices .note { font-weight: 400; font-size: 13px; color: var(--muted); }
-.btn-link { display: inline-block; background: var(--sky); color: #fff; font-weight: 800; padding: 6px 14px; border-radius: 999px; text-decoration: none; }
 .ad { display: inline-block; font-size: 10px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; vertical-align: middle; text-transform: none; letter-spacing: 0; }
 .best { display: inline-block; font-size: 11px; font-weight: 800; color: #fff; background: var(--leaf); border-radius: 999px; padding: 1px 8px; vertical-align: middle; }
 details.more { margin-top: 8px; }

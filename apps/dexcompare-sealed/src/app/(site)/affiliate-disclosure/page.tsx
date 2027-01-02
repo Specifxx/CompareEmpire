@@ -49,7 +49,7 @@ export default function AffiliateDisclosure() {
             <b>TCGplayer</b>, through Impact: TCGplayer offers and searches, marked &ldquo;affiliate link&rdquo;.
           </li>
           <li>
-            <b>Amazon</b>, through the Amazon Associates programme: {amazonList}. &ldquo;Check price on Amazon&rdquo; buttons, links and
+            <b>Amazon</b>, through the Amazon Associates programme: {amazonList}. &ldquo;Check on Amazon&rdquo; buttons, links and
             search rows in the price table, with the statement above beside them.
           </li>
         </ul>
@@ -60,7 +60,7 @@ export default function AffiliateDisclosure() {
         <h2 id="ranking">Commissions never change a ranking</h2>
         <p>
           Every product&rsquo;s stores are ranked by price and stock only: in stock first, then cheapest first. An affiliate link never moves a store up or
-          down. Amazon is never ranked with the stores at all, because we don&rsquo;t read Amazon&rsquo;s prices: its link says &ldquo;Check price on
+          down. Amazon is never ranked with the stores at all, because we don&rsquo;t read Amazon&rsquo;s prices: its link says &ldquo;Check on
           Amazon&rdquo;, and we show no Amazon price, rating, stock or delivery claim. Amazon&rsquo;s own page is final.
         </p>
 

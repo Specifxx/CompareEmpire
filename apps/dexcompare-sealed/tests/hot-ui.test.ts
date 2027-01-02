@@ -158,7 +158,7 @@ test("a set page's button: a hot set keeps hot-set, any other released set gets 
   assert.ok((PLACEMENTS as readonly string[]).includes("set-sealed"));
 });
 
-test("the marketplace panel: eBay's row is always eBay's blue button (every product), and a popular product's 'Popular set' chip sits OUTSIDE the ad link", () => {
+test("the marketplace panel: eBay's row is always the green button (every product), and a popular product's 'Popular set' chip sits OUTSIDE the ad link", () => {
   const props = { region: "us" as const, productName: "30th Celebration Sylveon ex Box", preorder: false, tcgplayer: null };
   const hot = render(React.createElement(MarketplacePanel, { ...props, popular: true }));
   assert.match(hot, /Popular set/);
@@ -167,7 +167,7 @@ test("the marketplace panel: eBay's row is always eBay's blue button (every prod
   const plain = render(React.createElement(MarketplacePanel, props));
   assert.doesNotMatch(plain, /Popular/);
   for (const html of [hot, plain, render(React.createElement(MarketplacePanel, { ...props, region: "nz" as const }))]) {
-    assert.match(html, /class="btn-soft[^"]*"[^>]*>Search eBay/, "eBay's row is an ordinary store button on every panel (owner, 2026-12-05)");
+    assert.match(html, /class="btn-buy[^"]*"[^>]*>Check on eBay/, "the green eBay button on every panel (owner, 2027-01-02)");
     assert.match(html, /customid=dex-[a-z]+-product-marketplace/);
   }
 });
