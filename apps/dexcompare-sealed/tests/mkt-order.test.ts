@@ -18,15 +18,10 @@ test("networks are read from the retailer label; a store is no network", () => {
   assert.equal(mktNetwork("Kunai Games (CA)"), null);
 });
 
-test("arm local only swaps the pinned Amazon and TCGplayer rows, only outside the US on the product page, and adds no words", () => {
+test("the test is over: the table keeps one order, TCGplayer, eBay, Amazon (owner, 2027-01-02)", () => {
   const strip = read("src/components/EbayStrip.tsx");
-  // Only where the arms differ: not the US, not the quick view (maxRows), not a pre-order table, and both rows pinned.
-  assert.match(strip, /const mktEligible = region !== "us" && maxRows == null && !preorder && tcg != null && amazon != null;/);
-  assert.match(strip, /if \(mktEligible\) setMktArm\(mktOrderSeen\(\)\);/);
-  // eBay stays first in both arms; the two slots are the same nodes in either order.
-  assert.match(strip, /\{ key: EBAY_ROW_KEY, open: true, node: ebayRow \},\s+\.\.\.\(mktEligible && mktArm === "local" \? \[\.\.\.amazonSlot, \.\.\.tcgSlot\] : \[\.\.\.tcgSlot, \.\.\.amazonSlot\]\)/);
-  // The old Marketplaces block's CSS reorder is gone with the block.
-  assert.doesNotMatch(read("src/app/globals.css"), /data-mktorder/);
+  assert.doesNotMatch(strip, /mktArm|mktOrderSeen/);
+  assert.match(strip, /\.\.\.tcgSlot,\s+\{ key: EBAY_ROW_KEY, open: true, node: ebayRow \},\s+\.\.\.amazonSlot,/);
 });
 
 test("clicks count once per network per visit, only after a seen, never in the quick view", () => {

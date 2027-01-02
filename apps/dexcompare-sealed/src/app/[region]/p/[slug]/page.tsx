@@ -736,7 +736,7 @@ export default async function ProductPage({ params }: { params: { region: string
             {bf && <BlackFridayStrip {...bf} />}
           </div>
           {/* TCGplayer's listings under the photo: this product first, then its set's. Nothing at all when TCGplayer has none of them. */}
-          <QuickTcgListings region={r.region} tiles={sideTiles} searchHref={tcgplayerSearchUrl(set?.name ?? "", r.region, "tcgplayer-strip-mini")} placement="tcgplayer-strip-mini" className="order-3" />
+          <QuickTcgListings region={r.region} tiles={sideTiles} searchHref={tcgplayerSearchUrl(set?.name ?? "", r.region, "tcgplayer-strip-mini")} placement="tcgplayer-strip-mini" className="order-2" />
           <div className="order-5 min-w-0">
             {/* The price alert, beside the price history (2026-11-12: it was a text link under the whole table and the
                 service held no alerts). RiftCompare's shared alert service emails when it drops (lib/alert-feed.ts, DECISIONS.md 2026-11-02).
@@ -777,7 +777,7 @@ export default async function ProductPage({ params }: { params: { region: string
             floor={ebayFloor}
             most={8}
             note={false}
-            className="order-2 min-w-0"
+            className="order-3 min-w-0"
           />
           <div className="order-4 min-w-0 empty:hidden">
               {showHistory && (
