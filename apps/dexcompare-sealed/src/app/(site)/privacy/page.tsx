@@ -122,6 +122,13 @@ export default function Privacy() {
           no name, email or account, and we don&rsquo;t keep who searched for what. The words of a search that found nothing are counted, as
           described under Analytics.
         </p>
+        <h2 id="scanner-app">The DexCompare Card Scanner app</h2>
+        <p>
+          The iPhone app reads cards on your phone. Camera pictures and photos you pick are never sent to us or anyone else, there is no account, and
+          your collection is stored only on your phone: deleting the app deletes it. The app has no ads, analytics or trackers. It downloads the card
+          list and prices from GitHub and card pictures from TCGplayer; those servers see your IP address, as any website does. Links in the app open
+          this site, where the rest of this policy applies.
+        </p>
         <h2>Server logs</h2>
         <p>
           The host (Vercel) keeps ordinary request logs for a short time for security and debugging, as every web host does. We do not use
