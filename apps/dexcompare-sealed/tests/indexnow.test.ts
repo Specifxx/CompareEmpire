@@ -97,7 +97,7 @@ test("the engines hear of every product page open to them, not only the ones the
   const products = JSON.parse(read("data/public/products.json"));
   const open = openProductPages("https://dexcompare.io", stats, products);
   assert.equal(new Set(open.map((p) => p.url)).size, open.length, "no address twice");
-  for (const p of open) assert.match(p.url, /^https:\/\/dexcompare\.io\/(us|au|uk|ca|nz|eu|sg|ae)\/p\/[a-z0-9-]+$/);
+  for (const p of open) assert.match(p.url, /^https:\/\/dexcompare\.io\/(us|au|uk|ca|nz|eu|sg|ae|kr)\/p\/[a-z0-9-]+$/);
   assert.ok(open.some((p) => p.url.includes("/eu/p/")), "EU, NZ and SG pages are closed to Googlebot only");
   const stat = (o: object) => ({ productId: "1", market: "UK", inStockStores: 0, listedStores: 0, marketplaceOpen: false, lowestPriceCents: null, ...o });
   const one = [{ id: "1", slug: "a-box", productType: "Booster Box" }];
