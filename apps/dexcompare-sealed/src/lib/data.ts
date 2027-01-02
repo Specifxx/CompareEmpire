@@ -9,6 +9,7 @@ import { JAPANESE_TYPE_LABELS, typeRank } from "./sealed-title";
 import { jaSetOf } from "./sets-ja";
 import { rankOffers } from "./sealed-offers";
 import { cheaperDeliveryFirst } from "./shipping";
+import { isMirrorMarket } from "./ships-abroad";
 import { isMarketplace, STORE_BY_KEY, storeHost, TCGPLAYER } from "./stores";
 import { cardOpen } from "./compact";
 import { PRODUCT_RELEASES, productRelease } from "./product-releases";
@@ -493,9 +494,9 @@ export async function setPhotos(setCode: string): Promise<SetPhoto[]> {
   const rows = await prisma.product.findMany({
     where: { setCode, imageUrl: { not: null } },
     take: 80,
-    select: { productType: true, imageUrl: true, stats: { select: { listedStores: true } } },
+    select: { productType: true, imageUrl: true, stats: { select: { market: true, listedStores: true } } },
   });
-  return rows.map(({ stats, ...p }) => ({ ...p, listedStores: stats.reduce((n, s) => n + s.listedStores, 0) }));
+  return rows.map(({ stats, ...p }) => ({ ...p, listedStores: stats.reduce((n, s) => n + (isMirrorMarket(s.market) ? 0 : s.listedStores), 0) }));
 }
 
 /**
@@ -504,8 +505,10 @@ export async function setPhotos(setCode: string): Promise<SetPhoto[]> {
  */
 export async function setStoreReach(setCode: string): Promise<{ stores: number; markets: number }> {
   const rows = await prisma.offer.groupBy({ by: ["store"], where: { store: { not: TCGPLAYER.key }, product: { setCode } } });
-  const markets = new Set(rows.flatMap((r) => STORE_BY_KEY.get(r.store)?.market ?? []));
-  return { stores: rows.length, markets: markets.size };
+  // A US store shown in Korea too (lib/ships-abroad.ts) is one store, in one market.
+  const own = rows.filter((r) => !STORE_BY_KEY.get(r.store)?.mirrorOf);
+  const markets = new Set(own.flatMap((r) => STORE_BY_KEY.get(r.store)?.market ?? []));
+  return { stores: own.length, markets: markets.size };
 }
 
 // The headline set products a buyer prices a new set by. The release calendar

@@ -9,7 +9,7 @@
 //
 // Nothing here touches the network or the database; everything is tested in tests/shipping-probe.test.ts.
 
-export type ProbeMarket = "AU" | "NZ" | "US" | "UK" | "CA" | "EU" | "SG" | "AE";
+export type ProbeMarket = "AU" | "NZ" | "US" | "UK" | "CA" | "EU" | "SG" | "AE" | "KR";
 export const PROBE_MARKETS: readonly ProbeMarket[] = ["AU", "NZ", "US", "UK", "CA", "EU", "SG"];
 
 // ── Addresses ───────────────────────────────────────────────────────────────
@@ -66,6 +66,9 @@ export const PROBE_ADDRESSES: Record<ProbeMarket, ProbeAddress[]> = {
   SG: [{ id: "sg", label: "Singapore", country: "Singapore", countryCode: "SG", zip: "018989" }],
   // AE is not in PROBE_MARKETS yet: no UAE shipping has been measured, so the table shows none.
   AE: [{ id: "dxb", label: "Dubai", country: "United Arab Emirates", countryCode: "AE", zip: "" }],
+  // Korea has no stores of its own here: US stores are quoted to Seoul (scripts/probe-shipping-rates.ts --market=US --to=KR), to learn
+  // which of them really post there.
+  KR: [{ id: "sel", label: "Seoul", country: "South Korea", countryCode: "KR", province: "KR-11", zip: "04524" }],
   // A eurozone store ships across borders at different rates; Spain needs a province at Shopify's checkout, the others do not.
   EU: [
     { id: "es", label: "Madrid", country: "Spain", countryCode: "ES", province: "M", zip: "28001" },

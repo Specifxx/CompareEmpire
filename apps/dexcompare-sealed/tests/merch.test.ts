@@ -64,7 +64,7 @@ test("quota: small fixed slices of the existing allowances, never on top of them
 test("links: every merch placement is registered and every row is tagged in every region", () => {
   for (const p of ["merch-ebay", "merch-quickview-ebay", "merch-tcgplayer", "merch-chase-tcgplayer", "merch-chase-ebay"]) assert.ok((PLACEMENTS as readonly string[]).includes(p), p);
   for (const p of ["merch-amazon", "merch-amazon-quickview"]) assert.ok((AMAZON_PLACEMENTS as readonly string[]).includes(p), p);
-  for (const region of ["us", "au", "uk", "ca", "nz", "eu", "sg", "ae"] as const) {
+  for (const region of ["us", "au", "uk", "ca", "nz", "eu", "sg", "ae", "kr"] as const) {
     for (const i of MERCH_ITEMS) {
       for (const r of merchRows({ item: i, region, ebay: [], on: "page" })) {
         if (r.kind === "amazon") {

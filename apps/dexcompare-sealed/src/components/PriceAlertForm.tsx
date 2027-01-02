@@ -28,7 +28,7 @@ const hint: CSSProperties = { fontSize: 12, opacity: 0.75, margin: "8px 0 0" };
 const defaultButton: CSSProperties = { marginTop: 12, padding: "8px 16px", borderRadius: 8, border: "1px solid currentColor", background: "transparent", color: "inherit", font: "inherit", fontWeight: 600, cursor: "pointer" };
 const hidden: CSSProperties = { position: "absolute", left: -10000, width: 1, height: 1, overflow: "hidden" };
 
-const SYMBOL: Record<string, string> = { US: "US$", CA: "CA$", AU: "A$", NZ: "NZ$", SG: "S$", UK: "£", EU: "€" };
+const SYMBOL: Record<string, string> = { US: "US$", KR: "US$", CA: "CA$", AU: "A$", NZ: "NZ$", SG: "S$", UK: "£", EU: "€" };
 
 /** 10% under today's price, rounded down to a whole unit (the service's suggestedTarget). */
 export function suggestTarget(cents: number): number {
@@ -163,7 +163,7 @@ export function PriceAlertForm({
     <form className={className} style={box} onSubmit={submit}>
       <strong style={{ fontSize: 15 }}>Email me when the price drops</strong>
       <label style={label} htmlFor={`pa-target-${productId}`}>
-        When a {region} store has it for {sym || "this price"} or less
+        When a {region === "KR" ? "US" : region} store has it for {sym || "this price"} or less
       </label>
       <input id={`pa-target-${productId}`} name="target" inputMode="decimal" required defaultValue={start} placeholder={start || "45"} style={field} autoComplete="off" />
       <label style={label} htmlFor={`pa-email-${productId}`}>

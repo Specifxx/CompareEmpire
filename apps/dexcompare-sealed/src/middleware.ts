@@ -1,11 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-// /AU/… → /au/… (308). Only the seven region prefixes, only when the first
+// /AU/… → /au/… (308). Only the region prefixes, only when the first
 // segment is not already lowercase: a next.config.js redirect can't do this,
 // because its sources match case-insensitively (a "/AU/:path*" rule would
 // match /au and loop) and its destinations can't lowercase a parameter.
 // Everything else passes straight through untouched.
-const UPPER = /^\/(AU|NZ|US|UK|CA|EU|SG)(?=\/|$)/i;
+const UPPER = /^\/(AU|NZ|US|UK|CA|EU|SG|AE|KR)(?=\/|$)/i;
 
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
@@ -22,5 +22,5 @@ export function middleware(req: NextRequest) {
 // (checked: /au never enters the middleware, /Au is a plain 404), so this runs
 // only on the exact upper-case prefixes and costs the ordinary pages nothing.
 export const config = {
-  matcher: ["/(AU|NZ|US|UK|CA|EU|SG)", "/(AU|NZ|US|UK|CA|EU|SG)/:path*"],
+  matcher: ["/(AU|NZ|US|UK|CA|EU|SG|AE|KR)", "/(AU|NZ|US|UK|CA|EU|SG|AE|KR)/:path*"],
 };

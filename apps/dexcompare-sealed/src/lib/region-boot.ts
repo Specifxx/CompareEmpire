@@ -23,6 +23,11 @@ export interface RegionBootOptions {
   fallback: string;
   /** JS expression for the page's region from `p` (the path) and `s` (its first segment); null for a page of no region. */
   pageRegion: string;
+  /**
+   * Regions whose pages no hreflang names (Google is not asked to read them), with the paths every region has: a person from one of them
+   * is moved to the same path in theirs all the same. region → RegExp source for the path after "/<region>".
+   */
+  unlisted?: Record<string, string>;
 }
 
 export const BOT_UA_SOURCE = "bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|lighthouse|headless|preview|facebookexternalhit|embedly|whatsapp";
@@ -40,7 +45,8 @@ if(C.indexOf(want)<0){var z="";try{z=Intl.DateTimeFormat().resolvedOptions().tim
 want=${JSON.stringify(o.fallback)};var Z=${JSON.stringify(o.zones)};for(var i=0;i<Z.length;i++)if(new RegExp(Z[i][1]).test(z)){want=Z[i][0];break}}
 if(want===page)return;
 var H=${JSON.stringify(o.hreflang)};
-var alt=function(){var l=document.querySelector('link[rel="alternate"][hreflang="'+H[want]+'"]');if(!l||!l.href)return null;var u=new URL(l.href,location.href);return u.pathname!==p?u.pathname:null};
+var U=${JSON.stringify(o.unlisted ?? {})};
+var alt=function(){var l=document.querySelector('link[rel="alternate"][hreflang="'+H[want]+'"]');if(!l||!l.href){var w=U[want],t=p.slice(page.length+1);return w&&new RegExp(w).test(t)?"/"+want+t:null}var u=new URL(l.href,location.href);return u.pathname!==p?u.pathname:null};
 var from=null;try{from=sessionStorage.getItem("geo-from")}catch(e){}
 if(from===p)return;
 d.setAttribute("data-geo","pending");

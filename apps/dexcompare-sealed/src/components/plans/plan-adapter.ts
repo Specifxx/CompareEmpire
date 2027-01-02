@@ -79,7 +79,7 @@ export function useMemberInfo(given: MemberInfo | null | undefined): MemberInfo 
   return given ?? mine;
 }
 
-const SYMBOL: Record<string, string> = { US: "US$", CA: "C$", AU: "A$", NZ: "NZ$", SG: "S$", UK: "£", EU: "€" };
+const SYMBOL: Record<string, string> = { US: "US$", KR: "US$", CA: "C$", AU: "A$", NZ: "NZ$", SG: "S$", UK: "£", EU: "€" };
 const cash = (c: number, region: string) => `${SYMBOL[region.toUpperCase()] ?? ""}${(c / 100).toFixed(2)}`;
 function watchRow(w: Watch) {
   const inStock = w.priceCents != null && w.priceCents > 0;

@@ -13,7 +13,7 @@ import { findBannedCopy } from "../src/lib/copy-rules";
 import { money } from "../src/lib/format";
 import { packsFor, perPackCents } from "../src/lib/packs";
 import { preorderPath } from "../src/lib/preorder-guides";
-import { REGION_LIST, isRegion, type Market } from "../src/lib/regions";
+import { OWN_PRICE_REGIONS, isRegion, type Market } from "../src/lib/regions";
 import { RRP_NOTE, usMsrpCents } from "../src/lib/rrp";
 import { TYPE_BY_SLUG } from "../src/lib/sealed-title";
 import { SET_BY_CODE, SET_BY_SLUG } from "../src/lib/sets";
@@ -91,11 +91,11 @@ test("candidate sets: the soonest upcoming booster-box set first, then the newes
   assert.ok(candidateSets("2027-02-06")[0].releaseDate <= "2027-02-06", "after release, the newest released set leads");
 });
 
-test("market lines: every market in REGION_LIST order, its cheapest OPEN listing of the set and type, per pack from packs.ts", () => {
+test("market lines: every market in OWN_PRICE_REGIONS order, its cheapest OPEN listing of the set and type, per pack from packs.ts", () => {
   const lines = marketLines([...CARDS, card("AU", "me6", BOX, 30000, 0), card("AU", "me6", BOX, 99999, 2)], "me6", BOX);
   assert.deepEqual(
     lines.map((l) => l.r.region),
-    REGION_LIST.map((r) => r.region),
+    OWN_PRICE_REGIONS.map((r) => r.region),
   );
   const au = lines.find((l) => l.r.region === "au")!;
   assert.equal(au.p?.lowestPriceCents, 33500, "a closed listing (no store, no marketplace) is never the cheapest");
@@ -148,7 +148,7 @@ test("the body: every market's price in its own currency, US MSRP on the US row 
 test("the body links into every region: product, pre-order, type, set, cheapest-per-pack and release pages that exist", () => {
   const html = render();
   const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-  for (const r of REGION_LIST.filter((x) => x.region !== "ae")) {
+  for (const r of OWN_PRICE_REGIONS.filter((x) => !["ae", "kr"].includes(x.region))) {
     for (const p of ["/type/booster-boxes", "/cheapest-packs", "/releases"]) assert.ok(hrefs.includes(`/${r.region}${p}`), `${r.region}${p}`);
     assert.ok(hrefs.includes(preorderPath(r.region, "me6")!), `${r.region}: the Delta Reign pre-order page`);
   }

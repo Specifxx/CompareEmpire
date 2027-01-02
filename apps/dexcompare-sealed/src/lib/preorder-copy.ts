@@ -7,7 +7,7 @@ import { hubTitle, type HubTitle } from "./hub-copy";
 import { packsFor, packsForLabel, perPackCents } from "./packs";
 import { guideShowsMsrp, type PreorderGuide } from "./preorder-guides";
 import { formatRelease } from "./release";
-import { REGION_LIST, type RegionInfo } from "./regions";
+import { OWN_PRICE_REGIONS, type RegionInfo } from "./regions";
 import { usMsrpCents } from "./rrp";
 import { offerStock, rankOffers, type SealedOffer } from "./sealed-offers";
 import { TYPE_BY_LABEL, type TypeKey } from "./sealed-title";
@@ -280,7 +280,7 @@ export function preorderSummary(groups: readonly PreorderGroup[], storesChecked:
 /** The line under the strip: how far the set reaches across every market (setStoreReach), or null without data. */
 export function reachLine(set: Pick<PokemonSet, "name">, reach: { stores: number; markets: number } | null): string | null {
   if (!reach || !reach.stores) return null;
-  const all = reach.markets === REGION_LIST.length;
-  const seven = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][REGION_LIST.length] ?? String(REGION_LIST.length);
+  const all = reach.markets === OWN_PRICE_REGIONS.length;
+  const seven = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][OWN_PRICE_REGIONS.length] ?? String(OWN_PRICE_REGIONS.length);
   return `Across ${all ? "all" : "the"} ${seven} markets we compare, ${plural(reach.stores, "store")} ${reach.stores === 1 ? "lists" : "list"} ${set.name}${all ? "" : `, in ${reach.markets} of them`}.`;
 }

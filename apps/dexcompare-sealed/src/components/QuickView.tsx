@@ -87,7 +87,7 @@ function load(api: string): Promise<Data | null> {
 // card's data-qv attributes when it has them, else the region and slug read from the href (/<region>/p/<slug>), with the name and
 // photo the link itself shows until the response brings the product's own. Links inside the quick view, and on the product's own
 // page, navigate as usual.
-const PRODUCT_PATH = /^\/(au|nz|us|uk|ca|eu|sg)\/p\/([^/?#]+)\/?$/;
+const PRODUCT_PATH = /^\/(au|nz|us|uk|ca|eu|sg|ae|kr)\/p\/([^/?#]+)\/?$/;
 interface Target {
   region: Region;
   slug: string;

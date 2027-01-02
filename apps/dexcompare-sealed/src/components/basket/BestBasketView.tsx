@@ -41,7 +41,7 @@ interface Answer {
   otherCheckouts?: Record<string, Record<string, string>>;
 }
 
-const PAGE = /^\/(au|nz|us|uk|ca|eu|sg)\/p\/([a-z0-9][a-z0-9-]*)\/?$/;
+const PAGE = /^\/(au|nz|us|uk|ca|eu|sg|ae|kr)\/p\/([a-z0-9][a-z0-9-]*)\/?$/;
 
 /** The shortlist's products in this region, one line each (the most copies saved from any one store). */
 export function basketLinesFrom(cart: CartLine[], region: Region): { slug: string; qty: number }[] {
