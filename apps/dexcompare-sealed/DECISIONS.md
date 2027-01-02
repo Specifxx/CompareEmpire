@@ -5429,3 +5429,14 @@ compares shouldn't just be like a sealed product website ... and also get those 
   the 24 January read, in small batches, dearest first.
 - **Overlap to settle then:** TCG Prices' `/singles` also shows Google Pokémon cards. Under "one site per game" one of the two should stop.
 - The card search box and `/card-prices/search` are a separate change (another branch).
+
+## 2027-01-02: The search box finds sets and card numbers
+
+Owner, on mydextcg.com's search bar: "if you like search a set or a card number, like the search bar should also still work as well."
+
+- The box lists the sets the words name ("obsidian flames", "blb"), then sealed products, then single cards, then "See all N cards". A printed number ("199/165", "fdn 101") finds
+  the card; a mistyped name is put right and the page says what it read. Enter goes to the card results when only cards match.
+- `lib/card-find.ts` (set names, codes, mistyped words) is the same file on DexCompare, MTG Compare and the sealed card sites; change all of them.
+- The words typed go to this site's own card search only (one CDN copy per query), never anywhere else.
+- `tests/card-find.test.ts`, `tests/card-suggest.test.ts`.
+- A Pokémon's name offers the list of its cards (`/card-prices/pokemon/<name>`) when that list is one search engines may read.
