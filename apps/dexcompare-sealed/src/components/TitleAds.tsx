@@ -3,7 +3,7 @@
 // page's title (owner, 2026-12-30: "Why are the TCGPlayer ads listings at the bottom of every page. They
 // should be higher up or on the sides"). From GUTTER_MIN up they stand down both sides (GutterAds); at every narrower width, phones,
 // tablets and small laptops, this one compact strip leads the page, and the page has no second block below its content
-// (LayoutInlineAds looks for [data-title-ads]). Never above the title: the banner there went for good on 21 December.
+// (the layouts' own block under the content went on 2 January 2027). Never above the title: the banner there went for good on 21 December.
 //
 //   • The rails' own picks (useRailTiles: sealed and hot singles, most popular first), or the page's own set first where it hands them over.
 //   • Small "Ad" pill, rel sponsored, placements `title-ebay` and `phone-tcg-top`. TCGplayer's prices in US$. eBay's tiles
@@ -23,7 +23,7 @@ import { OutboundLink } from "./OutboundLink";
 import { useRailTiles } from "./RailTiles";
 import { useSoftRegion } from "./RegionSuggest";
 
-/** The off switch: with it false the block below the content draws again. */
+/** The off switch. */
 export const TITLE_ADS_ON: boolean = true;
 /** Padding 16 + head 20 + gap 6 + tiles 120. */
 export const TITLE_ADS_H = 162;

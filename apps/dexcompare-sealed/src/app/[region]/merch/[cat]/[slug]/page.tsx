@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AMAZON_PRICE_DISCLAIMER } from "@/components/AmazonPrice";
@@ -61,6 +62,7 @@ export default function MerchItemPage({ params }: { params: { region: string; ca
           {cell && <p className="mt-2 text-xs text-faint">* {AMAZON_PRICE_DISCLAIMER}</p>}
         </div>
       </div>
+      <TitleAds className="mt-8" />
       {more.length > 0 && (
         <Section id="more" title={`More ${c.name.toLowerCase()}`} href={merchPath(r.region, c.slug)} linkLabel={`All ${c.name.toLowerCase()}`}>
           <MerchGrid items={more} region={r.region} />

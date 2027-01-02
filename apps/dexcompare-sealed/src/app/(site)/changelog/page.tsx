@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import type { Metadata } from "next";
 import { CHANGES, changeDate } from "@/lib/changelog";
 import { SITE_NAME } from "@/lib/site";
@@ -23,6 +24,7 @@ export default function ChangelogPage() {
         </a>
         .
       </p>
+      <TitleAds />
       <ol className="mt-8 grid gap-5">
         {CHANGES.map((c) => (
           <li key={c.date + c.what} className="border-l-2 border-line pl-4">

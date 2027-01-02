@@ -57,7 +57,7 @@ test("the strip leads the page: under the title below the rails' width, compact,
   assert.equal((await import("../src/components/InlineAds")).PHONE_TCG_HIDE, "", "so the strip shows at every width");
 });
 
-test("every list, set, guide and tool page has the strip once, never above its title; the layouts' lower block then stays away", () => {
+test("every list, set, guide and tool page has the strip once, never above its title", () => {
   const found = readdirSync(new URL("../src/app/", import.meta.url), { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".tsx") && read(`src/app/${f}`).includes("<TitleAds"));
   assert.ok(found.length >= 36, `${found.length} pages`);
   for (const f of found) {
@@ -67,9 +67,27 @@ test("every list, set, guide and tool page has the strip once, never above its t
     assert.ok(h1 === -1 || h1 < at, `${f}: under the title`);
   }
   for (const f of ["src/app/[region]/page.tsx", "src/app/(site)/page.tsx", "src/app/[region]/p/[slug]/page.tsx"]) assert.doesNotMatch(read(f), /<TitleAds/, `${f} has its own places`);
-  const s = read("src/components/InlineAds.tsx");
-  assert.equal(s.match(/useTitleAds\(/g)?.length, 3, "both layout blocks ask");
   assert.match(read("src/app/(site)/layout.tsx"), /<SiteAdsProvider>\{children\}/);
+});
+
+// 2 Jan 2027 (owner: "why is the tcgplayer ad still at the bottom for some pages"): a page without the strip fell back to the layouts'
+// block under its content (collection, cart, watches, the forum). The fallback is gone, so a page says here if it has no strip.
+test("no layout draws an ad block under the content, and every page has the strip or is on this list", () => {
+  for (const f of ["src/app/[region]/layout.tsx", "src/app/(site)/layout.tsx", "src/components/SiteAds.tsx"]) assert.doesNotMatch(code(f), /InlineAds/, f);
+  const OWN = ["[region]/page.tsx", "(site)/page.tsx", "[region]/p/[slug]/page.tsx"];
+  // The words come first: legal and trust pages, sign-in, forms, and the plans, which lead their own page.
+  const NO_AD = ["about", "methodology", "how-we-pick-stores", "our-sites", "contact", "feedback", "list-your-store", "terms", "privacy", "affiliate-disclosure", "account/verify", "advertise", "advertise/thanks", "widgets", "premium", "premium/return", "premium/restock-alerts"].map((p) => `(site)/${p}/page.tsx`);
+  // Drawn by the component the page hands over to.
+  const BY: Record<string, string> = { SaleSeasonPage: "SaleSeasonPage", HolidaySalePage: "HolidaySalePage", WeeklyChartView: "WeeklyChartView", SignIn: "account/ProfileHub" };
+  const pages = readdirSync(new URL("../src/app/", import.meta.url), { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith("page.tsx"));
+  const bare = pages.filter((f) => {
+    if (OWN.includes(f) || NO_AD.includes(f)) return false;
+    const t = read(`src/app/${f}`);
+    if (t.includes("<TitleAds") || /redirect\(/i.test(t)) return false;
+    if (/from "[^"]*(?:Browse|StoreListing)"/.test(t)) return false;
+    return !Object.entries(BY).some(([k, c]) => t.includes(k) && read(`src/components/${c}.tsx`).includes("<TitleAds"));
+  });
+  assert.deepEqual(bare, []);
 });
 
 test("the set page's title row wraps, so the long share button never squeezes the title and pushes the top strip off the first screen", () => {

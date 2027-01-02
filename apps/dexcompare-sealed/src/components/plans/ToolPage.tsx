@@ -63,7 +63,10 @@ export function ToolPage({
   through,
   region,
   switcher,
+  ad,
 }: {
+  /** The site's ad strip, drawn under the title. */
+  ad?: ReactNode;
   id: GoldTool["id"];
   market: string;
   marketLabel: string;
@@ -156,6 +159,7 @@ export function ToolPage({
           <span>{marketLabel} · independent stores{through ? ` · ${new Date(`${through}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}` : ""}</span>
         </div>
       </header>
+      {ad}
 
       {live && (
         <div className="pl-filters">

@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { RegionBoard } from "./RegionBoard";
 import { boxingCount, boxingMoney, boxingPct, boxingRegions, boxingRows, LIVE_FROM, REGION_FLAG, REGION_NAME, REGION_SHORT, type BoxingItem, type BoxingRegion } from "./types";
 
@@ -18,11 +18,13 @@ export interface BoxingLandingProps {
   lights: readonly [string, string, string];
   /** A region's own list of today's deals, linked under its prices. */
   more?: (region: BoxingRegion) => { href: string; label: string } | null;
+  /** The ad strip, right under the poster (never below the prices). */
+  ad?: ReactNode;
 }
 
 const photo = (id: number) => `/bd26/${id}.webp`;
 
-export function BoxingLanding({ game, items, poster, href, lights, more }: BoxingLandingProps) {
+export function BoxingLanding({ game, items, poster, href, lights, more, ad }: BoxingLandingProps) {
   const regions = boxingRegions(items);
   const n = boxingCount(items);
   const live = Date.now() >= LIVE_FROM;
@@ -60,6 +62,7 @@ export function BoxingLanding({ game, items, poster, href, lights, more }: Boxin
 
       <section id="prices" className="bxl-board">
         <div className="bxl-in">
+          {ad}
           <div className="bxl-tabs" role="group" aria-label="Region">
             {regions.map((r) => (
               <button key={r} type="button" data-pick={r} className="bxl-tab">

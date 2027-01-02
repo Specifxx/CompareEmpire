@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import type { Metadata } from "next";
 import { CartListView } from "@/components/cart/CartListView";
 
@@ -22,6 +23,7 @@ export default function CartPage() {
       <p className="mt-2 text-sm opacity-75">
         The store prices you saved, with one checkout for each store. DexCompare sells nothing. Your shortlist stays in this browser.
       </p>
+      <TitleAds className="mb-5 mt-4" />
       <CartListView />
     </div>
   );

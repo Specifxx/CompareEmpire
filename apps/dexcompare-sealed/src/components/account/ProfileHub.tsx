@@ -1,5 +1,6 @@
 "use client";
 
+import { TitleAds } from "@/components/TitleAds";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { startShown } from "@/lib/giveaway";
 import { ACCOUNT_SITE as S } from "@/lib/account-site";
@@ -188,6 +189,7 @@ export function ProfileHub({ info }: { info: StoredPremium }) {
       {/* An account with nothing saved opens on one tap to save something (owner, 2027-01-01); everyone else has it under the tiles. */}
       {start ? <div className="mb-4">{picks}</div> : null}
       <ProfileCard info={info} onProfile={setProfile} editSignal={editSignal} />
+      <TitleAds className="" />
 
       <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <Tile

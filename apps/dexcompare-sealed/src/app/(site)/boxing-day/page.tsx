@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import { BoxingLanding } from "@/components/boxing/BoxingLanding";
 import "@/components/boxing/boxing.css";
 import { withLivePrices, type BoxingItem, type BoxingRegion } from "@/components/boxing/types";
@@ -31,6 +32,7 @@ export default async function Page() {
   return (
     <BoxingLanding
       game={content.game}
+      ad={<TitleAds className="mb-6" />}
       items={withLivePrices(ITEMS, (slug, r) => live.get(`${r}:${slug}`) ?? null)}
       poster={content.poster}
       lights={content.lights as [string, string, string]}

@@ -1,6 +1,7 @@
 // The beta forum (docs/forum.md). Force-dynamic and held by the CDN like the data
 // pages (next.config.js CDN_PAGES); the browser then fetches the newest posts from
 // GitHub itself, so the CDN copy only has to carry the HTML for search engines.
+import { TitleAds } from "@/components/TitleAds";
 import type { Metadata } from "next";
 import { ForumApp } from "@/components/forum/Forum";
 import "@/components/forum/forum.css";
@@ -24,7 +25,7 @@ export default async function Page() {
   const forum = await readForum(FORUM_SITE, 0);
   return (
     <div className="page py-6">
-      <ForumApp site={FORUM_SITE} initial={forum} now={Date.now()} />
+      <ForumApp site={FORUM_SITE} initial={forum} now={Date.now()} ad={<TitleAds className="mb-5 mt-4" />} />
     </div>
   );
 }
