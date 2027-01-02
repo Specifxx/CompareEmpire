@@ -9,7 +9,7 @@
 // Cardmarket product. A pair is used only when it is one to one. Pure: no fs, no network.
 
 import { codeKey, setCodes } from "./card-find";
-/** Off since the start: thin reference pages wait for the owner's go (the sealed pages are the site in Google). */
+/** Single cards: off since the start, 28,800 pages Google would read as one. The hub, set and Pokémon lists it may read: lib/card-google.ts. */
 export const CARD_PAGES_IN_GOOGLE = false;
 export const CARDS_HUB = "/card-prices";
 /**

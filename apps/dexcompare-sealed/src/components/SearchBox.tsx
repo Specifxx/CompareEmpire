@@ -515,7 +515,7 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
                   <span className="min-w-0 flex-1">
                     <span className="line-clamp-1 text-sm font-semibold leading-snug text-ink">{s.name}</span>
                     <span className="mt-0.5 block truncate text-xs text-muted">
-                      Set · {s.cards === 1 ? "1 card" : `all ${s.cards.toLocaleString("en")} cards`} with prices{s.released ? ` · ${s.released.slice(0, 4)}` : ""}
+                      {s.slug.startsWith("pokemon/") ? "Every printing" : "Set"} · {s.cards === 1 ? "1 card" : `all ${s.cards.toLocaleString("en")} cards`} with prices{s.released ? ` · ${s.released.slice(0, 4)}` : ""}
                     </span>
                   </span>
                   <Icon name="arrow-right" size={16} className="shrink-0 text-faint" />

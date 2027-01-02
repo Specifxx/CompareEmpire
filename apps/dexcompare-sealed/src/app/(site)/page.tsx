@@ -2,6 +2,7 @@ import { SinceHome } from "@/components/account/SinceHome";
 import { DayBar } from "@/components/plans/DayBar";
 import { heroTries, HomeStory, homeStories } from "@/components/home/HomeStory";
 import { SearchTries } from "@/components/home/SearchTries";
+import { HomeCards } from "@/components/home/HomeCards";
 import { HomeMoving } from "@/components/home/HomeMoving";
 import { homeCases } from "@/lib/home-cases";
 import { CompareTag } from "@/components/home/CompareTag";
@@ -54,8 +55,8 @@ import { storesInMarket } from "@/lib/stores";
 // the default region's ten most-stocked products (lib/picks.ts), read from the public data files, so a crawler's first fetch has them. It reads no cookie, header or session: one copy for all.
 export const dynamic = "force-dynamic";
 
-const TITLE = `${SITE_NAME} — Pokémon sealed prices & stock from ${STORES.length} stores`;
-const DESCRIPTION = `Compare Pokémon sealed prices and stock across ${STORES.length} independent stores in ${REGION_LIST.length} regions. Booster boxes, ETBs and more, cheapest in stock first.`;
+const TITLE = `${SITE_NAME} — Pokémon card & sealed prices from ${STORES.length} stores`;
+const DESCRIPTION = `Compare Pokémon booster box and ETB prices across ${STORES.length} stores in ${REGION_LIST.length} regions, and look up the price of any English Pokémon card.`;
 
 /**
  * The landing page's metadata. hreflang: the seven region homes, and x-default this page, the region chooser that every region
@@ -79,7 +80,7 @@ const HERO_LINKS: Way[] = [
   { href: sectionHref(X_DEFAULT_REGION, "cases"), label: "Cases", icon: "sets" },
   { href: sectionHref(X_DEFAULT_REGION, "etbs"), label: "Elite Trainer Boxes", icon: "etb" },
   { href: sectionHref(X_DEFAULT_REGION, "bundles"), label: "Booster bundles", icon: "bundle" },
-  { href: sectionHref(X_DEFAULT_REGION, "japanese"), label: "Japanese boxes", icon: "japan" },
+  { href: "/card-prices", label: "Single cards", icon: "card" },
   { href: sectionHref(X_DEFAULT_REGION, "deals"), label: "Deals", icon: "tag" },
 ];
 
@@ -157,7 +158,7 @@ export default async function Landing() {
         </div>
         <CompareTag>Price comparison site · {STORES.length} stores</CompareTag>
         <h1 className="hero-h1 hero-h1-long rise-solid">
-          Compare Pokémon sealed prices, <span className="text-brand">cheapest first.</span>
+          Compare Pokémon card and box prices, <span className="text-brand">cheapest first.</span>
         </h1>
         {/* Today's price first (lib/home-line.ts, 2026-12-22): the page an assistant opens most said how many stores, never a price. */}
         <HomeLine initial={line}>
@@ -186,6 +187,7 @@ export default async function Landing() {
       {/* The one section of moving prices, in the visitor's region (owner, 2026-12-28: "have all of that inside the see what's moving before you
           buy"), in the place of the boxes grid (now below the ads) and the Premium block. */}
       <HomeMoving data={Object.fromEntries(REGION_LIST.map((x, i) => [x.region, { cases: cases[i], deals: rankCards(regionDeals[i] ?? []) }]))} className="page mb-16 mt-8 sm:mt-10" />
+      <HomeCards className="page mb-16" />
       {push && (
         <div className="page mb-16">
           <SoftRegionSlot slots={boxingSlots("rest")} />

@@ -5409,3 +5409,23 @@ Owner: "we should probably have events on our individual compare websites ... ha
 - Big events are typed by hand in `src/content/major-events.ts` with the page that says each date. A list over seven days old is hidden.
 - `lib/events/kit.ts` and `components/events/` are RiftCompare's, the same on every site but `adapter.tsx` and `look.ts`. The ops checks are on tcgcompare and TCGEmpire.
 - One address for every region (`/events`, not `/us/events`): the reader picks the region on the page, so there are not seven near-copies.
+
+## 2027-01-02: Single cards are half the site (owner, pokeprice.gg)
+
+Bill, sending pokeprice.gg: "we should definitely expand dex compare so that it's copying like the strategy that these websites use. So dex
+compares shouldn't just be like a sealed product website ... and also get those positions indexed."
+
+- **How that site works:** about 20,800 English cards in 177 sets, a page a card, a set and a Pokémon, prices that are mostly TCGplayer's
+  market price read in bulk once a day, and live eBay listings that can be days old. We already hold the same bulk file daily
+  (`scripts/card-prices-import.ts`), so nothing here spends an eBay or TCGplayer call. Design and words are ours.
+- **New pages:** `/card-prices/pokemon` (A to Z) and `/card-prices/pokemon/<name>` (every English card of that Pokémon, dearest first).
+  `lib/card-pokemon.ts` reads the Pokémon from the card's name; names and families are `content/pokemon-species.ts` (PokeAPI). A list with
+  under five cards, or none worth US$20, is hidden from every engine.
+- **Card pages** show the week's move (`data/card-prices/week.json`, written by the next import) and the Pokémon's other cards.
+- **Home pages:** a "Single cards" board in "See what's moving", one row of Pokémon, and a way in. The phone menu has a "Single cards" group.
+- **Google (`lib/card-google.ts`):** about 40 lists join the short sitemap: the card hub, 24 Pokémon and the sets of the last 24 months plus
+  four evergreen ones. By name, size and release date, never by price. Off switch `CARD_LISTS_IN_GOOGLE`. The ~20,000 single-card pages stay
+  hidden from Google (`CARD_PAGES_IN_GOOGLE`): opening them in bulk while Google leaves Dex out is the scaled-content pattern. Decide after
+  the 24 January read, in small batches, dearest first.
+- **Overlap to settle then:** TCG Prices' `/singles` also shows Google Pokémon cards. Under "one site per game" one of the two should stop.
+- The card search box and `/card-prices/search` are a separate change (another branch).
