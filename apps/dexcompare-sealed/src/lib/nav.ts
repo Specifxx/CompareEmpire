@@ -74,7 +74,7 @@ export function navGroups(region: Region, today: string = new Date().toISOString
     },
     {
       title: "More",
-      links: [{ href: "/collection", label: "My collection" }, { href: "/premium", label: "Premium: back-in-stock alerts" }, s("releases", "Release calendar"), { href: "/events", label: "Events near you" }, s("guides", "Buying guides"), s("tools", "Tools"), s("daily", "Price Duel game"), { href: "/giveaway", label: "Giveaway" }, s("stores", "Where to buy"), { href: "/creators", label: "Creators" }, { href: "/forum", label: "Community forum" }],
+      links: [{ href: "/collection", label: "My collection" }, { href: "/premium", label: "Premium: back-in-stock alerts" }, s("releases", "Release calendar"), { href: "/events", label: "Events near you" }, { href: "/card-scanner", label: "Card scanner" }, s("guides", "Buying guides"), s("tools", "Tools"), s("daily", "Price Duel game"), { href: "/giveaway", label: "Giveaway" }, s("stores", "Where to buy"), { href: "/creators", label: "Creators" }, { href: "/forum", label: "Community forum" }],
     },
   ];
 }

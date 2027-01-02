@@ -1,6 +1,6 @@
 import { SinceHome } from "@/components/account/SinceHome";
 import { DayBar } from "@/components/plans/DayBar";
-import { heroTries, HomeStory, homeStories } from "@/components/home/HomeStory";
+import { heroTries, homePics, HomeStory, homeStories } from "@/components/home/HomeStory";
 import { SearchTries } from "@/components/home/SearchTries";
 import { HomeCards } from "@/components/home/HomeCards";
 import { HomeMoving } from "@/components/home/HomeMoving";
@@ -101,7 +101,7 @@ export default async function Landing() {
   // (review of 19 Nov 2026: "/" was thin beside /au/): the US summary and FAQ (with its structured data) and the seven regions side
   // by side. Each read failing on its own leaves its block out, never the page.
   const us = REGIONS[X_DEFAULT_REGION];
-  const [tries, stories] = await Promise.all([heroTries(X_DEFAULT_REGION), homeStories(REGION_LIST.map((x) => x.region))]);
+  const [tries, stories, pics] = await Promise.all([heroTries(X_DEFAULT_REGION), homeStories(REGION_LIST.map((x) => x.region)), homePics(X_DEFAULT_REGION)]);
   // Boxing Day (owner, 2026-12-25: "more fancy and more ads"): the same red band as the region homes, in the US.
   const push = boxingPush();
   const cases = await Promise.all(REGION_LIST.map((x) => homeCases(x.market).catch(() => [])));
@@ -211,7 +211,7 @@ export default async function Landing() {
 
       {/* What the site does, shown while the page scrolls: after the ads, the prices and the guides, which stay the page's
           main focus (owner, 2026-12-29). */}
-      <HomeStory stories={stories} className="page mb-16 mt-10 sm:mt-24" />
+      <HomeStory stories={stories} pics={pics} className="page mb-16 mt-10 sm:mt-24" />
 
       <PopularPages />
 
