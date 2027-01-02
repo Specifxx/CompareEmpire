@@ -1,3 +1,4 @@
+import { AppStoreBadge } from "@/components/AppStoreBadge";
 import { SinceHome } from "@/components/account/SinceHome";
 import { DayBar } from "@/components/plans/DayBar";
 import { heroTries, homePics, HomeStory, homeStories } from "@/components/home/HomeStory";
@@ -358,6 +359,7 @@ export default async function RegionHome({ params }: { params: { region: string 
             Compare Pokémon card prices →
           </Link>
         </p>
+        <AppStoreBadge place="hero" className="mt-4 text-center" />
       </Hero>
       {/* The ads right under the hero, the page's full width (owner, 2026-12-28: "the very, very top … right under the hero"). */}
       <BrowseAds region={r.region} tiles={adTiles} />
