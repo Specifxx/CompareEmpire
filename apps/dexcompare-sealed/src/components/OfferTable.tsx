@@ -92,7 +92,7 @@ export function OfferTable({
    * (usMarketplace), shown in US$ and never the best price; with neither, a TCGplayer search. Null: TCGplayer, if among
    * `offers`, ranks with the stores.
    */
-  pinned?: { productName: string; tcgplayer: TcgplayerMatch | null; amazon?: AmazonLive | null; /** A type Amazon does not carry (lib/amazon.ts amazonCarries): no Amazon row. */ noAmazon?: boolean } | null;
+  pinned?: { productName: string; tcgplayer: TcgplayerMatch | null; amazon?: AmazonLive | null; } | null;
   /** The median of the in-stock stores' prices (ProductStat), for the "% below market" badge: null = no badge. */
   medianCents?: number | null;
   /** Stores in stock behind that median: the badge needs at least 3 (format.ts medianSaving's bar). */
@@ -190,7 +190,7 @@ export function offerRowsData({
   bestLabel?: { short: string; full: string };
   product?: string;
   /** OfferTable passes it only with an eBay row (the product page). */
-  pinned?: { productName: string; tcgplayer: TcgplayerMatch | null; amazon?: AmazonLive | null; /** A type Amazon does not carry (lib/amazon.ts amazonCarries): no Amazon row. */ noAmazon?: boolean } | null;
+  pinned?: { productName: string; tcgplayer: TcgplayerMatch | null; amazon?: AmazonLive | null; } | null;
   medianCents?: number | null;
   medianStores?: number;
 }) {
@@ -291,7 +291,7 @@ export function offerRowsData({
     };
   });
   const tcg = pin ? tcgRow(tcgOffer, pin, region, placement, now, product) : null;
-  const amazon = pin && !pin.noAmazon ? amazonRow(pin.productName, region, now, product, pin.amazon ?? null) : null;
+  const amazon = pin ? amazonRow(pin.productName, region, now, product, pin.amazon ?? null) : null;
   // "% below market" per row (the median of the in-stock stores, at least 3 of them: format.ts medianSaving's bar) and the
   // cheapest-delivered row (price + cheapest measured shipping): both are facts about today's rows, never a guess, and a row
   // without measured shipping is never the best deal.

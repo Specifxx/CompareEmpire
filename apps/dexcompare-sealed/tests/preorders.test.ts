@@ -317,16 +317,16 @@ test("marketplace rows: TCGplayer first (owner, 2027-01-02), then eBay (the regi
     assert.equal(new URL(ebay.href).searchParams.get("customid"), `dex-${c.region}-preorders-ebay`);
     assert.equal(new URL(ebay.href).searchParams.get("LH_BIN"), "1");
     assert.match(new URL(ebay.href).searchParams.get("_nkw")!, /Delta Reign Booster Box sealed/);
-    assert.match(ebay.text, /Search eBay/);
+    assert.match(ebay.text, /Check on eBay/);
     assert.match(t, /not a price we checked/, "labelled a search, not a price");
-    assert.match(html, /btn-soft/);
+    assert.match(html, /btn-buy/);
     assert.match(t, /\bAd\b/);
     assert.match(tcg.href, /^https:\/\/partner\.tcgplayer\.com\//);
     assert.match(decodeURIComponent(tcg.href), new RegExp(`sharedid=dex-${c.region}-preorders-tcgplayer`));
     for (const a of [ebay, tcg]) assert.match(a.rel, /^sponsored /, "a paid link");
     assert.ok(html.indexOf("tcgplayer.com") < html.indexOf("ebay."), "TCGplayer first");
     if (c.price) assert.ok(t.includes(c.price), `${c.region}: TCGplayer's price`);
-    else assert.match(tcg.text, /Search on TCGplayer/);
+    else assert.match(tcg.text, /Check on TCGplayer/);
     if (c.region === "us") assert.doesNotMatch(t, /US\$|prices in US\$/);
     else assert.match(t, /US marketplace, prices in US\$/);
     assert.doesNotMatch(t, /Best price|Cheapest|\b1\./, "never ranked, numbered or badged");
@@ -340,7 +340,7 @@ test("on a phone a marketplace is one line, its button beside its words: the fir
   assert.ok(rows.length >= 2);
   for (const c of rows) assert.doesNotMatch(c, /flex-wrap/, "the button never drops under the words");
   // What a phone leaves out of a button, a screen reader still hears.
-  for (const a of anchors(html).filter((x) => !/^Search eBay/.test(x.text))) assert.match(a.text, /^(View on TCGplayer|Check price on Amazon US) /);
+  for (const a of anchors(html).filter((x) => !/^Check on eBay/.test(x.text))) assert.match(a.text, /^(View deal|Check on Amazon) /);
 });
 
 test("a pre-order price list: marketplaces pinned on top, then the stores numbered 1, 2, 3 by price, 'Cheapest store' on #1, closed rows unnumbered", () => {

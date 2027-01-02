@@ -127,7 +127,7 @@ export function HeavyPopups({ region, tiles }: { region: Region; tiles: Tcgplaye
               ))}
             </div>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <OutboundLink href={tcgplayerSearchUrl("", region, POPUP)} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={POPUP} className="btn-soft px-4 py-2 text-sm">
+              <OutboundLink href={tcgplayerSearchUrl("", region, POPUP)} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement={POPUP} className="btn-buy px-4 py-2 text-sm">
                 Shop all on TCGplayer →
               </OutboundLink>
               <button type="button" onClick={close} className="text-sm font-semibold text-muted underline-offset-2 hover:text-ink hover:underline">

@@ -53,7 +53,7 @@ export function GuideSetBox({ region, setName, tiles, linkable }: { region: Regi
                 retailer={TCGPLAYER_RETAILER}
                 placement="guide-box"
                 item={{ product: t.slug, store: "tcgplayer" }}
-                className="btn-primary shrink-0 flex-col px-3 py-1.5 text-center text-sm leading-tight"
+                className="btn-buy shrink-0 flex-col px-3 py-1.5 text-center text-sm leading-tight"
               >
                 <span className="num font-bold">{tcgAdPrice(t.priceCents, region)}</span>
                 <span className="text-[11px] font-normal">TCGplayer · Ad</span>

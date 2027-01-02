@@ -17,8 +17,9 @@ gift guides by budget and age, parent guides and its own look. Read `README.md`,
 
 ## Money
 
-- Paid rows (eBay, TCGplayer via Impact, Amazon) sit at the top of every price table as ordinary rows with a small Ad tag;
-  the cheapest STORE carries "Best price". Store link text is exactly "link". Amazon rows never show a number ("Check price").
+- Paid rows (TCGplayer via Impact, eBay, Amazon, always in that order) sit at the top of every price table as ordinary rows with a small Ad tag;
+  the cheapest STORE carries "Best price". Button: "View deal", or "Check on TCGplayer / eBay / Amazon" with no price; green for
+  those three, grey for every store (owner, 2027-01-02). Amazon rows never show a number.
 - No pop-ups, no interstitials, no Amazon outside the price table and guides. Clicks fire `buy_click` {site: pika, ...}.
 
 ## Google: our own writing only (owner, 2026-12-20: "strong blog posts that are indexed")

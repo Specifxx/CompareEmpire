@@ -6,9 +6,7 @@ import { StoreVote } from "./StoreVote";
 import { AmazonPrice, type AmazonLiveCell } from "./AmazonPrice";
 import { moreClosedLabel, moreOpenLabel, splitRows } from "@/lib/ebay-offer-row";
 import { useShipMode, setShipMode } from "@/lib/ship-mode";
-import { isCheckoutLink } from "@/lib/checkout-link";
 import { rankRows, type ShipMode } from "@/lib/shipping-rank";
-import { useAb } from "@/lib/ab-client";
 import type { Placement } from "@/lib/affiliate";
 import type { Region } from "@/lib/regions";
 import { offerStockLabel, type OfferStock } from "@/lib/sealed-offers";
@@ -27,6 +25,9 @@ import { TcgSaleChip } from "@/components/TcgSaleChip";
 
 // The row's cells are short classes from globals.css (.or-*, site review X1 2026-11-10): an 80-row table repeated the utility lists.
 export const ROW_GRID = "or-row";
+/** One button on every row (owner, 2027-01-02): green for TCGplayer, eBay and Amazon, grey for every other store, the cheapest too. */
+const buyClass = (d: StoreRowData): string => (d.kind === "tcgplayer" || d.kind === "amazon" ? "btn-buy" : "btn-store");
+
 export const ROW_BUTTON = "min-h-11 justify-self-end whitespace-nowrap [grid-area:2/2/4] sm:min-h-10 sm:[grid-area:1/4/3]";
 /** The store row's button cell: its buy button and the cart list's add button side by side (components/cart). */
 export const ROW_ACTIONS = "or-act";
@@ -226,9 +227,6 @@ export function StoreRow({ d, preorder, top, bestStore, hint }: { d: StoreRowDat
   const pinned = top !== undefined;
   const highlight = pinned ? top : d.best;
   const tcg = d.kind === "tcgplayer";
-  // The quick view's `cta` test (lib/ab.ts): in arm b TCGplayer's priced, open row says "Buy now" where it says "View deal". No
-  // longer than the control's words: a wider button squeezes the store's name off a phone's row (seen with "View on TCGplayer").
-  const buyNow = useAb()?.cta === "b" && tcg && d.open && !d.search;
   // A plain store that is the cheapest (no affiliate link, not eBay/TCGplayer/Amazon) gets a small neutral chip, no marked row (owner,
   // 2026-11-18, lib/best-tag.ts); a paid row keeps the full treatment. `hint` (OfferRowsWithEbay: only where an eBay or TCGplayer row exists).
   const plain = highlight && isPlainBest(d);
@@ -346,8 +344,8 @@ export function StoreRow({ d, preorder, top, bestStore, hint }: { d: StoreRowDat
           {d.cart && d.live && (
             <CartAddButton href={d.href} productUrl={d.cart.productUrl} storeName={d.name} title={d.title} priceCents={d.cents} currency={d.cart.currency} className="text-muted" />
           )}
-          <AmazonLink region={d.amazonRegion} href={d.href} product={d.product ?? "unknown"} placement="amazon-table" className={`btn-soft ${ROW_BUTTON_LINK}`}>
-            {d.live ? "View deal" : "Check Amazon"} <span aria-hidden="true">↗</span>
+          <AmazonLink region={d.amazonRegion} href={d.href} product={d.product ?? "unknown"} placement="amazon-table" className={`btn-buy ${ROW_BUTTON_LINK}`}>
+            {d.live ? "View deal" : "Check on Amazon"} <span aria-hidden="true">↗</span>
             <span className="sr-only"> on {d.name}</span>
           </AmazonLink>
         </div>
@@ -365,11 +363,9 @@ export function StoreRow({ d, preorder, top, bestStore, hint }: { d: StoreRowDat
           placement={d.placement ?? "product-table"}
           item={{ product: d.product, store: d.key, priceCents: d.cents, position: d.position }}
           go={d.region ? { region: d.region, store: d.key } : undefined}
-          className={`${d.best ? "btn-primary" : d.open ? "btn-soft" : "btn-ghost"} ${ROW_BUTTON_LINK}`}
+          className={`${buyClass(d)} ${ROW_BUTTON_LINK}`}
         >
-          {/* BUG-01: a link that genuinely opens a checkout says so, instead of "View deal". offerLink no longer makes
-              checkout links, so this only fires for a stored URL that already is one. */}
-          {buyNow ? "Buy now" : isCheckoutLink(d.href) ? "Go to checkout" : d.search ? "Search" : d.open ? "View deal" : "View"} <span aria-hidden="true">↗</span>
+          {d.search ? "Check on TCGplayer" : "View deal"} <span aria-hidden="true">↗</span>
           {tcg && <span className="sr-only"> on TCGplayer</span>}
         </OutboundLink>
       </div>
@@ -429,9 +425,9 @@ function LeanRow({ d, preorder }: { d: StoreRowData; preorder: boolean }) {
           placement={d.placement ?? "product-table"}
           item={{ product: d.product, store: d.key, priceCents: d.cents, position: d.position }}
           go={d.region ? { region: d.region, store: d.key } : undefined}
-          className={`${d.best ? "btn-primary" : d.open ? "btn-soft" : "btn-ghost"} or-btn`}
+          className={`${buyClass(d)} or-btn`}
         >
-          {isCheckoutLink(d.href) ? "Go to checkout" : d.open ? "View deal" : "View"} <span aria-hidden="true">↗</span>
+          View deal <span aria-hidden="true">↗</span>
         </OutboundLink>
       </div>
     </li>
