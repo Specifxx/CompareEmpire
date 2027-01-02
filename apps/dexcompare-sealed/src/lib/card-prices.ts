@@ -8,6 +8,7 @@
 // CARDMARKET is matched by id only: TCGdex's open card database (MIT, github.com/tcgdex/cards-database) names each card's TCGplayer and
 // Cardmarket product. A pair is used only when it is one to one. Pure: no fs, no network.
 
+import { codeKey, setCodes } from "./card-find";
 /** Off since the start: thin reference pages wait for the owner's go (the sealed pages are the site in Google). */
 export const CARD_PAGES_IN_GOOGLE = false;
 export const CARDS_HUB = "/card-prices";
@@ -354,6 +355,8 @@ function score(rows: readonly SearchRow[], sets: SetNames, q: string, useSet: bo
     words.forEach((w, i) => {
       if (NUM_TOKEN.test(w)) idx = i;
     });
+    // "199 sv3pt5", "125 sv3": the last one is the set's code when a plain number stands before it.
+    if (useSet && idx > 0 && /^[a-z]+\d/.test(words[idx]) && words.slice(0, idx).some((w) => /^#?\d/.test(w))) idx = words.findIndex((w) => /^#?\d/.test(w) && NUM_TOKEN.test(w));
     if (idx >= 0) {
       num = numberKey(words[idx]);
       words = words.filter((_, i) => i !== idx);
@@ -362,14 +365,13 @@ function score(rows: readonly SearchRow[], sets: SetNames, q: string, useSet: bo
   // TCGplayer gives several sets one abbreviation ("PR" for 19 Pokémon promo sets): a code names all of them.
   const abbrToSets = new Map<string, Set<string>>();
   for (const [slug, s] of sets) {
-    if (!s.abbr) continue;
-    const k = s.abbr.toLowerCase();
-    (abbrToSets.get(k) ?? abbrToSets.set(k, new Set()).get(k)!).add(slug);
+    // "OBF", and the code in front of the name: "SV03" or "sv3".
+    for (const c of setCodes(s)) (abbrToSets.get(c) ?? abbrToSets.set(c, new Set()).get(c)!).add(slug);
   }
   let set: Set<string> | null = null;
-  const setIdx = useSet ? words.findIndex((w) => abbrToSets.has(w)) : -1;
+  const setIdx = useSet ? words.findIndex((w) => abbrToSets.has(codeKey(w))) : -1;
   if (setIdx >= 0) {
-    set = abbrToSets.get(words[setIdx])!;
+    set = abbrToSets.get(codeKey(words[setIdx]))!;
     words = words.filter((_, i) => i !== setIdx);
   }
   const name = words.join(" ");

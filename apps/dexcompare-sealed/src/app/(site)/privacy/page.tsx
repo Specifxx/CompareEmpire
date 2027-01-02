@@ -118,8 +118,9 @@ export default function Privacy() {
           account page can tell you what changed since. Both are kept only in this browser (in its local storage), are never sent to DexCompare, and
           are removed when you clear this site&rsquo;s data in your browser or press &ldquo;Clear&rdquo; on the row. Search suggestions work the same way: your
           browser loads one list of products from DexCompare, the same list for every visitor, and matches what you type against it on
-          your device, so the letters you type are not sent to us while you type (only the words of a search that found nothing are counted,
-          as described under Analytics).
+          your device, and, to suggest single cards and sets too, the words you have typed are sent to DexCompare&rsquo;s own card search. Only the words are sent,
+          no name, email or account, and we don&rsquo;t keep who searched for what. The words of a search that found nothing are counted, as
+          described under Analytics.
         </p>
         <h2>Server logs</h2>
         <p>

@@ -131,14 +131,14 @@ test("two versions asked for at once: both products, not a miss", () => {
 
 test("the list's options: the closest, then the United States when only it has the product, then the full page", () => {
   const near = rankSearch(MARKET, "prismatic evolutions booster box", 8);
-  const opts = searchOptions("sg", "prismatic evolutions booster box", { products: near.closest.slice(0, 2), total: 0, more: true }, { region: ABROAD, total: 2 });
+  const opts = searchOptions("sg", "prismatic evolutions booster box", { products: near.closest.slice(0, 2), total: 0, more: true }, [], { region: ABROAD, total: 2 });
   assert.deepEqual(opts.map((o) => o.kind), ["product", "product", "abroad", "all"]);
   assert.equal(opts[0].href, `/sg/p/${near.closest[0].slug}`, "a product of the visitor's own region");
   assert.equal(opts[2].href, searchHref("us", "prismatic evolutions booster box"));
   const all = opts[3];
   assert.equal(all.kind === "all" && all.label, "See more of the closest");
   for (const total of [0, null]) {
-    assert.deepEqual(searchOptions("sg", "zzz", { products: [], total: 0 }, { region: ABROAD, total }).map((o) => o.kind), ["all"], "none there, or not known yet: no row");
+    assert.deepEqual(searchOptions("sg", "zzz", { products: [], total: 0 }, [], { region: ABROAD, total }).map((o) => o.kind), ["all"], "none there, or not known yet: no row");
   }
 });
 
@@ -146,7 +146,7 @@ test("the pages say what they show, and look abroad only after a miss outside th
   const read = (f: string) => readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8");
   const box = read("components/SearchBox.tsx");
   assert.match(box, /No exact match for &ldquo;<b className="text-ink">\{term\}<\/b>&rdquo; in \{REGIONS\[region\]\.inName\}\. The closest:/);
-  assert.match(box, /useAbroad\(region, term, !!ix && !!term && ranked\.total === 0\)/);
+  assert.match(box, /useAbroad\(region, term, miss\)/);
   const grid = read("components/BrowseGrid.tsx");
   assert.match(grid, /const missed = !!ready && !!search && !search\.products\.length;/, "over the region's whole list, never the page's 48 rows");
   assert.match(grid, /No exact match for &ldquo;<b className="text-ink">\{q\.trim\(\)\}<\/b>&rdquo;\. The closest:/);

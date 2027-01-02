@@ -14,10 +14,12 @@ import { loadIndex, peekIndex } from "@/lib/index-client";
 import { packsForLabel, perPackCents } from "@/lib/packs";
 import { REGIONS, type Region } from "@/lib/regions";
 import { BROWSE_QUERY_EVENT, findProducts, queryWords, relevanceCompare, searchHref } from "@/lib/search-index";
+import { cardSearchHref } from "@/lib/index-client";
 import { PRODUCT_TYPES, TYPE_BY_SLUG, typeRank } from "@/lib/sealed-title";
 import { SET_BY_SLUG, SETS } from "@/lib/sets";
 import { sectionHref, type SectionKey } from "@/lib/site";
 import { ABROAD, useAbroad } from "@/lib/use-abroad";
+import { useCardCount } from "@/lib/use-card-count";
 import { NoPreFooter } from "./Ebay";
 import { Icon } from "./Icon";
 import { MarketplaceSearch } from "./Marketplaces";
@@ -257,6 +259,7 @@ export function BrowseGrid({ rows, total, region, base, page = 1, strip }: { row
   const missed = !!ready && !!search && !search.products.length; // over the whole list, not only this page's rows
   const closest = missed && search.closest.length > 0;
   const abroad = useAbroad(region, q.trim(), missed);
+  const singles = useCardCount(q.trim(), missed);
   const filtered = useMemo(() => {
     if (!any) return pageCards;
     let list = search ? (closest ? search.closest : search.products) : pool;
@@ -625,17 +628,34 @@ export function BrowseGrid({ rows, total, region, base, page = 1, strip }: { row
         </div>
       </div>
 
-      {/* Its own line, there from the start of the look-up, so nothing below it moves when the answer arrives. */}
-      {missed && region !== ABROAD && (
-        <p className="-mt-2 mb-3 flex min-h-11 items-center text-sm text-muted" aria-live="polite">
-          {abroad === null ? (
-            <>Looking in {REGIONS[ABROAD].inName}…</>
-          ) : abroad ? (
-            <Link href={searchHref(ABROAD, q)} prefetch={false} className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand hover:underline">
-              {abroad === 1 ? "1 product matches" : `${abroad.toLocaleString("en")} products match`} in {REGIONS[ABROAD].inName} <Icon name="arrow-right" size={14} />
-            </Link>
-          ) : (
-            <>No match in {REGIONS[ABROAD].inName} either.</>
+      {/* Where else the words match. Its own line, there from the start of the look-up, so nothing below it moves when the answers arrive. */}
+      {missed && (
+        <p className="-mt-2 mb-3 flex min-h-11 flex-wrap items-center gap-x-5 text-sm text-muted" aria-live="polite">
+          {q.trim().length >= 3 && (
+            <span>
+              {singles === null ? (
+                <>Looking through single cards…</>
+              ) : singles ? (
+                <Link href={cardSearchHref(q)} prefetch={false} className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand hover:underline">
+                  {singles === 1 ? "1 single card matches" : `${singles.toLocaleString("en")} single cards match`} <Icon name="arrow-right" size={14} />
+                </Link>
+              ) : (
+                <>No single card matches.</>
+              )}
+            </span>
+          )}
+          {region !== ABROAD && (
+            <span>
+              {abroad === null ? (
+                <>Looking in {REGIONS[ABROAD].inName}…</>
+              ) : abroad ? (
+                <Link href={searchHref(ABROAD, q)} prefetch={false} className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand hover:underline">
+                  {abroad === 1 ? "1 product matches" : `${abroad.toLocaleString("en")} products match`} in {REGIONS[ABROAD].inName} <Icon name="arrow-right" size={14} />
+                </Link>
+              ) : (
+                <>No product matches in {REGIONS[ABROAD].inName} either.</>
+              )}
+            </span>
           )}
         </p>
       )}
