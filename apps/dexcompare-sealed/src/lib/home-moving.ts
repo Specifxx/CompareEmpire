@@ -1,7 +1,9 @@
 // "See what's moving before you buy" (owner, 2026-12-28; components/home/HomeMoving.tsx): the home page's one section of moving prices, up to
-// six boards of real products. Pure: the page hands in the market's prepared Gold file, its deals, its price drops and its restocks, and
+// seven boards of real products. Pure: the page hands in the market's prepared Gold file, its deals, its price drops and its restocks, and
 // nothing here reads or computes a price. A visitor without a plan reads the first two rows of each Gold tool, as in the Premium block this
 // replaced; deals, drops and restocks are free pages and stay free.
+import type { CardMover } from "./card-movers";
+import { cardImage, cardPath, money as usd } from "./card-prices";
 import type { ProductCardData } from "./data";
 import { money } from "./format";
 import { previewOf, type GoldFile, type ToolId } from "./gold-tools";
@@ -14,12 +16,16 @@ import type { BackInStock, PriceMove } from "./stock";
 export const MOVING_ROWS = 4;
 /** A board with fewer real products than this is not drawn. */
 export const MOVING_MIN = 2;
+/** The most boards drawn: each is a stretch of scrolling, so the last one waits when every board has something. */
+export const MOVING_BOARDS = 7;
 /** The Cases board opens the section, so it asks for more. */
 const CASES_MIN = 3;
 
-export type MovingId = "cases" | "movers" | "vanishing-stock" | "price-gaps" | "savings" | "price-drops" | "back";
+export type MovingId = "cases" | "cards" | "movers" | "vanishing-stock" | "price-gaps" | "savings" | "price-drops" | "back";
 export interface MovingRow {
   slug: string;
+  /** Where the row goes when it is not a sealed product of this region (a single card's page). */
+  href?: string;
   title: string;
   sub: string | null;
   img: string | null;
@@ -42,6 +48,8 @@ export interface MovingData {
   deals: readonly ProductCardData[];
   /** Sealed cases to buy here (lib/home-cases.ts), in order. */
   cases?: readonly ProductCardData[];
+  /** Single cards up the most in a week (data/card-prices/movers.json), with each card's set name. */
+  cards?: readonly (CardMover & { setName: string })[];
   drops?: readonly { card: ProductCardData; move: PriceMove }[];
   backs?: readonly { card: ProductCardData; back: BackInStock }[];
 }
@@ -62,6 +70,15 @@ export function movingBoards(r: RegionInfo, d: MovingData): MovingBoard[] {
   const board = (id: MovingId, label: string, line: string, path: string, text: string, rows: MovingRow[]) => out.push({ id, label, line, free: null, all: { href: `/${r.region}/${path}`, text }, rows });
   // Cases first (owner, 2026-12-31: "a big push for big ticket items worth $600+ like cases").
   if ((d.cases?.length ?? 0) >= CASES_MIN) board("cases", "Cases", "Sealed cases you can order today", "type/booster-box-cases", "All booster box cases", d.cases!.map((p) => row(p, p.inStockStores > 0 ? `${p.inStockStores} ${p.inStockStores === 1 ? "store" : "stores"}` : "On TCGplayer", "plain")));
+  // Single cards (owner, 2027-01-02: "dex compares shouldn't just be like a sealed product website"): TCGplayer's market price, US dollars.
+  out.push({
+    id: "cards",
+    label: "Single cards",
+    line: "Up the most this week",
+    free: null,
+    all: { href: "/card-prices/movers", text: "All rising cards" },
+    rows: (d.cards ?? []).map((c) => ({ slug: c.s, href: cardPath(c.set, c.s), title: c.n, sub: [c.setName, c.no && `#${c.no}`].filter(Boolean).join(" · "), img: cardImage(c.id, 400), price: usd(c.v, "USD"), badge: `+${c.pct}%`, tone: "up" })),
+  });
   for (const g of d.gold ? GOLD : []) {
     // The prepared file writes "US$"; the US pages say "$" everywhere.
     const cell = (v: string) => (r.region === "us" ? v.replace(/^US\$/, "$") : v);
@@ -85,7 +102,7 @@ export function movingBoards(r: RegionInfo, d: MovingData): MovingBoard[] {
   board("price-drops", "Price drops", "Cheaper than a week ago", "price-moves", "All price moves", (d.drops ?? []).filter((x) => x.card.lowestPriceCents != null).map((x) => row(x.card, `−${Math.abs(x.move.pct)}%`, "down")));
   // A set still on pre-order never "came back in stock".
   board("back", "Back in stock", "Sold out everywhere, open again", "back-in-stock", "Everything back in stock", (d.backs ?? []).filter((x) => x.card.lowestPriceCents != null && !isPreorderProduct(x.card)).map((x) => row(x.card, "Back in stock", "up")));
-  return out.map((b) => ({ ...b, rows: b.rows.slice(0, MOVING_ROWS) })).filter((b) => b.rows.length >= MOVING_MIN);
+  return out.map((b) => ({ ...b, rows: b.rows.slice(0, MOVING_ROWS) })).filter((b) => b.rows.length >= MOVING_MIN).slice(0, MOVING_BOARDS);
 }
 
 /** Which board stands in the middle for how far the section has travelled up the window: 0 as it comes into view, 1 as it leaves. */

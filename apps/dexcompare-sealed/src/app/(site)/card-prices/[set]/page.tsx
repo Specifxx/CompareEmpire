@@ -7,7 +7,8 @@ import { CardTiles } from "@/components/CardPriceParts";
 import { Section } from "@/components/Section";
 import { AnswerLead } from "@/components/AnswerLine";
 import { chaseAnswer } from "@/lib/answer-lines";
-import { CARDS_HUB, CARD_PAGES_IN_GOOGLE, cardLinkRel, cardPath, cardValue, cmFresh, headline, money } from "@/lib/card-prices";
+import { CARDS_HUB, cardLinkRel, cardPath, cardValue, cmFresh, headline, money } from "@/lib/card-prices";
+import { cardSetInGoogle } from "@/lib/card-google";
 import { plainSetName } from "@/lib/set-cost";
 import { readSet, readSets, setBySlug } from "@/lib/card-prices-data";
 import { groupTitle } from "@/lib/chase-cards";
@@ -26,7 +27,7 @@ export function generateMetadata({ params }: { params: { set: string } }): Metad
     title: `${withPokemon(plainSetName(set.name))} card prices`,
     description: `${withPokemon(plainSetName(set.name))} price list: all ${set.cards} cards at TCGplayer in US dollars and Cardmarket in euros, updated daily.`,
     path: `${CARDS_HUB}/${set.slug}`,
-    noindex: CARD_PAGES_IN_GOOGLE ? false : "google",
+    noindex: cardSetInGoogle(set) ? false : "google",
   });
 }
 

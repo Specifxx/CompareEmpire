@@ -11,7 +11,7 @@ export const revalidate = 86400;
 
 export async function GET() {
   const parts = await Promise.all(SITEMAP_IDS.map(({ id }) => sitemap({ id })));
-  // The card price pages (2027-01-02) are added here alone, last: Google is never told of them.
+  // The card price pages (2027-01-02) are added here alone, last: Google is told of a few lists only (app/sitemap.xml).
   const cards = cardPricePaths().map((p) => ({ url: `${SITE_URL}${p}`, priority: 0.1 }));
   return new Response(flatSitemapXml([...parts.flat(), ...cards]), { headers: { "content-type": "application/xml; charset=utf-8" } });
 }

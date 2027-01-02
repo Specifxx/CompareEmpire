@@ -63,7 +63,7 @@ test("the boards change calmly on one still stage: in place, one change at a tim
 
 test("the tabs work by tap and by keyboard, and every row is a link in the server's HTML", () => {
   for (const re of [/role="tablist"/, /role="tab"/, /role="tabpanel"/, /aria-selected=/, /ArrowRight/, /ArrowLeft/, /"Home"/, /"End"/, /tabIndex=\{i === at \? 0 : -1\}/]) assert.match(boards, re);
-  assert.match(boards, /href=\{`\/\$\{region\}\/p\/\$\{row\.slug\}`\} prefetch=\{false\}/);
+  assert.match(boards, /href=\{row\.href \?\? `\/\$\{region\}\/p\/\$\{row\.slug\}`\} prefetch=\{false\}/);
   assert.match(boards, /b\.rows\.map\(/);
 });
 

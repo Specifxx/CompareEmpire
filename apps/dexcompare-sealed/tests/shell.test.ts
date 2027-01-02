@@ -187,17 +187,17 @@ test("Header with no region: the whole header, built for the default region (the
 
 test("the menu's groups: product types, sets, deals and the rest, every link a real region path; no sidebar draws them any more", () => {
   const groups = navGroups("au", "2026-10-28");
-  assert.deepEqual(groups.map((g) => g.title), ["Shop by product", "Sets", "Sets by series", "Deals & stock", "More"]);
-  for (const l of groups.flatMap((g) => g.links)) assert.match(l.href, /^\/au\/|^\/forum$|^\/creators$|^\/premium$|^\/giveaway$|^\/events$|^\/card-prices(\/movers)?$/, l.href);
-  assert.deepEqual(groups[1].links[0], { href: "/au/preorders/delta-reign", label: "Delta Reign pre-orders" }, "an open pre-order hub leads the sets");
-  assert.deepEqual(groups[1].links[1], { href: "/au/preorders/flowing-fists", label: "Flowing Fists pre-orders" }, "every open hub, soonest first");
-  assert.equal(groups[1].links[2].label, "30th Celebration", "then the newest released set");
-  assert.ok(!navGroups("au", "2026-11-06")[1].links.some((l) => l.label === "Delta Reign pre-orders"), "gone on release day");
-  assert.equal(groups[1].links.at(-1)!.href, "/au/sets");
+  assert.deepEqual(groups.map((g) => g.title), ["Shop by product", "Single cards", "Sets", "Sets by series", "Deals & stock", "More"]);
+  for (const l of groups.flatMap((g) => g.links)) assert.match(l.href, /^\/au\/|^\/forum$|^\/creators$|^\/premium$|^\/giveaway$|^\/events$|^\/card-prices(\/movers|\/pokemon)?$/, l.href);
+  assert.deepEqual(groups[2].links[0], { href: "/au/preorders/delta-reign", label: "Delta Reign pre-orders" }, "an open pre-order hub leads the sets");
+  assert.deepEqual(groups[2].links[1], { href: "/au/preorders/flowing-fists", label: "Flowing Fists pre-orders" }, "every open hub, soonest first");
+  assert.equal(groups[2].links[2].label, "30th Celebration", "then the newest released set");
+  assert.ok(!navGroups("au", "2026-11-06")[2].links.some((l) => l.label === "Delta Reign pre-orders"), "gone on release day");
+  assert.equal(groups[2].links.at(-1)!.href, "/au/sets");
   // By series (era): each to its block on the sets page.
-  assert.ok(groups[2].links.length >= 3 && groups[2].links.every((l) => /^\/au\/sets#[a-z0-9-]+$/.test(l.href)), "series links");
-  assert.ok(navGroups("us", "2026-11-25")[3].links.some((l) => l.label === "Black Friday"), "Black Friday in season");
-  assert.ok(!navGroups("au", "2026-09-15")[2].links.some((l) => l.label === "Black Friday"), "not out of season");
+  assert.ok(groups[3].links.length >= 3 && groups[3].links.every((l) => /^\/au\/sets#[a-z0-9-]+$/.test(l.href)), "series links");
+  assert.ok(navGroups("us", "2026-11-25")[4].links.some((l) => l.label === "Black Friday"), "Black Friday in season");
+  assert.ok(!navGroups("au", "2026-09-15")[4].links.some((l) => l.label === "Black Friday"), "not out of season");
   // ONE navigation (owner, 2026-11-13: "we're making things too complicated"): the desktop sidebar that repeated the header's menus
   // down the left of every page is gone. The phone menu draws these groups; the header's mega menus and the footer carry the links
   // on a desktop.
@@ -301,7 +301,7 @@ test("landing page: per request behind the CDN, short: a hero of words and a sea
   assert.doesNotMatch(page, /prisma|@\/lib\/db"/, "no direct database client: the loaders only");
   // The hero (components/home/Hero.tsx, one full screen with the hand of products since 2026-12-25, owner): the headline, one line, the search,
   // the region row and six ways in. No product, no photo, no card in it.
-  assert.match(page, /<h1 className="hero-h1 hero-h1-long rise-solid">\s*Compare Pokémon sealed prices, <span className="text-brand">cheapest first\.<\/span>/);
+  assert.match(page, /<h1 className="hero-h1 hero-h1-long rise-solid">\s*Compare Pokémon card and box prices, <span className="text-brand">cheapest first\.<\/span>/);
   const hero = page.slice(page.indexOf("<Hero\n"), page.indexOf("</Hero>"));
   assert.ok(hero.length > 0, "the hero");
   assert.doesNotMatch(hero, /HeroCards|SoftHeroCards|ProductCard|ProductGrid|HomeRegionGrid|\{picks\}/, "no products in the hero");

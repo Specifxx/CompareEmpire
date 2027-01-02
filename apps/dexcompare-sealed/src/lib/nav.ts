@@ -35,14 +35,20 @@ export function navGroups(region: Region, today: string = new Date().toISOString
         type("booster-packs", "Booster packs"),
         s("japanese", "Japanese boxes"),
         s("pokemon", "Shop by Pokémon"),
-        // Single cards (owner, 2026-12-19: singles back): the newest sets' chase cards, on paid links; every card's reference price (2026-12-25).
-        { href: "/card-prices", label: "Card prices (every set)" },
-        { href: "/card-prices/movers", label: "Rising and falling cards" },
-        { href: `/${region}/tools/card-value`, label: "What is my card worth?" },
-        { href: `/${region}/tools/set-checklist`, label: "Set checklists and costs" },
-        { href: `/${region}/chase-cards`, label: "Chase cards (singles)" },
         s("sealed", "All sealed"),
         s("merch", "Merch, games & LEGO"),
+      ],
+    },
+    // Single cards, a group of their own (owner, 2027-01-02: "dex compares shouldn't just be like a sealed product website").
+    {
+      title: "Single cards",
+      links: [
+        { href: "/card-prices", label: "Card prices" },
+        { href: "/card-prices/pokemon", label: "Cards by Pokémon" },
+        { href: "/card-prices/movers", label: "Rising and falling cards" },
+        { href: `/${region}/chase-cards`, label: "Chase cards" },
+        { href: `/${region}/tools/card-value`, label: "What is my card worth?" },
+        { href: `/${region}/tools/set-checklist`, label: "Set checklists and costs" },
       ],
     },
     // An open pre-order hub leads the sets (lib/preorder-guides.ts; gone on release day).

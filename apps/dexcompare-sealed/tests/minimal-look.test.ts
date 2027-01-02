@@ -107,7 +107,7 @@ test("the region home in order: hero, its ads, the moving prices, the two ad ban
   }
   const hero = page.slice(page.indexOf("<Hero\n"), page.indexOf("</Hero>"));
   assert.doesNotMatch(hero, /ProductCard|ProductGrid|HeroCards|PreorderBanner|HypeNow|CreatorsCornerBadge|EbayStrip|InlineAds/, "its two products for sale are HeroAd's only (owner, 2026-12-28; home-ads.test.ts)");
-  assert.match(hero, /<h1 className="hero-h1 hero-h1-long rise-solid">\s*Compare Pokémon booster box &amp; ETB prices in <span className="text-brand">\{r\.inName\}<\/span>/, "the same headline");
+  assert.match(hero, /<h1 className="hero-h1 hero-h1-long rise-solid">\s*Compare Pokémon card, booster box &amp; ETB prices in <span className="text-brand">\{r\.inName\}<\/span>/, "the same headline");
   assert.match(hero, /<SearchBox region=\{r\.region\} size="lg" \/>/);
   // What left the page (each still a page of its own, in the header's menus or the footer): the hype shelf, the creators badge, the
   // sale cards, the reviews row, the older-sets list, both eBay strips and the second and third product grids' own sections.
@@ -134,7 +134,9 @@ test("the region home as a crawler reads it: one h1, every shelf list and every 
     assert.ok((hero.match(new RegExp(`class="show-card" href="/${region}/p/`, "g")) ?? []).length >= 3, `${region}: the hand of products`);
     assert.match(hero, /role="search"/);
     // Cases took "All sets" place (owner, 2026-12-31: the push for US$600+ items); every set is in the header and under "Latest sets".
-    for (const k of ["/type/booster-boxes", "/type/elite-trainer-boxes", "/type/booster-bundles", "/type/booster-packs", "/deals", "/type/booster-box-cases"]) assert.match(hero, new RegExp(`class="way flex-1" href="/${region}${k}"`), `${region}: ${k} is a way in`);
+    // Single cards took "Booster packs" place (owner, 2027-01-02); packs keep their tab on the shelf and their place in the menus.
+    assert.match(hero, /class="way flex-1" href="\/card-prices"/, `${region}: single cards are a way in`);
+    for (const k of ["/type/booster-boxes", "/type/elite-trainer-boxes", "/type/booster-bundles", "/deals", "/type/booster-box-cases"]) assert.match(hero, new RegExp(`class="way flex-1" href="/${region}${k}"`), `${region}: ${k} is a way in`);
     // The shelf: at least the two product lines, all of their products in the HTML whichever tab is chosen.
     const tabs = [...html.matchAll(/role="tab"[^>]*>([^<]+)/g)].map((m) => m[1]);
     // The moving prices' boards come first (owner, 2026-12-28; home-moving.test.ts), then the shelf's lists.
@@ -145,11 +147,11 @@ test("the region home as a crawler reads it: one h1, every shelf list and every 
     assert.equal(panels.length, tabs.length);
     for (const [i, p] of panels.entries()) {
       const until = p.indexOf('role="tabpanel"') > 0 ? p.indexOf('role="tabpanel"') : p.length;
-      assert.ok((p.slice(0, until).match(new RegExp(`href="/${region}/p/`, "g")) ?? []).length >= 1, `${region}: the "${tabs[i]}" list is in the HTML`);
+      assert.ok((p.slice(0, until).match(new RegExp(tabs[i] === "Single cards" ? `href="/card-prices/[a-z0-9-]+/` : `href="/${region}/p/`, "g")) ?? []).length >= 1, `${region}: the "${tabs[i]}" list is in the HTML`);
     }
     // The outline: the shelf, the guides (owner, 2026-12-20), the sets, then the reading matter (folded) and the questions.
     const h2 = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => text(m[1]).replace(/&#x27;/g, "'").trim());
-    assert.deepEqual(h2.slice(0, 4), [MOVING, "Guides & price analysis", "In stock today", "Latest sets"], region);
+    assert.deepEqual(h2.slice(0, 5), [MOVING, "Single card prices", "Guides & price analysis", "In stock today", "Latest sets"], region);
     assert.ok((html.match(new RegExp(`data-home-guides[\\s\\S]*?href="/${region}/guides/`)) ?? []).length === 1, `${region}: the guides shelf links guides`);
     // What the site does, shown while the page scrolls, comes after the products (owner, 2026-12-29; home-story-place.test.ts).
     assert.ok(h2.indexOf("One search. Every store. Cheapest first.") > h2.indexOf("Latest sets"), `${region}: the scroll story comes after the products`);
