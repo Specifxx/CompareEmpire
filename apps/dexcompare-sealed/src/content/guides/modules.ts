@@ -25,6 +25,10 @@ import * as grading from "./is-pokemon-card-grading-worth-it";
 import * as checkValue from "./how-to-check-pokemon-card-value";
 import * as ebayVsAuStores from "./ebay-vs-australian-stores-pokemon-fees";
 import * as marketWrap from "./pokemon-tcg-market-wrap";
+import * as raritySymbols from "./pokemon-card-rarity-symbols";
+import * as fakeCards from "./how-to-spot-fake-pokemon-cards";
+import * as cardCondition from "./pokemon-card-condition-guide";
+import * as december2026 from "./pokemon-sealed-prices-december-2026";
 import * as jensenHuang from "./jensen-huang-nvidia-pokemon-card-prices";
 import * as datesIn2027 from "./pokemon-tcg-2027-release-dates";
 import * as yearInSets from "./pokemon-tcg-2026-in-sets";
@@ -149,6 +153,10 @@ export const GUIDE_MODULES: Record<GuideSlug, GuideModule> = {
   "pokemon-legendary-stadium-cards": g_pokemon_legendary_stadium_cards,
   "every-mega-evolution-pokemon-ex": g_every_mega_evolution_pokemon_ex,
   "jensen-huang-nvidia-pokemon-card-prices": jensenHuang,
+  "pokemon-card-rarity-symbols": raritySymbols,
+  "how-to-spot-fake-pokemon-cards": fakeCards,
+  "pokemon-card-condition-guide": cardCondition,
+  "pokemon-sealed-prices-december-2026": december2026,
   "will-30th-celebration-etb-triple": cel30Triple,
   "best-pokemon-booster-boxes-to-buy": bestBoxes,
   "best-pokemon-elite-trainer-boxes-to-buy": bestEtbs,

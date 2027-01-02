@@ -5492,3 +5492,13 @@ content: the collection, the shortlist, alerts, the giveaway, the forum, charts,
 - No strip, because their words come first: legal and trust pages, sign-in, forms and the plans. The list is in `tests/phone-tcg-ads.test.ts`, which fails on any new page
   that has neither the strip nor a place on it.
 - Home and product pages are unchanged: they lead with TCGplayer's and eBay's own listings.
+
+## 2027-01-02: Three collector guides and the first monthly price record
+
+The rival Pokémon sites win collector questions (rarity symbols, fakes, condition) and dated posts from their own prices. Added `pokemon-card-rarity-symbols`,
+`how-to-spot-fake-pokemon-cards`, `pokemon-card-condition-guide` and `pokemon-sealed-prices-december-2026` (US in search, a record: never refresh its figures).
+
+- Prices inside the three guides are live, from `data/card-prices` (`src/content/guides/card-market.ts`). The December post compares the two ends only; the chart
+  between them stays Premium.
+- Guides may link a grading or condition help page without `sponsored`; `tests/guides.test.ts` lists the two allowed.
+- No card pages were added to Google. That waits for the 24 January read.

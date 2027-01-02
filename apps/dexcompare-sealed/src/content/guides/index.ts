@@ -98,7 +98,11 @@ export type GuideSlug =
   | "pokemon-ultra-premium-collections-compared"
   | "will-30th-celebration-etb-triple"
   | "best-pokemon-booster-boxes-to-buy"
-  | "best-pokemon-elite-trainer-boxes-to-buy";
+  | "best-pokemon-elite-trainer-boxes-to-buy"
+  | "pokemon-card-rarity-symbols"
+  | "how-to-spot-fake-pokemon-cards"
+  | "pokemon-card-condition-guide"
+  | "pokemon-sealed-prices-december-2026";
 
 export interface Guide {
   slug: GuideSlug;
@@ -147,6 +151,57 @@ export function guideAuthors(g: Pick<Guide, "authors">): readonly string[] {
 }
 
 export const GUIDES: readonly Guide[] = [
+  {
+    slug: "pokemon-card-rarity-symbols",
+    title: "Pokémon Card Rarity Symbols: What Each Star Means",
+    description: "Circle, diamond, star: what every Pokémon card rarity symbol means, how to read the number and set code, and what each rarity sells for today.",
+    kicker: "Card basics",
+    published: "2027-01-02",
+    updated: "2027-01-02",
+    regions: "all",
+    topic: { types: ["booster-box", "booster-pack", "booster-bundle"] },
+    ebay: { context: "sealed", heading: "Sealed Pokémon on eBay" },
+    tools: ["card-value", "set-checklist"],
+  },
+  {
+    slug: "how-to-spot-fake-pokemon-cards",
+    title: "How to Spot Fake Pokémon Cards: 8 Quick Checks",
+    description: "Hold it beside a real card and check the back, the accent on Pokémon, the small print and the texture. Eight checks for fakes, and what to do next.",
+    kicker: "Card basics",
+    published: "2027-01-02",
+    updated: "2027-01-02",
+    regions: "all",
+    topic: { types: ["booster-box", "booster-pack", "etb"] },
+    ebay: { context: "sealed", heading: "Sealed Pokémon on eBay" },
+    tools: ["card-value", "value-checker"],
+  },
+  {
+    slug: "pokemon-card-condition-guide",
+    title: "Pokémon Card Condition Guide: NM, LP, MP, HP, DMG",
+    description: "What Near Mint, Lightly Played and Damaged mean on a Pokémon card, how to check yours in two minutes, and how TCGplayer, Cardmarket and eBay differ.",
+    kicker: "Card basics",
+    published: "2027-01-02",
+    updated: "2027-01-02",
+    regions: "all",
+    topic: { types: ["booster-box", "booster-pack", "etb"] },
+    ebay: { context: "sealed", heading: "Sealed Pokémon on eBay" },
+    tools: ["card-value", "grading-value-calculator", "trade-calculator"],
+  },
+  {
+    slug: "pokemon-sealed-prices-december-2026",
+    dated: true,
+    // US prices: offered everywhere, indexed in the US only, as the other US price records.
+    indexRegions: ["us"],
+    title: "Pokémon Box Prices in December: Japanese Fell, English Rose",
+    description: "Japanese Pokémon booster boxes fell 5% in US stores in December 2026 while English boxes rose 3%. Box by box, with both prices.",
+    kicker: "Price record",
+    published: "2027-01-02",
+    updated: "2027-01-02",
+    regions: "all",
+    topic: { types: ["booster-box"] },
+    ebay: { context: "type:booster-boxes", heading: "Pokémon booster boxes on eBay" },
+    tools: ["value-checker"],
+  },
   {
     slug: "best-pokemon-booster-boxes-to-buy",
     title: "Best Pokémon Booster Boxes to Buy Right Now",

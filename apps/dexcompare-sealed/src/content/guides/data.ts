@@ -497,6 +497,10 @@ export async function loadGuideData(slug: GuideSlug, r: RegionInfo, now: Date = 
       return done({ sets: codes, bySet: group(await packTypesOfSets(r.market, codes, ["Booster Box", "Elite Trainer Box"], 80)) });
     }
     case "jensen-huang-nvidia-pokemon-card-prices":
+    case "pokemon-card-rarity-symbols":
+    case "how-to-spot-fake-pokemon-cards":
+    case "pokemon-card-condition-guide":
+    case "pokemon-sealed-prices-december-2026":
     case "is-pokemon-card-grading-worth-it": {
       const upcoming = upcomingSets(today).map((s) => s.code);
       return done({ cards: await cheapestPerPackByType(r.market, upcoming) });
