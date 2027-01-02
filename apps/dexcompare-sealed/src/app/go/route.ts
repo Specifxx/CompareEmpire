@@ -1,23 +1,13 @@
-import { track } from "@vercel/analytics/server";
 import { isAiReader } from "@/lib/ai-reader";
 import { looksLikeBot, suspectClick, untaggedDest } from "@/lib/bot-click";
 import { goEvent, goPage, parseGo, withVisitMark } from "@/lib/go";
 
 // The first-party click redirect (lib/click-events.ts goHref, lib/go.ts): a store or TCGplayer offer's button is /go?u=…&s=…, which
-// records the click server-side (a go_click Web Analytics event, and one structured log line) and answers 302 to the store's own URL
+// records the click server-side (one structured log line; no paid Web Analytics event since 2027-01-02: the browser's buy_click is the count) and answers 302 to the store's own URL
 // or TCGplayer's affiliate URL. Only to the host of the store named (lib/go.ts goAllowed): never an open redirect. Anything else is
-// a 400 with a link home. Edge: no data file is read, so a click costs a few milliseconds, and the event is sent after the response
-// (waitUntil), so the redirect never waits on analytics.
+// a 400 with a link home. Edge: no data file is read, so a click costs a few milliseconds.
 export const runtime = "edge";
 export const dynamic = "force-dynamic";
-
-// Vercel's request context (what @vercel/functions' waitUntil and @vercel/analytics/server read): work kept alive after the response.
-// Off Vercel (dev, tests) there is none, and the promise simply runs on.
-type VercelContext = { waitUntil?: (p: Promise<unknown>) => void };
-function waitUntil(p: Promise<unknown>): void {
-  const ctx = (globalThis as Record<symbol, { get?: () => VercelContext | undefined } | undefined>)[Symbol.for("@vercel/request-context")]?.get?.();
-  ctx?.waitUntil?.(p);
-}
 
 const HEADERS = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "Referrer-Policy": "no-referrer-when-downgrade" };
 
@@ -42,7 +32,6 @@ export function GET(req: Request): Response {
   // real person); it only stays out of the server-side event. The browser's buy_click still counts it.
   if (!suspectClick(req.headers)) {
     console.log(JSON.stringify({ event: name, ...props }));
-    waitUntil(track(name, props, { request: req }).catch(() => {}));
   }
   // A paid-ad or creator visit's marker (ad=) goes into the affiliate sub-id so the sale can be traced (lib/go.ts).
   return new Response(null, { status: 302, headers: { ...HEADERS, Location: withVisitMark(p.dest, url.searchParams.get("ad")) } });
