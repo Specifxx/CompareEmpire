@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2027-01-01T22:01:18.840Z",
+ "generatedAt": "2027-01-02T02:20:27.719Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -240,20 +240,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Journey Together - 3 Pack Blister - Scrafty",
-   "url": "https://dexcompare.io/us/p/journey-together-3-pack-blister-scrafty",
-   "cents": 1500,
-   "currency": "USD",
-   "store": "Devastation Store Miami",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/610948_in_1000x1000.jpg",
-   "refCents": 2700,
-   "refLabel": "median store price",
-   "savingPct": 44
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Shiny Treasure ex Japanese Booster Pack (SV4a)",
    "url": "https://dexcompare.io/us/p/shiny-treasure-ex-sv4a-japanese-booster-pack",
    "cents": 1195,
@@ -277,6 +263,20 @@
    "refCents": 5000,
    "refLabel": "median store price",
    "savingPct": 40
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Inferno X Japanese Booster Box (M2)",
+   "url": "https://dexcompare.io/us/p/inferno-x-m2-japanese-booster-box",
+   "cents": 9999,
+   "currency": "USD",
+   "store": "Phantomich",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/655968_in_1000x1000.jpg",
+   "refCents": 15995,
+   "refLabel": "median store price",
+   "savingPct": 37
   },
   {
    "kind": "deal",
