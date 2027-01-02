@@ -1,0 +1,26 @@
+name: One-off look at the live card pages on a phone
+on:
+  push:
+    branches: ["claude/project-thread-ryqfph"]
+    paths: [".github/zz-look/look.cjs"]
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
+          npm i --no-audit --no-fund playwright@1.56.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" node .github/zz-look/look.cjs
+      - run: |
+          git config user.name "Claude" && git config user.email "noreply@anthropic.com"
+          git add -f --sparse look && git commit -qm "One-off: pictures of the live card pages (never merged)" && git push -q origin HEAD:claude/project-thread-ryqfph
