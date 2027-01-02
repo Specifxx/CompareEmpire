@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Empty } from "@/components/Section";
@@ -35,6 +36,7 @@ export default async function ChartsPage({ params }: { params: { region: string 
       <div className="page py-8">
         <Breadcrumbs items={[{ href: `/${r.region}`, label: r.name }, { label: "Weekly chart" }]} />
         <h1 className="ph-h1 mt-2">Pokémon sealed weekly price chart</h1>
+        <TitleAds />
         <div className="mt-8">
           <Empty actions={[{ href: `/${r.region}/price-moves`, label: "Price moves today" }]}>No week has enough real price moves in {r.inName} to chart yet.</Empty>
         </div>

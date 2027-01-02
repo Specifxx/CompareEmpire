@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -150,6 +151,7 @@ export default function CardPricePage({ params }: Props) {
           </nav>
         </div>
       </div>
+      <TitleAds className="mt-8" />
       {species && same.length > 0 && (
         <Section id="pokemon" title={`Other ${species.name} cards`} href={pokemonCardsPath(species.slug)} linkLabel={`Every ${species.name} card`}>
           <CardTiles cards={same} setNames={readSetNames()} />

@@ -5480,3 +5480,15 @@ ARE GREEN"; "even if the price is under the ebay barrier, we should still have s
 - `lib/vault-board.ts`, `components/vault/VaultBoard.tsx`, `board.css` and `CollectionHeaderLink.tsx` are the same files on nine card sites
   (Dex, MTG, TCG Prices, Gundam, Lorcana, YGO, Cyberpunk, Fab, SWU): change all nine. `tests/vault-board.test.ts`.
 - Single cards can be owned too: "I own this" on `/card-prices/<set>/<card>`, valued by `/api/cards/prices/<set>` (TCGplayer's market price, CDN cached).
+
+## 2027-01-02: No page draws its TCGplayer and eBay strip at the bottom any more
+
+Owner: "why is the tcgplayer ad still at the bottom for some pages".
+
+Cause: on 30 December the strip went under the title page by page, on lists, sets, guides and tools. A page not given it still fell back to the layouts' block under the
+content: the collection, the shortlist, alerts, the giveaway, the forum, charts, the price report, guides, card pages and the sale pages.
+
+- Each has `TitleAds` under its title, and both layouts' blocks are deleted, so nothing can fall back to the bottom.
+- No strip, because their words come first: legal and trust pages, sign-in, forms and the plans. The list is in `tests/phone-tcg-ads.test.ts`, which fails on any new page
+  that has neither the strip nor a place on it.
+- Home and product pages are unchanged: they lead with TCGplayer's and eBay's own listings.

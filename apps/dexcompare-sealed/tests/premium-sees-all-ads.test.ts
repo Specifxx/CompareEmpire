@@ -23,9 +23,11 @@ test("ad-free is not sold as a Premium benefit: no ad-free copy on the premium p
 
 test("every page under (site) carries the ads: account, profile, Premium and watches are not ad-free pages (owner, 2026-12-02)", () => {
   const layout = src("src/app/(site)/layout.tsx");
-  assert.match(layout, /SiteAdsBelow/, "the (site) layout draws the banners and gutter columns below the content");
+  assert.match(layout, /SiteAdsBelow/, "the (site) layout mounts the gutter columns");
   assert.match(layout, /SiteAdsFixed/, "the (site) layout draws the phone dock and the pop-up");
   const ads = src("src/components/SiteAds.tsx");
-  for (const part of ["SoftInlineAds", "SoftGutterAds", "SoftSideAds", "SoftHeavyPopups"]) assert.match(ads, new RegExp(part), `${part} is mounted`);
+  for (const part of ["SoftGutterAds", "SoftSideAds", "SoftHeavyPopups"]) assert.match(ads, new RegExp(part), `${part} is mounted`);
+  // The strip is under the title since 2 January 2027, never below the content; the plans lead the Premium page, so it has none.
+  for (const f of ["app/(site)/watches/page.tsx", "app/(site)/collection/page.tsx", "components/account/ProfileHub.tsx"]) assert.match(src(`src/${f}`), /<TitleAds/, f);
   assert.doesNotMatch(ads.replace(/^\/\/.*$/gm, ""), /premium|isMember|usePremium/i, "no ad here depends on who the visitor is");
 });

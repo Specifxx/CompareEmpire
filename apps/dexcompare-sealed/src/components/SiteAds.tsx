@@ -1,14 +1,13 @@
 "use client";
 // The ads of every page under (site): the account and profile pages, Premium, watches, the collection, the giveaway, the guides, About
 // and the rest (owner, 2026-12-02: "every single user must be able to see the ads" — Premium members and signed-in visitors too; these
-// pages had NO ads at all, only the sale bar). The same set the region pages carry, in the visitor's suggested region: the banners
-// below the content, the gutter columns on a wide window, the phone dock after a scroll, and the once-a-visit pop-up. The landing page
+// pages had NO ads at all, only the sale bar). The same set the region pages carry, in the visitor's suggested region: the strip
+// under the title (TitleAds, on each page itself since 2027-01-02, never below the content), the gutter columns on a wide window, the phone dock after a scroll, and the once-a-visit pop-up. The landing page
 // mounts its own banners, dock and gutters (app/(site)/page.tsx), so here it only gets the pop-up, which no layout gave it before.
 import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import type { TcgplayerTile } from "@/lib/data";
 import { SoftGutterAds } from "./GutterAds";
-import { SoftInlineAds } from "./InlineAds";
 import { RailTilesProvider } from "./RailTiles";
 import { SoftSideAds } from "./SideAds";
 import { SoftHeavyPopups } from "./heavy/HeavyAds";
@@ -44,19 +43,10 @@ export function SiteAdsProvider({ children }: { children: ReactNode }) {
 }
 
 export function SiteAdsBelow() {
-  const { tiles, rail } = useAdTiles();
+  const { rail } = useAdTiles();
   if (usePathname() === "/") return null;
-  return (
-    <>
-      <div className="page">
-        <RailTilesProvider tiles={rail}>
-          <SoftInlineAds tiles={tiles} className="mb-6 mt-8" />
-        </RailTilesProvider>
-      </div>
-      {/* Inside <main> (relative), as on the region pages: the gutter columns are positioned against it. */}
-      <SoftGutterAds tiles={rail} sides="both" />
-    </>
-  );
+  // Inside <main> (relative), as on the region pages: the gutter columns are positioned against it.
+  return <SoftGutterAds tiles={rail} sides="both" />;
 }
 
 export function SiteAdsFixed() {

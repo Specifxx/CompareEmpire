@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Ago } from "@/components/Ago";
@@ -83,6 +84,7 @@ export default async function CrossMarketGuide({ params }: Params) {
               )}
             </p>
           </header>
+          <TitleAds />
           <TocDisclosure sections={toc} />
           <CountryBody data={data} />
         </article>

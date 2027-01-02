@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { readPriceHistory } from "@/lib/price-history";
@@ -111,6 +112,7 @@ export default function CreatorsPage() {
           </a>
         </div>
       </header>
+      <TitleAds className="mt-8" />
 
       {/* Featured creators */}
       <section id="featured" className="mt-14 scroll-mt-24">

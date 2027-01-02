@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import type { Metadata } from "next";
 import { VaultSyncBadge } from "@/components/vault/VaultAccount";
 import { VaultView } from "@/components/vault/VaultView";
@@ -21,6 +22,7 @@ export default function CollectionPage() {
       <h1 className="ph-h1">My collection</h1>
       <p className="mt-2 text-sm opacity-75">What everything you own is worth at today&apos;s prices.</p>
       <VaultSyncBadge />
+      <TitleAds className="mb-5 mt-4" />
       <VaultView />
     </div>
   );

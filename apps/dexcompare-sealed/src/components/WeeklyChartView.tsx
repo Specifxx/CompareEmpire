@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Empty, Section } from "@/components/Section";
@@ -56,6 +57,7 @@ export function WeeklyChartView({ r, chart, cards, weeks }: { r: RegionInfo; cha
           {CHART_MIN_PCT}% or more; {chart.compared} products qualified. This is what the shelves did that week, not a forecast.
         </p>
       </header>
+      <TitleAds />
       <Section id="up" title="Top risers" kicker={`Week to ${formatRelease(chart.week)}`}>
         {up.length ? list(up, "up") : <Empty actions={[{ href: `/${r.region}/deals`, label: "Deals today" }]}>No product rose {CHART_MIN_PCT}% or more this week in {r.inName}.</Empty>}
       </Section>
