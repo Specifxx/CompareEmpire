@@ -45,6 +45,7 @@ export const SECTION_PATHS = {
   thisWeek: "/this-week",
   backInStock: "/back-in-stock",
   priceMoves: "/price-moves",
+  market: "/market",
   outOfPrint: "/out-of-print",
   boxValue: "/box-value",
   sealed: "/sealed",

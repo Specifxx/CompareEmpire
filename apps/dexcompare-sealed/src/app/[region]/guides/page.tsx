@@ -6,7 +6,9 @@ import { latestGuides } from "@/content/guides";
 import { COUNTRY_GUIDE } from "@/content/guides/country-prices";
 import { andList, fixedPacks, newestReleased, packsBySeries, upcomingSets } from "@/content/guides/facts";
 import { GuideCard, GuideThumb, guideHref, setHref, typeHref } from "@/content/guides/kit";
+import { guidePhotoUrls } from "@/content/guides/photos";
 import { guideThumbs } from "@/content/guides/thumbs";
+import { thumb } from "@/lib/images";
 import { regionOrNotFound } from "@/lib/regions";
 import { PRODUCT_TYPES } from "@/lib/sealed-title";
 import { guidesIndexTitle, titleText } from "@/lib/hub-copy";
@@ -36,6 +38,9 @@ export function generateMetadata({ params }: { params: { region: string } }): Me
 export default async function GuidesIndex({ params }: { params: { region: string } }) {
   const r = regionOrNotFound(params.region);
   const list = latestGuides(r.region);
+  // How each big chain sells (retailers.ts; owner, 2027-01-02) stands first, in a group of its own; the rest follow.
+  const retailers = list.filter((g) => g.retailer);
+  const others = list.filter((g) => !g.retailer);
   const [etbNow, etbBefore] = packsBySeries("etb");
   const today = new Date().toISOString().slice(0, 10);
   const thumbs = await guideThumbs(r, list, today);
@@ -95,8 +100,33 @@ export default async function GuidesIndex({ params }: { params: { region: string
         </p>
       </section>
 
+      {retailers.length > 0 && (
+        <section aria-labelledby="retailers" className="mt-10 sm:mt-12">
+          <h2 id="retailers" className="sec-h2">
+            Retailer guides
+          </h2>
+          <p className="mt-1 text-sm text-muted">How each big chain sells Pokémon cards: drawings, queues, invitations and limits, step by step.</p>
+          <ul role="list" className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {retailers.map((g) => (
+              <li key={g.slug}>
+                <Link href={guideHref(r, g.slug)} prefetch={false} className="group flex h-full items-center gap-4 tile p-3">
+                  <span className="plate flex h-20 w-20 shrink-0 items-center justify-center">
+                    <img src={thumb(thumbs.get(g.slug)?.imageUrl, 200) ?? guidePhotoUrls(g.slug)[0]} alt="" width={80} height={80} loading="lazy" decoding="async" className="h-full w-full object-contain p-1.5 mix-blend-multiply" />
+                  </span>
+                  <span className="min-w-0">
+                    <h3 className="font-display text-base font-bold leading-snug group-hover:text-brand">How to buy at {g.retailer}</h3>
+                    <span className="mt-1 line-clamp-2 text-sm leading-5 text-muted">{g.description}</span>
+                    <span className="mt-1.5 block text-sm font-semibold text-brand">View guide →</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <ul role="list" className="gc-list mt-10 grid gap-x-5 gap-y-5 sm:mt-12 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3">
-        {list.map((g) => (
+        {others.map((g) => (
           <li key={g.slug}>
             <GuideCard r={r} guide={g} product={thumbs.get(g.slug)} />
           </li>

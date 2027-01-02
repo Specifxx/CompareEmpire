@@ -2,6 +2,7 @@
 // sitemap imports and which must stay free of React and the database.
 import type { GuideSlug } from "./index";
 import type { GuideModule } from "./kit";
+import { retailerModule } from "./retailer-kit";
 import * as areBoxesWorthIt from "./are-pokemon-booster-boxes-worth-it";
 import * as boxVsEtbVsBundle from "./booster-box-vs-etb-vs-booster-bundle";
 import * as howManyPacks from "./how-many-packs-in-pokemon-products";
@@ -151,4 +152,13 @@ export const GUIDE_MODULES: Record<GuideSlug, GuideModule> = {
   "will-30th-celebration-etb-triple": cel30Triple,
   "best-pokemon-booster-boxes-to-buy": bestBoxes,
   "best-pokemon-elite-trainer-boxes-to-buy": bestEtbs,
+  "pokemon-cards-at-target": retailerModule("pokemon-cards-at-target"),
+  "pokemon-cards-at-walmart": retailerModule("pokemon-cards-at-walmart"),
+  "pokemon-cards-at-best-buy": retailerModule("pokemon-cards-at-best-buy"),
+  "pokemon-cards-at-gamestop": retailerModule("pokemon-cards-at-gamestop"),
+  "pokemon-cards-at-costco-and-sams-club": retailerModule("pokemon-cards-at-costco-and-sams-club"),
+  "how-to-buy-from-pokemon-center": retailerModule("how-to-buy-from-pokemon-center"),
+  "pokemon-cards-at-smyths": retailerModule("pokemon-cards-at-smyths"),
+  "pokemon-cards-at-argos": retailerModule("pokemon-cards-at-argos"),
+  "pokemon-cards-amazon-uk-invitations": retailerModule("pokemon-cards-amazon-uk-invitations"),
 };

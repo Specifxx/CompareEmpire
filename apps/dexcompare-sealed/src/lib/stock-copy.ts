@@ -16,6 +16,12 @@ export function fitDescription(...c: string[]): string {
 }
 
 export const stockCopy = {
+  marketTitle: (r: R) => `Pokémon sealed market in ${r.inName}: prices this week`,
+  marketDescription: (r: R) =>
+    fitDescription(
+      `How many Pokémon sealed products cost less or more than a week ago at ${r.adjective} stores, each current set’s prices, and what is in stock again.`,
+      `Pokémon sealed prices at ${r.adjective} stores this week, set by set, with what is in stock again.`,
+    ),
   backTitle: (r: R) => `Pokémon sealed back in stock in ${r.inName}`,
   backDescription: (r: R, n: number) =>
     fitDescription(

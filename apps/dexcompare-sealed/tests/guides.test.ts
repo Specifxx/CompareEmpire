@@ -145,6 +145,16 @@ function fixture(slug: GuideSlug): GuideData {
       };
     }
     // The SEO release's guides (2026-10-21).
+    case "pokemon-cards-at-target":
+    case "pokemon-cards-at-walmart":
+    case "pokemon-cards-at-best-buy":
+    case "pokemon-cards-at-gamestop":
+    case "pokemon-cards-at-costco-and-sams-club":
+    case "how-to-buy-from-pokemon-center":
+    case "pokemon-cards-at-smyths":
+    case "pokemon-cards-at-argos":
+    case "pokemon-cards-amazon-uk-invitations":
+      return { ...d, sets: [released[0]], bySet: { [released[0]]: headline(released[0], 800) } };
     case "where-to-buy-pokemon-cards-australia":
     case "ebay-vs-australian-stores-pokemon-fees":
       return {
@@ -553,7 +563,7 @@ const PAIRS = GUIDES.filter((g) => !ONLY || ONLY.has(g.slug)).flatMap((g) => gui
 
 test("registry: unique slugs, ISO editorial dates (updated ≥ published), descriptions ≤ 160, titles that fit a <title>", () => {
   assert.equal(new Set(GUIDES.map((g) => g.slug)).size, GUIDES.length);
-  assert.equal(GUIDES.length, 74);
+  assert.equal(GUIDES.length, 83);
   for (const g of GUIDES) {
     assert.match(g.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     for (const d of [g.published, g.updated]) {
@@ -581,7 +591,7 @@ test("registry: every topic type and set, and every eBay context, exists", () =>
   }
 });
 
-test("the MSRP guide is US-only, the five Australian guides AU-only, a ranked guide where there is enough to rank; every other guide is in all eight regions", () => {
+test("the MSRP guide is US-only, the five Australian guides AU-only, a retailer guide where its chain is, a ranked guide where there is enough to rank; every other guide is in all eight regions", () => {
   const msrp = GUIDE_BY_SLUG.get("pokemon-tcg-msrp")!;
   const AU_ONLY = [
     "where-to-buy-pokemon-cards-australia",
@@ -596,16 +606,16 @@ test("the MSRP guide is US-only, the five Australian guides AU-only, a ranked gu
   for (const r of REGION_LIST.filter((x) => x.region !== "us")) {
     assert.equal(guideFor("pokemon-tcg-msrp", r.region), null, r.region);
     assert.ok(!guidesFor(r.region).some((g) => g.slug === "pokemon-tcg-msrp"), r.region);
-    assert.equal(guidesFor(r.region).length, { au: 68, uk: 66, ca: 66, eu: 63, nz: 63, sg: 62, ae: 61 }[r.region as string], r.region);
+    assert.equal(guidesFor(r.region).length, { au: 68, uk: 70, ca: 67, eu: 63, nz: 63, sg: 62, ae: 61 }[r.region as string], r.region);
   }
-  assert.equal(guidesFor("us").length, 68);
+  assert.equal(guidesFor("us").length, 74);
   // Boxing Day where people shop it; the US reads "after-Christmas" (boxing-day-sales.tsx).
   const BOXING = ["pokemon-boxing-day-sales-2026", "pokemon-after-christmas-sales-2026"];
   assert.deepEqual(BOXING.map((s) => [...guideRegions(GUIDE_BY_SLUG.get(s)!)].sort().join()), ["au,ca,nz,uk", "us"]);
   const RANKED = GUIDES.filter((g) => g.ranked).map((g) => g.slug);
   assert.deepEqual(RANKED, ["best-pokemon-booster-boxes-to-buy", "best-pokemon-elite-trainer-boxes-to-buy"]);
   assert.deepEqual(guideRegions(GUIDE_BY_SLUG.get("pokemon-tcg-christmas-gift-guide")!), ["us", "uk", "ca"]);
-  for (const g of GUIDES.filter((x) => x.slug !== "pokemon-tcg-msrp" && x.slug !== "pokemon-tcg-2027-release-dates" && !AU_ONLY.includes(x.slug) && x.slug !== "pokemon-tcg-christmas-gift-guide" && x.slug !== "pokemon-tcg-stocking-stuffers" && !BOXING.includes(x.slug) && !x.ranked)) assert.equal(guideRegions(g).length, 8, g.slug);
+  for (const g of GUIDES.filter((x) => x.slug !== "pokemon-tcg-msrp" && x.slug !== "pokemon-tcg-2027-release-dates" && !AU_ONLY.includes(x.slug) && x.slug !== "pokemon-tcg-christmas-gift-guide" && x.slug !== "pokemon-tcg-stocking-stuffers" && !BOXING.includes(x.slug) && !x.ranked && !x.retailer)) assert.equal(guideRegions(g).length, 8, g.slug);
   assert.equal(guideFor("no-such-guide", "au"), null);
 });
 
