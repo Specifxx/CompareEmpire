@@ -48,14 +48,14 @@ test("BUG-08: the stock pill carries its age, never a bare 'In stock'", () => {
   assert.equal([...html.matchAll(/class="sp sp-open"><span>In stock as of <time[^>]*>3 hours ago<\/time><\/span><\/span>/g)].length, 2);
 });
 
-test("BUG-01: a checkout URL is labelled 'Go to checkout', a product URL keeps 'View deal'", () => {
+test("every store's button says View deal, a checkout URL's too (owner, 2027-01-02: one wording)", () => {
   const html = table([
     offer("alpha", 5000),
     offer("checkoutstore", 6000, { url: "https://checkoutstore.example/cart/44123456789012:1" }),
   ]);
-  assert.match(html, /Go to checkout/);
+  assert.doesNotMatch(html, /Go to checkout/);
   assert.match(html, /View deal/);
-  assert.ok(html.indexOf("View deal") < html.indexOf("Go to checkout"), "the product row keeps its label");
+  assert.match(html, /View deal/);
 });
 
 test("BUG-05: the delivered total is shown, and in the default Price + shipping mode it is the main price", () => {

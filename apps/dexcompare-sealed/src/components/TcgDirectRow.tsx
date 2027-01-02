@@ -32,8 +32,8 @@ export function TcgDirectRow({ href, what, card }: { href: string; what: string;
         <span className="block truncate text-xs text-muted">{what}</span>
         {direct && <span className="block text-xs text-muted">{direct.note}</span>}
       </span>
-      <OutboundLink href={direct ? withSharedId(href, direct.sharedId) : href} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement="card-tcgplayer" className="btn-primary min-h-11 shrink-0" aria-label={`${card}: TCGplayer`}>
-        Check price
+      <OutboundLink href={direct ? withSharedId(href, direct.sharedId) : href} rel={REL_SPONSORED} retailer={TCGPLAYER_RETAILER} placement="card-tcgplayer" className="btn-buy min-h-11 shrink-0" aria-label={`${card}: TCGplayer`}>
+        {/market price/.test(what) ? "View deal" : "Check on TCGplayer"}
       </OutboundLink>
     </li>
   );

@@ -1,6 +1,7 @@
-// A product's price table in one region. Network rules (5 Dec): the paid rows (eBay, TCGplayer, Amazon) sit at the TOP as
-// ordinary rows with a small Ad tag, never "the cheapest"; the store rows below are sorted by price and the cheapest store
-// carries the only Best price tag. The last column's link text is exactly "link". Ten stores show, the rest fold away.
+// A product's price table in one region. Network rules (5 Dec): the paid rows (TCGplayer, eBay, Amazon, always all
+// three, in that order) sit at the TOP as ordinary rows with a small Ad tag, never "the cheapest"; the store rows below are sorted by
+// price and the cheapest store carries the only Best price tag. One button (owner, 2027-01-02): "View deal", or "Check on …" with no
+// price; green for those three, grey for every other store. Ten stores show, the rest fold away.
 //
 // eBay without quota: the eBay row is the product's own new listing that DexCompare's import already read (retagged pika-…),
 // else a tagged search showing our labelled estimate (just under the cheapest store). Amazon never shows a price here: the
@@ -15,7 +16,7 @@ const SHOW = 10;
 /** The most store rows a page carries (page weight: every region's table is in the HTML). */
 const MAX_ROWS = 24;
 
-function Row({ name, tag, price, note, href, retailer, paid, product }: { name: string; tag?: "Ad" | "Best price"; price: string; note?: string; href: string; retailer: string; paid: boolean; product: string }) {
+function Row({ name, tag, price, note, href, retailer, paid, product, check }: { name: string; tag?: "Ad" | "Best price"; price: string; note?: string; href: string; retailer: string; paid: boolean; product: string; /** No price of its own: the button says where to check it. */ check?: string }) {
   return (
     <tr>
       <td className="who">
@@ -24,8 +25,8 @@ function Row({ name, tag, price, note, href, retailer, paid, product }: { name: 
       </td>
       <td className="amt">{price}</td>
       <td className="go">
-        <OutboundLink href={href} retailer={retailer} placement="product-table" paid={paid} product={product} className="btn-link">
-          link
+        <OutboundLink href={href} retailer={retailer} placement="product-table" paid={paid} product={product} className={paid ? "btn-buy" : "btn-store"}>
+          {check ? `Check on ${check}` : "View deal"}
         </OutboundLink>
       </td>
     </tr>
@@ -53,6 +54,11 @@ export default function PriceTable({ p, region }: { p: Product; region: Region }
           </tr>
         </thead>
         <tbody>
+          {tcgHref && p.tcg ? (
+            <Row name="TCGplayer" tag="Ad" price={`US$${(p.tcg.cents / 100).toFixed(2)}`} note={region === "us" ? "US marketplace" : "US marketplace, ships from the US"} href={tcgHref} retailer="tcgplayer" paid product={p.slug} />
+          ) : (
+            <Row name="TCGplayer" tag="Ad" price="" check="TCGplayer" note="US marketplace" href={tcgplayerSearchUrl(p.name, region, "product-table")} retailer="tcgplayer" paid product={p.slug} />
+          )}
           {listing && listingHref ? (
             <Row
               name={`eBay (${ebayLabel})`}
@@ -68,20 +74,16 @@ export default function PriceTable({ p, region }: { p: Product; region: Region }
             <Row
               name={`eBay (${ebayLabel})`}
               tag="Ad"
-              price={est ? `~${money(est, region)}` : "Search"}
+              price={est ? `~${money(est, region)}` : ""}
               note={est ? "Estimate: our guess, just under the cheapest store. eBay shows its own prices." : "Search Buy It Now listings"}
+              check="eBay"
               href={ebaySearchUrl(p.name, region, "product-table")}
               retailer="ebay"
               paid
               product={p.slug}
             />
           )}
-          {tcgHref && p.tcg ? (
-            <Row name="TCGplayer" tag="Ad" price={`US$${(p.tcg.cents / 100).toFixed(2)}`} note={region === "us" ? "US marketplace" : "US marketplace, ships from the US"} href={tcgHref} retailer="tcgplayer" paid product={p.slug} />
-          ) : (
-            <Row name="TCGplayer" tag="Ad" price="Search" note="US marketplace" href={tcgplayerSearchUrl(p.name, region, "product-table")} retailer="tcgplayer" paid product={p.slug} />
-          )}
-          <Row name={AMAZON[region].label} tag="Ad" price="Check price" note="Price on Amazon" href={amazonUrl(region, p.name, p.asins[region], "product-table")} retailer="amazon" paid product={p.slug} />
+          <Row name={AMAZON[region].label} tag="Ad" price="" check="Amazon" note="Price on Amazon" href={amazonUrl(region, p.name, p.asins[region], "product-table")} retailer="amazon" paid product={p.slug} />
           {offers.slice(0, SHOW).map((o, i) => (
             <Row key={o.store} name={o.storeName} tag={i === 0 ? "Best price" : undefined} price={money(o.cents, region)} href={o.url} retailer={o.store} paid={false} product={p.slug} />
           ))}
