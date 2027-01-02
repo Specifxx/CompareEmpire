@@ -71,5 +71,5 @@ export function gatedRelease(base: string, tags: string[] | string | undefined, 
 
 /** An in-stock row of a store that gates its releases: its price is not one a visitor can pay, and an older export cannot say which rows are releases. */
 export function gatedStoreRow(store: string | undefined, inStock: unknown): boolean {
-  return !!store && store in GATED_RELEASES && inStock === true;
+  return !!store && store.replace(/-kr$/, "") in GATED_RELEASES && inStock === true;
 }

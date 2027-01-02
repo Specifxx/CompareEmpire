@@ -10,7 +10,7 @@ export function signature(lines: Line[]) {
 export function pendingBasket() {
   try {
     const v = JSON.parse(sessionStorage.getItem(BASKET_KEY) ?? "null");
-    if (!v || typeof v.region !== "string" || !/^(au|nz|us|uk|ca|eu|sg)$/.test(v.region)
+    if (!v || typeof v.region !== "string" || !/^(au|nz|us|uk|ca|eu|sg|ae|kr)$/.test(v.region)
       || !Number.isFinite(v.expires) || v.expires <= Date.now() || typeof v.base !== "string"
       || !Array.isArray(v.lines) || !v.lines.length || v.lines.length > BASKET_LIMIT
       || !v.lines.every((l: Line) => typeof l?.slug === "string" && /^[a-z0-9-]+$/.test(l.slug)

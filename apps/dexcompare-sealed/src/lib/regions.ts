@@ -12,7 +12,7 @@ import { regionBootScript } from "./region-boot";
 
 import { notFound } from "next/navigation";
 
-export type Region = "au" | "nz" | "us" | "uk" | "ca" | "eu" | "sg" | "ae";
+export type Region = "au" | "nz" | "us" | "uk" | "ca" | "eu" | "sg" | "ae" | "kr";
 export type Market = Uppercase<Region>;
 
 export interface RegionInfo {
@@ -45,12 +45,21 @@ export const REGIONS: Record<Region, RegionInfo> = {
   eu: { region: "eu", market: "EU", name: "Europe (eurozone)", inName: "Europe", short: "EU", adjective: "European", flag: "🇪🇺", currency: "EUR", locale: "en-IE", shopifyCountry: null, hreflang: "en-IE", taxNote: "Eurozone stores list prices including VAT." },
   sg: { region: "sg", market: "SG", name: "Singapore", inName: "Singapore", short: "SG", adjective: "Singapore", flag: "🇸🇬", currency: "SGD", locale: "en-SG", shopifyCountry: "SG", hreflang: "en-SG", taxNote: "Singapore stores list prices including GST." },
   ae: { region: "ae", market: "AE", name: "United Arab Emirates", inName: "the UAE", short: "AE", adjective: "UAE", flag: "🇦🇪", currency: "AED", locale: "en-AE", shopifyCountry: "AE", hreflang: "en-AE", taxNote: "UAE stores list prices including 5% VAT." },
+  // The four-week Korea test (owner, 2027-01-02): US shops whose own checkout posts to Korea, at their own US$ prices (lib/ships-abroad.ts).
+  // No shop here is Korean, so the copy says "US stores", and nothing is converted to won.
+  kr: { region: "kr", market: "KR", name: "South Korea", inName: "Korea", short: "KR", adjective: "Korea-shipping US", flag: "🇰🇷", currency: "USD", locale: "en-KR", shopifyCountry: null, hreflang: "en-KR", taxNote: "These are US stores that post to Korea, at their own US$ prices. Korean customs duty and VAT can be added on delivery." },
 };
 
 // Cross-border buys (an EU store's prices are its own country's VAT; a store abroad may ship to you): one honest sentence, no numbers.
 export const DUTIES_NOTE = "Buying from a store in another country can add import duties or tax on delivery; the store's checkout or the carrier tells you.";
 
-export const REGION_LIST: RegionInfo[] = ["us", "au", "uk", "ca", "nz", "eu", "sg", "ae"].map((r) => REGIONS[r as Region]);
+export const REGION_LIST: RegionInfo[] = ["us", "au", "uk", "ca", "nz", "eu", "sg", "ae", "kr"].map((r) => REGIONS[r as Region]);
+
+/**
+ * The regions whose prices are their own stores': what a comparison BETWEEN markets is made of. Korea's are US stores' prices
+ * (lib/ships-abroad.ts), so a row for it would only repeat the US one.
+ */
+export const OWN_PRICE_REGIONS: RegionInfo[] = REGION_LIST.filter((r) => r.region !== "kr");
 
 // The region hreflang="x-default" points at: the one a searcher whose language
 // or country matches none of the seven should land on. US: the biggest English
@@ -103,6 +112,7 @@ export function regionFromTimeZone(tz: string | undefined | null): Region | null
   if (/^Europe\/London$|^Europe\/Belfast$/.test(tz)) return "uk";
   if (/^Asia\/Singapore$/.test(tz)) return "sg";
   if (/^Asia\/Dubai$/.test(tz)) return "ae";
+  if (/^Asia\/Seoul$/.test(tz)) return "kr";
   if (/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Whitehorse|Yellowknife)$/.test(tz)) return "ca";
   if (/^America\//.test(tz) || /^US\//.test(tz) || tz === "Pacific/Honolulu") return "us";
   if (/^Europe\//.test(tz)) return "eu";
@@ -126,6 +136,7 @@ export function regionFromCountry(code: string | null | undefined): Region | nul
   if (c === "CA") return "ca";
   if (c === "SG") return "sg";
   if (c === "AE") return "ae";
+  if (c === "KR") return "kr";
   return EUROZONE.has(c) ? "eu" : null;
 }
 
@@ -156,10 +167,14 @@ export const REGION_BOOT_SCRIPT = regionBootScript({
     ["uk", "^Europe/(London|Belfast)$"],
     ["sg", "^Asia/Singapore$"],
     ["ae", "^Asia/Dubai$"],
+    ["kr", "^Asia/Seoul$"],
     ["ca", "^America/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Whitehorse|Yellowknife)$"],
     ["us", "^(America/|US/|Pacific/Honolulu$)"],
     ["eu", "^Europe/"],
   ],
   fallback: "us",
+  // Korea (lib/ships-abroad.ts) is not in any hreflang set, like Singapore and the UAE. Its visitors come in from Google on US pages, where
+  // most shops will not post to them; these are the pages /kr always has.
+  unlisted: { kr: "^(/(p/[a-z0-9-]+|sealed|sets|deals|releases|stores|type/[a-z0-9-]+))?/?$" },
   pageRegion: `C.indexOf(s)>=0?s:null`,
 });

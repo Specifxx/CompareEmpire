@@ -265,8 +265,8 @@ export function searchTerms(name: string): string {
 // customid prefix tells the sites apart in EPN's reports.
 export const EBAY_CAMPAIGN_ID = "5339155912";
 
-// EPN rotation ids per eBay site (mkrid) and the site id. SG, AE and NZ have no EPN
-// program of their own: NZ buyers use eBay Australia, SG and AE buyers eBay US.
+// EPN rotation ids per eBay site (mkrid) and the site id. SG, AE, KR and NZ have no EPN
+// program of their own: NZ buyers use eBay Australia, SG, AE and KR buyers eBay US.
 const EPN: Record<string, { mkrid: string; siteid: string }> = {
   "www.ebay.com.au": { mkrid: "705-53470-19255-0", siteid: "15" },
   "www.ebay.com": { mkrid: "711-53200-19255-0", siteid: "0" },
@@ -283,6 +283,7 @@ const EBAY_FOR_REGION: Record<Region, string> = {
   eu: "www.ebay.de",
   sg: "www.ebay.com",
   ae: "www.ebay.com",
+  kr: "www.ebay.com",
 };
 
 /**

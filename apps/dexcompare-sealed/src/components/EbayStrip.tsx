@@ -334,7 +334,7 @@ const DEFAULT_HEADINGS: Record<FeedKind, string> = {
   item: "Sealed Pokémon on eBay",
 };
 
-const SITE_SUFFIX: Partial<Record<Region, string>> = { nz: " Australia", sg: " US", ae: " US" };
+const SITE_SUFFIX: Partial<Record<Region, string>> = { nz: " Australia", sg: " US", ae: " US", kr: " US" };
 
 function searchHref(region: Region, placement: Placement, s: StripSearch): string {
   return s.kind === "card" ? ebayCardSearchUrl(s.query || "special illustration rare", region, placement) : ebaySearchUrl(s.query ?? "", region, placement);
@@ -381,8 +381,9 @@ const SHARED_FEED_NOTE: Partial<Record<Region, string>> = {
   nz: "These are eBay Australia listings (the eBay New Zealand buyers use); delivery to New Zealand is not shown here, so check it on eBay.",
   sg: "These are eBay US listings (the eBay Singapore buyers use); delivery to Singapore is not shown here, so check it on eBay.",
   ae: "These are eBay US listings (eBay has no UAE site); delivery to the UAE is not shown here, so check it on eBay.",
+  kr: "These are eBay US listings (eBay has no Korean site); delivery to Korea is not shown here, so check it on eBay.",
 };
-const SHARED_FEED_SHORT: Partial<Record<Region, string>> = { nz: "From eBay Australia; delivery to New Zealand is not shown.", sg: "From eBay US; delivery to Singapore is not shown.", ae: "From eBay US; delivery to the UAE is not shown." };
+const SHARED_FEED_SHORT: Partial<Record<Region, string>> = { nz: "From eBay Australia; delivery to New Zealand is not shown.", sg: "From eBay US; delivery to Singapore is not shown.", ae: "From eBay US; delivery to the UAE is not shown.", kr: "From eBay US; delivery to Korea is not shown." };
 function shipFor(region: Region, ship: AcceptedItem["ship"]): { text: string; free: boolean } {
   return SHARED_FEED_NOTE[region] ? { text: "Shipping on eBay", free: false } : shipLabel(ship);
 }

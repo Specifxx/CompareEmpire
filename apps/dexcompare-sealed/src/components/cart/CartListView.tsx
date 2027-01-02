@@ -122,7 +122,7 @@ export function CartListView() {
   // Best Basket (2026-11-25): offered once the list holds one or more products from one region's product pages.
   const byRegion = new Map<string, Set<string>>();
   for (const l of lines) {
-    const m = /^\/(au|nz|us|uk|ca|eu|sg)\/p\/([a-z0-9-]+)/.exec(l.page ?? "");
+    const m = /^\/(au|nz|us|uk|ca|eu|sg|ae|kr)\/p\/([a-z0-9-]+)/.exec(l.page ?? "");
     if (m) byRegion.set(m[1], (byRegion.get(m[1]) ?? new Set()).add(m[2]));
   }
   const basketRegions = [...byRegion].filter(([, v]) => v.size >= 1).sort((a, b) => b[1].size - a[1].size);

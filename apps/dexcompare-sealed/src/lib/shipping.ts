@@ -4,9 +4,12 @@
 import raw from "@/data/shipping-rates.json";
 import { regionOfMarket } from "./regions";
 import { PROBE_ADDRESSES, validSnapshot, type ProbeMarket } from "./shipping-probe";
+import { mirrorShipping } from "./ships-abroad";
 import { quoteAt, shipCell, type ShipCell, type ShipQuote } from "./shipping-quote";
 
-export const SHIPPING = validSnapshot(raw);
+const SNAPSHOT = validSnapshot(raw);
+/** The weekly snapshot, plus what the US stores shown in Korea charge to post to Seoul (src/data/ships-abroad.json). */
+export const SHIPPING = { ...SNAPSHOT, stores: { ...SNAPSHOT.stores, ...mirrorShipping("KR", "USD", PROBE_ADDRESSES.KR[0].id) } };
 
 /** The addresses each market's stores are quoted to (the copy's "N addresses"). */
 export function addressCount(market: string): number {

@@ -5503,6 +5503,20 @@ The rival Pokémon sites win collector questions (rarity symbols, fakes, conditi
 - Guides may link a grading or condition help page without `sponsored`; `tests/guides.test.ts` lists the two allowed.
 - No card pages were added to Google. That waits for the 24 January read.
 
+## 2027-01-02: Korea, a four-week test region made of US stores that post there
+
+Bill asked for China, Japan and Korea regions, then picked "Trim Singapore and test Korea". Korea had 134 buy clicks from 25 people in the four weeks to 1 January, all
+on the US pages; Japan 18, China 35. Korean shops sell Korean-language boxes, which are other products, so `/kr` is not a list of Korean shops.
+
+- **Which stores:** each US store's own checkout was asked what it costs to post up to six items to Seoul (2 January). 53 of 281 quoted every one of them and are in
+  `src/data/ships-abroad.json`; stores that quoted only some are left out. Typical postage is US$20 to 55, shown on each row.
+- **How:** `src/lib/ships-abroad.ts`. Each store has a mirror (`<store>-kr`) that is not in `STORES` or `SOURCES`: nothing is read twice and no count holds a store
+  twice. The export copies the US rows. Comparisons between markets use `OWN_PRICE_REGIONS`, which leaves Korea out because its prices are the US ones.
+- Prices stay in US$. A product no such store lists keeps its page, with TCGplayer's and eBay's rows. No Amazon.
+- Like Singapore and the UAE, `/kr` is in no hreflang set and Google is not asked to read it. Visitors on Seoul time move from a US page to the same page under `/kr`
+  (`unlisted` in `lib/region-boot.ts`); crawlers never do.
+- **Read about 30 January 2027:** keep it only if at least 50 people in Korea click to buy in four weeks. To end it, 301 `/kr/*` to `/us/*`.
+
 ## 2027-01-02: The home page shows the rest of the site in moving tiles
 
 Owner: "can we also copy some of the homepage animations that https://dextcg.com/#features and put it on our card engine for all our tcg websites?"

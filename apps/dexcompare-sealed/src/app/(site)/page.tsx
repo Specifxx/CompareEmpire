@@ -26,7 +26,7 @@ import { HomeRegionGrid } from "@/components/HomeRegionGrid";
 import { RegionChips } from "@/components/RegionChips";
 import { regionPicks } from "@/lib/picks";
 import { pathInGoogleCore } from "@/lib/google-core";
-import { REGION_LIST, X_DEFAULT_REGION } from "@/lib/regions";
+import { OWN_PRICE_REGIONS, REGION_LIST, X_DEFAULT_REGION } from "@/lib/regions";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { regionIndexed } from "@/lib/index-tiers";
 import { SITE_NAME, SITE_URL, sectionHref } from "@/lib/site";
@@ -109,7 +109,7 @@ export default async function Landing() {
     homeLine(us).catch(() => []),
     homeRails(us.market).catch(() => null),
     regionOverview(us.market).catch(() => null),
-    Promise.all(REGION_LIST.map((x) => loadMarketReport(x.market))).catch(() => []),
+    Promise.all(OWN_PRICE_REGIONS.map((x) => loadMarketReport(x.market))).catch(() => []),
     Promise.all(REGION_LIST.map((x) => dealsInMarket(x.market, { take: 24 }).catch(() => []))),
   ]);
   // Boxing Day per region (owner, 2026-12-25: "the boxing day deals should also be region agnostic ... right now it says US for all

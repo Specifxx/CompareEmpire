@@ -23,7 +23,9 @@ import { readStoreHistory, STORE_HISTORY_FILE, storeRows, type OfferLike } from 
 import { dayOf, HISTORY_FILE, isPriceHistory, updatePriceHistory, type PriceHistory } from "../src/lib/price-history";
 import { readTcgHistory, readTcgMarket, TCG_HISTORY_FILE, tcgRows } from "../src/lib/tcg-market";
 import { buildPricedSets, serializePricedSets } from "../src/lib/priced-sets";
-import { STORES } from "../src/lib/stores";
+import { MIRRORS, STORES } from "../src/lib/stores";
+import { mirrorTables } from "../src/lib/ships-abroad";
+import { productStat } from "../src/lib/importer";
 
 const BATCH = 5000;
 
@@ -113,6 +115,12 @@ async function main() {
   }
   console.log(`[export] focus: ${listed.Product.length} of ${tables.Product.length} products listed, ${Object.keys(culled).length - moved.size - away.size} culled, ${moved.size + away.size} old addresses on the page they joined`);
 
+  // The US stores that post to Korea, as Korea's stores (lib/ships-abroad.ts). After the focus rule and the checks above, so a store is
+  // never counted twice by either; the histories below read the whole tables, so those get their Korean rows too.
+  const now = Date.now();
+  Object.assign(listed, mirrorTables(listed, STORES, productStat, now));
+  Object.assign(tables, mirrorTables(tables, STORES, productStat, now));
+
   const files = buildPublicFiles(listed, { generatedAt: new Date(), source: process.env.DB_SOURCE_NAME || "DC2" });
   fs.mkdirSync(dir, { recursive: true });
   // Where each address that is no longer a page goes (lib/culled.ts).
@@ -158,7 +166,7 @@ async function main() {
   bytes += tcgHistory.length;
   // Which sets a store prices in each market (lib/priced-sets.ts): a set's pre-order page and its links exist only there. Written
   // beside data/sets/discovered.json, from the same listed rows, so it rides the same data commit as the snapshot it describes.
-  const storeKeys = new Set(STORES.map((s) => s.key));
+  const storeKeys = new Set([...STORES, ...MIRRORS].map((s) => s.key));
   const pricedSets = buildPricedSets(
     listed.Product as unknown as { id: string; setCode: string | null }[],
     listed.Offer as unknown as { productId: string; store: string; market: string; priceCents: number | null }[],
