@@ -8,7 +8,7 @@ import { Fragment, type ReactNode } from "react";
 import { Checked, Lede, Note, OnDay, PACK_SOURCE, Prose, StackTable, type GuideSection } from "./kit";
 import { money } from "@/lib/format";
 import { preorderPath } from "@/lib/preorder-guides";
-import { REGION_LIST, type RegionInfo } from "@/lib/regions";
+import { OWN_PRICE_REGIONS, type RegionInfo } from "@/lib/regions";
 import { formatRelease } from "@/lib/release";
 import { RRP_NOTE, usMsrpCents } from "@/lib/rrp";
 import type { PokemonSet } from "@/lib/sets";
@@ -27,7 +27,7 @@ function MarketsBlock({ checked, children, footer }: { checked: string | null; c
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-line bg-raised px-4 py-2.5 sm:px-5">
         <span className="eyebrow flex items-center gap-2">
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-open" />
-          Today in {inWords(REGION_LIST.length)} markets
+          Today in {inWords(OWN_PRICE_REGIONS.length)} markets
         </span>
         {checked && (
           <span className="text-xs text-muted">
@@ -224,7 +224,7 @@ export function countryOutline(data: CountryData): { intro: ReactNode; sections:
             <StackTable
               caption={`${lead.name}: the cheapest Elite Trainer Box and booster bundle in each market, in its own currency`}
               head={["Market", "Elite Trainer Box", "Booster bundle"]}
-              rows={REGION_LIST.map((r, i) => ({
+              rows={OWN_PRICE_REGIONS.map((r, i) => ({
                 key: r.region,
                 th: <MarketTh r={r} href={preorderPath(r.region, lead.code) ?? `/${r.region}/sets/${lead.slug}`} sub={r.currency} />,
                 cells: [cell(etb[i], "etb"), cell(bundle[i], "booster-bundle")],
@@ -319,7 +319,7 @@ export function countryOutline(data: CountryData): { intro: ReactNode; sections:
             <p>Every market has its own pages, in its own currency: today’s booster boxes, the cheapest price per pack, and the release calendar.</p>
           </Prose>
           <ul role="list" className="my-5 grid gap-3 sm:grid-cols-2">
-            {REGION_LIST.map((r) => (
+            {OWN_PRICE_REGIONS.map((r) => (
               <li key={r.region} className="card p-4">
                 <Link href={`/${r.region}`} prefetch={false} className="font-display text-lg font-bold hover:text-brand hover:underline">
                   <Flag code={r.short} /> {r.name}
@@ -384,7 +384,7 @@ export function countryOutline(data: CountryData): { intro: ReactNode; sections:
             . Each is that market’s cheapest price in stock, in its own currency and before delivery.{" "}
           </>
         )}
-        Below: what the same booster boxes cost in all {inWords(REGION_LIST.length)} markets we compare, what a pack works out to in each, and how to compare them fairly.
+        Below: what the same booster boxes cost in all {inWords(OWN_PRICE_REGIONS.length)} markets we compare, what a pack works out to in each, and how to compare them fairly.
       </Lede>
     ),
     sections,

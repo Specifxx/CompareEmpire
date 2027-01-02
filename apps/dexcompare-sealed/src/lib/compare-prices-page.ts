@@ -8,7 +8,7 @@ import { allRegionOverviews, homeRails, regionOverview, type ProductCardData, ty
 import { setCountsGrouped, type SetCount } from "./hub-data";
 import { rankCards } from "./home-demand";
 import { cardOpen } from "./compact";
-import { REGION_LIST, type Market, type RegionInfo } from "./regions";
+import { OWN_PRICE_REGIONS, type Market, type RegionInfo } from "./regions";
 import { SETS, type PokemonSet } from "./sets";
 import { storesInMarket } from "./stores";
 
@@ -64,7 +64,7 @@ export async function loadComparePage(market: Market): Promise<ComparePageData> 
     .filter((s): s is ComparePageSet & SetCount => s.products > 0)
     .sort((a, b) => b.inStock - a.inStock || b.products - a.products || a.set.name.localeCompare(b.set.name))
     .slice(0, 12);
-  const markets: ComparePageMarket[] = REGION_LIST.map((region) => ({
+  const markets: ComparePageMarket[] = OWN_PRICE_REGIONS.map((region) => ({
     region,
     products: overviews[region.market]?.products ?? 0,
     inStock: overviews[region.market]?.inStock ?? 0,

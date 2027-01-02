@@ -11,7 +11,8 @@ import path from "node:path";
 import { readPriceHistory, weekAgoCents } from "./price-history";
 import { buildAlertFeed } from "./alert-feed";
 import { publicDataDir } from "./public-data/format";
-import { REGION_LIST } from "./regions";
+import { OWN_PRICE_REGIONS } from "./regions";
+import { isMirrorMarket } from "./ships-abroad";
 import { SITE_NAME, SITE_URL } from "./site";
 import { readStoreHistory } from "./store-history";
 
@@ -50,6 +51,7 @@ export function buildPriceApi(now = new Date(), dir = publicDataDir()): PriceApi
   const series = readStoreHistory(dir)?.series;
   const products = new Map(read<{ id: string; slug: string; name: string }[]>("products.json").map((p) => [p.id, { ...p, prices: {} as PriceApi["products"][number]["prices"] }]));
   for (const s of read<{ productId: string; market: string; lowestPriceCents: number | null; marketplaceOpen: boolean }[]>("product-stats.json")) {
+    if (isMirrorMarket(s.market)) continue; // US stores' prices again (lib/ships-abroad.ts)
     const p = products.get(s.productId);
     const cents = p && storeOnlyCents(s, series?.[s.market]?.[p.slug]?.at(-1)?.[1]);
     if (p && cents) p.prices[s.market] = { cents, url: `${SITE_URL}/${s.market.toLowerCase()}/p/${p.slug}` };
@@ -61,7 +63,7 @@ export function buildPriceApi(now = new Date(), dir = publicDataDir()): PriceApi
     licence: `Free for any use, including commercial, if you show a visible link to ${SITE_URL} wherever the prices appear.`,
     attribution: { text: `Prices from ${SITE_NAME}`, url: SITE_URL, html: attributionHtml() },
     generatedAt: now.toISOString(),
-    currency: Object.fromEntries(REGION_LIST.map((r) => [r.market, r.currency])),
+    currency: Object.fromEntries(OWN_PRICE_REGIONS.map((r) => [r.market, r.currency])),
     products: [...products.values()]
       .filter((p) => Object.keys(p.prices).length)
       .map(({ id, name, prices }) => ({ id, name, prices }))

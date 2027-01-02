@@ -15,7 +15,7 @@
 // A CONTEXT is what a strip asks for ("set:surging-sparks"); the server turns it into a
 // cascade of feeds and answers with the first one that has rows (ebay-context-parse.ts).
 import { affiliateSubId, listingHref } from "./affiliate";
-import { isRegion, type Region } from "./regions";
+import { isRegion, REGIONS, type Region } from "./regions";
 
 // ─── Marketplaces ──────────────────────────────────────────────────────────────
 
@@ -58,6 +58,7 @@ export const MARKETPLACE_OF_REGION: Record<Region, MarketplaceId> = {
   us: "EBAY_US",
   sg: "EBAY_US",
   ae: "EBAY_US",
+  kr: "EBAY_US",
   uk: "EBAY_GB",
   ca: "EBAY_CA",
   eu: "EBAY_DE",
@@ -65,6 +66,14 @@ export const MARKETPLACE_OF_REGION: Record<Region, MarketplaceId> = {
 
 export function marketplaceOf(region: Region): Marketplace {
   return MARKETPLACES[MARKETPLACE_OF_REGION[region]];
+}
+
+/**
+ * Whether a region's eBay listings may be set beside its stores' prices: the same money, and postage priced to that region. NZ, SG and AE
+ * fail on the money; Korea pays US$ on eBay US, but that postage is to the US, so "cheaper than every store" would not be true there.
+ */
+export function ebayComparableIn(region: Region): boolean {
+  return region !== "kr" && marketplaceOf(region).currency === REGIONS[region].currency;
 }
 
 /** Regions whose ProductStat rows decide a marketplace's item feeds ("EBAY_AU" → au, nz). */

@@ -6,7 +6,7 @@ import { tcgplayerAffiliateUrl } from "./affiliate";
 import { tcgAdPrice } from "./ad-price";
 import { caseFor, pickCases, type CaseCandidate } from "./case-link";
 import { tcgplayerTiles } from "./data";
-import { marketplaceOf } from "./ebay-context";
+import { ebayComparableIn } from "./ebay-context";
 import { ebayFloorFor, type PriceFloor } from "./ebay-offer-row";
 import { REGIONS, type Region } from "./regions";
 import { caseMaths } from "./sealed-rank";
@@ -39,7 +39,7 @@ async function caseBuyOf(kase: Kase, region: Region, page: CasePage): Promise<Ca
   const t = tiles.find((x) => x.slug === kase.slug && x.priceCents > 0) ?? null;
   const maths = t ? caseMaths({ priceCents: null }, { priceCents: t.priceCents, title: t.name }) : null;
   const { currency } = REGIONS[region];
-  const comparable = marketplaceOf(region).currency === currency;
+  const comparable = ebayComparableIn(region);
   return {
     slug: kase.slug,
     name: kase.name,

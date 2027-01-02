@@ -69,7 +69,7 @@ export const productNoindex = (s: TierStat | null | undefined, productType: stri
  * (`sitemapProductSlugs`); every other strong or middle page stays indexable and linked, just not listed. Widen these once
  * Search Console shows most listed product pages "Indexed" (recheck ~2026-11-25).
  */
-export const SITEMAP_PRODUCTS: Record<string, number> = { US: 300, CA: 200, AU: 200, UK: 150, EU: 0, NZ: 0, SG: 0 };
+export const SITEMAP_PRODUCTS: Record<string, number> = { US: 300, CA: 200, AU: 200, UK: 150, EU: 0, NZ: 0, SG: 0, KR: 0 };
 
 /** The region's strong products, most in-stock stores first (then most listed), capped at SITEMAP_PRODUCTS. */
 export function sitemapProductSlugs(market: string, rows: { slug: string; productType: string; s: TierStat }[]): string[] {

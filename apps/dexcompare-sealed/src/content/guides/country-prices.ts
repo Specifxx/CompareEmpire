@@ -13,7 +13,7 @@
 import type { ProductCardData } from "../../lib/data";
 import { money, plural } from "../../lib/format";
 import { packsForLabel, perPackCents } from "../../lib/packs";
-import { REGION_LIST, type Market, type RegionInfo } from "../../lib/regions";
+import { OWN_PRICE_REGIONS, type Market, type RegionInfo } from "../../lib/regions";
 import type { PokemonSet } from "../../lib/sets";
 import { SET_BY_CODE } from "../../lib/sets";
 import { andList, newestReleased, upcomingSets } from "./facts";
@@ -52,9 +52,9 @@ export interface MarketLine {
   perPack: number | null;
 }
 
-/** The cheapest open product of a type of a set in each market, in REGION_LIST order (never sorted by price: currencies differ). */
+/** The cheapest open product of a type of a set in each market, in OWN_PRICE_REGIONS order (never sorted by price: currencies differ). */
 export function marketLines(cards: readonly MarketCard[], setCode: string, typeLabel: string): MarketLine[] {
-  return REGION_LIST.map((r) => {
+  return OWN_PRICE_REGIONS.map((r) => {
     const p =
       cards
         .filter((c) => c.market === r.market && c.setCode === setCode && c.productType === typeLabel && c.lowestPriceCents != null && (c.inStockStores > 0 || c.marketplaceOpen))

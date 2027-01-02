@@ -64,7 +64,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
   }, []);
 
   // Live price and stock from each Shopify store, each time the drawer opens or a line is added or removed.
-  const regions = new Set(lines.map(l => /^\/(au|nz|us|uk|ca|eu|sg)\/p\/[a-z0-9-]+\/?$/.exec(l.page ?? "")?.[1]).filter(Boolean));
+  const regions = new Set(lines.map(l => /^\/(au|nz|us|uk|ca|eu|sg|ae|kr)\/p\/[a-z0-9-]+\/?$/.exec(l.page ?? "")?.[1]).filter(Boolean));
   const basketRegion = regions.size === 1 ? [...regions][0] : null;
   const key = lines.map((l) => l.id).join("|");
   useEffect(() => {
