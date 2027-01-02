@@ -86,13 +86,14 @@ test("goHref and parseGo round-trip; anything missing, unknown or foreign is ref
   assert.equal(Object.keys(goEvent(p, 8)[1]).length, 8);
 });
 
-test("the /go route: edge, 302, uncached and noindex, the event after the response; robots.txt disallows it", () => {
+test("the /go route: edge, 302, uncached and noindex, no paid event from the server; robots.txt disallows it", () => {
   const route = readFileSync("src/app/go/route.ts", "utf8");
   assert.match(route, /runtime = "edge"/);
   assert.match(route, /status: 302/);
   assert.match(route, /"Cache-Control": "no-store"/);
   assert.match(route, /"X-Robots-Tag": "noindex, nofollow"/);
-  assert.match(route, /waitUntil\(track\(/);
+  assert.match(route, /console\.log\(JSON\.stringify\(\{ event: name/);
+  assert.doesNotMatch(route, /track\(|@vercel\/analytics/, "the browser's buy_click is the count (owner, 2027-01-02)");
   assert.match(readFileSync("src/app/robots.ts", "utf8"), /disallow: \["\/api\/", "\/go", "\/\*\?"\]/);
 });
 
@@ -116,8 +117,8 @@ test("/go: a declared bot is sent on unrecorded and to TCGplayer untagged; a sus
   assert.equal(untaggedDest(storeUrl), storeUrl);
   const route = readFileSync("src/app/go/route.ts", "utf8");
   assert.match(route, /if \(looksLikeBot\(req\.headers\)\) return new Response\(null, \{ status: 302, headers: \{ \.\.\.HEADERS, Location: untaggedDest\(p\.dest\) \} \}\);/);
-  assert.ok(route.indexOf("looksLikeBot(req.headers)") < route.indexOf("track(name"), "the bot check comes before the event");
-  assert.ok(route.indexOf("suspectClick(req.headers)") < route.indexOf("track(name"), "a suspect click is left out of the event");
+  assert.ok(route.indexOf("looksLikeBot(req.headers)") < route.indexOf("event: name"), "the bot check comes before the record");
+  assert.ok(route.indexOf("suspectClick(req.headers)") < route.indexOf("event: name"), "a suspect click is left out of the record");
 });
 
 test("retailer listing tracks a store product and preserves the selected variant", () => {
