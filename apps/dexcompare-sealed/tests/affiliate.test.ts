@@ -41,6 +41,7 @@ const EPN_EXPECTED: Record<Region, { host: string; mkrid: string; siteid: string
   eu: { host: "www.ebay.de", mkrid: "707-53477-19255-0", siteid: "77" },
   sg: { host: "www.ebay.com", mkrid: "711-53200-19255-0", siteid: "0" },
   ae: { host: "www.ebay.com", mkrid: "711-53200-19255-0", siteid: "0" },
+  kr: { host: "www.ebay.com", mkrid: "711-53200-19255-0", siteid: "0" },
 };
 
 test("eBay: every region's search carries the full EPN tag set, on the right site", () => {

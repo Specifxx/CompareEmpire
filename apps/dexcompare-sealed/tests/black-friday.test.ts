@@ -93,7 +93,7 @@ test("the page opens with two deals of its own list, in stock, at the list's pri
 
 test("the sitemap lists the page in every region", () => {
   const urls = staticSitemap({}).map((e) => e.url);
-  for (const r of REGION_LIST.filter((x) => x.region !== "ae")) assert.ok(urls.includes(`${SITE_URL}/${r.region}/black-friday`), r.region);
+  for (const r of REGION_LIST.filter((x) => !["ae", "kr"].includes(x.region))) assert.ok(urls.includes(`${SITE_URL}/${r.region}/black-friday`), r.region);
 });
 
 test("the strip shows Black Friday from 1 November, then Cyber Monday, then nothing", async () => {

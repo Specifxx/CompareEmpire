@@ -2,7 +2,7 @@ import { tcgplayerAffiliateUrl } from "./affiliate";
 import { CHEAPER, cheaperFind, type CheaperFind } from "./cheaper-find";
 import { productPage } from "./data";
 import { prisma } from "./db";
-import { marketplaceOf } from "./ebay-context";
+import { ebayComparableIn } from "./ebay-context";
 import { ebayFloorFor, rowPacks } from "./ebay-offer-row";
 import { listingsFor, prismaReadDeps } from "./ebay-read";
 import { thumb } from "./images";
@@ -45,7 +45,7 @@ export async function cheaperFor(region: Region, slug: string): Promise<CheaperF
 /** The region's finds among its most stocked products. Empty where shops and eBay charge different currencies (NZ, SG, AE). */
 export async function cheaperList(region: Region): Promise<CheaperFind[]> {
   const r = REGIONS[region];
-  if (marketplaceOf(region).currency !== r.currency) return [];
+  if (!ebayComparableIn(region)) return [];
   const rows = await prisma.productStat.findMany({
     where: { market: r.market, inStockStores: { gt: 0 } },
     orderBy: [{ inStockStores: "desc" }, { productId: "asc" }],

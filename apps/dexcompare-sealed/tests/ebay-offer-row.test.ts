@@ -306,7 +306,7 @@ test("under 'Price + shipping' eBay's top is line for line the store's it replac
 test("the product page gives the buy bar the same eBay pick as the table (same floor and pack count), and none where prices are not comparable", () => {
   const product = readFileSync(new URL("../src/app/[region]/p/[slug]/page.tsx", import.meta.url), "utf8");
   assert.match(product, /const ebayPick = ebayBest \? \{ slug: p\.slug, floor: ebayFloor, packs: rowPacks\(type\?\.key, packs\) \} : null;/);
-  assert.match(product, /const ebayComparable = marketplaceOf\(r\.region\)\.currency === r\.currency;/);
+  assert.match(product, /const ebayComparable = ebayComparableIn\(r\.region\);/);
   assert.match(product, /const ebayBest = ebayComparable && !pre;/, "never on a pre-order");
   assert.match(product, /pinned=\{\{ productName: p\.name, tcgplayer, amazon: amazonLiveFor\(p\.slug, r\.region\) \}\}/, "TCGplayer pinned above eBay in the table, Amazon with this build's price");
   const strip = readFileSync(new URL("../src/components/EbayStrip.tsx", import.meta.url), "utf8");

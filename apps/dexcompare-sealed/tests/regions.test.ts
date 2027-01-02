@@ -78,7 +78,7 @@ test("regionAlternates: a page outside the Google core names no other copy, and 
 test("inName: the region as it reads after 'in' (titles, H1s): 'the US' and 'the UK', plain 'Europe'", () => {
   assert.deepEqual(
     Object.fromEntries(REGION_LIST.map((r) => [r.region, r.inName])),
-    { au: "Australia", us: "the US", uk: "the UK", ca: "Canada", nz: "New Zealand", eu: "Europe", sg: "Singapore", ae: "the UAE" },
+    { au: "Australia", us: "the US", uk: "the UK", ca: "Canada", nz: "New Zealand", eu: "Europe", sg: "Singapore", ae: "the UAE", kr: "Korea" },
   );
   assert.equal(`in ${REGIONS.us.inName}`, "in the US");
 });

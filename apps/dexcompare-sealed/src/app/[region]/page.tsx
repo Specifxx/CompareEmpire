@@ -1,6 +1,6 @@
 import { SinceHome } from "@/components/account/SinceHome";
 import { DayBar } from "@/components/plans/DayBar";
-import { heroTries, HomeStory, homeStories } from "@/components/home/HomeStory";
+import { heroTries, homePics, HomeStory, homeStories } from "@/components/home/HomeStory";
 import { SearchTries } from "@/components/home/SearchTries";
 import { MerchGrid } from "@/components/merch/MerchGrid";
 import { CompareTag } from "@/components/home/CompareTag";
@@ -45,7 +45,7 @@ import { openPreorderGuides } from "@/lib/preorder-guides";
 /** The last day the home hero links Delta Reign's ETB guide instead of the next pre-order hub. */
 const DELTA_REIGN_PILL_UNTIL = "2026-12-20";
 import { featureOrder, isPreorderSet, formatRelease } from "@/lib/release";
-import { REGION_LIST, REGIONS, regionOrNotFound, type Market, type RegionInfo } from "@/lib/regions";
+import { OWN_PRICE_REGIONS, REGIONS, regionOrNotFound, type Market, type RegionInfo } from "@/lib/regions";
 import { ogCardImage, pageMeta, regionAlternates } from "@/lib/seo";
 import { SET_BY_CODE, SETS, type PokemonSet } from "@/lib/sets";
 import { storesInMarket } from "@/lib/stores";
@@ -131,7 +131,7 @@ export default async function RegionHome({ params }: { params: { region: string 
   // The test kit's d1 (lib/xp.ts): today's Price Duel pair, for half of the visitors (components/DuelTeaser.tsx).
   const duel = teaserPairs(upcomingPuzzles(await dailyPool(r.market).catch(() => []), dayKey(new Date())));
   // The seven regions side by side, moved here from the landing page (2026-10-25).
-  const reports = await Promise.all(REGION_LIST.map((x) => (x.region === r.region ? report : loadMarketReport(x.market)))).catch(() => [report]);
+  const reports = await Promise.all(OWN_PRICE_REGIONS.map((x) => (x.region === r.region ? report : loadMarketReport(x.market)))).catch(() => [report]);
   // The soonest upcoming set with a pre-order page: the hero's pill and the pre-order tab's "see all" go there.
   const preorderGuide = openPreorderGuides(undefined, r.region)[0] ?? null;
   // The hero pill's one link (2026-11-23): Delta Reign's ETB guide until DELTA_REIGN_PILL_UNTIL, then the pre-order hub as before.
@@ -152,7 +152,7 @@ export default async function RegionHome({ params }: { params: { region: string 
   // packs among equals, and take at most three of the eight so the boxes and ETBs that earn most keep the rest.
   const extras = new Set([...bundles, ...upcs].map((p) => p.slug));
   let extraSlots = 3;
-  const [tries, stories] = await Promise.all([heroTries(r.region), homeStories([r.region])]);
+  const [tries, stories, pics] = await Promise.all([heroTries(r.region), homeStories([r.region]), homePics(r.region)]);
   const popular = rankCards([...boxes, ...etbs, ...packs, ...bundles, ...upcs].filter((p, i, all) => all.findIndex((q) => q.slug === p.slug) === i))
     .filter((p) => !extras.has(p.slug) || extraSlots-- > 0)
     .slice(0, 8);
@@ -438,7 +438,7 @@ export default async function RegionHome({ params }: { params: { region: string 
 
         {/* What the site does, shown while the page scrolls: after the ads, the prices and the guides, which stay the page's
             main focus (owner, 2026-12-29). */}
-        <HomeStory stories={stories} only={r.region} className="mt-16 sm:mt-24" />
+        <HomeStory stories={stories} pics={pics} only={r.region} className="mt-16 sm:mt-24" />
 
         {/* The reading matter: in the HTML for a crawler and for find-in-page, one line each until opened (components/Fold.tsx). */}
         <Folds label={`More about Pokémon sealed prices in ${r.inName}`}>

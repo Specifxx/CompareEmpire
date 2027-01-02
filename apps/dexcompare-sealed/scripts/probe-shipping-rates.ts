@@ -20,6 +20,7 @@
 // Usage:
 //   npx tsx scripts/probe-shipping-rates.ts --market=AU --out=/tmp/ship-au.json
 //   npx tsx scripts/probe-shipping-rates.ts --store=88gamesarena,area5 --out=/tmp/ship.json
+//   npx tsx scripts/probe-shipping-rates.ts --market=US --to=KR --shard=1/4 --out=/tmp/ship-us-kr-1.json   (US stores, quoted to Seoul)
 //   npx tsx scripts/build-shipping-rates.ts /tmp/ship-*.json        (→ src/data/shipping-rates.json)
 export {};
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -74,6 +75,9 @@ const DELAY_MS = numArg("delay-ms", 1000);
 const CONCURRENCY = Math.floor(numArg("concurrency", 3));
 const MAX_REQUESTS = Math.floor(numArg("max-requests", 160));
 const MAX_MS = numArg("max-minutes", 8) * 60_000;
+/** Quote another country's addresses than the store's own (--to=KR): the prices stay the store's, in its currency. */
+const TO = arg("to")?.toUpperCase() as ProbeMarket | undefined;
+if (TO && !PROBE_ADDRESSES[TO]) throw new Error(`--to must be one of ${Object.keys(PROBE_ADDRESSES).join(", ")}`);
 const MAX_ATTEMPTS = 4;
 const MAX_FEED_PAGES = 4;
 
@@ -233,7 +237,7 @@ async function probeStore(store: StoreRow): Promise<StoreResult> {
   const log = (m: string) => console.log(`[${store.key}] ${m}`);
   const client = new StoreClient(store, log);
   const currency = currencyOfMarket(market) ?? "";
-  const addresses = PROBE_ADDRESSES[market];
+  const addresses = PROBE_ADDRESSES[TO ?? market];
   const allowed = await robotsAllows(store.base);
   const out: StoreResult = { key: store.key, market, cartDisallowed: !allowed("/cart/shipping_rates.json"), requests: 0, rateLimited: 0, notes: [] };
   const points: ShippingPoint[] = [];
@@ -282,7 +286,7 @@ async function probeStore(store: StoreRow): Promise<StoreResult> {
     out.requests = client.requests;
     out.rateLimited = client.rateLimited;
   }
-  if (points.length) out.shipping = { market, currency, measuredAt: new Date().toISOString(), points };
+  if (points.length) out.shipping = { market: TO ?? market, currency, measuredAt: new Date().toISOString(), points };
   return out;
 }
 
@@ -292,7 +296,9 @@ async function main() {
   if (market && !PROBE_MARKETS.includes(market as ProbeMarket)) throw new Error(`--market must be one of ${PROBE_MARKETS.join(", ")}`);
   const unknown = keys.filter((k) => !STORES.some((s) => s.key === k));
   if (unknown.length) throw new Error(`unknown store key(s): ${unknown.join(", ")}`);
-  const stores = STORES.filter((s) => s.platform === "shopify" && (keys.length ? keys.includes(s.key) : !market || s.market === market));
+  const [shard, shards] = (arg("shard") || "1/1").split("/").map(Number);
+  const wanted = STORES.filter((s) => s.platform === "shopify" && (keys.length ? keys.includes(s.key) : !market || s.market === market));
+  const stores = wanted.filter((_, i) => i % shards === shard - 1);
   const outPath = resolve(arg("out") || `shipping-probe-${(market ?? "all").toLowerCase()}.json`);
   console.log(`Probing ${stores.length} store(s), ${DELAY_MS} ms per-store spacing, concurrency ${CONCURRENCY}. Writing ${outPath}`);
   const results: StoreResult[] = [];

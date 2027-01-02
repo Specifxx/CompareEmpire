@@ -30,10 +30,10 @@ export const STATIC_SITEMAP_ID = 0;
 export const SITEMAP_STORE_PAGES = false;
 
 /**
- * /sitemap/<id>.xml per region: au=1, us=2, uk=3, ca=4, nz=5, eu=6, sg=7, ae=8. Frozen (submitted to Search Console), so it no longer
+ * /sitemap/<id>.xml per region: au=1, us=2, uk=3, ca=4, nz=5, eu=6, sg=7, ae=8, kr=9. Frozen (submitted to Search Console), so it no longer
  * follows REGION_LIST, which leads with the US since the US-first switch (owner, 2026-11-22).
  */
-const SITEMAP_REGION_ORDER: readonly Region[] = ["au", "us", "uk", "ca", "nz", "eu", "sg", "ae"];
+const SITEMAP_REGION_ORDER: readonly Region[] = ["au", "us", "uk", "ca", "nz", "eu", "sg", "ae", "kr"];
 export function sitemapIdOf(region: Region): number {
   return SITEMAP_REGION_ORDER.indexOf(region) + 1;
 }
@@ -85,6 +85,8 @@ export function staticSitemap(
     url("/price-report", lastmod.US, "daily", 0.9),
     // Local events (2027-01-02): a new list every day.
     url("/events", lastmod.US, "daily", 0.7),
+    // The card scanner app (2027-01-02).
+    url("/card-scanner", null, "monthly", 0.6),
     url("/methodology", null, "monthly", 0.3),
     url("/list-your-store", null, "monthly", 0.3),
     url("/advertise", null, "monthly", 0.2),

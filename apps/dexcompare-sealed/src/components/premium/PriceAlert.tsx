@@ -9,7 +9,7 @@ import { readStored, setPriceWatch, writeStored } from "@/lib/premium-member";
 import { followsRestock } from "@/lib/follow";
 import { usePremium } from "./usePremium";
 
-const SYMBOL: Record<string, string> = { US: "US$", CA: "CA$", AU: "A$", NZ: "NZ$", SG: "S$", UK: "£", EU: "€" };
+const SYMBOL: Record<string, string> = { US: "US$", KR: "US$", CA: "CA$", AU: "A$", NZ: "NZ$", SG: "S$", UK: "£", EU: "€" };
 const money = (cents: number, region: string) => `${SYMBOL[region] ?? ""}${(cents / 100).toFixed(cents % 100 ? 2 : 0)}`;
 
 type Props = Parameters<typeof PriceAlertForm>[0];

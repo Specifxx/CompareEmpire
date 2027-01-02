@@ -40,7 +40,7 @@ const securityHeaders = [
 // cache tag (src/lib/public-data/live.ts, 2026-12-03). Safe because no page reads a cookie, a header or
 // the session: one copy is right for every visitor (tests/cache-ttl.test.ts walks them).
 const CDN_CACHE = "public, s-maxage=86400, stale-while-revalidate=86400";
-const CDN_PAGES = ["/", "/:region(au|us|uk|ca|nz|eu|sg)", "/:region(au|us|uk|ca|nz|eu|sg)/:path*", "/guides/:slug", "/boxing-day", "/price-report", "/price-report.csv", "/events", "/card-prices", "/card-prices/:path*", "/forum", "/forum/:path*", "/widgets", "/widgets/:path*", "/push-feed.json", "/alert-feed.json"];
+const CDN_PAGES = ["/", "/:region(au|us|uk|ca|nz|eu|sg|ae|kr)", "/:region(au|us|uk|ca|nz|eu|sg|ae|kr)/:path*", "/guides/:slug", "/boxing-day", "/price-report", "/price-report.csv", "/events", "/card-scanner", "/card-prices", "/card-prices/:path*", "/forum", "/forum/:path*", "/widgets", "/widgets/:path*", "/push-feed.json", "/alert-feed.json"];
 
 const nextConfig = {
   reactStrictMode: true,
@@ -87,7 +87,7 @@ const nextConfig = {
         { source: "/:path((?!api/).+)", has: [{ type: "host", value }], destination: "https://dexcompare.io/:path", permanent: true },
       ]),
       // The UPC page was a guide for a few hours (2026-11-13) before it became a hub.
-      { source: "/:region(au|us|uk|ca|nz|eu|sg)/guides/pokemon-ultra-premium-collection-price", destination: "/:region/ultra-premium-collections", permanent: true },
+      { source: "/:region(au|us|uk|ca|nz|eu|sg|ae|kr)/guides/pokemon-ultra-premium-collection-price", destination: "/:region/ultra-premium-collections", permanent: true },
       // The longer file some assistants ask for beside /llms.txt (2026-12-22, was a 404).
       { source: "/llms-full.txt", destination: "/llms.txt", permanent: true },
       { source: "/sealed", destination: "/au/sealed", permanent: true },
@@ -96,15 +96,15 @@ const nextConfig = {
       // /search is the address people and browsers guess for site search (design pass 2026-12-16: it 404ed). The query
       // string rides the redirect, and the sealed list reads ?q= (the WebSite SearchAction target), like MTG Compare's rule.
       { source: "/search", destination: "/au/sealed", permanent: true },
-      { source: "/:region(au|us|uk|ca|nz|eu|sg|ae)/search", destination: "/:region/sealed", permanent: true },
+      { source: "/:region(au|us|uk|ca|nz|eu|sg|ae|kr)/search", destination: "/:region/sealed", permanent: true },
       // The short addresses people and assistants try first, each to the page that has the answer (2026-12-23: ChatGPT and Claude opened
       // /us/preorders, /uk/preorders, /eu/preorders and /eu/booster-boxes for a shopper and got a 404). tests/short-addresses.test.ts.
-      { source: "/:region(au|us|uk|ca|nz|eu|sg|ae)/:word(preorders|pre-orders|preorder|pre-order)", destination: "/:region/releases", permanent: true },
-      { source: "/:region(au|us|uk|ca|nz|eu|sg|ae)/:word(product|products)/:slug", destination: "/:region/p/:slug", permanent: true },
+      { source: "/:region(au|us|uk|ca|nz|eu|sg|ae|kr)/:word(preorders|pre-orders|preorder|pre-order)", destination: "/:region/releases", permanent: true },
+      { source: "/:region(au|us|uk|ca|nz|eu|sg|ae|kr)/:word(product|products)/:slug", destination: "/:region/p/:slug", permanent: true },
       { source: "/:word(product|products)/:slug", destination: "/us/p/:slug", permanent: true },
-      { source: "/:region(au|us|uk|ca|nz|eu|sg|ae)/set/:slug", destination: "/:region/sets/:slug", permanent: true },
+      { source: "/:region(au|us|uk|ca|nz|eu|sg|ae|kr)/set/:slug", destination: "/:region/sets/:slug", permanent: true },
       // A kind of product without its /type/ part.
-      { source: "/:region(au|us|uk|ca|nz|eu|sg|ae)/:type(booster-boxes|elite-trainer-boxes|pokemon-center-elite-trainer-boxes|booster-bundles|collections|tins|build-and-battle-boxes|build-and-battle-stadiums|blisters|sleeved-boosters|booster-packs|decks|booster-box-cases|elite-trainer-box-cases|booster-bundle-cases|japanese-booster-boxes|japanese-booster-packs)", destination: "/:region/type/:type", permanent: true },
+      { source: "/:region(au|us|uk|ca|nz|eu|sg|ae|kr)/:type(booster-boxes|elite-trainer-boxes|pokemon-center-elite-trainer-boxes|booster-bundles|collections|tins|build-and-battle-boxes|build-and-battle-stadiums|blisters|sleeved-boosters|booster-packs|decks|booster-box-cases|elite-trainer-box-cases|booster-bundle-cases|japanese-booster-boxes|japanese-booster-packs)", destination: "/:region/type/:type", permanent: true },
       { source: "/sets", destination: "/au/sets", permanent: true },
       { source: "/sets/:set", destination: "/au/sets/:set", permanent: true },
       { source: "/stores", destination: "/au/stores", permanent: true },

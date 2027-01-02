@@ -16,6 +16,8 @@ export function money(cents: number | null | undefined, market: string): string 
   }).format(cents / 100);
   // Disambiguate dollars: "$" alone reads as USD everywhere.
   const prefix: Record<string, string> = { AUD: "A", NZD: "NZ", CAD: "C", SGD: "S" };
+  // Korea is shown US stores' own US$ prices: "US$", so nobody reads a bare "$" as won or as another dollar.
+  if (market === "KR" && s.startsWith("$")) return `US${s}`;
   return prefix[currency] && s.startsWith("$") ? `${prefix[currency]}${s}` : s;
 }
 

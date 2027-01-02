@@ -23,7 +23,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Icon } from "@/components/Icon";
 import { EbaySoldLink, hotProductHighlight, isHotReleased, NoPreFooter } from "@/components/Ebay";
 import { EbayStrip, MiniSealedAds, QuickTcgListings } from "@/components/EbayStrip";
-import { marketplaceOf } from "@/lib/ebay-context";
+import { ebayComparableIn } from "@/lib/ebay-context";
 import { ebayQuery, SoldOutCallout } from "@/components/Marketplaces";
 import { OfferTable } from "@/components/OfferTable";
 import { XpSeen, XpShow } from "@/components/Xp";
@@ -79,7 +79,8 @@ import { detailIndexed, productNoindex } from "@/lib/index-tiers";
 import { productFaq } from "@/lib/product-faq";
 import { faqJsonLd } from "@/lib/hub-summary";
 import { isPreorderProduct, productRelease } from "@/lib/product-releases";
-import { regionOrNotFound, REGION_LIST, type Market, type RegionInfo } from "@/lib/regions";
+import { isMirrorMarket } from "@/lib/ships-abroad";
+import { OWN_PRICE_REGIONS, regionOrNotFound, REGION_LIST, type Market, type RegionInfo } from "@/lib/regions";
 import { RRP_NOTE, usMsrpCents } from "@/lib/rrp";
 import { RIFT_REL, riftHistoryHref } from "@/lib/riftcompare";
 import { ChaseCards } from "@/components/ChaseCards";
@@ -129,7 +130,8 @@ async function load(slug: string, r: RegionInfo) {
     notFound();
   }
   const here = p.stats.find((s) => s.market === r.market) ?? null;
-  if (!here && !p.offers.length) redirect(nearestPage(r.region, p, await pagesHere(r.market)));
+  // Korea has no shops of its own, so a product none of its US shops posts there keeps its page: TCGplayer's and eBay's rows still sell it.
+  if (!here && !p.offers.length && !isMirrorMarket(r.market)) redirect(nearestPage(r.region, p, await pagesHere(r.market)));
   return { p, here };
 }
 
@@ -274,9 +276,11 @@ export default async function ProductPage({ params }: { params: { region: string
   // Headings name the buyer's choice (owner, 2026-11-30): "Where to buy it now" while something is open, the plain count when all is sold out.
   const lead = open.length ? (pre ? "Where to pre-order it now: " : "Where to buy it now: ") : "Prices at ";
   const tableTitle = !p.offers.length
-    ? `Not listed in ${r.name} yet`
+    ? isMirrorMarket(r.market) ? "Where to buy it now" : `Not listed in ${r.name} yet`
     : stores.length
-      ? `${lead}${plural(stores.length, "store")}${stores.length < p.offers.length ? " + TCGplayer" : ""} in ${r.name}`
+      ? isMirrorMarket(r.market)
+        ? `${lead}${stores.length} US store${stores.length === 1 ? " that posts" : "s that post"} to ${r.name}`
+        : `${lead}${plural(stores.length, "store")}${stores.length < p.offers.length ? " + TCGplayer" : ""} in ${r.name}`
       : `${lead.replace(/at $/, "on ")}TCGplayer in ${r.name}`;
   // TCGplayer: in the US one of the offers; elsewhere the separate US$ offer.
   const tcgplayer = p.offers.find((o) => o.marketplace) ?? p.usMarketplace;
@@ -323,7 +327,7 @@ export default async function ProductPage({ params }: { params: { region: string
   );
   // "Other <type> in <region>" (lib/type-neighbours.ts, 2026-11-14): the type's indexable products either side of this one, as links.
   const neighbours = type ? await sameTypeNeighbours(r.market, { slug: p.slug, productType: p.productType, releaseDate: releaseDate ?? jaSet?.releaseDate ?? null }) : [];
-  const elsewhere = REGION_LIST.filter((x) => x.region !== r.region)
+  const elsewhere = OWN_PRICE_REGIONS.filter((x) => x.region !== r.region)
     .map((x) => ({ x, s: p.stats.find((s) => s.market === x.market) }))
     .filter((e) => !!e.s); // a stat row exists only where a store or TCGplayer lists it
 
@@ -348,7 +352,7 @@ export default async function ProductPage({ params }: { params: { region: string
   // ranked among (a sold-out or stale price can be far below what the product sells for now); any store's when none is in stock.
   const cheapestCents = best?.priceCents ?? p.offers.reduce<number | null>((m, o) => (m == null || o.priceCents < m ? o.priceCents : m), null);
   // NZ and SG are served the AU and US sites, in A$ and US$: their eBay listings are never compared with the stores' prices.
-  const ebayComparable = marketplaceOf(r.region).currency === r.currency;
+  const ebayComparable = ebayComparableIn(r.region);
   // The eBay listing may be the best price (BestPriceCard, the table's badge) where it is comparable and the product is not a pre-order:
   // an eBay listing of an unreleased product is a seller's pre-sale. The same rule decides where an eBay PRICE may show at all (the
   // panel's row, the sold-out box, the buy bar): elsewhere they stay eBay searches.
@@ -799,7 +803,8 @@ export default async function ProductPage({ params }: { params: { region: string
           {kase && <CaseBuy data={kase} region={r.region} page="item" className="mb-6" />}
 
           <Section id="prices" title={tableTitle} className="!mt-0">
-            {p.offers.length ? (
+            {/* Korea too with no store: its table still opens with TCGplayer and eBay (owner, 2027-01-02, "even if there isnt a price"). */}
+            {p.offers.length || isMirrorMarket(r.market) ? (
               // The stores first, cheapest first, then eBay, TCGplayer and Amazon in a labelled "Marketplaces" block below
               // them (mobile test report, 2026-12-02, BUG-02); each is an ordinary row with its own button colour, and the
               // cheapest row of the whole table is highlighted (owner, 2026-10-26).
