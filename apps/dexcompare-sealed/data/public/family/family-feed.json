@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "dex",
- "generatedAt": "2027-01-02T13:13:47.107Z",
+ "generatedAt": "2027-01-02T16:31:49.093Z",
  "links": {
   "AU": {
    "deals": "https://dexcompare.io/au/deals"
@@ -198,20 +198,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "League Battle Deck [Mega Greninja ex]",
-   "url": "https://dexcompare.io/kr/p/league-battle-deck-mega-greninja-ex",
-   "cents": 1000,
-   "currency": "USD",
-   "store": "Bunks Card Corner",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/718643_in_1000x1000.jpg",
-   "refCents": 2000,
-   "refLabel": "median store price",
-   "savingPct": 50
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Super Electric Breaker Japanese Booster Box (SV8)",
    "url": "https://dexcompare.io/kr/p/super-electric-breaker-sv8-japanese-booster-box",
    "cents": 15999,
@@ -277,6 +263,20 @@
    "refCents": 699,
    "refLabel": "median store price",
    "savingPct": 43
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Violet ex Japanese Booster Pack (SV1V)",
+   "url": "https://dexcompare.io/kr/p/violet-ex-sv1v-japanese-booster-pack",
+   "cents": 349,
+   "currency": "USD",
+   "store": "Burbank Sportscards",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565245_in_1000x1000.jpg",
+   "refCents": 600,
+   "refLabel": "median store price",
+   "savingPct": 42
   },
   {
    "kind": "deal",
@@ -380,6 +380,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "Obsidian Flames Booster Pack",
+   "url": "https://dexcompare.io/ca/p/obsidian-flames-booster-pack",
+   "cents": 999,
+   "currency": "CAD",
+   "store": "Card Dynasty",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/501256_in_1000x1000.jpg",
+   "refCents": 1799,
+   "refLabel": "median store price",
+   "savingPct": 44
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "League Battle Deck [Mega Greninja ex]",
    "url": "https://dexcompare.io/ca/p/league-battle-deck-mega-greninja-ex",
    "cents": 1799,
@@ -417,20 +431,6 @@
    "refCents": 599,
    "refLabel": "median store price",
    "savingPct": 42
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "Pokémon GO Booster Pack",
-   "url": "https://dexcompare.io/ca/p/pokemon-go-booster-pack",
-   "cents": 1305,
-   "currency": "CAD",
-   "store": "Jeux AZ Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/274421_in_1000x1000.jpg",
-   "refCents": 2200,
-   "refLabel": "median store price",
-   "savingPct": 41
   },
   {
    "kind": "deal",
@@ -506,6 +506,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
+   "title": "Obsidian Flames Booster Pack",
+   "url": "https://dexcompare.io/eu/p/obsidian-flames-booster-pack",
+   "cents": 599,
+   "currency": "EUR",
+   "store": "Spielewelt Amberg",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/501256_in_1000x1000.jpg",
+   "refCents": 1048,
+   "refLabel": "median store price",
+   "savingPct": 43
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
    "title": "League Battle Deck - Mega Lucario ex",
    "url": "https://dexcompare.io/eu/p/league-battle-deck-mega-lucario-ex",
    "cents": 1995,
@@ -515,20 +529,6 @@
    "refCents": 3500,
    "refLabel": "median store price",
    "savingPct": 43
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
-   "title": "Brilliant Stars Booster Pack",
-   "url": "https://dexcompare.io/eu/p/brilliant-stars-booster-pack",
-   "cents": 890,
-   "currency": "EUR",
-   "store": "Spielewelt Amberg",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/256124_in_1000x1000.jpg",
-   "refCents": 1547,
-   "refLabel": "median store price",
-   "savingPct": 42
   },
   {
    "kind": "deal",
