@@ -5502,3 +5502,13 @@ The rival Pokémon sites win collector questions (rarity symbols, fakes, conditi
   between them stays Premium.
 - Guides may link a grading or condition help page without `sponsored`; `tests/guides.test.ts` lists the two allowed.
 - No card pages were added to Google. That waits for the 24 January read.
+
+## 2027-01-02: small region switches where prices are read
+
+Bill: "there should be some more small areas that helps the users switch regions in our websites". The header and the home page had the switch; someone who
+landed on a list, an item or a quick view had to scroll back up for it. `src/components/RegionLine.tsx` is one line, a flag and the region's name with the browser's own
+menu behind it, and it now stands on lists, by the price rows, in the quick view and in the footer wherever one was missing. It is 32 files here.
+
+- The choices are the site's own `REGION_LIST`: a region added or closed changes every switch with no edit.
+- It uses the header's own way of switching, so the pick is remembered and the page reprices or moves to the same page in that region.
+- Never a pop-up, a banner or a heading, and no price is converted. 32px to the eye, 44px to a finger.

@@ -13,6 +13,7 @@ import { homeLine } from "@/lib/home-line";
 import { faqJsonLd, type HubFaq } from "@/lib/hub-summary";
 import { regionOrNotFound } from "@/lib/regions";
 import { breadcrumbJsonLd, itemListJsonLd, jsonLd, pageMeta, regionAlternates } from "@/lib/seo";
+import { RegionLine } from "@/components/RegionLine";
 
 // The "Compare Pokémon Card Prices" landing page: the search intent the home
 // page's H1 already names, as its own page. One route per region, the US copy
@@ -97,6 +98,7 @@ export default async function ComparePokemonCardPricesPage({ params }: { params:
           </>
         )}
       </p>
+      <RegionLine />
       <TitleAds />
 
       {data.popular.length > 0 && (

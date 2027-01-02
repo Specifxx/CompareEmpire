@@ -24,6 +24,7 @@ import { RRP_NOTE } from "@/lib/rrp";
 import { TYPE_BY_LABEL } from "@/lib/sealed-title";
 import { itemListJsonLd, jsonLd, pageMeta, regionAlternates } from "@/lib/seo";
 import { SET_BY_CODE } from "@/lib/sets";
+import { RegionLine } from "@/components/RegionLine";
 
 // /[region]/cheapest-packs: every product that holds a fixed number of booster packs, ranked by today's cheapest price ÷ its packs
 // (packs.ts), overall and per type. One capped read (lib/deals.ts perPackLeaders: the 24 cheapest open products of each pack type, at
@@ -100,6 +101,7 @@ export default async function CheapestPacksPage({ params }: { params: { region: 
           {lede.lead} {checked ? <Ago iso={checked.toISOString()} initial={timeAgo(checked)} /> : "twice a day"}
           {lede.tail}
         </p>
+        <RegionLine />
         <TitleAds />
       </header>
 

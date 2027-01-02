@@ -15,6 +15,7 @@ import { hubTitle, titleText } from "@/lib/hub-copy";
 import { regionOrNotFound } from "@/lib/regions";
 import { jsonLd, pageMeta, withPokemon } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
+import { RegionLine } from "@/components/RegionLine";
 
 // Box worth, one set (DECISIONS.md 2026-12-27): is a box of this set worth opening? Counted pull rates (src/content/box-odds) against
 // TCGplayer's US$ card prices (data/card-prices), worked out in lib/box-ev. Google sees the US page only: every sum is in US dollars, so
@@ -74,6 +75,7 @@ export default async function BoxValueSetPage({ params }: { params: { region: st
           <AnswerLead parts={boxWorthAnswer(`${set.name} ${KIND_LABEL[main]}`, d.ev[main] ?? 0, d.prices[main]?.us?.cents ?? null, d.pricesAt)} />
           From {odds.packs} counted packs, cards under {usd(RANK_FLOOR)} left out.
         </p>
+        <RegionLine />
         <TitleAds />
       </header>
 

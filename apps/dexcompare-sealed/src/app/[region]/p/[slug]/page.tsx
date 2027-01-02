@@ -98,6 +98,7 @@ import { bfStripOn, lowCue, lowCueText } from "@/lib/bf-strip";
 import { saleStrip } from "@/lib/black-friday";
 import { isoOfDay } from "@/lib/price-history-days";
 import { RememberSealed } from "@/components/ReturnCard";
+import { RegionLine } from "@/components/RegionLine";
 
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js, CDN_PAGES), never ISR: an ISR write
 // costs about twenty renders, and the data only changes with a release, which empties the CDN anyway.
@@ -799,6 +800,7 @@ export default async function ProductPage({ params }: { params: { region: string
           {kase && <CaseBuy data={kase} region={r.region} page="item" className="mb-6" />}
 
           <Section id="prices" title={tableTitle} className="!mt-0">
+            <RegionLine place="prices" className="mb-3" />
             {p.offers.length ? (
               // The stores first, cheapest first, then eBay, TCGplayer and Amazon in a labelled "Marketplaces" block below
               // them (mobile test report, 2026-12-02, BUG-02); each is an ordinary row with its own button colour, and the

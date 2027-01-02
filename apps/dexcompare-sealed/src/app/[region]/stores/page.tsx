@@ -15,6 +15,7 @@ import { REGION_LIST, regionOrNotFound, type RegionInfo } from "@/lib/regions";
 import { OFFER_STALE_H } from "@/lib/sealed-offers";
 import { pageMeta, regionAlternates } from "@/lib/seo";
 import { storeHost, storesInMarket, type StoreConfig } from "@/lib/stores";
+import { RegionLine } from "@/components/RegionLine";
 
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js, CDN_PAGES), never ISR: an ISR write
 // costs about twenty renders, and the data only changes with a release, which empties the CDN anyway.
@@ -59,6 +60,7 @@ export default async function StoresPage({ params }: { params: { region: string 
         {/* One text node: a sentence split around {values} moves its later pieces when the web font arrives (a layout shift). */}
         {`${plural(stores.length, "independent game and card store")} that sell Pokémon sealed product online in ${r.currency}, compared in one place. We read their public product listings about twice a day; every product page ranks them by price and stock, and no store pays to be listed or to rank higher.`}
       </p>
+      <RegionLine />
       <TitleAds />
 
       <div className="mt-10 grid gap-10 sm:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-14">

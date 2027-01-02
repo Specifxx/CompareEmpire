@@ -15,6 +15,7 @@ import { regionOrNotFound, REGION_LIST } from "@/lib/regions";
 import { itemListJsonLd, jsonLd, pageMeta, regionAlternates } from "@/lib/seo";
 import { SETS } from "@/lib/sets";
 import { MerchNotes } from "./merch-notes";
+import { RegionLine } from "@/components/RegionLine";
 
 // The Pokémon merch, games and LEGO hub (owner, 2026-12-17; lib/merch.ts, src/content/merch.ts): the hottest items, each category's
 // top four, the newest set's chase cards, and the questions. Indexable only where the region has its own Amazon (MERCH_INDEX_REGIONS).
@@ -53,6 +54,7 @@ export default function MerchHub({ params }: { params: { region: string } }) {
       <Breadcrumbs items={[{ href: `/${r.region}`, label: r.name }, { label: "Merch & games" }]} />
       <h1 className="ph-h1">Pokémon merch, games and LEGO in {r.inName}</h1>
       <p className="ph-lede">The Pokémon things people buy beyond the cards: Switch games, LEGO sets, plush, figures and card accessories, with Amazon and eBay side by side.</p>
+      <RegionLine />
       <TitleAds />
       <nav aria-label="Merch categories" className="mt-5 flex flex-wrap gap-2">
         {MERCH_CATEGORIES.map((c) => (

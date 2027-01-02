@@ -16,6 +16,7 @@ import { fitTitle } from "@/lib/deals";
 import { stockCopy } from "@/lib/stock-copy";
 import { olderCutoff, OLDER_MONTHS } from "@/lib/stock";
 import { olderInStockData } from "@/lib/stock-data";
+import { RegionLine } from "@/components/RegionLine";
 
 // /<region>/out-of-print: older sets' booster boxes, ETBs and bundles that independent stores still have in stock today,
 // grouped by set, the sets most stores carry first (lib/stock.ts groupOlderInStock). "Older" is a release date OLDER_MONTHS or more
@@ -63,6 +64,7 @@ export default async function OutOfPrintPage({ params }: { params: { region: str
           Booster boxes, Elite Trainer Boxes and bundles released more than {OLDER_MONTHS} months ago (before {formatRelease(olderCutoff(today))}) that {r.adjective} stores still have in stock,
           the sets most stores carry first. Their prices can move a lot; we say nothing about where they will go.
         </p>
+        <RegionLine />
         <TitleAds />
       </header>
       {groups.length ? (

@@ -12,6 +12,7 @@ import { hubTitle, titleText } from "@/lib/hub-copy";
 import { thumb } from "@/lib/images";
 import { regionOrNotFound } from "@/lib/regions";
 import { itemListJsonLd, jsonLd, pageMeta } from "@/lib/seo";
+import { RegionLine } from "@/components/RegionLine";
 
 // Which Pokémon box is worth opening (DECISIONS.md 2026-12-27): every box and bundle we have counted pull rates for
 // (src/content/box-odds), its average opened value at the default floor against the cheapest US price. Every number is US dollars
@@ -61,6 +62,7 @@ export default async function BoxValueIndex({ params }: { params: { region: stri
             </>
           )}
         </p>
+        <RegionLine />
         <TitleAds />
       </header>
 

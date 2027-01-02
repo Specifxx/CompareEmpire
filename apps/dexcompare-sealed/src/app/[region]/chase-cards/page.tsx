@@ -10,6 +10,7 @@ import { chaseUsd, hotCardSets } from "@/lib/chase-cards";
 import { hubTitle, titleText } from "@/lib/hub-copy";
 import { regionOrNotFound } from "@/lib/regions";
 import { pageMeta, regionAlternates } from "@/lib/seo";
+import { RegionLine } from "@/components/RegionLine";
 
 // The hottest Pokémon single cards (owner, 2026-12-19: "bring back some of the singles features"; DECISIONS.md): the chase cards of
 // the newest released sets, newest set first, each with TCGplayer's market price (US$, recent sales), a TCGplayer link, an eBay
@@ -48,6 +49,7 @@ export default function HotCards({ params }: { params: { region: string } }) {
         <AnswerLead parts={line} />
         The dearest cards of the newest sets, newest set first. Market price: what each card has recently sold for, in US dollars.
       </p>
+      <RegionLine />
       <TitleAds />
       {sets.length > 0 && (
         <nav aria-label="Sets on this page" className="mt-5 flex flex-wrap gap-2">
