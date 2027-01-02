@@ -229,6 +229,10 @@ jobs:
         continue-on-error: true
         working-directory: .
         run: bash apps/dexcompare-sealed/scripts/pull-demand.sh dex apps/dexcompare-sealed/data/demand.json
+      # tcgcompare's daily read of shops' own event tickets, for /events; never fatal, a bad file keeps the last one.
+      - name: Local events
+        continue-on-error: true
+        run: npx tsx scripts/events-sync.ts pokemon
       - name: Publish it to main
         if: steps.db.outputs.found == 'true'
         working-directory: .

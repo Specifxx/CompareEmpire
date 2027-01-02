@@ -5372,3 +5372,15 @@ normally, and no buy click carried a TikTok referrer. Owner picked "Pause and ai
   cookie. Off under Global Privacy Control and in European time zones. The privacy page says so while it is on.
 - TikTok optimises for its standard events only, so a buy button is sent as `InitiateCheckout` and an opened product as `ViewContent`. No price, name or search words.
 - Undo: empty `TIKTOK_PIXEL_ID`. Take it out if we stop advertising on TikTok. `tests/tiktok-pixel.test.ts`.
+
+## 2027-01-02: Local events near you (/events)
+
+Owner: "we should probably have events on our individual compare websites ... happening like locally within the region".
+
+- One page, `/events`: what local shops run, by region, state and day, with the price, the ticket link and a calendar file, then the big events where the
+  organiser has published dates. No page per city or event: those would be thin.
+- The list is the shops' own tickets, read once a day for every site by `Specifxx/tcgcompare` (`events.yml`, its `events` branch); this site copies its game's file
+  (`scripts/events-sync.ts` to `data/events.json`) and visits no shop. The publisher's event finder is linked, never copied.
+- Big events are typed by hand in `src/content/major-events.ts` with the page that says each date. A list over seven days old is hidden.
+- `lib/events/kit.ts` and `components/events/` are RiftCompare's, the same on every site but `adapter.tsx` and `look.ts`. The ops checks are on tcgcompare and TCGEmpire.
+- One address for every region (`/events`, not `/us/events`): the reader picks the region on the page, so there are not seven near-copies.
