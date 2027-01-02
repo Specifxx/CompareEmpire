@@ -1,0 +1,29 @@
+[
+ {
+  "n": "charizard",
+  "status": 200,
+  "photos": 14,
+  "loaded": 12,
+  "failed": [],
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "n": "us",
+  "status": 200,
+  "photos": 102,
+  "loaded": 79,
+  "failed": [],
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "n": "card",
+  "status": 200,
+  "photos": 19,
+  "loaded": 14,
+  "failed": [],
+  "overflow": 0,
+  "errs": []
+ }
+]
