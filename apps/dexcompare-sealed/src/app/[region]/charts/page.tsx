@@ -9,6 +9,7 @@ import { readPriceHistory } from "@/lib/price-history";
 import { regionOrNotFound } from "@/lib/regions";
 import { pageMeta, regionAlternates } from "@/lib/seo";
 import { publishedWeeks, weeklyChart } from "@/lib/weekly-chart";
+import { RegionLine } from "@/components/RegionLine";
 
 // /<region>/charts: the latest published weekly chart (lib/weekly-chart.ts), with links to every earlier week. Its canonical is the
 // dated week page, so the two never compete. Rendered per request and kept by Vercel's CDN for a day, never ISR.
@@ -36,6 +37,7 @@ export default async function ChartsPage({ params }: { params: { region: string 
       <div className="page py-8">
         <Breadcrumbs items={[{ href: `/${r.region}`, label: r.name }, { label: "Weekly chart" }]} />
         <h1 className="ph-h1 mt-2">Pokémon sealed weekly price chart</h1>
+        <RegionLine />
         <TitleAds />
         <div className="mt-8">
           <Empty actions={[{ href: `/${r.region}/price-moves`, label: "Price moves today" }]}>No week has enough real price moves in {r.inName} to chart yet.</Empty>

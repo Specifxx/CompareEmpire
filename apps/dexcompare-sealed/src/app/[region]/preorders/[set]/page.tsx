@@ -56,6 +56,7 @@ import { jsonLd, pageMeta, regionAlternates } from "@/lib/seo";
 import { TYPE_BY_KEY } from "@/lib/sealed-title";
 import { SET_BY_SLUG, type PokemonSet } from "@/lib/sets";
 import { SITE_URL } from "@/lib/site";
+import { RegionLine } from "@/components/RegionLine";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // /<region>/preorders/<set> — the same box, at every store, before it ships.
@@ -263,6 +264,7 @@ export default async function PreorderPage({ params }: Params) {
           .
         </p>
       )}
+      <RegionLine />
       <TitleAds />
 
       {box && move && (

@@ -20,6 +20,7 @@ import { POKEMON, POKEMON_BY_SLUG, POKEMON_INDEX_MIN, pokemonPath } from "@/lib/
 import { REGION_LIST, regionOrNotFound, type Market } from "@/lib/regions";
 import { itemListJsonLd, jsonLd, pageMeta, regionAlternates } from "@/lib/seo";
 import { storesInMarket } from "@/lib/stores";
+import { RegionLine } from "@/components/RegionLine";
 
 // Pokémon hubs (lib/pokemon-hubs.ts, DECISIONS.md 2026-11-08): the sealed products whose own name names one Pokémon.
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js, CDN_PAGES), never ISR, like every hub page.
@@ -88,6 +89,7 @@ export default async function PokemonPage({ params }: { params: { region: string
         Every sealed product whose name features {hub.name}: collections, tins, premium boxes and blisters, compared across {r.adjective} stores
         {r.market === "US" ? " and TCGplayer" : ""}. <b className="text-ink">{openCount}</b> in stock{open[0]?.lowestPriceCents != null && <> from {money(open[0].lowestPriceCents, r.market)}</>}, cheapest first.
       </p>
+      <RegionLine />
       <TitleAds />
       {others.length > 0 && (
         <nav aria-label="Other Pokémon" className="mt-5">

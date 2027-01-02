@@ -15,6 +15,7 @@ import { merchClicks, merchEbayFor } from "@/lib/merch-data";
 import { regionOrNotFound } from "@/lib/regions";
 import { pageMeta } from "@/lib/seo";
 import { MerchNotes } from "../../merch-notes";
+import { RegionLine } from "@/components/RegionLine";
 
 // One merch item: its rows (eBay's cheapest new listings in the US, else a tagged search; Amazon's own listing with Amazon's price
 // while under 24 hours old; TCGplayer for a card accessory) and the rest of its category. noindex, follow: about a hundred short
@@ -62,6 +63,7 @@ export default function MerchItemPage({ params }: { params: { region: string; ca
           {cell && <p className="mt-2 text-xs text-faint">* {AMAZON_PRICE_DISCLAIMER}</p>}
         </div>
       </div>
+      <RegionLine />
       <TitleAds className="mt-8" />
       {more.length > 0 && (
         <Section id="more" title={`More ${c.name.toLowerCase()}`} href={merchPath(r.region, c.slug)} linkLabel={`All ${c.name.toLowerCase()}`}>

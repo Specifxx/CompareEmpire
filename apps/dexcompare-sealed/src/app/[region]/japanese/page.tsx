@@ -24,6 +24,7 @@ import { regionOrNotFound, type Market } from "@/lib/regions";
 import { JAPANESE_TYPES } from "@/lib/sealed-title";
 import { pageMeta } from "@/lib/seo";
 import { displayCode, JA_SETS, jaSetCode, type JapaneseSet } from "@/lib/sets-ja";
+import { RegionLine } from "@/components/RegionLine";
 
 // The Japanese section: Japanese booster boxes and packs (sealed-title.ts identifyJapanese), grouped by set, newest set first.
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js, CDN_PAGES), never ISR, like every hub page.
@@ -106,6 +107,7 @@ export default async function JapanesePage({ params }: { params: { region: strin
           </>
         )}
       </p>
+      <RegionLine />
       <TitleAds />
 
       </div>

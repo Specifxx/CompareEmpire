@@ -13,6 +13,7 @@ import { merchClicks } from "@/lib/merch-data";
 import { regionOrNotFound, REGION_LIST } from "@/lib/regions";
 import { itemListJsonLd, jsonLd, pageMeta, regionAlternates } from "@/lib/seo";
 import { MerchNotes } from "../merch-notes";
+import { RegionLine } from "@/components/RegionLine";
 
 // One merch category (src/content/merch.ts MERCH_CATEGORIES): its written intro, every item in it (hottest first, buy clicks
 // reorder), its questions. Indexable where the hub is.
@@ -48,6 +49,7 @@ export default function MerchCategoryPage({ params }: { params: { region: string
       <h1 className="ph-h1">
         {c.title} in {r.inName}
       </h1>
+      <RegionLine />
       <TitleAds />
       {c.intro.map((p) => (
         <p key={p} className="ph-lede">

@@ -27,6 +27,7 @@ import { REGIONS, regionOrNotFound, type Market, type RegionInfo } from "@/lib/r
 import { RRP_NOTE } from "@/lib/rrp";
 import { itemListJsonLd, jsonLd, pageMeta, regionAlternates } from "@/lib/seo";
 import { ShareButton } from "@/components/ShareButton";
+import { RegionLine } from "@/components/RegionLine";
 
 // /[region]/deals: products whose cheapest in-stock price is at least 10% under the median of the 3+ stores that have it, today
 // (lib/deals.ts: the same bar as every card's "N% below the median" badge, so the page and the badges always agree). One section per
@@ -140,6 +141,7 @@ export default async function DealsPage({ params }: { params: { region: string }
             {dealsCopy.summary(deals.length, best)}
           </p>
         )}
+        <RegionLine />
         <TitleAds />
       </header>
 

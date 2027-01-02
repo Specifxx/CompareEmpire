@@ -56,6 +56,7 @@ import { SITE_URL } from "@/lib/site";
 import { guidesFor } from "@/content/guides";
 import { toolHref } from "@/content/tools";
 import { LaunchAlertRow } from "@/components/LaunchAlertRow";
+import { RegionLine } from "@/components/RegionLine";
 
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js, CDN_PAGES), never ISR: an ISR write
 // costs about twenty renders, and the data only changes with a release, which empties the CDN anyway.
@@ -202,6 +203,7 @@ export default async function SetPage({ params }: { params: { region: string; se
           </ul>
         </div>
         </div>
+        <RegionLine />
         <TitleAds tiles={tcgTiles} about={s} />
         {headline && headline.lowestPriceCents != null && headline.slug !== way?.p.slug && (
           <Link prefetch={false} href={`/${r.region}/p/${headline.slug}`}
