@@ -1,6 +1,6 @@
 import { SinceHome } from "@/components/account/SinceHome";
 import { DayBar } from "@/components/plans/DayBar";
-import { heroTries, HomeStory, homeStories } from "@/components/home/HomeStory";
+import { heroTries, homePics, HomeStory, homeStories } from "@/components/home/HomeStory";
 import { SearchTries } from "@/components/home/SearchTries";
 import { MerchGrid } from "@/components/merch/MerchGrid";
 import { CompareTag } from "@/components/home/CompareTag";
@@ -152,7 +152,7 @@ export default async function RegionHome({ params }: { params: { region: string 
   // packs among equals, and take at most three of the eight so the boxes and ETBs that earn most keep the rest.
   const extras = new Set([...bundles, ...upcs].map((p) => p.slug));
   let extraSlots = 3;
-  const [tries, stories] = await Promise.all([heroTries(r.region), homeStories([r.region])]);
+  const [tries, stories, pics] = await Promise.all([heroTries(r.region), homeStories([r.region]), homePics(r.region)]);
   const popular = rankCards([...boxes, ...etbs, ...packs, ...bundles, ...upcs].filter((p, i, all) => all.findIndex((q) => q.slug === p.slug) === i))
     .filter((p) => !extras.has(p.slug) || extraSlots-- > 0)
     .slice(0, 8);
@@ -438,7 +438,7 @@ export default async function RegionHome({ params }: { params: { region: string 
 
         {/* What the site does, shown while the page scrolls: after the ads, the prices and the guides, which stay the page's
             main focus (owner, 2026-12-29). */}
-        <HomeStory stories={stories} only={r.region} className="mt-16 sm:mt-24" />
+        <HomeStory stories={stories} pics={pics} only={r.region} className="mt-16 sm:mt-24" />
 
         {/* The reading matter: in the HTML for a crawler and for find-in-page, one line each until opened (components/Fold.tsx). */}
         <Folds label={`More about Pokémon sealed prices in ${r.inName}`}>
